@@ -1,0 +1,54 @@
+﻿/*
+---------------------------------------------------------------------------------------------------
+OBJECT NAME : gsp_TIdentityUserClaim_Upsert
+						
+AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
+DATE	:	8/12/2024 2:32:20 PM
+
+INPUTS	: 
+		@Id uniqueidentifier  
+		@UserId uniqueidentifier  
+		@ClaimType varchar (256)  
+		@ClaimValue varchar (256)  
+		@LastUpdatedBy varchar (50) = null  
+		@Source varchar (50)  
+		@TStamp datetime  
+		@DateCreated datetime  
+		@CreatedBy varchar (50)  
+
+OUTPUTS	: 
+		@Error     - The return code indicating if there was an error
+
+DESCRIPTION : This stored procedure will insert/Update 1 row in the table 'TIdentityUserClaim' 
+
+----------------------------------------------------------------------------------------------------
+*/
+CREATE PROCEDURE [dbo].[gsp_TIdentityUserClaim_Upsert]
+@Id uniqueidentifier , 
+@UserId uniqueidentifier , 
+@ClaimType varchar (256) , 
+@ClaimValue varchar (256) , 
+@LastUpdatedBy varchar (50) = null , 
+@Source varchar (50) , 
+@TStamp datetime , 
+@DateCreated datetime , 
+@CreatedBy varchar (50) , 
+@dlgErrorCode int OUTPUT
+
+AS
+
+SET NOCOUNT ON
+
+
+--Check Primary Key First for Speed
+IF (@Id IS NULL)
+	EXEC gsp_TIdentityUserClaim_Insert @Id,@UserId,@ClaimType,@ClaimValue,@LastUpdatedBy,@Source,@TStamp,@DateCreated,@CreatedBy,@dlgErrorCode
+--Check if record exists for update, if not insert.
+ELSE IF EXISTS(SELECT 1 FROM [dbo].TIdentityUserClaim WHERE [Id] = @Id)
+	EXEC gsp_TIdentityUserClaim_Update @Id,@UserId,@ClaimType,@ClaimValue,@LastUpdatedBy,@Source,@TStamp,@DateCreated,@CreatedBy,@dlgErrorCode
+ELSE
+	EXEC gsp_TIdentityUserClaim_Insert @Id,@UserId,@ClaimType,@ClaimValue,@LastUpdatedBy,@Source,@TStamp,@DateCreated,@CreatedBy,@dlgErrorCode
+
+
+-- Get the Error Code for the statment just executed
+SET @dlgErrorCode = @@ERROR

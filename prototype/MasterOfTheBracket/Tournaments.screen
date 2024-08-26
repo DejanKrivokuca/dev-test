@@ -1,0 +1,168 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="d8168ed1-b778-4d3d-b315-654b7e7a15a1">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="f3880d33-f2d0-44e0-a063-423beb5c0003">
+            <Content.Layers>
+                <Layer Id="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="9cd339b2-03ec-40a3-b746-f30311aa3a36" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="eac1b36e-befd-469f-8890-ffb19bbcea65" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="7f8e761e-73db-4e17-8f0f-b2cd99968695" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="03/21/2024 13:34:46" Id="b2da0f9a-4d21-4686-8f65-f309a321a8fb">
+            <Scene.KeyFrames>
+                <KeyFrame Id="3a0bd438-6cbb-4497-bd94-a21ebb64fd00">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="ece25f8d-e1cc-4de8-bc6d-d488c3688e6e" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Title RichText="Live &amp;amp; Upcoming Tournaments" FontSize="21" FontFamily="Verdana" Id="a43b89c1-6271-40f6-96d8-61bb0845c8c1" Panel.Bounds="26,150,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Line Thickness="1" Background="#00FFFFFF" Id="79d9b3e8-3374-45ca-9718-791c5c03d73b" Panel.Bounds="52,131,920{1,2147483647},1{1,2147483647}">
+                                    <Line.StartPoint>
+                                        <Point Id="e1977e2f-81ef-4403-b0ea-7e37ab8ac014" />
+                                    </Line.StartPoint>
+                                    <Line.Segments>
+                                        <Segment Id="ee6c37c7-50a6-4918-a39b-8ddedb154397">
+                                            <Segment.EndPoint>
+                                                <Point X="120" Id="9c0d42fa-d839-40b1-adfb-84a36b8a3288" />
+                                            </Segment.EndPoint>
+                                        </Segment>
+                                    </Line.Segments>
+                                </Line>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Title RichText="Find a Past Tournament" FontSize="21" FontFamily="Verdana" Id="c9e47641-96b4-41d3-a3a7-28c00175d259" Panel.Bounds="26,57,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Before="b172661f-ba99-418d-b858-35a6bac03fdb" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="a0d6d228-94a9-4cd4-96c8-85228a094ee2" Panel.Bounds="26,189,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="b9482903-4949-4081-b48f-3ebcf35c1585" Panel.Bounds="0,0,209{5,2147483647},261{5,2147483647}" />
+                                        <Title RichText="2024 NCAA Men's Basketball" FontSize="18" FontFamily="Verdana" Id="b172661f-ba99-418d-b858-35a6bac03fdb" Panel.Bounds="3,104,203{5,2147483647},22*{5,2147483647}" />
+                                        <Image SourcePath="assets/download.png" Id="75969c2b-e4fc-4a6f-a7e6-09aaeef718f1" Panel.Bounds="3,2,203{5,2147483647},102{5,2147483647}" />
+                                        <Icon Color="#FFF79646" CatalogId="fa-clock-o" Tooltip="Starting Soon!" Id="6350accf-b5f6-47cd-a154-097569c7fa93" Panel.Bounds="3,188,32{5,2147483647},32{5,2147483647}" />
+                                        <Label RichText="Starts 12:15p EST&#xD;&#xA; March 21st, 2024" FontFamily="Verdana" Id="da9379c8-8041-4819-b0d5-45a13aad0bf1" Panel.Bounds="44,151,5*{5,2147483647},5*{5,2147483647}" />
+                                        <Label RichText="&lt;Run FontSize=&quot;16&quot; FontWeight=&quot;Bold&quot; &gt;00:01:15:10&lt;/Run&gt;" FontFamily="Verdana" Id="3ab00645-82f6-4453-801a-978da847889c" Panel.Bounds="49,194,5*{5,2147483647},5*{5,2147483647}" />
+                                        <Icon Color="#FF000000" CatalogId="fa-users" Tooltip="Starting Soon!" Id="d1d4b7c5-10bb-4b54-9be2-486e98cfad7c" Panel.Bounds="3,225,32{5,2147483647},32{5,2147483647}" />
+                                        <Label RichText="&lt;Run FontSize=&quot;16&quot; FontWeight=&quot;Bold&quot; &gt;64 Teams&lt;/Run&gt;" FontFamily="Verdana" Id="6071cb4d-0291-4d2f-bfbe-e50e7d5ac709" Panel.Bounds="49,231,5*{5,2147483647},5*{5,2147483647}" />
+                                    </Group.Children>
+                                    <Group.Click>
+                                        <CommandNavigate Screen="/Tournament Bracket View.screen" Created="03/21/2024 13:58:54" Id="f52a705b-f7d6-47ce-b98b-a425fb2a8c62">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Group.Click>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Rectangle Id="530a65af-cd35-49f7-aa9f-a0f655fcd503" Panel.Bounds="252,189,209{5,2147483647},261{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Title RichText="2024 NCAA Women's Basketball" FontSize="18" FontFamily="Verdana" Id="83e1a8c6-1895-414c-b3be-deb1bd7ffa9d" Panel.Bounds="255,293,203{5,2147483647},22*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Image SourcePath="assets/download.png" Id="02b87b0e-f97e-4ade-afb1-6212dc961483" Panel.Bounds="255,191,203{5,2147483647},102{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Icon Color="#FF000000" CatalogId="fa-futbol-o" Tooltip="Starting Soon!" Id="53005ad4-4e28-4ea4-8cd5-9e382ff47605" Panel.Bounds="255,377,32{5,2147483647},32{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <ProgressBar Value="15" Id="a632f70c-16ee-46fb-8983-0a043d8bf27c" Panel.Bounds="298,391,150{5,2147483647},12{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Label RichText="Round 1" FontFamily="Verdana" Id="904f2185-a423-4b1e-afe0-5b56dede52a2" Panel.Bounds="329,340,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Label RichText="*Score Ticker*" FontFamily="Verdana" Id="72e61833-55fb-4991-9284-91f531013cf4" Panel.Bounds="310,359,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Icon Color="#FF000000" CatalogId="fa-users" Tooltip="Starting Soon!" Id="79927e98-e053-4900-90d2-d60bb38b44e9" Panel.Bounds="255,414,32{5,2147483647},32{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <Label RichText="&lt;Run FontSize=&quot;16&quot; FontWeight=&quot;Bold&quot; &gt;64 Teams&lt;/Run&gt;" FontFamily="Verdana" Id="6b723eb9-e31d-47eb-b1b5-7eb7bcd4b660" Panel.Bounds="301,420,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <ComboBox Hint="Pick a Tournament" FontFamily="Verdana" Id="a3e47bd1-992b-4a2a-b02e-a9eb930ec729" Panel.Bounds="319,91,168{5,2147483647},22{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="Men's NCAA" Id="3d256e58-e3ba-41ff-ab4e-f4127228f1a3" />
+                                        <Item Text="Women's NCAA" Id="e3e30db5-0fa6-4aa9-bea7-530e7de0d403" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <ComboBox Hint="Year" FontFamily="Verdana" Id="f3cca905-e55b-4302-af58-5b9714d90d01" Panel.Bounds="26,91,95{5,2147483647},22{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="2024" Id="da088ff2-66e4-4547-83d5-dd0cd9981a61" />
+                                        <Item Text="2023" Id="f11882a2-7741-442f-ba6c-9e59abb9c441" />
+                                        <Item Text="2022" Id="0f457244-8c5f-4b2b-b08a-e6bc8d91de6d" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="bcd9a9b3-eda9-4cec-9d09-bae23250f8f7">
+                            <Add.Item>
+                                <ComboBox Hint="Pick a Sport" FontFamily="Verdana" Id="29a9c24a-8a93-475e-abdf-595b3edf2985" Panel.Bounds="136,91,168{5,2147483647},22{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="Basketball" Id="208b246b-af3a-4950-b369-fc5b12bf6df6" />
+                                        <Item Text="Football" Id="0998c65b-1f2d-4f01-8940-6f07cb376181" />
+                                        <Item Text="Soccer" Id="bb94eefd-d3f4-473a-81d0-f85b1108679d" />
+                                        <Item Text="Rugby" Id="b1944487-845a-4eb0-bd21-1876b00446d0" />
+                                        <Item Text="Volleyball" Id="8b999df4-2baa-4d4f-a5fc-a1cd15e920c4" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

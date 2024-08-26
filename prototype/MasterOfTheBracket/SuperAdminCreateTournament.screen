@@ -1,0 +1,346 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="6bbd0a81-9b24-48d7-8e71-665b738018c3">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="33868646-eaa7-4682-95fd-46d0ce059017">
+            <Content.Layers>
+                <Layer Id="eaf1fd9e-22ba-403a-98e2-64602b5b42eb" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="253150e5-e33b-4ebc-8066-34e2a78ea509" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="2190aa0c-106d-4331-a01c-41199dc4e678" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="0b8287e5-9b8f-409f-816e-efd7243746f8" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 21:26:20" Id="410b5167-505e-4704-ab78-3ad1cb4f452b">
+            <Scene.KeyFrames>
+                <KeyFrame Id="cdc2ea3d-10c2-47f5-95fd-c4dbf906ef95">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="1904eae2-79a5-4503-9aeb-d1a171f813a9" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <ScreenPartInstance TemplateReference="/Screenparts/Screenpart.screenpart" Id="66e4ac71-51ed-4212-90aa-2c14c4a3bafd">
+                                                    <ScreenPartInstance.Customizations>
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="27159555-3226-404b-947c-12037644213f" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9e1cac3-9418-4325-bca1-3d2a1174d393" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" />
+                                                    </ScreenPartInstance.Customizations>
+                                                </ScreenPartInstance>
+                                            </Add.Item>
+                                        </Add>
+                                        <Remove Target="27159555-3226-404b-947c-12037644213f" />
+                                        <Remove Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                        <Remove Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Remove Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Remove Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Title RichText="Create a New Tournament" FontFamily="Verdana" Id="a8e1d35f-ee75-4f89-9e99-0288dbb2ce1f" Panel.Bounds="286,55,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Name" FontFamily="Verdana" Id="ef989736-46e6-41ac-8f5e-5ea457c106c5" Panel.Bounds="336,120,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox WatermarkText="Ex. NCAA Men's Basketball" FontFamily="Verdana" Id="06c9db8f-8e55-4dad-9983-c615cfd4dffc" Panel.Bounds="336,140,191{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Sport" FontFamily="Verdana" Id="77ee0feb-0e57-47e3-b592-68a9812e19b2" Panel.Bounds="336,180,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <ComboBox FontFamily="Verdana" Id="957102fa-7783-4146-9dbd-9df2566a978a" Panel.Bounds="336,205,150{5,2147483647},28{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="Basketball" IsSelected="True" Id="8293b5fa-9db2-4817-a1c9-5cd44ff89e19" />
+                                        <Item Text="Football" Id="10c1fb06-ea63-4377-8df0-48178f8b6ed5" />
+                                        <Item Text="Volleyball" Id="f1ae567d-0a18-4825-9046-3c62d9183c7f" />
+                                        <Item Text="Soccer" Id="7539aec2-e2e7-4bb3-b869-2e183ae3f7b7" />
+                                        <Item Text="Baseball" Id="008ade0c-f9e0-48c8-8a7b-5dfa75fac5d9" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Size" FontFamily="Verdana" Id="d04ad2fd-c4d2-47d3-b2eb-7eff6fd9fee0" Panel.Bounds="500,180,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <ComboBox FontFamily="Verdana" Id="742ddc76-895c-4d20-865b-142a969517f3" Panel.Bounds="500,205,150{5,2147483647},28{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="64 Team" IsSelected="True" Id="0417fdae-fc52-4f6c-a661-ff2ed6624bb9" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Title RichText="Enter Teams" FontSize="24" FontFamily="Verdana" Id="9f6af696-26e2-4158-b475-ef0d49c1e2bb" Panel.Bounds="418,250,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Grid FontSize="13" FontFamily="Verdana" HeaderFontSize="13" HeaderFontFamily="Verdana" Id="a00e576f-63d4-46d4-be61-ecca9f78aed4" Panel.Bounds="12,308,995{5,2147483647},130*{5,2147483647}">
+                                    <Grid.HeaderRow>
+                                        <GridHeaderRow FontStyle="" Height="32" Id="f1969cd2-053f-41fe-a07a-bb5e66a1783c" />
+                                    </Grid.HeaderRow>
+                                    <Grid.Columns>
+                                        <GridColumn ColumnId="b1ea5346-37bc-4eab-a418-3af32d37bd07" Type="Text" Width="166" Id="cb2fd7f3-4b1d-4fe1-bfa7-78ea45857a6c">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="b1ea5346-37bc-4eab-a418-3af32d37bd07" Value="Name" Opacity="1" Id="545963d3-e373-4f66-a0fd-4fc954599046" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="b4cffa22-3d3a-45f4-8fad-ebf94da4da3c" Type="Text" Width="114" Id="2c89bf0a-a754-458c-9783-c00f70570c2c">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="b4cffa22-3d3a-45f4-8fad-ebf94da4da3c" Value="Short Name" Opacity="1" Id="b2f38a29-b4a5-4c82-8d26-0774257ed34b" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="90cdb71d-f534-4899-97ab-a99aa8cb6ca8" Type="Text" Width="142" Id="5a8a0989-2904-4ef6-b8f4-73e50d0b6063">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="90cdb71d-f534-4899-97ab-a99aa8cb6ca8" Value="Conference" Opacity="1" Id="94eeebb9-3944-46e5-b53c-8ffbc8e80927" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="bdfcfdc1-63ab-47f3-ab3a-6f2f26d6f7a8" Type="Text" Width="124" Id="b9209696-2689-4dbc-a572-f188b6f98491">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="bdfcfdc1-63ab-47f3-ab3a-6f2f26d6f7a8" Value="Overall Record" Opacity="1" Id="872435f0-8c2d-4b7a-80ad-5102610267a7" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="21a676b8-aeea-402e-ac88-2f91ca56bc29" Type="Text" Width="145" Id="9b767f2c-bd1a-494f-a159-9212db6a8fb1">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="21a676b8-aeea-402e-ac88-2f91ca56bc29" Value="Conference Record" Opacity="1" Id="33a2df1f-3a29-442f-acab-446bf81adde4" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="b44ff164-a4b6-4989-a73f-1858300b626a" Type="Text" Width="96" Id="1becf5d0-a56d-43cf-914b-1b9a65ea8b2e">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="b44ff164-a4b6-4989-a73f-1858300b626a" Value="Seed" Opacity="1" Id="8018dc48-e2e2-42f3-94c8-16e0ab99b437" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="7a5cc371-22d6-4d07-b494-d88bb5e004ac" Type="Text" Width="146" Id="b954a678-573d-4e56-9407-5f03bc27dd81">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="7a5cc371-22d6-4d07-b494-d88bb5e004ac" Value="Fantasy $ Override" Opacity="1" Id="685578b3-2114-4e0d-86c6-1ecd10b7df2a" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="feb46546-08e1-4c4e-9ced-ff8fdc89683c" Type="Text" Width="58" Id="5affc363-303e-4d51-bc18-7c64f1025d34">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="feb46546-08e1-4c4e-9ced-ff8fdc89683c" Opacity="1" Id="bbb32cb9-ee0b-409a-adcb-28ea9a344916" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                    </Grid.Columns>
+                                    <Grid.Rows>
+                                        <GridRow Height="32" Id="e39cb83a-d401-483f-8e79-a19852b25efe">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="b1ea5346-37bc-4eab-a418-3af32d37bd07" Value="Kentucky Wildcats" Opacity="1" Id="ad06f805-8437-4010-9aca-9b8fd3ec2763" />
+                                                <GridCellData ColumnId="90cdb71d-f534-4899-97ab-a99aa8cb6ca8" Value="SEC" Opacity="1" Id="96554e5c-feab-4d98-8106-37c4fff34860" />
+                                                <GridCellData ColumnId="bdfcfdc1-63ab-47f3-ab3a-6f2f26d6f7a8" Value="26-7" Opacity="1" Id="799679bc-ee8e-486e-83bd-d175f65974f8" />
+                                                <GridCellData ColumnId="b4cffa22-3d3a-45f4-8fad-ebf94da4da3c" Value="Kentucky" Opacity="1" Id="c8bf1a40-cee3-4a9f-8089-bd77bf65b9ed" />
+                                                <GridCellData ColumnId="21a676b8-aeea-402e-ac88-2f91ca56bc29" Value="12-4" Opacity="1" Id="ff73ef58-5c89-44a1-8614-0251ca9f629c" />
+                                                <GridCellData ColumnId="b44ff164-a4b6-4989-a73f-1858300b626a" Value="1" Opacity="1" Id="3220087e-ce95-4d42-abab-1e60faf58cb8" />
+                                                <GridCellData ColumnId="7a5cc371-22d6-4d07-b494-d88bb5e004ac" Value="-" Opacity="1" Id="7f229e57-d8f9-42fb-9061-8f0bc9f9089c" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="4fd87804-3af0-4324-95a8-9e148fee9177">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="b1ea5346-37bc-4eab-a418-3af32d37bd07" Value="Kansas Jayhawks" Opacity="1" Id="50ee7a56-b786-41cc-bb3f-13c64891219f" />
+                                                <GridCellData ColumnId="90cdb71d-f534-4899-97ab-a99aa8cb6ca8" Value="BIG 12" Opacity="1" Id="59a97fcb-ba1b-4e33-871f-4a668bd53bbe" />
+                                                <GridCellData ColumnId="bdfcfdc1-63ab-47f3-ab3a-6f2f26d6f7a8" Value="24-8" Opacity="1" Id="9846064a-42b9-469c-bd3a-52533d2c8637" />
+                                                <GridCellData ColumnId="b4cffa22-3d3a-45f4-8fad-ebf94da4da3c" Value="Kansas" Opacity="1" Id="0e394648-272b-4f5d-b86a-72c1beab5ecb" />
+                                                <GridCellData ColumnId="21a676b8-aeea-402e-ac88-2f91ca56bc29" Value="12-4" Opacity="1" Id="ac8c2419-3639-455f-8905-451bea3ccade" />
+                                                <GridCellData ColumnId="b44ff164-a4b6-4989-a73f-1858300b626a" Value="1" Opacity="1" Id="30f96fe1-f8b7-4386-872d-17592e442bc7" />
+                                                <GridCellData ColumnId="7a5cc371-22d6-4d07-b494-d88bb5e004ac" Value="-" Opacity="1" Id="cfd06b8c-db92-479d-ae64-404966439791" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="ec15acf7-f9d5-47eb-a54e-54d41094d8de">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="b1ea5346-37bc-4eab-a418-3af32d37bd07" Value="North Carolina Tarheels" Opacity="1" Id="3bef86ea-2f22-46c3-8cc7-7fdc5324bcdc" />
+                                                <GridCellData ColumnId="90cdb71d-f534-4899-97ab-a99aa8cb6ca8" Value="ACC" Opacity="1" Id="7c948703-cfb9-4d1e-a86b-4b4ddadd8304" />
+                                                <GridCellData ColumnId="bdfcfdc1-63ab-47f3-ab3a-6f2f26d6f7a8" Value="23-9" Opacity="1" Id="78c1a9d2-1e6a-4a8a-9104-5f799f49ac50" />
+                                                <GridCellData ColumnId="b4cffa22-3d3a-45f4-8fad-ebf94da4da3c" Value="UNC" Opacity="1" Id="fad20e7d-7768-46b9-9664-f1d7c1f45bd2" />
+                                                <GridCellData ColumnId="21a676b8-aeea-402e-ac88-2f91ca56bc29" Value="12-4" Opacity="1" Id="d51c4a19-8e0b-4964-93db-1007fd7b6fd0" />
+                                                <GridCellData ColumnId="b44ff164-a4b6-4989-a73f-1858300b626a" Value="1" Opacity="1" Id="2b8869d2-5d04-4415-923d-468e473a1ef5" />
+                                                <GridCellData ColumnId="7a5cc371-22d6-4d07-b494-d88bb5e004ac" Value="-" Opacity="1" Id="6d3b362c-0e72-4d70-854b-b672930782cc" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                    </Grid.Rows>
+                                </Grid>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-upload" Id="e19d9edd-df94-488e-9d08-6026eaf65a19" Panel.Bounds="15,271,32{5,2147483647},32{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Button Text="Add Team" FontFamily="Verdana" Id="f745e40e-c94b-4e67-8a26-94787e67becd" Panel.Bounds="927,270,80{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Upload csv" FontFamily="Verdana" Id="118f2556-a86c-4bfc-8fd5-ede0a2b6d5bb" Panel.Bounds="52,283,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Title RichText="Select Playable Game Types" FontSize="24" FontFamily="Verdana" Id="48dcb009-2406-4fd0-bc0d-d21e0df8d24b" Panel.Bounds="324,449,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Offical Tournaments" FontFamily="Verdana" Id="c5d11930-730c-4169-8940-e4d35341d240" Panel.Bounds="336,490,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Traditional" IsChecked="True" FontFamily="Verdana" Id="2675bdc6-a61a-41f7-8f3e-0fd9f05ac027" Panel.Bounds="336,504,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Fantasy" IsChecked="True" FontFamily="Verdana" Id="a42cb741-1abe-4c7f-b0aa-148bba6cc99a" Panel.Bounds="434,504,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Random Pick" IsChecked="True" FontFamily="Verdana" Id="39d8f08f-288a-4d43-87b5-b4446ebbb3db" Panel.Bounds="515,504,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox Text="$1000" WatermarkText="Prize $" FontFamily="Verdana" Id="99e331e3-f0a9-4d03-bd13-0eea0e6b5aaa" Panel.Bounds="338,533,68{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox Text="$1000" WatermarkText="Prize $" FontFamily="Verdana" Id="40188a0d-2d63-4175-863b-76c0e31c7963" Panel.Bounds="434,533,68{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox Text="$1000" WatermarkText="Prize $" FontFamily="Verdana" Id="8682a927-8710-435d-93d4-ccae7458ceb0" Panel.Bounds="515,533,68{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Groups" FontFamily="Verdana" Id="6bf7e184-5732-40f0-baf9-a1969a0119b3" Panel.Bounds="336,563,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Traditional" IsChecked="True" FontFamily="Verdana" Id="fc73c7f2-baae-48b7-9f7a-1094278afcde" Panel.Bounds="336,577,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Fantasy" IsChecked="True" FontFamily="Verdana" Id="7269ca6b-bfd3-4e43-b22d-0f6ed00c70ea" Panel.Bounds="434,577,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <CheckBox Text="Random Pick" FontFamily="Verdana" Id="859fd1df-6a63-455d-9888-e5d9017972fc" Panel.Bounds="515,577,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Year" FontFamily="Verdana" Id="03aeed1f-cbef-4075-9b52-8fb726e87744" Panel.Bounds="544,120,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox WatermarkText="2024" FontFamily="Verdana" Id="7d6a23f9-9dc3-4d5d-b275-cbfc2b355deb" Panel.Bounds="544,140,106{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Button Text="Save and Create Bracket" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="68766382-634a-4257-af81-9e5580b33b50" Panel.Bounds="556,653,177{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/SuperAdminBracketBuilder.screen" Created="01/17/2024 21:56:05" Id="22d887b3-94e0-495a-9ef5-10e985b0146c">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-trash" Tooltip="Delete Team" Id="8e4498c3-5d04-4610-9ea2-26361826c799" Panel.Bounds="952,345,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-pencil" Tooltip="Edit Team" Id="64b8b12b-dedb-4dce-afa6-0b79fbeeaafd" Panel.Bounds="978,345,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-trash" Tooltip="Delete Team" Id="28d13fb0-12ae-40d1-a467-41b96e1ea55a" Panel.Bounds="952,379,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-pencil" Tooltip="Edit Team" Id="d3c2490e-fa23-4ba8-8556-38bbfa1b9d0c" Panel.Bounds="978,379,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-trash" Tooltip="Delete Team" Id="c0387155-f0e8-4b5f-bd4d-a4a3a0c34bb3" Panel.Bounds="952,409,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Icon CatalogId="fa-pencil" Tooltip="Edit Team" Id="d8245e25-1e25-4261-be83-c34ad6aaffa9" Panel.Bounds="978,409,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Button Text="Cancel" Background="#FFE2E2E2" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="650d4a8d-cc06-4064-b627-74747dee7fda" Panel.Bounds="451,653,90{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <Label RichText="Max Entries per Player" FontFamily="Verdana" Id="c0dc314c-8900-4849-a11c-717e2d28f846" Panel.Bounds="670,120,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="eaf1fd9e-22ba-403a-98e2-64602b5b42eb">
+                            <Add.Item>
+                                <TextBox WatermarkText="3" FontFamily="Verdana" Id="5d71894f-6b76-4fb8-a0ac-3804d2408e74" Panel.Bounds="670,140,147{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

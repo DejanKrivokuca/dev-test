@@ -1,0 +1,143 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="597b7e30-d3eb-405e-b268-17b577d25eb8">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="65f2c9ca-c28b-4f30-8012-60652f09ed5b">
+            <Content.Layers>
+                <Layer Id="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="9b1d9d52-ebad-4c48-a6f9-4fde2daf604f" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="e099ac0a-d4b2-40f4-825e-67e7c41cdc35" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="fa6ac3ba-cd9f-48c2-9db6-6566b47bf894" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 20:55:40" Id="1979b043-3b90-4465-86fe-96811c1c138e">
+            <Scene.KeyFrames>
+                <KeyFrame Id="330beaf6-0520-4ed9-a7e7-bb1475a2c83d">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <Button Text="New Tournament" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="b928d158-6f3f-448f-a8d3-b5338fae72ac" Panel.Bounds="866,56,142{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/SuperAdminCreateTournament.screen" Created="01/17/2024 21:26:20" Id="cce8c7c6-c633-40f6-966f-9449403c9cfb">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <Grid FontSize="13" FontFamily="Verdana" HeaderFontSize="13" HeaderFontFamily="Verdana" Id="6fb2e022-45d2-4672-90c2-26ab13023691" Panel.Bounds="10,97,998{5,2147483647},655{5,2147483647}">
+                                    <Grid.HeaderRow>
+                                        <GridHeaderRow FontStyle="" Height="32" Id="0e07c170-2bca-426f-9424-17db01edf761" />
+                                    </Grid.HeaderRow>
+                                    <Grid.Columns>
+                                        <GridColumn ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Type="Text" Width="271" Id="fa8c67b3-f229-4945-a042-1814e9d9d8bf">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="Name" Opacity="1" Id="0506b487-2aba-442a-a97f-ae2642abd9b6" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Type="Text" Width="613" Id="8bcace82-eb24-47df-9f55-4f7bc5429713">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="Tournament Information Columns" Opacity="1" Id="5facfb52-153c-4fdb-a406-100e0b2090ab" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="2cc030da-0e1c-4bd2-aa72-e253ed871634" Type="Text" Width="110" Id="8fa512f3-3311-4e75-820f-0ea921c3e027">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="2cc030da-0e1c-4bd2-aa72-e253ed871634" Opacity="1" Id="4a7f643b-6a17-4db6-8723-c9ac06d30330" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                    </Grid.Columns>
+                                    <Grid.Rows>
+                                        <GridRow Height="32" Id="7f89f484-04ac-4efc-84b2-6a43ea9f7e84">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="Official 2024 NCAA Men's Basketball" Opacity="1" Id="eca963c3-306b-4205-9986-4139f9b4e2fb" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" tempor amet sea eos." Opacity="1" Id="32a0213b-0436-4271-b5fc-86026a9c3c22" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="f1e72df6-0212-4bf2-ab7b-782a15e7d9df" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="fd3b10c8-1308-411f-9ba7-f7751beb72b7">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="-" Opacity="1" Id="18ca430b-bf23-444b-8685-be79cbdc36fa" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" iriure laoreet eirmod consequat." Opacity="1" Id="dde6125e-1220-43f6-a262-037c54144075" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="61d1d472-f669-4429-8923-3699cbdd97ce" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="796b40c7-24f0-47c1-aa28-929547dd8c32">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="-" Opacity="1" Id="e5aad559-7b02-4d32-9c90-4bb78ffd7366" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" et lorem amet at." Opacity="1" Id="438a2ac5-e086-4175-83a6-6d550342d0b1" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="ecf85d4c-0070-4858-ae54-575b6749ad8e" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                    </Grid.Rows>
+                                </Grid>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <Icon CatalogId="fa-trash" Tooltip="Delete Tournament" Id="0a79b5be-9956-495f-a3c3-cf23e54ca7de" Panel.Bounds="903,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <Icon CatalogId="fa-pencil" Tooltip="Edit Tournament" Id="74ee7461-6e33-47b6-9989-720974364289" Panel.Bounds="935,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <Icon CatalogId="fa-eye" Tooltip="View Tournament" Id="65d55f34-3151-4a5e-98b3-f8dfa02d9abb" Panel.Bounds="968,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="ca260f79-ff2d-4f27-95e2-f3fcb832f3e5">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="2fa4bede-1e2c-44da-8559-b6bd2d2a995a" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <ScreenPartInstance TemplateReference="/Screenparts/Screenpart.screenpart" Id="462ded2f-4e7d-44cd-81fc-b1695e88e504">
+                                                    <ScreenPartInstance.Customizations>
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="27159555-3226-404b-947c-12037644213f" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9e1cac3-9418-4325-bca1-3d2a1174d393" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" />
+                                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                    </ScreenPartInstance.Customizations>
+                                                </ScreenPartInstance>
+                                            </Add.Item>
+                                        </Add>
+                                        <Remove Target="27159555-3226-404b-947c-12037644213f" />
+                                        <Remove Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                        <Remove Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Remove Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Remove Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

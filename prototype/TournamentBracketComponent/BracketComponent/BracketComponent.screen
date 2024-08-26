@@ -1,0 +1,261 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="52d1b42a-8e53-4ed9-8a65-3c1acddad82d">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="68cec454-d6c2-4402-a85d-8f1a2ad7995f">
+            <Content.Layers>
+                <Layer Id="c280a082-7aff-4eda-9de4-be58444e0187" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="5a861017-a6ca-41bd-b390-7cfa333df68c" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Id="0b573eec-5302-4438-82f8-be9be3660b54" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="518115d8-adff-4157-991c-acd9c816dd9f" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="none" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="02/06/2024 15:12:42" Id="14410da9-3353-4eb9-b130-84299ee66ad6">
+            <Scene.KeyFrames>
+                <KeyFrame Id="c241baec-418e-41b7-9c73-a6412046c393">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="ce895511-9762-41d3-8d95-4cc5fbcefe1b" Panel.Bounds="24,112,143{5,2147483647},70{5,2147483647}">
+                                    <Rectangle.Click>
+                                        <CommandSwitchTo SceneId="3fc46cc5-8bd7-455e-82ce-8cc7bc6ed7b6" Created="02/07/2024 15:51:09" Id="f0ff4522-1e1d-49f4-abe2-7c982ecf7125" />
+                                    </Rectangle.Click>
+                                </Rectangle>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="22db9a0b-46a9-4bdc-8fb5-031c5a7dd58e" Panel.Bounds="24,199,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="1bdc9507-3e48-4b64-98d3-7848eddc8084" Panel.Bounds="24,293,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="d2147743-a0aa-43b2-8768-78aa83f34c4a" Panel.Bounds="24,386,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="0925567b-e2c0-48c0-b646-0ddddc07ecac" Panel.Bounds="855,199,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="7bee1da0-90a1-49c2-8eda-95f35e7a57f7" Panel.Bounds="855,293,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="3be7333d-6f46-4789-906c-5ccf8ab81d29" Panel.Bounds="855,386,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="87dffc2e-1db7-4fb4-b170-36ad67311b17" Panel.Bounds="679,157,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="b0e8a715-015b-49dc-a44d-368e98098f69" Panel.Bounds="679,336,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="b8ff8a82-a368-439d-afea-f6dfa375fb89" Panel.Bounds="198,157,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="104887d4-b01c-4ad8-a210-868b20c3811f" Panel.Bounds="198,336,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Rectangle Thickness="0" Background="#FFE2E2E2" Id="0edb1949-c909-48b5-8662-8cfeceb5c4cb" Panel.Bounds="855,112,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="Representation of Emtpy 16 Team Tournament Bracket for Editable Mode" Id="6a43de2a-6024-4b31-b6ce-4f64120fd14a" Panel.Bounds="289,23,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Bracket Game.screenpart" Id="ffb6c1e7-145c-442e-bbc2-c4c2f4f3fa28" Panel.Bounds="349,246,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Bracket Game.screenpart" Id="62f1c9fc-cd3e-48e6-9229-a3e3b6605f84" Panel.Bounds="532,246,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Bracket Game.screenpart" Id="21f3a06b-67ba-4a42-a568-24d037c73d5f" Panel.Bounds="438,105,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="Final" FontSize="24" Id="6e980e5e-1167-46da-82ee-797468a35b5a" Panel.Bounds="485,71,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G1" Id="6bcf3557-80f6-43f6-b931-61e8c767bc14" Panel.Bounds="73,91,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G2" Id="a98cb32b-f616-4fbd-bbe8-b8820dd8ae0f" Panel.Bounds="73,183,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G3" Id="a154b4ad-b607-4914-aa9e-80d15d3c30a0" Panel.Bounds="73,280,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G4" Id="d9aba901-8e96-4af5-abc1-0dd45a6a422a" Panel.Bounds="73,371,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G5" Id="251f13f7-191d-46aa-a20e-2f53c0e3f6a8" Panel.Bounds="910,96,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G6" Id="9e315a39-88cd-401f-bf00-f23e4d123bda" Panel.Bounds="910,183,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G7" Id="ef7b0061-a279-4607-a7b1-7129aee2b8fa" Panel.Bounds="910,277,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R1G8" Id="e7262f68-49ed-4a45-bb0f-c4c9b66673cc" Panel.Bounds="910,371,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R2G1" Id="d9167342-0e9d-4916-9dfa-f97d16d635ec" Panel.Bounds="253,139,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R2G2" Id="4a5d5c1c-92a8-47c0-9dfc-3ef7741e09b0" Panel.Bounds="253,319,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R2G3" Id="6f68090b-5be8-4961-8a54-da83161976ab" Panel.Bounds="738,139,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R2G4" Id="dbb06f59-4bba-43ee-a5b5-551d73ee56b6" Panel.Bounds="738,319,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R3G1" Id="c966ab43-dfc8-4b9c-922e-6a28151c5c1d" Panel.Bounds="406,225,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R3G2" Id="5401cc6e-3c4d-4069-a032-98251fad0435" Panel.Bounds="587,225,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <Label RichText="R4G1" Id="aaf8220c-f92e-4767-ada1-cdab74f81007" Panel.Bounds="495,176,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+        <Scene Title="Tapped/Clicked Rectangle" StateGroup="14410da9-3353-4eb9-b130-84299ee66ad6" ParentScene="14410da9-3353-4eb9-b130-84299ee66ad6" Created="02/07/2024 15:51:09" Id="3fc46cc5-8bd7-455e-82ce-8cc7bc6ed7b6">
+            <Scene.KeyFrames>
+                <KeyFrame Id="530902f2-03ea-43e2-8777-77b4499192d4">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Bracket Game.screenpart" Id="8f684e38-10ec-47e5-9c01-f00b26f27244" Panel.Bounds="24,112,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="c280a082-7aff-4eda-9de4-be58444e0187">
+                            <Add.Item>
+                                <ContainerBox Id="65f9ee8f-c0be-4f31-abe2-e741709ef5ac" Panel.Bounds="362,153,300{5,2147483647},350{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="d1f3cfda-6e6a-4495-95bf-aefb38edb385">
+                                            <Container.Children>
+                                                <Label RichText="Create New Game" Id="b9559a31-2de5-452f-bca7-680859ee0546" Panel.Bounds="94,10,5*{5,2147483647},5*{5,2147483647}" />
+                                                <ComboBox Hint="Select a Team" Id="be88228d-85c8-4775-99c1-d59b9aada678" Panel.Bounds="21,61,150{5,2147483647},28{5,2147483647}">
+                                                    <ComboBox.Items>
+                                                        <Item Text="Team Name" Id="926c8058-a6c3-43ae-ba22-c1016db0c408" />
+                                                        <Item Text="Team 2 Name" Id="443150af-cc78-43bd-8844-854e2fec6bb8" />
+                                                    </ComboBox.Items>
+                                                </ComboBox>
+                                                <Label RichText="Team 1" Id="0c9578b6-2c6e-4962-afa3-67c6b0782dff" Panel.Bounds="21,38,5*{5,2147483647},5*{5,2147483647}" />
+                                                <ComboBox Hint="Select a Team" Id="361bd848-06fb-457d-9fa3-5e86501b2348" Panel.Bounds="21,131,150{5,2147483647},28{5,2147483647}">
+                                                    <ComboBox.Items>
+                                                        <Item Text="Team Name" Id="1e73f4cd-c366-4fa1-8696-662cc957d7eb" />
+                                                        <Item Text="Team 2 Name" Id="535aebc9-314f-4da7-9e0c-d8d5d08a9dab" />
+                                                    </ComboBox.Items>
+                                                </ComboBox>
+                                                <Label RichText="Team 2" Id="1b512e0d-b32c-4e90-a066-d080614a8314" Panel.Bounds="21,108,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Save" Id="307afe9a-181f-42e4-a6f5-a83897ccd245" Panel.Bounds="188,300,80{5,2147483647},35{5,2147483647}">
+                                                    <Button.Click>
+                                                        <CommandSwitchTo SceneId="9d303d01-3589-4e14-bb85-c94634591b3b" Created="02/07/2024 15:53:55" Id="d21f7bda-ba2d-4a4e-97af-aba6c0851458" />
+                                                    </Button.Click>
+                                                </Button>
+                                                <Button Text="Cancel" Id="fd6c8533-881c-4b83-9303-ae1467ab3603" Panel.Bounds="30,300,80{5,2147483647},35{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Remove Target="ce895511-9762-41d3-8d95-4cc5fbcefe1b" />
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+        <Scene Title="Tapped/Clicked Save" StateGroup="3fc46cc5-8bd7-455e-82ce-8cc7bc6ed7b6" ParentScene="3fc46cc5-8bd7-455e-82ce-8cc7bc6ed7b6" Created="02/07/2024 15:53:55" Id="9d303d01-3589-4e14-bb85-c94634591b3b">
+            <Scene.KeyFrames>
+                <KeyFrame Id="c9300cb3-1745-476f-a903-e221b8dadfee">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="8f684e38-10ec-47e5-9c01-f00b26f27244.365be87c-5640-426d-89ce-8e3104badbd5">
+                            <Add.Item>
+                                <Label RichText="Team 1" Id="3cc95441-ef93-4691-994f-8e2b70aa0f47" Panel.Bounds="14,10,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="8f684e38-10ec-47e5-9c01-f00b26f27244.365be87c-5640-426d-89ce-8e3104badbd5">
+                            <Add.Item>
+                                <Label RichText="Team 2" Id="c47dd6bb-4ed1-49e2-8698-5a1c003c9a8c" Panel.Bounds="14,45,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Remove Target="65f9ee8f-c0be-4f31-abe2-e741709ef5ac" />
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

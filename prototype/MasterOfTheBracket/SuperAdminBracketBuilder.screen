@@ -1,0 +1,98 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="36bb2b90-4ded-4b2b-8ecf-753cf8247fdd">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="ee1a5d3e-251c-47cf-af43-c0a9fad36064">
+            <Content.Layers>
+                <Layer Id="93326eb8-aa80-4520-b98d-7b1594d247a0" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="2ebc2611-ab2c-45e3-8e19-d336a5d1c99b" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="5b0442f3-a3c7-4723-9250-13fcdc22676a" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="d6bfb4cc-4266-40b6-a78c-f7095183092e" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 21:57:56" Id="c64e6ccc-ed4e-4cad-96f9-a313f54b2f2c">
+            <Scene.KeyFrames>
+                <KeyFrame Id="a6eacae8-a0aa-48b0-bcde-a51e04ee2438">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="93326eb8-aa80-4520-b98d-7b1594d247a0">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="18bb44fd-f488-40e1-b15a-11305aa19fab" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <ScreenPartInstance TemplateReference="/Screenparts/Screenpart.screenpart" Id="6dc36990-dc42-418d-9ebe-5411cb988bbd">
+                                                    <ScreenPartInstance.Customizations>
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="27159555-3226-404b-947c-12037644213f" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9e1cac3-9418-4325-bca1-3d2a1174d393" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" />
+                                                    </ScreenPartInstance.Customizations>
+                                                </ScreenPartInstance>
+                                            </Add.Item>
+                                        </Add>
+                                        <Remove Target="27159555-3226-404b-947c-12037644213f" />
+                                        <Remove Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                        <Remove Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Remove Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Remove Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="93326eb8-aa80-4520-b98d-7b1594d247a0">
+                            <Add.Item>
+                                <Image SourcePath="assets/bracket.png" Id="0c4fa1eb-9710-4e20-b2a9-6cb41186a9ff" Panel.Bounds="18,118,992{5,2147483647},606{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="93326eb8-aa80-4520-b98d-7b1594d247a0">
+                            <Add.Item>
+                                <Button Text="Save" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="f0bada11-c967-45ba-9f00-aeabe91ca334" Panel.Bounds="930,61,80{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/SuperAdminTournaments.screen" Created="01/17/2024 22:00:11" Id="e5b1b9d7-6e35-443e-aacd-e78ffd58a00a">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="93326eb8-aa80-4520-b98d-7b1594d247a0">
+                            <Add.Item>
+                                <Title RichText="2024 NCAA Men's Basketball Traditional Tournament Entry" FontSize="21" FontFamily="Verdana" Id="c6f431aa-e8c8-424a-a28c-9ee4cfa7d7ab" Panel.Bounds="14,61,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="93326eb8-aa80-4520-b98d-7b1594d247a0">
+                            <Add.Item>
+                                <ComboBox Hint="Team List" FontFamily="Verdana" Id="0580bfb9-0e6c-4cbc-87e6-46395375fcae" Panel.Bounds="30,181,124{5,2147483647},20{5,2147483647}">
+                                    <ComboBox.Items>
+                                        <Item Text="Team 1" Id="0f9b7984-70de-4715-b3b4-2b55134fbaf2" />
+                                        <Item Text="Team 2" Id="f46d3a45-dcc3-4ffa-ae0e-fa25768f3f0e" />
+                                    </ComboBox.Items>
+                                </ComboBox>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

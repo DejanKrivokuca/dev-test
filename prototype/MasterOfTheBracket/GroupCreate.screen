@@ -1,0 +1,145 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="7db4fa4a-54bf-4a8c-9f99-131b1086f73d">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="b7b02d58-7b06-4b37-bb82-bed57ab71f22">
+            <Content.Layers>
+                <Layer Id="70983001-5529-4e07-87d3-37f301b5f136" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="377f8117-5c77-4522-b58c-1bc84d99e2ac" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="042566ac-75e1-4003-9009-f1ac7ce0fc65" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="f08109c7-9266-43c4-9a92-1ccbf68573ce" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/16/2024 21:18:53" Id="82addb69-2737-41f5-b734-c19acd4545eb">
+            <Scene.KeyFrames>
+                <KeyFrame Id="ca9bdf6f-6b14-4904-b935-0fe216345aad">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Title RichText="Create a New Group" FontFamily="Verdana" Id="7f5dcd73-beea-4144-94fe-79b97b2807d7" Panel.Bounds="24,59,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <TextBox WatermarkText="Group Name (Ex. Texas Longhorns Fans)" FontFamily="Verdana" Id="280d93dc-7442-41e7-8c58-e34f16668b9e" Panel.Bounds="24,160,424{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Label RichText="Group Name*" FontFamily="Verdana" Id="14ecd441-0428-4177-b17a-09042e371d87" Panel.Bounds="24,139,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <TextBox WatermarkText="Short Name (Ex. TexasFans)" FontFamily="Verdana" Id="4954c990-adf9-4647-887e-48ed2b28fcb5" Panel.Bounds="24,215,424{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Label RichText="Short Name*" FontFamily="Verdana" Id="137da9d8-13b7-4c76-874d-febdc9ed7c5a" Panel.Bounds="24,194,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Label RichText="&lt;Run TextDecorations=&quot;None&quot; &gt;URL: &lt;/Run&gt;www.masterofthebracket.com/TexasFans" FontFamily="Verdana" FontStyle="Underline" Id="ef8dc19b-759f-4a46-bec5-6d0f1a99c2e6" Panel.Bounds="468,218,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <OptionGroup FontFamily="Verdana" Id="e6892253-9077-40e4-91d5-e4663a2292cd" Panel.Bounds="24,102,5*{5,2147483647},5*{5,2147483647}">
+                                    <OptionGroup.Items>
+                                        <Option Text="Public" Id="46d450f3-16ed-48e2-9a1a-47eac78a6f80" />
+                                        <Option Text="Private" IsSelected="True" Id="d89a7869-b294-42f1-9e11-80e5f3122b93" />
+                                    </OptionGroup.Items>
+                                </OptionGroup>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Rectangle Id="8047c9ab-c409-49ef-a7b1-55c798b2e804" Panel.Bounds="26,254,955{5,2147483647},135{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <OptionGroup FontFamily="Verdana" Id="352e625a-11e4-49cb-90f1-36032c0b5498" Panel.Bounds="94,306,5*{5,2147483647},5*{5,2147483647}">
+                                    <OptionGroup.Items>
+                                        <Option Text="Free (1-4 Members, Unlimited Tournaments)" IsSelected="True" Id="3e4522b4-5dea-4338-807e-57109301de36" />
+                                        <Option Text="2$/tournament (Unlimited Members)" Id="5b84a1f5-c7ed-41f0-b719-f6815168f5ef" />
+                                        <Option Text="5$/year (Unlimited Everything)" Id="6863f169-213e-4d08-b642-f843b5670762" />
+                                    </OptionGroup.Items>
+                                </OptionGroup>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Label RichText="&lt;Run TextDecorations=&quot;None&quot; &gt;Three Option Pricing Selection Box&lt;/Run&gt;" FontFamily="Verdana" Id="8e02b35f-2868-4072-98e8-f682fd4f3b62" Panel.Bounds="390,286,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Button Text="Cancel" Background="#FFE2E2E2" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="65a5379a-1f11-47bf-b328-8e98866f28f9" Panel.Bounds="24,407,80{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <Button Text="Create" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="32a81072-7fd2-46a8-a9a7-9b0e23614bed" Panel.Bounds="119,407,80{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/GroupDashboard.screen" Created="01/16/2024 21:55:09" Id="6dcadf4b-0b3d-453e-8940-c8a5c8719dbb">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70983001-5529-4e07-87d3-37f301b5f136">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="6a062fad-b68f-4074-bdd4-d1f90e11800b" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Icon Color="#FFFFFFFF" CatalogId="fa-user-circle" Id="3bc78f79-7e22-4cb7-a0f2-bcf6e923c444" Panel.Bounds="981,9,32{5,2147483647},32{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Link Text="Tournaments" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="6e7536c4-c6af-471a-9f7b-2f2b1dfcdeba" Panel.Bounds="168,15,5*{5,2147483647},5*{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Control.Click" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d">
+                                            <Add.Item>
+                                                <CommandNavigate Screen="/Dashboard.screen" Created="01/16/2024 23:07:48" Id="bf87ba3c-3a8d-4bf4-9c1e-2286b42aef92">
+                                                    <CommandNavigate.Transition>
+                                                        <NavigateTransition Duration="0" />
+                                                    </CommandNavigate.Transition>
+                                                </CommandNavigate>
+                                            </Add.Item>
+                                        </Add>
+                                        <Move To="437,15" Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Move To="301,15" Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Set Property="Link.Text" Value="Dashboard" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="58,15" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="513,15" Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Move To="637,15" Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

@@ -1,0 +1,619 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="content-language" content="en-us">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Master of the Bracket >> Group Dashboard Chatbox</title>
+    <link type="text/css" rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/font-awesome-6/css/all.min.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/style.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/fixing.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/responsive.css?v=1">
+    <link type="image/ico" rel="icon" href="assets/img/fabicon.png">
+
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <!-- <-----------------header section start--------------->
+        <section class="nav">
+            <header class="header">
+                <div class="container">
+                    <nav class="navbar">
+                        <a href="index.html" class="brand"><img class="img-fluid" src="assets/images/logo.png"
+                                alt=""></a>
+                        <div class="burger-phone-icon-section">
+                            <button type="button" class="burger" id="burger">
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                            </button>
+                        </div>
+                        <span class="overlay" id="overlay"></span>
+                        <div class="menu menu-section" id="menu">
+                            <ul class="menu-block">
+                                <li class="menu-item"><a class="menu-link" href="tournament.html">Tournaments </a>
+                                </li>
+                                <li class="menu-item"><a class="menu-link" href="dashboard.html">Leaderboards</a></li>
+                                <li class="menu-item"><a class="menu-link active-header-link" href="group.html">Groups</a></li>
+                                <li class="menu-item"><a class="menu-link" href="how-to-play.html">How to Play</a></li>
+                                <li class="menu-item"><a class="menu-link" href="#">About</a></li>
+                            </ul>
+                            <div class="header-get-call-section">
+                                <a class="header-login-btn" href="login.html">Login</a>
+                                <a class="header-sign-up-btn" href="sign-up.html">Sign up</a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+        </section>
+        <section class="mobile-menu">
+            <section class="dashboard-mobile-verstion-nav">
+                <div class="nav-logo-bars-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 col-6">
+                                <div class="dashboard-mobile-verstion-nav-logo">
+                                    <a href="#"><img src="assets/images/logo.png" alt=""></a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6">
+                                <div class="bar-and-login-btn">
+                                    <div class="container">
+                                        <div class="row align-items-center">
+                                            <div class="col-10">
+                                                <div class="header-login-btn">
+                                                    <a href="login.html">Login</a>
+                                                </div>
+                                            </div>
+                                            <div class="col-2">
+                                                <div class="dashboard-mobile-verstion-bars-icon">
+                                                    <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                                    <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="dashboard-mobile-verstion-nav-link-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="dashboard-mobile-verstion-nav-link">
+                                <ul>
+                                    <li><a href="tournament.html">TOURNAMENTS</a></li>
+                                    <li><a href="dashboard.html">LEADERBOARDS</a></li>
+                                    <li><a class="active-header-link" href="group.html">GROUPS</a></li>
+                                    <li><a href="how-to-play.html">HOW TO PLAY</a></li>
+                                    <li><a href="#">ABOUT</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="nav-signup-btn">
+                                <a href="sign-up.html">Sign up</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- <-----------------header section End--------------->
+        <!-- <----------------- section start--------------->
+        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section  group-dashboard-home-mobile-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="group-dashboard-home-desktop-top-title-icon-section">
+                            <div class="individual-group-section-title">
+                                <h4>The Guns <span class="group-dashboard-home-desktop-sub-text">est. 2024</span></h4>
+                            </div>
+                            <div class="group-dashboard-home-desktop-top-icon">
+                                <a href="#"><i class="fa-solid fa-rocket"></i></a>
+                                <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a>
+                                <a href="#"><i class="fa-solid fa-user"></i></a>
+                                <a class="pool-eight-icon" href="#"><i class="fa-solid fa-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="view-bracket-button-section">
+                            <a href="#">New Tournaments</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="group-dashboard-home-top-link-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="group-dashboard-home-top-link-ul">
+                                <ul>
+                                    <li><a href="group-dashboard-home.html">Home</a></li>
+                                    <li><a href="group-dashboard-stats.html">Stats</a></li>
+                                    <li><a href="group-dashboard-members.html">Members</a></li>
+                                    <li><a class="active-top-link-btn" href="group-dashboard-chatbox.html">Social</a></li>
+                                    <li><a href="group-dashboard-settings.html">Settings</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="group-dashboard-chatbox-section group-chatbox-mobile-total-section for-desktop">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="group-dashboard-chatbox-left-side-contact">
+                                <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                    <div class="group-dashboard-chatbox-left-side-contact-title">
+                                        <h5>Contacts</h5>
+                                    </div>
+                                    <div class="group-dashboard-chatbox-left-side-contact-search-btn">
+                                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    </div>
+                                </div>
+                                <div class="group-dashboard-chatbox-contact-user-name-section">
+                                    <div class="group-dashboard-chatbox-contact-user-btn">
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image1.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Victoriya Goods</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#" class="border-bottom-none">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image2.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Peter Parker</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#" class="active-chatbox-user-btn">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image3.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Lisa Wilson</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image4.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Jerry Peter</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image5.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Andrew Fillip</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image6.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Glin Sons</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="roup-dashboard-home-desktop-table-chat-section">
+                                <div class="chat-user-name-image-section">
+                                    <div class="three-dot-line">
+                                        <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </div>
+                                    <div class="chat-left-arrow-btn">
+                                        <button><i class="fa-solid fa-arrow-left-long"></i></button>
+                                    </div>
+                                    <div class="chat-user-image">
+                                        <img src="assets/images/chat-user-image.png" alt="">
+                                    </div>
+                                    <div class="chat-user-name-text">
+                                        <h5>Lisa Wilson</h5>
+                                    </div>
+                                </div>
+                                <div class="chat-text-section">
+                                    <div class="chat-text-left">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tem <br> por incididunt ut labore et dolore magna aliqua. Ut enim ad minim.</p>
+                                            <h6>13:00</h6>
+                                        </div>
+                                    </div>
+                                    <div class="chat-text-right">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tem </p>
+                                            <h6>13:03</h6>
+                                        </div>
+                                    </div>
+                                    <div class="chat-box-images-section">
+                                        <div class="chat-box-images">
+                                            <img src="assets/images/chat-box-image1.png" alt="">
+                                            <img src="assets/images/chat-box-image2.png" alt="">
+                                            <img src="assets/images/chat-box-image3.png" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="chat-text-right">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tem </p>
+                                            <h6>13:03</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-type-section">
+                                    <div class="chat-type-section-input">
+                                        <div class="chat-type-emoji-icon">
+                                            <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
+                                        </div>
+                                        <div class="chat-type-send-icon">
+                                            <a href="#"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></a>
+                                        </div>
+                                        <input type="text" placeholder="Type Here">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="group-dashboard-home-mobile-chat-section group-chatbox-mobile-total-section for-mobile">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="group-dashboard-chatbox-left-side-contact" id="total-chatbox-user-section">
+                                <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                    <div class="group-dashboard-chatbox-left-side-contact-title">
+                                        <h5>Contacts</h5>
+                                    </div>
+                                    <div class="group-dashboard-chatbox-left-side-contact-search-btn">
+                                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    </div>
+                                </div>
+                                <div class="group-dashboard-chatbox-contact-user-name-section">
+                                    <div class="group-dashboard-chatbox-contact-user-btn">
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image1.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Victoriya Goods</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#" class="border-bottom-none">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image2.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Peter Parker</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a id="chatbox-user-btn" href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image3.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Lisa Wilson</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image4.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Jerry Peter</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image5.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Andrew Fillip</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="#">
+                                            <div class="chatbox-user-total-section">
+                                                <div class="group-dashboard-chatbox-contact-user-image-user-name">
+                                                    <div class="group-dashboard-chatbox-contact-user-image">
+                                                        <img src="assets/images/chat-box-contact-image6.png" alt="">
+                                                    </div>
+                                                    <div class="group-dashboard-chatbox-contact-user-name">
+                                                        <h5>Glin Sons</h5>
+                                                        <p>Hay Man</p>
+                                                    </div>
+                                                </div>
+                                                <div class="chatbox-timing-message-number-section">
+                                                    <div class="chatbox-timing-text">
+                                                        <h6>19:50</h6>
+                                                    </div>
+                                                    <div class="chatbox-message-number-text">
+                                                        <h6>10</h6>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12" id="group-dashboard-chatbox-message-section" style="display: none;">
+                            <div class="roup-dashboard-home-desktop-table-chat-section">
+                                <div class="chat-user-name-image-section">
+                                    <div class="three-dot-line">
+                                        <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </div>
+                                    <div class="chat-left-arrow-btn">
+                                        <button id="close-chatbox-message-section"><i class="fa-solid fa-arrow-left-long"></i></button>
+                                    </div>
+                                    <div class="chat-user-image">
+                                        <img src="assets/images/chat-user-image.png" alt="">
+                                    </div>
+                                    <div class="chat-user-name-text">
+                                        <h5>Lisa Wilson</h5>
+                                    </div>
+                                </div>
+                                <div class="chat-text-section">
+                                    <div class="chat-text-left">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet, <br> consectetur adipiscing elit, <br> sedo eiusmod tem por.</p>
+                                            <h6>13:00</h6>
+                                        </div>
+                                    </div>
+                                    <div class="chat-text-right">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet, <br> consectetur adipiscing elit</p>
+                                            <h6>13:03</h6>
+                                        </div>
+                                    </div>
+                                    <div class="chat-box-images-section">
+                                        <div class="chat-box-images">
+                                            <img src="assets/images/chat-box-image1.png" alt="">
+                                            <img src="assets/images/chat-box-image2.png" alt="">
+                                            <img src="assets/images/chat-box-image3.png" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="chat-text-right">
+                                        <div class="chat-text">
+                                            <p>Lorem ipsum dolor sit amet,</p>
+                                            <h6>13:03</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-type-section">
+                                    <div class="chat-type-section-input">
+                                        <div class="chat-type-emoji-icon">
+                                            <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
+                                        </div>
+                                        <div class="chat-type-send-icon">
+                                            <a href="#"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></a>
+                                        </div>
+                                        <input type="text" placeholder="Type Here">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <----------------- section End--------------->
+        <!-- <-----------------footer section start--------------->
+        <section class="footer for-desktop">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 col-md-12">
+                        <div class="footer-copy-right-text">
+                            <p>© 2024 Master of the Bracket. All rights reserved.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="tournament.html">Tournaments</a></li>
+                                <span>|</span>
+                                <li><a href="dashboard.html">Leaderboards</a></li>
+                                <span>|</span>
+                                <li><a class="active-footer-link" href="group.html">Groups</a></li>
+                                <span>|</span>
+                                <li><a href="how-to-play.html">How to Play</a></li>
+                                <span>|</span>
+                                <li><a href="#">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-1 col-md-12">
+                        <div class="footer-social-media-link">
+                            <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="footer for-mobile">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="tournament.html">Tournaments</a></li>
+                                <span>|</span>
+                                <li><a href="dashboard.html">Leaderboards</a></li>
+                                <span>|</span>
+                                <li><a class="active-footer-link" href="group.html">Groups</a></li>
+                                <span>|</span>
+                                <li><a href="how-to-play.html">How to Play</a></li>
+                                <span>|</span>
+                                <li><a href="#">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="footer-copyright-social-media-section">
+                            <div class="footer-copy-right-text">
+                                <p>© 2024 Master of the Bracket. All rights reserved.</p>
+                            </div>
+                            <div class="footer-social-media-link">
+                                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- <-----------------footer section End--------------->
+    </div>
+    <script type="text/javascript" src="assets/js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="assets/js/wow.min.js"></script>
+    <script type="text/javascript" src="assets/js/custom.js?v=1"></script>
+</body>
+
+</html>

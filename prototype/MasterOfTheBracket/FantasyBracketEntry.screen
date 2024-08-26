@@ -1,0 +1,252 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="8e1da66a-1861-4e31-8fbb-b656b11b2bcd">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="6b19c9cc-31e3-4676-a4db-445c938b8c0a">
+            <Content.Layers>
+                <Layer Id="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="38162f9b-2ccd-479a-bef4-8385ed9d7545" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="9d07e971-426c-4017-9ff3-5d78069f8e00" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="f3d06a05-59db-43a8-8ef0-a8b22d7b6f4b" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 15:05:37" Id="aa3eadde-fe91-41f1-a6e9-2ccc889274c9">
+            <Scene.KeyFrames>
+                <KeyFrame Id="0abf6ed4-f37b-4608-93fb-4fd8c7879849">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="f2197600-1e5d-4554-895c-740488dac170" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Icon Color="#FFFFFFFF" CatalogId="fa-user-circle" Id="cc5da056-9863-4535-91db-cfe04f4a35f8" Panel.Bounds="981,9,32{5,2147483647},32{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Link Text="Tournaments" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="291da3bb-34e5-4833-850e-63fa8217b948" Panel.Bounds="168,15,5*{5,2147483647},5*{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Control.Click" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d">
+                                            <Add.Item>
+                                                <CommandNavigate Screen="/Dashboard.screen" Created="01/17/2024 15:52:42" Id="c66ef1d4-80af-4c74-92bc-12da42679921">
+                                                    <CommandNavigate.Transition>
+                                                        <NavigateTransition Duration="0" />
+                                                    </CommandNavigate.Transition>
+                                                </CommandNavigate>
+                                            </Add.Item>
+                                        </Add>
+                                        <Move To="437,15" Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Move To="301,15" Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Set Property="Link.Text" Value="Dashboard" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="58,15" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="513,15" Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Move To="637,15" Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Button Text="Submit" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="0af2112c-a542-4c5a-ae2d-bcf7d5bd90a7" Panel.Bounds="930,61,80{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/OfficialTournamentDashboard.screen" Created="01/17/2024 19:52:50" Id="7b1c0ac6-dea5-4941-91e2-f77fc06393d4">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Button Text="Pick For Me" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="1a95cfda-8f73-43d7-b2e0-80d0d739ed0c" Panel.Bounds="14,92,94{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Button Text="Link Existing Entry" Background="#FFE2E2E2" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="78c498c6-f45f-4f42-90aa-f1c965084d6a" Panel.Bounds="114,92,150{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Button Text="Copy Existing Entry" Background="#FFE2E2E2" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="caa97ae5-2cad-4ede-9e39-a33df299feba" Panel.Bounds="270,92,150{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Title RichText="2024 NCAA Men's Basketball Fantasy Tournament Entry" FontSize="21" FontFamily="Verdana" Id="ff686270-a16b-4bb2-aaad-fac313c32a2c" Panel.Bounds="14,61,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <TextBox WatermarkText="Bracket #1" FontFamily="Verdana" Id="d70da098-d616-4fa6-b7fb-b9506703f4d5" Panel.Bounds="797,74,120{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Label RichText="Name" FontFamily="Verdana" Id="fa0b3422-4d64-4a91-9ce5-91b517aedf3f" Panel.Bounds="797,58,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Title RichText="Draft Your Teams" FontSize="18" FontFamily="Verdana" Id="0374e914-836e-4eca-a464-b9d81d2d4bad" Panel.Bounds="14,138,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Rectangle Id="91c2a7ea-80b8-422c-8e83-9f95f4aa7410" Panel.Bounds="732,171,274{5,2147483647},568{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Rectangle Id="cc6736f9-717f-4e07-9954-71647b3cc3db" Panel.Bounds="732,125,274{5,2147483647},45{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Title RichText="$775 / $1000" Align="Center" FontFamily="Verdana" Id="595bc9fe-c580-4ebd-b52f-2e14c09464c6" Panel.Bounds="732,125,275{5,2147483647},42*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <ContainerBox Color="#FFFFFFFF" Id="241c3d24-e4c2-4540-a3fb-f7a20716cbe9" Panel.Bounds="18,171,692{5,2147483647},568{5,2147483647}" Viewbox.HorizontalOffset="4" Viewbox.ContentWidth="694" Viewbox.ContentHeight="928">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="ce23a0c8-cf0d-48aa-8bb9-3df96cfcb2a9">
+                                            <Container.Children>
+                                                <Group GroupName="Group" Id="cb9e6e1b-bb45-4fba-ab51-efb965e0ed9d" Panel.Bounds="7,3,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="6fb4753a-3e4d-43ce-8518-fd1632e34101" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="896ce1a8-bab3-4e74-b14f-22e69593782a" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Kentucky" FontFamily="Verdana" Id="0cda38a5-0a39-4319-aeae-41918a6a6a4e" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-check-circle" Id="99652296-a9b1-4774-8994-d589a148d8c2" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="0d637479-a19f-4b87-9050-ed9686b96e03" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="1" Align="Center" FontFamily="Verdana" Id="6ae0a2d8-a49b-4c5d-8b40-e07823bc9013" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="7df4f9f2-9c3f-4358-87f4-f3f4e02a877a" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$750" FontFamily="Verdana" Id="d3b05394-79be-494f-9971-17894ce8ba16" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="97b10c4c-e3dd-4c7c-bc5e-3b726f1ec133" Panel.Bounds="7,346,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="dcce3c92-ac29-4927-bf5e-120a383e41ea" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="2a962a16-9805-409f-8ff8-a7a60faa63b5" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Morehead State" FontSize="21" FontFamily="Verdana" Id="c69e82a7-7cad-4100-b0ee-8b9c2c005374" Panel.Bounds="126,14,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-check-circle" Id="822efdb7-6eba-4bbb-9850-f35f9aee2c85" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="6c7222af-b879-4ac3-a849-9956116417c0" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="16" Align="Center" FontFamily="Verdana" Id="fada68d3-5cf9-4515-a586-2285f2689c46" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="b4d96803-bf21-4f71-8fb2-d98952cd9395" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$25" FontFamily="Verdana" Id="70e4811d-9f97-4c24-99a8-8a74f6e413fe" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="b0cf0b9f-44a1-4221-b4b7-e45b1bc5df4a" Panel.Bounds="7,289,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="77966140-9991-41a0-b780-39fd8542c2da" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="2aafa75f-140f-4f4d-b9e5-d60140952e92" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="UNC" FontFamily="Verdana" Id="9ae7d330-8baa-4183-bfd8-27c07f9bc3fb" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="la-plus-circle" Id="65353707-a41a-4fe6-942e-ffee8ada9b86" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="659bc913-253d-49d8-bd5f-7259d9f60f73" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="3" Align="Center" FontFamily="Verdana" Id="81b4b6ac-2e65-4fb0-bba4-8c00982ffec7" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="bbc058d3-0058-4eba-82b1-3a472b1d08bd" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$650" FontFamily="Verdana" Id="43cc503f-8bc1-4d87-a3d0-aa8c87164a74" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="cb689c86-36e6-4512-806a-d3e9c74d4531" Panel.Bounds="7,232,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="88d7a7d1-675a-4af9-8782-e9e88066f0a1" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="0f7a9cfb-b517-4839-9c42-d3d11e86d974" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Virginia" FontFamily="Verdana" Id="c769cf59-f3cc-4f3b-96be-5c3d66b75010" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="la-plus-circle" Id="f7f37f53-7e6c-4215-859a-48a051709c87" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="f48fbcae-02ce-4b8e-8089-a2b98bab8d11" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="2" Align="Center" FontFamily="Verdana" Id="99c2213b-f2eb-4e05-9fe4-899065996059" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="e4a372a4-17de-41a8-878a-6ae4651b78b7" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$700" FontFamily="Verdana" Id="c8b93b9a-bc32-4496-97e2-aabd8861ab0e" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="2969b252-fcf2-4273-b345-f6f6531920d1" Panel.Bounds="7,175,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="dcd26795-8645-45a4-85aa-a766ea89c0dc" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="457bfd09-1df5-4eb2-90e5-b2da6c982a3a" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Gonzaga" FontFamily="Verdana" Id="e454bccc-bcf5-4d1d-b99a-23015f3b3b4c" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="la-plus-circle" Id="b9edfe9c-8597-49dc-ba84-7832bb8cf6bc" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="7fcccb13-9072-4d3e-877e-a44fa16f7cbe" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="1" Align="Center" FontFamily="Verdana" Id="fc2bb583-85bd-4bb0-b712-924c6bbeb97c" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="66cfafdd-41b2-48e6-8a0a-6a1741a7f7ec" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$750" FontFamily="Verdana" Id="41aa88bf-28ad-4f5f-ac12-5a183952bd16" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="df77825d-4491-4f63-ac8d-5410375a9dc0" Panel.Bounds="7,118,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="b00dcb85-cbb9-441d-9059-3ea540c0c40d" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="3f723668-b077-43ee-9f90-6a8f2bc88be6" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Kansas" FontFamily="Verdana" Id="4b3402ef-0414-4d1b-b816-b9b5a540fb47" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="la-plus-circle" Id="76776e18-3b45-4ff0-b3ac-7fb61a4e1e9f" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="ebbd65e2-e50e-4e7b-96e1-dcd2bb22f301" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="1" Align="Center" FontFamily="Verdana" Id="4ed74b47-9bab-43ec-bca2-05af252c358a" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="86b5d6ed-8186-4fff-93af-51f2a65c312a" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$750" FontFamily="Verdana" Id="dab2a8c1-3eaf-4460-bd51-b40db78951a9" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="f13cefae-5bc1-4082-bcff-69ea07f6eb0c" Panel.Bounds="7,61,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="9f771603-8f64-424e-8b67-9d08200fdacb" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="ea6363a5-0a5d-4848-b94d-8f628ca23cec" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Duke" FontFamily="Verdana" Id="9bd48f3f-4432-42a2-834f-133fcb240bb4" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="la-plus-circle" Id="3ae13796-bce6-4aa7-bb8c-155f9126c9eb" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="dfb073e5-0777-4540-9fb4-daa654316b74" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="1" Align="Center" FontFamily="Verdana" Id="66854ed8-6779-4717-93dd-02aefce8fdac" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="97f5192a-3ddc-4b99-8bfa-3ae8489e9d67" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$750" FontFamily="Verdana" Id="1a69b864-5fac-4db7-9345-6eb9c202785b" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                                <Group GroupName="Group" Id="198f5651-aa77-4e8d-b907-f573b7b97cbb" Panel.Bounds="7,3,0*,0*">
+                                                    <Group.Children>
+                                                        <Rectangle Id="3f9b6ca7-0b06-42f6-8058-60cbd2b544ff" Panel.Bounds="0,0,685{5,2147483647},55{5,2147483647}" />
+                                                        <Image SourcePath="assets/uk.png" Id="be2f0e6b-b1bc-42c9-a352-4b56c17f5846" Panel.Bounds="4,2,65{5,2147483647},50{5,2147483647}" />
+                                                        <Title RichText="Kentucky" FontFamily="Verdana" Id="16f596e9-c422-4ecd-be58-771139565a99" Panel.Bounds="126,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-check-circle" Id="fdb3a92e-1c01-41b6-bac9-b5acd6f15c3d" Panel.Bounds="641,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Label RichText="Overall 23-7&#xD;&#xA;SEC 9-6" FontFamily="Verdana" Id="02d5049a-5772-45a6-ae14-93f849aa2407" Panel.Bounds="295,11,5*{5,2147483647},5*{5,2147483647}" />
+                                                        <Title RichText="1" Align="Center" FontFamily="Verdana" Id="5863b488-c040-4e9c-b325-b46307cc13f0" Panel.Bounds="77,6,50{5,2147483647},42*{5,2147483647}" />
+                                                        <Icon CatalogId="fa-money" Id="7c7d7bf8-5ca5-4b30-8b83-b28327ac061d" Panel.Bounds="475,11,32{5,2147483647},32{5,2147483647}" />
+                                                        <Title RichText="$750" FontFamily="Verdana" Id="8b93e9b4-876e-47ae-9b6c-8cc78ccbc44d" Panel.Bounds="509,6,5*{5,2147483647},5*{5,2147483647}" />
+                                                    </Group.Children>
+                                                </Group>
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Title RichText="1 Kentucky x $750" FontSize="21" FontFamily="Verdana" Id="6d97a07e-6ffc-489f-9ce3-60ecc1eedf81" Panel.Bounds="739,186,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Title RichText="16 Morehead x $25" FontSize="21" FontFamily="Verdana" Id="48c55569-ac6a-4152-84df-a22befc90aa1" Panel.Bounds="739,214,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="a9e4c2a3-de7a-4c3e-b4d6-4c8ff4b18a98">
+                            <Add.Item>
+                                <Icon CatalogId="fa-info-circle" Tooltip="Hover for information" Id="981b2a5f-c804-48f1-a2e8-6eab9e39bc77" Panel.Bounds="675,135,32{5,2147483647},32{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

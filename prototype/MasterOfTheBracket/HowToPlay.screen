@@ -1,0 +1,85 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="1bb637a3-05d6-461c-a767-54c4d84973f8">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="3858ed57-a685-4380-a7f6-aca3cdd74f56">
+            <Content.Layers>
+                <Layer Id="b6434df7-77ff-4d60-9d8d-2f21fe436f46" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="30ac8797-74f0-4538-9e30-06b72eac5b36" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="d48fb115-3f92-4bf2-9b72-0a1c417b4bbc" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="edc06da9-1c5a-49bf-8ae3-59a372caaabd" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/15/2024 23:10:34" Id="bd84b620-d98a-43dd-bbf5-7e06a42d05c5">
+            <Scene.KeyFrames>
+                <KeyFrame Id="b2f1045a-ef12-4cdf-8545-e140985e4a66">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="e0921011-de87-46f2-abd5-fc3afa0d19cf" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Title RichText="Traditonal Bracket Game" FontSize="24" FontFamily="Verdana" Id="b6be8b7e-acb9-45d0-9e57-e02cce9e8163" Panel.Bounds="28,77,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Image Id="96cc58c1-746c-4162-9e4d-79f1b7ae142f" Panel.Bounds="726,92,206{5,2147483647},200{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Label RichText="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sodales vulputate commodo. Nam imperdiet nisi sed lacinia vestibulum. Suspendisse dignissim imperdiet est in hendrerit. Nam imperdiet velit vitae faucibus luctus. Integer in odio a libero tempor imperdiet. Morbi finibus, tortor vitae elementum placerat, leo elit ultrices libero, sit amet interdum leo mauris vel leo. Nullam convallis quam libero, quis porttitor ipsum ullamcorper dignissim. Pellentesque ac felis vel mauris sagittis feugiat. Nunc placerat diam vitae dolor accumsan, a consectetur nibh rhoncus. Aenean ac lacinia enim." FontFamily="Verdana" Id="d10456f9-1142-4bea-9df5-0c10f3bd7507" Panel.Bounds="31,125,670{5,2147483647},16*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Title RichText="Fantasy Bracket Game" FontSize="24" FontFamily="Verdana" Id="0d6dfa60-c3b6-4b2e-a8b6-a82a8292863b" Panel.Bounds="28,312,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Image Id="18a05892-abaa-4ec5-942f-2a2dbd2e3aa2" Panel.Bounds="726,327,206{5,2147483647},200{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Label RichText="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sodales vulputate commodo. Nam imperdiet nisi sed lacinia vestibulum. Suspendisse dignissim imperdiet est in hendrerit. Nam imperdiet velit vitae faucibus luctus. Integer in odio a libero tempor imperdiet. Morbi finibus, tortor vitae elementum placerat, leo elit ultrices libero, sit amet interdum leo mauris vel leo. Nullam convallis quam libero, quis porttitor ipsum ullamcorper dignissim. Pellentesque ac felis vel mauris sagittis feugiat. Nunc placerat diam vitae dolor accumsan, a consectetur nibh rhoncus. Aenean ac lacinia enim." FontFamily="Verdana" Id="6386601d-51d6-4197-98cd-eef082072d3b" Panel.Bounds="31,360,670{5,2147483647},16*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Title RichText="Random Pick Bracket Game" FontSize="24" FontFamily="Verdana" Id="3e0d2caf-87ff-47eb-a11d-4d8e8595f290" Panel.Bounds="28,535,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Image Id="a980fbe2-29ad-4fb5-8ee9-4dc31d42d824" Panel.Bounds="726,550,206{5,2147483647},200{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b6434df7-77ff-4d60-9d8d-2f21fe436f46">
+                            <Add.Item>
+                                <Label RichText="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sodales vulputate commodo. Nam imperdiet nisi sed lacinia vestibulum. Suspendisse dignissim imperdiet est in hendrerit. Nam imperdiet velit vitae faucibus luctus. Integer in odio a libero tempor imperdiet. Morbi finibus, tortor vitae elementum placerat, leo elit ultrices libero, sit amet interdum leo mauris vel leo. Nullam convallis quam libero, quis porttitor ipsum ullamcorper dignissim. Pellentesque ac felis vel mauris sagittis feugiat. Nunc placerat diam vitae dolor accumsan, a consectetur nibh rhoncus. Aenean ac lacinia enim." FontFamily="Verdana" Id="0f85b0c8-7635-49be-950a-ae13c3a139d2" Panel.Bounds="31,583,670{5,2147483647},16*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

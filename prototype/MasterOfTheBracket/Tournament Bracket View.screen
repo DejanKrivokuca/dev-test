@@ -1,0 +1,55 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="a51a7179-c7f8-4a7b-bae2-24d1b99c6041">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="4e6cb6fd-7110-4b49-80f4-c8ef1b60d419">
+            <Content.Layers>
+                <Layer Id="312b79ce-aacc-4091-9a1c-62c3c3009696" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="34e2eb9a-204d-4b9a-8d68-575d96049c6c" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="a1f0d734-fdee-4833-97ee-75511093f09f" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="62c9830f-1cb0-43d0-a88d-88c5a1dccfe6" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="03/21/2024 13:58:54" Id="7ebd51e4-072c-4b4d-8d1a-0c92cf9073ae">
+            <Scene.KeyFrames>
+                <KeyFrame Id="9bcaff78-cb2c-44ba-8c4f-5b12522c7e65">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="312b79ce-aacc-4091-9a1c-62c3c3009696">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="27bd3a10-eea8-455e-945e-ddd068726106" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="312b79ce-aacc-4091-9a1c-62c3c3009696">
+                            <Add.Item>
+                                <Image SourcePath="assets/bracket.png" Id="0c915d5a-8ceb-499a-b6c3-1aa234a6652f" Panel.Bounds="18,118,992{5,2147483647},606{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="312b79ce-aacc-4091-9a1c-62c3c3009696">
+                            <Add.Item>
+                                <Button Text="View Leaderboard" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="d1e782db-0ab4-44c4-8e8f-9615bc39ebee" Panel.Bounds="883,61,127{5,2147483647},35{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="312b79ce-aacc-4091-9a1c-62c3c3009696">
+                            <Add.Item>
+                                <Title RichText="2024 NCAA Men's Basketball Traditional Tournament Entry" FontSize="21" FontFamily="Verdana" Id="0802fe4c-0466-44d9-afc4-cd241faacbae" Panel.Bounds="14,61,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

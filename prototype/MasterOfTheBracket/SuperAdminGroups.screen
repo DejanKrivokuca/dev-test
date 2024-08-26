@@ -1,0 +1,130 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="f8108e09-2b8d-4a78-a3bd-1f39735b028a">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="f5f5b34f-1d17-4901-bc3c-7bb9e820eed8">
+            <Content.Layers>
+                <Layer Id="8c69eef8-3e10-4776-8fb6-047b053d0940" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="732b83b6-85a2-4b4d-963e-f785027307bc" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="ba15b7f2-ab01-495d-9d3e-1dd85184b60c" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="2f79b31d-a7f7-4d96-88fa-5e4a87037c23" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 20:54:14" Id="5c46c214-307c-4e49-82fd-6c4a2eb719de">
+            <Scene.KeyFrames>
+                <KeyFrame Id="cd976533-b3cd-4137-b43a-2f03a6e9bc11">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="8c69eef8-3e10-4776-8fb6-047b053d0940">
+                            <Add.Item>
+                                <Grid FontSize="13" FontFamily="Verdana" HeaderFontSize="13" HeaderFontFamily="Verdana" Id="a2d04803-b07b-4c96-be08-04abc1e1d7ba" Panel.Bounds="10,97,998{5,2147483647},655{5,2147483647}">
+                                    <Grid.HeaderRow>
+                                        <GridHeaderRow FontStyle="" Height="32" Id="6bf42227-461a-44cb-a538-eb7f388173a4" />
+                                    </Grid.HeaderRow>
+                                    <Grid.Columns>
+                                        <GridColumn ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Type="Text" Width="166" Id="f15d62fe-5ae3-42de-838f-69b155f1c86d">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="Name" Opacity="1" Id="2220ae16-9fcc-4ad1-a5ed-9d7de34bfeaf" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Type="Text" Width="719" Id="3e1fe128-d409-4700-8316-99bc3b0ef050">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="Group Information Columns" Opacity="1" Id="824658cd-17e1-4077-999a-116721f5447f" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="2cc030da-0e1c-4bd2-aa72-e253ed871634" Type="Text" Width="110" Id="bba24b68-b0bc-452f-b06f-0bf314b6d256">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="2cc030da-0e1c-4bd2-aa72-e253ed871634" Opacity="1" Id="f628393e-214b-40e0-ab65-fbf246118ca0" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                    </Grid.Columns>
+                                    <Grid.Rows>
+                                        <GridRow Height="32" Id="286c8aad-1baa-4615-b078-c57a0aa6c104">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="-" Opacity="1" Id="ca500fa9-de11-4c1c-bbe1-820afda5c16a" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" tempor amet sea eos." Opacity="1" Id="42a7d314-171e-41c9-81d9-9c9f3c874f3f" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="fa66f293-bf13-456f-b084-e3863caec464" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="c21198eb-aa35-4ad9-82da-d67e86efced7">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="-" Opacity="1" Id="c3e81e98-93f3-446f-b4b4-b31a45f44c83" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" iriure laoreet eirmod consequat." Opacity="1" Id="d9359887-87d9-43f6-9b83-4fa9e96847ef" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="2a988145-f3ae-45e2-944b-d8e1aee9d149" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="fbb59efb-b3c0-4c81-8abd-8b8b0af04f1b">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="e94d0476-3a35-4f8e-ad1b-745f57417811" Value="-" Opacity="1" Id="e528dee9-e18f-45fb-8094-00bd3e05f86d" />
+                                                <GridCellData ColumnId="9094f285-aa03-4f55-8e77-75be745ba31d" Value=" et lorem amet at." Opacity="1" Id="b6d28863-6549-40e3-86d6-8b578ed6fdc7" />
+                                                <GridCellData ColumnId="68f86d8e-3f29-4cc3-8563-834cd905354b" Value="-" Opacity="1" Id="e8e5146a-061f-4465-a7d0-fa637d2c10e7" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                    </Grid.Rows>
+                                </Grid>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="8c69eef8-3e10-4776-8fb6-047b053d0940">
+                            <Add.Item>
+                                <Icon CatalogId="fa-trash" Tooltip="Delete Group" Id="8513acef-83d8-47b4-bfd8-3a34da3ba148" Panel.Bounds="903,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="8c69eef8-3e10-4776-8fb6-047b053d0940">
+                            <Add.Item>
+                                <Icon CatalogId="fa-pencil" Tooltip="Edit Group" Id="6d432da7-5534-48ac-bb70-87b361650ac3" Panel.Bounds="935,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="8c69eef8-3e10-4776-8fb6-047b053d0940">
+                            <Add.Item>
+                                <Icon CatalogId="fa-eye" Tooltip="View Group" Id="ecceb7e8-41aa-455e-a10f-8ce5ca203b10" Panel.Bounds="968,133,25{5,2147483647},25{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="8c69eef8-3e10-4776-8fb6-047b053d0940">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="f076b854-8769-4821-9308-ed2c6fbe5dc6" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <ScreenPartInstance TemplateReference="/Screenparts/Screenpart.screenpart" Id="9f50667e-188e-460f-8e1c-3d6d4da9c9e7">
+                                                    <ScreenPartInstance.Customizations>
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="27159555-3226-404b-947c-12037644213f" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9e1cac3-9418-4325-bca1-3d2a1174d393" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" />
+                                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                    </ScreenPartInstance.Customizations>
+                                                </ScreenPartInstance>
+                                            </Add.Item>
+                                        </Add>
+                                        <Remove Target="27159555-3226-404b-947c-12037644213f" />
+                                        <Remove Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                        <Remove Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Remove Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Remove Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

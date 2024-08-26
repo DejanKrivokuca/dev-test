@@ -1,0 +1,226 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="content-language" content="en-us">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Master of the Bracket >> login</title>
+    <link type="text/css" rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/font-awesome-6/css/all.min.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/style.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/fixing.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/responsive.css?v=1">
+    <link type="image/ico" rel="icon" href="assets/img/fabicon.png">
+
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- <-----------------header section start--------------->
+        <section class="nav">
+            <header class="header">
+                <div class="container">
+                    <nav class="navbar">
+                        <a href="index.html" class="brand"><img class="img-fluid" src="assets/images/logo.png"
+                                alt=""></a>
+                        <div class="burger-phone-icon-section">
+                            <button type="button" class="burger" id="burger">
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                            </button>
+                        </div>
+                        <span class="overlay" id="overlay"></span>
+                        <div class="menu menu-section" id="menu">
+                            <ul class="menu-block">
+                                <li class="menu-item"><a class="menu-link" href="tournament.html">Tournaments </a>
+                                </li>
+                                <li class="menu-item"><a class="menu-link" href="dashboard.html">Leaderboards</a></li>
+                                <li class="menu-item"><a class="menu-link" href="group.html">Groups</a></li>
+                                <li class="menu-item"><a class="menu-link" href="how-to-play.html">How to Play</a></li>
+                                <li class="menu-item"><a class="menu-link" href="#">About</a></li>
+                            </ul>
+                            <div class="header-get-call-section">
+                                <a class="header-login-btn" href="login.html">Login</a>
+                                <a class="header-sign-up-btn" href="sign-up.html">Sign up</a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+        </section>
+        <section class="mobile-menu">
+            <section class="dashboard-mobile-verstion-nav">
+                <div class="nav-logo-bars-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 col-6">
+                                <div class="dashboard-mobile-verstion-nav-logo">
+                                    <a href="#"><img src="assets/images/logo.png" alt=""></a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6">
+                                <div class="bar-and-login-btn">
+                                    <div class="container">
+                                        <div class="row align-items-center">
+                                            <div class="col-10">
+                                                <div class="header-login-btn">
+                                                    <a href="login.html">Login</a>
+                                                </div>
+                                            </div>
+                                            <div class="col-2">
+                                                <div class="dashboard-mobile-verstion-bars-icon">
+                                                    <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                                    <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="dashboard-mobile-verstion-nav-link-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="dashboard-mobile-verstion-nav-link">
+                                <ul>
+                                    <li><a href="tournament.html">TOURNAMENTS</a></li>
+                                    <li><a href="dashboard.html">LEADERBOARDS</a></li>
+                                    <li><a href="group.html">GROUPS</a></li>
+                                    <li><a href="how-to-play.html">HOW TO PLAY</a></li>
+                                    <li><a href="#">ABOUT</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="nav-signup-btn">
+                                <a href="sign-up.html">Sign up</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- <-----------------header section End--------------->
+        <!-- <----------------- section start--------------->
+        <section class="login-desktop-section">
+            <div class="container">
+                <div class="row justify-content-lg-center">
+                    <div class="col-md-12">
+                        <div class="row justify-content-md-center">
+                            <div class="col-xl-5 col-lg-8 col-md-9 col-md-9 col-12">
+                                <div class="login-card">
+                                    <div class="login-card-title">
+                                        <h5>Login</h5>
+                                    </div>
+                                    <form class="login-form" onsubmit="window.location.href='official-tournament-dashboard.html'; return false;">
+                                        <div class="login-form-input">
+                                            <input type="text" placeholder="Email Address">
+                                        </div>
+                                        <div class="login-form-input">
+                                            <div class="password-show-hide-eye-icon">
+                                                <span toggle="#password-field" class="fa fa-fw fa-eye field-icon toggle-password"></span>
+                                            </div>
+                                            <input id="password-field" type="password" name="password" placeholder="Password">
+                                        </div>
+                                        <div class="forgot-password-checkbox">
+                                            <input type="checkbox" id="Modern-look">
+                                            <label for="Modern-look">Forgot Password?</label>
+                                        </div>
+                                        <div class="login-btn">
+
+                                            <input type="submit" value="Login">
+                                        </div>
+                                        <div class="sign-up-now-text-btn">
+                                            <p>Don’t have an account? <a class="sign-up-text-button" href="sign-up.html">Sign up Now</a></p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <----------------- section End--------------->
+        <!-- <-----------------footer section start--------------->
+        <section class="footer for-desktop">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 col-md-12">
+                        <div class="footer-copy-right-text">
+                            <p>© 2024 Master of the Bracket. All rights reserved.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="tournament.html">Tournaments</a></li>
+                                <span>|</span>
+                                <li><a href="dashboard.html">Leaderboards</a></li>
+                                <span>|</span>
+                                <li><a href="group.html">Groups</a></li>
+                                <span>|</span>
+                                <li><a href="how-to-play.html">How to Play</a></li>
+                                <span>|</span>
+                                <li><a href="#">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-1 col-md-12">
+                        <div class="footer-social-media-link">
+                            <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="footer for-mobile">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12">
+                        <div class="footer-link">
+                            <ul>
+                                <li><a href="tournament.html">Tournaments</a></li>
+                                <span>|</span>
+                                <li><a href="dashboard.html">Leaderboards</a></li>
+                                <span>|</span>
+                                <li><a href="group.html">Groups</a></li>
+                                <span>|</span>
+                                <li><a href="how-to-play.html">How to Play</a></li>
+                                <span>|</span>
+                                <li><a href="#">About</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="footer-copyright-social-media-section">
+                            <div class="footer-copy-right-text">
+                                <p>© 2024 Master of the Bracket. All rights reserved.</p>
+                            </div>
+                            <div class="footer-social-media-link">
+                                <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- <-----------------footer section End--------------->
+    </div>
+    <script type="text/javascript" src="assets/js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="assets/js/wow.min.js"></script>
+    <script type="text/javascript" src="assets/js/custom.js?v=1"></script>
+</body>
+
+</html>

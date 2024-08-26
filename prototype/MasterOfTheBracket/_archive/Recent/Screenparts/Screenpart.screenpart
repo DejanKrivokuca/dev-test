@@ -1,0 +1,37 @@
+﻿<?Infragistics.Models format="xaml" version="4" appVersion="12.0.2000.16"?>
+<ScreenPart xmlns="http://prototypes.infragistics.com/"
+                                                                                         xmlns:d="http://prototypes.infragistics.com/views/design"
+                                                                                         Id="64727e85-1f82-4a73-9733-e6ed9c20be55" d:Design.ShowGuides="False">
+    <ScreenPart.Content>
+        <BorderedContent Width="1024" Height="50" Background="#00FFFFFF" Id="29f66e04-f2dd-4d49-b9ab-3a74f4ed0e62">
+            <BorderedContent.Layers>
+                <Layer Id="420cf554-35e4-4cfb-b687-0897a4a63762" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="805bc065-58ea-4c66-bcfa-917293711f1f" Panel.Layout="Stretch" />
+            </BorderedContent.Layers>
+            <BorderedContent.Viewbox>
+                <Viewbox Id="0de2b5a0-5b10-4ddb-b033-34f805b1e29c" />
+            </BorderedContent.Viewbox>
+            <BorderedContent.GuidesInfo>
+                <GuidesInfo Id="c12c038f-2251-47f2-8371-6f34389e42a4" />
+            </BorderedContent.GuidesInfo>
+        </BorderedContent>
+    </ScreenPart.Content>
+    <ScreenPart.Device>
+        <DeviceInfo Id="none" Orientation="None" />
+    </ScreenPart.Device>
+    <ScreenPart.Scenes>
+        <Scene Title="Start" Created="01/15/2024 20:22:34" Id="4e7a5556-8044-4216-9e8b-eb9549c7f7c3">
+            <Scene.KeyFrames>
+                <KeyFrame Id="aaf65b95-5178-4038-9500-5ba3acae6c7c">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="420cf554-35e4-4cfb-b687-0897a4a63762">
+                            <Add.Item>
+                                <Rectangle Color="#00FFFFFF" Background="#FF383838" Id="27159555-3226-404b-947c-12037644213f" Panel.Bounds="0,0,1024{5,2147483647},50{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </ScreenPart.Scenes>
+</ScreenPart>

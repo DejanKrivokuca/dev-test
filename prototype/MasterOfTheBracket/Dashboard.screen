@@ -1,0 +1,347 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="e3879704-918d-4d16-aec6-82b8df224e7b">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="0abb0c3b-2664-412f-9cac-a0dcffc92233">
+            <Content.Layers>
+                <Layer Id="b7f1867a-4010-4328-ac37-33c30d1a2579" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="cd75ee82-97b0-4e65-a785-979af220383a" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="20677dda-2681-4e46-b8da-9fa904a6aca5" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="abe0a9dd-1ae2-484d-905d-3b73291226f9" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/16/2024 20:20:24" Id="41bba39c-4f94-4ef1-be6c-909998537dc4">
+            <Scene.KeyFrames>
+                <KeyFrame Id="474b0a1a-f7cf-4eb1-a3ba-93e3c88ef9db">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="82582a11-cccf-4db3-84a6-e7942a64ae25" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Icon Color="#FFFFFFFF" CatalogId="fa-user-circle" Id="0d5d016e-01b1-4319-8a02-041af39bc4ee" Panel.Bounds="981,9,32{5,2147483647},32{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Link Text="Tournaments" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="11375f0b-80d9-4b93-aca5-2f47e86193ca" Panel.Bounds="168,15,5*{5,2147483647},5*{5,2147483647}">
+                                                    <Link.Click>
+                                                        <CommandNavigate Screen="/Tournaments.screen" Created="03/21/2024 14:05:20" Id="c2ae17db-b269-4bad-90f4-f555f432d49b">
+                                                            <CommandNavigate.Transition>
+                                                                <NavigateTransition Duration="0" />
+                                                            </CommandNavigate.Transition>
+                                                        </CommandNavigate>
+                                                    </Link.Click>
+                                                </Link>
+                                            </Add.Item>
+                                        </Add>
+                                        <Move To="301,15" Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Move To="437,15" Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Move To="513,15" Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Move To="637,15" Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                        <Set Property="Link.Text" Value="Dashboard" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="58,15" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="c4bd6178-1fe2-4608-82d8-29b2587eee8f" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <Title RichText="My Groups" FontFamily="Verdana" Id="e99ef2d3-2763-4628-ae89-67eda974e2cb" Panel.Bounds="11,55,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="89de83c4-2439-4097-9f7e-8541a0354473" Panel.Bounds="11,105,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="d766e3ae-781a-4804-af78-accee055cac4">
+                                            <Container.Children>
+                                                <Title RichText="The Guns" FontSize="18" FontFamily="Verdana" Id="76b194be-906c-49e7-88c7-2d22b4da5a5d" Panel.Bounds="5,5,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FFFAB984" CatalogId="fa-rocket" Tooltip="Group Leader" Id="a9b789b2-34aa-4feb-af4e-fd9c1ee5400b" Panel.Bounds="146,5,20{5,2147483647},20{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="82d6ad71-abd9-4dd0-b444-3cb083b527c0" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="10" FontFamily="Verdana" Id="c75944cb-4c33-40c6-aee5-6a2c013f6aaa" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="2b6cb424-e7ec-4f59-89c1-9913cb240490" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Image SourcePath="assets/leaderboard-icon-5.png" Tooltip="Current Rank" Id="03640422-c42e-41c4-b9bd-0388be70c3ef" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="8th" FontFamily="Verdana" Id="1f145a49-a541-4f3e-85cf-7fde2b2aa9c9" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Label RichText="$100" FontFamily="Verdana" Id="dc706a1b-576c-45f9-aaaa-fa4ebac04419" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-lock" Tooltip="Private Group" Id="b9ac186b-8fc8-44bc-8472-36748efc72bb" Panel.Bounds="146,119,20{5,2147483647},20{5,2147483647}" />
+                                                <Label RichText="2024 NCAA Men's Football" FontFamily="Verdana" Id="5dd06223-c9f8-4cb3-9bf5-ac9c06ab0841" Panel.Bounds="5,110,138{5,2147483647},16*{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                    <ContainerBox.Click>
+                                        <CommandNavigate Screen="/GroupDashboard.screen" Created="01/16/2024 23:09:01" Id="7ca8e40d-1ff1-4a21-a582-3d42d12a542f">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </ContainerBox.Click>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="7e230145-a088-4aed-824f-0ed9f4e0ef0d" Panel.Bounds="200,105,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="387fdbd3-f8f7-48c0-aef0-80dc56388e2d">
+                                            <Container.Children>
+                                                <Title RichText="Fan Boys" FontSize="18" FontFamily="Verdana" Id="5b3d8ee0-c20a-4fa6-9372-d9e96c18059d" Panel.Bounds="5,5,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-unlock" Tooltip="Public Group" Id="6ea2a19e-879b-4355-8baa-d5e0599506c5" Panel.Bounds="146,119,20{5,2147483647},20{5,2147483647}" />
+                                                <Label RichText="2024 NCAA Men's Basketball" FontFamily="Verdana" Id="35508d4c-7fc4-442f-9ed6-f1cc9c830d2e" Panel.Bounds="5,110,138{5,2147483647},16*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="fc164206-8f69-4569-ba99-a4de2878ac57" Panel.Bounds="5,37,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="156" FontFamily="Verdana" Id="fb6c6d2e-2d7f-4913-ab8d-c20ca893b3c5" Panel.Bounds="35,41,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Image SourcePath="assets/leaderboard-icon-5.png" Tooltip="Current Rank" Id="83afc742-d97f-49e9-ba8e-e44ea10c6fa4" Panel.Bounds="80,37,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="8th" FontFamily="Verdana" Id="6e974aa4-1993-497d-a696-8d962690b965" Panel.Bounds="110,41,5*{5,2147483647},5*{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" Background="#FFE2E2E2" CornerRadius="10" Id="3a990dad-1f09-41bf-93fa-58cb583d81cd" Panel.Bounds="578,105,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="3be9d284-bf46-4790-85db-8a2bab7ed7bc">
+                                            <Container.Children>
+                                                <Icon CatalogId="fa-plus-square" Id="37fbeadf-2895-4f23-bf22-7f89b5723c9a" Panel.Bounds="70,66,32{5,2147483647},32{5,2147483647}" />
+                                                <Label RichText="Create a New Group" Align="Center" FontFamily="Verdana" Id="1ff55485-f20f-42cc-ada1-bddeec377e22" Panel.Bounds="34,34,104{5,2147483647},16*{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                    <ContainerBox.Click>
+                                        <CommandNavigate Screen="/GroupCreate.screen" Created="01/16/2024 21:18:53" Id="cd5d3524-fcc9-4650-bb40-b10d7ce738d9">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </ContainerBox.Click>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="55bf018f-9e4b-443d-a614-cfe113c0ae3f" Panel.Bounds="389,105,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="62fd5349-944e-4246-bf0f-59d76d6ec75c">
+                                            <Container.Children>
+                                                <Title RichText="Sport Maniacs" FontSize="18" FontFamily="Verdana" Id="4860e2f9-00a8-4ee0-b63c-2f0c3ddf3fce" Panel.Bounds="5,5,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-lock" Tooltip="Private Group" Id="b384f134-8752-40b8-b8b9-495894fb8714" Panel.Bounds="146,119,20{5,2147483647},20{5,2147483647}" />
+                                                <Label RichText="3 Active Tournaments" FontFamily="Verdana" Id="e5715c09-2adf-4429-9259-ffd47bb81729" Panel.Bounds="5,110,138{5,2147483647},16*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="8784a969-97a1-44a9-ac17-7caa2069be63" Panel.Bounds="5,37,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="6" FontFamily="Verdana" Id="d54c1e8c-e778-4c77-8b25-7454b41e5b7e" Panel.Bounds="35,41,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Image SourcePath="assets/leaderboard-icon-5.png" Tooltip="Current Rank" Id="9d745da2-f6a9-4bd8-902e-f1e95e1dc948" Panel.Bounds="80,37,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="3rd avg." FontFamily="Verdana" Id="180b5687-69a0-4232-bfb5-624dc170e93a" Panel.Bounds="110,41,56{5,2147483647},16*{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <Title RichText="Official Tournaments" FontFamily="Verdana" Id="6f4f48d4-bbcc-4d60-8a08-ec8a13119694" Panel.Bounds="11,275,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="f31e6406-58ee-4b19-b055-47b9a3d2c0bd" Panel.Bounds="11,342,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="ba51f734-2417-43ec-8def-e0b2e551cc27">
+                                            <Container.Children>
+                                                <Title RichText="Traditional" Align="Center" FontSize="18" FontFamily="Verdana" FontStyle="Bold" Id="a0492ae9-69c5-4c0e-971d-3903d55efcf2" Panel.Bounds="2,5,169{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="1b32eb48-c208-436e-9b79-01a591bfea6a" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="2197" FontFamily="Verdana" Tooltip="2197 Players" Id="8c99150e-d53b-4f44-b243-daa7f561931f" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="1c6561be-e63d-4467-992b-fad1b09ae256" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="cbcf4fc1-98ea-42b5-90d6-5d682cf05861" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="5f27f813-277a-4e93-b80b-e90cb5436bfb" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="8c7cf6f6-5fc2-488e-ba9e-02078daf0f2f" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="View Entries" Background="#FFE2E2E2" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="65b01451-062c-4b69-bd05-931e288e3a9f" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}">
+                                                    <Button.Click>
+                                                        <CommandNavigate Screen="/OfficialTournamentDashboard.screen" Created="01/17/2024 21:13:35" Id="80e3a48d-b658-4050-b9cb-2a7c5280af27">
+                                                            <CommandNavigate.Transition>
+                                                                <NavigateTransition Duration="0" />
+                                                            </CommandNavigate.Transition>
+                                                        </CommandNavigate>
+                                                    </Button.Click>
+                                                </Button>
+                                                <Icon Color="#FF000000" CatalogId="fa-ticket" Tooltip="Number of Players" Id="13aea143-2244-4694-893e-23068c43de83" Panel.Bounds="80,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="2 / 3" FontFamily="Verdana" Id="66710401-2800-4dd6-a3e6-6d9fda8e4dae" Panel.Bounds="110,77,5*{5,2147483647},5*{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="30d64810-48cb-402b-934e-2df2381a390f" Panel.Bounds="389,342,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="d472e5c6-07da-4b25-92da-2670baaa25c1">
+                                            <Container.Children>
+                                                <Title RichText="&lt;Run FontSize=&quot;18&quot; FontWeight=&quot;Bold&quot; &gt;Random Pick&lt;/Run&gt;" Align="Center" FontSize="12" FontFamily="Verdana" FontStyle="Normal" Id="132164ad-f855-4369-a967-141926814ed1" Panel.Bounds="0,5,175{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="765cd192-8030-41d9-91b5-b0b5c67cba08" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1593" FontFamily="Verdana" Tooltip="1593 Players" Id="96401c52-e05c-4bab-bee2-04217a752317" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="c2369eda-6233-4bc2-b1e1-85e092c491e3" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="859275bc-544b-46f3-a768-44dfbda1ef00" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="b72dcab7-edeb-460e-9eba-c9a4cb8545a1" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="e5969d61-e872-422d-8fc7-48da847efcc5" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Play Now" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="cf98d8b2-5f7c-4d9a-938b-9d91f978ea49" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="93fbdecf-433e-41b6-8ba4-cebec5113ac3" Panel.Bounds="200,342,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="6f82b006-d43c-4b63-84b6-abe72d004dd6">
+                                            <Container.Children>
+                                                <Title RichText="&lt;Run FontSize=&quot;18&quot; &gt;Fantasy&lt;/Run&gt;" Align="Center" FontSize="12" FontFamily="Verdana" FontStyle="Bold" Id="14ebace1-522b-4aed-9033-89bd696baf3c" Panel.Bounds="5,5,163{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="d34ad6bc-bdf0-4d60-aef9-0d424a454671" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="3109" FontFamily="Verdana" Tooltip="3109 Players" Id="ae6cff6f-3023-49d8-9755-228b2e85f0be" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="acadbb8c-be00-4574-a740-d5f0fc8a7141" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="9452f6b5-cbc4-4dc0-aa4d-f78803f5f250" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="12e4ef1d-d6c8-4168-8101-a39119b88008" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="6622b17e-fe1e-4483-b1ad-f0f7847e64b8" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Play Now" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="3a3e98cb-eb01-46f7-8813-c48363cd24a5" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}" />
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <Label RichText="2024 NCAA Men's Basketball " FontFamily="Verdana" Id="1edc0e8c-9379-4469-914e-514d3b36c3a9" Panel.Bounds="14,320,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="30493991-53f3-479c-a01b-d580e2042bc4" Panel.Bounds="11,525,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="62164221-2d86-4d55-b058-cb4f804f4bce">
+                                            <Container.Children>
+                                                <Title RichText="Traditional" Align="Center" FontSize="18" FontFamily="Verdana" FontStyle="Bold" Id="844f040c-386c-4fea-97ec-90b71014068b" Panel.Bounds="2,5,169{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="bacabb74-2299-45ed-867e-9a0f59c386bd" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="2197" FontFamily="Verdana" Tooltip="2197 Players" Id="5ade8a1a-5c30-4ce7-8877-c0a59023df59" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="87e4ca8b-dc62-49b7-ade0-51f479c8858f" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="f27d6fa6-1473-40b9-85cf-b2cc014412c6" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="77894192-a4b1-490b-a23b-18cd1b41894f" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="d4514bbe-138d-4f3b-adef-535c56c00ac2" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Play Now" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="eb4459dd-0f5a-4e09-9d28-5a253c07e4ae" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}">
+                                                    <Button.Click>
+                                                        <CommandNavigate Screen="/TraditionalBracketEntry.screen" Created="01/17/2024 15:11:26" Id="89d6c891-430e-4934-a816-77275afec284">
+                                                            <CommandNavigate.Transition>
+                                                                <NavigateTransition Duration="0" />
+                                                            </CommandNavigate.Transition>
+                                                        </CommandNavigate>
+                                                    </Button.Click>
+                                                </Button>
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="013ce2b2-0f84-4fe2-a6cc-2f6c88101e2a" Panel.Bounds="389,525,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="719ea98a-b6a6-464b-a20b-d7fcdd415d16">
+                                            <Container.Children>
+                                                <Title RichText="&lt;Run FontSize=&quot;18&quot; FontWeight=&quot;Bold&quot; &gt;Random Pick&lt;/Run&gt;" Align="Center" FontSize="12" FontFamily="Verdana" FontStyle="Normal" Id="ce75dcc8-edee-480f-8e85-6d423c58448d" Panel.Bounds="0,5,175{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="c493cff3-64e8-455b-98fb-279d290d0e9f" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1593" FontFamily="Verdana" Tooltip="1593 Players" Id="3aa3669d-d9bf-4926-9ad5-d1bd9b6fe55c" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="5266d76b-06b3-4007-b1c2-1918ebd3904d" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="4459352d-29fd-4aa7-9b53-11c72f16a167" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="09df073a-1010-4dcc-bc05-2d18d0b96171" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="7ce15bac-9465-46ba-9b8b-edacd52f4bd0" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Play Now" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="26c7c7f5-fb31-4405-8452-4895c6f5c633" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}">
+                                                    <Button.Click>
+                                                        <CommandNavigate Screen="/RandomPickBracketEntry.screen" Created="01/17/2024 15:11:49" Id="921da3ef-ad52-4343-940d-636226115e58">
+                                                            <CommandNavigate.Transition>
+                                                                <NavigateTransition Duration="0" />
+                                                            </CommandNavigate.Transition>
+                                                        </CommandNavigate>
+                                                    </Button.Click>
+                                                </Button>
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <ContainerBox Color="#FFC6C6C6" CornerRadius="10" Id="5ed9ce1e-6db4-444a-9a9e-576fe9ac7143" Panel.Bounds="200,525,175{5,2147483647},150{5,2147483647}">
+                                    <ContainerBox.Content>
+                                        <Container ClipToContainer="True" Id="04ebce67-c08e-4fde-8348-df6d4bc94398">
+                                            <Container.Children>
+                                                <Title RichText="&lt;Run FontSize=&quot;18&quot; &gt;Fantasy&lt;/Run&gt;" Align="Center" FontSize="12" FontFamily="Verdana" FontStyle="Bold" Id="bc5ff09e-7b34-4961-8c96-a9eceb44351c" Panel.Bounds="5,5,163{5,2147483647},22*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-user" Tooltip="Number of Players" Id="dcea32ec-d05b-4010-8706-5a616a920fa5" Panel.Bounds="5,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="3109" FontFamily="Verdana" Tooltip="3109 Players" Id="e6a74a09-a4d0-4270-8dac-daffda5814e1" Panel.Bounds="35,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-money" Tooltip="Prize Pool" Id="a45653a5-37c8-4ffb-b3d2-bbb8a2dcc457" Panel.Bounds="5,73,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="$1000" FontFamily="Verdana" Id="a7d0a400-b904-4d4e-af3e-008a5d6eaf30" Panel.Bounds="35,77,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Icon Color="#FF000000" CatalogId="fa-clock-o" Tooltip="Number of Players" Id="0241196e-128e-4667-8671-974f8fe74faa" Panel.Bounds="80,41,25{5,2147483647},25{5,2147483647}" />
+                                                <Label RichText="1 day" FontFamily="Verdana" Id="e4189cf8-647d-43b5-8e42-8800869c2af0" Panel.Bounds="110,45,5*{5,2147483647},5*{5,2147483647}" />
+                                                <Button Text="Play Now" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="09c1f1de-5fe2-4909-9a0c-e5cfaa7ac85d" Panel.Bounds="27,107,119{5,2147483647},35{5,2147483647}">
+                                                    <Button.Click>
+                                                        <CommandNavigate Screen="/FantasyBracketEntry.screen" Created="01/17/2024 15:11:40" Id="28da3673-c784-48a1-ad52-3b742afac1d7">
+                                                            <CommandNavigate.Transition>
+                                                                <NavigateTransition Duration="0" />
+                                                            </CommandNavigate.Transition>
+                                                        </CommandNavigate>
+                                                    </Button.Click>
+                                                </Button>
+                                            </Container.Children>
+                                        </Container>
+                                    </ContainerBox.Content>
+                                </ContainerBox>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <Label RichText="2024 NCAA Women's Basketball " FontFamily="Verdana" Id="2f5bf013-dac2-429c-993a-5d3988938e54" Panel.Bounds="14,503,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <TextBox WatermarkText="Search for Offical Tournaments" FontFamily="Verdana" Id="ff4ee0a4-74f6-4403-a402-2d6442ed27b6" Panel.Bounds="375,288,222{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="b7f1867a-4010-4328-ac37-33c30d1a2579">
+                            <Add.Item>
+                                <Button Text="View My Entries" Background="#FFFBD0AD" BorderColor="#00FFFFFF" CornerRadius="5" FontFamily="Verdana" Id="d958d236-e583-4452-9111-20fab7225551" Panel.Bounds="894,58,119{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/MyEntries.screen" Created="01/17/2024 15:58:45" Id="79e04d03-4ab8-4193-9993-2cd9fefe9904">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

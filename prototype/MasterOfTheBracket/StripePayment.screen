@@ -1,0 +1,49 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="eaefb5dc-fcdf-40ed-87de-0af27284d06b">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="964e5b2c-951d-435a-918a-ee89ecf59cc0">
+            <Content.Layers>
+                <Layer Id="5b2b8a50-5a4c-4fde-bf58-823f5a6142b0" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="e1245452-cfca-4b52-ad04-04878006233c" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="6a0eae2a-982f-4929-8e7f-65028ab3da7c" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="72579d7f-a1cf-4b44-a6dc-07deb8d7acfe" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 20:08:05" Id="7c9e3f7e-2d14-48ee-a183-b22cfd64a6d6">
+            <Scene.KeyFrames>
+                <KeyFrame Id="f8b45969-88b4-42ef-9416-a339bae76ca5">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="5b2b8a50-5a4c-4fde-bf58-823f5a6142b0">
+                            <Add.Item>
+                                <Label RichText="Stripe Payment Page" FontFamily="Verdana" Id="fff8b988-d1e2-4ba9-a32d-2baf55ea021f" Panel.Bounds="444,239,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5b2b8a50-5a4c-4fde-bf58-823f5a6142b0">
+                            <Add.Item>
+                                <Button Text="Pay Now" FontFamily="Verdana" Id="2d8cd373-6d0f-4432-8733-65f4772bf68e" Panel.Bounds="472,297,80{5,2147483647},35{5,2147483647}">
+                                    <Button.Click>
+                                        <CommandNavigate Screen="/RandomPickBracketEntry.screen" Created="01/17/2024 20:10:17" Id="bd98ccd0-95f7-4865-a0e1-26d5078346b5">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Button.Click>
+                                </Button>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

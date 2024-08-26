@@ -1,0 +1,15 @@
+Information
+
+
+Cdr: Coreldraw graphic format
+VECTOR FILE. Will allow your logo to be scaled up and down or edited as needed.
+(my original file) In this case I used Coreldraw 2021
+
+PNG: Image file, Portable Network Graphics is a raster-graphics file format that supports lossless data compression.
+
+Eps: encapsulated postscript
+VECTOR FILE. This an industry standard, it can be imported into all major design program,
+and it’s often the file of choice for printing companies.
+
+If you have any question about it, please contact me
+reesqey@gmail.com

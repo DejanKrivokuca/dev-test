@@ -1,0 +1,240 @@
+// JavaScript Document
+
+
+$(document).ready(function (e) {
+
+	//   nav js
+	const navbarMenu = document.getElementById("menu");
+	const burgerMenu = document.getElementById("burger");
+	const bgOverlay = document.getElementById("overlay");
+
+	// Show Menu when Click the Burger
+	// Hide Menu when Click the Overlay
+	if (burgerMenu && navbarMenu && bgOverlay) {
+		burgerMenu.addEventListener("click", () => {
+			navbarMenu.classList.toggle("is-active");
+			bgOverlay.classList.toggle("is-active");
+		});
+
+		bgOverlay.addEventListener("click", () => {
+			navbarMenu.classList.toggle("is-active");
+			bgOverlay.classList.toggle("is-active");
+		});
+	}
+
+	// Hide Menu when Click the Links
+	document.querySelectorAll(".menu-link").forEach((link) => {
+		link.addEventListener("click", () => {
+			navbarMenu.classList.remove("is-active");
+			bgOverlay.classList.remove("is-active");
+		});
+	});
+
+	// sticky header section
+	$(window).on('scroll', function () {
+		if ($(window).scrollTop()) {
+			$('.header').addClass('sticky');
+		}
+		else {
+			$('.header').removeClass('sticky');
+		}
+	});
+
+	// custom select js
+	$(".custom-select").each(function () {
+		var classes = $(this).attr("class"),
+			id = $(this).attr("id"),
+			name = $(this).attr("name");
+		var template = '<div class="' + classes + '">';
+		template += '<span class="custom-select-trigger">' + $(this).attr("placeholder") + '</span>';
+		template += '<div class="custom-options">';
+		$(this).find("option").each(function () {
+			template += '<span class="custom-option ' + $(this).attr("class") + '" data-value="' + $(this).attr("value") + '">' + $(this).html() + '</span>';
+		});
+		template += '</div></div>';
+
+		$(this).wrap('<div class="custom-select-wrapper"></div>');
+		$(this).hide();
+		$(this).after(template);
+	});
+	$(".custom-option:first-of-type").hover(function () {
+		$(this).parents(".custom-options").addClass("option-hover");
+	}, function () {
+		$(this).parents(".custom-options").removeClass("option-hover");
+	});
+	$(".custom-select-trigger").on("click", function () {
+		$('html').one('click', function () {
+			$(".custom-select").removeClass("opened");
+		});
+		$(this).parents(".custom-select").toggleClass("opened");
+		event.stopPropagation();
+	});
+	$(".custom-option").on("click", function () {
+		$(this).parents(".custom-select-wrapper").find("select").val($(this).data("value"));
+		$(this).parents(".custom-options").find(".custom-option").removeClass("selection");
+		$(this).addClass("selection");
+		$(this).parents(".custom-select").removeClass("opened");
+		$(this).parents(".custom-select").find(".custom-select-trigger").text($(this).text());
+	});
+
+	// show hide password js
+	$(".toggle-password").click(function () {
+
+		$(this).toggleClass("fa-eye fa-eye-slash");
+		var input = $($(this).attr("toggle"));
+		if (input.attr("type") == "password") {
+			input.attr("type", "text");
+		} else {
+			input.attr("type", "password");
+		}
+	});
+	$(".home-banner-slider").owlCarousel({
+		loop: true,
+		nav: true,
+		navText: ["<i class='fa fa-chevron-left'></i>", "<i class='fa fa-chevron-right'></i>"],
+		// autoplay: true,
+		autoPlaySpeed: 5000,
+		autoplayTimeout: 5000,
+		// smartSpeed: 3000,
+		singleItem: true,
+		items: 1,
+		itemsDesktop: false,
+		itemsDesktopSmall: false,
+		itemsTablet: false,
+		itemsMobile: false,
+		responsive: {
+			0: {
+				items: 1,
+				nav: false,
+				dots: true
+			},
+			600: {
+				items: 1,
+				nav: false,
+				dots: true
+			},
+			1000: {
+				items: 1,
+				nav: true,
+				dots: false
+			}
+		}
+	});
+});
+
+
+$(".filter-button").click(function () {
+	var value = $(this).attr('data-filter');
+
+	if (value == "all") {
+		//$('.filter').removeClass('hidden');
+		$('.filter').show();
+	}
+	else {
+		//            $('.filter[filter-item="'+value+'"]').removeClass('hidden');
+		//            $(".filter").not('.filter[filter-item="'+value+'"]').addClass('hidden');
+		$(".filter").not('.' + value).hide();
+		$('.filter').filter('.' + value).show();
+
+	}
+});
+
+if ($(".filter-button").removeClass("active")) {
+	$(this).removeClass("active");
+}
+$(this).addClass("active");
+
+$(".filter-button").click(function () {
+	$('.acc').removeClass("active-filter-btn");
+	$(this).addClass("active-filter-btn");
+});
+
+wow = new WOW(
+	{
+
+		offset: 100
+	}
+);
+wow.init();
+
+
+new WOW().init();
+
+
+
+/****========= Mobile View ======================****/
+
+
+//   nav js
+$('.menu-open-btn').click(function () {
+	$(".dashboard-mobile-verstion-nav-link-section").addClass('dashboard-mobile-verstion-nav-link-section-add-class');
+	$(this).hide();
+	$('.menu-close-btn').show();
+	$('.dashboard-mobile-verstion-section').addClass('dashboard-mobile-verstion-section-add-class');
+});
+$('.menu-close-btn').click(function () {
+	$(".dashboard-mobile-verstion-nav-link-section").removeClass('dashboard-mobile-verstion-nav-link-section-add-class');
+	$(this).hide();
+	$('.menu-open-btn').show();
+	$('.dashboard-mobile-verstion-section').removeClass('dashboard-mobile-verstion-section-add-class');
+});
+// sticky header section
+$(window).on('scroll', function () {
+	if ($(window).scrollTop()) {
+		$('.dashboard-mobile-verstion-nav').addClass('sticky');
+		$('.mobile-menu').addClass('sticky');
+	}
+	else {
+		$('.dashboard-mobile-verstion-nav').removeClass('sticky');
+		$('.mobile-menu').removeClass('sticky');
+	}
+});
+
+$('.mobile-filter-btn').click(function () {
+	$('.dashboard-mobile-verstion-section').addClass('dashboard-mobile-verstion-section-add-class');
+});
+$('.filter-btn-close').click(function () {
+	$('.dashboard-mobile-verstion-section').removeClass('dashboard-mobile-verstion-section-add-class');
+});
+
+// select team dropdown js start
+$(document).on('click', '.faq-tab li a', function () {
+	$(this).siblings('div.faq-content').stop().slideToggle();
+	$(this).closest('li').siblings('li').find('div.faq-content').stop().slideUp();
+	$(this).children('.plus-minus-icon').toggleClass("fa-plus fa-minus");
+	$(this).closest('li').siblings('li').find('.plus-minus-icon').removeClass("fa-minus");
+	$(this).closest('li').siblings('li').find('.plus-minus-icon').addClass("fa-plus");
+});
+
+// chatbox open close js
+
+$('#chatbox-user-btn').click(function(){
+	$('#group-dashboard-chatbox-message-section').show();
+	$('#total-chatbox-user-section').hide();
+});
+
+$('#close-chatbox-message-section').click(function(){
+	$('#total-chatbox-user-section').show();
+	$('#group-dashboard-chatbox-message-section').hide();
+});
+
+// select team dropdown js end
+
+// group-dashboard-home page Active Tournaments table first row hyper link js
+$(".clickable-row").click(function() {
+	window.location = $(this).data("href");
+});
+// group-dashboard-home page Active Tournaments table first row hyper link js end
+
+// wheel roted js
+
+function letsSpin() {
+  
+    var x = 1024; //min value
+    var y = 9999; //max value
+
+    var deg = Math.floor(Math.random() * (x - y)) + y;
+
+    document.getElementById('wheel').style.transform = "rotate("+deg+"deg)";
+  
+}

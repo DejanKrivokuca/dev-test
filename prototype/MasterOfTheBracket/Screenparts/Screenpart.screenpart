@@ -1,0 +1,133 @@
+﻿<?Infragistics.Models format="xaml" version="4" appVersion="12.0.2000.16"?>
+<ScreenPart xmlns="http://prototypes.infragistics.com/"
+                                                                                         xmlns:d="http://prototypes.infragistics.com/views/design"
+                                                                                         Id="563c2e83-cb21-4e43-b917-f2a5f550a058" d:Design.ShowGuides="False">
+    <ScreenPart.Content>
+        <BorderedContent Width="1024" Height="50" Background="#00FFFFFF" Id="80d2a8a6-726c-45ac-bdc1-1f696394597f">
+            <BorderedContent.Layers>
+                <Layer Id="70f9f087-2c0b-4282-b760-ffcf5f9674b1" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="aa81754c-0908-49a8-aeeb-ca984e3f5f85" Panel.Layout="Stretch" />
+            </BorderedContent.Layers>
+            <BorderedContent.Viewbox>
+                <Viewbox Id="4c56008d-e673-4e63-a836-7a0f834c23a2" />
+            </BorderedContent.Viewbox>
+            <BorderedContent.GuidesInfo>
+                <GuidesInfo Id="f4d3fd95-2e65-49f0-9bee-34ae342d848d" />
+            </BorderedContent.GuidesInfo>
+        </BorderedContent>
+    </ScreenPart.Content>
+    <ScreenPart.Device>
+        <DeviceInfo Id="none" Orientation="None" />
+    </ScreenPart.Device>
+    <ScreenPart.Scenes>
+        <Scene Title="Start" Created="01/17/2024 21:27:45" Id="4a894461-d2cd-42e3-8be2-495b2cfb4809">
+            <Scene.KeyFrames>
+                <KeyFrame Id="dc24ed44-fb0b-4a9f-871c-310918f71c0a">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Rectangle Color="#00FFFFFF" Background="#FF383838" Id="27159555-3226-404b-947c-12037644213f" Panel.Bounds="0,0,1024{5,2147483647},50{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Image Id="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" Panel.Bounds="2,2,45{5,2147483647},45{5,2147483647}">
+                                    <Image.Click>
+                                        <CommandNavigate Screen="/Landing.screen" Created="01/15/2024 23:13:17" Id="769da5a3-b474-4a86-ae87-b9d00d16975b">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Image.Click>
+                                </Image>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Icon Color="#FFFFFFFF" CatalogId="fa-user-circle" Id="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" Panel.Bounds="981,9,32{5,2147483647},32{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Tournaments" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="88988ced-4091-4932-b559-280023d69e82" Panel.Bounds="314,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminTournaments.screen" Created="01/17/2024 21:27:56" Id="f7b78179-1420-443e-83af-29e3ad857271">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Groups" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" Panel.Bounds="236,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminGroups.screen" Created="01/17/2024 21:28:01" Id="77d6bd82-4611-4b34-a53a-99eb149734b9">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Dashboard" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" Panel.Bounds="58,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminDashboard.screen" Created="01/17/2024 21:28:09" Id="cd857b0a-e670-4fd2-9116-d24cd86ce6b9">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Users" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" Panel.Bounds="170,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminUsers.screen" Created="01/17/2024 21:28:06" Id="ba4e8712-25bb-48e4-863f-36ea7d25ebd8">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Messages" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="c9e1cac3-9418-4325-bca1-3d2a1174d393" Panel.Bounds="448,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminMessages.screen" Created="01/17/2024 21:28:16" Id="8de4de6f-dc18-45e7-9b9a-a583d38c4c87">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="70f9f087-2c0b-4282-b760-ffcf5f9674b1">
+                            <Add.Item>
+                                <Link Text="Settings" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" Panel.Bounds="549,15,5*{5,2147483647},5*{5,2147483647}">
+                                    <Link.Click>
+                                        <CommandNavigate Screen="/SuperAdminSettings.screen" Created="01/17/2024 21:28:13" Id="1e4144fe-44f1-4235-a099-89c530139196">
+                                            <CommandNavigate.Transition>
+                                                <NavigateTransition Duration="0" />
+                                            </CommandNavigate.Transition>
+                                        </CommandNavigate>
+                                    </Link.Click>
+                                </Link>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </ScreenPart.Scenes>
+</ScreenPart>

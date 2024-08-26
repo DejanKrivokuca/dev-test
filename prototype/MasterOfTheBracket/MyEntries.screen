@@ -1,0 +1,183 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="f5c6c846-f3b3-4d93-838f-ea94549e825c">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="c35e20f4-b55a-4a0c-83ea-07c73aa97ad1">
+            <Content.Layers>
+                <Layer Id="475a8f0c-4591-4e27-af3c-268033963244" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="771e5cda-ab6a-466b-9121-62dc37977eb7" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="1ff4f551-7ed1-43e7-bbb6-6e71da4bb144" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="22ed1002-d5fa-4b20-b68d-a0eabd4bfd12" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 15:58:45" Id="0946d586-6c97-4c56-9756-0b08e4d59a81">
+            <Scene.KeyFrames>
+                <KeyFrame Id="eb12261d-b98b-4ad4-a560-edfabda6fbe0">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="35fe0ed3-9b99-43f0-be18-ff54f3ec8670" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Icon Color="#FFFFFFFF" CatalogId="fa-user-circle" Id="d3443946-defb-4e04-a67e-4b2203264a0d" Panel.Bounds="981,9,32{5,2147483647},32{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <Link Text="Tournaments" Foreground="#FFFFFFFF" FontSize="16" FontFamily="Verdana" FontStyle="Bold" Id="9933734d-a9d4-479c-bb08-ff9804426a16" Panel.Bounds="168,15,5*{5,2147483647},5*{5,2147483647}" />
+                                            </Add.Item>
+                                        </Add>
+                                        <Add Property="Control.Click" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d">
+                                            <Add.Item>
+                                                <CommandNavigate Screen="/Dashboard.screen" Created="01/17/2024 15:59:11" Id="ba2e52d3-98ad-4735-b8fb-951cf5621cf4">
+                                                    <CommandNavigate.Transition>
+                                                        <NavigateTransition Duration="0" />
+                                                    </CommandNavigate.Transition>
+                                                </CommandNavigate>
+                                            </Add.Item>
+                                        </Add>
+                                        <Move To="437,15" Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Move To="301,15" Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Set Property="Link.Text" Value="Dashboard" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="58,15" Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Move To="513,15" Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Move To="637,15" Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Grid FontSize="13" FontFamily="Verdana" HeaderFontSize="13" HeaderFontFamily="Verdana" Id="6d53146a-5279-44f1-afbd-4f92c1b143b4" Panel.Bounds="12,98,1001{5,2147483647},659{5,2147483647}">
+                                    <Grid.HeaderRow>
+                                        <GridHeaderRow FontStyle="" Height="32" Id="c9929c1b-5ae2-4dc4-8353-7c673dc2af8d" />
+                                    </Grid.HeaderRow>
+                                    <Grid.Columns>
+                                        <GridColumn ColumnId="4358f936-1f57-40fe-a143-f375fa13a7b8" Type="Text" Width="177" Id="4e687ce4-f84c-4958-8cee-edeeb2a5425d">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="4358f936-1f57-40fe-a143-f375fa13a7b8" Value="Bracket" Opacity="1" Id="8cc4013d-a2db-496b-a69d-b9159db66a3c" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="be1edc20-5e9a-403e-85f1-566b304aed5b" Type="Text" Width="166" Id="74c1a397-17de-4dfa-a477-bf039be58da1">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="be1edc20-5e9a-403e-85f1-566b304aed5b" Value="Groups" Opacity="1" Id="b40a72cf-5f9e-4b92-8403-0426766556b4" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="c72f7b46-a766-406e-bcca-59a072d78f60" Type="Text" Width="207" Id="58940239-d9a9-4703-993d-ebf8bf94d86b">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="c72f7b46-a766-406e-bcca-59a072d78f60" Value="Tournament" Opacity="1" Id="57bd502e-e5e9-4c63-863e-da3cd8eaae1c" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="513d87c4-76db-472d-839f-f9f9b74ca6b0" Type="Text" Width="112" Id="eb32dcbc-d891-49fe-9a47-75b1f0f07d32">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="513d87c4-76db-472d-839f-f9f9b74ca6b0" Value="Game Type" Opacity="1" Id="9417d0d0-8245-4999-af50-2690d7bf5e87" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="c7cfc519-d942-4f86-8a0f-c2a97e935de2" Type="Text" Width="68" Id="d9821a1a-53be-48c2-89db-f343203f39a0">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="c7cfc519-d942-4f86-8a0f-c2a97e935de2" Value="Rank" Opacity="1" Id="fd88ad79-9b28-4e9c-8238-28fc07a09bf5" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="00bd40d2-0bfd-4071-ae72-a5c19c44bc2c" Type="Text" Width="85" Id="e7983265-62a9-4d49-9804-c97057850880">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="00bd40d2-0bfd-4071-ae72-a5c19c44bc2c" Value="Points" Opacity="1" Id="2a5861a6-9675-4e4f-b120-383233d3e1d8" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="cee02f2b-fe7a-4498-88b1-12b9a9c45c58" Type="Text" Width="124" Id="a594d63c-1e61-4a84-8cee-e438446e107b">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="cee02f2b-fe7a-4498-88b1-12b9a9c45c58" Value="Possible Points" Opacity="1" Id="e60aec5b-9eb1-4bf8-b59e-96c41b71425a" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                        <GridColumn ColumnId="c630b3d5-e318-49b7-b595-33bb5a0533be" Type="Text" Width="58" Id="6133e329-d1fd-4ca1-85da-f3abe76625e0">
+                                            <GridColumn.CellData>
+                                                <GridCellData ColumnId="c630b3d5-e318-49b7-b595-33bb5a0533be" Opacity="1" Id="d5419562-7892-4938-8ac9-73a4ce79921a" />
+                                            </GridColumn.CellData>
+                                        </GridColumn>
+                                    </Grid.Columns>
+                                    <Grid.Rows>
+                                        <GridRow Height="45" Id="d30f6879-d328-4ecf-9fc2-5bb8af716b3a">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="4358f936-1f57-40fe-a143-f375fa13a7b8" Value="Bracket #1" Opacity="1" Id="bc276e57-c6e1-4a48-b789-b9af25daa3b7" />
+                                                <GridCellData ColumnId="c72f7b46-a766-406e-bcca-59a072d78f60" Value="2024 NCAA Men's Basketball" Opacity="1" Id="17685633-3f31-4f08-bd6f-67bb07d31c6a" />
+                                                <GridCellData ColumnId="513d87c4-76db-472d-839f-f9f9b74ca6b0" Value="Traditional" Opacity="1" Id="9a7e5c32-5d9a-428f-8d66-1fd16e9e0b07" />
+                                                <GridCellData ColumnId="be1edc20-5e9a-403e-85f1-566b304aed5b" Value="Official MOTB     , The Guns" Opacity="1" Id="eb52d272-3525-4fe6-a7b6-919611871a75" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="54dc3ebb-b89a-49e9-a397-4f9ba5d1f91c">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="4358f936-1f57-40fe-a143-f375fa13a7b8" Value="Bracket #1" Opacity="1" Id="ba89c0cf-9164-4087-ace5-4208abc1f806" />
+                                                <GridCellData ColumnId="c72f7b46-a766-406e-bcca-59a072d78f60" Value="2024 NCAA Men's Basketball" Opacity="1" Id="493a1fc4-d6a4-450a-8a63-099b62d4fd01" />
+                                                <GridCellData ColumnId="513d87c4-76db-472d-839f-f9f9b74ca6b0" Value="Fantasy" Opacity="1" Id="3c3aa7ee-6524-442e-8854-dfb39f73b922" />
+                                                <GridCellData ColumnId="be1edc20-5e9a-403e-85f1-566b304aed5b" Value="-" Opacity="1" Id="29f64841-4393-4131-8eb9-fbbe1dfc3756" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                        <GridRow Height="32" Id="bad4295f-4baf-4967-b257-dbfd10a15dba">
+                                            <GridRow.Data>
+                                                <GridCellData ColumnId="4358f936-1f57-40fe-a143-f375fa13a7b8" Value="Bracket #1" Opacity="1" Id="52a2eeb3-15a3-4728-852a-1ebf6b7d4b9a" />
+                                                <GridCellData ColumnId="c72f7b46-a766-406e-bcca-59a072d78f60" Value="2024 NCAA Men's Basketball" Opacity="1" Id="73992047-c9ce-424a-ab4d-0e56c976ca1e" />
+                                                <GridCellData ColumnId="513d87c4-76db-472d-839f-f9f9b74ca6b0" Value="Random Pick" Opacity="1" Id="fd2fed38-c740-480f-91d7-696882091372" />
+                                                <GridCellData ColumnId="be1edc20-5e9a-403e-85f1-566b304aed5b" Value="-" Opacity="1" Id="607ffc08-eea3-4a50-985b-d01d34c89838" />
+                                            </GridRow.Data>
+                                        </GridRow>
+                                    </Grid.Rows>
+                                </Grid>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Title RichText="My Entries" FontFamily="Verdana" Id="36f78a9a-c670-4a8b-b8cb-d59dc8469a6a" Panel.Bounds="12,51,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-eye" Tooltip="View Entry" Id="52f30ce3-4652-4f2a-bb56-f2013d35be58" Panel.Bounds="979,145,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-eye" Tooltip="View Entry" Id="54f500af-77af-4f1b-b623-b9b9dd055d90" Panel.Bounds="979,179,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-eye" Tooltip="View Entry" Id="56af6e8d-51dd-4ee1-af7f-0a2870767634" Panel.Bounds="979,213,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-star" Id="bba6c477-a0fe-49d4-b07b-c0d1f8709362" Panel.Bounds="282,137,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-link" Tooltip="Link to Official or Group Entry" Id="832b4a9b-bd45-48b7-a5a8-530c4f2b57da" Panel.Bounds="955,145,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-link" Tooltip="Link to Official or Group Entry" Id="4dfc24e2-9923-4dc9-b251-686b192497e8" Panel.Bounds="955,179,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="475a8f0c-4591-4e27-af3c-268033963244">
+                            <Add.Item>
+                                <Icon CatalogId="fa-link" Tooltip="Link to Official or Group Entry" Id="b2aadc83-864b-4424-8a86-abc285b9273c" Panel.Bounds="955,213,20{5,2147483647},20{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

@@ -1,0 +1,52 @@
+﻿/*
+---------------------------------------------------------------------------------------------------
+OBJECT NAME : gsp_TIdentityUserRole_Upsert
+						
+AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
+DATE	:	8/12/2024 2:32:20 PM
+
+INPUTS	: 
+		@Id uniqueidentifier  
+		@UserId uniqueidentifier  
+		@RoleId uniqueidentifier  
+		@Source varchar (50)  
+		@TStamp datetime  
+		@DateCreated datetime  
+		@CreatedBy varchar (50)  
+		@LastUpdatedBy varchar (50) = null  
+
+OUTPUTS	: 
+		@Error     - The return code indicating if there was an error
+
+DESCRIPTION : This stored procedure will insert/Update 1 row in the table 'TIdentityUserRole' 
+
+----------------------------------------------------------------------------------------------------
+*/
+CREATE PROCEDURE [dbo].[gsp_TIdentityUserRole_Upsert]
+@Id uniqueidentifier , 
+@UserId uniqueidentifier , 
+@RoleId uniqueidentifier , 
+@Source varchar (50) , 
+@TStamp datetime , 
+@DateCreated datetime , 
+@CreatedBy varchar (50) , 
+@LastUpdatedBy varchar (50) = null , 
+@dlgErrorCode int OUTPUT
+
+AS
+
+SET NOCOUNT ON
+
+
+--Check Primary Key First for Speed
+IF (@Id IS NULL)
+	EXEC gsp_TIdentityUserRole_Insert @Id,@UserId,@RoleId,@Source,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@dlgErrorCode
+--Check if record exists for update, if not insert.
+ELSE IF EXISTS(SELECT 1 FROM [dbo].TIdentityUserRole WHERE [Id] = @Id)
+	EXEC gsp_TIdentityUserRole_Update @Id,@UserId,@RoleId,@Source,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@dlgErrorCode
+ELSE
+	EXEC gsp_TIdentityUserRole_Insert @Id,@UserId,@RoleId,@Source,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@dlgErrorCode
+
+
+-- Get the Error Code for the statment just executed
+SET @dlgErrorCode = @@ERROR

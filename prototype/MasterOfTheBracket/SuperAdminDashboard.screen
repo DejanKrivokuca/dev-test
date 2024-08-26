@@ -1,0 +1,176 @@
+﻿<?Infragistics.Models format="xaml" version="30" appVersion="12.0.2000.16"?>
+<Page xmlns="http://prototypes.infragistics.com/"
+                                                                                    Id="8d9d7111-c79e-4de2-9db5-fd740c35d63e">
+    <Page.Content>
+        <Content Width="1024" Height="768" Id="e809d513-b866-4790-94b8-34fe246623bc">
+            <Content.Layers>
+                <Layer Id="5440ae6e-4d34-41bf-a986-9f80f42ca4f4" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="df5b95b1-b2d4-46ee-8a43-e0722474664e" Panel.Layout="Stretch" />
+            </Content.Layers>
+            <Content.Viewbox>
+                <Viewbox Size="1024,768" Id="e564c449-7eb5-4627-b146-3935a750385d" />
+            </Content.Viewbox>
+            <Content.GuidesInfo>
+                <GuidesInfo Id="2cfa833f-daab-4a49-b302-0d24ce21bea0" />
+            </Content.GuidesInfo>
+        </Content>
+    </Page.Content>
+    <Page.Device>
+        <DeviceInfo Id="Browser" Orientation="None" />
+    </Page.Device>
+    <Page.Scenes>
+        <Scene Title="Start" Created="01/17/2024 20:31:58" Id="ca628e6a-7b56-4998-9c0c-c55de59f635f">
+            <Scene.KeyFrames>
+                <KeyFrame Id="a84e264e-9dae-495c-bfa8-07cfbccd0b07">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="df2cc91c-5b71-48b5-b7b6-e772d729b5c3" Panel.Bounds="20,61,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="63701277-4288-40d5-abd7-acdd1f6b9eaa" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="10,000 Active Users" Align="Center" FontFamily="Verdana" Id="02d02fe0-2b2e-43a9-b702-c14c46293a01" Panel.Bounds="4,8,221{5,2147483647},42*{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="1afe0995-f9d8-44b7-bf1d-cd04866a7353" Panel.Bounds="271,61,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="c4861af6-6380-4851-905f-7a50130c9de3" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="1,000&#xD;&#xA;Online Users" Align="Center" FontFamily="Verdana" Id="047638b2-638b-4357-8d9a-ddf59725b676" Panel.Bounds="4,8,221{5,2147483647},42*{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="f9ade7a0-8afe-4f9b-bf89-8e73b95433f7" Panel.Bounds="522,61,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="1737ce26-b149-4533-b5dc-21ca04920f50" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="$6,000&#xD;&#xA;Total Prizes" Align="Center" FontFamily="Verdana" Id="99e98e68-af47-4ecb-9154-468cc2b1a9b0" Panel.Bounds="4,8,221{5,2147483647},42*{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="40378073-f9fb-4182-8fde-6524f3e20a62" Panel.Bounds="773,61,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="d5e6c020-5c93-4d1d-b01d-bd2306cb53d5" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="$610.35&#xD;&#xA;&lt;Run FontSize=&quot;24&quot; &gt;Monthly Revenue&lt;/Run&gt;" Align="Center" FontFamily="Verdana" Id="c347d826-0b16-45e3-a9cf-dbc10baadae7" Panel.Bounds="4,8,221{5,2147483647},83{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="ef734839-785a-40a6-a223-d3a1dd71151c" Panel.Bounds="20,176,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="017f14ca-0056-4d60-a7fe-d75984c491b1" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="150&#xD;&#xA;&lt;Run FontSize=&quot;24&quot; &gt;Public Groups&lt;/Run&gt;" Align="Center" FontFamily="Verdana" Id="3c610b27-05a6-42dc-8655-3075c3699678" Panel.Bounds="4,8,221{5,2147483647},82{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="1c6e2a24-37ac-4e01-a4bf-6ef3434ed8b0" Panel.Bounds="271,175,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="27efa28f-d66b-4f48-9c50-f85956c11495" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="1503&#xD;&#xA;&lt;Run FontSize=&quot;24&quot; &gt;Private Groups&lt;/Run&gt;" Align="Center" FontFamily="Verdana" Id="0db76a83-04e7-4b26-ad4e-faa111e1145c" Panel.Bounds="4,8,221{5,2147483647},83{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="ac797b52-fc20-44b7-8b19-88d8417aa2ae" Panel.Bounds="522,176,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="e44ca533-2b31-4862-9b9d-a5bea371df76" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="560&#xD;&#xA;&lt;Run FontSize=&quot;21&quot; &gt;Groups Playing for $&lt;/Run&gt;" Align="Center" FontFamily="Verdana" Id="ffb49c8d-9dad-4b7a-b177-2f2767f4b1c3" Panel.Bounds="4,8,221{5,2147483647},82{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Group GroupName="Group" Id="f86af6d2-e465-4abf-8e86-9c9ef685857d" Panel.Bounds="773,176,0*,0*">
+                                    <Group.Children>
+                                        <Rectangle Id="04a889d6-dd9f-4f88-8700-80cf9b65d623" Panel.Bounds="0,0,230{5,2147483647},100{5,2147483647}" />
+                                        <Title RichText="$10,123.23&#xD;&#xA;&lt;Run FontSize=&quot;24&quot; &gt;Yearly Revenue&lt;/Run&gt;" Align="Center" FontFamily="Verdana" Id="de8340e4-a491-4d3a-ae16-0be34f9d448d" Panel.Bounds="4,8,221{5,2147483647},82{5,2147483647}" />
+                                    </Group.Children>
+                                </Group>
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <ChartMock MockType="Column Chart" Id="ea00fc71-7530-4c86-beb8-51cd645bda62" Panel.Bounds="813,400,150{5,2147483647},150{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <ChartMock MockType="Line Chart" Id="043e73aa-ba43-4f7a-9f59-67bcf8a2a4cb" Panel.Bounds="437,400,150{5,2147483647},150{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <ChartMock MockType="Line Chart" Id="f09dcab5-74d9-4278-91db-9e7aff018cce" Panel.Bounds="60,403,150{5,2147483647},150{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Label RichText="Weekly Signups" FontFamily="Verdana" Id="a370c492-083f-4543-a248-103e2cd21eb9" Panel.Bounds="77,376,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Label RichText="Weekly Entries Created" FontFamily="Verdana" Id="cab46994-c28f-4ce2-bc9d-7cfed7934890" Panel.Bounds="435,376,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <Label RichText="Monthly Revenue" FontFamily="Verdana" Id="08bb3ea3-2a31-4dc3-9379-10f20ca14b00" Panel.Bounds="831,376,5*{5,2147483647},5*{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="5440ae6e-4d34-41bf-a986-9f80f42ca4f4">
+                            <Add.Item>
+                                <ScreenPartInstance TemplateReference="/Screenparts/Header.screenpart" Id="f66c4104-494f-4e42-8d82-33c0cfb472ba" Panel.Bounds="0,0,5*{5,2147483647},5*{5,2147483647}">
+                                    <ScreenPartInstance.Customizations>
+                                        <Add Property="Panel.Children" Target="f93079f7-1f72-4a31-b42d-8d0ef006e931">
+                                            <Add.Item>
+                                                <ScreenPartInstance TemplateReference="/Screenparts/Screenpart.screenpart" Id="9a08b5eb-532a-4c76-b146-e487d7ba1cbb">
+                                                    <ScreenPartInstance.Customizations>
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="27159555-3226-404b-947c-12037644213f" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9f6bcd3-dc05-4e96-b4ec-e3ae647d796e" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="88988ced-4091-4932-b559-280023d69e82" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="dca29a1a-ea49-43f0-9c5b-13beaf2be7e1" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="62b6267e-c9dd-4ad0-b093-d9ca3dcd95fa" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="c9e1cac3-9418-4325-bca1-3d2a1174d393" />
+                                                        <Set IsUnset="True" Property="Control.Opacity" Value="1" Target="8a4908e3-56d8-402b-b414-ce1f5ad05ef8" />
+                                                        <Set Property="Text.FontStyle" Value="Underline|Bold" Target="30c3fd3f-630e-40bc-acd4-1fa5d8b87865" />
+                                                    </ScreenPartInstance.Customizations>
+                                                </ScreenPartInstance>
+                                            </Add.Item>
+                                        </Add>
+                                        <Remove Target="27159555-3226-404b-947c-12037644213f" />
+                                        <Remove Target="b0736ed7-6554-4cf4-b811-6dba0a6a8f20" />
+                                        <Remove Target="c3213e6e-6b1e-413e-ba14-24d977307449" />
+                                        <Remove Target="d8c9c448-cb15-4770-9bb2-f2d3c02cc70f" />
+                                        <Remove Target="14299343-3ea9-496e-beca-5cd49244dd37" />
+                                        <Remove Target="f863c10b-9bb8-4470-b034-6083a4444649" />
+                                        <Remove Target="c58c0d41-3d56-4160-83a6-e6de1e83084d" />
+                                        <Remove Target="2d2beb8c-a851-44d3-8787-f0ccdad8239d" />
+                                        <Remove Target="6747a7e4-fdc1-417e-8d48-21deb0c25010" />
+                                    </ScreenPartInstance.Customizations>
+                                </ScreenPartInstance>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </Page.Scenes>
+</Page>

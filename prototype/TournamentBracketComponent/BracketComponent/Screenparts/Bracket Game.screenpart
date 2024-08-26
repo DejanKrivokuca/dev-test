@@ -1,0 +1,53 @@
+﻿<?Infragistics.Models format="xaml" version="4" appVersion="12.0.2000.16"?>
+<ScreenPart xmlns="http://prototypes.infragistics.com/"
+                                                                                         xmlns:d="http://prototypes.infragistics.com/views/design"
+                                                                                         Id="54d05a1c-de50-42f2-9da8-3683dca074b0" d:Design.ShowGuides="False">
+    <ScreenPart.Content>
+        <BorderedContent Width="143" Height="70" Background="#00FFFFFF" Id="8cdef279-37bd-4932-b806-6a57ab9a9bdb">
+            <BorderedContent.Layers>
+                <Layer Id="365be87c-5640-426d-89ce-8e3104badbd5" Panel.Layout="Stretch" />
+                <AnnotationsLayer Id="87987d31-b9b8-4d48-8e3a-e696c4775609" Panel.Layout="Stretch" />
+            </BorderedContent.Layers>
+            <BorderedContent.Viewbox>
+                <Viewbox Id="45bbaa79-f7db-432f-bef5-f150b9a8cf74" />
+            </BorderedContent.Viewbox>
+            <BorderedContent.GuidesInfo>
+                <GuidesInfo Id="1d67d938-9922-4dca-8e27-6ac45f04945a" />
+            </BorderedContent.GuidesInfo>
+        </BorderedContent>
+    </ScreenPart.Content>
+    <ScreenPart.Device>
+        <DeviceInfo Id="none" Orientation="None" />
+    </ScreenPart.Device>
+    <ScreenPart.Scenes>
+        <Scene Title="Start" Created="02/07/2024 15:49:00" Id="74f1febb-9b10-40fc-bb4f-587bb437bb86">
+            <Scene.KeyFrames>
+                <KeyFrame Id="00a0a852-da45-497c-a329-662c9988b7f7">
+                    <KeyFrame.Operations>
+                        <Add Property="Panel.Children" Target="365be87c-5640-426d-89ce-8e3104badbd5">
+                            <Add.Item>
+                                <Rectangle Id="a725fbc7-d7b1-4b6b-bbf8-f187055a23b1" Panel.Bounds="0,0,143{5,2147483647},70{5,2147483647}" />
+                            </Add.Item>
+                        </Add>
+                        <Add Property="Panel.Children" Target="365be87c-5640-426d-89ce-8e3104badbd5">
+                            <Add.Item>
+                                <Line Thickness="1" Background="#00FFFFFF" Id="3e7c59eb-95c8-4e9c-b493-902f34082d13" Panel.Bounds="14,34,120{1,2147483647},1{1,2147483647}">
+                                    <Line.StartPoint>
+                                        <Point Id="8eb21418-ae75-48fb-afec-4e4125829b8d" />
+                                    </Line.StartPoint>
+                                    <Line.Segments>
+                                        <Segment Id="3fc1af5d-87a2-4c17-8595-4a47af483d18">
+                                            <Segment.EndPoint>
+                                                <Point X="120" Id="fa9c1882-cb4d-4dd1-84f0-96878446228b" />
+                                            </Segment.EndPoint>
+                                        </Segment>
+                                    </Line.Segments>
+                                </Line>
+                            </Add.Item>
+                        </Add>
+                    </KeyFrame.Operations>
+                </KeyFrame>
+            </Scene.KeyFrames>
+        </Scene>
+    </ScreenPart.Scenes>
+</ScreenPart>

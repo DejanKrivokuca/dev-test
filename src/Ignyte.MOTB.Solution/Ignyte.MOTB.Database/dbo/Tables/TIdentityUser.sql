@@ -1,0 +1,35 @@
+﻿CREATE TABLE [dbo].[TIdentityUser] (
+    [Id]                   UNIQUEIDENTIFIER CONSTRAINT [DF_TIdentityUser_Id] DEFAULT (newsequentialid()) NOT NULL,
+    [TStateProvinceKey]    UNIQUEIDENTIFIER NOT NULL,
+    [TCountryKey]          UNIQUEIDENTIFIER NOT NULL,
+    [Username]             VARCHAR (256)    NOT NULL,
+    [Email]                VARCHAR (256)    NOT NULL,
+    [EmailConfirmed]       BIT              NOT NULL,
+    [FirstName]            NVARCHAR (50)    NOT NULL,
+    [LastName]             NVARCHAR (50)    NOT NULL,
+    [PasswordHash]         VARCHAR (MAX)    NOT NULL,
+    [SecurityStamp]        VARCHAR (38)     NULL,
+    [PhoneNumber]          VARCHAR (50)     NULL,
+    [PhoneNumberConfirmed] BIT              NOT NULL,
+    [TwoFactorEnabled]     BIT              NOT NULL,
+    [LockoutEnd]           DATETIME         NULL,
+    [LockoutEnabled]       BIT              NOT NULL,
+    [AccessFailedCount]    INT              CONSTRAINT [DF_TIdentityUser_AccessFailedCount] DEFAULT ((0)) NOT NULL,
+    [StreetAddress1]       NVARCHAR (150)   NOT NULL,
+    [StreetAddress2]       NVARCHAR (150)   CONSTRAINT [DF_TIdentityUser_StreetAddress2] DEFAULT ('') NOT NULL,
+    [City]                 NVARCHAR (64)    NOT NULL,
+    [ZipPostalCode]        NVARCHAR (16)    NOT NULL,
+    [DateLastAccessed]     DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_DateLastAccessed] DEFAULT (getdate()) NOT NULL,
+    [DateJoined]           DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_DateJoined] DEFAULT (getdate()) NOT NULL,
+    [TStamp]               DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_TStamp] DEFAULT (getdate()) NOT NULL,
+    [DateCreated]          DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_DateCreated] DEFAULT (getdate()) NOT NULL,
+    [CreatedBy]            VARCHAR (50)     CONSTRAINT [DF_TIdentityUser_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
+    [LastUpdatedBy]        VARCHAR (50)     NULL,
+    [Source]               VARCHAR (50)     CONSTRAINT [DF_TIdentityUser_Source] DEFAULT (app_name()) NOT NULL,
+    CONSTRAINT [PK_IdentityUser] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [UQ_TIdentityUser_Email] UNIQUE NONCLUSTERED ([Email] ASC),
+    CONSTRAINT [UQ_TIdentityUser_Username] UNIQUE NONCLUSTERED ([Username] ASC)
+);
+
+
+
