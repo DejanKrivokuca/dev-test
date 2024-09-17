@@ -4,4 +4,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Ignyte.AddressDataTree" Version="3.1.0" />
+    <PackageReference Include="Ignyte.TournamentBracket" Version="3.1.0" />
+  </ItemGroup>
+
 </Project>

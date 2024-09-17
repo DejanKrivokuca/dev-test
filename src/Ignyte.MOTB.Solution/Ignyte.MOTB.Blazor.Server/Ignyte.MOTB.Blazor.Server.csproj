@@ -7,6 +7,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Ignyte.MOTB.Blazor.Client\Ignyte.MOTB.Blazor.Client.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
+    <PackageReference Include="Ignyte.AddressDataTree" Version="3.1.0" />
+    <PackageReference Include="Ignyte.TournamentBracket" Version="3.1.0" />
+    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="3.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="8.0.5" />
   </ItemGroup>
 

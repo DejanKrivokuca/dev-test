@@ -16,7 +16,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_Solution Items", "_Solutio
 		Directory.Build.props = Directory.Build.props
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ignyte.MOTB.DataLayer", "Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj", "{15F001C7-E273-40B4-9300-C2EBC7B85EF4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ignyte.MOTB.DataLayer", "Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj", "{15F001C7-E273-40B4-9300-C2EBC7B85EF4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ignyte.MOTB.UnitTests", "Ignyte.MOTB.UnitTests\Ignyte.MOTB.UnitTests.csproj", "{3EC2FF81-06CD-4275-A261-33A08757DA0C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -46,6 +48,10 @@ Global
 		{15F001C7-E273-40B4-9300-C2EBC7B85EF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{15F001C7-E273-40B4-9300-C2EBC7B85EF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{15F001C7-E273-40B4-9300-C2EBC7B85EF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3EC2FF81-06CD-4275-A261-33A08757DA0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EC2FF81-06CD-4275-A261-33A08757DA0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EC2FF81-06CD-4275-A261-33A08757DA0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EC2FF81-06CD-4275-A261-33A08757DA0C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
