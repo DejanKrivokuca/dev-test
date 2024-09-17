@@ -396,3 +396,7 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# The LocalNuGet directory contains NuGet packages that are not publicly available outside the solution.
+!src/LocalNuGet/
+!src/LocalNuGet/**/*.nupkg
