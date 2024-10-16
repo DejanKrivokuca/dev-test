@@ -1,0 +1,70 @@
+﻿.main-layout {
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 10px 20px;
+    color: white;
+}
+
+.logo img {
+    width: 100px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.auth-buttons button {
+    margin: 0 10px;
+    padding: 5px 10px;
+    background-color: #ff8c00;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.auth-buttons button:hover {
+    background-color: #ffb84d;
+}
+
+main {
+    padding: 20px;
+}
+
+.tournaments-page {
+    padding: 20px;
+}
+
+.tournaments-list {
+    display: flex;
+    gap: 20px;
+}
+
+.tournament-card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    width: 300px;
+    background-color: #f9f9f9;
+}
+
+.tournament-card h3 {
+    font-size: 1.5em;
+}
+
+.countdown {
+    color: red;
+    font-weight: bold;
+}
+

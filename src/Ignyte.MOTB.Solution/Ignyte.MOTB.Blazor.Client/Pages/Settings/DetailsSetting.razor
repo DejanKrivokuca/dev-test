@@ -1,0 +1,73 @@
+﻿@page "/detailssetting/{Key:guid}"
+@using Ignyte.MOTB.Blazor.Client.RenderModeElements
+@using Ignyte.MOTB.BusinessLayer.Settings
+
+@inject IDataPortal<Setting> settingPortal
+@inject ViewModel<Setting> vm
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Setting ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <div class="wow fadeInUp" data-wow-duration="500ms">
+                        <h1>Details of Setting</h1>
+                        <p>This component demonstrates editing a BusinessBase-derived object.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row wow fadeInLeft" data-wow-delay="500ms">
+            <p>
+                <NavLink href="/settings">Back to Settings</NavLink>
+            </p>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>@vm.Model.Name</td>
+                </tr>
+                <tr>
+                    <td>Value</td>
+                    <td>@vm.Model.Value</td>
+                </tr>
+                <tr>
+                    <td>Description</td>
+                    <td>@vm.Model.Description</td>
+                </tr>
+                <tr>
+                    <td>Name length</td>
+                    <td>@vm.Model.NameLength</td>
+                </tr>
+                <tr>
+                    <td>IsNew</td>
+                    <td>@vm.Model.IsNew</td>
+                </tr>
+                <tr>
+                    <td>IsSavable</td>
+                    <td>@vm.Model.IsSavable</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </MainContainer>
+}

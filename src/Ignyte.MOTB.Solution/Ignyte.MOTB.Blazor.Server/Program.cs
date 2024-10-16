@@ -1,11 +1,26 @@
-using Ignyte.MOTB.Blazor.Server;
+using Csla.Configuration;
+using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Components;
+using Ignyte.MOTB.DataLayer.Extensions;
+using Ignyte.MOTB.Blazor.Server;
+using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.DataLayer.Authentication.Extensions;
 using Ignyte.MOTB.DataLayer.Authentication.Services;
 using Ignyte.Testplanr.Blazor;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Ignyte.MOTB.Blazor.Client.Services;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+
+const string BlazorClientPolicy = "AllowAllOrigins";
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -14,6 +29,58 @@ builder.Services.AddRazorComponents()
 
 //Configure Authentication
 builder.Services.AddCascadingAuthenticationState();
+
+builder.Services.AddTransient<RenderModeProvider>();
+builder.Services.AddScoped<ActiveCircuitState>();
+builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
+
+builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment>();
+
+// CSLA requires AddHttpContextAccessor
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(BlazorClientPolicy,
+        builder =>
+        {
+            builder
+                .AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+});
+
+// Required by CSLA data portal controller. If using Kestrel:
+builder.Services.Configure<KestrelServerOptions>(options =>
+{
+    options.AllowSynchronousIO = true;
+});
+
+// Required by CSLA data portal controller. If using IIS:
+builder.Services.Configure<IISServerOptions>(options =>
+{
+    options.AllowSynchronousIO = true;
+});
+
+// Add CSLA
+builder.Services.AddCsla(o => o
+    .AddAspNetCore()
+    .AddServerSideBlazor(o => o.UseInMemoryApplicationContextManager = false)
+    .Security(so => so.FlowSecurityPrincipalFromClient = false)
+    .DataPortal(dpo => dpo
+        .AddServerSideDataPortal()
+        .ClientSideDataPortal(co => co
+            .UseLocalProxy())));
+
+//// Add CSLA
+//builder.Services.AddCsla(o => o
+//    .AddAspNetCore()
+//    .AddServerSideBlazor(ssb => ssb.UseInMemoryApplicationContextManager = false));
+
+// configure DAL
+// for DLG
+builder.Services.AddDalDLG();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -68,6 +135,12 @@ app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 app.UseAntiforgery();
+
+app.UseCsla();
+
+app.UseCors(BlazorClientPolicy); // This must be used or failed to Fetch will be thrown
+
+app.MapControllers();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()

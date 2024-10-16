@@ -1,0 +1,6 @@
+@Ignyte.MOTB.AppServer_HostAddress = http://localhost:5103
+
+GET {{Ignyte.MOTB.AppServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

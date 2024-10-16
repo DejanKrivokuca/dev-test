@@ -1,0 +1,104 @@
+﻿<section class="player-score-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">Player Scores</h4>
+                </div>
+            </div>
+        </div>
+        <div class="basketball-team-pts-section">
+            <div class="row justify-content-center">
+                @foreach (var team in PlayerScoresList)
+                {
+                    <div class="col-lg-4 col-md-6 wow fadeInLeft" data-wow-delay="@team.Delay">
+                        <div class="basketball-team-pts-card-section">
+                            <div class="basketball-team-pts-team-name">
+                                <h5>@team.TeamName</h5>
+                                <h5>(@team.Players.Count players)</h5>
+                            </div>
+                            <div class="basketball-team-pts-list">
+                                <ul>
+                                    @foreach (var player in team.Players)
+                                    {
+                                        <li>
+                                            <div class="basketball-team-pts-list-name-section">
+                                                <div class="basketball-team-pts-player-name-first-later">
+                                                    <h5>@player.Initial</h5>
+                                                </div>
+                                                <div class="basketball-team-pts-player-name">
+                                                    <h5>@player.Name</h5>
+                                                </div>
+                                            </div>
+                                            <div class="basketball-team-pts-number">
+                                                <h5>@player.Points</h5>
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<TeamScores> PlayerScoresList = new List<TeamScores>
+    {
+        new TeamScores
+        {
+            TeamName = "2024 NCAA Men’s Basketball",
+            Delay = ".4s",
+            Players = new List<Player>
+            {
+                new Player { Initial = "j", Name = "John Doe", Points = "150pts" },
+                new Player { Initial = "j", Name = "Jane Smith", Points = "148pts" },
+                new Player { Initial = "m", Name = "Mark Foo", Points = "127pts" },
+                new Player { Initial = "a", Name = "Alan Robby", Points = "113pts" },
+                new Player { Initial = "r", Name = "Rob Riggle", Points = "101pts" }
+            }
+        },
+        new TeamScores
+        {
+            TeamName = "Women's NCAA Basketball",
+            Delay = ".6s",
+            Players = new List<Player>
+            {
+                new Player { Initial = "v", Name = "Victoriya Hoopes", Points = "150pts" },
+                new Player { Initial = "a", Name = "Annie Parker", Points = "148pts" },
+                new Player { Initial = "j", Name = "Janny Anderson", Points = "127pts" },
+                new Player { Initial = "j", Name = "Jolli Brown", Points = "113pts" },
+                new Player { Initial = "e", Name = "Emily Peterson", Points = "101pts" }
+            }
+        },
+        new TeamScores
+        {
+            TeamName = "2024 NBA Playoffs",
+            Delay = ".8s",
+            Players = new List<Player>
+            {
+                new Player { Initial = "p", Name = "Peter Parker", Points = "150pts" },
+                new Player { Initial = "j", Name = "John Marsh", Points = "148pts" },
+                new Player { Initial = "k", Name = "Kavin Willianson", Points = "127pts" },
+                new Player { Initial = "c", Name = "Charry Hoopes", Points = "113pts" }
+            }
+        }
+    };
+
+    public class TeamScores
+    {
+        public required string TeamName { get; set; }
+        public required string Delay { get; set; }
+        public required List<Player> Players { get; set; }
+    }
+
+    public class Player
+    {
+        public required string Initial { get; set; }
+        public required string Name { get; set; }
+        public required string Points { get; set; }
+    }
+}

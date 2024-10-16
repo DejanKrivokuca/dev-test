@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 
-<head>
+@* <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -10,11 +10,42 @@
     <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
     <HeadOutlet />
+</head> *@
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="content-language" content="en-us">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="app.css"/>
+    <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css"/>
+
+    <title>Master of the Bracket</title>
+    <link type="text/css" rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/font-awesome-6/css/all.min.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/animate.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/style.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/owl.theme.default.min.css">
+    <link type="text/css" rel="stylesheet" href="assets/css/fixing.css?v=1">
+    <link type="text/css" rel="stylesheet" href="assets/css/responsive.css?v=1">
+    <link type="image/ico" rel="icon" href="assets/img/fabicon.png">
+    @* <HeadOutlet @rendermode="new InteractiveServerRenderMode()" /> *@
+    <HeadOutlet />
 </head>
 
 <body>
-    <Routes />
+    @* <Routes @rendermode="new InteractiveServerRenderMode()"/> *@
+    <Routes/>
     <script src="_framework/blazor.web.js"></script>
-</body>
+    
+    <script type="text/javascript" src="assets/js/jquery-3.4.1.min.js"></script>
+    <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="assets/js/owl.carousel.min.js"></script>
+    <script type="text/javascript" src="assets/js/wow.min.js"></script>
+    <script type="text/javascript" src="assets/js/custom.js?v=1"></script>
+    </body>
 
 </html>

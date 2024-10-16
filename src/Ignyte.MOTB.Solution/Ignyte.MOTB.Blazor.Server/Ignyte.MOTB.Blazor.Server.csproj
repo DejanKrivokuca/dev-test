@@ -6,11 +6,15 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Ignyte.MOTB.Blazor.Client\Ignyte.MOTB.Blazor.Client.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
+    <PackageReference Include="Csla" Version="8.2.7" />
+    <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
+    <PackageReference Include="Csla.Blazor" Version="8.2.7" />
     <PackageReference Include="Ignyte.AddressDataTree" Version="3.1.0" />
     <PackageReference Include="Ignyte.TournamentBracket" Version="3.1.0" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="3.1.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="8.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="8.0.10" />
   </ItemGroup>
 
 </Project>

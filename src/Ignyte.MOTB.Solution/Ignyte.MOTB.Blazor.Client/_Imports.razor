@@ -5,5 +5,17 @@
 @using Microsoft.AspNetCore.Components.Web
 @using static Microsoft.AspNetCore.Components.Web.RenderMode
 @using Microsoft.AspNetCore.Components.Web.Virtualization
+@using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.JSInterop
 @using Ignyte.MOTB.Blazor.Client
+@using Csla
+@using Csla.Blazor
+@using Csla.Blazor.State
+@using Ignyte.MOTB.BusinessLayer
+@using Ignyte.MOTB.Blazor.Client.Components
+@using Ignyte.MOTB.Blazor.Client.RenderModeElements
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject RenderModeProvider RenderModeProviderInstance
+@inject StateManager StateManagerInstance
+@inject NavigationManager NavigationManagerInstance
+

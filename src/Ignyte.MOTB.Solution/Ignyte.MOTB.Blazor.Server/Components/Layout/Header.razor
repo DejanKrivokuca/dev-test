@@ -1,0 +1,121 @@
+﻿<section class="nav">
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+@*                 <a href="index.html" class="brand">
+                    <img class="img-fluid" src="/images/logo.png"
+                         alt="">
+                </a> *@
+                <NavLink class="brand" href="/">
+                    <img class="img-fluid" src="/assets/images/logo.png" alt="">
+                </NavLink>
+                <div class="burger-phone-icon-section">
+                    <button type="button" class="burger" id="burger">
+                        <span class="burger-line"></span>
+                        <span class="burger-line"></span>
+                        <span class="burger-line"></span>
+                    </button>
+                </div>
+                <span class="overlay" id="overlay"></span>
+                <div class="menu menu-section" id="menu">
+                    <ul class="menu-block">
+                        <li class="menu-item">
+                            <a class="menu-link" href="tournament.html">Tournaments </a>
+                        </li>
+                        <li class="menu-item">
+                            <a class="menu-link" href="dashboard.html">Leaderboards</a>
+                        </li>
+                        <li class="menu-item">
+                            <a class="menu-link" href="group.html">Groups</a>
+                        </li>
+                        <li class="menu-item">
+                            <a class="menu-link" href="how-to-play.html">How to Play</a>
+                        </li>
+                        <li class="menu-item">
+                            <NavLink class="menu-link" href="/settings">Settings</NavLink>
+                        </li>
+                        <li class="menu-item">
+                            <a class="menu-link" href="#">About</a>
+                        </li>
+                    </ul>
+                    <div class="header-get-call-section">
+                        <a class="header-login-btn" href="login.html">Login</a>
+                        <a class="header-sign-up-btn" href="sign-up.html">Sign up</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+</section>
+<section class="mobile-menu">
+    <section class="dashboard-mobile-version-nav">
+        <div class="nav-logo-bars-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 col-6">
+                        <div class="dashboard-mobile-version-nav-logo">
+                            @* <a href="#"><img src="/images/logo.png" alt=""></a> *@
+                            <NavLink href="/">
+                                <img src="/assets/images/logo.png" alt="">
+                            </NavLink>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-6">
+                        <div class="bar-and-login-btn">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-10">
+                                        <div class="header-login-btn">
+                                            <a href="login.html">Login</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-2">
+                                        <div class="dashboard-mobile-version-bars-icon">
+                                            <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                            <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="dashboard-mobile-version-nav-link-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="dashboard-mobile-version-nav-link">
+                        <ul>
+                            <li>
+                                <a href="tournament.html">TOURNAMENTS</a>
+                            </li>
+                            <li>
+                                <a href="dashboard.html">LEADERBOARDS</a>
+                            </li>
+                            <li>
+                                <a href="group.html">GROUPS</a>
+                            </li>
+                            <li>
+                                <a href="how-to-play.html">HOW TO PLAY</a>
+                            </li>
+                            <li>
+                                <NavLink href="/settings">SETTINGS</NavLink>
+                            </li>
+                            <li>
+                                <a href="#">ABOUT</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="nav-signup-btn">
+                        <a href="sign-up.html">Sign up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>

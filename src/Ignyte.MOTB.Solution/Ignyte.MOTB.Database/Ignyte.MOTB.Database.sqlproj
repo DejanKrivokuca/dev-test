@@ -822,5 +822,34 @@
     <Build Include="dbo\Stored Procedures\gsp_TFantasyEntry_SelectAllByForeignKeyTIdentityUserIdPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TFantasyEntry_SelectAllByForeignKeyTIdentityUserId.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TFantasyEntry_DeleteAllByForeignKeyTIdentityUserId.sql" />
+    <Build Include="dbo\Tables\TSetting.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_UpsertUsingUQ_TSetting_Name.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_Upsert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_Update.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectByUQ_TSetting_Name.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectByFieldPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectAllPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectAllCount.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_SelectAll.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_Insert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_ExistsByUQ_TSetting_Name.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_ExistsByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_ExistsByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_DeleteByUQ_TSetting_Name.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_DeleteByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TSetting_Delete.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TSetting_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TSetting_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TSetting_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TSetting_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectByPredictPaged.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />
   </ItemGroup>
 </Project>

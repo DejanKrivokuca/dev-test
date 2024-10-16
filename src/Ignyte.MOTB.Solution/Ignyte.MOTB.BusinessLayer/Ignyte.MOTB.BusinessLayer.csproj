@@ -5,8 +5,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Ignyte.AddressDataTree" Version="3.1.0" />
-    <PackageReference Include="Ignyte.TournamentBracket" Version="3.1.0" />
+    <PackageReference Include="Csla" Version="8.2.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>

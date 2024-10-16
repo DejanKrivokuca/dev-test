@@ -1,0 +1,106 @@
+﻿<section class="tournament-challenge-destination-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">Master of the Bracket</h4>
+                    <h5 class="wow fadeInUp" data-wow-duration="1700ms">Your Ultimate Tournament Challenge Destination!</h5>
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">Welcome to the thrilling world of Master of the Bracket, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game types, each designed to cater to diverse preferences and skill levels.</p>
+                </div>
+            </div>
+        </div>
+        <div class="bracket-image-text-total-section">
+            <div class="container">
+                <div class="row">
+                    @foreach (var bracket in Brackets)
+                    {
+                        <div class="col-lg-11 bracket-@bracket.Alignment-image-text-card-section bracket-left-image-text-card-total-section wow fadeInLeft" data-wow-delay="@bracket.Delay">
+                            <div class="row">
+                                @if (bracket.Alignment == "left")
+                                {
+                                    <div class="col-lg-4">
+                                        <div class="bracket-image">
+                                            <img src="@bracket.ImageUrl" alt="Bracket Image" />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div class="bracket-text">
+                                            <h5>@bracket.Title</h5>
+                                            <h6>@bracket.SubTitle</h6>
+                                            <p>@bracket.Description</p>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="col-lg-8">
+                                        <div class="bracket-text">
+                                            <h5>@bracket.Title</h5>
+                                            <h6>@bracket.SubTitle</h6>
+                                            <p>@bracket.Description</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="bracket-image">
+                                            <img src="@bracket.ImageUrl" alt="Bracket Image" />
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text bottom-section-text">
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">Join Master of the Bracket for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game type for everyone. Don't miss the chance to win big and claim your status as the true Master of the Bracket and let the games begin!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<BracketModel> Brackets = new List<BracketModel>
+    {
+        new BracketModel
+        {
+            Alignment = "left",
+            ImageUrl = "images/bracket-image1.jpg",
+            Title = "Traditional Bracket",
+            SubTitle = "Predict the Glory, Claim the Prize!",
+            Description = "Dive into the heart of the tournament action by entering our Traditional Bracket game. Select your picks for every game, predict the final outcome, and compete for a chance to win the impressive $1000 prize pool provided by Master of the Bracket. It's time to showcase your sports intuition and claim the title of Bracket Master!",
+            Delay = ".4s"
+        },
+        new BracketModel
+        {
+            Alignment = "right",
+            ImageUrl = "images/bracket-image2.jpg",
+            Title = "Fantasy Bracket",
+            SubTitle = "Draft, Strategize, Triumph!",
+            Description = "Unleash your inner tournament manager with our Fantasy Bracket game. Build your dream squad by strategically drafting teams based on their prices and expected performance. Accumulate points as your drafted teams conquer the tournament, and secure your spot at the top of the leaderboard. With a $1000 prize pool on the line, every win could lead you to fantasy bracket glory!",
+            Delay = ".6s"
+        },
+        new BracketModel
+        {
+            Alignment = "left",
+            ImageUrl = "images/bracket-image3.jpg",
+            Title = "Random Pick Bracket",
+            SubTitle = "Leave it to Fate, Reap the Rewards!",
+            Description = "Embrace the unpredictability of sports with our Random Pick Bracket. Invest $2 towards the prize pool, and let fate decide your team. You could end up with a dark horse or a tournament favorite! Compete against others who trust the luck of the draw, and if your randomly assigned team emerges victorious, you'll share the prize pool with fellow risk-takers. It's a thrilling gamble where anyone can become the Master of the Bracket!",
+            Delay = ".8s"
+        }
+    };
+
+    public class BracketModel
+    {
+        public required string Alignment { get; set; } // "left" or "right"
+        public required string ImageUrl { get; set; }
+        public required string Title { get; set; }
+        public required string SubTitle { get; set; }
+        public required string Description { get; set; }
+        public required string Delay { get; set; }
+    }
+}

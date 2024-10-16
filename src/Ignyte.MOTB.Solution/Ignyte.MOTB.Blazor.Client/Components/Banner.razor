@@ -1,0 +1,81 @@
+﻿<section class="main-banner-slider-section">
+    <div class="owl-carousel home-banner-slider owl-theme">
+        @foreach (var banner in Banners)
+        {
+            <div class="item">
+                <div class="home-page-main-banner">
+                    <div class="main-banner-image">
+                        <img src="@banner.ImageUrl" alt="Banner Image" />
+                    </div>
+                    <div class="home-page-banner-inner-section">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-8">
+                                    <div class="main-banner-text">
+                                        <h1 class="wow fadeInUp" data-wow-duration="@banner.FadeInUpDelay">@banner.Title</h1>
+                                        <div class="banner-basketball-team-list wow fadeInUp" data-wow-duration="@banner.BannerBasketballTeamListFadeInUpDelay">
+                                            <ul>
+                                                @foreach (var item in banner.TeamList)
+                                                {
+                                                    <li>@item</li>
+                                                    @if (item != banner.TeamList.Last())
+                                                    {
+                                                        <span>|</span>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                        <div class="main-banner-btn wow fadeInUp" data-wow-duration="@banner.MainBannerBtnFadeInUpDelay">
+                                            <a class="solid-btn" href="@banner.ButtonLink">@banner.ButtonText</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private List<BannerModel> Banners = new List<BannerModel>
+    {
+        new BannerModel
+        {
+            ImageUrl = "images/home-page-banner.jpg",
+            Title = "Basketball Tournament 01",
+            TeamList = new List<string> { "Men’s Basketball", "NCAA 2024", "10/10 Team" },
+            ButtonText = "More Details",
+            ButtonLink = "#",
+            MainBannerBtnFadeInUpDelay = "1900ms",
+            BannerBasketballTeamListFadeInUpDelay = "1700ms",
+            FadeInUpDelay = "1500ms"
+        },
+        new BannerModel
+        {
+            ImageUrl = "images/home-page-banner.jpg",
+            Title = "Basketball Tournament 02",
+            TeamList = new List<string> { "Men’s Basketball", "NCAA 2024", "10/10 Team" },
+            ButtonText = "More Details",
+            ButtonLink = "#",
+            MainBannerBtnFadeInUpDelay = "1900ms",
+            BannerBasketballTeamListFadeInUpDelay = "1700ms",
+            FadeInUpDelay = "1500ms"
+        }
+    };
+
+    public class BannerModel
+    {
+        public required string ImageUrl { get; set; }
+        public required string Title { get; set; }
+        public required List<string> TeamList { get; set; }
+        public required string ButtonText { get; set; }
+        public required string ButtonLink { get; set; }
+
+        public required string MainBannerBtnFadeInUpDelay { get; set; }
+        public required string BannerBasketballTeamListFadeInUpDelay { get; set; }
+        public required string FadeInUpDelay { get; set; }
+    }
+}

@@ -1,0 +1,94 @@
+﻿@page "/settings"
+@using Ignyte.MOTB.Blazor.Client.RenderModeElements
+@using Ignyte.MOTB.BusinessLayer.Settings
+
+@* @attribute [StreamRendering] *@
+@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
+@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+@* @rendermode InteractiveServer *@
+@* @rendermode InteractiveWebAssembly *@
+@rendermode InteractiveAuto
+
+@inject IDataPortal<SettingList> settingListPortal
+@inject IDataPortal<ReadOnlySettingListTotalCount> readOnlySettingListTotalCount
+@inject ViewModel<SettingList> vm
+@inject ILogger<ListSetting> Logger
+
+
+<PageTitle>Settings</PageTitle>
+
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+@if (vm.Exception is not null)
+{
+    <p class="alert-danger">@vm.Exception.ToString()</p>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <p class="alert-danger">@_errorMessage</p>
+}
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Settings...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    @* <h4 class="wow fadeInUp" data-wow-duration="500ms">Settings</h4> *@
+                    <h4>Settings</h4>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid mt-3">
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col">
+                    <div class="">
+                        <label for="selectPageSize">Items per page:</label>
+                        <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select w-25 form-select-sm" aria-label=".form-select-sm">
+                            <option>5</option>
+                            <option selected>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                </div>
+
+                <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                <FilterInput FilterName="Value" ComponentId="valueFilterInput" OnChanged="ValueClicked"></FilterInput>
+                <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
+
+                <div class="col-sm mt-3">
+                    <p>
+                        <div type="button" class="btn btn-outline-info" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/editsetting"))">Add setting</div>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row wow fadeInLeft" data-wow-delay="500ms">
+            <QuickGrid ItemsProvider="@_settingListProvider" class="table table-striped" Pagination="@_pagination" @ref="_settingListGrid">
+                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                <PropertyColumn Property="@(p => p.Value)" Title="@Value" class="align-middle text-start value-width" Sortable="true"/>
+                <PropertyColumn Property="@(p => p.Description)" Title="@Description" class="align-middle text-start description-width" Sortable="true"/>
+
+                <TemplateColumn Context="setting" class="text-end">
+                    <div type="button" class="btn btn-outline-primary" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/editsetting/{setting.Key}"))">Edit</div>
+                    <div type="button" class="btn btn-outline-secondary" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/detailssetting/{setting.Key}"))">Details</div>
+                    <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteSetting(setting.Key))">Delete</div>
+                </TemplateColumn>
+            </QuickGrid>
+            <Paginator State="@_pagination"/>
+        </div>
+    </MainContainer>
+}
