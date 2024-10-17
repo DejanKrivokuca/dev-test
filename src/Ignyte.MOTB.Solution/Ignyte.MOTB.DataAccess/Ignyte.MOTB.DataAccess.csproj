@@ -7,11 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="8.0.8" />
+    <Compile Remove="SharedQuery\**" />
+    <EmbeddedResource Remove="SharedQuery\**" />
+    <None Remove="SharedQuery\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="SharedQuery\" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="8.0.8" />
   </ItemGroup>
 
 </Project>

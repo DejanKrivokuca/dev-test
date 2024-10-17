@@ -1,0 +1,22 @@
+﻿using Csla;
+using Ignyte.MOTB.DataAccess.Groups;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ignyte.MOTB.BusinessLayer.Groups
+{
+    public partial class ReadOnlyGroupInfo
+    {
+        [FetchChild]
+        private void Fetch(GroupDTO data)
+        {
+            Key = data.Key;
+            Name = data.Name;
+            IsPublic = data.IsPublic;
+            ShortName = data.ShortName;
+        }
+    }
+}

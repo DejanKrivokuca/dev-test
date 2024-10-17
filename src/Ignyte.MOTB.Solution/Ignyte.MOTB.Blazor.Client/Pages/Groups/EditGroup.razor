@@ -1,0 +1,95 @@
+﻿@page "/editgroup"
+@page "/editgroup/{Key:guid}"
+@using Ignyte.MOTB.Blazor.Client.Components.CSLA
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.Blazor.Client.RenderModeElements
+
+@attribute [StreamRendering]
+@rendermode  InteractiveAuto
+@* @rendermode InteractiveServer *@
+
+@inject Csla.Blazor.State.StateManager StateManager
+@inject IDataPortal<Group> groupEditPortal
+@inject ViewModel<Group> vm
+@inject NavigationManager NavigationManager
+@inject RenderModeProvider renderModeProvider
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+<div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@if (vm.Model == null || !IsInteractive)
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                </div>
+            </div>
+        </div>
+    </MainContainer>
+}
+else
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <div class="wow fadeInUp" data-wow-duration="500ms">
+                        <h1>Edit Group</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row wow fadeInLeft" data-wow-delay="500ms">
+            <p>
+                <a href="/groups">Back to Groups</a>
+            </p>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                <div>
+                    <label>
+                        <input type="radio" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" /> Public
+                    </label>
+                    <label>
+                        <input type="radio" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" /> Private
+                    </label>
+                </div>
+
+
+                <tr>
+                    <div style="border: 1px solid black; padding: 10px;">
+                        <p>Three option pricing selection box</p>
+                        <label>
+                            <input type="radio" name="pricing" value="free" /> Free
+                        </label>
+                        <label>
+                            <input type="radio" name="pricing" value="2" /> $2/tournament
+                        </label>
+                        <label>
+                            <input type="radio" name="pricing" value="5" /> $5/year
+                        </label>
+                    </div>
+                </tr>
+                
+                </tbody>
+            </table>
+        </div>
+        <div class="wow fadeInLeft" data-wow-delay="500ms">
+            <button class="btn btn-outline-primary" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</button>
+            <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteGroup(Key))">Delete</div>
+        </div>
+    </MainContainer>
+
+}

@@ -1,0 +1,15 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.DataAccess.Models;
+
+namespace Ignyte.MOTB.DataAccess.Groups.Models;
+
+public partial class GroupListModel : IModel
+{
+    public int Id { get; set; }
+
+    [MaxLength(64)] public string? Name { get; set; }
+
+    [MaxLength(64)] public string? ShortName { get; set; }
+
+    public bool? IsPublic { get; set; }
+}

@@ -1,11 +1,11 @@
 using Csla.Configuration;
 using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.Blazor.Server.Components;
 using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.DataLayer.Authentication.Extensions;
 using Ignyte.MOTB.DataLayer.Authentication.Services;
+using Ignyte.MOTB.DataLayer.Entities;
 using Ignyte.Testplanr.Blazor;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Identity;
@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Ignyte.MOTB.Blazor.Server.Components;
 
 
 const string BlazorClientPolicy = "AllowAllOrigins";
@@ -80,7 +81,7 @@ builder.Services.AddCsla(o => o
 
 // configure DAL
 // for DLG
-builder.Services.AddDalDLG();
+builder.Services.AddDLGDal();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -135,6 +136,9 @@ app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 app.UseAntiforgery();
+app.MapControllers();
+
+app.MapControllers();
 
 app.UseCsla();
 

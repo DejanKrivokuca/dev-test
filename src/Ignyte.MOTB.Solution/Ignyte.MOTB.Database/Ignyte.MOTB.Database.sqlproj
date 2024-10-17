@@ -844,10 +844,10 @@
     <Build Include="dbo\Stored Procedures\usp_TSetting_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TSetting_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TSetting_SelectByPredictPaged.sql" />
-    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectAllCountByField.sql" />
-    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectAllCountByPredict.sql" />
-    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectByPredict.sql" />
-    <Build Include="dbo\Stored Procedures\usp_TTournament_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_SelectAllCountByField.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

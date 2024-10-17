@@ -1,0 +1,50 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Csla;
+using Ignyte.MOTB.DataAccess.Groups;
+
+namespace Ignyte.MOTB.BusinessLayer.Groups
+{
+    [Serializable]
+    public partial class Group : BusinessBase<Group>
+    {
+        public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
+
+        public Guid? Key
+        {
+            get => GetProperty(KeyProperty);
+            set => SetProperty(KeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
+
+        [Required]
+        public string Name
+        {
+            get => GetProperty(NameProperty);
+            set => SetProperty(NameProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NameLengthProperty = RegisterProperty<int>(nameof(NameLength));
+        public int NameLength
+        {
+            get => GetProperty(NameLengthProperty);
+            set => SetProperty(NameLengthProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
+
+        public bool? IsPublic
+        {
+            get => GetProperty(IsPublicProperty);
+            set => SetProperty(IsPublicProperty, value);
+        }
+
+        public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName);
+
+        public string? ShortName
+        {
+            get => GetProperty(ShortNameProperty);
+            set => SetProperty(ShortNameProperty, value);
+        } 
+    }
+}

@@ -1,0 +1,111 @@
+﻿@page "/groups"
+
+@using System.Diagnostics
+@using Ignyte.MOTB.DataAccess.Groups.Query
+@using Newtonsoft.Json
+@using Ignyte.MOTB.Blazor.Client.RenderModeElements
+@using Ignyte.MOTB.BusinessLayer.Groups
+
+@attribute [StreamRendering]
+@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
+
+@inject Csla.Blazor.State.StateManager StateManager
+@inject IDataPortal<GroupList> groupListPortal
+@inject ViewModel<GroupList> vm
+@inject NavigationManager NavigationManager
+@inject ILogger<ListGroup> Logger
+@inject RenderModeProvider renderModeProvider
+@inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
+
+<PageTitle>Group list</PageTitle>
+<h1>Group list</h1>
+<style>
+    .name-width {
+        width: 300px;
+    }
+    .value-width {
+        width: 150px;
+    }
+    .description-width {
+        width: 200px;
+    }
+</style>
+
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@if (vm.Model == null || !IsInteractive)
+{
+    <StaticText>
+        <p>Loading Group List...</p>
+    </StaticText>
+}
+else
+{
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="">
+                    <label for="selectPageSize">Items per page:</label>
+                    <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select w-25 form-select-sm" aria-label=".form-select-sm">
+                        <option>5</option>
+                        <option selected>10</option>
+                        <option>20</option>
+                        <option>50</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="nameFilterInput">Name</span>
+                    </div>
+                    <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text" id="shortNameFilterInput">Short name</span>
+                    </div>
+                    <input type="search" @oninput="ShortNameClicked" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
+                </div>
+            </div>
+            <div class="col-sm">
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <label class="input-group-text">Public/Private</label>
+                    </div>
+                    <select @onchange="PublicFilterChanged" class="form-select">
+                        <option value="All">All</option>
+                        <option value="Public">Public</option>
+                        <option value="Private">Private</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm mt-3">
+                <p>
+                    <div type="button" class="btn btn-outline-info" @onclick="@(() => NavigationManager.NavigateTo($"/editgroup"))">Add group</div>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <QuickGrid  ItemsProvider="@_groupListProvider" class="table table-striped" Pagination="@_pagination" @ref="_groupListGrid">
+        <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+        <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+        <PropertyColumn Property="@(p => p.IsPublic)" Title="IsPublic" class="align-middle text-start">
+        </PropertyColumn>
+        <TemplateColumn Context="group" class="text-end">
+            <div type="button" class="btn btn-outline-primary" @onclick="@(() => NavigationManager.NavigateTo($"/editgroup/{group.Key}"))">Edit</div>
+            <div type="button" class="btn btn-outline-secondary" @onclick="@(() => NavigationManager.NavigateTo($"/detailsgroup/{group.Key}"))">Details</div>
+            <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
+        </TemplateColumn>
+    </QuickGrid> 
+    <Paginator State="@_pagination"/>
+}

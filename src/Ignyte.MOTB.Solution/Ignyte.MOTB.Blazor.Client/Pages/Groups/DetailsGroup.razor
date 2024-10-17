@@ -1,0 +1,77 @@
+﻿@page "/detailsgroup/{Key:guid}"
+@using Ignyte.MOTB.BusinessLayer.Groups
+
+@inject Csla.Blazor.State.StateManager StateManager
+@inject IDataPortal<Group> groupEditPortal
+@inject ViewModel<Group> vm
+@inject NavigationManager NavigationManager
+@rendermode InteractiveAuto
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+@if (vm.Model == null)
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                </div>
+            </div>
+        </div>
+    </MainContainer>
+}
+else
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <div class="wow fadeInUp" data-wow-duration="500ms">
+                        <h1>Details of Group</h1>
+                        <p>This component demonstrates editing a BusinessBase-derived object.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row wow fadeInLeft" data-wow-delay="500ms">
+            <p>
+                <a href="/groups">Back to Groups</a>
+            </p>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th></th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>@vm.Model.Name</td>
+                </tr>
+                <tr>
+                    <td>Short Name</td>
+                    <td>@vm.Model.ShortName</td>
+                </tr>
+                <tr>
+                    <td>IsPublic</td>
+                    <td>@vm.Model.IsPublic</td>
+                </tr>
+                <tr>
+                    <td>Name length</td>
+                    <td>@vm.Model.NameLength</td>
+                </tr>
+                <tr>
+                    <td>IsNew</td>
+                    <td>@vm.Model.IsNew</td>
+                </tr>
+                <tr>
+                    <td>IsSavable</td>
+                    <td>@vm.Model.IsSavable</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </MainContainer>
+}

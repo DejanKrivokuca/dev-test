@@ -1,0 +1,407 @@
+﻿using Ignyte.MOTB.DataAccess;
+using System.Data.Odbc;
+using Ignyte.MOTB.DataAccess.Models;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.IdentityModel.Tokens;
+using System.Xml.Linq;
+using static Azure.Core.HttpHeader;
+using System.Security.Cryptography.X509Certificates;
+using System;
+using System.Diagnostics;
+using Ignyte.MOTB.DataAccess.Groups.Models;
+using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.Groups;
+
+namespace Ignyte.MOTB.DataLayer.Entities
+{
+    public class GroupDLGDal : IGroupDal
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<GroupDTO>> FetchAsync()
+        {
+
+            var dbGroups = await TGroup.SelectAllAsync();
+            var result = from r in dbGroups
+                select new GroupDTO()
+                {
+                    Key = r.Key,
+                    Name = r.Name,
+                    IsPublic = r.IsPublic,
+                    ShortName = r.ShortName
+                    //GroupPricing = r.GroupPricing
+                };
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public List<GroupDTO> Fetch()
+        {
+            var dbGroups = TGroup.SelectAll();
+            var result = from r in dbGroups
+                select new GroupDTO()
+                {
+                    Key = r.Key,
+                    Name = r.Name,
+                    IsPublic = r.IsPublic,
+                    ShortName = r.ShortName
+                    //GroupPricing = r.GroupPricing
+                };
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<GroupDTO>> FetchAsync(string nameFilter)
+        {
+            var dbGroups = await TGroup.SelectByFieldAsync("Name", nameFilter);
+            var result = from r in dbGroups
+                select new GroupDTO
+                {
+                    Key = r.Key,
+                    Name = r.Name,
+                    IsPublic = r.IsPublic,
+                    ShortName = r.ShortName
+                    //GroupPricing = r.GroupPricing
+                };
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public List<GroupDTO> Fetch(string nameFilter)
+        {
+            var dbGroups = TGroup.SelectByField("Name", nameFilter);
+            var result = from r in dbGroups
+                select new GroupDTO
+                {
+                    Key = r.Key,
+                    Name = r.Name,
+                    IsPublic = r.IsPublic,
+                    ShortName = r.ShortName
+                    //GroupPricing = r.GroupPricing
+                };
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
+
+                var predict = CreatePredict(groupListQueryPageObject);
+
+                var dbGroupTotalCount =
+                    await TGroup.SelectAllCountByPredictAsync(predict);
+
+                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
+                var sortByWithDirection = "";
+                if (!string.IsNullOrEmpty(groupListQueryPageObject.SortBy))
+                {
+                    sortByWithDirection = $"[{groupListQueryPageObject.SortBy}]";
+                    switch (groupListQueryPageObject.SortDirection)
+                    {
+                        case SortDirection.Descending:
+                            sortByWithDirection += " DESC";
+                            break;
+                        case SortDirection.Ascending:
+                            sortByWithDirection += " ASC";
+                            break;
+                        case SortDirection.Auto:
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+                }
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
+
+                var pageSize = groupListQueryPageObject.Take;
+                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
+                               groupListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbGroupDTOList = (await TGroup.SelectByPredictPagedAsync(predict,
+                        (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => new GroupDTO()
+                    {
+                        Key = element.Key,
+                        Name = element.Name,
+                        IsPublic = element.IsPublic,
+                        ShortName = element.ShortName
+                    }).ToList();
+                return new GroupListWithTotalCountModel()
+                { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
+
+                var predict = CreatePredict(groupListQueryPageObject);
+
+                var dbGroupTotalCount =
+                    TGroup.SelectAllCountByPredict(predict);
+
+                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
+                var sortByWithDirection = "";
+                if (!string.IsNullOrEmpty(groupListQueryPageObject.SortBy))
+                {
+                    sortByWithDirection = $"[{groupListQueryPageObject.SortBy}]";
+                    switch (groupListQueryPageObject.SortDirection)
+                    {
+                        case SortDirection.Descending:
+                            sortByWithDirection += " DESC";
+                            break;
+                        case SortDirection.Ascending:
+                            sortByWithDirection += " ASC";
+                            break;
+                        case SortDirection.Auto:
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+                }
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
+
+                var pageSize = groupListQueryPageObject.Take;
+                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
+                               groupListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbGroupDTOList = TGroup.SelectByPredictPaged(predict,
+                        (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => new GroupDTO()
+                    {
+                        Key = element.Key,
+                        Name = element.Name,
+                        IsPublic = element.IsPublic,
+                        ShortName = element.ShortName
+                    }).ToList();
+                return new GroupListWithTotalCountModel()
+                { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<GroupDTO> FetchAsync(Guid key)
+        {
+            var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(key));
+            if (dbGroup == null)
+                throw new DataNotFoundException("Project");
+            var result = 
+                new GroupDTO
+                {
+                    Key = dbGroup.Key,
+                    Name = dbGroup.Name,
+                    IsPublic = dbGroup.IsPublic,
+                    ShortName = dbGroup.ShortName
+                    //GroupPricing = dbGroup.GroupPricing
+                };
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public GroupDTO Fetch(Guid key)
+        {
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(key));
+            if (dbGroup == null)
+                throw new DataNotFoundException("Project");
+            var result = 
+                new GroupDTO
+                {
+                    Key = dbGroup.Key,
+                    Name = dbGroup.Name,
+                    IsPublic = dbGroup.IsPublic,
+                    ShortName = dbGroup.ShortName
+                    //GroupPricing = dbGroup.GroupPricing
+                };
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Group"></param>
+        /// <returns></returns>
+        public async Task<GroupDTO> InsertAsync(GroupDTO group)
+        {
+            var dbGroup = new TGroup()
+            {
+                Name = group.Name,
+                IsPublic = group.IsPublic,
+                ShortName = group.ShortName,
+                LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                TMessageBoardKey = EntityConstants.TMessageBoardKey
+            };
+
+            await dbGroup.InsertAsync(true);
+            group.Key = dbGroup.Key;
+
+            return await Task.FromResult(group);
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Group"></param>
+        /// <returns></returns>
+        public async Task<GroupDTO> UpdateAsync(GroupDTO Group)
+        {
+            if (await TGroup.ExistsAsync(new TGroupPrimaryKey(Group.Key)))
+            {
+                var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(Group.Key));
+                if (dbGroup != null)
+                {
+                    dbGroup.Name = Group.Name;
+                    dbGroup.IsPublic = Group.IsPublic;
+                    dbGroup.ShortName = Group.ShortName;
+                    //Group.GroupPricing = Group.GroupPricing;
+                    await dbGroup.UpdateAsync();
+                }
+            }
+            return await Task.FromResult(Group);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public async Task<bool> DeleteAsync(Guid key)
+        {
+            if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
+            {
+                return await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
+            }
+
+            return await Task.FromResult(false);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchAsyncPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(groupListQueryPageObject);
+                return await TGroup.SelectAllCountByPredictAsync(predict);
+
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(groupListQueryPageObject);
+                return TGroup.SelectAllCountByPredict(predict);
+
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        public string CreatePredict(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            var predict = "";
+
+            if (groupListQueryPageObject.IsPublicSearchTerm == "Public")
+            {
+
+                predict =
+                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 1";
+            }
+            else if (groupListQueryPageObject.IsPublicSearchTerm == "Private")
+            {
+
+                predict =
+                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 0";
+            }
+            else
+            {
+                predict =
+                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%'";
+            }
+
+            return predict;
+        }
+    }
+}

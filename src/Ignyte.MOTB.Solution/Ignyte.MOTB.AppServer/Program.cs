@@ -1,7 +1,7 @@
 using Csla.Blazor.State;
 using Csla.Configuration;
 using Csla.State;
-using Ignyte.MOTB.DataLayer.Extensions;
+//using Ignyte.MOTB.DataLayer.Extensions;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 
 namespace Ignyte.MOTB.AppServer
@@ -65,7 +65,7 @@ namespace Ignyte.MOTB.AppServer
             //        .ClientSideDataPortal(co => co
             //            .UseLocalProxy())));
 
-            builder.Services.AddDalDLG();
+            //builder.Services.AddDLGDal();
 
             var app = builder.Build();
 

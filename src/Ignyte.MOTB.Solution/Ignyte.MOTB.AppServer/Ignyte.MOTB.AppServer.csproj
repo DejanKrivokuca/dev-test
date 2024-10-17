@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.Blazor.Server\Ignyte.MOTB.Blazor.Server.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
   </ItemGroup>
 
