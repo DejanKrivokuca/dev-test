@@ -284,17 +284,34 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<GroupDTO> InsertAsync(GroupDTO group)
         {
-            var dbGroup = new TGroup()
-            {
-                Name = group.Name,
-                IsPublic = group.IsPublic,
-                ShortName = group.ShortName,
-                LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
-                TMessageBoardKey = EntityConstants.TMessageBoardKey
-            };
+            TransactionHelper.BeginTransaction();
 
-            await dbGroup.InsertAsync(true);
-            group.Key = dbGroup.Key;
+            try
+            {
+                var dbMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = EntityConstants.TIdentityUsername,
+                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                };
+                await dbMessageBoard.InsertAsync(true);
+
+                var dbGroup = new TGroup()
+                {
+                    Name = group.Name,
+                    IsPublic = group.IsPublic,
+                    ShortName = group.ShortName,
+                    LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                    TMessageBoardKey = (Guid)dbMessageBoard.Key
+                };
+
+                await dbGroup.InsertAsync(true);
+                group.Key = dbGroup.Key;
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex) {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
 
             return await Task.FromResult(group);
         }
