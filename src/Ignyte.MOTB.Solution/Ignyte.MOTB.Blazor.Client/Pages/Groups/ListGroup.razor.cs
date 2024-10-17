@@ -68,8 +68,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         string _shortNameFilter = string.Empty;
 
         private string _renderMode = "unknown";
-        // private int _totalCount = 0;
-        //*******************************************************************
+
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "ShortName" : "ShortName (F)";
 
@@ -93,14 +92,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         {
             if (firstRender)
             {
-                var localRenderMode = renderModeProvider.GetRenderMode(this);
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
                 if (localRenderMode is RenderModeElements.RenderModes.WasmInteractive or RenderModeElements.RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    Logger.LogInformation($"---------------------- Usli u OnAfterRenderAsync za {_renderMode}");
-                    Logger.LogInformation($"---------------------- U OnAfterRenderAsync za {vm.ViewModelErrorText}");
-                    Logger.LogInformation($"---------------------- U OnAfterRenderAsync za {vm.Exception}");
                     if (localRenderMode is RenderModeElements.RenderModes.ServerInteractive)
                     {
                         StateHasChanged();
@@ -115,9 +111,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         protected override async Task OnInitializedAsync()
         {
             // Every page _must_ initialize the state manager
-            await StateManager.InitializeAsync();
+            await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = renderModeProvider.GetRenderMode(this);
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
             var mainCriteria = new GroupListQueryPageObjectCriteria(new GroupListQueryPageObject());

@@ -29,7 +29,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         {
             if (firstRender)
             {
-                var localRenderMode = renderModeProvider.GetRenderMode(this);
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
@@ -47,12 +47,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         protected override async Task OnInitializedAsync()
         {
             // Every page _must_ initialize the state manager
-            await StateManager.InitializeAsync();
+            await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = renderModeProvider.GetRenderMode(this);
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManager.NavigateTo("/groups");
+            vm.Saved += () => NavigationManagerInstance.NavigateTo("/groups");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)

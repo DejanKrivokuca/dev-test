@@ -2,17 +2,13 @@
 @page "/editgroup/{Key:guid}"
 @using Ignyte.MOTB.Blazor.Client.Components.CSLA
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.Blazor.Client.RenderModeElements
 
 @attribute [StreamRendering]
 @rendermode  InteractiveAuto
 @* @rendermode InteractiveServer *@
 
-@inject Csla.Blazor.State.StateManager StateManager
 @inject IDataPortal<Group> groupEditPortal
 @inject ViewModel<Group> vm
-@inject NavigationManager NavigationManager
-@inject RenderModeProvider renderModeProvider
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 
@@ -35,61 +31,162 @@
 else
 {
     <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <div class="wow fadeInUp" data-wow-duration="500ms">
-                        <h1>Edit Group</h1>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Edit Group</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="individual-group-select-section">
+                            <div class="individual-group-radio-input-section">
+                                <input type="radio" id="public" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" />
+                                <label for="public">Public</label>
+                                <input type="radio" id="private" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" />
+                                <label for="private" class="select-group-label">Private</label>
+                            </div>
+                        </div>
+
+                        @*                     <div>
+                    <label>
+                    <input type="radio" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" /> Public
+                    </label>
+                    <label>
+                    <input type="radio" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" /> Private
+                    </label>
+                    </div> *@
+
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="row wow fadeInLeft" data-wow-delay="500ms">
-            <p>
-                <a href="/groups">Back to Groups</a>
-            </p>
-            <table class="table">
-                <thead>
-                <tr>
-                    <th></th>
-                    <th></th>
-                </tr>
-                </thead>
-                <tbody>
-                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
-                <div>
-                    <label>
-                        <input type="radio" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" /> Public
-                    </label>
-                    <label>
-                        <input type="radio" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" /> Private
-                    </label>
-                </div>
 
+            <div class="group-name-short-name-pricing-field-section">
+                <div class="container">
+                    <div class="row">
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                        <div class="col-12">
+                            <div class="url-text">
+                                <h5>URL: www.masterofthebracket.com/TexasFans</h5>
+                            </div>
+                        </div>
+                        <div class="group-create-pricing-section">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <label for="">Pricing<span class="red-color">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="select-pricing-total-section">
+                                        <input checked type="radio" id="pricing1" name="pricing">
+                                        <label for="pricing1">
+                                            <div class="pricing-select-inner-section">
+                                                <div class="pricing-title-text">
+                                                    <h5>Free</h5>
+                                                </div>
+                                                <div class="pricing-offer-list">
+                                                    <ul>
+                                                        <li>1-4 Members</li>
+                                                        <li>Unlimited Tournaments</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="select-pricing-total-section">
+                                        <input type="radio" id="tournament" name="pricing">
+                                        <label for="tournament">
+                                            <div class="pricing-select-inner-section">
+                                                <div class="pricing-title-text">
+                                                    <h5><sup><span class="sup-text">$</span></sup>2/<sub><span class="sub-text">Tournament</span></sub></h5>
+                                                </div>
+                                                <div class="pricing-offer-list">
+                                                    <ul>
+                                                        <li>Unlimited Members</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="select-pricing-total-section">
+                                        <input type="radio" id="year" name="pricing">
+                                        <label for="year">
+                                            <div class="pricing-select-inner-section">
+                                                <div class="pricing-title-text">
+                                                    <h5><sup><span class="sup-text">$</span></sup>5/<sub><span class="sub-text">Year</span></sub></h5>
+                                                </div>
+                                                <div class="pricing-offer-list">
+                                                    <ul>
+                                                        <li>Unlimited Everything</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
 
-                <tr>
-                    <div style="border: 1px solid black; padding: 10px;">
-                        <p>Three option pricing selection box</p>
-                        <label>
-                            <input type="radio" name="pricing" value="free" /> Free
-                        </label>
-                        <label>
-                            <input type="radio" name="pricing" value="2" /> $2/tournament
-                        </label>
-                        <label>
-                            <input type="radio" name="pricing" value="5" /> $5/year
-                        </label>
+                                <div class="col-md-12">
+                                    <div class="group-create-cancel-create-btn">
+                                        <a class="back-btn" href="/groups">Back to Groups</a>
+                                        <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteGroup(Key))">Delete</a>
+                                        <a class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
-                </tr>
-                
-                </tbody>
-            </table>
+                </div>
+            </div>
+
+            @*  <div class="row wow fadeInLeft" data-wow-delay="500ms">
+        <p>
+        <a href="/groups">Back to Groups</a>
+        </p>
+        <table class="table">
+        <thead>
+        <tr>
+        <th></th>
+        <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+
+
+
+        <tr>
+        <div style="border: 1px solid black; padding: 10px;">
+        <p>Three option pricing selection box</p>
+        <label>
+        <input type="radio" name="pricing" value="free" /> Free
+        </label>
+        <label>
+        <input type="radio" name="pricing" value="2" /> $2/tournament
+        </label>
+        <label>
+        <input type="radio" name="pricing" value="5" /> $5/year
+        </label>
         </div>
+        </tr>
+
+        </tbody>
+        </table>
+        </div>
+
         <div class="wow fadeInLeft" data-wow-delay="500ms">
-            <button class="btn btn-outline-primary" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</button>
-            <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteGroup(Key))">Delete</div>
-        </div>
+        <button class="btn btn-outline-primary" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</button>
+        <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteGroup(Key))">Delete</div>
+        </div> *@
+        </section>
     </MainContainer>
 
 }

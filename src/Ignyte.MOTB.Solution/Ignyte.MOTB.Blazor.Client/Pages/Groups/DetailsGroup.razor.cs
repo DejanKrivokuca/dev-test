@@ -14,7 +14,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
         protected override async Task OnInitializedAsync()
         {
             // Every page _must_ initialize the state manager
-            await StateManager.InitializeAsync();
+            await StateManagerInstance.InitializeAsync();
             await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
         }
     }
