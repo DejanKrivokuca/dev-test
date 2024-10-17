@@ -1,11 +1,22 @@
 ﻿@if (Property.CanRead)
 {
+    @*
     <tr>
-        <td>@(Property.FriendlyName)</td>
         <td>
-            <TextInput Property="@Property" />
+            @(Property.FriendlyName)
         </td>
-    </tr>
+        <td> 
+            <TextInput Property="@Property"/>
+        </td>
+    </tr> 
+    *@
+
+    <div class="col-md-6 mb-4">
+        <div class="group-name-short-name-field-input-label">
+            <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
+            <TextInput Property="@Property"/>
+        </div>
+    </div>
 }
 
 @code {

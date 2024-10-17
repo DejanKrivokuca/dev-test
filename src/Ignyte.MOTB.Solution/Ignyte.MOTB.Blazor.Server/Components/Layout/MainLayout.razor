@@ -1,13 +1,16 @@
 ﻿@inherits LayoutComponentBase
 
-<main>
-    <!-- <-----------------header section start--------------->
-    <Header></Header>
-    <!-- <-----------------header section End--------------->
-    <article class="content px-4">
-        @Body
-    </article>
-</main>
+<div class="main-wrapper">
+
+    @* <main> *@
+        <!-- <-----------------header section start--------------->
+        <Header></Header>
+        <!-- <-----------------header section End--------------->
+        @* <article> *@
+            @Body
+        @* </article> *@
+    @* </main> *@
+</div>
 
 <!-- <-----------------footer section start--------------->
 <Footer></Footer>

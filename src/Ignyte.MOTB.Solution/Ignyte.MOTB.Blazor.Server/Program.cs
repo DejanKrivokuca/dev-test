@@ -146,6 +146,8 @@ app.UseCors(BlazorClientPolicy); // This must be used or failed to Fetch will be
 
 app.MapControllers();
 
+app.MapControllers();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AddInteractiveWebAssemblyRenderMode()

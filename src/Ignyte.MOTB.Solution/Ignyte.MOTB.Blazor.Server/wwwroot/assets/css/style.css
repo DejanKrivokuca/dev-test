@@ -45,8 +45,10 @@
 @font-face {
     src: url(../fonts/tw-cen-mt-font/Tw\ Cen\ MT.ttf), format('ttf');
 }
-
 /* josefin-sans-font end*/
+
+
+
 /** BASIC CSS **/
 
 * {
@@ -106,19 +108,19 @@ a {
     color: #4b5460;
 }
 
-a:focus {
-    outline: none;
-}
+    a:focus {
+        outline: none;
+    }
 
-a:focus {
-    outline: none;
-}
+    a:focus {
+        outline: none;
+    }
 
-a:hover,
-a:focus {
-    color: #24a784;
-    text-decoration: none;
-}
+    a:hover,
+    a:focus {
+        color: #24a784;
+        text-decoration: none;
+    }
 
 hr {
     border-top: 1px solid #333;
@@ -225,13 +227,13 @@ textarea {
     position: relative;
 }
 
-.main-banner-image img {
-    width: 100%;
-    background-repeat: no-repeat;
-    top: 0px;
-    height: 497px;
-    object-fit: cover;
-}
+    .main-banner-image img {
+        width: 100%;
+        background-repeat: no-repeat;
+        top: 0px;
+        height: 497px;
+        object-fit: cover;
+    }
 
 .main-banner-text h1 {
     color: #2c5f80;
@@ -262,10 +264,9 @@ textarea {
     font-weight: 500;
 }
 
-.solid-btn:hover {
-    background: #2c5f80;
-
-}
+    .solid-btn:hover {
+        background: #2c5f80;
+    }
 
 .home-page-main-banner {
     position: relative;
@@ -285,25 +286,23 @@ textarea {
     margin: 25px 0px;
 }
 
-.banner-basketball-team-list ul li {
-    display: inline-block;
-    font-size: 19px;
-    color: #2e2e2e;
-    font-weight: 600;
-}
+    .banner-basketball-team-list ul li {
+        display: inline-block;
+        font-size: 19px;
+        color: #2e2e2e;
+        font-weight: 600;
+    }
 
-.banner-basketball-team-list span {
-    font-size: 19px;
-    color: #2e2e2e;
-    margin: 0px 15px;
-    font-weight: 600;
-
-}
+    .banner-basketball-team-list span {
+        font-size: 19px;
+        color: #2e2e2e;
+        margin: 0px 15px;
+        font-weight: 600;
+    }
 
 /* latest score owl slider css start */
 .home-banner-slider .owl-theme .owl-dots,
 .owl-theme .owl-nav {
-
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -397,9 +396,9 @@ textarea {
     transition: opacity .75s linear;
 }
 
-.home-banner-slider .owl-item.active {
-    opacity: 1;
-}
+    .home-banner-slider .owl-item.active {
+        opacity: 1;
+    }
 
 .home-banner-slider .owl-stage-outer {
     overflow: initial;
@@ -468,10 +467,10 @@ textarea {
     padding-top: 15px;
 }
 
-.basketball-team-pts-list ul li:last-child {
-    border-bottom: none;
-    padding-bottom: 0px;
-}
+    .basketball-team-pts-list ul li:last-child {
+        border-bottom: none;
+        padding-bottom: 0px;
+    }
 
 .basketball-team-pts-number h5 {
     color: #3d3d3d;
@@ -486,22 +485,22 @@ textarea {
     padding-right: 10px;
 }
 
-.basketball-team-pts-list ul::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-    background-color: #F5F5F5;
-    border-radius: 10px;
-}
+    .basketball-team-pts-list ul::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        background-color: #F5F5F5;
+        border-radius: 10px;
+    }
 
-.basketball-team-pts-list ul::-webkit-scrollbar {
-    width: 5px;
-    background-color: #008cd6;
-    border-radius: 10px;
-}
+    .basketball-team-pts-list ul::-webkit-scrollbar {
+        width: 5px;
+        background-color: #008cd6;
+        border-radius: 10px;
+    }
 
-.basketball-team-pts-list ul::-webkit-scrollbar-thumb {
-    background-color: #008cd6;
-    border-radius: 10px;
-}
+    .basketball-team-pts-list ul::-webkit-scrollbar-thumb {
+        background-color: #008cd6;
+        border-radius: 10px;
+    }
 
 .basketball-team-pts-section {
     margin-top: 40px;
@@ -573,20 +572,20 @@ textarea {
     margin-right: 7%;
 }
 
-.bracket-right-image-text-card-section .bracket-image {
-    position: absolute;
-    top: 50%;
-    right: -28%;
-    transform: translate(-50%, -50%);
-}
+    .bracket-right-image-text-card-section .bracket-image {
+        position: absolute;
+        top: 50%;
+        right: -28%;
+        transform: translate(-50%, -50%);
+    }
 
 .bracket-left-image-text-card-total-section {
     margin-bottom: 44px;
 }
 
-.bracket-left-image-text-card-total-section:last-child {
-    margin-bottom: 0px;
-}
+    .bracket-left-image-text-card-total-section:last-child {
+        margin-bottom: 0px;
+    }
 
 .bracket-image-text-total-section {
     margin-top: 20px;
@@ -624,14 +623,13 @@ textarea {
     border-bottom: 1px dashed #757171;
     padding-bottom: 21px;
     margin-bottom: 20px;
-
 }
 
-.top-score-latest-score:last-child {
-    margin-bottom: 0px;
-    padding-bottom: 0px;
-    border: none;
-}
+    .top-score-latest-score:last-child {
+        margin-bottom: 0px;
+        padding-bottom: 0px;
+        border: none;
+    }
 
 .latest-scores-name h5 {
     font-weight: 600;
@@ -646,18 +644,18 @@ textarea {
     position: relative;
 }
 
-.top-score-number .latest-scores-number-text h5::after {
-    content: '';
-    display: block;
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 50px;
-    background: #2c5f80;
-    right: -21px;
-    top: 5px;
-    z-index: 2;
-}
+    .top-score-number .latest-scores-number-text h5::after {
+        content: '';
+        display: block;
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-radius: 50px;
+        background: #2c5f80;
+        right: -21px;
+        top: 5px;
+        z-index: 2;
+    }
 
 .top-score-number {
     display: flex;
@@ -672,11 +670,11 @@ textarea {
     justify-content: space-between;
 }
 
-.low-score-number .latest-scores-number-text h5 {
-    color: #ababab;
-    font-size: 17px;
-    font-weight: 600;
-}
+    .low-score-number .latest-scores-number-text h5 {
+        color: #ababab;
+        font-size: 17px;
+        font-weight: 600;
+    }
 
 .latest-scores-final-text h5 {
     color: #797979;
@@ -690,22 +688,20 @@ textarea {
     position: relative;
 }
 
-.top-score-low-score-section::after {
-    content: '';
-    display: block;
-    width: 1px;
-    height: 47px;
-    position: absolute;
-    right: -17px;
-    top: 5px;
-    border-right: 2px dotted #8d8d8d;
-
-}
+    .top-score-low-score-section::after {
+        content: '';
+        display: block;
+        width: 1px;
+        height: 47px;
+        position: absolute;
+        right: -17px;
+        top: 5px;
+        border-right: 2px dotted #8d8d8d;
+    }
 
 /* latest score owl slider css start */
 .latest-scores-slider .owl-theme .owl-dots,
 .owl-theme .owl-nav {
-
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -799,9 +795,9 @@ textarea {
     transition: opacity .75s linear;
 }
 
-.latest-scores-slider .owl-item.active {
-    opacity: 1;
-}
+    .latest-scores-slider .owl-item.active {
+        opacity: 1;
+    }
 
 .latest-scores-slider .owl-stage-outer {
     overflow: initial;
@@ -831,9 +827,9 @@ textarea {
     z-index: -1;
 }
 
-.join-now-inner-section-background-image img {
-    opacity: 0.2;
-}
+    .join-now-inner-section-background-image img {
+        opacity: 0.2;
+    }
 
 .join-now-inner-section-text-btn p {
     font-size: 20px;
@@ -846,21 +842,21 @@ textarea {
     margin-top: 25px;
 }
 
-.join-now-inner-section-btn a {
-    background: #2c5f80;
-    color: #fff;
-    font-size: 18px;
-    padding: 16px 43px;
-    border-radius: 5px;
-    transition: 0.6s ease all;
-    display: inline-block;
-    font-weight: 500;
-}
+    .join-now-inner-section-btn a {
+        background: #2c5f80;
+        color: #fff;
+        font-size: 18px;
+        padding: 16px 43px;
+        border-radius: 5px;
+        transition: 0.6s ease all;
+        display: inline-block;
+        font-weight: 500;
+    }
 
-.join-now-inner-section-btn a:hover {
-    background: #fff;
-    color: #008cd6;
-}
+        .join-now-inner-section-btn a:hover {
+            background: #fff;
+            color: #008cd6;
+        }
 
 /* join-now-section css end*/
 
@@ -877,9 +873,9 @@ textarea {
     margin-top: 35px;
 }
 
-.bottom-section-text p {
-    font-weight: 500;
-}
+    .bottom-section-text p {
+        font-weight: 500;
+    }
 
 .score-title-text h5 {
     color: #2b6080;
@@ -895,20 +891,20 @@ textarea {
     padding-right: 15px;
 }
 
-.total-score::-webkit-scrollbar-track {
-    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-    background-color: #F5F5F5;
-}
+    .total-score::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+        background-color: #F5F5F5;
+    }
 
-.total-score::-webkit-scrollbar {
-    width: 2px;
-    background-color: #F5F5F5;
-}
+    .total-score::-webkit-scrollbar {
+        width: 2px;
+        background-color: #F5F5F5;
+    }
 
-.total-score::-webkit-scrollbar-thumb {
-    background-color: #000000;
-    border: 2px solid #555555;
-}
+    .total-score::-webkit-scrollbar-thumb {
+        background-color: #000000;
+        border: 2px solid #555555;
+    }
 
 /* home page css end*/
 /* dashboard desktop css start */
@@ -938,7 +934,6 @@ textarea {
     font-weight: 600;
     padding: 15px 25px 15px 50px;
     border-radius: 6px;
-
 }
 
 .select-group-label {
@@ -973,18 +968,18 @@ textarea {
     transition: transform 400ms ease;
 }
 
-.individual-group-radio-input-section input[type="radio"]:checked+label::before {
+.individual-group-radio-input-section input[type="radio"]:checked + label::before {
     border-color: #2D5F80;
 }
 
-.individual-group-radio-input-section input[type="radio"]:checked+label {
+.individual-group-radio-input-section input[type="radio"]:checked + label {
     background: #E3F9FF;
     color: #3A4178;
 }
 
-.individual-group-radio-input-section input[type="radio"]:checked+label::after {
-    transform: translateY(-50%) scale(0.55);
-}
+    .individual-group-radio-input-section input[type="radio"]:checked + label::after {
+        transform: translateY(-50%) scale(0.55);
+    }
 
 /* custome radio input css end*/
 .individual-group-radio-input-section {
@@ -1007,9 +1002,9 @@ textarea {
     margin-right: 10px;
 }
 
-.custom-select-wrapper select {
-    display: none;
-}
+    .custom-select-wrapper select {
+        display: none;
+    }
 
 .custom-select {
     position: relative;
@@ -1029,21 +1024,21 @@ textarea {
     cursor: pointer;
 }
 
-.custom-select-trigger:after {
-    position: absolute;
-    display: block;
-    content: '';
-    width: 10px;
-    height: 10px;
-    top: 50%;
-    right: 17px;
-    margin-top: -3px;
-    border-bottom: 2px solid #3A4178;
-    border-right: 2px solid #3A4178;
-    transform: rotate(45deg) translateY(-50%);
-    transition: all .4s ease-in-out;
-    transform-origin: 50% 0;
-}
+    .custom-select-trigger:after {
+        position: absolute;
+        display: block;
+        content: '';
+        width: 10px;
+        height: 10px;
+        top: 50%;
+        right: 17px;
+        margin-top: -3px;
+        border-bottom: 2px solid #3A4178;
+        border-right: 2px solid #3A4178;
+        transform: rotate(45deg) translateY(-50%);
+        transition: all .4s ease-in-out;
+        transform-origin: 50% 0;
+    }
 
 .custom-select.opened .custom-select-trigger:after {
     margin-top: 3px;
@@ -1064,7 +1059,6 @@ textarea {
     box-shadow: 0 2px 1px rgba(0, 0, 0, .07);
     background: #fff;
     transition: all .4s ease-in-out;
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1111,19 +1105,19 @@ textarea {
     transition: all .4s ease-in-out;
 }
 
-.custom-option:first-of-type {
-    border-radius: 4px 4px 0 0;
-}
+    .custom-option:first-of-type {
+        border-radius: 4px 4px 0 0;
+    }
 
-.custom-option:last-of-type {
-    border-bottom: 0;
-    border-radius: 0 0 4px 4px;
-}
+    .custom-option:last-of-type {
+        border-bottom: 0;
+        border-radius: 0 0 4px 4px;
+    }
 
-.custom-option:hover,
-.custom-option.selection {
-    background: #f9f9f9;
-}
+    .custom-option:hover,
+    .custom-option.selection {
+        background: #f9f9f9;
+    }
 
 /* custom select css end*/
 .select-view-bracket-field-section {
@@ -1134,19 +1128,22 @@ textarea {
 .view-bracket-button-section {
     text-align: right;
 }
-.view-bracket-button-section a {
-    display: inline-block;
-    background: #F38A29;
-    color: #fff;
-    padding: 15px 25px;
-    font-size: 20px;
-    font-weight: 600;
-    border-radius: 9px;
-}
 
-.view-bracket-button-section a:hover {
-    background: #3A4178;
-}
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
+        display: inline-block;
+        background: #F38A29;
+        color: #fff;
+        padding: 15px 25px;
+        font-size: 20px;
+        font-weight: 600;
+        border-radius: 9px;
+    }
+
+        .view-bracket-button-section a:hover,
+        .view-bracket-button-section button:hover {
+            background: #3A4178;
+        }
 
 .select-view-bracket-section {
     margin-top: 40px;
@@ -1159,7 +1156,6 @@ textarea {
 
 .individual-group-table thead {
     background: #DFE1ED;
-
 }
 
 .individual-group-table-total-section {
@@ -1263,35 +1259,33 @@ textarea {
     text-align: right;
 }
 
-.footer-link ul li {
-    display: inline-block;
-}
+    .footer-link ul li {
+        display: inline-block;
+    }
 
-.footer-link ul li a {
-    color: #434343;
-    font-size: 15px;
-    font-weight: 500;
-    text-transform: uppercase;
-    margin: 0px 12px;
-}
+        .footer-link ul li a {
+            color: #434343;
+            font-size: 15px;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin: 0px 12px;
+        }
 
-.footer-link ul li a:hover {
-    color: #008cd6;
-}
+            .footer-link ul li a:hover {
+                color: #008cd6;
+            }
 
 .footer-social-media-link {
     text-align: right;
-
 }
 
-.footer-social-media-link a {
-    font-size: 25px;
-    color: #5a79d3;
-    display: inline-block;
-}
+    .footer-social-media-link a {
+        font-size: 25px;
+        color: #5a79d3;
+        display: inline-block;
+    }
 
 .active-footer-link {
-
     color: #008cd6 !important;
 }
 
@@ -1327,26 +1321,23 @@ textarea {
 }
 
 .header {
-
     left: 0;
     top: 0;
     width: 100%;
     height: auto;
     z-index: 999;
     margin: 0 auto;
-
-
 }
 
-.header .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    max-width: 100%;
-    height: auto;
-    padding: 0.75rem 0;
-}
+    .header .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+        max-width: 100%;
+        height: auto;
+        padding: 0.75rem 0;
+    }
 
 .nav-btn {
     background: #33B6EF;
@@ -1357,13 +1348,11 @@ textarea {
     line-height: 34px !important;
     text-align: center;
     font-size: 18px !important;
-
-
 }
 
-.nav-btn:hover {
-    background: #000;
-}
+    .nav-btn:hover {
+        background: #000;
+    }
 
 .header .burger {
     position: relative;
@@ -1455,7 +1444,7 @@ textarea {
 @media only screen and (min-width: 991px) {
     .header .menu-block {
         margin: 16px auto;
-        margin-right: 27px;
+        margin-right: 10px;
     }
 }
 
@@ -1468,7 +1457,7 @@ textarea {
     .header .menu-item {
         position: relative;
         display: inline-block;
-        margin: 0px 9px;
+        margin: 0px;
     }
 }
 
@@ -1476,12 +1465,13 @@ textarea {
     display: block;
     font-family: inherit;
     line-height: inherit;
-    padding: 0px 6px;
+    padding: 0px 10px;
     border: none;
     text-rendering: optimizeLegibility;
     transition: all 0.35s ease;
     font-weight: 500;
     font-size: 17px;
+    letter-spacing: -0.01em;
     line-height: 30px;
     color: #3b3b3b;
     font-family: 'Poppins', sans-serif;
@@ -1504,9 +1494,9 @@ textarea {
     color: #000000;
 }
 
-.header-phone-number-section a:hover {
-    color: #FF0034;
-}
+    .header-phone-number-section a:hover {
+        color: #FF0034;
+    }
 
 .header-phone-number-section {
     margin: 0px 33px;
@@ -1543,15 +1533,12 @@ textarea {
     .header .menu-link {
         padding: -0.5rem 19px;
     }
-
 }
 
 @media only screen and (max-width: 991px) {
     .header .menu-link {
         color: var(--color-black);
-
     }
-
 }
 
 .header .overlay {
@@ -1567,11 +1554,11 @@ textarea {
     transition: all 0.35s ease-in-out;
 }
 
-.header .overlay.is-active {
-    display: block;
-    opacity: 1;
-    visibility: visible;
-}
+    .header .overlay.is-active {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+    }
 
 
 /* nav css link end */
@@ -1596,7 +1583,8 @@ textarea {
     color: #FF0000;
 }
 
-.group-name-short-name-field-input-label input {
+.group-name-short-name-field-input-label input,
+.group-name-short-name-field-input-label .input-mask {
     width: 100%;
     padding: 15px 25px;
     border-radius: 9px;
@@ -1604,10 +1592,18 @@ textarea {
     font-size: 16px;
 }
 
-.group-name-short-name-field-input-label input::placeholder {
-    color: #7178A7;
-    font-size: 16px;
+.group-name-short-name-field-input-label .input-mask {
+    background-color: rgba(255,255,255,0.5);
+    line-height: 25px;
+    border: solid 1px #cdd3fc;
+    border-radius: 0;
 }
+
+    .group-name-short-name-field-input-label input::placeholder,
+    .group-name-short-name-field-input-label .input-mask::placeholder {
+        color: #7178A7;
+        font-size: 16px;
+    }
 
 .group-name-short-name-pricing-field-section {
     margin-top: 30px;
@@ -1633,7 +1629,6 @@ textarea {
     height: 206px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     border: 1px solid transparent;
-
 }
 
 .select-group-label {
@@ -1668,18 +1663,18 @@ textarea {
     transition: transform 400ms ease;
 }
 
-.select-pricing-total-section input[type="radio"]:checked+label::before {
+.select-pricing-total-section input[type="radio"]:checked + label::before {
     border-color: #2D5F80;
 }
 
-.select-pricing-total-section input[type="radio"]:checked+label {
+.select-pricing-total-section input[type="radio"]:checked + label {
     border: 2px solid #00BAF2;
     box-shadow: rgba(0, 139, 214, 0.2) 0px 7px 29px 0px;
 }
 
-.select-pricing-total-section input[type="radio"]:checked+label::after {
-    transform: translateY(-50%) scale(0.55);
-}
+    .select-pricing-total-section input[type="radio"]:checked + label::after {
+        transform: translateY(-50%) scale(0.55);
+    }
 
 /* custome radio input css end*/
 .pricing-title-text h5 {
@@ -1715,31 +1710,39 @@ textarea {
     text-align: right;
 }
 
-.group-create-cancel-create-btn a {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 600;
-    display: inline-block;
-    padding: 16px 50px;
-    border-radius: 9px;
-    margin-left: 15px;
-}
+    .group-create-cancel-create-btn a {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 600;
+        display: inline-block;
+        padding: 16px 50px;
+        border-radius: 9px;
+        margin-left: 15px;
+    }
 
 .cancel-btn {
     background: #717695;
 }
 
-.cancel-btn:hover {
+    .cancel-btn:hover {
+        background: #008cd6;
+    }
+
+.back-btn {
     background: #008cd6;
 }
+
+    .back-btn:hover {
+        background: #2c5f80;
+    }
 
 .create-btn {
     background: #008AA8;
 }
 
-.create-btn:hover {
-    background: #008cd6;
-}
+    .create-btn:hover {
+        background: #008cd6;
+    }
 
 .group-create-cancel-create-btn {
     margin-top: 40px;
@@ -1750,11 +1753,11 @@ textarea {
     margin: 18px 0px;
 }
 
-.url-text h5 {
-    color: #181E47;
-    font-size: 16px;
-    font-weight: 400;
-}
+    .url-text h5 {
+        color: #181E47;
+        font-size: 16px;
+        font-weight: 400;
+    }
 
 /* group create desktop css end*/
 
@@ -1801,23 +1804,23 @@ textarea {
     color: #3A4178;
 }
 
-.prize-pool-checkbox label:before {
-    content: '';
-    -webkit-appearance: none;
-    background-color: transparent;
-    border: 2px solid #838E95;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
-    padding: 8px;
-    display: inline-block;
-    position: relative;
-    vertical-align: middle;
-    cursor: pointer;
-    margin-right: 11px;
-    margin-top: -4px;
-    border-radius: 2px;
-}
+    .prize-pool-checkbox label:before {
+        content: '';
+        -webkit-appearance: none;
+        background-color: transparent;
+        border: 2px solid #838E95;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+        padding: 8px;
+        display: inline-block;
+        position: relative;
+        vertical-align: middle;
+        cursor: pointer;
+        margin-right: 11px;
+        margin-top: -4px;
+        border-radius: 2px;
+    }
 
-.prize-pool-checkbox input:checked+label:after {
+.prize-pool-checkbox input:checked + label:after {
     content: '';
     display: block;
     position: absolute;
@@ -1868,23 +1871,23 @@ textarea {
     color: #FF3C3C;
 }
 
-.forgot-password-checkbox label:before {
-    content: '';
-    -webkit-appearance: none;
-    background-color: transparent;
-    border: 2px solid #838E95;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
-    padding: 7px;
-    display: inline-block;
-    position: relative;
-    vertical-align: middle;
-    cursor: pointer;
-    margin-right: 11px;
-    margin-top: -4px;
-    border-radius: 2px;
-}
+    .forgot-password-checkbox label:before {
+        content: '';
+        -webkit-appearance: none;
+        background-color: transparent;
+        border: 2px solid #838E95;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+        padding: 7px;
+        display: inline-block;
+        position: relative;
+        vertical-align: middle;
+        cursor: pointer;
+        margin-right: 11px;
+        margin-top: -4px;
+        border-radius: 2px;
+    }
 
-.forgot-password-checkbox input:checked+label:after {
+.forgot-password-checkbox input:checked + label:after {
     content: '';
     display: block;
     position: absolute;
@@ -1921,10 +1924,10 @@ textarea {
     border-radius: 9px;
 }
 
-.login-form-input input::placeholder {
-    font-size: 16px;
-    color: #8086AD;
-}
+    .login-form-input input::placeholder {
+        font-size: 16px;
+        color: #8086AD;
+    }
 
 .login-form-input {
     margin-bottom: 15px;
@@ -1937,10 +1940,10 @@ textarea {
     top: 25px;
 }
 
-.password-show-hide-eye-icon span {
-    color: #939AC9;
-    font-size: 18px;
-}
+    .password-show-hide-eye-icon span {
+        color: #939AC9;
+        font-size: 18px;
+    }
 
 .forgot-password-checkbox {
     text-align: right;
@@ -1948,39 +1951,38 @@ textarea {
 
 .login-form {
     margin-top: 35px;
-
 }
 
 .login-btn {
     margin-top: 35px;
 }
 
-.login-btn input {
-    padding: 18px 0px;
-    width: 100%;
-    display: inline-block;
-    background: #008BD6;
-    color: #fff;
-    font-size: 20px;
-    font-weight: 600;
-    transition: 0.6s ease all;
-    border-radius: 9px;
-}
+    .login-btn input {
+        padding: 18px 0px;
+        width: 100%;
+        display: inline-block;
+        background: #008BD6;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 600;
+        transition: 0.6s ease all;
+        border-radius: 9px;
+    }
 
-.login-btn input:hover {
-    background: #181E47;
-}
+        .login-btn input:hover {
+            background: #181E47;
+        }
 
 .sign-up-now-text-btn {
     text-align: center;
     margin-top: 40px;
 }
 
-.sign-up-now-text-btn p {
-    color: #464C76;
-    font-weight: 400;
-    font-size: 15px;
-}
+    .sign-up-now-text-btn p {
+        color: #464C76;
+        font-weight: 400;
+        font-size: 15px;
+    }
 
 .sign-up-text-button {
     color: #008BD6;
@@ -1988,9 +1990,9 @@ textarea {
     text-decoration: underline;
 }
 
-.sign-up-text-button:hover {
-    color: #181E47;
-}
+    .sign-up-text-button:hover {
+        color: #181E47;
+    }
 
 /* login desktop css end*/
 
@@ -2006,21 +2008,21 @@ textarea {
     text-align: center;
 }
 
-.join-group-table-btn a {
-    border-radius: 5px;
-    color: #050505 !important;
-    padding: 15px 30px;
-    transition: 0.6s ease all;
-    font-size: 15px;
-    font-weight: 500;
-    display: inline-block;
-    background: #A6EAFE;
-}
+    .join-group-table-btn a {
+        border-radius: 5px;
+        color: #050505 !important;
+        padding: 15px 30px;
+        transition: 0.6s ease all;
+        font-size: 15px;
+        font-weight: 500;
+        display: inline-block;
+        background: #A6EAFE;
+    }
 
-.join-group-table-btn a:hover {
-    background: #181E47;
-    color: #fff !important;
-}
+        .join-group-table-btn a:hover {
+            background: #181E47;
+            color: #fff !important;
+        }
 
 /* group desktop css end*/
 
@@ -2040,18 +2042,18 @@ textarea {
     text-align: center;
 }
 
-.table-action-btn button {
-    background: none;
-    color: #3A4178;
-    font-size: 20px;
-    display: inline-block;
-    margin: 0px 10px;
-    transition: 0.6s ease all;
-}
+    .table-action-btn button {
+        background: none;
+        color: #3A4178;
+        font-size: 20px;
+        display: inline-block;
+        margin: 0px 10px;
+        transition: 0.6s ease all;
+    }
 
-.table-action-btn button:hover {
-    color: #008BD6;
-}
+        .table-action-btn button:hover {
+            color: #008BD6;
+        }
 
 /* my-entries-desktop css end*/
 
@@ -2061,27 +2063,27 @@ textarea {
     align-items: center;
 }
 
-.name-bracket-label-input input {
-    width: 100%;
-    padding: 19px 20px;
-    font-size: 16px;
-    color: #000;
-    background: #fff;
-    border-radius: 9px;
-}
+    .name-bracket-label-input input {
+        width: 100%;
+        padding: 19px 20px;
+        font-size: 16px;
+        color: #000;
+        background: #fff;
+        border-radius: 9px;
+    }
 
-.name-bracket-label-input input::placeholder {
-    font-size: 16px;
-    color: #7178A7;
-}
+        .name-bracket-label-input input::placeholder {
+            font-size: 16px;
+            color: #7178A7;
+        }
 
-.name-bracket-label-input label {
-    color: #181E47;
-    font-size: 18px;
-    font-weight: 500;
-    display: block;
-    margin-right: 15px;
-}
+    .name-bracket-label-input label {
+        color: #181E47;
+        font-size: 18px;
+        font-weight: 500;
+        display: block;
+        margin-right: 15px;
+    }
 
 .name-bracket-submit-input-btn input {
     padding: 19px 20px;
@@ -2093,9 +2095,9 @@ textarea {
     transition: 0.6s ease all;
 }
 
-.name-bracket-submit-input-btn input:hover {
-    background: #008AA8;
-}
+    .name-bracket-submit-input-btn input:hover {
+        background: #008AA8;
+    }
 
 .tournament-entry-btn a {
     display: inline-block;
@@ -2135,9 +2137,9 @@ textarea {
     margin-bottom: 12px;
 }
 
-.draft-team-card-total-section:last-child {
-    margin-bottom: 0px;
-}
+    .draft-team-card-total-section:last-child {
+        margin-bottom: 0px;
+    }
 
 .draft-team-correct-icon {
     position: absolute;
@@ -2151,10 +2153,10 @@ textarea {
     top: 38px;
 }
 
-.draft-team-plus-icon i {
-    font-size: 22px;
-    color: #2D5F80;
-}
+    .draft-team-plus-icon i {
+        font-size: 22px;
+        color: #2D5F80;
+    }
 
 .draft-team-correct-icon i {
     font-size: 22px;
@@ -2169,7 +2171,6 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: center;
-
 }
 
 .draft-team-name-text h5 {
@@ -2203,18 +2204,18 @@ textarea {
     padding-right: 20px;
 }
 
-.draft-your-teams-scroll-section::-webkit-scrollbar-track {
-    background-color: #DBDCE5;
-}
+    .draft-your-teams-scroll-section::-webkit-scrollbar-track {
+        background-color: #DBDCE5;
+    }
 
-.draft-your-teams-scroll-section::-webkit-scrollbar {
-    width: 4px;
-    background-color: #DBDCE5;
-}
+    .draft-your-teams-scroll-section::-webkit-scrollbar {
+        width: 4px;
+        background-color: #DBDCE5;
+    }
 
-.draft-your-teams-scroll-section::-webkit-scrollbar-thumb {
-    background-color: #73778D;
-}
+    .draft-your-teams-scroll-section::-webkit-scrollbar-thumb {
+        background-color: #73778D;
+    }
 
 .draft-teams-total-price-card-section {
     background: #fff;
@@ -2251,11 +2252,11 @@ textarea {
     padding: 22px 25px;
 }
 
-.total-price-text-section h5 {
-    color: #3A4178;
-    font-size: 19px;
-    font-weight: 600;
-}
+    .total-price-text-section h5 {
+        color: #3A4178;
+        font-size: 19px;
+        font-weight: 600;
+    }
 
 .draft-your-teams-title-text-icon {
     display: flex;
@@ -2312,7 +2313,6 @@ textarea {
     position: relative;
     padding: 19px;
     border-radius: 6px;
-
 }
 
 .official-tournament-dashboard-icon {
@@ -2328,21 +2328,21 @@ textarea {
     border-radius: 6px 0px 0px 6px;
 }
 
-.official-tournament-dashboard-icon i {
-    font-size: 24px;
-    color: #fff;
-}
+    .official-tournament-dashboard-icon i {
+        font-size: 24px;
+        color: #fff;
+    }
 
 .official-tournament-dashboard-number {
     text-align: center;
     margin-left: 50px;
 }
 
-.official-tournament-dashboard-number h5 {
-    font-size: 18px;
-    font-weight: 400;
-    color: #3A4178;
-}
+    .official-tournament-dashboard-number h5 {
+        font-size: 18px;
+        font-weight: 400;
+        color: #3A4178;
+    }
 
 .official-tournament-card-team-name-icon {
     display: flex;
@@ -2371,10 +2371,10 @@ textarea {
     border: 2px solid transparent;
 }
 
-.official-tournament-dashboard-group-card a:hover {
-    border: 2px solid #00BAF2;
-    box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px;
-}
+    .official-tournament-dashboard-group-card a:hover {
+        border: 2px solid #00BAF2;
+        box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px;
+    }
 
 .create-new-group a {
     width: 100%;
@@ -2392,20 +2392,20 @@ textarea {
     margin-bottom: 25px;
 }
 
-.create-new-group-plus-icon i {
-    color: #fff;
-    font-size: 32px;
-}
+    .create-new-group-plus-icon i {
+        color: #fff;
+        font-size: 32px;
+    }
 
 .create-new-group-text {
     text-align: center;
 }
 
-.create-new-group-text h5 {
-    color: #fff;
-    font-size: 20px;
-    font-weight: 600;
-}
+    .create-new-group-text h5 {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 600;
+    }
 
 .create-new-group a:hover {
     background: #181E47;
@@ -2428,9 +2428,9 @@ textarea {
     background: #fff;
 }
 
-.official-tournament-dashboard-search-field-section input::placeholder {
-    color: #3A4178;
-}
+    .official-tournament-dashboard-search-field-section input::placeholder {
+        color: #3A4178;
+    }
 
 .official-tournament-dashboard-search-field-section {
     position: relative;
@@ -2442,11 +2442,11 @@ textarea {
     top: 13px;
 }
 
-.search-icon button {
-    color: #6B6B6B;
-    font-size: 19px;
-    background: none;
-}
+    .search-icon button {
+        color: #6B6B6B;
+        font-size: 19px;
+        background: none;
+    }
 
 .official-tournament-dashboard-inner-title-section p {
     color: #3A4178;
@@ -2468,20 +2468,20 @@ textarea {
     margin-top: 25px;
 }
 
-.official-tournament-card-bottom-btn a {
-    display: inline-block;
-    width: 100%;
-    padding: 15px 25px;
-    text-align: center;
-    border-radius: 9px;
-    font-size: 20px;
-    font-weight: 600;
-}
+    .official-tournament-card-bottom-btn a {
+        display: inline-block;
+        width: 100%;
+        padding: 15px 25px;
+        text-align: center;
+        border-radius: 9px;
+        font-size: 20px;
+        font-weight: 600;
+    }
 
-.official-tournament-card-bottom-btn a:hover {
-    background: #181E47;
-    color: #fff;
-}
+        .official-tournament-card-bottom-btn a:hover {
+            background: #181E47;
+            color: #fff;
+        }
 
 .view-entries-btn {
     background: #A6EAFE;
@@ -2507,23 +2507,22 @@ textarea {
     margin-left: 20px;
 }
 
-.group-dashboard-home-desktop-top-icon a {
-    width: 40px;
-    height: 40px;
-    display: inline-flex;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    background: #008CD6;
-    color: #fff;
-    font-size: 20px;
-    margin-right: 6px;
+    .group-dashboard-home-desktop-top-icon a {
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        background: #008CD6;
+        color: #fff;
+        font-size: 20px;
+        margin-right: 6px;
+    }
 
-}
-
-.group-dashboard-home-desktop-top-icon a:hover {
-    background: #181E47;
-}
+        .group-dashboard-home-desktop-top-icon a:hover {
+            background: #181E47;
+        }
 
 .group-dashboard-home-desktop-top-title-icon-section {
     display: flex;
@@ -2534,9 +2533,9 @@ textarea {
     background: #2C5F80 !important;
 }
 
-.pool-eight-icon:hover {
-    background: #181E47 !important;
-}
+    .pool-eight-icon:hover {
+        background: #181E47 !important;
+    }
 
 .group-dashboard-home-table-title h5 {
     color: #181E47;
@@ -2552,13 +2551,13 @@ textarea {
     margin-bottom: 40px;
 }
 
-.active-tournaments-table-section:last-child {
-    margin-bottom: 0px;
-}
+    .active-tournaments-table-section:last-child {
+        margin-bottom: 0px;
+    }
 
-.active-tournaments-table-section .bracket-name {
-    margin-left: 0px;
-}
+    .active-tournaments-table-section .bracket-name {
+        margin-left: 0px;
+    }
 
 .all-time-leaderboard-card-section {
     background: #fff;
@@ -2574,11 +2573,11 @@ textarea {
     border-radius: 5px 5px 0px 0px;
 }
 
-.all-time-leaderboard-card-section-title h5 {
-    font-size: 16px;
-    font-weight: 500;
-    color: #181E47;
-}
+    .all-time-leaderboard-card-section-title h5 {
+        font-size: 16px;
+        font-weight: 500;
+        color: #181E47;
+    }
 
 .leader-board-pts-section .draft-teams-name h5 {
     font-size: 16px;
@@ -2595,9 +2594,9 @@ textarea {
     border-bottom: 1px solid #E8E8E8;
 }
 
-.leader-board-pts-section .draft-teams-name-price-total-section:last-child {
-    border-bottom: none;
-}
+    .leader-board-pts-section .draft-teams-name-price-total-section:last-child {
+        border-bottom: none;
+    }
 
 .roup-dashboard-home-desktop-table-chat-section {
     background: #fff;
@@ -2624,11 +2623,11 @@ textarea {
     margin-left: 12px;
 }
 
-.chat-user-name-text h5 {
-    font-size: 19px;
-    color: #181E47;
-    font-weight: 500;
-}
+    .chat-user-name-text h5 {
+        font-size: 19px;
+        color: #181E47;
+        font-weight: 500;
+    }
 
 .chat-left-arrow-btn button {
     background: none;
@@ -2648,24 +2647,24 @@ textarea {
     text-align: left;
 }
 
-.chat-text-left .chat-text {
-    display: inline-block;
-    background: #F1F2F9;
-    border-radius: 10px 10px 10px 0px;
-    padding: 16px 20px;
-}
+    .chat-text-left .chat-text {
+        display: inline-block;
+        background: #F1F2F9;
+        border-radius: 10px 10px 10px 0px;
+        padding: 16px 20px;
+    }
 
 .chat-text-right {
     text-align: right;
     margin: 12px 0px;
 }
 
-.chat-text-right .chat-text {
-    display: inline-block;
-    background: #008BD6;
-    border-radius: 10px 10px 0px 10px;
-    padding: 16px 20px;
-}
+    .chat-text-right .chat-text {
+        display: inline-block;
+        background: #008BD6;
+        border-radius: 10px 10px 0px 10px;
+        padding: 16px 20px;
+    }
 
 .chat-text-left .chat-text p {
     color: #4B5077;
@@ -2704,9 +2703,9 @@ textarea {
     border-radius: 5px;
 }
 
-.chat-type-section-input input::placeholder {
-    color: #8187B7;
-}
+    .chat-type-section-input input::placeholder {
+        color: #8187B7;
+    }
 
 .chat-type-section-input {
     position: relative;
@@ -2718,15 +2717,15 @@ textarea {
     top: 15px;
 }
 
-.chat-type-emoji-icon i {
-    font-size: 16px;
-    color: #B8BBCB;
-    transition: 0.6s ease all;
-}
+    .chat-type-emoji-icon i {
+        font-size: 16px;
+        color: #B8BBCB;
+        transition: 0.6s ease all;
+    }
 
-.chat-type-emoji-icon i:hover {
-    color: #181E47;
-}
+        .chat-type-emoji-icon i:hover {
+            color: #181E47;
+        }
 
 .chat-type-send-icon {
     position: absolute;
@@ -2734,40 +2733,39 @@ textarea {
     top: 15px;
 }
 
-.chat-type-send-icon i {
-    font-size: 16px;
-    color: #008BD6;
-    transition: 0.6s ease all;
-}
+    .chat-type-send-icon i {
+        font-size: 16px;
+        color: #008BD6;
+        transition: 0.6s ease all;
+    }
 
-.chat-type-send-icon i:hover {
-    color: #181E47;
-}
+        .chat-type-send-icon i:hover {
+            color: #181E47;
+        }
 
 .group-dashboard-home-top-link-ul {
     border-bottom: 2px solid #DFE1ED;
     margin: 40px 0px 30px 0px;
 }
 
-.group-dashboard-home-top-link-ul ul li {
-    display: inline-block;
-    margin-right: 60px;
+    .group-dashboard-home-top-link-ul ul li {
+        display: inline-block;
+        margin-right: 60px;
+    }
 
-}
+        .group-dashboard-home-top-link-ul ul li a {
+            color: #9095B5;
+            font-size: 16px;
+            font-weight: 500;
+            display: inline-block;
+            border-bottom: 5px solid transparent;
+            padding-bottom: 25px;
+        }
 
-.group-dashboard-home-top-link-ul ul li a {
-    color: #9095B5;
-    font-size: 16px;
-    font-weight: 500;
-    display: inline-block;
-    border-bottom: 5px solid transparent;
-    padding-bottom: 25px;
-}
-
-.group-dashboard-home-top-link-ul ul li a:hover {
-    color: #181E47;
-    border-bottom: 5px solid #008CD6;
-}
+            .group-dashboard-home-top-link-ul ul li a:hover {
+                color: #181E47;
+                border-bottom: 5px solid #008CD6;
+            }
 
 .active-top-link-btn {
     color: #181E47 !important;
@@ -2788,13 +2786,15 @@ textarea {
 /* group-dashboard-stats-desktop-section css end*/
 
 /* group-dashboard-member-desktop-section css start */
-.group-dashboard-member-invite-btn .view-bracket-button-section a {
+.group-dashboard-member-invite-btn .view-bracket-button-section a,
+.group-dashboard-member-invite-btn .view-bracket-button-section button {
     background: #008CD6;
 }
 
-.group-dashboard-member-invite-btn .view-bracket-button-section a:hover {
-    background: #181E47;
-}
+    .group-dashboard-member-invite-btn .view-bracket-button-section a:hover,
+    .group-dashboard-member-invite-btn .view-bracket-button-section button:hover {
+        background: #181E47;
+    }
 
 /* group-dashboard-member-desktop-section css end*/
 
@@ -2817,7 +2817,6 @@ textarea {
     padding: 22px 22px;
     background: #DFE1ED;
     border-radius: 9px 9px 0px 0px;
-
 }
 
 .group-dashboard-chatbox-left-side-contact-title h5 {
@@ -2848,18 +2847,18 @@ textarea {
     margin-left: 15px;
 }
 
-.group-dashboard-chatbox-contact-user-name h5 {
-    font-size: 16px;
-    font-weight: 500;
-    color: #3A4178;
-    margin-bottom: 0px;
-}
+    .group-dashboard-chatbox-contact-user-name h5 {
+        font-size: 16px;
+        font-weight: 500;
+        color: #3A4178;
+        margin-bottom: 0px;
+    }
 
-.group-dashboard-chatbox-contact-user-name p {
-    color: #9095B5;
-    font-size: 13px;
-    margin-bottom: 0px;
-}
+    .group-dashboard-chatbox-contact-user-name p {
+        color: #9095B5;
+        font-size: 13px;
+        margin-bottom: 0px;
+    }
 
 .chatbox-user-total-section {
     display: flex;
@@ -2878,19 +2877,19 @@ textarea {
     margin-top: 2px;
 }
 
-.chatbox-message-number-text h6 {
-    font-size: 14px;
-    display: inline-flex;
-    background: #4EBA66;
-    font-weight: 600;
-    color: #fff;
-    width: 24px;
-    height: 24px;
-    padding: 5px;
-    border-radius: 50px;
-    align-items: center;
-    justify-content: center;
-}
+    .chatbox-message-number-text h6 {
+        font-size: 14px;
+        display: inline-flex;
+        background: #4EBA66;
+        font-weight: 600;
+        color: #fff;
+        width: 24px;
+        height: 24px;
+        padding: 5px;
+        border-radius: 50px;
+        align-items: center;
+        justify-content: center;
+    }
 
 .group-dashboard-chatbox-contact-user-name-section {
     padding: 22px 22px;
@@ -2903,15 +2902,15 @@ textarea {
     margin-bottom: 7px;
 }
 
-.group-dashboard-chatbox-contact-user-btn a:hover {
-    background: #F1F2F9;
-    border-bottom: 1px solid transparent;
-    border-radius: 9px;
-}
+    .group-dashboard-chatbox-contact-user-btn a:hover {
+        background: #F1F2F9;
+        border-bottom: 1px solid transparent;
+        border-radius: 9px;
+    }
 
-.group-dashboard-chatbox-contact-user-btn a:last-child {
-    border: none;
-}
+    .group-dashboard-chatbox-contact-user-btn a:last-child {
+        border: none;
+    }
 
 .active-chatbox-user-btn {
     background: #F1F2F9;
@@ -2932,15 +2931,14 @@ textarea {
     background: #F1F2F9;
     border-radius: 10px 10px 10px 0px;
     padding: 16px 20px;
-
 }
 
-.chat-box-images img {
-    width: 80px;
-    height: 74px;
-    object-fit: cover;
-    border-radius: 10px;
-}
+    .chat-box-images img {
+        width: 80px;
+        height: 74px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
 
 .group-dashboard-home-mobile-chat-section {
     margin: 30px 0px;
@@ -2956,11 +2954,11 @@ textarea {
     top: 26px;
 }
 
-.three-dot-line button {
-    background: none;
-    font-size: 20px;
-    color: #181E47;
-}
+    .three-dot-line button {
+        background: none;
+        font-size: 20px;
+        color: #181E47;
+    }
 
 /* group-dashboard-chatbox-desktop css end*/
 
@@ -2986,9 +2984,9 @@ textarea {
     padding: 16px 60px !important;
 }
 
-.group-dashboard-settig-save-btn:hover {
-    background: #181E47;
-}
+    .group-dashboard-settig-save-btn:hover {
+        background: #181E47;
+    }
 
 .group-dashboard-setting-the-gun-text P {
     text-align: right;
@@ -3015,7 +3013,8 @@ textarea {
 /* dashboard desktop responsive css start */
 
 /* X-Large devices (large desktops, less than 1600px) */
-@media(max-width:1600.98px) {}
+@media(max-width:1600.98px) {
+}
 
 /* X-Large devices (large desktops, less than 1500px) */
 @media (max-width: 1440.98px) {
@@ -3042,16 +3041,16 @@ textarea {
         margin-bottom: 168px;
     }
 
-    .group-dashboard-setting-form-field-section .individual-group-radio-input-section label {
-        font-size: 20px;
-        padding: 23px 41px 23px 52px;
-    }
+        .group-dashboard-setting-form-field-section .individual-group-radio-input-section label {
+            font-size: 20px;
+            padding: 23px 41px 23px 52px;
+        }
 }
 
 /* X-Large devices (large desktops, less than 1400px) */
 @media (max-width: 1399.98px) {
     .header .menu-item {
-        margin: 0px 4px;
+        margin: 0px 3px;
     }
 
     .header .menu-link {
@@ -3062,7 +3061,8 @@ textarea {
         font-size: 15px;
     }
 
-    .view-bracket-button-section a {
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
         font-size: 16px;
     }
 
@@ -3156,16 +3156,16 @@ textarea {
         font-size: 25px;
     }
 
-    .responsive-phone-icon:hover {
-        color: #fff;
-    }
+        .responsive-phone-icon:hover {
+            color: #fff;
+        }
 
-    .responsive-phone-icon i {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
+        .responsive-phone-icon i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
 
     .burger-phone-icon-section {
         display: flex;
@@ -3217,9 +3217,9 @@ textarea {
     margin-bottom: 8px;
 }
 
-.bracket-tournament-image-name-score:last-child {
-    margin-bottom: 0px;
-}
+    .bracket-tournament-image-name-score:last-child {
+        margin-bottom: 0px;
+    }
 
 .bracket-tournament-image-name {
     display: flex;
@@ -3266,36 +3266,36 @@ textarea {
     z-index: 2;
 }
 
-.total-bracket-div::after {
-    content: '';
-    display: block;
-    position: absolute;
-    background-image: url(../images/first-bracket-angel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 23px;
-    height: 82px;
-    top: 36px;
-    left: 138px;
-    z-index: -1;
-}
+    .total-bracket-div::after {
+        content: '';
+        display: block;
+        position: absolute;
+        background-image: url(../images/first-bracket-angel.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 23px;
+        height: 82px;
+        top: 36px;
+        left: 138px;
+        z-index: -1;
+    }
 
 .bracket-tournament-card {
     position: relative;
 }
 
-.bracket-tournament-card::after {
-    content: '';
-    display: block;
-    position: absolute;
-    background-image: url(../images/bracket-div-arrow.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 10px;
-    height: 10px;
-    top: 15px;
-    right: -1px;
-}
+    .bracket-tournament-card::after {
+        content: '';
+        display: block;
+        position: absolute;
+        background-image: url(../images/bracket-div-arrow.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 10px;
+        height: 10px;
+        top: 15px;
+        right: -1px;
+    }
 
 .first-bracket-second-bracket {
     display: flex;
@@ -3337,19 +3337,19 @@ textarea {
     z-index: 2;
 }
 
-.second-bracket-after-line::after {
-    content: '';
-    display: block;
-    position: absolute;
-    background-image: url(../images/second-bracket-angel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 23px;
-    height: 177px;
-    top: 60px;
-    left: 138px;
-    z-index: -1;
-}
+    .second-bracket-after-line::after {
+        content: '';
+        display: block;
+        position: absolute;
+        background-image: url(../images/second-bracket-angel.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 23px;
+        height: 177px;
+        top: 60px;
+        left: 138px;
+        z-index: -1;
+    }
 
 .bracket-tournament-image-name-score-background-color1 .bracket-tournament-name h5 {
     color: #07956A;
@@ -3374,19 +3374,19 @@ textarea {
     z-index: 2;
 }
 
-.first-to-third-tournament-entry-card::after {
-    content: '';
-    display: block;
-    position: absolute;
-    background-image: url(../images/third-bracket-angel.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    width: 23px;
-    height: 358px;
-    top: 186px;
-    right: -18px;
-    z-index: -1;
-}
+    .first-to-third-tournament-entry-card::after {
+        content: '';
+        display: block;
+        position: absolute;
+        background-image: url(../images/third-bracket-angel.png);
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 23px;
+        height: 358px;
+        top: 186px;
+        right: -18px;
+        z-index: -1;
+    }
 
 .right-side-tournament-bracket-card .first-to-fourth-tournament-entry-card {
     flex-direction: row-reverse;
@@ -3455,22 +3455,22 @@ textarea {
     margin-top: 15px;
 }
 
-.winner-team-name .bracket-tournament-image img {
-    width: 24px;
-    height: 24px;
-}
+    .winner-team-name .bracket-tournament-image img {
+        width: 24px;
+        height: 24px;
+    }
 
-.winner-team-name .bracket-tournament-name h5 {
-    font-weight: 600;
-    font-size: 17px;
-    margin-left: 8px;
-    color: #07956A;
-}
+    .winner-team-name .bracket-tournament-name h5 {
+        font-weight: 600;
+        font-size: 17px;
+        margin-left: 8px;
+        color: #07956A;
+    }
 
-.winner-team-name .bracket-tournament-score h5 {
-    font-size: 19px;
-    color: #3A4178;
-}
+    .winner-team-name .bracket-tournament-score h5 {
+        font-size: 19px;
+        color: #3A4178;
+    }
 
 .championship-game-section {
     background: #fff;
@@ -3486,7 +3486,6 @@ textarea {
     text-transform: uppercase;
     font-weight: 700;
     text-align: center;
-
 }
 
 .championship-game-card {
@@ -3498,7 +3497,6 @@ textarea {
 .championship-game-card {
     padding: 11px 14px;
     border-radius: 5px;
-
 }
 
 .championship-game-card-background-color1 {
@@ -3510,11 +3508,11 @@ textarea {
     margin-bottom: 5px;
 }
 
-.championship-game-card-team-logo img {
-    width: 18px;
-    height: 18px;
-    object-fit: contain;
-}
+    .championship-game-card-team-logo img {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
 
 .championship-game-card-team-name h5 {
     font-size: 13px;
@@ -3555,23 +3553,23 @@ textarea {
     z-index: 2;
 }
 
-.championship-game-all-total-section::after {
-    content: '';
-    position: absolute;
-    display: block;
-    width: 78%;
-    height: 2px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: -1;
-    background: #AFB4D4;
-}
+    .championship-game-all-total-section::after {
+        content: '';
+        position: absolute;
+        display: block;
+        width: 78%;
+        height: 2px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        background: #AFB4D4;
+    }
 
-.championship-game-all-total-section .second-bracket-total {
-    margin-left: 0px;
-    text-align: center;
-}
+    .championship-game-all-total-section .second-bracket-total {
+        margin-left: 0px;
+        text-align: center;
+    }
 
 .tournament-winner-chaampionship-section {
     margin-top: -140px;
@@ -3605,9 +3603,9 @@ textarea {
     cursor: pointer;
 }
 
-.clickable-row:hover {
-    background-color: #f5f5f5;
-}
+    .clickable-row:hover {
+        background-color: #f5f5f5;
+    }
 
 /* tournament section css start */
 .tournament-card-total-section {
@@ -3619,11 +3617,11 @@ textarea {
     margin-bottom: 25px;
 }
 
-.tournament-card-image img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-}
+    .tournament-card-image img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+    }
 
 .tournament-card-team-name h4 {
     color: #181E47;
@@ -3640,9 +3638,9 @@ textarea {
     margin-bottom: 8px;
 }
 
-.tournament-card-timing-date h5:last-child {
-    margin-bottom: 0px;
-}
+    .tournament-card-timing-date h5:last-child {
+        margin-bottom: 0px;
+    }
 
 .tournament-card-timing-section {
     margin-top: 25px;
@@ -3654,9 +3652,9 @@ textarea {
     margin-bottom: 12px;
 }
 
-.tournament-card-timing-icon-text-section:last-child {
-    margin-bottom: 0px;
-}
+    .tournament-card-timing-icon-text-section:last-child {
+        margin-bottom: 0px;
+    }
 
 .tournament-card-timing-icon i {
     font-size: 25px;
@@ -3707,78 +3705,89 @@ textarea {
 
 .tournament-card-progress-bar {
     margin-left: 15px;
-
 }
 
 /* tournament section css end*/
 
 /* how to play page */
-.bracket-image-text-total-row-section{
+.bracket-image-text-total-row-section {
     margin-bottom: 60px;
 }
-.bracket-image-text-total-row-section:last-child{
-    margin-bottom: 0px;
-}
-.how-to-play-section{
+
+    .bracket-image-text-total-row-section:last-child {
+        margin-bottom: 0px;
+    }
+
+.how-to-play-section {
     margin: 60px 0px !important;
 }
-.how-to-play-section .bracket-text p {
-    color: #3A4178;
-}
+
+    .how-to-play-section .bracket-text p {
+        color: #3A4178;
+    }
 /* how to play page end */
 /* view entries page css start */
-.my-entries-checkbox{
+.my-entries-checkbox {
     margin-bottom: 25px;
 }
+
 .view-entries-section .roup-dashboard-home-desktop-table-chat-section {
     margin-top: 0px !important;
 }
-.view-entries-table-chatbox-section{
+
+.view-entries-table-chatbox-section {
     margin-top: 20px;
 }
+
 .view-entries-section .official-tournament-dashboard-icon-number {
     background: #fff;
 }
 /* view entries page css end*/
 /* spin css start */
-.individual-group-section-title p{
+.individual-group-section-title p {
     font-size: 20px;
     font-weight: 500;
     margin-bottom: 0px;
     margin-top: 15px;
     color: #3A4178;
 }
-.teams-owned-section{
+
+.teams-owned-section {
     background: #fff;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     padding: 40px 25px;
     height: 370px;
     border-radius: 5px;
 }
-.teams-owned-section-title{
+
+.teams-owned-section-title {
     border-bottom: 1px solid #BEB0B0;
     padding-bottom: 15px;
     margin-bottom: 15px;
 }
-.teams-owned-section-title h5{
-    font-weight: 500;
-    font-size: 23px;
-    color: #181E47;
-}
-.owned-list ul li{
+
+    .teams-owned-section-title h5 {
+        font-weight: 500;
+        font-size: 23px;
+        color: #181E47;
+    }
+
+.owned-list ul li {
     color: #3A4178;
     font-size: 18px;
     font-weight: 500;
 }
+
 .wheel {
-    position: relative; 
+    position: relative;
     overflow: hidden;
     transition: all ease 7s;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.spin-button{
+
+.spin-button {
     position: absolute;
     width: 75px;
     height: 75px;
@@ -3793,34 +3802,42 @@ textarea {
     animation: pulse 2s infinite;
     z-index: 2;
 }
+
 @keyframes pulse {
-   0% {
-   transform: scale3d(1, 1, 1);
-   }
-   50% {
-   transform: scale3d(1.09, 1.09, 1.09);
-   }
-   100% {
-   transform: scale3d(1, 1, 1);
-   }
- } 
+    0% {
+        transform: scale3d(1, 1, 1);
+    }
+
+    50% {
+        transform: scale3d(1.09, 1.09, 1.09);
+    }
+
+    100% {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
 .spin-button:active {
     width: 70px;
     height: 70px;
     font-size: 20px;
     background: #ffe605;
-} 
-.wheel img{
+}
+
+.wheel img {
     width: 796px;
     height: auto;
 }
-.spiner-inner-section{
+
+.spiner-inner-section {
     margin-top: 60px;
 }
-.wheel-section{
+
+.wheel-section {
     position: relative;
 }
-.perspin-section{
+
+.perspin-section {
     position: absolute;
     right: 45px;
     top: 0;
@@ -3834,9 +3851,124 @@ textarea {
     justify-content: center;
     z-index: 2;
 }
-.perspin-section h5{
-    font-size: 23px;
-    font-weight: 800;
-    color: #fff;
-}
+
+    .perspin-section h5 {
+        font-size: 23px;
+        font-weight: 800;
+        color: #fff;
+    }
 /* spin css end*/
+
+/* quickgrid table start */
+.quickgrid[theme="default"].table {
+    border: solid 1px #cdd3fc;
+    background-color: #fff;
+}
+
+.quickgrid[theme="default"] > thead {
+    background: #DFE1ED;
+}
+
+    .quickgrid[theme="default"] > thead > tr > th {
+        padding: 0;
+    }
+
+    .quickgrid[theme="default"] > thead > tr > th,
+    .quickgrid[theme="default"] > tbody > tr > td {
+        min-width: initial;
+        max-width: initial;
+    }
+
+.quickgrid[theme="default"] > tbody > tr > td {
+    padding: 22px 11px;
+    font-size: 16px;
+    color: #3A4178;
+    font-weight: 500;
+}
+
+.quickgrid[theme="default"] .col-header-content {
+    padding-right: 0;
+    min-height: 63px;
+}
+
+.quickgrid[theme="default"] .col-title {
+    padding: 22px 11px;
+    font-size: 16px;
+    color: #181E47;
+    font-weight: 500;
+    min-height: 63px;
+}
+
+    .quickgrid[theme="default"] .col-title:hover {
+        background-color: rgba(0,36,237,0.05) !important;
+        transition: all 0.3s ease;
+    }
+
+.paginator {
+    border-top: 0 !important;
+    font-size: 16px;
+    color: #181E47;
+}
+
+    .paginator .pagination-text strong {
+        background-color: #fff;
+        padding: 1px 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px 0 rgba(0,0,0,0.1);
+        margin: 0 5px;
+    }
+/* quickgrid table end */
+
+/* forms start */
+.form-control, .form-select {
+    height: 48px;
+    border-radius: 9px;
+    font-weight: 400;
+    color: #3A4178;
+}
+
+.form-select {
+    cursor: pointer;
+}
+
+
+.form-select-compact {
+    position: relative;
+}
+
+    .form-select-compact .form-select-label {
+        position: absolute;
+        top: 0;
+        font-size: 11px;
+        padding-left: 10px;
+        padding-right: 5px;
+        color: #8d92b3;
+        max-width: 100%;
+    }
+/* forms end */
+
+/* helpers start */
+.multi-button-rounded .btn {
+    border-radius: 7px !important;
+}
+/* helpers end */
+
+/* bootstrap mod start */
+.btn-primary {
+    background: #008cd6;
+}
+
+    .btn-primary:active, .btn-primary:hover {
+        background: #2c5f80;
+        border-color: #2c5f80;
+    }
+
+.btn-outline-primary {
+    border-color: #008cd6;
+}
+
+    .btn-outline-primary:active, .btn-outline-primary:hover {
+        background: #008cd6;
+        border-color: #008cd6;
+    }
+/* bootstrap mod end */

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Ignyte.MOTB.BusinessLayer.Rules;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
 {

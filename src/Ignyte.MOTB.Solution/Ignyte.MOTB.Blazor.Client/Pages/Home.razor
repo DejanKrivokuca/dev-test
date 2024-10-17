@@ -1,33 +1,38 @@
 ﻿@page "/"
-
-@using Csla.Blazor.State
-
-@inject Csla.Blazor.State.StateManager StateManager
+@* @inject Csla.Blazor.State.StateManager StateManager *@
 @inject IJSRuntime JS
 
 <PageTitle>Home</PageTitle>
+<!doctype html>
+<html>
+    <body>
+        @* <div> *@
+            <!-- <-----------------Banner section Start -------------->
+            <Banner></Banner>
+            <!-- <-----------------Banner section End --------------->
 
-@* <div class="main-wrapper"> *@
-<!-- <-----------------Banner section Start -------------->
-<Banner></Banner>
-<!-- <-----------------Banner section End --------------->
+            <!-- <----------------- Player Scores section Start --------------->
+            <PlayerScores></PlayerScores>
+            <!-- <----------------- Player Scores section End --------------->
 
-<MainContainer>
-    <!-- <----------------- Player Scores section Start --------------->
-    <PlayerScores></PlayerScores>
-    <!-- <----------------- Player Scores section End --------------->
+            <!-- <----------------- Latest Scores section Start --------------->
+            <LatestScores></LatestScores>
+            <!-- <----------------- Latest Scores section End --------------->
 
-    <!-- <----------------- Latest Scores section Start --------------->
-    <LatestScores></LatestScores>
-    <!-- <----------------- Latest Scores section End --------------->
+            <!-- <----------------- Tournament Challenge section Start --------------->
+            <TournamentChallenge></TournamentChallenge>
+            <!-- <----------------- Tournament Challenge section End --------------->
 
-    <!-- <----------------- Tournament Challenge section Start --------------->
-    <TournamentChallenge></TournamentChallenge>
-    <!-- <----------------- Tournament Challenge section End --------------->
-</MainContainer>
-@* </div> *@
+                    
+        @* </div> *@
+        @* <script type="text/javascript" src="/js/jquery-3.4.1.min.js"></script>
+        <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="/js/owl.carousel.min.js"></script>
+        <script type="text/javascript" src="/js/wow.min.js"></script>
+        <script type="text/javascript" src="custom.js?v=1"></script> *@
 
-
+    </body>
+</html>
 
 @code {
     // protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -37,11 +42,4 @@
     //         await JS.InvokeVoidAsync("$(document).ready", DotNetObjectReference.Create(this));
     //     }
     // }
-
-    protected override async Task OnInitializedAsync()
-    {
-        // Every page _must_ initialize the state manager
-        await StateManager.InitializeAsync();        
-    }
-
 }

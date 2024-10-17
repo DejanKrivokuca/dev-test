@@ -14,17 +14,17 @@
 }
 
 /* Subtle stripe effect */
-::deep tr:nth-child(even) {
+/*::deep tr:nth-child(even) {
     background: rgba(255,255,255,0.4);
-}
+}*/
 
 /* Don't collapse rows even if they are empty */
-::deep tbody tr {
+/*::deep tbody tr {
     height: 2.75rem;
-}
+}*/
 
 /* Style the custom page links*/
-.page-buttons {
+/*.page-buttons {
     margin: 1rem 0;
     align-items: center;
 }
@@ -52,4 +52,4 @@
         .page-buttons button.current {
             background: #3771f4;
             color: white;
-        }
+        }*/

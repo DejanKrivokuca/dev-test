@@ -328,15 +328,16 @@
         text-align: left;
     }
 
-    .view-bracket-button-section a {
-        display: inline-block;
-        background: #F38A29;
-        color: #fff;
-        padding: 17px 30px;
-        font-size: 16px;
-        font-weight: 600;
-        border-radius: 9px;
-    }
+        .view-bracket-button-section a,
+        .view-bracket-button-section button {
+            display: inline-block;
+            background: #F38A29;
+            color: #fff;
+            padding: 17px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 9px;
+        }
 
     .filter-button {
         text-align: right;
@@ -346,7 +347,8 @@
         background: #008AA8;
     }
 
-    .view-bracket-button-section a:hover {
+    .view-bracket-button-section a:hover,
+    .view-bracket-button-section button:hover {
         background: #3A4178;
     }
 
@@ -1964,12 +1966,14 @@
     .group-dashboard-member-invite-btn .view-bracket-button-section{
         margin: 30px 0px;
     }
-    .group-dashboard-member-invite-btn .view-bracket-button-section a{
-        background: #008CD6;
-    }
-    .group-dashboard-member-invite-btn .view-bracket-button-section a:hover{
-        background: #181E47;
-    }
+        .group-dashboard-member-invite-btn .view-bracket-button-section a,
+        .group-dashboard-member-invite-btn .view-bracket-button-section button {
+            background: #008CD6;
+        }
+            .group-dashboard-member-invite-btn .view-bracket-button-section a:hover,
+            .group-dashboard-member-invite-btn .view-bracket-button-section button:hover {
+                background: #181E47;
+            }
     /* group-dashboard-member-mobile-section css end*/
 
 
@@ -2246,10 +2250,11 @@
     .view-entries-section .view-bracket-button-section{
         text-align: center;
     }
-    .view-entries-section .view-bracket-button-section a {
-        width: 50%;
-        margin-top: 25px;
-    }
+        .view-entries-section .view-bracket-button-section a,
+        .view-entries-section .view-bracket-button-section button {
+            width: 50%;
+            margin-top: 25px;
+        }
     .view-entries-team-member-rupes-section{
         margin: 25px 50px 0px 50px;
     }
@@ -2329,10 +2334,11 @@
 	.official-tournament-dashboard-inner-title-section h5 {
 		font-size: 22px;
 	}
-	.view-bracket-button-section a {
-		padding: 16px 30px;
-		font-size: 17px;
-	}
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
+        padding: 16px 30px;
+        font-size: 17px;
+    }
 	.official-tournament-dashboard-group-card a {
 		padding: 38px 19px;
 	}
@@ -2385,7 +2391,8 @@
     .official-tournament-dashboard-search-card-section {
         margin: 7px 0px;
     }
-    .view-bracket-button-section a {
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
         padding: 17px 18px;
         font-size: 16px;
     }
@@ -2422,7 +2429,8 @@
         right: 0px;
         top: -77px;
     }
-    .view-entries-section .view-bracket-button-section a {
+    .view-entries-section .view-bracket-button-section a,
+    .view-entries-section .view-bracket-button-section button {
         width: 67%;
         margin-top: 25px;
     }
@@ -2438,10 +2446,11 @@
 	.dashboard-mobile-version-nav-link-section-add-class {
         top: 74px;
 	}
-	.view-bracket-button-section a {
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
         padding: 17px 18px;
         font-size: 16px;
-	}
+    }
 	.team-name h5 {
 		font-size: 17px;
 	}
@@ -2522,10 +2531,11 @@
 	.individual-group-radio-input-section label::after {
 		left: 8px;
 	}
-	.view-bracket-button-section a {
-		padding: 13px 13px;
-		font-size: 16px;
-	}
+    .view-bracket-button-section a,
+    .view-bracket-button-section button {
+        padding: 13px 13px;
+        font-size: 16px;
+    }
 	.team-name h5 {
 		font-size: 14px;
 		line-height: 20px;
@@ -2617,11 +2627,32 @@
     }
 }
 /* X-Large devices (large desktops, less than 1500px) */
+
+@media (max-width: 1700px) {
+    .header .menu-link {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1600px) {
+    .header .menu-link {
+        font-size: 15px;
+        padding: 0px 7px;
+    }
+}
+
+@media (min-width: 1370px) and (max-width: 1430px) {
+    .header .menu-link, .header * {
+        transition: none !important;
+    }
+}
+
 @media (max-width: 1440.98px) {
 
     /* for mobile menu responsive section responsive css start */
     .header .menu-link {
-        font-size: 15px;
+        font-size: 14px;
+        padding: 0px 5px;
     }
 
     .header-phone-number-section a {
@@ -2640,539 +2671,664 @@
     .home-banner-slider .owl-prev {
         left: 2%;
     }
+
     .home-banner-slider .owl-next {
         right: -1%;
     }
+
     .main-banner-image img {
         height: 417px;
     }
+
     .main-banner-text h1 {
         font-size: 54px;
         line-height: 59px;
     }
+
     .banner-basketball-team-list ul li {
         font-size: 17px;
     }
+
     .banner-basketball-team-list span {
         font-size: 17px;
     }
+
     .player-score-section {
         margin: 40px 0px;
     }
+
     .basketball-team-pts-section {
         margin-top: 25px;
     }
+
     .section-title-text h4 {
         font-size: 28px;
     }
+
     .basketball-team-pts-team-name h5 {
         font-size: 19px;
         margin-bottom: 10px;
     }
+
     .basketball-team-pts-player-name h5 {
         font-size: 17px;
     }
+
     .basketball-team-pts-player-name-first-later h5 {
         font-size: 17px;
     }
+
     .basketball-team-pts-number h5 {
         font-size: 17px;
     }
+
     .section-title-text p {
         font-size: 17px;
         line-height: 30px;
     }
+
     .tournament-challenge-destination-section {
         margin: 40px 0px;
     }
+
     .bracket-text h5 {
         font-size: 26px;
         margin-bottom: 12px;
     }
+
     .bracket-text h6 {
         font-size: 20px;
         margin-bottom: 8px;
     }
+
     .bracket-text p {
         font-size: 17px;
         line-height: 30px;
     }
+
     .tournament-challenge-destination-section .bracket-image img {
         height: 292px;
         width: 459px;
     }
+
     .bracket-left-image-text-card-section .bracket-image {
         left: 12%;
     }
+
     .bracket-right-image-text-card-section .bracket-image {
         right: -27%;
     }
+
     .bracket-left-image-text-card-total-section {
         margin-bottom: 30px;
     }
+
     .latest-scores-section {
         margin: 40px 0px;
     }
+
     .latest-scores-slider .owl-prev {
         left: -40px;
     }
+
     .latest-scores-slider .owl-next {
         right: -94px;
     }
+
     .join-now-section {
         margin: 40px 0px;
     }
+
     .join-now-inner-section-text-btn p {
         font-size: 17px;
         line-height: 30px;
     }
+
     .join-now-inner-section-background-image img {
         height: 312px;
     }
-    .interior-section{
+
+    .interior-section {
         margin: 40px 0px;
         min-height: 529px;
     }
 }
 
-/* X-Large devices (large desktops, less than 1400px) */
-@media (max-width: 1399.98px) {
-    .header .menu-item {
-        margin: 0px 4px;
-    }
-    .home-banner-slider .owl-prev {
-        left: 5%;
-    }
-    .tournament-challenge-destination-section .bracket-image img {
-        width: 100%;
-    }
-    .interior-section{
-        min-height: 519px;
-    }
-    .tournament-card-image img {
-        height: 106px;
-    }
-}
+    /* X-Large devices (large desktops, less than 1400px) */
+    @media (max-width: 1399.98px) {
+        .header .menu-item {
+            margin: 0px 4px;
+        }
 
-/* Large devices (desktops, less than 1200px) */
-@media (max-width: 1199.98px) {
+        .home-banner-slider .owl-prev {
+            left: 5%;
+        }
 
-    /* for mobile menu responsive section responsive css start */
-    .header .menu-link {
-        padding: 0px 4px;
+        .tournament-challenge-destination-section .bracket-image img {
+            width: 100%;
+        }
+
+        .interior-section {
+            min-height: 519px;
+        }
+
+        .tournament-card-image img {
+            height: 106px;
+        }
     }
 
-    .header .menu-item {
-        margin: 0px 0px;
+    /* Large devices (desktops, less than 1200px) */
+    @media (max-width: 1199.98px) {
+
+        /* for mobile menu responsive section responsive css start */
+        .header .menu-link {
+            padding: 0px 4px;
+        }
+
+        .header .menu-item {
+            margin: 0;
+        }
+
+        .header .menu-item {
+            display: block;
+        }
+
+        .menu-section {
+            display: block;
+        }
+
+        .header .menu-link {
+            display: block;
+            padding: 9px 15px;
+            font-size: 18px;
+        }
+
+        .header .menu-item {
+            margin: 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-get-call-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .header-phone-number-section a {
+            display: none;
+        }
+
+        .responsive-phone-icon {
+            display: block;
+            margin-right: 15px;
+            position: relative;
+            width: 45px;
+            height: 45px;
+            border-radius: 50px;
+            background: #32CD32;
+            color: #fff;
+            font-size: 25px;
+        }
+
+            .responsive-phone-icon:hover {
+                color: #fff;
+            }
+
+            .responsive-phone-icon i {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+        .burger-phone-icon-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .menu-block {
+            margin: 0px auto;
+        }
+        /* for mobile menu responsive section responsive css end */
+        .header-get-call-section a {
+            margin-left: 5px;
+        }
+
+        .solid-btn {
+            font-size: 16px;
+            padding: 15px 28px;
+        }
+
+        .basketball-team-pts-card-section {
+            padding: 18px;
+        }
+
+        .basketball-team-pts-team-name h5 {
+            font-size: 17px;
+        }
+
+        .basketball-team-pts-player-name h5 {
+            font-size: 14px;
+        }
+
+        .basketball-team-pts-number h5 {
+            font-size: 14px;
+        }
+
+        .section-title-text h4 {
+            font-size: 25px;
+        }
+
+        .basketball-team-pts-list ul li {
+            padding-bottom: 11px;
+            padding-top: 11px;
+        }
+
+        .basketball-team-pts-player-name-first-later h5 {
+            font-size: 15px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .basketball-team-pts-list ul {
+            height: 266px;
+        }
+
+        .section-title-text p {
+            font-size: 15px;
+            line-height: 27px;
+        }
+
+        .bracket-left-image-text-card-section .bracket-image {
+            left: 12%;
+        }
+
+        .bracket-left-image-text-card-section {
+            padding: 56px 20px 49px 5%;
+        }
+
+        .bracket-text h5 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .bracket-text h6 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .bracket-text p {
+            font-size: 15px;
+            line-height: 27px;
+        }
+
+        .tournament-challenge-destination-section .bracket-image img {
+            height: 260px;
+        }
+
+        .bracket-right-image-text-card-section {
+            padding: 40px 8% 40px 40px;
+        }
+
+            .bracket-right-image-text-card-section .bracket-image {
+                right: -29%;
+            }
+
+        .latest-scores-inner-card-section {
+            padding: 20px 12px;
+        }
+
+        .top-score-low-score-section {
+            width: 74%;
+        }
+
+        .join-now-inner-section-text-btn p {
+            font-size: 16px;
+            line-height: 28px;
+        }
+
+        .main-banner-text h1 {
+            font-size: 45px;
+            line-height: 48px;
+        }
+
+        .banner-basketball-team-list ul li {
+            font-size: 16px;
+        }
+
+        .banner-basketball-team-list span {
+            font-size: 16px;
+            margin: 0px 8px;
+        }
+
+        .main-banner-image img {
+            height: 330px;
+        }
+
+        .interior-section {
+            min-height: 538px;
+        }
+
+        .tournament-page-tournament-inner-section .individual-group-section-title h4 {
+            margin-bottom: 0px !important;
+            font-size: 33px;
+        }
+
+        .tournament-page-tournament-inner-section .official-tournament-dashboard-inner-title-section p {
+            font-size: 19px;
+        }
+
+        .tournament-card-image img {
+            height: 87px;
+        }
+
+        .filter-button2 {
+            text-align: right;
+        }
+
+            .filter-button2 a {
+                background: #008AA8;
+            }
     }
 
-    .header .menu-item {
-        display: block;
+
+    /* Medium devices (tablets, less than 992px) */
+    @media (max-width: 991.98px) {
+        .main-banner-image img {
+            height: 330px;
+        }
+
+        .banner-basketball-team-list {
+            margin: 7px 0px;
+        }
+
+        .solid-btn {
+            font-size: 15px;
+            padding: 14px 28px;
+        }
+
+        .home-banner-slider .owl-dots {
+            width: 100%;
+            text-align: center;
+            position: absolute;
+            bottom: 2%;
+        }
+
+        .basketball-team-pts-card-section {
+            margin-bottom: 22px;
+        }
+
+        .section-title-text h4 {
+            font-size: 21px;
+        }
+
+        .tournament-challenge-destination-section .bracket-image img {
+            height: 212px;
+        }
+
+        .bracket-left-image-text-card-section {
+            padding: 30px 20px 14px 35%;
+        }
+
+        .bracket-text h5 {
+            font-size: 19px;
+        }
+
+        .bracket-text h6 {
+            font-size: 15px;
+        }
+
+        .bracket-text p {
+            font-size: 14px;
+            line-height: 24px;
+        }
+
+        .player-score-section {
+            margin: 30px 0px;
+        }
+
+        .tournament-challenge-destination-section {
+            margin: 30px 0px;
+        }
+
+        .bracket-right-image-text-card-section {
+            padding: 23px 35% 23px 28px;
+        }
+
+        .latest-scores-section {
+            margin: 30px 0px;
+        }
+
+        .join-now-section {
+            margin: 30px 0px;
+        }
+
+        .join-now-inner-section-btn a {
+            font-size: 15px;
+            padding: 14px 40px;
+        }
+
+        .join-now-inner-section {
+            padding: 24px 15px;
+        }
+
+        .join-now-inner-section-background-image {
+            bottom: -93px;
+        }
+
+            .join-now-inner-section-background-image img {
+                height: 245px;
+            }
+
+        .section-title-text h5 {
+            font-size: 16px;
+        }
+
+        .interior-section {
+            min-height: 507px;
+        }
+
+        .latest-scores-inner-card-section {
+            margin-bottom: 22px;
+        }
+
+        .latest-scores-inner-section {
+            margin-top: 17px;
+        }
+
+        .tournament-card-image img {
+            height: 109px;
+        }
+
+        .tournament-card-total-section {
+            margin-top: 6px;
+        }
+
+        .bracket-image-text-row-reverse {
+            flex-direction: column-reverse;
+        }
     }
 
-    .menu-section {
-        display: block;
+    /* Small devices (landscape phones, less than 768px) */
+    @media (max-width: 767.98px) {
+        .main-banner-text h1 {
+            font-size: 25px;
+            line-height: 37px;
+        }
+
+        .main-banner-image img {
+            height: 250px;
+        }
+
+        .tournament-challenge-destination-section .bracket-image img {
+            height: 163px;
+        }
+
+        .latest-scores-name h5 {
+            font-weight: 600;
+            color: #2a2a2a;
+            font-size: 15px;
+        }
+
+        .top-score-low-score-section {
+            width: 67%;
+        }
+
+        .join-now-inner-section-text-btn p {
+            font-size: 14px;
+            line-height: 25px;
+        }
+
+        .interior-section {
+            min-height: 507px;
+        }
+
+        .bottom-section-text {
+            margin-top: 0px;
+        }
+
+        .tournament-card-total-section {
+            margin-top: 0px;
+        }
+
+        .tournament-card-section-title {
+            display: none;
+        }
+
+        .tournament-card-image img {
+            height: 190px;
+        }
+
+        .tournament-card {
+            margin-bottom: 22px;
+        }
+
+        .bracket-image-text-total-row-section {
+            margin-bottom: 19px;
+        }
+
+        .bracket-image {
+            margin-bottom: 20px;
+        }
+
+        .how-to-play-section {
+            margin: 30px 0px !important;
+        }
     }
 
-    .header .menu-link {
-        display: block;
-        padding: 9px 15px;
-        font-size: 18px;
+    /* X-Small devices (portrait phones, less than 576px) */
+    @media (max-width: 575.98px) {
+        .basketball-team-pts-section {
+            margin-top: 13px;
+        }
+
+        .basketball-team-pts-list ul {
+            height: auto;
+        }
+
+        .section-title-text h4 {
+            font-size: 20px;
+            line-height: 32px;
+        }
+
+        .tournament-challenge-destination-section {
+            margin: -24px 0px 30px 0px;
+        }
+
+        .bracket-left-image-text-card-section .bracket-image {
+            position: relative;
+            top: inherit;
+            left: inherit;
+            transform: inherit;
+            margin-bottom: 10px;
+        }
+
+        .bracket-left-image-text-card-section {
+            padding: 14px;
+            margin: 0px !important;
+        }
+
+        .bracket-image-text-total-section {
+            margin-top: 0px;
+        }
+
+        .bracket-right-image-text-card-section .bracket-image {
+            position: relative;
+            top: inherit;
+            right: inherit;
+            transform: inherit;
+            margin-bottom: 10px;
+        }
+
+        .bracket-right-image-text-card-section {
+            padding: 14px;
+            margin: 0px !important;
+        }
+
+            .bracket-right-image-text-card-section .row {
+                flex-direction: column-reverse;
+            }
+
+        .bracket-left-image-text-card-total-section {
+            margin-bottom: 22px !important;
+        }
+
+        .latest-scores-section {
+            margin: -25px 0px 30px 0px;
+        }
+
+        .brand img {
+            width: 140px;
+        }
+
+        .main-banner-image img {
+            height: 255px;
+        }
+
+        .banner-basketball-team-list ul li {
+            font-size: 14px;
+        }
+
+        .main-banner-text h1 {
+            font-size: 22px;
+            line-height: 26px;
+        }
+
+        .main-banner-btn {
+            margin-top: 15px;
+        }
+
+        .bracket-image img {
+            object-position: inherit;
+        }
+
+        .interior-section {
+            min-height: 524px;
+        }
+
+        .latest-scores-section {
+            margin-bottom: 60px;
+        }
+
+        .tournament-card-image img {
+            height: 109px;
+        }
     }
 
-    .header .menu-item {
-        margin: 0px 0px;
-        border-bottom: 1px solid #eee;
+    @media (max-width: 475.98px) {
+        .interior-section {
+            min-height: 505px;
+        }
     }
 
-    .header-get-call-section {
-        text-align: center;
-        margin-top: 30px;
+    @media (max-width: 384.98px) {
+        .interior-section {
+            min-height: 482px;
+        }
     }
 
-    .header-phone-number-section a {
-        display: none;
+    @media (max-width: 360.98px) {
+        .interior-section {
+            min-height: 454px;
+        }
     }
-
-    .responsive-phone-icon {
-        display: block;
-        margin-right: 15px;
-        position: relative;
-        width: 45px;
-        height: 45px;
-        border-radius: 50px;
-        background: #32CD32;
-        color: #fff;
-        font-size: 25px;
-    }
-
-    .responsive-phone-icon:hover {
-        color: #fff;
-    }
-
-    .responsive-phone-icon i {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-
-    .burger-phone-icon-section {
-        display: flex;
-        align-items: center;
-    }
-    .header .menu-block {
-        margin: 0px auto;
-    }
-    /* for mobile menu responsive section responsive css end */
-    .header-get-call-section a {
-        margin-left: 5px;
-    }
-    .solid-btn {
-        font-size: 16px;
-        padding: 15px 28px;
-    }
-    .basketball-team-pts-card-section {
-        padding: 18px;
-    }
-    .basketball-team-pts-team-name h5 {
-        font-size: 17px;
-    }
-    .basketball-team-pts-player-name h5 {
-        font-size: 14px;
-    }
-    .basketball-team-pts-number h5 {
-        font-size: 14px;
-    }
-    .section-title-text h4 {
-        font-size: 25px;
-    }
-    .basketball-team-pts-list ul li {
-        padding-bottom: 11px;
-        padding-top: 11px;
-    }
-    .basketball-team-pts-player-name-first-later h5 {
-        font-size: 15px;
-        width: 30px;
-        height: 30px;
-    }
-    .basketball-team-pts-list ul {
-        height: 266px;
-    }
-    .section-title-text p {
-        font-size: 15px;
-        line-height: 27px;
-    }
-    .bracket-left-image-text-card-section .bracket-image {
-        left: 12%;
-    }
-    .bracket-left-image-text-card-section {
-        padding: 56px 20px 49px 5%;
-    }
-    .bracket-text h5 {
-        font-size: 22px;
-        margin-bottom: 7px;
-    }
-    .bracket-text h6 {
-        font-size: 17px;
-        margin-bottom: 7px;
-    }
-    .bracket-text p {
-        font-size: 15px;
-        line-height: 27px;
-    }
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 260px;
-    }
-    .bracket-right-image-text-card-section {
-        padding: 40px 8% 40px 40px;
-    }
-    .bracket-right-image-text-card-section .bracket-image {
-        right: -29%;
-    }
-    .latest-scores-inner-card-section {
-        padding: 20px 12px;
-    }
-    .top-score-low-score-section {
-        width: 74%;
-    }
-    .join-now-inner-section-text-btn p {
-        font-size: 16px;
-        line-height: 28px;
-    }
-    .main-banner-text h1 {
-        font-size: 45px;
-        line-height: 48px;
-    }
-    .banner-basketball-team-list ul li {
-        font-size: 16px;
-    }
-    .banner-basketball-team-list span {
-        font-size: 16px;
-        margin: 0px 8px;
-    }
-    .main-banner-image img {
-        height: 330px;
-    }
-    .interior-section {
-        min-height: 538px;
-    }
-    .tournament-page-tournament-inner-section .individual-group-section-title h4 {
-        margin-bottom: 0px !important;
-        font-size: 33px;
-    }
-    .tournament-page-tournament-inner-section .official-tournament-dashboard-inner-title-section p {
-        font-size: 19px;
-    }
-    .tournament-card-image img {
-        height: 87px;
-    }
-    .filter-button2{
-        text-align: right;
-    }
-    .filter-button2 a{
-        background: #008AA8;
-    }
-}
-
-
-/* Medium devices (tablets, less than 992px) */
-@media (max-width: 991.98px) {
-    .main-banner-image img {
-        height: 330px;
-    }
-    .banner-basketball-team-list {
-        margin: 7px 0px;
-    }
-    .solid-btn {
-        font-size: 15px;
-        padding: 14px 28px;
-    }
-    .home-banner-slider .owl-dots {
-        width: 100%;
-        text-align: center;
-        position: absolute;
-        bottom: 2%;
-    }
-    .basketball-team-pts-card-section{
-        margin-bottom: 22px;
-    }
-    .section-title-text h4 {
-        font-size: 21px;
-    }
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 212px;
-    }
-    .bracket-left-image-text-card-section {
-        padding: 30px 20px 14px 35%;
-    }
-    .bracket-text h5 {
-        font-size: 19px;
-    }
-    .bracket-text h6 {
-        font-size: 15px;
-    }
-    .bracket-text p {
-        font-size: 14px;
-        line-height: 24px;
-    }
-    .player-score-section {
-        margin: 30px 0px;
-    }
-    .tournament-challenge-destination-section {
-        margin: 30px 0px;
-    }
-    .bracket-right-image-text-card-section {
-        padding: 23px 35% 23px 28px;
-    }
-    .latest-scores-section {
-        margin: 30px 0px;
-    }
-    .join-now-section {
-        margin: 30px 0px;
-    }
-    .join-now-inner-section-btn a {
-        font-size: 15px;
-        padding: 14px 40px;
-    }
-    .join-now-inner-section {
-        padding: 24px 15px;
-    }
-    .join-now-inner-section-background-image {
-        bottom: -93px;
-    }
-    .join-now-inner-section-background-image img {
-        height: 245px;
-    }
-    .section-title-text h5 {
-        font-size: 16px;
-    }
-    .interior-section {
-        min-height: 507px;
-    }
-    
-    .latest-scores-inner-card-section {
-        margin-bottom: 22px;
-    }
-    .latest-scores-inner-section {
-        margin-top: 17px;
-    }
-    .tournament-card-image img {
-        height: 109px;
-    }
-    .tournament-card-total-section {
-        margin-top: 6px;
-    }
-    .bracket-image-text-row-reverse{
-        flex-direction: column-reverse;
-    }
-}
-
-/* Small devices (landscape phones, less than 768px) */
-@media (max-width: 767.98px) {
-    .main-banner-text h1 {
-        font-size: 25px;
-        line-height: 37px;
-    }
-    .main-banner-image img {
-        height: 250px;
-    }
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 163px;
-    }
-    .latest-scores-name h5 {
-        font-weight: 600;
-        color: #2a2a2a;
-        font-size: 15px;
-    }
-    .top-score-low-score-section {
-        width: 67%;
-    }
-    .join-now-inner-section-text-btn p {
-        font-size: 14px;
-        line-height: 25px;
-    }
-    .interior-section {
-        min-height: 507px;
-    }
-    .bottom-section-text {
-        margin-top: 0px;
-    }
-    .tournament-card-total-section {
-        margin-top: 0px;
-    }
-    .tournament-card-section-title{
-        display: none;
-    }
-    .tournament-card-image img {
-        height: 190px;
-    }
-    .tournament-card{
-        margin-bottom: 22px;
-    }
-    .bracket-image-text-total-row-section {
-        margin-bottom: 19px;
-    }
-    .bracket-image{
-        margin-bottom: 20px;
-    }
-    .how-to-play-section {
-        margin: 30px 0px !important;
-    }
-}
-
-/* X-Small devices (portrait phones, less than 576px) */
-@media (max-width: 575.98px) {
-    .basketball-team-pts-section {
-        margin-top: 13px;
-    }
-    .basketball-team-pts-list ul {
-        height: auto;
-    }
-    .section-title-text h4 {
-        font-size: 20px;
-        line-height: 32px;
-    }
-    .tournament-challenge-destination-section {
-        margin: -24px 0px 30px 0px;
-    }
-    .bracket-left-image-text-card-section  .bracket-image {
-        position: relative;
-        top: inherit;
-        left: inherit;
-        transform: inherit;
-        margin-bottom: 10px;
-    }
-    .bracket-left-image-text-card-section {
-        padding:14px;
-        margin: 0px !important;
-    }
-    .bracket-image-text-total-section {
-        margin-top: 0px;
-    }
-    .bracket-right-image-text-card-section .bracket-image {
-        position: relative;
-        top: inherit;
-        right: inherit;
-        transform: inherit;
-        margin-bottom: 10px;
-    }
-    .bracket-right-image-text-card-section {
-        padding:14px;
-        margin: 0px !important;
-    }
-    .bracket-right-image-text-card-section .row{
-        flex-direction: column-reverse;
-    }
-    .bracket-left-image-text-card-total-section{
-        margin-bottom: 22px !important;
-    }
-    .latest-scores-section {
-        margin: -25px 0px 30px 0px;
-    }
-    .brand img {
-        width: 140px;
-    }
-    .main-banner-image img {
-        height: 255px;
-    }
-    .banner-basketball-team-list ul li {
-        font-size: 14px;
-    }
-    .main-banner-text h1 {
-        font-size: 22px;
-        line-height: 26px;
-    }
-    .main-banner-btn {
-        margin-top: 15px;
-    }
-    .bracket-image img {
-        object-position: inherit;
-    }
-    .interior-section {
-        min-height: 524px;
-    }
-    .latest-scores-section{
-        margin-bottom: 60px;
-    }
-    .tournament-card-image img {
-        height: 109px;
-    }
-}
-
-@media (max-width: 475.98px) {
-    .interior-section {
-        min-height: 505px;
-    }
-}
-@media (max-width: 384.98px) {
-    .interior-section {
-        min-height: 482px;
-    }
-}
-@media (max-width: 360.98px) {
-    .interior-section {
-        min-height: 454px;
-    }
-}
 
