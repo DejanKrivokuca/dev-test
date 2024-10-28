@@ -11,6 +11,8 @@ using System.Diagnostics;
 using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.DataAccess.Groups;
+using Microsoft.Extensions.Logging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {

@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+using Ignyte.MOTB.BusinessLayer.Groups;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 
@@ -6,6 +7,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
 {
     public partial class EditGroup : ComponentBase
     {
+        public List<Group> listGroups = new List<Group>();
+        public string WarningMessage { get; set; } = "";
+
         [Parameter]
         public Guid? Key { get; set; }
         [CascadingParameter]
@@ -54,11 +58,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Groups
 
             vm.Saved += () => NavigationManagerInstance.NavigateTo("/groups");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            listGroups = (await groupListPortal.FetchAsync()).ToList();
 
             if (Key is null)
+            {
                 await vm.RefreshAsync(() => groupEditPortal.CreateAsync());
+            }
             else
+            {
                 await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+            }
+        }
+
+        public void clickSave()
+        {
+            if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
+            {
+                WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
+                return;
+            }
+            else
+            {
+                vm.SaveAsync();
+                WarningMessage = string.Empty;
+            }
         }
     }
 }
