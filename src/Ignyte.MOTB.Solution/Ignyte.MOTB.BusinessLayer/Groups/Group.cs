@@ -15,6 +15,14 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(KeyProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid> MessageBoardKeyProperty = RegisterProperty<Guid>(c => c.MessageBoardKey);
+
+        public Guid? MessageBoardKey
+        {
+            get => GetProperty(MessageBoardKeyProperty);
+            set => SetProperty(MessageBoardKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
 
         [Required]
@@ -39,8 +47,9 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(IsPublicProperty, value);
         }
 
-        public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName);
+        public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName, friendlyName: "Short Name");
 
+        [Required]
         public string? ShortName
         {
             get => GetProperty(ShortNameProperty);

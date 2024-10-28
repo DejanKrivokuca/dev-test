@@ -1710,7 +1710,7 @@ textarea {
     text-align: right;
 }
 
-    .group-create-cancel-create-btn a {
+    .group-create-cancel-create-btn a, .group-create-cancel-create-btn button {
         color: #fff;
         font-size: 20px;
         font-weight: 600;
@@ -1719,6 +1719,11 @@ textarea {
         border-radius: 9px;
         margin-left: 15px;
     }
+
+        .group-create-cancel-create-btn a:disabled, .group-create-cancel-create-btn button:disabled {
+            opacity:0.4;
+            pointer-events: none;
+        }
 
 .cancel-btn {
     background: #717695;
@@ -1771,6 +1776,18 @@ textarea {
     font-size: 18px;
     -webkit-appearance: none;
     -moz-appearance: window;
+}
+
+.group-name-short-name-field-input-label .form-select {
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding: 15px 25px;
+    border-radius: 9px;
+    border: 0;
+    min-height: 57px;
 }
 
 .new-tournament-section .group-name-short-name-field-input-label {

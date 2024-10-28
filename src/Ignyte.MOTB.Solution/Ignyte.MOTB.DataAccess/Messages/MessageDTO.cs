@@ -1,0 +1,13 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Ignyte.MOTB.DataAccess.Messages
+{
+    public class MessageDTO
+    {
+        public Guid? Key { get; set; }
+        public Guid MessageBoardKey { get; set; }
+        public string GroupName { get; set; } = "";
+        public string MessageText { get; set; } = "";
+        public DateTime DateTimeSent { get; set; }
+    }
+}
