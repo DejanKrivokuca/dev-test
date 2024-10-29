@@ -8,7 +8,9 @@
 @* @rendermode InteractiveServer *@
 
 @inject IDataPortal<Group> groupEditPortal
+@inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<Group> vm
+@inject ILogger<EditGroup> Logger
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 
@@ -49,15 +51,6 @@ else
                             </div>
                         </div>
 
-                        @*                     <div>
-                    <label>
-                    <input type="radio" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" /> Public
-                    </label>
-                    <label>
-                    <input type="radio" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" /> Private
-                    </label>
-                    </div> *@
-
                     </div>
                 </div>
             </div>
@@ -65,11 +58,28 @@ else
             <div class="group-name-short-name-pricing-field-section">
                 <div class="container">
                     <div class="row">
-                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
+                                <label for="">@(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span></label>
+                                <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
+                                <label for="">@(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span></label>
+                                <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(WarningMessage))
+
+                        {
+                            <div class="alert alert-warning">
+                                @WarningMessage
+                            </div>
+                        }
                         <div class="col-12">
                             <div class="url-text">
-                                <h5>URL: www.masterofthebracket.com/TexasFans</h5>
+                                <h5>URL: www.masterofthebracket.com/@vm.Model.ShortName</h5>
                             </div>
                         </div>
                         <div class="group-create-pricing-section">
@@ -136,7 +146,7 @@ else
                                     <div class="group-create-cancel-create-btn">
                                         <a class="back-btn" href="/groups">Back to Groups</a>
                                         <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteGroup(Key))">Delete</a>
-                                        <a class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</a>
+                                        <button class="create-btn" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
                                     </div>
                                 </div>
 
@@ -145,47 +155,6 @@ else
                     </div>
                 </div>
             </div>
-
-            @*  <div class="row wow fadeInLeft" data-wow-delay="500ms">
-        <p>
-        <a href="/groups">Back to Groups</a>
-        </p>
-        <table class="table">
-        <thead>
-        <tr>
-        <th></th>
-        <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
-
-
-
-        <tr>
-        <div style="border: 1px solid black; padding: 10px;">
-        <p>Three option pricing selection box</p>
-        <label>
-        <input type="radio" name="pricing" value="free" /> Free
-        </label>
-        <label>
-        <input type="radio" name="pricing" value="2" /> $2/tournament
-        </label>
-        <label>
-        <input type="radio" name="pricing" value="5" /> $5/year
-        </label>
-        </div>
-        </tr>
-
-        </tbody>
-        </table>
-        </div>
-
-        <div class="wow fadeInLeft" data-wow-delay="500ms">
-        <button class="btn btn-outline-primary" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save group</button>
-        <div type="button" class="btn btn-outline-danger" @onclick="@(async () => await DeleteGroup(Key))">Delete</div>
-        </div> *@
         </section>
     </MainContainer>
 

@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.Messages;
 using Ignyte.MOTB.DataAccess.Settings;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,6 +21,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
     {
       services.AddTransient<ISettingDal, SettingDLGDal>();
       services.AddTransient<IGroupDal, GroupDLGDal>();
-    }
+            services.AddTransient<IMessageDal, MessageDLGDal>();
+        }
   }
 }

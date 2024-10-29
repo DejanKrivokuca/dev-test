@@ -848,6 +848,10 @@
     <Build Include="dbo\Stored Procedures\usp_TGroup_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroup_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroup_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TMessageBoardItem_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TMessageBoardItem_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TMessageBoardItem_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TMessageBoardItem_SelectAllCountByField.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

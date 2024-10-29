@@ -11,6 +11,8 @@ using System.Diagnostics;
 using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.DataAccess.Groups;
+using Microsoft.Extensions.Logging;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -28,6 +30,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 select new GroupDTO()
                 {
                     Key = r.Key,
+                    MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName
@@ -47,6 +50,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 select new GroupDTO()
                 {
                     Key = r.Key,
+                    MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName
@@ -67,6 +71,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 select new GroupDTO
                 {
                     Key = r.Key,
+                    MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName
@@ -87,6 +92,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 select new GroupDTO
                 {
                     Key = r.Key,
+                    MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName
@@ -150,6 +156,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     .Select(element => new GroupDTO()
                     {
                         Key = element.Key,
+                        MessageBoardKey = element.TMessageBoardKey,
                         Name = element.Name,
                         IsPublic = element.IsPublic,
                         ShortName = element.ShortName
@@ -217,6 +224,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     .Select(element => new GroupDTO()
                     {
                         Key = element.Key,
+                        MessageBoardKey = element.TMessageBoardKey,
                         Name = element.Name,
                         IsPublic = element.IsPublic,
                         ShortName = element.ShortName
@@ -244,6 +252,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 new GroupDTO
                 {
                     Key = dbGroup.Key,
+                    MessageBoardKey = dbGroup.TMessageBoardKey,
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
                     ShortName = dbGroup.ShortName
@@ -268,6 +277,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 new GroupDTO
                 {
                     Key = dbGroup.Key,
+                    MessageBoardKey = dbGroup.TMessageBoardKey,
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
                     ShortName = dbGroup.ShortName
