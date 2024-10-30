@@ -1571,16 +1571,26 @@ textarea {
     margin-top: 30px;
 }
 
-.group-name-short-name-field-input-label label {
-    color: #181E47;
-    font-size: 18px;
-    font-weight: 500;
-    display: block;
-    margin-bottom: 15px;
+.group-name-short-name-field-input-label {
+    position: relative;
 }
+
+    .group-name-short-name-field-input-label label {
+        color: #181E47;
+        font-size: 18px;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 15px;
+        text-align: left;
+    }
 
 .red-color {
     color: #FF0000;
+}
+
+.group-name-short-name-field-input-label label .red-color {
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
 .group-name-short-name-field-input-label input,
@@ -1590,7 +1600,14 @@ textarea {
     border-radius: 9px;
     color: #000;
     font-size: 16px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
 }
+
+    .group-name-short-name-field-input-label input:focus,
+    .group-name-short-name-field-input-label .input-mask:focus {
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
 
 .group-name-short-name-field-input-label .input-mask {
     background-color: rgba(255,255,255,0.5);
@@ -1604,6 +1621,16 @@ textarea {
         color: #7178A7;
         font-size: 16px;
     }
+
+
+.group-name-short-name-field-input-label .text-danger,
+.group-name-short-name-field-input-label .text-warning,
+.group-name-short-name-field-input-label .text-info {
+    position: absolute;
+    text-align: right;
+    bottom: 19px;
+    right: 15px;
+}
 
 .group-name-short-name-pricing-field-section {
     margin-top: 30px;
@@ -1710,27 +1737,33 @@ textarea {
     text-align: right;
 }
 
-    .group-create-cancel-create-btn a, .group-create-cancel-create-btn button {
-        color: #fff;
-        font-size: 20px;
-        font-weight: 600;
-        display: inline-block;
-        padding: 16px 50px;
-        border-radius: 9px;
-        margin-left: 15px;
-    }
+.group-create-cancel-create-btn a,
+.group-create-cancel-create-btn button,
+.group-create-cancel-create-btn *[type=button] {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    display: inline-block;
+    padding: 16px 50px;
+    border-radius: 9px;
+    margin-left: 15px;
+    cursor: pointer;
+}
 
-        .group-create-cancel-create-btn a:disabled, .group-create-cancel-create-btn button:disabled {
-            opacity:0.4;
-            pointer-events: none;
-        }
+.group-create-cancel-create-btn a:disabled,
+.group-create-cancel-create-btn button:disabled,
+.group-create-cancel-create-btn *[type=button]:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
 
 .cancel-btn {
     background: #717695;
 }
 
     .cancel-btn:hover {
-        background: #008cd6;
+        background: #cc3d3d;
     }
 
 .back-btn {
@@ -3937,18 +3970,6 @@ textarea {
 /* quickgrid table end */
 
 /* forms start */
-.form-control, .form-select {
-    height: 48px;
-    border-radius: 9px;
-    font-weight: 400;
-    color: #3A4178;
-}
-
-.form-select {
-    cursor: pointer;
-}
-
-
 .form-select-compact {
     position: relative;
 }
@@ -3964,12 +3985,97 @@ textarea {
     }
 /* forms end */
 
-/* helpers start */
+/* dashboard start */
+.dashboard-rectangle-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: auto;
+    width: 100%;
+    padding: 2rem 0;
+}
+
+.dashboard-rectangle {
+    flex: 1 1 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align:center;
+    padding: 40px 35px;
+    border-radius: 6px;
+    background: #fff;
+    min-height: 150px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border: 2px solid transparent;
+}
+
+@media (max-width: 767.98px) {
+    .dashboard-rectangle {
+        flex: 1 1 30%;
+    }
+}
+
+    .dashboard-rectangle .value {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #112633;
+    }
+
+    .dashboard-rectangle .label {
+        font-size: 14px;
+        color: #717695;
+    }
+
+.defined {
+    background-color: #e5f9ff;
+    border-color: #00BAF2;
+}
+/* dashboard end */
+
+/* buttons start */
+.btn-motb {
+    display: inline-block;
+    padding: 15px 25px;
+    font-size: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.btn-motb-orange {
+    background: #F38A29;
+    color: #fff;
+}
+
+    .btn-motb-orange:hover {
+        background: #3A4178;
+    }
+/* buttons end */
+
+/* global and helpers start */
+.panel-motb, .panel-motb-highlighted {
+    position: relative;
+    padding: 40px 35px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.4);
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.panel-motb-highlighted {
+    border: 2px solid #00BAF2;
+}
+
 .multi-button-rounded .btn {
     border-radius: 7px !important;
 }
-/* helpers end */
 
+.mb-child-remove .mb-4 {
+    margin-bottom: 0 !important;
+}
+/* global and helpers end */
 /* bootstrap mod start */
 .btn-primary {
     background: #008cd6;
@@ -3988,4 +4094,22 @@ textarea {
         background: #008cd6;
         border-color: #008cd6;
     }
+
+.form-control, .form-select {
+    height: 48px;
+    border-radius: 9px;
+    font-weight: 400;
+    color: #3A4178;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
+    border: 0;
+}
+
+    .form-control:focus, .form-select:focus {
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
+.form-select {
+    cursor: pointer;
+}
 /* bootstrap mod end */
