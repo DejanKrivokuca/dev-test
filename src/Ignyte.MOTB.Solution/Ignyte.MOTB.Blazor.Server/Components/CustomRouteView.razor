@@ -1,0 +1,31 @@
+﻿@using Ignyte.MOTB.Blazor.Server.Components.Layout
+@using Microsoft.AspNetCore.Components.Routing
+@inject NavigationManager NavigationManager
+@using Microsoft.AspNetCore.Components
+
+<RouteView RouteData="RouteData" DefaultLayout="SelectedLayout" />
+
+@code {
+    [Parameter] public RouteData RouteData { get; set; } = default!;
+
+    private Type SelectedLayout
+    {
+        get
+        {
+            var uri = NavigationManager.Uri;
+
+            if (uri.Contains("/administrator", StringComparison.OrdinalIgnoreCase))
+            {
+                return typeof(MainLayoutAdmin); // Use MainLayoutAdmin for URLs containing /administrator
+            }
+            else if (uri.Contains("/customer", StringComparison.OrdinalIgnoreCase))
+            {
+                return typeof(MainLayoutCustomer); // Use MainLayoutCustomer for URLs containing /customer
+            }
+            else
+            {
+                return typeof(MainLayout); // Default to MainLayout for all other URLs
+            }
+        }
+    }
+}

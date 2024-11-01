@@ -26,78 +26,95 @@
 /* @media (max-width: 575.98px) { */
 
 
-@media (min-width: 769px) and (max-width: 912px){
-    .footer-link ul{
+@media (min-width: 769px) and (max-width: 912px) {
+    .footer-link ul {
         text-align: center;
     }
-    .footer-copy-right-text{
+
+    .footer-copy-right-text {
         text-align: center;
         margin-bottom: 8px;
     }
 
-    .footer-social-media-link{
+    .footer-social-media-link {
         text-align: center;
         margin-top: 8px;
     }
-
 }
-@media(max-width:1660.98px){
+
+@media(max-width:1660.98px) {
     .championship-game-section {
         padding: 22px 24px;
     }
 }
-@media(max-width:1440px){
+
+@media(max-width:1440px) {
     .championship-game-section {
         padding: 22px 27px;
     }
+
     .tournament-winner-section {
         padding: 22px 27px;
     }
+
     .championship-game-title-text h5 {
         font-size: 19px;
     }
+
     .wheel img {
         width: 667px;
         height: auto;
     }
+
     .perspin-section {
         right: 81px;
     }
 }
-@media(max-width:1399.98px){
+
+@media(max-width:1399.98px) {
     .championship-game-title-text h5 {
         font-size: 20px;
     }
+
     .championship-game-section {
         padding: 22px 11px;
     }
+
     .bracket-tournament-section {
         margin: 33px 0px;
     }
+
     .bracket-tournament-card {
         width: 128px;
     }
+
     .bracket-tournament-name h5 {
         font-size: 11px;
     }
+
     .second-bracket-after-line::after {
         left: 126px;
     }
+
     .total-bracket-div::after {
         left: 127px;
     }
+
     .right-side-tournament-bracket-card .second-bracket-after-line::after {
         right: 125px;
     }
+
     .perspin-section {
         right: 26px;
     }
+
     .owned-list ul li {
         color: #3A4178;
         font-size: 16px;
         font-weight: 500;
     }
 }
+
 @media (max-width: 1199px) {
 
     /* dashboard mobile version css start */
@@ -129,7 +146,6 @@
         font-weight: 600;
         padding: 15px 25px 15px 50px;
         border-radius: 6px;
-
     }
 
     .select-group-label {
@@ -164,18 +180,18 @@
         transition: transform 400ms ease;
     }
 
-    .individual-group-radio-input-section input[type="radio"]:checked+label::before {
+    .individual-group-radio-input-section input[type="radio"]:checked + label::before {
         border-color: #2D5F80;
     }
 
-    .individual-group-radio-input-section input[type="radio"]:checked+label {
+    .individual-group-radio-input-section input[type="radio"]:checked + label {
         background: #E3F9FF;
         color: #3A4178;
     }
 
-    .individual-group-radio-input-section input[type="radio"]:checked+label::after {
-        transform: translateY(-50%) scale(0.55);
-    }
+        .individual-group-radio-input-section input[type="radio"]:checked + label::after {
+            transform: translateY(-50%) scale(0.55);
+        }
 
     /* custome radio input css end*/
     .individual-group-radio-input-section {
@@ -200,9 +216,9 @@
         margin-right: 10px;
     }
 
-    .custom-select-wrapper select {
-        display: none;
-    }
+        .custom-select-wrapper select {
+            display: none;
+        }
 
     .custom-select {
         position: relative;
@@ -222,21 +238,21 @@
         cursor: pointer;
     }
 
-    .custom-select-trigger:after {
-        position: absolute;
-        display: block;
-        content: '';
-        width: 10px;
-        height: 10px;
-        top: 50%;
-        right: 17px;
-        margin-top: -3px;
-        border-bottom: 2px solid #3A4178;
-        border-right: 2px solid #3A4178;
-        transform: rotate(45deg) translateY(-50%);
-        transition: all .4s ease-in-out;
-        transform-origin: 50% 0;
-    }
+        .custom-select-trigger:after {
+            position: absolute;
+            display: block;
+            content: '';
+            width: 10px;
+            height: 10px;
+            top: 50%;
+            right: 17px;
+            margin-top: -3px;
+            border-bottom: 2px solid #3A4178;
+            border-right: 2px solid #3A4178;
+            transform: rotate(45deg) translateY(-50%);
+            transition: all .4s ease-in-out;
+            transform-origin: 50% 0;
+        }
 
     .custom-select.opened .custom-select-trigger:after {
         margin-top: 3px;
@@ -257,7 +273,6 @@
         box-shadow: 0 2px 1px rgba(0, 0, 0, .07);
         background: #fff;
         transition: all .4s ease-in-out;
-
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -304,19 +319,19 @@
         transition: all .4s ease-in-out;
     }
 
-    .custom-option:first-of-type {
-        border-radius: 4px 4px 0 0;
-    }
+        .custom-option:first-of-type {
+            border-radius: 4px 4px 0 0;
+        }
 
-    .custom-option:last-of-type {
-        border-bottom: 0;
-        border-radius: 0 0 4px 4px;
-    }
+        .custom-option:last-of-type {
+            border-bottom: 0;
+            border-radius: 0 0 4px 4px;
+        }
 
-    .custom-option:hover,
-    .custom-option.selection {
-        background: #f9f9f9;
-    }
+        .custom-option:hover,
+        .custom-option.selection {
+            background: #f9f9f9;
+        }
 
     /* custom select css end*/
     .select-view-bracket-field-section {
@@ -343,9 +358,9 @@
         text-align: right;
     }
 
-    .filter-button a {
-        background: #008AA8;
-    }
+        .filter-button a {
+            background: #008AA8;
+        }
 
     .view-bracket-button-section a:hover,
     .view-bracket-button-section button:hover {
@@ -411,46 +426,46 @@
         text-align: center;
     }
 
-    .footer-link ul li {
-        display: inline-block;
-    }
+        .footer-link ul li {
+            display: inline-block;
+        }
 
-    .footer-link ul li a {
-        color: #434343;
-        font-size: 17px;
-        font-weight: 500;
-        text-transform: uppercase;
-        padding: 10px;
-        display: inline-block;
-        margin: 0;
-    }
+            .footer-link ul li a {
+                color: #434343;
+                font-size: 17px;
+                font-weight: 500;
+                text-transform: uppercase;
+                padding: 10px;
+                display: inline-block;
+                margin: 0;
+            }
 
-    .footer-link ul li a:hover {
-        color: #008cd6;
-    }
+                .footer-link ul li a:hover {
+                    color: #008cd6;
+                }
 
     .footer-social-media-link {
         text-align: right;
-
     }
 
-    .footer-social-media-link a {
-        font-size: 25px;
-        color: #5a79d3;
-        display: inline-block;
-    }
+        .footer-social-media-link a {
+            font-size: 25px;
+            color: #5a79d3;
+            display: inline-block;
+        }
 
     .active-footer-link {
-
         color: #008cd6 !important;
     }
-    .footer-copyright-social-media-section{
+
+    .footer-copyright-social-media-section {
         display: flex;
         align-items: center;
         justify-content: center;
         margin-top: 15px;
     }
-    .footer-social-media-link{
+
+    .footer-social-media-link {
         margin-left: 10px;
     }
     /* footer css end*/
@@ -462,7 +477,8 @@
         position: relative;
         overflow: hidden;
     }
-    .dashboard-mobile-version-section-add-class::after{
+
+    .dashboard-mobile-version-section-add-class::after {
         content: '';
         display: block;
         position: absolute;
@@ -471,7 +487,6 @@
         background: rgba(0, 0, 0, 0.7);
         top: 0;
         left: 0;
-
     }
     /* .modal-backdrop {
         display: none !important;
@@ -493,89 +508,97 @@
         list-style: none;
     }
 
-    .faq-tab li {
-        display: block;
-        margin-bottom: 9px;
-    }
+        .faq-tab li {
+            display: block;
+            margin-bottom: 9px;
+        }
 
-    .faq-tab li a {
-        display: block;
-        width: 100%;
-        height: auto;
-        padding: 20px 15px;
-        background: #DFE1ED;
-        font-size: 18px;
-        border-radius: 6px;
-        position: relative;
-    }
+            .faq-tab li a {
+                display: block;
+                width: 100%;
+                height: auto;
+                padding: 20px 15px;
+                background: #DFE1ED;
+                font-size: 18px;
+                border-radius: 6px;
+                position: relative;
+            }
 
 
-    .faq-tab li p {
-        font-size: 15px;
-        line-height: 20px;
-        font-weight: 400;
-        color: #969696;
-        margin-bottom: 10px;
-    }
+            .faq-tab li p {
+                font-size: 15px;
+                line-height: 20px;
+                font-weight: 400;
+                color: #969696;
+                margin-bottom: 10px;
+            }
 
-    .faq-tab li i {
-        font-size: 22px;
-        color: #3A4178;
-        position: absolute;
-        right: 27px;
-        top: 21px;
-    }
+            .faq-tab li i {
+                font-size: 22px;
+                color: #3A4178;
+                position: absolute;
+                right: 27px;
+                top: 21px;
+            }
 
-    .faq-tab li .faq-content {
-        border-top: 1px solid #d4d4d4;
-        background: #fff;
-        display: none;
-        padding: 18px 25px;
-        width: 100%;
-        border-radius: 0px 0px 6px 6px;
-    }
+            .faq-tab li .faq-content {
+                border-top: 1px solid #d4d4d4;
+                background: #fff;
+                display: none;
+                padding: 18px 25px;
+                width: 100%;
+                border-radius: 0px 0px 6px 6px;
+            }
 
     /* select team dropdown faq css start */
-    .team-name-pts-number-section{
+    .team-name-pts-number-section {
         display: flex;
         align-items: center;
         justify-content: space-between;
         width: 80%;
     }
-    .team-name h5{
+
+    .team-name h5 {
         color: #3A4178;
         font-weight: 600;
         font-size: 20px;
     }
-    .pts-number h5{
+
+    .pts-number h5 {
         color: #008BD6;
         font-weight: 600;
         font-size: 20px;
     }
-    .team-details-inner-list-title h5{
+
+    .team-details-inner-list-title h5 {
         color: #181E47;
         font-size: 19px;
         font-weight: 600;
     }
-    .team-details-inner-list-total-section{
+
+    .team-details-inner-list-total-section {
         padding: 19px 0px;
         border-bottom: 1px solid #E8E8E8;
     }
-    .team-details-inner-list-total-section:last-child{
-        border: none;
-        padding-top: 19px;
-    }
-    .points-gametype-section{
+
+        .team-details-inner-list-total-section:last-child {
+            border: none;
+            padding-top: 19px;
+        }
+
+    .points-gametype-section {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
-    .points-text h5{
+
+    .points-text h5 {
         color: #181E47;
         font-size: 19px;
         font-weight: 600;
     }
-    .points-number h5{
+
+    .points-number h5 {
         color: #3A4178;
         font-size: 18px;
         font-weight: 600;
@@ -583,24 +606,26 @@
     /* dashboard mobile version css end*/
 
     /* for mobile menu css start*/
-    .dashboard-mobile-version-nav{
+    .dashboard-mobile-version-nav {
         background: #fff;
         padding: 15px 0px;
         box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.16);
         position: relative;
         z-index: 99;
     }
-    .dashboard-mobile-version-bars-icon{
+
+    .dashboard-mobile-version-bars-icon {
         text-align: right;
     }
-    /* .dashboard-mobile-version-bars-icon{
+        /* .dashboard-mobile-version-bars-icon{
         width: 30px;
     } */
-    .dashboard-mobile-version-bars-icon a{
-        color: #898989;
-        font-size: 35px;
-    }
-    .dashboard-mobile-version-nav-link-section{
+        .dashboard-mobile-version-bars-icon a {
+            color: #898989;
+            font-size: 35px;
+        }
+
+    .dashboard-mobile-version-nav-link-section {
         background: #fff;
         border-top: 1px solid #000;
         border-radius: 0px 0px 19px 19px;
@@ -614,45 +639,55 @@
         visibility: hidden;
         opacity: 0;
     }
-    .dashboard-mobile-version-nav-link-section-add-class{
+
+    .dashboard-mobile-version-nav-link-section-add-class {
         top: 70px;
         visibility: visible;
         opacity: 1;
     }
+
     .dashboard-mobile-version-nav-link-section-add-class-down {
         top: 40% !important;
     }
-    .dashboard-mobile-version-nav-link ul li{
+
+    .dashboard-mobile-version-nav-link ul li {
         padding: 25px 0px;
         border-bottom: 1px solid #CCCCCC;
     }
-    .dashboard-mobile-version-nav-link ul li a{
-        font-size: 21px;
-        font-weight: 500;
-        color: #434343;
-    }
-    .dashboard-mobile-version-nav-link ul li a:hover{
-        color: #008cd6;
-    }
-    .active-header-link{
+
+        .dashboard-mobile-version-nav-link ul li a {
+            font-size: 21px;
+            font-weight: 500;
+            color: #434343;
+        }
+
+            .dashboard-mobile-version-nav-link ul li a:hover {
+                color: #008cd6;
+            }
+
+    .active-header-link {
         color: #008cd6 !important;
     }
-    .nav-signup-btn{
+
+    .nav-signup-btn {
         padding: 25px 0px 0px 0px;
     }
-    .nav-signup-btn a{
-        border-radius: 5px;
-        color: #fff !important;
-        padding: 12px 30px;
-        transition: 0.6s ease all;
-        font-size: 18px;
-        font-weight: 500;
-        display: inline-block;
-        background: #2c5f80;
-    }
-    .nav-signup-btn a:hover{
-        background: #181E47;
-    }
+
+        .nav-signup-btn a {
+            border-radius: 5px;
+            color: #fff !important;
+            padding: 12px 30px;
+            transition: 0.6s ease all;
+            font-size: 18px;
+            font-weight: 500;
+            display: inline-block;
+            background: #2c5f80;
+        }
+
+            .nav-signup-btn a:hover {
+                background: #181E47;
+            }
+
     .header-login-btn a {
         border-radius: 5px;
         color: #fff !important;
@@ -663,20 +698,23 @@
         display: inline-block;
         background: #008cd6;
     }
-    .header-login-btn a:hover{
-        background: #181E47;
-    }
+
+        .header-login-btn a:hover {
+            background: #181E47;
+        }
     /* .bar-and-login-btn{
         display: flex;
         align-items: center;
         justify-content: end;
     } */
-    .bar-and-login-btn{
+    .bar-and-login-btn {
         text-align: right;
     }
-    .header-login-btn{
+
+    .header-login-btn {
         margin-right: 18px;
     }
+
     .sticky {
         top: 0 !important;
         background-color: #fff;
@@ -689,7 +727,7 @@
     }
     /* for mobile menu css end */
 
-    .filter-button-select-option select{
+    .filter-button-select-option select {
         background: #F6F6F6;
         border-radius: 9px;
         width: 100%;
@@ -699,22 +737,26 @@
         -webkit-appearance: none;
         -moz-appearance: window;
     }
-    .filter-button-select-option{
+
+    .filter-button-select-option {
         position: relative;
         margin-bottom: 12px;
     }
-    .filter-button-select-option i{
-        position: absolute;
-        right: 18px;
-        top: 13px;
-        font-size: 21px;
-        color: #3A4178;
-    }
+
+        .filter-button-select-option i {
+            position: absolute;
+            right: 18px;
+            top: 13px;
+            font-size: 21px;
+            color: #3A4178;
+        }
+
     #filter-btn-Modal .modal-content {
         padding: 30px 30px;
         border-radius: 19px;
         margin: 30px;
     }
+
     .filter-btn-close {
         position: absolute;
         bottom: -12%;
@@ -722,21 +764,24 @@
         background: none;
         opacity: 1.5;
     }
-    .filter-btn-close i{
-        color: #fff;
-        font-size: 30px;
-    }
-    #filter-btn-Modal .modal-header{
+
+        .filter-btn-close i {
+            color: #fff;
+            font-size: 30px;
+        }
+
+    #filter-btn-Modal .modal-header {
         border: none;
         width: 100%;
         text-align: center;
         display: block;
     }
-    #filter-btn-Modal .modal-header h5{
-        color: #3A4178;
-        font-size: 24px;
-        font-weight: 600;
-    }
+
+        #filter-btn-Modal .modal-header h5 {
+            color: #3A4178;
+            font-size: 24px;
+            font-weight: 600;
+        }
     /* dashboard mobile version menu css end*/
 
 
@@ -745,31 +790,37 @@
         text-align: left;
         margin-top: 0px;
     }
-    .group-name-short-name-field-input-label label{
+
+    .group-name-short-name-field-input-label label {
         color: #181E47;
         font-size: 18px;
         font-weight: 500;
         display: block;
         margin-bottom: 15px;
     }
-    .red-color{
+
+    .red-color {
         color: #FF0000;
     }
-    .group-name-short-name-field-input-label input{
+
+    .group-name-short-name-field-input-label input {
         width: 100%;
         padding: 15px 25px;
         border-radius: 9px;
         color: #000;
         font-size: 16px;
     }
-    .group-name-short-name-field-input-label input::placeholder{
-        color: #7178A7;
-        font-size: 16px;   
-    }
-    .group-name-short-name-pricing-field-section{
+
+        .group-name-short-name-field-input-label input::placeholder {
+            color: #7178A7;
+            font-size: 16px;
+        }
+
+    .group-name-short-name-pricing-field-section {
         margin-top: 30px;
     }
-    .group-create-pricing-section{
+
+    .group-create-pricing-section {
         margin-top: 0px;
     }
 
@@ -789,11 +840,12 @@
         height: auto;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         border: 1px solid transparent;
-
     }
-    .select-group-label{
+
+    .select-group-label {
         margin-left: 36px;
     }
+
     .select-pricing-total-section label::before {
         content: "";
         position: absolute;
@@ -822,88 +874,104 @@
         transition: transform 400ms ease;
     }
 
-    .select-pricing-total-section input[type="radio"]:checked+label::before {
+    .select-pricing-total-section input[type="radio"]:checked + label::before {
         border-color: #2D5F80;
     }
 
-    .select-pricing-total-section input[type="radio"]:checked+label {
+    .select-pricing-total-section input[type="radio"]:checked + label {
         border: 2px solid #00BAF2;
         box-shadow: rgba(0, 139, 214, 0.2) 0px 7px 29px 0px;
     }
 
-    .select-pricing-total-section input[type="radio"]:checked+label::after {
-        transform: translateY(-50%) scale(0.55);
-    }
+        .select-pricing-total-section input[type="radio"]:checked + label::after {
+            transform: translateY(-50%) scale(0.55);
+        }
 
     /* custome radio input css end*/
-    .pricing-title-text h5{
+    .pricing-title-text h5 {
         color: #3A4178;
         font-size: 33px;
         font-weight: 500;
         margin-bottom: 20px;
     }
-    .pricing-offer-list ul li{
+
+    .pricing-offer-list ul li {
         list-style-type: disc;
         font-size: 16px;
         color: #3A4178;
         font-weight: 400;
         margin-bottom: 15px;
     }
-    .pricing-offer-list ul{
+
+    .pricing-offer-list ul {
         margin-left: 18px;
     }
-    .sup-text{
+
+    .sup-text {
         color: #181E47;
         font-size: 18px;
     }
-    .sub-text{
+
+    .sub-text {
         color: #181E47;
         font-size: 18px;
     }
-    .group-create-cancel-create-btn{
+
+    .group-create-cancel-create-btn {
         text-align: right;
     }
-    .group-create-cancel-create-btn a{
-        color: #fff;
-        font-size: 20px;
-        font-weight: 600;
-        display: inline-block;
-        padding: 16px 50px;
-        border-radius: 9px;
-        margin: 0px 9px;
-    }
-    .cancel-btn{
+
+        .group-create-cancel-create-btn a {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            display: inline-block;
+            padding: 16px 50px;
+            border-radius: 9px;
+            margin: 0px 9px;
+        }
+
+    .cancel-btn {
         background: #717695;
     }
-    .cancel-btn:hover{
-        background: #008cd6;
-    }
-    .create-btn{
+
+        .cancel-btn:hover {
+            background: #008cd6;
+        }
+
+    .create-btn {
         background: #008AA8;
     }
-    .create-btn:hover{
-        background: #008cd6;
-    }
+
+        .create-btn:hover {
+            background: #008cd6;
+        }
+
     .group-create-cancel-create-btn {
         margin-top: 11px;
         text-align: center;
     }
-    .group-name-short-name-field-input-label{
+
+    .group-name-short-name-field-input-label {
         margin-bottom: 22px;
     }
-    .select-pricing-total-section{
+
+    .select-pricing-total-section {
         margin-bottom: 22px;
     }
-    .url-text{
+
+    .url-text {
         text-align: center;
         margin-bottom: 18px;
         margin-top: 0;
     }
-    .url-text h5{
-        color: #181E47;
-        font-size: 16px;
-        font-weight: 400;
-    }
+
+        .url-text h5 {
+            color: #181E47;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
     .group-create-section .individual-group-section-title h4 {
         text-align: left;
     }
@@ -912,7 +980,7 @@
 
 
     /* new tournament mobile css start */
-    .group-name-short-name-field-input-label select{
+    .group-name-short-name-field-input-label select {
         background: #fff;
         padding: 15px 25px;
         border-radius: 9px;
@@ -922,11 +990,13 @@
         -webkit-appearance: none;
         -moz-appearance: window;
     }
-    .new-tournament-section .group-name-short-name-field-input-label{
+
+    .new-tournament-section .group-name-short-name-field-input-label {
         position: relative;
         margin-bottom: 27px;
     }
-    .group-name-short-name-field-input-label i{
+
+    .group-name-short-name-field-input-label i {
         position: absolute;
         right: 18px;
         top: 48px;
@@ -951,23 +1021,23 @@
         color: #3A4178;
     }
 
-    .prize-pool-checkbox label:before {
-        content: '';
-        -webkit-appearance: none;
-        background-color: transparent;
-        border: 2px solid #838E95;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
-        padding: 8px;
-        display: inline-block;
-        position: relative;
-        vertical-align: middle;
-        cursor: pointer;
-        margin-right: 11px;
-        margin-top: -4px;
-        border-radius: 2px;
-    }
+        .prize-pool-checkbox label:before {
+            content: '';
+            -webkit-appearance: none;
+            background-color: transparent;
+            border: 2px solid #838E95;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+            padding: 8px;
+            display: inline-block;
+            position: relative;
+            vertical-align: middle;
+            cursor: pointer;
+            margin-right: 11px;
+            margin-top: -4px;
+            border-radius: 2px;
+        }
 
-    .prize-pool-checkbox input:checked+label:after {
+    .prize-pool-checkbox input:checked + label:after {
         content: '';
         display: block;
         position: absolute;
@@ -981,36 +1051,42 @@
     }
 
     /* custom checkbox css end */
-    .prize-pool-checkbox-bottom-text p{
+    .prize-pool-checkbox-bottom-text p {
         color: #6E7186;
         font-size: 13px;
         margin-bottom: 0px;
         line-height: 20px;
         margin-top: 10px;
     }
+
     .new-tournament-section .group-create-cancel-create-btn {
         margin-top: 0px;
     }
-    .prize-pool-checkbox-bottom-text{
+
+    .prize-pool-checkbox-bottom-text {
         margin-bottom: 22px;
     }
+
     .new-tournament-section .individual-group-section-title h4 {
         text-align: left;
     }
+
     .new-tournament-section .group-name-short-name-pricing-field-section {
         margin-top: 10px;
     }
-    .group-name-short-name-field-input-label textarea{
+
+    .group-name-short-name-field-input-label textarea {
         width: 100%;
         padding: 15px 25px;
         border-radius: 9px;
         color: #000;
         font-size: 16px;
     }
-    .group-name-short-name-field-input-label textarea::placeholder{
-        color: #7178A7;
-        font-size: 16px;   
-    }
+
+        .group-name-short-name-field-input-label textarea::placeholder {
+            color: #7178A7;
+            font-size: 16px;
+        }
     /* new tournament mobile css end*/
 
     /* login mobile css start */
@@ -1035,23 +1111,23 @@
         color: #FF3C3C;
     }
 
-    .forgot-password-checkbox label:before {
-        content: '';
-        -webkit-appearance: none;
-        background-color: transparent;
-        border: 2px solid #838E95;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
-        padding: 7px;
-        display: inline-block;
-        position: relative;
-        vertical-align: middle;
-        cursor: pointer;
-        margin-right: 11px;
-        margin-top: -4px;
-        border-radius: 2px;
-    }
+        .forgot-password-checkbox label:before {
+            content: '';
+            -webkit-appearance: none;
+            background-color: transparent;
+            border: 2px solid #838E95;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0px -15px 10px -12px rgba(0, 0, 0, 0.05);
+            padding: 7px;
+            display: inline-block;
+            position: relative;
+            vertical-align: middle;
+            cursor: pointer;
+            margin-right: 11px;
+            margin-top: -4px;
+            border-radius: 2px;
+        }
 
-    .forgot-password-checkbox input:checked+label:after {
+    .forgot-password-checkbox input:checked + label:after {
         content: '';
         display: block;
         position: absolute;
@@ -1065,19 +1141,21 @@
     }
 
     /* custom checkbox css end */
-    .login-card{
+    .login-card {
         padding: 35px 39px;
         background: #fff;
         border-radius: 5px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     }
-    .login-card-title h5{
+
+    .login-card-title h5 {
         color: #0E0E0E;
         font-weight: 700;
         font-size: 35px;
         text-align: center;
     }
-    .login-form-input input{
+
+    .login-form-input input {
         width: 100%;
         background: #F1F2F9;
         padding: 25px 25px;
@@ -1085,68 +1163,80 @@
         color: #000;
         border-radius: 9px;
     }
-    .login-form-input input::placeholder{
-        font-size: 16px;
-        color: #8086AD;
-    }
-    .login-form-input{
+
+        .login-form-input input::placeholder {
+            font-size: 16px;
+            color: #8086AD;
+        }
+
+    .login-form-input {
         margin-bottom: 15px;
         position: relative;
     }
-    .password-show-hide-eye-icon{
+
+    .password-show-hide-eye-icon {
         position: absolute;
         right: 13px;
         top: 25px;
     }
-    .password-show-hide-eye-icon span{
-        color: #939AC9;
-        font-size: 18px;
-    }
-    .forgot-password-checkbox{
+
+        .password-show-hide-eye-icon span {
+            color: #939AC9;
+            font-size: 18px;
+        }
+
+    .forgot-password-checkbox {
         text-align: right;
     }
-    .login-form{
-        margin-top: 35px;
 
-    }
-    .login-btn{
+    .login-form {
         margin-top: 35px;
     }
-    .login-btn input{
-        padding: 18px 0px;
-        width: 100%;
-        display: inline-block;
-        background: #008BD6;
-        color: #fff;
-        font-size: 20px;
-        font-weight: 600;
-        transition: 0.6s ease all;
-        border-radius: 9px;
+
+    .login-btn {
+        margin-top: 35px;
     }
-    .login-btn input:hover{
-        background: #181E47;
-    }
-    .sign-up-now-text-btn{
+
+        .login-btn input {
+            padding: 18px 0px;
+            width: 100%;
+            display: inline-block;
+            background: #008BD6;
+            color: #fff;
+            font-size: 20px;
+            font-weight: 600;
+            transition: 0.6s ease all;
+            border-radius: 9px;
+        }
+
+            .login-btn input:hover {
+                background: #181E47;
+            }
+
+    .sign-up-now-text-btn {
         text-align: center;
         margin-top: 40px;
     }
-    .sign-up-now-text-btn p{
-        color:#464C76;
-        font-weight: 400;
-        font-size: 15px;
-    }
-    .sign-up-text-button{
+
+        .sign-up-now-text-btn p {
+            color: #464C76;
+            font-weight: 400;
+            font-size: 15px;
+        }
+
+    .sign-up-text-button {
         color: #008BD6;
         font-weight: 500;
         text-decoration: underline;
         display: block;
     }
-    .sign-up-text-button:hover{
-        color: #181E47;
-    }
+
+        .sign-up-text-button:hover {
+            color: #181E47;
+        }
     /* login mobile css end*/
     /* sign up mobile css start */
-    .sign-up-btn input{
+    .sign-up-btn input {
         background: #2D5F80;
     }
     /* sign up mobile css end*/
@@ -1155,6 +1245,7 @@
     .group-table-section .bracket-name {
         margin-left: 0px !important;
     }
+
     .join-group-table-btn a {
         border-radius: 5px !important;
         color: #050505 !important;
@@ -1166,10 +1257,11 @@
         background: #A6EAFE !important;
         width: inherit !important;
     }
-    .join-group-table-btn a:hover{
-        background: #181E47 !important;
-        color: #fff !important;
-    }
+
+        .join-group-table-btn a:hover {
+            background: #181E47 !important;
+            color: #fff !important;
+        }
     /* group mobile css end*/
 
     /* my entries mobile css start */
@@ -1177,45 +1269,51 @@
         margin-bottom: 0px;
         text-align: left;
     }
-    .my-entries-mobile-section .bracket-name{
+
+    .my-entries-mobile-section .bracket-name {
         margin-left: 0px;
     }
-    .star-icon{
+
+    .star-icon {
         display: inline-block;
         margin: 0px 5px;
     }
-    .star-icon i{
-        position: relative !important;
-        top: inherit !important;
-        left: inherit !important;
-        right: inherit !important;
 
-    }
-    .official-motb-section{
+        .star-icon i {
+            position: relative !important;
+            top: inherit !important;
+            left: inherit !important;
+            right: inherit !important;
+        }
+
+    .official-motb-section {
         display: flex;
         align-items: center;
     }
-    .table-action-btn{
+
+    .table-action-btn {
         text-align: center;
     }
-    .table-action-btn i{
-        position: relative !important;
-        top: inherit !important;
-        left: inherit !important;
-        right: inherit !important;
 
-    }
-    .table-action-btn button{
-        background: none;
-        color: #3A4178 !important;
-        font-size: 20px;
-        display: inline-block;
-        margin-left: 10px;
-        transition: 0.6s ease all;
-    }
-    .table-action-btn button:hover{
-        color: #008BD6 !important;
-    }
+        .table-action-btn i {
+            position: relative !important;
+            top: inherit !important;
+            left: inherit !important;
+            right: inherit !important;
+        }
+
+        .table-action-btn button {
+            background: none;
+            color: #3A4178 !important;
+            font-size: 20px;
+            display: inline-block;
+            margin-left: 10px;
+            transition: 0.6s ease all;
+        }
+
+            .table-action-btn button:hover {
+                color: #008BD6 !important;
+            }
     /* my entries mobile css end */
 
 
@@ -1229,10 +1327,10 @@
         border-radius: 9px;
     }
 
-    .name-bracket-label-input input::placeholder {
-        font-size: 16px;
-        color: #7178A7;
-    }
+        .name-bracket-label-input input::placeholder {
+            font-size: 16px;
+            color: #7178A7;
+        }
 
     .name-bracket-label-input label {
         color: #181E47;
@@ -1242,23 +1340,25 @@
         margin-bottom: 10px;
         width: 100%;
     }
-    .name-bracket-submit-input-btn{
+
+    .name-bracket-submit-input-btn {
         margin-top: 27px;
     }
-    .name-bracket-submit-input-btn input {
-        padding: 19px 20px;
-        background: #008AA8;
-        color: #fff;
-        border-radius: 9px;
-        font-size: 20px;
-        font-weight: 600;
-        transition: 0.6s ease all;
-        /* width: 100%; */
-    }
 
-    .name-bracket-submit-input-btn input:hover {
-        background: #181E47;
-    }
+        .name-bracket-submit-input-btn input {
+            padding: 19px 20px;
+            background: #008AA8;
+            color: #fff;
+            border-radius: 9px;
+            font-size: 20px;
+            font-weight: 600;
+            transition: 0.6s ease all;
+            /* width: 100%; */
+        }
+
+            .name-bracket-submit-input-btn input:hover {
+                background: #181E47;
+            }
 
     .tournament-entry-btn a {
         display: inline-block;
@@ -1297,9 +1397,11 @@
         position: relative;
         margin-bottom: 12px;
     }
-    .draft-team-card-total-section:last-child{
-        margin-bottom: 0px;
-    }
+
+        .draft-team-card-total-section:last-child {
+            margin-bottom: 0px;
+        }
+
     .draft-team-correct-icon {
         position: absolute;
         right: 20px;
@@ -1312,10 +1414,10 @@
         top: 20px;
     }
 
-    .draft-team-plus-icon i {
-        font-size: 22px;
-        color: #2D5F80;
-    }
+        .draft-team-plus-icon i {
+            font-size: 22px;
+            color: #2D5F80;
+        }
 
     .draft-team-correct-icon i {
         font-size: 22px;
@@ -1330,7 +1432,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-
     }
 
     .draft-team-name-text h5 {
@@ -1346,18 +1447,20 @@
         font-size: 17px;
         margin-top: 10px;
     }
-    .draft-team-price-text{
+
+    .draft-team-price-text {
         margin-top: 15px;
     }
-    .draft-team-price-text h4 {
-        padding: 16px 20px;
-        background: #F1F2F9;
-        color: #008CD6;
-        font-weight: 500;
-        font-size: 30px;
-        border-radius: 5px;
-        display: inline-block;
-    }
+
+        .draft-team-price-text h4 {
+            padding: 16px 20px;
+            background: #F1F2F9;
+            color: #008CD6;
+            font-weight: 500;
+            font-size: 30px;
+            border-radius: 5px;
+            display: inline-block;
+        }
 
     .draft-your-teams-scroll-section {
         height: 582px;
@@ -1366,79 +1469,91 @@
         padding-right: 20px;
     }
 
-    .draft-your-teams-scroll-section::-webkit-scrollbar-track {
-        background-color: #DBDCE5;
-    }
+        .draft-your-teams-scroll-section::-webkit-scrollbar-track {
+            background-color: #DBDCE5;
+        }
 
-    .draft-your-teams-scroll-section::-webkit-scrollbar {
-        width: 4px;
-        background-color: #DBDCE5;
-    }
+        .draft-your-teams-scroll-section::-webkit-scrollbar {
+            width: 4px;
+            background-color: #DBDCE5;
+        }
 
-    .draft-your-teams-scroll-section::-webkit-scrollbar-thumb {
-        background-color: #73778D;
-    }
-    .draft-teams-total-price-card-section{
+        .draft-your-teams-scroll-section::-webkit-scrollbar-thumb {
+            background-color: #73778D;
+        }
+
+    .draft-teams-total-price-card-section {
         background: #fff;
         border-radius: 5px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         margin-top: 22px;
     }
-    .draft-teams-name-price-flex-section{
+
+    .draft-teams-name-price-flex-section {
         padding: 30px 25px;
         border-bottom: 1px solid #E8E8E8;
     }
-    .draft-teams-name-price-total-section{
+
+    .draft-teams-name-price-total-section {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 15px;
     }
-    .draft-teams-name h5{
+
+    .draft-teams-name h5 {
         color: #3A4178;
         font-size: 18px;
         font-weight: 500;
     }
-    .draft-teams-name-price h5{
+
+    .draft-teams-name-price h5 {
         color: #3A4178;
         font-size: 18px;
         font-weight: 600;
     }
-    .total-price-text-section{
+
+    .total-price-text-section {
         text-align: right;
         padding: 22px 25px;
     }
-    .total-price-text-section h5{
-        color: #3A4178;
-        font-size: 19px;
-        font-weight: 600;
-    }
-    .draft-your-teams-title-text-icon{
+
+        .total-price-text-section h5 {
+            color: #3A4178;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+    .draft-your-teams-title-text-icon {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 20px;
         padding-right: 20px;
     }
-    .draft-your-teams-title-text h5{
+
+    .draft-your-teams-title-text h5 {
         color: #181E47;
         font-size: 22px;
         font-weight: 500;
     }
-    .draft-your-teams-title-icon i{
+
+    .draft-your-teams-title-icon i {
         color: #2D5F80;
         font-size: 24px;
     }
-    .tournament-entry-btn-section{
-        overflow-x:scroll;
-        overflow-y:hidden;
+
+    .tournament-entry-btn-section {
+        overflow-x: scroll;
+        overflow-y: hidden;
         padding-bottom: 15px;
     }
-    .tournament-entry-btn{
-        width: auto;
-        white-space:nowrap; 
 
+    .tournament-entry-btn {
+        width: auto;
+        white-space: nowrap;
     }
+
     .tournament-entry-btn-section::-webkit-scrollbar-track {
         background-color: #DBDCE5;
     }
@@ -1452,10 +1567,12 @@
     .tournament-entry-btn-section::-webkit-scrollbar-thumb {
         background-color: #73778D;
     }
+
     .official-tournament-dashboard-mobile-section .individual-group-section-title h4 {
         margin-bottom: 0px;
         text-align: left;
     }
+
     .official-tournament-dashboard-mobile-section .view-bracket-button-section {
         text-align: right;
     }
@@ -1463,37 +1580,42 @@
 
 
     /* official-tournament-dashboard-mobile css start */
-    .official-tournament-dashboard-inner-title-section h5{
+    .official-tournament-dashboard-inner-title-section h5 {
         font-size: 20px;
         font-weight: 500;
         color: #000;
     }
-    .official-tournament-dashboard-my-group-section{
+
+    .official-tournament-dashboard-my-group-section {
         margin: 20px 0px;
     }
-    .official-tournament-dashboard-group-card-title-rocket-icon{
+
+    .official-tournament-dashboard-group-card-title-rocket-icon {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 20px;
     }
-    .official-tournament-dashboard-group-card-title h4{
+
+    .official-tournament-dashboard-group-card-title h4 {
         color: #3A4178;
         font-weight: 600;
         font-size: 18px;
     }
-    .official-tournament-dashboard-group-card-rocket-icon i{
+
+    .official-tournament-dashboard-group-card-rocket-icon i {
         color: #00BAF2;
         font-size: 24px;
     }
-    .official-tournament-dashboard-icon-number{
+
+    .official-tournament-dashboard-icon-number {
         border: 1px solid #008CD6;
         position: relative;
         padding: 19px;
         border-radius: 6px;
-
     }
-    .official-tournament-dashboard-icon{
+
+    .official-tournament-dashboard-icon {
         width: 60px;
         height: 100%;
         background: #008CD6;
@@ -1505,35 +1627,42 @@
         justify-content: center;
         border-radius: 6px 0px 0px 6px;
     }
-    .official-tournament-dashboard-icon i{
-        font-size: 24px;
-        color: #fff;
-    }
-    .official-tournament-dashboard-number{
+
+        .official-tournament-dashboard-icon i {
+            font-size: 24px;
+            color: #fff;
+        }
+
+    .official-tournament-dashboard-number {
         text-align: center;
         margin-left: 50px;
     }
-    .official-tournament-dashboard-number h5{
-        font-size: 18px;
-        font-weight: 400;
-        color: #3A4178;
-    }
-    .official-tournament-card-team-name-icon{
+
+        .official-tournament-dashboard-number h5 {
+            font-size: 18px;
+            font-weight: 400;
+            color: #3A4178;
+        }
+
+    .official-tournament-card-team-name-icon {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-top: 17px;
     }
-    .official-tournament-card-team-name-text h5{
+
+    .official-tournament-card-team-name-text h5 {
         font-size: 16px;
         font-weight: 400;
         color: #3A4178;
     }
-    .official-tournament-card-team-icon i{
+
+    .official-tournament-card-team-icon i {
         font-size: 22px;
         color: #008CD6;
     }
-    .official-tournament-dashboard-group-card a{
+
+    .official-tournament-dashboard-group-card a {
         width: 100%;
         background: #fff;
         padding: 38px 25px;
@@ -1541,11 +1670,13 @@
         border-radius: 6px;
         border: 2px solid transparent;
     }
-    .official-tournament-dashboard-group-card a:hover{
-        border: 2px solid #00BAF2;
-        box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px;
-    }
-    .create-new-group a{
+
+        .official-tournament-dashboard-group-card a:hover {
+            border: 2px solid #00BAF2;
+            box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px;
+        }
+
+    .create-new-group a {
         width: 100%;
         background: #008AA8;
         display: inline-block;
@@ -1556,39 +1687,49 @@
         border-radius: 6px;
         padding: 15px 0px;
     }
-    .create-new-group-plus-icon{
+
+    .create-new-group-plus-icon {
         text-align: center;
         margin-bottom: 0px;
         margin-right: 15px;
     }
-    .create-new-group-plus-icon i{
-        color: #fff;
-        font-size: 26px;
-    }
-    .create-new-group-text{
+
+        .create-new-group-plus-icon i {
+            color: #fff;
+            font-size: 26px;
+        }
+
+    .create-new-group-text {
         text-align: center;
     }
-    .create-new-group-text h5{
-        color: #fff;
-        font-size: 17px;
-        font-weight: 600;
-    }
-    .create-new-group a:hover{
+
+        .create-new-group-text h5 {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+    .create-new-group a:hover {
         background: #181E47;
     }
-    .official-tournament-dashboard-group-card-total-section{
+
+    .official-tournament-dashboard-group-card-total-section {
         margin-top: 17px;
     }
-    .official-tournament-dashboard-search-card-section{
+
+    .official-tournament-dashboard-search-card-section {
         margin: 30px 0px;
     }
-    .official-tournament-dashboard-search-field-section{
+
+    .official-tournament-dashboard-search-field-section {
         margin-top: 0px;
     }
-    .select-view-bracket-section{
+
+    .select-view-bracket-section {
         margin-top: 25px !important;
         margin-bottom: 15px;
     }
+
     .official-tournament-dashboard-search-field-section input {
         width: 100%;
         padding: 15px 50px 15px 25px;
@@ -1597,30 +1738,36 @@
         font-size: 16px;
         background: #fff;
     }
-    .official-tournament-dashboard-search-field-section input::placeholder{
-        color: #3A4178;
-    }
-    .official-tournament-dashboard-search-field-section{
+
+        .official-tournament-dashboard-search-field-section input::placeholder {
+            color: #3A4178;
+        }
+
+    .official-tournament-dashboard-search-field-section {
         position: relative;
     }
-    .search-icon{
+
+    .search-icon {
         position: absolute;
         right: 20px;
         top: 13px;
     }
-    .search-icon button{
-        color: #6B6B6B;
-        font-size: 19px;
-        background: none;
-    }
-    .official-tournament-dashboard-inner-title-section p{
+
+        .search-icon button {
+            color: #6B6B6B;
+            font-size: 19px;
+            background: none;
+        }
+
+    .official-tournament-dashboard-inner-title-section p {
         color: #3A4178;
         font-size: 16px;
         font-weight: 500;
         margin-bottom: 0px;
         margin-top: 12px;
     }
-    .official-tournament-dashboard-group-card-section-two{
+
+    .official-tournament-dashboard-group-card-section-two {
         width: 100%;
         background: #fff;
         padding: 38px 25px;
@@ -1629,211 +1776,253 @@
         border: 1px solid transparent;
         margin-bottom: 22px;
     }
-    .official-tournament-card-bottom-btn{
+
+    .official-tournament-card-bottom-btn {
         margin-top: 8px;
     }
-    .official-tournament-card-bottom-btn a{
-        display: inline-block;
-        width: 100%;
-        padding: 15px 25px;
-        text-align: center;
-        border-radius: 9px;
-        font-size: 18px;
-        font-weight: 600;
-    }
-    .official-tournament-card-bottom-btn a:hover{
-        background: #181E47;
-        color: #fff;
-    }
-    .view-entries-btn{
+
+        .official-tournament-card-bottom-btn a {
+            display: inline-block;
+            width: 100%;
+            padding: 15px 25px;
+            text-align: center;
+            border-radius: 9px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+            .official-tournament-card-bottom-btn a:hover {
+                background: #181E47;
+                color: #fff;
+            }
+
+    .view-entries-btn {
         background: #A6EAFE;
         color: #0A2B3C;
     }
-    .play-now-btn{
+
+    .play-now-btn {
         background: #008AA8;
         color: #fff;
     }
-    .official-tournament-dashboard-group-card{
+
+    .official-tournament-dashboard-group-card {
         margin-bottom: 22px;
     }
-    .create-new-group-plus-icon-text-section{
+
+    .create-new-group-plus-icon-text-section {
         display: flex;
         align-items: center;
         justify-content: center;
     }
-    .official-tournament-dashboard-search-card-last-section{
+
+    .official-tournament-dashboard-search-card-last-section {
         margin-top: -30px;
     }
     /* official-tournament-dashboard-mobile css end*/
 
 
     /* group-dashboard-home-mobile css start */
-    .group-dashboard-home-desktop-sub-text{
+    .group-dashboard-home-desktop-sub-text {
         font-size: 16px;
         font-weight: 400;
         font-family: 'Poppins', sans-serif;
         color: #525779;
     }
-    .group-dashboard-home-desktop-top-icon{
+
+    .group-dashboard-home-desktop-top-icon {
         margin-left: 20px;
     }
-    .group-dashboard-home-desktop-top-icon a{
-        width: 40px;
-        height: 40px;
-        display: inline-flex;
-        border-radius: 50%;
-        align-items: center;
-        justify-content: center;
-        background: #008CD6;
-        color: #fff;
-        font-size: 20px;
-        margin-right: 6px;
-        
-    }
-    .group-dashboard-home-desktop-top-icon a:hover{
-        background: #181E47;
-    }
-    .group-dashboard-home-desktop-top-title-icon-section{
+
+        .group-dashboard-home-desktop-top-icon a {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            background: #008CD6;
+            color: #fff;
+            font-size: 20px;
+            margin-right: 6px;
+        }
+
+            .group-dashboard-home-desktop-top-icon a:hover {
+                background: #181E47;
+            }
+
+    .group-dashboard-home-desktop-top-title-icon-section {
         display: flex;
         align-items: center;
         margin-bottom: 20px;
     }
-    .pool-eight-icon{
+
+    .pool-eight-icon {
         background: #2C5F80 !important;
     }
-    .pool-eight-icon:hover{
-        background: #181E47 !important;
-    }
-    .group-dashboard-home-table-title h5{
+
+        .pool-eight-icon:hover {
+            background: #181E47 !important;
+        }
+
+    .group-dashboard-home-table-title h5 {
         color: #181E47;
         font-size: 22px;
         font-weight: 500;
     }
-    .group-dashboard-home-desktop-table-leader-board-chat-section .individual-group-table{
+
+    .group-dashboard-home-desktop-table-leader-board-chat-section .individual-group-table {
         margin-top: 25px;
     }
-    .active-tournaments-table-section{
+
+    .active-tournaments-table-section {
         margin-bottom: 40px;
     }
-    .active-tournaments-table-section:last-child{
-        margin-bottom: 0px;
-    }
-    .active-tournaments-table-section .bracket-name{
-        margin-left: 0px;
-    }
-    .all-time-leaderboard-card-section{
+
+        .active-tournaments-table-section:last-child {
+            margin-bottom: 0px;
+        }
+
+        .active-tournaments-table-section .bracket-name {
+            margin-left: 0px;
+        }
+
+    .all-time-leaderboard-card-section {
         background: #fff;
         border-radius: 5px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     }
-    .all-time-leaderboard-card-section-title{
+
+    .all-time-leaderboard-card-section-title {
         background: #DFE1ED;
         text-align: center;
         width: 100%;
         padding: 28px 22px;
         border-radius: 5px 5px 0px 0px;
     }
-    .all-time-leaderboard-card-section-title h5{
-        font-size: 16px;
-        font-weight: 500;
-        color: #181E47;
-    }
+
+        .all-time-leaderboard-card-section-title h5 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #181E47;
+        }
+
     .leader-board-pts-section .draft-teams-name h5 {
         font-size: 16px;
     }
-    .leader-board-pts-section .draft-teams-name-price h5{
+
+    .leader-board-pts-section .draft-teams-name-price h5 {
         font-size: 16px;
         font-weight: 500;
     }
-    .leader-board-pts-section .draft-teams-name-price-total-section{
+
+    .leader-board-pts-section .draft-teams-name-price-total-section {
         padding: 25px 25px;
         margin-bottom: 0px;
         border-bottom: 1px solid #E8E8E8;
     }
-    .leader-board-pts-section .draft-teams-name-price-total-section:last-child{
-        border-bottom: none;
-    }
-    .roup-dashboard-home-desktop-table-chat-section{
+
+        .leader-board-pts-section .draft-teams-name-price-total-section:last-child {
+            border-bottom: none;
+        }
+
+    .roup-dashboard-home-desktop-table-chat-section {
         background: #fff;
         border-radius: 9px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         margin-top: 15px;
     }
-    .chat-user-name-image-section{
+
+    .chat-user-name-image-section {
         display: flex;
         align-items: center;
         padding: 22px 22px;
     }
-    .chat-user-image img{
+
+    .chat-user-image img {
         width: 34px;
         height: 34px;
         border-radius: 50px;
         object-fit: cover;
         object-position: top center;
     }
-    .chat-user-name-text{
+
+    .chat-user-name-text {
         margin-left: 12px;
     }
-    .chat-user-name-text h5{
-        font-size: 19px;
-        color: #181E47;
-        font-weight: 500;
-    }
-    .chat-left-arrow-btn button{
+
+        .chat-user-name-text h5 {
+            font-size: 19px;
+            color: #181E47;
+            font-weight: 500;
+        }
+
+    .chat-left-arrow-btn button {
         background: none;
         font-size: 17px;
         color: #181E47;
         display: inline-block;
         margin-right: 10px;
     }
-    .chat-text-section{
+
+    .chat-text-section {
         border-top: 1px solid #E8E8E8;
         padding: 16px 16px;
         border-bottom: 1px solid #E8E8E8;
     }
-    .chat-text-left{
+
+    .chat-text-left {
         text-align: left;
     }
-    .chat-text-left .chat-text{
-        display: inline-block;
-        background: #F1F2F9;
-        border-radius: 10px 10px 10px 0px;
-        padding: 16px 20px;
-    }
-    .chat-text-right{
+
+        .chat-text-left .chat-text {
+            display: inline-block;
+            background: #F1F2F9;
+            border-radius: 10px 10px 10px 0px;
+            padding: 16px 20px;
+        }
+
+    .chat-text-right {
         text-align: right;
         margin: 12px 0px;
     }
-    .chat-text-right .chat-text{
-        display: inline-block;
-        background: #008BD6;
-        border-radius: 10px 10px 0px 10px;
-        padding: 16px 20px;
-    }
-    .chat-text-left .chat-text p{
+
+        .chat-text-right .chat-text {
+            display: inline-block;
+            background: #008BD6;
+            border-radius: 10px 10px 0px 10px;
+            padding: 16px 20px;
+        }
+
+    .chat-text-left .chat-text p {
         color: #4B5077;
         font-size: 14px;
         margin-bottom: 5px;
     }
-    .chat-text-left .chat-text h6{
+
+    .chat-text-left .chat-text h6 {
         color: #8187B7;
         font-size: 11px;
         text-align: right;
     }
-    .chat-text-right .chat-text p{
+
+    .chat-text-right .chat-text p {
         color: #fff;
         font-size: 14px;
         margin-bottom: 5px;
     }
-    .chat-text-right .chat-text h6{
+
+    .chat-text-right .chat-text h6 {
         color: #fff;
         font-size: 11px;
         text-align: right;
     }
-    .chat-type-section{
+
+    .chat-type-section {
         padding: 16px 16px;
     }
-    .chat-type-section-input input{
+
+    .chat-type-section-input input {
         background: #F1F2F9;
         width: 100%;
         padding: 12px 44px;
@@ -1841,104 +2030,125 @@
         color: #000;
         border-radius: 5px;
     }
-    .chat-type-section-input input::placeholder{
-        color: #8187B7;
-    }
-    .chat-type-section-input{
+
+        .chat-type-section-input input::placeholder {
+            color: #8187B7;
+        }
+
+    .chat-type-section-input {
         position: relative;
     }
-    .chat-type-emoji-icon{
+
+    .chat-type-emoji-icon {
         position: absolute;
         left: 15px;
         top: 15px;
     }
-    .chat-type-emoji-icon i{
-        font-size: 16px;
-        color: #B8BBCB;
-        transition: 0.6s ease all;
-    }
-    .chat-type-emoji-icon i:hover{
-        color: #181E47;
-    }
-    .chat-type-send-icon{
+
+        .chat-type-emoji-icon i {
+            font-size: 16px;
+            color: #B8BBCB;
+            transition: 0.6s ease all;
+        }
+
+            .chat-type-emoji-icon i:hover {
+                color: #181E47;
+            }
+
+    .chat-type-send-icon {
         position: absolute;
         right: 15px;
         top: 15px;
     }
-    .chat-type-send-icon i{
-        font-size: 16px;
-        color: #008BD6;
-        transition: 0.6s ease all;
-    }
-    .chat-type-send-icon i:hover{
-        color: #181E47;
-    }
-    .group-dashboard-home-top-link-ul{
+
+        .chat-type-send-icon i {
+            font-size: 16px;
+            color: #008BD6;
+            transition: 0.6s ease all;
+        }
+
+            .chat-type-send-icon i:hover {
+                color: #181E47;
+            }
+
+    .group-dashboard-home-top-link-ul {
         border-bottom: 2px solid #DFE1ED;
         margin: 40px 0px 10px 0px;
         width: auto;
-        white-space:nowrap; 
+        white-space: nowrap;
         overflow-y: hidden;
         overflow-x: auto;
     }
-    .group-dashboard-home-top-link-ul ul li{
-        display: inline-block;
-        margin-right: 44px;
 
-    }
-    .group-dashboard-home-top-link-ul ul li a{
-        color: #9095B5;
-        font-size: 16px;
-        font-weight: 500;
-        display: inline-block;
-        border-bottom: 5px solid transparent;
-        padding-bottom: 17px;
-    }
-    .group-dashboard-home-top-link-ul ul li a:hover{
-        color: #181E47;
-        border-bottom: 5px solid #008CD6;
-    }
-    .active-top-link-btn{
+        .group-dashboard-home-top-link-ul ul li {
+            display: inline-block;
+            margin-right: 44px;
+        }
+
+            .group-dashboard-home-top-link-ul ul li a {
+                color: #9095B5;
+                font-size: 16px;
+                font-weight: 500;
+                display: inline-block;
+                border-bottom: 5px solid transparent;
+                padding-bottom: 17px;
+            }
+
+                .group-dashboard-home-top-link-ul ul li a:hover {
+                    color: #181E47;
+                    border-bottom: 5px solid #008CD6;
+                }
+
+    .active-top-link-btn {
         color: #181E47 !important;
         border-bottom: 5px solid #008CD6 !important;
     }
+
     .group-dashboard-home-mobile-section .view-bracket-button-section {
         text-align: center;
     }
+
     .group-dashboard-home-mobile-section .bracket-name {
         margin-left: 0px;
     }
-    .group-dashboard-home-table-title{
+
+    .group-dashboard-home-table-title {
         margin-bottom: 15px;
     }
-    .bracket-name i{
+
+    .bracket-name i {
         position: inherit !important;
         top: inherit !important;
         left: inherit !important;
     }
-    .my-entries-faq-section{
+
+    .my-entries-faq-section {
         margin: 35px 0px;
     }
-    .group-dashboard-home-mobile-section .individual-group-section-title h4{
+
+    .group-dashboard-home-mobile-section .individual-group-section-title h4 {
         margin-bottom: 0px;
     }
-    .chat-box-images-section{
+
+    .chat-box-images-section {
         text-align: left;
     }
-    .chat-box-images{
+
+    .chat-box-images {
         display: inline-block;
         background: #F1F2F9;
         border-radius: 10px 10px 10px 0px;
         padding: 16px 20px;
+    }
 
-    }
-    .chat-box-images img{
-        width: 80px;
-        height: 74px;
-        object-fit: cover;
-        border-radius: 10px;
-    }
-    .group-dashboard-home-mobile-chat-section{
+        .chat-box-images img {
+            width: 80px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+    .group-dashboard-home-mobile-chat-section {
         margin: 30px 0px;
     }
     /* group-dashboard-home-mobile-section css end */
@@ -1947,29 +2157,35 @@
     .group-dashboard-stats-mobile-section .view-bracket-button-section {
         text-align: center;
     }
+
     .group-dashboard-stats-mobile-section .official-tournament-dashboard-search-field-section {
         margin-top: 0px;
     }
+
     .group-dashboard-stats-mobile-section .select-view-bracket-section {
         margin-top: 14px;
         margin-bottom: 20px;
     }
+
     .group-dashboard-stats-mobile-section .bracket-name {
         margin-left: 0px;
     }
-    .group-dashboard-stats-mobile-section  .select-view-bracket-section .view-bracket-button-section{
+
+    .group-dashboard-stats-mobile-section .select-view-bracket-section .view-bracket-button-section {
         text-align: right;
     }
     /* group-dashboard-stats-mobile-section end start */
 
     /* group-dashboard-member-mobile-section css start */
-    .group-dashboard-member-invite-btn .view-bracket-button-section{
+    .group-dashboard-member-invite-btn .view-bracket-button-section {
         margin: 30px 0px;
     }
+
         .group-dashboard-member-invite-btn .view-bracket-button-section a,
         .group-dashboard-member-invite-btn .view-bracket-button-section button {
             background: #008CD6;
         }
+
             .group-dashboard-member-invite-btn .view-bracket-button-section a:hover,
             .group-dashboard-member-invite-btn .view-bracket-button-section button:hover {
                 background: #181E47;
@@ -1981,222 +2197,263 @@
     .group-dashboard-chatbox-section .roup-dashboard-home-desktop-table-chat-section {
         margin-top: 0px;
     }
-    .group-dashboard-chatbox-left-side-contact{
+
+    .group-dashboard-chatbox-left-side-contact {
         background: #fff;
         border-radius: 9px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         height: 586px;
     }
-    .group-dashboard-chatbox-left-side-contact-title-search-btn{
+
+    .group-dashboard-chatbox-left-side-contact-title-search-btn {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 22px 22px;
         background: #DFE1ED;
         border-radius: 9px 9px 0px 0px;
-
     }
-    .group-dashboard-chatbox-left-side-contact-title h5{
+
+    .group-dashboard-chatbox-left-side-contact-title h5 {
         font-size: 16px;
         font-weight: 500;
         color: #181E47;
     }
-    .group-dashboard-chatbox-left-side-contact-search-btn button{
+
+    .group-dashboard-chatbox-left-side-contact-search-btn button {
         background: none;
         font-size: 16px;
         color: #181E47;
     }
-    .group-dashboard-chatbox-contact-user-image-user-name{
+
+    .group-dashboard-chatbox-contact-user-image-user-name {
         display: flex;
         align-items: center;
     }
-    .group-dashboard-chatbox-contact-user-image img{
+
+    .group-dashboard-chatbox-contact-user-image img {
         width: 46px;
         height: 46px;
         object-fit: cover;
         object-position: top center;
     }
-    .group-dashboard-chatbox-contact-user-name{
+
+    .group-dashboard-chatbox-contact-user-name {
         margin-left: 15px;
     }
-    .group-dashboard-chatbox-contact-user-name h5{
-        font-size: 16px;
-        font-weight: 500;
-        color: #3A4178;
-        margin-bottom: 0px;
-    }
-    .group-dashboard-chatbox-contact-user-name p{
-        color: #9095B5;
-        font-size: 13px;
-        margin-bottom: 0px;
-    }
-    .chatbox-user-total-section{
+
+        .group-dashboard-chatbox-contact-user-name h5 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #3A4178;
+            margin-bottom: 0px;
+        }
+
+        .group-dashboard-chatbox-contact-user-name p {
+            color: #9095B5;
+            font-size: 13px;
+            margin-bottom: 0px;
+        }
+
+    .chatbox-user-total-section {
         display: flex;
         align-items: center;
         justify-content: space-between;
     }
-    .chatbox-timing-text h6{
+
+    .chatbox-timing-text h6 {
         color: #9095B5;
         font-size: 13px;
         font-weight: 400;
     }
-    .chatbox-message-number-text{
+
+    .chatbox-message-number-text {
         text-align: center;
         margin-top: 2px;
     }
-    .chatbox-message-number-text h6{
-        font-size: 14px;
-        display: inline-flex;
-        background: #4EBA66;
-        font-weight: 600;
-        color: #fff;
-        width: 24px;
-        height: 24px;
-        padding: 5px;
-        border-radius: 50px;
-        align-items: center;
-        justify-content: center;
-    }
-    .group-dashboard-chatbox-contact-user-name-section{
+
+        .chatbox-message-number-text h6 {
+            font-size: 14px;
+            display: inline-flex;
+            background: #4EBA66;
+            font-weight: 600;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            padding: 5px;
+            border-radius: 50px;
+            align-items: center;
+            justify-content: center;
+        }
+
+    .group-dashboard-chatbox-contact-user-name-section {
         padding: 22px 22px;
     }
-    .group-dashboard-chatbox-contact-user-btn a{
+
+    .group-dashboard-chatbox-contact-user-btn a {
         display: block;
         padding: 12px 15px;
         border-bottom: 1px solid #E8E8E8;
         margin-bottom: 7px;
     }
-    .group-dashboard-chatbox-contact-user-btn a:hover{
-        background: #F1F2F9;
-        border-bottom: 1px solid transparent;
-        border-radius: 9px;
-    }
-    .group-dashboard-chatbox-contact-user-btn a:last-child{
-        border: none;
-    }
-    .active-chatbox-user-btn{
+
+        .group-dashboard-chatbox-contact-user-btn a:hover {
+            background: #F1F2F9;
+            border-bottom: 1px solid transparent;
+            border-radius: 9px;
+        }
+
+        .group-dashboard-chatbox-contact-user-btn a:last-child {
+            border: none;
+        }
+
+    .active-chatbox-user-btn {
         background: #F1F2F9;
         border-radius: 9px;
         border-bottom: none !important;
     }
-    .border-bottom-none{
+
+    .border-bottom-none {
         border-bottom: none !important;
     }
-    .chat-box-images-section{
+
+    .chat-box-images-section {
         text-align: left;
     }
-    .chat-box-images{
+
+    .chat-box-images {
         display: inline-block;
         background: #F1F2F9;
         border-radius: 10px 10px 10px 0px;
         padding: 16px 20px;
+    }
 
-    }
-    .chat-box-images img{
-        width: 80px;
-        height: 74px;
-        object-fit: cover;
-        border-radius: 10px;
-    }
-    .group-dashboard-home-mobile-chat-section{
+        .chat-box-images img {
+            width: 80px;
+            height: 74px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+    .group-dashboard-home-mobile-chat-section {
         margin: 30px 0px;
     }
-    .chat-user-name-image-section{
+
+    .chat-user-name-image-section {
         position: relative;
     }
-    .three-dot-line{
+
+    .three-dot-line {
         position: absolute;
         right: 26px;
         top: 26px;
     }
-    .three-dot-line button{
-        background: none;
-        font-size: 20px;
-        color: #181E47;
-    }
-    .group-chatbox-mobile-total-section{
+
+        .three-dot-line button {
+            background: none;
+            font-size: 20px;
+            color: #181E47;
+        }
+
+    .group-chatbox-mobile-total-section {
         margin: 12px 0px;
     }
-    .group-chatbox-mobile-total-section .roup-dashboard-home-desktop-table-chat-section {
-        margin-top: 0px;
-    }
+
+        .group-chatbox-mobile-total-section .roup-dashboard-home-desktop-table-chat-section {
+            margin-top: 0px;
+        }
     /* group-dashboard-chatbox-mobile css end*/
 
     /* group dashboard setting desktop css start */
     .group-dashboard-setting-form-field-section .individual-group-select-section {
         text-align: left;
     }
+
     .group-dashboard-setting-form-field-section .individual-group-radio-input-section label {
         font-size: 20px;
         padding: 23px 55px 23px 60px;
         width: 100%;
         margin-left: 0px;
     }
-    .group-dashboard-setting-filed-input-label{
+
+    .group-dashboard-setting-filed-input-label {
         color: #3A4178;
         font-size: 17px;
         font-weight: 500;
         margin-bottom: 15px;
     }
-    .group-dashboard-settig-save-btn{
+
+    .group-dashboard-settig-save-btn {
         background: #008CD6;
         padding: 16px 60px !important;
     }
-    .group-dashboard-settig-save-btn:hover{
-        background: #181E47;
-    }
-    .group-dashboard-setting-the-gun-text P{
+
+        .group-dashboard-settig-save-btn:hover {
+            background: #181E47;
+        }
+
+    .group-dashboard-setting-the-gun-text P {
         text-align: right;
         color: #7178A7;
         font-weight: 400;
     }
-    .group-dashboard-setting-form-field-section .group-name-short-name-field-input-label{
+
+    .group-dashboard-setting-form-field-section .group-name-short-name-field-input-label {
         margin-bottom: 22px;
     }
+
     .group-dashboard-setting-form-field-section .individual-group-radio-input-section {
         display: block;
         width: 100%;
     }
+
     .group-dashboard-setting-form-field-section .group-create-cancel-create-btn {
         margin-top: 35px;
     }
+
     .group-dashboard-setting-the-gun-text P {
         margin-bottom: 22px;
     }
     /* group dashboard setting desktop css end */
 
 
-    .mobile-menu{
+    .mobile-menu {
         display: block;
     }
 
-    .nav{
+    .nav {
         display: none;
     }
 
-    .for-mobile{
+    .for-mobile {
         display: block;
     }
-    .for-desktop{
+
+    .for-desktop {
         display: none;
     }
 
-    .header-login-btn{
+    .header-login-btn {
         background: none;
     }
+
     .group-dashboard-setting-form-field-section {
         margin-bottom: 60px;
     }
-    .bracket-image{
+
+    .bracket-image {
         margin-right: 15px;
     }
-    .player-image{
+
+    .player-image {
         margin-right: 15px;
     }
-    .individual-group-section-title h4{
+
+    .individual-group-section-title h4 {
         text-align: left;
         margin-bottom: 8px;
     }
+
     .name-bracket-label-input label {
         width: 100%;
         font-size: 18px;
@@ -2204,92 +2461,112 @@
         display: block;
         margin-bottom: 10px;
     }
+
     .name-bracket-label-input input {
         width: 100%;
     }
+
     .name-bracket-label-input {
         display: block;
     }
-    
+
     .first-round-tournament-entry .second-bracket-after-line::after {
         display: none;
     }
+
     .first-round-tournament-entry .bracket-tournament-card {
         width: 190px;
     }
+
     .first-round-tournament-entry .total-bracket-div::after {
         left: 187px;
     }
-    .bracket-time-date p{
+
+    .bracket-time-date p {
         font-size: 13px !important;
     }
+
     .total-bracket-div {
         margin-bottom: 2px;
     }
+
     .bracket-tournament-filter-section .faq-tab li a {
         background: transparent;
     }
+
     .bracket-tournament-filter-section .faq-tab li .faq-content {
         border-top: 1px solid transparent;
         background: transparent;
     }
+
     .bracket-tournament-filter-section .faq-tab li {
         display: block;
         margin-bottom: 9px;
         border-bottom: 1px solid #D0D0D0;
     }
-    .super-eight-tournament-section{
+
+    .super-eight-tournament-section {
         margin-top: 22px;
     }
+
     .view-entries-section .my-entries-checkbox {
         margin-bottom: 0px;
     }
-    .view-my-entries-search-box-section{
+
+    .view-my-entries-search-box-section {
         margin: 30px 0px 15px 0px;
     }
-    .view-entries-section .view-bracket-button-section{
+
+    .view-entries-section .view-bracket-button-section {
         text-align: center;
     }
+
         .view-entries-section .view-bracket-button-section a,
         .view-entries-section .view-bracket-button-section button {
             width: 50%;
             margin-top: 25px;
         }
-    .view-entries-team-member-rupes-section{
+
+    .view-entries-team-member-rupes-section {
         margin: 25px 50px 0px 50px;
     }
+
     .spiner-total-section .view-entries-team-member-rupes-section {
         margin: 0px;
         margin-top: 25px;
     }
+
     .spiner-total-section .view-bracket-button-section {
         text-align: left;
     }
-    .wheel-section{
+
+    .wheel-section {
         margin-bottom: 35px;
     }
-    .wheel img{
+
+    .wheel img {
         width: 100%;
     }
-
-
-
 }
 
 
-@media(max-width: 767.98px){
-    .group-dashboard-home-desktop-top-title-icon-section{
+@media(max-width: 767.98px) {
+    .group-dashboard-home-desktop-top-title-icon-section {
         justify-content: center;
     }
+
     .view-bracket-button-section {
         text-align: center;
     }
+
     .perspin-section {
         right: -51px;
     }
+
     .teams-owned-section {
         height: auto;
     }
+
     .perspin-section {
         width: 99px;
         height: 107px;
@@ -2299,314 +2576,396 @@
 
 /* dashboard mobile responsive css start */
 @media (max-width: 575.98px) {
-	.dashboard-mobile-version-nav-link-section-add-class {
+    .dashboard-mobile-version-nav-link-section-add-class {
         top: 9%;
-	}
-	#filter-btn-Modal .modal-content {
-		margin: 30px;
-	}
-	.sticky {
-		width: 100%;
-	}
-	.footer-copyright-social-media-section {
-		align-items: normal;
-	}
-	.footer-copy-right-text p {
-		text-align: center;
-	}
-	.tournament-entry-btn-section::-webkit-scrollbar-track {
-		opacity: 0;
-		display: none;
-	}
-	
-	.tournament-entry-btn-section::-webkit-scrollbar {
-		opacity: 0;
-		display: none;
-	}
-	
-	.tournament-entry-btn-section::-webkit-scrollbar-thumb {
-		opacity: 0;
-		display: none;
-	}
-	.individual-group-section-title h4 {
-		font-size: 27px;
-	}
-	.official-tournament-dashboard-inner-title-section h5 {
-		font-size: 22px;
-	}
+    }
+
+    #filter-btn-Modal .modal-content {
+        margin: 30px;
+    }
+
+    .sticky {
+        width: 100%;
+    }
+
+    .footer-copyright-social-media-section {
+        align-items: normal;
+    }
+
+    .footer-copy-right-text p {
+        text-align: center;
+    }
+
+    .tournament-entry-btn-section::-webkit-scrollbar-track {
+        opacity: 0;
+        display: none;
+    }
+
+    .tournament-entry-btn-section::-webkit-scrollbar {
+        opacity: 0;
+        display: none;
+    }
+
+    .tournament-entry-btn-section::-webkit-scrollbar-thumb {
+        opacity: 0;
+        display: none;
+    }
+
+    .individual-group-section-title h4 {
+        font-size: 27px;
+    }
+
+    .official-tournament-dashboard-inner-title-section h5 {
+        font-size: 22px;
+    }
+
     .view-bracket-button-section a,
     .view-bracket-button-section button {
         padding: 16px 30px;
         font-size: 17px;
     }
-	.official-tournament-dashboard-group-card a {
-		padding: 38px 19px;
-	}
-	.official-tournament-dashboard-icon-number {
-		margin: 0px 5px;
-	}
-	.official-tournament-dashboard-number h5 {
-		font-size: 15px;
-	}
-	.official-tournament-dashboard-group-card-section-two {
-		padding: 38px 19px;
-	}
-	.group-dashboard-home-table-title h5 {
-		font-size: 18px;
-	}
-	.group-dashboard-home-desktop-top-icon a {
-		width: 35px;
-		height: 35px;
-		font-size: 16px;
-		margin-right: -1px;
-	}
-	#filter-btn-Modal .modal-content {
-		padding: 23px 8px;
-	}
-	.dashboard-mobile-version-nav-link ul li a {
-		font-size: 17px;
-	}
-	.dashboard-mobile-version-nav-link ul li {
-		padding: 20px 0px;
-	}
-	.group-dashboard-chatbox-contact-user-name-section {
-		padding: 22px 11px;
-	}
-	.group-dashboard-home-top-link-ul::-webkit-scrollbar-track {
-		display: none;
-	}
-	
-	.group-dashboard-home-top-link-ul::-webkit-scrollbar {
-		display: none;
-	}
-	.group-dashboard-setting-filed-input-label {
-		font-size: 16px;
-	}
+
+    .official-tournament-dashboard-group-card a {
+        padding: 38px 19px;
+    }
+
+    .official-tournament-dashboard-icon-number {
+        margin: 0px 5px;
+    }
+
+    .official-tournament-dashboard-number h5 {
+        font-size: 15px;
+    }
+
+    .official-tournament-dashboard-group-card-section-two {
+        padding: 38px 19px;
+    }
+
+    .group-dashboard-home-table-title h5 {
+        font-size: 18px;
+    }
+
+    .group-dashboard-home-desktop-top-icon a {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+        margin-right: -1px;
+    }
+
+    #filter-btn-Modal .modal-content {
+        padding: 23px 8px;
+    }
+
+    .dashboard-mobile-version-nav-link ul li a {
+        font-size: 17px;
+    }
+
+    .dashboard-mobile-version-nav-link ul li {
+        padding: 20px 0px;
+    }
+
+    .group-dashboard-chatbox-contact-user-name-section {
+        padding: 22px 11px;
+    }
+
+    .group-dashboard-home-top-link-ul::-webkit-scrollbar-track {
+        display: none;
+    }
+
+    .group-dashboard-home-top-link-ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .group-dashboard-setting-filed-input-label {
+        font-size: 16px;
+    }
+
     .official-tournament-dashboard-group-card-title h4 {
         font-size: 19px;
     }
+
     .official-tournament-dashboard-inner-title-section p {
         margin-bottom: 12px;
     }
+
     .official-tournament-dashboard-search-card-section {
         margin: 7px 0px;
     }
+
     .view-bracket-button-section a,
     .view-bracket-button-section button {
         padding: 17px 18px;
         font-size: 16px;
     }
+
     .bracket-tournament-filter-section .faq-tab li .faq-content {
         padding: 0px;
     }
+
     .first-round-tournament-entry .bracket-tournament-card {
         width: 160px;
     }
+
     .first-round-tournament-entry .total-bracket-div::after {
         left: 156px;
     }
+
     .view-entries-team-member-rupes-section {
         margin: 25px 19px 0px 19px;
     }
+
     .view-entries-section .roup-dashboard-home-desktop-table-chat-section {
         margin-top: 18px !important;
     }
+
     .perspin-section {
         right: 0px;
         top: -97px;
     }
-    .perspin-section h5 {
-        font-size: 17px;
-        font-weight: 800;
-        color: #fff;
-    }
+
+        .perspin-section h5 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #fff;
+        }
+
     .perspin-section {
         width: 96px;
         height: 90px;
         background-size: contain;
     }
+
     .perspin-section {
         right: 0px;
         top: -77px;
     }
+
     .view-entries-section .view-bracket-button-section a,
     .view-entries-section .view-bracket-button-section button {
         width: 67%;
         margin-top: 25px;
     }
 }
-@media(max-width:430px){
-	.dashboard-mobile-version-nav-logo img{
-		width: 170px;
-	}
-	.header-login-btn a {
-		padding: 12px 26px;
-		font-size: 17px;
-	}
-	.dashboard-mobile-version-nav-link-section-add-class {
+
+@media(max-width:430px) {
+    .dashboard-mobile-version-nav-logo img {
+        width: 170px;
+    }
+
+    .header-login-btn a {
+        padding: 12px 26px;
+        font-size: 17px;
+    }
+
+    .dashboard-mobile-version-nav-link-section-add-class {
         top: 74px;
-	}
+    }
+
     .view-bracket-button-section a,
     .view-bracket-button-section button {
         padding: 17px 18px;
         font-size: 16px;
     }
-	.team-name h5 {
-		font-size: 17px;
-	}
-	.pts-number h5 {
-		font-size: 17px;
-	}
-	.team-details-inner-list-title h5 {
-		font-size: 18px;
-	}
-	.points-text h5 {
-		font-size: 18px;
-		line-height: 27px;
-	}
-	.footer {
+
+    .team-name h5 {
+        font-size: 17px;
+    }
+
+    .pts-number h5 {
+        font-size: 17px;
+    }
+
+    .team-details-inner-list-title h5 {
+        font-size: 18px;
+    }
+
+    .points-text h5 {
+        font-size: 18px;
+        line-height: 27px;
+    }
+
+    .footer {
         margin: 92px 0px 0px 0px;
-	}
-	#filter-btn-Modal .modal-content {
-		margin: 24px;
-	}
-	.group-create-cancel-create-btn a {
-		padding: 16px 37px;
-		margin: 0px 5px;
-		font-size: 17px;
-	}
-	.group-name-short-name-field-input-label input::placeholder{
-		font-size: 12px;
-	}
-	.url-text h5 {
-		font-size: 14px;
-	}
-	.prize-pool-checkbox label {
+    }
+
+    #filter-btn-Modal .modal-content {
+        margin: 24px;
+    }
+
+    .group-create-cancel-create-btn a {
+        padding: 16px 37px;
+        margin: 0px 5px;
+        font-size: 17px;
+    }
+
+    .group-name-short-name-field-input-label input::placeholder {
+        font-size: 12px;
+    }
+
+    .url-text h5 {
+        font-size: 14px;
+    }
+
+    .prize-pool-checkbox label {
         font-size: 16px;
-	}
-	.new-tournament-section .group-name-short-name-field-input-label {
-		margin-bottom: 19px;
-	}
-	.group-name-short-name-field-input-label label {
-		font-size: 16px;
-		margin-bottom: 11px;
-	}
-	.login-card {
-		padding: 36px 17px;
+    }
+
+    .new-tournament-section .group-name-short-name-field-input-label {
+        margin-bottom: 19px;
+    }
+
+    .group-name-short-name-field-input-label label {
+        font-size: 16px;
+        margin-bottom: 11px;
+    }
+
+    .login-card {
+        padding: 36px 17px;
         margin: 0 15px;
-	}
-	.sign-up-now-text-btn {
-		margin-top: 24px;
-	}
-	.draft-team-icon {
-		width: 87px;
-		height: 69px;
-	}
-	.draft-team-name-text h5 {
-		font-size: 22px;
-	}
-	.draft-team-name-text p {
-		font-size: 15px;
-		margin-top: 6px;
-	}
-	.draft-team-price-text h4 {
-		padding: 12px 17px;
-		font-size: 26px;
-	}
-	.draft-team-name-text {
-		margin-left: 20px;
-	}
+    }
+
+    .sign-up-now-text-btn {
+        margin-top: 24px;
+    }
+
+    .draft-team-icon {
+        width: 87px;
+        height: 69px;
+    }
+
+    .draft-team-name-text h5 {
+        font-size: 22px;
+    }
+
+    .draft-team-name-text p {
+        font-size: 15px;
+        margin-top: 6px;
+    }
+
+    .draft-team-price-text h4 {
+        padding: 12px 17px;
+        font-size: 26px;
+    }
+
+    .draft-team-name-text {
+        margin-left: 20px;
+    }
 }
-@media(max-width:360px){
-	.individual-group-section-title h4 {
-		font-size: 23px;
-	}
-	.individual-group-radio-input-section label {
-		font-size: 16px;
-		padding: 15px 18px 15px 37px;
-	}
-	.individual-group-radio-input-section label::before {
-		left: 7px;
-	}
-	.individual-group-radio-input-section label::after {
-		left: 8px;
-	}
+
+@media(max-width:360px) {
+    .individual-group-section-title h4 {
+        font-size: 23px;
+    }
+
+    .individual-group-radio-input-section label {
+        font-size: 16px;
+        padding: 15px 18px 15px 37px;
+    }
+
+        .individual-group-radio-input-section label::before {
+            left: 7px;
+        }
+
+        .individual-group-radio-input-section label::after {
+            left: 8px;
+        }
+
     .view-bracket-button-section a,
     .view-bracket-button-section button {
         padding: 13px 13px;
         font-size: 16px;
     }
-	.team-name h5 {
-		font-size: 14px;
-		line-height: 20px;
-	}
-	.pts-number h5 {
-		font-size: 14px;
-	}
-	.faq-tab li a {
-		padding: 18px 8px;
-	}
-	.faq-tab li i {
-		font-size: 19px;
-		right: 27px;
-		top: 18px;
-	}
-	.footer {
-		margin: 20px 0px 0px 0px;
-	}
-	.dashboard-mobile-version-nav-logo img {
-		width: 130px;
-	}
-	.header-login-btn a {
-		padding: 8px 18px;
-		font-size: 12px;
-	}
-	.dashboard-mobile-version-bars-icon a {
-		color: #898989;
-		font-size: 28px;
-	}
-	.footer-link ul li a {
-		font-size: 14px;
-		padding: 7px;
-	}
-	.footer-copy-right-text p {
-		font-size: 14px;
-	}
-	.header-login-btn {
-		margin-right: 2px;
-	}
-	.dashboard-mobile-version-nav-link-section-add-class {
-		top: 47px !important;
-	}
-	.dashboard-mobile-version-nav-link-section {
+
+    .team-name h5 {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .pts-number h5 {
+        font-size: 14px;
+    }
+
+    .faq-tab li a {
+        padding: 18px 8px;
+    }
+
+    .faq-tab li i {
+        font-size: 19px;
+        right: 27px;
+        top: 18px;
+    }
+
+    .footer {
+        margin: 20px 0px 0px 0px;
+    }
+
+    .dashboard-mobile-version-nav-logo img {
+        width: 130px;
+    }
+
+    .header-login-btn a {
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+    .dashboard-mobile-version-bars-icon a {
+        color: #898989;
+        font-size: 28px;
+    }
+
+    .footer-link ul li a {
+        font-size: 14px;
+        padding: 7px;
+    }
+
+    .footer-copy-right-text p {
+        font-size: 14px;
+    }
+
+    .header-login-btn {
+        margin-right: 2px;
+    }
+
+    .dashboard-mobile-version-nav-link-section-add-class {
+        top: 47px !important;
+    }
+
+    .dashboard-mobile-version-nav-link-section {
         top: -53%;
-	}
-	#filter-btn-Modal .modal-content {
-		margin: 14px;
-	}
-	#filter-btn-Modal .modal-content {
-		padding: 23px 15px;
-	}
-	.name-bracket-submit-input-btn input {
-		padding: 19px 17px;
-		font-size: 17px;
-	}
-	.draft-team-card-total-section {
-		padding: 11px;
-	}
-	.draft-team-correct-icon {
-		position: absolute;
-		right: 10px;
-		top: 10px;
-	}
-	.draft-team-plus-icon {
-		position: absolute;
-		right: 10px;
-		top: 10px;
-	}
-	.draft-teams-name-price-flex-section {
-		padding: 17px 25px;
-	}
+    }
+
+    #filter-btn-Modal .modal-content {
+        margin: 14px;
+    }
+
+    #filter-btn-Modal .modal-content {
+        padding: 23px 15px;
+    }
+
+    .name-bracket-submit-input-btn input {
+        padding: 19px 17px;
+        font-size: 17px;
+    }
+
+    .draft-team-card-total-section {
+        padding: 11px;
+    }
+
+    .draft-team-correct-icon {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+    }
+
+    .draft-team-plus-icon {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+    }
+
+    .draft-teams-name-price-flex-section {
+        padding: 17px 25px;
+    }
 }
 /* dashboard mobile responsive css end*/
 
@@ -2617,10 +2976,12 @@
     .home-banner-slider .owl-prev {
         left: 6%;
     }
-    .interior-section{
+
+    .interior-section {
         min-height: 479px;
     }
 }
+
 @media(max-width:1553.98px) {
     .home-banner-slider .owl-prev {
         left: 4%;
@@ -2629,14 +2990,14 @@
 /* X-Large devices (large desktops, less than 1500px) */
 
 @media (max-width: 1700px) {
-    .header .menu-link {
+    /*    .header .menu-link {
         font-size: 16px;
-    }
+    }*/
 }
 
 @media (max-width: 1600px) {
     .header .menu-link {
-        font-size: 15px;
+        font-size: 16px;
         padding: 0px 7px;
     }
 }
@@ -2651,8 +3012,8 @@
 
     /* for mobile menu responsive section responsive css start */
     .header .menu-link {
-        font-size: 14px;
-        padding: 0px 5px;
+        /*font-size: 14px;
+        padding: 0px 5px;*/
     }
 
     .header-phone-number-section a {
@@ -2794,541 +3155,540 @@
     }
 }
 
-    /* X-Large devices (large desktops, less than 1400px) */
-    @media (max-width: 1399.98px) {
-        .header .menu-item {
-            margin: 0px 4px;
-        }
-
-        .home-banner-slider .owl-prev {
-            left: 5%;
-        }
-
-        .tournament-challenge-destination-section .bracket-image img {
-            width: 100%;
-        }
-
-        .interior-section {
-            min-height: 519px;
-        }
-
-        .tournament-card-image img {
-            height: 106px;
-        }
+/* X-Large devices (large desktops, less than 1400px) */
+@media (max-width: 1399.98px) {
+    .header .menu-item {
+        margin: 0px 4px;
     }
 
-    /* Large devices (desktops, less than 1200px) */
-    @media (max-width: 1199.98px) {
+    .home-banner-slider .owl-prev {
+        left: 5%;
+    }
 
-        /* for mobile menu responsive section responsive css start */
-        .header .menu-link {
-            padding: 0px 4px;
-        }
+    .tournament-challenge-destination-section .bracket-image img {
+        width: 100%;
+    }
 
-        .header .menu-item {
-            margin: 0;
-        }
+    .interior-section {
+        min-height: 519px;
+    }
 
-        .header .menu-item {
-            display: block;
-        }
+    .tournament-card-image img {
+        height: 106px;
+    }
+}
 
-        .menu-section {
-            display: block;
-        }
+/* Large devices (desktops, less than 1200px) */
+@media (max-width: 1199.98px) {
 
-        .header .menu-link {
-            display: block;
-            padding: 9px 15px;
-            font-size: 18px;
-        }
+    /* for mobile menu responsive section responsive css start */
+    .header .menu-link {
+        padding: 0px 4px;
+    }
 
-        .header .menu-item {
-            margin: 0;
-            border-bottom: 1px solid #eee;
-        }
+    .header .menu-item {
+        margin: 0;
+    }
 
-        .header-get-call-section {
-            text-align: center;
-            margin-top: 30px;
-        }
+    .header .menu-item {
+        display: block;
+    }
 
-        .header-phone-number-section a {
-            display: none;
-        }
+    .menu-section {
+        display: block;
+    }
 
-        .responsive-phone-icon {
-            display: block;
-            margin-right: 15px;
-            position: relative;
-            width: 45px;
-            height: 45px;
-            border-radius: 50px;
-            background: #32CD32;
+    .header .menu-link {
+        display: block;
+        padding: 9px 15px;
+        font-size: 18px;
+    }
+
+    .header .menu-item {
+        margin: 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .header-get-call-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .header-phone-number-section a {
+        display: none;
+    }
+
+    .responsive-phone-icon {
+        display: block;
+        margin-right: 15px;
+        position: relative;
+        width: 45px;
+        height: 45px;
+        border-radius: 50px;
+        background: #32CD32;
+        color: #fff;
+        font-size: 25px;
+    }
+
+        .responsive-phone-icon:hover {
             color: #fff;
-            font-size: 25px;
         }
 
-            .responsive-phone-icon:hover {
-                color: #fff;
-            }
-
-            .responsive-phone-icon i {
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-            }
-
-        .burger-phone-icon-section {
-            display: flex;
-            align-items: center;
-        }
-
-        .header .menu-block {
-            margin: 0px auto;
-        }
-        /* for mobile menu responsive section responsive css end */
-        .header-get-call-section a {
-            margin-left: 5px;
-        }
-
-        .solid-btn {
-            font-size: 16px;
-            padding: 15px 28px;
-        }
-
-        .basketball-team-pts-card-section {
-            padding: 18px;
-        }
-
-        .basketball-team-pts-team-name h5 {
-            font-size: 17px;
-        }
-
-        .basketball-team-pts-player-name h5 {
-            font-size: 14px;
-        }
-
-        .basketball-team-pts-number h5 {
-            font-size: 14px;
-        }
-
-        .section-title-text h4 {
-            font-size: 25px;
-        }
-
-        .basketball-team-pts-list ul li {
-            padding-bottom: 11px;
-            padding-top: 11px;
-        }
-
-        .basketball-team-pts-player-name-first-later h5 {
-            font-size: 15px;
-            width: 30px;
-            height: 30px;
-        }
-
-        .basketball-team-pts-list ul {
-            height: 266px;
-        }
-
-        .section-title-text p {
-            font-size: 15px;
-            line-height: 27px;
-        }
-
-        .bracket-left-image-text-card-section .bracket-image {
-            left: 12%;
-        }
-
-        .bracket-left-image-text-card-section {
-            padding: 56px 20px 49px 5%;
-        }
-
-        .bracket-text h5 {
-            font-size: 22px;
-            margin-bottom: 7px;
-        }
-
-        .bracket-text h6 {
-            font-size: 17px;
-            margin-bottom: 7px;
-        }
-
-        .bracket-text p {
-            font-size: 15px;
-            line-height: 27px;
-        }
-
-        .tournament-challenge-destination-section .bracket-image img {
-            height: 260px;
-        }
-
-        .bracket-right-image-text-card-section {
-            padding: 40px 8% 40px 40px;
-        }
-
-            .bracket-right-image-text-card-section .bracket-image {
-                right: -29%;
-            }
-
-        .latest-scores-inner-card-section {
-            padding: 20px 12px;
-        }
-
-        .top-score-low-score-section {
-            width: 74%;
-        }
-
-        .join-now-inner-section-text-btn p {
-            font-size: 16px;
-            line-height: 28px;
-        }
-
-        .main-banner-text h1 {
-            font-size: 45px;
-            line-height: 48px;
-        }
-
-        .banner-basketball-team-list ul li {
-            font-size: 16px;
-        }
-
-        .banner-basketball-team-list span {
-            font-size: 16px;
-            margin: 0px 8px;
-        }
-
-        .main-banner-image img {
-            height: 330px;
-        }
-
-        .interior-section {
-            min-height: 538px;
-        }
-
-        .tournament-page-tournament-inner-section .individual-group-section-title h4 {
-            margin-bottom: 0px !important;
-            font-size: 33px;
-        }
-
-        .tournament-page-tournament-inner-section .official-tournament-dashboard-inner-title-section p {
-            font-size: 19px;
-        }
-
-        .tournament-card-image img {
-            height: 87px;
-        }
-
-        .filter-button2 {
-            text-align: right;
-        }
-
-            .filter-button2 a {
-                background: #008AA8;
-            }
-    }
-
-
-    /* Medium devices (tablets, less than 992px) */
-    @media (max-width: 991.98px) {
-        .main-banner-image img {
-            height: 330px;
-        }
-
-        .banner-basketball-team-list {
-            margin: 7px 0px;
-        }
-
-        .solid-btn {
-            font-size: 15px;
-            padding: 14px 28px;
-        }
-
-        .home-banner-slider .owl-dots {
-            width: 100%;
-            text-align: center;
+        .responsive-phone-icon i {
             position: absolute;
-            bottom: 2%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
         }
 
-        .basketball-team-pts-card-section {
-            margin-bottom: 22px;
-        }
-
-        .section-title-text h4 {
-            font-size: 21px;
-        }
-
-        .tournament-challenge-destination-section .bracket-image img {
-            height: 212px;
-        }
-
-        .bracket-left-image-text-card-section {
-            padding: 30px 20px 14px 35%;
-        }
-
-        .bracket-text h5 {
-            font-size: 19px;
-        }
-
-        .bracket-text h6 {
-            font-size: 15px;
-        }
-
-        .bracket-text p {
-            font-size: 14px;
-            line-height: 24px;
-        }
-
-        .player-score-section {
-            margin: 30px 0px;
-        }
-
-        .tournament-challenge-destination-section {
-            margin: 30px 0px;
-        }
-
-        .bracket-right-image-text-card-section {
-            padding: 23px 35% 23px 28px;
-        }
-
-        .latest-scores-section {
-            margin: 30px 0px;
-        }
-
-        .join-now-section {
-            margin: 30px 0px;
-        }
-
-        .join-now-inner-section-btn a {
-            font-size: 15px;
-            padding: 14px 40px;
-        }
-
-        .join-now-inner-section {
-            padding: 24px 15px;
-        }
-
-        .join-now-inner-section-background-image {
-            bottom: -93px;
-        }
-
-            .join-now-inner-section-background-image img {
-                height: 245px;
-            }
-
-        .section-title-text h5 {
-            font-size: 16px;
-        }
-
-        .interior-section {
-            min-height: 507px;
-        }
-
-        .latest-scores-inner-card-section {
-            margin-bottom: 22px;
-        }
-
-        .latest-scores-inner-section {
-            margin-top: 17px;
-        }
-
-        .tournament-card-image img {
-            height: 109px;
-        }
-
-        .tournament-card-total-section {
-            margin-top: 6px;
-        }
-
-        .bracket-image-text-row-reverse {
-            flex-direction: column-reverse;
-        }
+    .burger-phone-icon-section {
+        display: flex;
+        align-items: center;
     }
 
-    /* Small devices (landscape phones, less than 768px) */
-    @media (max-width: 767.98px) {
-        .main-banner-text h1 {
-            font-size: 25px;
-            line-height: 37px;
-        }
-
-        .main-banner-image img {
-            height: 250px;
-        }
-
-        .tournament-challenge-destination-section .bracket-image img {
-            height: 163px;
-        }
-
-        .latest-scores-name h5 {
-            font-weight: 600;
-            color: #2a2a2a;
-            font-size: 15px;
-        }
-
-        .top-score-low-score-section {
-            width: 67%;
-        }
-
-        .join-now-inner-section-text-btn p {
-            font-size: 14px;
-            line-height: 25px;
-        }
-
-        .interior-section {
-            min-height: 507px;
-        }
-
-        .bottom-section-text {
-            margin-top: 0px;
-        }
-
-        .tournament-card-total-section {
-            margin-top: 0px;
-        }
-
-        .tournament-card-section-title {
-            display: none;
-        }
-
-        .tournament-card-image img {
-            height: 190px;
-        }
-
-        .tournament-card {
-            margin-bottom: 22px;
-        }
-
-        .bracket-image-text-total-row-section {
-            margin-bottom: 19px;
-        }
-
-        .bracket-image {
-            margin-bottom: 20px;
-        }
-
-        .how-to-play-section {
-            margin: 30px 0px !important;
-        }
+    .header .menu-block {
+        margin: 0px auto;
+    }
+    /* for mobile menu responsive section responsive css end */
+    .header-get-call-section a {
+        margin-left: 5px;
     }
 
-    /* X-Small devices (portrait phones, less than 576px) */
-    @media (max-width: 575.98px) {
-        .basketball-team-pts-section {
-            margin-top: 13px;
-        }
+    .solid-btn {
+        font-size: 16px;
+        padding: 15px 28px;
+    }
 
-        .basketball-team-pts-list ul {
-            height: auto;
-        }
+    .basketball-team-pts-card-section {
+        padding: 18px;
+    }
 
-        .section-title-text h4 {
-            font-size: 20px;
-            line-height: 32px;
-        }
+    .basketball-team-pts-team-name h5 {
+        font-size: 17px;
+    }
 
-        .tournament-challenge-destination-section {
-            margin: -24px 0px 30px 0px;
-        }
+    .basketball-team-pts-player-name h5 {
+        font-size: 14px;
+    }
 
-        .bracket-left-image-text-card-section .bracket-image {
-            position: relative;
-            top: inherit;
-            left: inherit;
-            transform: inherit;
-            margin-bottom: 10px;
-        }
+    .basketball-team-pts-number h5 {
+        font-size: 14px;
+    }
 
-        .bracket-left-image-text-card-section {
-            padding: 14px;
-            margin: 0px !important;
-        }
+    .section-title-text h4 {
+        font-size: 25px;
+    }
 
-        .bracket-image-text-total-section {
-            margin-top: 0px;
-        }
+    .basketball-team-pts-list ul li {
+        padding-bottom: 11px;
+        padding-top: 11px;
+    }
+
+    .basketball-team-pts-player-name-first-later h5 {
+        font-size: 15px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .basketball-team-pts-list ul {
+        height: 266px;
+    }
+
+    .section-title-text p {
+        font-size: 15px;
+        line-height: 27px;
+    }
+
+    .bracket-left-image-text-card-section .bracket-image {
+        left: 12%;
+    }
+
+    .bracket-left-image-text-card-section {
+        padding: 56px 20px 49px 5%;
+    }
+
+    .bracket-text h5 {
+        font-size: 22px;
+        margin-bottom: 7px;
+    }
+
+    .bracket-text h6 {
+        font-size: 17px;
+        margin-bottom: 7px;
+    }
+
+    .bracket-text p {
+        font-size: 15px;
+        line-height: 27px;
+    }
+
+    .tournament-challenge-destination-section .bracket-image img {
+        height: 260px;
+    }
+
+    .bracket-right-image-text-card-section {
+        padding: 40px 8% 40px 40px;
+    }
 
         .bracket-right-image-text-card-section .bracket-image {
-            position: relative;
-            top: inherit;
-            right: inherit;
-            transform: inherit;
-            margin-bottom: 10px;
+            right: -29%;
         }
 
-        .bracket-right-image-text-card-section {
-            padding: 14px;
-            margin: 0px !important;
-        }
-
-            .bracket-right-image-text-card-section .row {
-                flex-direction: column-reverse;
-            }
-
-        .bracket-left-image-text-card-total-section {
-            margin-bottom: 22px !important;
-        }
-
-        .latest-scores-section {
-            margin: -25px 0px 30px 0px;
-        }
-
-        .brand img {
-            width: 140px;
-        }
-
-        .main-banner-image img {
-            height: 255px;
-        }
-
-        .banner-basketball-team-list ul li {
-            font-size: 14px;
-        }
-
-        .main-banner-text h1 {
-            font-size: 22px;
-            line-height: 26px;
-        }
-
-        .main-banner-btn {
-            margin-top: 15px;
-        }
-
-        .bracket-image img {
-            object-position: inherit;
-        }
-
-        .interior-section {
-            min-height: 524px;
-        }
-
-        .latest-scores-section {
-            margin-bottom: 60px;
-        }
-
-        .tournament-card-image img {
-            height: 109px;
-        }
+    .latest-scores-inner-card-section {
+        padding: 20px 12px;
     }
 
-    @media (max-width: 475.98px) {
-        .interior-section {
-            min-height: 505px;
-        }
+    .top-score-low-score-section {
+        width: 74%;
     }
 
-    @media (max-width: 384.98px) {
-        .interior-section {
-            min-height: 482px;
-        }
+    .join-now-inner-section-text-btn p {
+        font-size: 16px;
+        line-height: 28px;
     }
 
-    @media (max-width: 360.98px) {
-        .interior-section {
-            min-height: 454px;
-        }
+    .main-banner-text h1 {
+        font-size: 45px;
+        line-height: 48px;
     }
 
+    .banner-basketball-team-list ul li {
+        font-size: 16px;
+    }
+
+    .banner-basketball-team-list span {
+        font-size: 16px;
+        margin: 0px 8px;
+    }
+
+    .main-banner-image img {
+        height: 330px;
+    }
+
+    .interior-section {
+        min-height: 538px;
+    }
+
+    .tournament-page-tournament-inner-section .individual-group-section-title h4 {
+        margin-bottom: 0px !important;
+        font-size: 33px;
+    }
+
+    .tournament-page-tournament-inner-section .official-tournament-dashboard-inner-title-section p {
+        font-size: 19px;
+    }
+
+    .tournament-card-image img {
+        height: 87px;
+    }
+
+    .filter-button2 {
+        text-align: right;
+    }
+
+        .filter-button2 a {
+            background: #008AA8;
+        }
+}
+
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+    .main-banner-image img {
+        height: 330px;
+    }
+
+    .banner-basketball-team-list {
+        margin: 7px 0px;
+    }
+
+    .solid-btn {
+        font-size: 15px;
+        padding: 14px 28px;
+    }
+
+    .home-banner-slider .owl-dots {
+        width: 100%;
+        text-align: center;
+        position: absolute;
+        bottom: 2%;
+    }
+
+    .basketball-team-pts-card-section {
+        margin-bottom: 22px;
+    }
+
+    .section-title-text h4 {
+        font-size: 21px;
+    }
+
+    .tournament-challenge-destination-section .bracket-image img {
+        height: 212px;
+    }
+
+    .bracket-left-image-text-card-section {
+        padding: 30px 20px 14px 35%;
+    }
+
+    .bracket-text h5 {
+        font-size: 19px;
+    }
+
+    .bracket-text h6 {
+        font-size: 15px;
+    }
+
+    .bracket-text p {
+        font-size: 14px;
+        line-height: 24px;
+    }
+
+    .player-score-section {
+        margin: 30px 0px;
+    }
+
+    .tournament-challenge-destination-section {
+        margin: 30px 0px;
+    }
+
+    .bracket-right-image-text-card-section {
+        padding: 23px 35% 23px 28px;
+    }
+
+    .latest-scores-section {
+        margin: 30px 0px;
+    }
+
+    .join-now-section {
+        margin: 30px 0px;
+    }
+
+    .join-now-inner-section-btn a {
+        font-size: 15px;
+        padding: 14px 40px;
+    }
+
+    .join-now-inner-section {
+        padding: 24px 15px;
+    }
+
+    .join-now-inner-section-background-image {
+        bottom: -93px;
+    }
+
+        .join-now-inner-section-background-image img {
+            height: 245px;
+        }
+
+    .section-title-text h5 {
+        font-size: 16px;
+    }
+
+    .interior-section {
+        min-height: 507px;
+    }
+
+    .latest-scores-inner-card-section {
+        margin-bottom: 22px;
+    }
+
+    .latest-scores-inner-section {
+        margin-top: 17px;
+    }
+
+    .tournament-card-image img {
+        height: 109px;
+    }
+
+    .tournament-card-total-section {
+        margin-top: 6px;
+    }
+
+    .bracket-image-text-row-reverse {
+        flex-direction: column-reverse;
+    }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+    .main-banner-text h1 {
+        font-size: 25px;
+        line-height: 37px;
+    }
+
+    .main-banner-image img {
+        height: 250px;
+    }
+
+    .tournament-challenge-destination-section .bracket-image img {
+        height: 163px;
+    }
+
+    .latest-scores-name h5 {
+        font-weight: 600;
+        color: #2a2a2a;
+        font-size: 15px;
+    }
+
+    .top-score-low-score-section {
+        width: 67%;
+    }
+
+    .join-now-inner-section-text-btn p {
+        font-size: 14px;
+        line-height: 25px;
+    }
+
+    .interior-section {
+        min-height: 507px;
+    }
+
+    .bottom-section-text {
+        margin-top: 0px;
+    }
+
+    .tournament-card-total-section {
+        margin-top: 0px;
+    }
+
+    .tournament-card-section-title {
+        display: none;
+    }
+
+    .tournament-card-image img {
+        height: 190px;
+    }
+
+    .tournament-card {
+        margin-bottom: 22px;
+    }
+
+    .bracket-image-text-total-row-section {
+        margin-bottom: 19px;
+    }
+
+    .bracket-image {
+        margin-bottom: 20px;
+    }
+
+    .how-to-play-section {
+        margin: 30px 0px !important;
+    }
+}
+
+/* X-Small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+    .basketball-team-pts-section {
+        margin-top: 13px;
+    }
+
+    .basketball-team-pts-list ul {
+        height: auto;
+    }
+
+    .section-title-text h4 {
+        font-size: 20px;
+        line-height: 32px;
+    }
+
+    .tournament-challenge-destination-section {
+        margin: -24px 0px 30px 0px;
+    }
+
+    .bracket-left-image-text-card-section .bracket-image {
+        position: relative;
+        top: inherit;
+        left: inherit;
+        transform: inherit;
+        margin-bottom: 10px;
+    }
+
+    .bracket-left-image-text-card-section {
+        padding: 14px;
+        margin: 0px !important;
+    }
+
+    .bracket-image-text-total-section {
+        margin-top: 0px;
+    }
+
+    .bracket-right-image-text-card-section .bracket-image {
+        position: relative;
+        top: inherit;
+        right: inherit;
+        transform: inherit;
+        margin-bottom: 10px;
+    }
+
+    .bracket-right-image-text-card-section {
+        padding: 14px;
+        margin: 0px !important;
+    }
+
+        .bracket-right-image-text-card-section .row {
+            flex-direction: column-reverse;
+        }
+
+    .bracket-left-image-text-card-total-section {
+        margin-bottom: 22px !important;
+    }
+
+    .latest-scores-section {
+        margin: -25px 0px 30px 0px;
+    }
+
+    .brand img {
+        width: 140px;
+    }
+
+    .main-banner-image img {
+        height: 255px;
+    }
+
+    .banner-basketball-team-list ul li {
+        font-size: 14px;
+    }
+
+    .main-banner-text h1 {
+        font-size: 22px;
+        line-height: 26px;
+    }
+
+    .main-banner-btn {
+        margin-top: 15px;
+    }
+
+    .bracket-image img {
+        object-position: inherit;
+    }
+
+    .interior-section {
+        min-height: 524px;
+    }
+
+    .latest-scores-section {
+        margin-bottom: 60px;
+    }
+
+    .tournament-card-image img {
+        height: 109px;
+    }
+}
+
+@media (max-width: 475.98px) {
+    .interior-section {
+        min-height: 505px;
+    }
+}
+
+@media (max-width: 384.98px) {
+    .interior-section {
+        min-height: 482px;
+    }
+}
+
+@media (max-width: 360.98px) {
+    .interior-section {
+        min-height: 454px;
+    }
+}
