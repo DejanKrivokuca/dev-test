@@ -55,7 +55,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/settings");
+            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/settings");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)

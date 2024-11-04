@@ -59,7 +59,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/messages");
+            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/messages");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
@@ -73,7 +73,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 
         public void clickSave()
         {
-            Logger.LogInformation($"IsDirety: {vm.Model.IsDirty}");
+            Logger.LogInformation($"IsDirty: {vm.Model.IsDirty}");
             Logger.LogInformation($"IsSavable: {vm.Model.IsSavable}");
             Logger.LogInformation($"MessageBoardKey: {vm.Model.MessageBoardKey}");
             Logger.LogInformation($"MessageText: {vm.Model.MessageText}");
