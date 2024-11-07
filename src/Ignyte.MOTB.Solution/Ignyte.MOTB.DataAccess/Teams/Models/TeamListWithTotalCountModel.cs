@@ -1,6 +1,6 @@
 using Ignyte.MOTB.DataAccess.SharedModels;
 
-namespace Ignyte.MOTB.DataAccess.Teams.Model;
+namespace Ignyte.MOTB.DataAccess.Teams.Models;
 
 public class TeamListWithTotalCountModel : IModel
 {

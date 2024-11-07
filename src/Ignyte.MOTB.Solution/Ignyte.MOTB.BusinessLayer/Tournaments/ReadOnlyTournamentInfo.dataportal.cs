@@ -5,7 +5,7 @@ using Ignyte.MOTB.DataAccess.TournamentToTeams;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
-    public partial class TournamentInfo
+    public partial class ReadOnlyTournamentInfo
     {
         [FetchChild]
         private void Fetch(TournamentDTO data)

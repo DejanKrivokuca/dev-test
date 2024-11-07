@@ -1,7 +1,7 @@
-﻿using Csla;
+using Csla;
 using Ignyte.MOTB.DataAccess.Teams.Query;
 
-namespace Ignyte.MOTB.BusinessLayer.Criteria;
+namespace Ignyte.MOTB.BusinessLayer.Teams;
 
 [Serializable]
 public class TeamListQueryPageObjectCriteria : CriteriaBase<TeamListQueryPageObjectCriteria>
@@ -14,6 +14,6 @@ public class TeamListQueryPageObjectCriteria : CriteriaBase<TeamListQueryPageObj
 
     public TeamListQueryPageObjectCriteria(TeamListQueryPageObject teamListQueryPageObject)
     {
-        TeamListQueryPageObject = teamListQueryPageObject ?? throw new ArgumentNullException(nameof(teamListQueryPageObject)); ;
+        TeamListQueryPageObject = teamListQueryPageObject ?? throw new ArgumentNullException(nameof(teamListQueryPageObject));;
     }
 }

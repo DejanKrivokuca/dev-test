@@ -1,7 +1,7 @@
 ﻿using Csla;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
-namespace Ignyte.MOTB.BusinessLayer.Criteria;
+namespace Ignyte.MOTB.BusinessLayer.Tournaments;
 
 [Serializable]
 public class TournamentListQueryPageObjectCriteria : CriteriaBase<TournamentListQueryPageObjectCriteria>
@@ -14,6 +14,6 @@ public class TournamentListQueryPageObjectCriteria : CriteriaBase<TournamentList
 
     public TournamentListQueryPageObjectCriteria(TournamentListQueryPageObject tournamentListQueryPageObject)
     {
-        TournamentListQueryPageObject = tournamentListQueryPageObject ?? throw new ArgumentNullException(nameof(tournamentListQueryPageObject)); ;
+        TournamentListQueryPageObject = tournamentListQueryPageObject ?? throw new ArgumentNullException(nameof(tournamentListQueryPageObject));;
     }
 }

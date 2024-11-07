@@ -1,5 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Csla;
+﻿using Csla;
 using Csla.Data;
 using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;

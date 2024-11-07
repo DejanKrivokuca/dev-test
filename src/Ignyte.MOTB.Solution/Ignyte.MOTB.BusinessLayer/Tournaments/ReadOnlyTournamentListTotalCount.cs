@@ -1,14 +1,10 @@
-﻿using System.Diagnostics;
-using System.Runtime.Serialization;
-using System.Text.Json;
+﻿using System.Runtime.Serialization;
 using Csla;
-using Ignyte.MOTB.DataAccess.Tournaments;
-using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
     [Serializable]
-    public partial class TournamentListTotalCount : ReadOnlyBase<TournamentListTotalCount>
+    public partial class ReadOnlyTournamentListTotalCount : ReadOnlyBase<ReadOnlyTournamentListTotalCount>
     {
 
         public static readonly PropertyInfo<int> TotalCountProperty = RegisterProperty<int>(c => c.TotalCount);

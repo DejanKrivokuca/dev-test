@@ -1,10 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Csla;
-using Csla.Data;
-using Csla.Rules.CommonRules;
-using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
-using Ignyte.MOTB.DataAccess.Tournaments;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {

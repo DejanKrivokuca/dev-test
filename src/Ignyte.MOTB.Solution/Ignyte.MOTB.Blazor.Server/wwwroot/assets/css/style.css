@@ -1992,7 +1992,7 @@ textarea {
 
 /* new tournament desktop css start */
 .group-name-short-name-field-input-label select {
-    background: #fff;
+    background-color: #fff;
     padding: 15px 25px;
     border-radius: 9px;
     width: 100%;
@@ -2000,6 +2000,9 @@ textarea {
     font-size: 18px;
     -webkit-appearance: none;
     -moz-appearance: window;
+    height: auto;
+    border: 0;
+    transition: all 0.3s ease-in-out;
 }
 
 .group-name-short-name-field-input-label .form-select {

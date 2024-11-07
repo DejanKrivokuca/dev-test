@@ -1,4 +1,4 @@
-using Ignyte.MOTB.DataAccess.Teams.Model;
+using Ignyte.MOTB.DataAccess.Teams.Models;
 using Ignyte.MOTB.DataAccess.Teams.Query;
 
 namespace Ignyte.MOTB.DataAccess.Teams

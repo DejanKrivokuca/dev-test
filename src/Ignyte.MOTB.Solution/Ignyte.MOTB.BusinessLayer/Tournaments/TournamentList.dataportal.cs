@@ -1,9 +1,7 @@
 ﻿using System.Diagnostics;
 using Csla;
-using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
-using Newtonsoft.Json;
 using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments

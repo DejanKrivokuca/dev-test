@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 using Csla;
+using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.Brackets.Query;
 

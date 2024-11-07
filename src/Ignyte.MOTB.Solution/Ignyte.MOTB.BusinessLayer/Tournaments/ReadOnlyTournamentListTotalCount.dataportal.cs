@@ -8,7 +8,7 @@ using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
-    public partial class TournamentListTotalCount()
+    public partial class ReadOnlyTournamentListTotalCount
     {
 
         [Fetch]

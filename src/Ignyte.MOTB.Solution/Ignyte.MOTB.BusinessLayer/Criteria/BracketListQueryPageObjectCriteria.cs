@@ -1,7 +1,7 @@
 using Csla;
 using Ignyte.MOTB.DataAccess.Brackets.Query;
 
-namespace Ignyte.MOTB.BusinessLayer.Brackets;
+namespace Ignyte.MOTB.BusinessLayer.Criteria;
 
 [Serializable]
 public class BracketListQueryPageObjectCriteria : CriteriaBase<BracketListQueryPageObjectCriteria>
@@ -14,6 +14,6 @@ public class BracketListQueryPageObjectCriteria : CriteriaBase<BracketListQueryP
 
     public BracketListQueryPageObjectCriteria(BracketListQueryPageObject bracketListQueryPageObject)
     {
-        BracketListQueryPageObject = bracketListQueryPageObject ?? throw new ArgumentNullException(nameof(bracketListQueryPageObject));;
+        BracketListQueryPageObject = bracketListQueryPageObject ?? throw new ArgumentNullException(nameof(bracketListQueryPageObject)); ;
     }
 }

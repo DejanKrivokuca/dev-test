@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Ignyte.MOTB.DataAccess.SharedModels;
 
-namespace Ignyte.MOTB.DataAccess.Teams.Model;
+namespace Ignyte.MOTB.DataAccess.Teams.Models;
 
 public partial class TeamListModel : IModel
 {

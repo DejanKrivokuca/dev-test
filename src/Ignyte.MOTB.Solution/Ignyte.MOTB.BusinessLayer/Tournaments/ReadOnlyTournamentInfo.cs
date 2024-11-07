@@ -1,12 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Csla;
-using Ignyte.MOTB.DataAccess.Tournaments;
-using Ignyte.MOTB.DataAccess.TournamentToTeams;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
     [Serializable]
-    public partial class TournamentInfo : ReadOnlyBase<TournamentInfo>
+    public partial class ReadOnlyTournamentInfo : ReadOnlyBase<ReadOnlyTournamentInfo>
     {
         public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
 
@@ -14,6 +12,15 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         {
             get => GetProperty(KeyProperty);
             private set => LoadProperty(KeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
+
+        [Required]
+        public string Name
+        {
+            get => GetProperty(NameProperty);
+            private set => LoadProperty(NameProperty, value);
         }
 
         public static readonly PropertyInfo<int> NameLengthProperty = RegisterProperty<int>(nameof(NameLength));
@@ -45,14 +52,6 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         {
             get => GetProperty(TBracketSizeKeyProperty);
             private set => LoadProperty(TBracketSizeKeyProperty, value);
-        }
-
-        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
-        [Required]
-        public string Name
-        {
-            get => GetProperty(NameProperty);
-            private set => LoadProperty(NameProperty, value);
         }
 
         public static readonly PropertyInfo<int> YearProperty = RegisterProperty<int>(c => c.Year);

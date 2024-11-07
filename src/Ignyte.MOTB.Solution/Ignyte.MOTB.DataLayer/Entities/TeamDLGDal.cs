@@ -1,10 +1,10 @@
 using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Teams;
-using Ignyte.MOTB.DataAccess.Teams.Model;
 using Ignyte.MOTB.DataAccess.Teams.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.Teams.Models;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
