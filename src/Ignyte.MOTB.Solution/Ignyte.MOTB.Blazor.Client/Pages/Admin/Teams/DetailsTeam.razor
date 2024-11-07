@@ -1,0 +1,50 @@
+@page "/administrator/detailsteam/{Key:guid}"
+@using Ignyte.MOTB.BusinessLayer.Teams
+
+@inject IDataPortal<Team> teamPortal
+@inject ViewModel<Team> vm
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Team ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Details of Team</FadeInUpTitle>
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="col-md-12">
+                        <table class="table table-bordered individual-group-table mt-5 bg-white">
+                            <tbody>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName</td>
+                                <td>@vm.Model.Name</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName</td>
+                                <td>@vm.Model.ShortName</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn" href="/administrator/teams">Back to Teams</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}
+

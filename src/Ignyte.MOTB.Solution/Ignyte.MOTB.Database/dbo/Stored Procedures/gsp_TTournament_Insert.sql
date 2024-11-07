@@ -1,20 +1,19 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:16 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.10.3)
+DATE	:	2024-10-23 12:50:48
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TSportKey uniqueidentifier  
 		@MasterTBracketKey uniqueidentifier  
+		@TBracketSizeKey uniqueidentifier  
 		@Name nvarchar(100)  
 		@Year int  
 		@DateTimeStart datetime  
+		@MaxEntriesPerPlayer int  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -32,9 +31,11 @@ CREATE PROCEDURE [dbo].[gsp_TTournament_Insert]
 @Key uniqueidentifier , 
 @TSportKey uniqueidentifier , 
 @MasterTBracketKey uniqueidentifier , 
+@TBracketSizeKey uniqueidentifier , 
 @Name nvarchar(100) , 
 @Year int , 
 @DateTimeStart datetime , 
+@MaxEntriesPerPlayer int , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -51,6 +52,7 @@ DECLARE @ShouldReturnValues AS BIT = 0
 
 --Check all columns with defined default values to see if we need to return the generated values
 IF (@Key IS NULL OR
+@MaxEntriesPerPlayer IS NULL OR
 @TStamp IS NULL OR
 @DateCreated IS NULL OR
 @CreatedBy IS NULL OR
@@ -60,6 +62,7 @@ IF (@Key IS NULL OR
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @MaxEntriesPerPlayer = ISNULL(@MaxEntriesPerPlayer, ((1)));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
@@ -68,16 +71,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[Name],[Year],[DateTimeStart],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TSportKey,@MasterTBracketKey,@Name,@Year,@DateTimeStart,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[Name],[Year],[DateTimeStart],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@Name,@Year,@DateTimeStart,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[Name],[Year],[DateTimeStart],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@Name,@Year,@DateTimeStart,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

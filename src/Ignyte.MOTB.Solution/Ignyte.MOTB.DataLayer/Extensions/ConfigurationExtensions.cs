@@ -1,7 +1,13 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Brackets;
+using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Messages;
 using Ignyte.MOTB.DataAccess.Settings;
+using Ignyte.MOTB.DataAccess.Sports;
+using Ignyte.MOTB.DataAccess.Teams;
+using Ignyte.MOTB.DataAccess.Tournaments;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,7 +27,13 @@ namespace Ignyte.MOTB.DataLayer.Extensions
     {
       services.AddTransient<ISettingDal, SettingDLGDal>();
       services.AddTransient<IGroupDal, GroupDLGDal>();
-            services.AddTransient<IMessageDal, MessageDLGDal>();
-        }
+      services.AddTransient<ITeamDal, TeamDLGDal>();
+      services.AddTransient<ITournamentDal, TournamentDLGDal>();
+      services.AddTransient<IBracketDal, BracketDLGDal>();
+      services.AddTransient<ITournamentToTeamDal, TournamentToTeamDLGDal>();
+      services.AddTransient<ISportDal, SportDLGDal>();
+      services.AddTransient<IBracketSizeDal, BracketSizeDLGDal>();
+      services.AddTransient<IMessageDal, MessageDLGDal>();
+    }
   }
 }

@@ -1,17 +1,29 @@
 ﻿﻿@if (Property.CanRead)
 {
-    <tr>
-        <td>@(Property.FriendlyName)</td>
-        <td>
-            <DateInput Property="@Property" EmptyIsMin="@EmptyIsMin" />
-        </td>
-    </tr>
+    if (UseInternalCss)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="group-name-short-name-field-input-label">
+                <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
+                <DateInput Property="@Property" EmptyIsMin="@EmptyIsMin" />
+            </div>
+        </div>
+    }
+    else
+    {
+        <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
+        <DateInput Property="@Property" EmptyIsMin="@EmptyIsMin" />
+    }
 }
 
 @code {
 #nullable disable
     [Parameter]
     public Csla.Blazor.IPropertyInfo Property { get; set; }
+
     [Parameter]
     public bool EmptyIsMin { get; set; } = true;
+
+    [Parameter]
+    public bool UseInternalCss { get; set; } = true;
 }

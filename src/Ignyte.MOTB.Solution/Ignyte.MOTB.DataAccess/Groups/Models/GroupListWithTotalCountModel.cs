@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.DataAccess.Models;
+﻿using Ignyte.MOTB.DataAccess.SharedModels;
 
 namespace Ignyte.MOTB.DataAccess.Groups.Models;
 

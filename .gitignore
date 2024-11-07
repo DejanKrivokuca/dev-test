@@ -400,3 +400,4 @@ FodyWeavers.xsd
 # The LocalNuGet directory contains NuGet packages that are not publicly available outside the solution.
 !src/LocalNuGet/
 !src/LocalNuGet/**/*.nupkg
+/src/Ignyte.MOTB.Solution/Ignyte.MOTB.Blazor.Server/Generic DataAccess Error Log File.txt

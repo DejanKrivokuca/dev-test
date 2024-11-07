@@ -1,0 +1,85 @@
+@page "/administrator/edittournamentToTeam"
+@page "/administrator/edittournamentToTeam/{Key:guid}"
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+
+@* @attribute [StreamRendering] *@
+@* @rendermode  InteractiveServer *@
+@rendermode  InteractiveAuto
+
+@inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
+@inject ViewModel<TournamentToTeam> vm
+
+
+@if (AsComponent)
+{
+    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+}
+else
+{
+    <PageTitle>Edit tournamentToTeam</PageTitle>
+
+    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+    @if (vm.Exception is not null)
+    {
+        <p class="alert-danger">@vm.Exception.ToString()</p>
+    }
+
+    @if (!string.IsNullOrEmpty(_errorMessage))
+    {
+        <p class="alert-danger">@_errorMessage</p>
+    }
+
+    <StaticText>
+        <ReadEnvironment>@_renderMode</ReadEnvironment>
+    </StaticText>
+}
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+        <p>Loading TournamentToTeam ...</p>
+    </StaticText>
+}
+else
+{
+    if (AsComponent)
+    {
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ConferenceRecord))"></TextInputRow>
+        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.OverallRecord))"></TextInputRow>
+        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Seed))"></IntegerInputRow>
+        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.FantasyValue))"></IntegerInputRow>
+        <BackDeleteSaveGroup>
+            <a class="cancel-btn" @onclick="OnCancelClick">Cancel</a>
+            <button class="create-btn" @onclick="OnSaveClickMethod" disabled="@(!vm.Model.IsSavable)">Save</button>
+        </BackDeleteSaveGroup>
+   }
+    else
+    {
+        <MainContainer>
+            <section class="individual-group-table-section group-create-section">
+                <div class="container">
+                    <FadeInUpTitle>Edit TournamentToTeam</FadeInUpTitle>
+                    <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ConferenceRecord))"></TextInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.OverallRecord))"></TextInputRow>
+                        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Seed))"></IntegerInputRow>
+                        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.FantasyValue))"></IntegerInputRow>
+                        <BackDeleteSaveGroup>
+                            <a class="back-btn" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
+                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournamentToTeam(Key))">Delete</a>
+                            <button class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save</button>
+                        </BackDeleteSaveGroup>
+                    </div>
+                </div>
+            </section>
+        </MainContainer>
+    }
+
+}
+

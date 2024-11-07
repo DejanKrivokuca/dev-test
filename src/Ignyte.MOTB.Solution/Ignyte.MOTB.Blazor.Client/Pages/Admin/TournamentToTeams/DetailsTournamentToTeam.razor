@@ -1,0 +1,119 @@
+@page "/administrator/detailstournamentToTeam/{Key:guid}"
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+
+@inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
+@inject ViewModel<TournamentToTeam> vm
+
+@if (AsComponent)
+{
+    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+}
+else
+{
+    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+    <StaticText>
+        <ReadEnvironment>@_renderMode</ReadEnvironment>
+    </StaticText>
+}
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading TournamentToTeam ...</p>
+    </StaticText>
+}
+else
+{
+    if (AsComponent)
+    {
+        <table class="table table-bordered individual-group-table mt-5 bg-white">
+            <tbody>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName</td>
+                <td>@vm.Model.TeamName</td>
+            </tr>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.TeamShortName).FriendlyName</td>
+                <td>@vm.Model.TeamShortName</td>
+            </tr>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.Conference).FriendlyName</td>
+                <td>@vm.Model.Conference</td>
+            </tr>
+
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.ConferenceRecord).FriendlyName</td>
+                <td>@vm.Model.ConferenceRecord</td>
+            </tr>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.OverallRecord).FriendlyName</td>
+                <td>@vm.Model.OverallRecord</td>
+            </tr>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.Seed).FriendlyName</td>
+                <td>@vm.Model.Seed</td>
+            </tr>
+            <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.FantasyValue).FriendlyName</td>
+                <td>@vm.Model.FantasyValue</td>
+            </tr>
+            </tbody>
+        </table>
+        <BackDeleteSaveGroup>
+            <a class="cancel-btn" @onclick="OnCancelClick">Cancel</a>
+        </BackDeleteSaveGroup>
+    }
+    else
+    {
+        <MainContainer>
+            <section class="individual-group-table-section group-create-section">
+                <div class="container">
+                    <FadeInUpTitle>Details of TournamentToTeam</FadeInUpTitle>
+                    <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                        <div class="col-md-12">
+                            <table class="table table-bordered individual-group-table mt-5 bg-white">
+                                <tbody>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName</td>
+                                        <td>@vm.Model.TeamName</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.TeamShortName).FriendlyName</td>
+                                        <td>@vm.Model.TeamShortName</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.Conference).FriendlyName</td>
+                                        <td>@vm.Model.Conference</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.ConferenceRecord).FriendlyName</td>
+                                        <td>@vm.Model.ConferenceRecord</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.OverallRecord).FriendlyName</td>
+                                        <td>@vm.Model.OverallRecord</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.Seed).FriendlyName</td>
+                                        <td>@vm.Model.Seed</td>
+                                    </tr>
+                                    <tr>
+                                        <td>@vm.GetPropertyInfo(() => vm.Model.FantasyValue).FriendlyName</td>
+                                        <td>@vm.Model.FantasyValue</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="group-create-cancel-create-btn">
+                                <a class="back-btn" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </MainContainer>
+    }
+
+}
+

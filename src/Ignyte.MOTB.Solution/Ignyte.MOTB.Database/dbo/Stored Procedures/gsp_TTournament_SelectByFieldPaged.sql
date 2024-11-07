@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_SelectByFieldPaged
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:16 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.10.3)
+DATE	:	2024-10-23 12:50:48
 
 INPUTS	: 
 		@Field varchar(100)

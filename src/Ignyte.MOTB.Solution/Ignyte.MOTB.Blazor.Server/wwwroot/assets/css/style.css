@@ -1795,6 +1795,11 @@ textarea {
         box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
     }
 
+    .group-name-short-name-field-input-label input:focus,
+    .group-name-short-name-field-input-label .input-mask:focus {
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
 .group-name-short-name-field-input-label .input-mask {
     background-color: rgba(255,255,255,0.5);
     line-height: 25px;

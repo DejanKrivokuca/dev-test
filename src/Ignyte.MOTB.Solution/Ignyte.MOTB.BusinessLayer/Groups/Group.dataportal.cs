@@ -17,7 +17,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             //BusinessRules.AddRule(new InfoText(NameProperty, "Group name (required)"));
             //BusinessRules.AddRule(new CheckCase(NameProperty));
             //BusinessRules.AddRule(new NoZAllowed(NameProperty));
-            BusinessRules.AddRule(new LetterCount(NameProperty, NameLengthProperty));
+            BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
         }
 
         [Create]

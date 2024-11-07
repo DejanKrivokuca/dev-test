@@ -1,0 +1,74 @@
+﻿@page "/administrator/detailstournament/{Key:guid}"
+
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+
+@inject IDataPortal<Tournament> tournamentPortal
+@inject ViewModel<Tournament> vm
+
+<PageTitle>Tournament details</PageTitle>
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Tournament ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Details of Tournament</FadeInUpTitle>
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="col-md-12">
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName</td>
+                                <td>@vm.Model.Name</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.Year).FriendlyName</td>
+                                <td>@vm.Model.Year</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.DateTimeStart).FriendlyName</td>
+                                <td>@vm.Model.DateTimeStart</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer).FriendlyName</td>
+                                <td>@vm.Model.MaxEntriesPerPlayer</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.BracketSize).FriendlyName</td>
+                                <td>@vm.Model.BracketSize</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName</td>
+                                <td>@vm.Model.SportName</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn" href="/administrator/tournaments">Back to Tournaments</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}

@@ -1,6 +1,5 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using System.Data.Odbc;
-using Ignyte.MOTB.DataAccess.Models;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using System.Xml.Linq;

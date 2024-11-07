@@ -10,19 +10,19 @@
 @code {
   #nullable disable
     [Parameter]
-    public Csla.Blazor.IPropertyInfo Property { get; set; }
+    public IPropertyInfo Property { get; set; }
     [Parameter]
     public bool EmptyIsMin { get; set; } = true;
     [Parameter]
     public string FormatString { get; set; } = "MM/dd/yyyy";
 
-    private Csla.SmartDate DateValue;
+    private SmartDate DateValue;
 
     private string TextValue
     {
         get
         {
-            DateValue = new Csla.SmartDate((DateTime?)Property.Value, EmptyIsMin);
+            DateValue = new SmartDate((DateTime?)Property.Value, EmptyIsMin);
             DateValue.FormatString = FormatString;
             return DateValue.Text;
         }

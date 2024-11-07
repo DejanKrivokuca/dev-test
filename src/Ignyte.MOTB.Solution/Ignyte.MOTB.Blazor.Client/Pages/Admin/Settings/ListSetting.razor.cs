@@ -1,6 +1,6 @@
 ﻿using Csla;
 using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Criterias;
+using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Query;
 using Microsoft.AspNetCore.Components;

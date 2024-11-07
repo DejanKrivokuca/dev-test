@@ -1,0 +1,76 @@
+﻿@page "/administrator/tournaments"
+
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+
+@* @attribute [StreamRendering] *@
+@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
+@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+@* @rendermode InteractiveServer *@
+@* @rendermode InteractiveWebAssembly *@
+@rendermode InteractiveAuto
+
+@inject IDataPortal<TournamentList> tournamentListPortal
+@inject IDataPortal<TournamentListTotalCount> tournamentListTotalCountPortal
+@inject ViewModel<TournamentList> vm
+@inject ILogger<ListTournament> Logger
+
+<PageTitle>Tournaments</PageTitle>
+
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+@if (vm.Exception is not null)
+{
+    <p class="alert-danger">@vm.Exception.ToString()</p>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <p class="alert-danger">@_errorMessage</p>
+}
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+            <p>Loading Tournaments...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Tournaments</FadeInUpTitle>
+                <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                    <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                    <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                    <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked"></FilterInput>
+                    <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked"></FilterInput>
+                    <div class="col-md view-bracket-button-section">
+                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament"))">Add tournament</button>
+                    </div>
+                </div>
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="individual-group-table-total-section">
+                        <QuickGrid ItemsProvider="@_tournamentListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentListGrid">
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.SportName)" Title="@Sport" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.BracketSize)" Title="@BracketSize" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.DateTimeStart)" Title="@DateTimeStart" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.MaxEntriesPerPlayer)" Title="@MaxEntriesPerPlayer" class="align-middle text-start name-width" Sortable="true"/>
+                            <TemplateColumn Context="tournament" class="text-center multi-button-rounded">
+                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
+                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteTournament(tournament.Key))">Delete</div>
+                            </TemplateColumn>
+                        </QuickGrid>
+                        <Paginator State="@_pagination"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}

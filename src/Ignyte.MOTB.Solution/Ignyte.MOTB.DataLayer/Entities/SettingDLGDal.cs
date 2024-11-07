@@ -1,6 +1,5 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using System.Data.Odbc;
-using Ignyte.MOTB.DataAccess.Models;
 using Ignyte.MOTB.DataAccess.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Model;
 using Ignyte.MOTB.DataAccess.Settings.Query;

@@ -13,7 +13,7 @@ public partial class Setting
         //BusinessRules.AddRule(new InfoText(NameProperty, "Setting name (required)"));
         //BusinessRules.AddRule(new CheckCase(NameProperty));
         //BusinessRules.AddRule(new NoZAllowed(NameProperty));
-        BusinessRules.AddRule(new LetterCount(NameProperty, NameLengthProperty));
+        BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
     }
 
     [FetchChild]

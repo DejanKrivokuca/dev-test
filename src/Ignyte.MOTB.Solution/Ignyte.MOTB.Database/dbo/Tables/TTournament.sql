@@ -2,9 +2,11 @@
     [Key]               UNIQUEIDENTIFIER CONSTRAINT [DF_TTournament_Key] DEFAULT (newsequentialid()) NOT NULL,
     [TSportKey]         UNIQUEIDENTIFIER NOT NULL,
     [MasterTBracketKey] UNIQUEIDENTIFIER NOT NULL,
+    [TBracketSizeKey]   UNIQUEIDENTIFIER NOT NULL,
     [Name]              NVARCHAR (100)   NOT NULL,
     [Year]              INT              NOT NULL,
     [DateTimeStart]     DATETIME2 (7)    NOT NULL,
+    [MaxEntriesPerPlayer] INT              CONSTRAINT [DF_TTournament_MaxEntriesPerPlayer] DEFAULT ((1)) NOT NULL,
     [TStamp]            DATETIME2 (7)    CONSTRAINT [DF_TTournament_TStamp] DEFAULT (getdate()) NOT NULL,
     [DateCreated]       DATETIME2 (7)    CONSTRAINT [DF_TTournament_DateCreated] DEFAULT (getdate()) NOT NULL,
     [CreatedBy]         VARCHAR (50)     CONSTRAINT [DF_TTournament_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
@@ -13,6 +15,7 @@
     CONSTRAINT [PK_TTournament] PRIMARY KEY CLUSTERED ([Key] ASC),
     CONSTRAINT [FK_TTournament_TBracket] FOREIGN KEY ([MasterTBracketKey]) REFERENCES [dbo].[TBracket] ([Key]),
     CONSTRAINT [FK_TTournament_TSport] FOREIGN KEY ([TSportKey]) REFERENCES [dbo].[TSport] ([Key]),
+    CONSTRAINT [FK_TTournament_TBracketSize] FOREIGN KEY ([TBracketSizeKey]) REFERENCES [dbo].[TBracketSize] ([Key]),
     CONSTRAINT [UQ_TTournament_YearName] UNIQUE NONCLUSTERED ([Year] ASC, [Name] ASC)
 );
 

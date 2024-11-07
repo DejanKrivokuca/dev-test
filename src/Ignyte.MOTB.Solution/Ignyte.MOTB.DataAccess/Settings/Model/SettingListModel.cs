@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Ignyte.MOTB.DataAccess.Models;
+using Ignyte.MOTB.DataAccess.SharedModels;
 
 namespace Ignyte.MOTB.DataAccess.Settings.Model;
 

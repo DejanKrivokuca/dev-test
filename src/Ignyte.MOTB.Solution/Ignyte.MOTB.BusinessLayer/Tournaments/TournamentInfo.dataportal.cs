@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Csla;
+using Ignyte.MOTB.DataAccess.Tournaments;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
+
+namespace Ignyte.MOTB.BusinessLayer.Tournaments
+{
+    public partial class TournamentInfo
+    {
+        [FetchChild]
+        private void Fetch(TournamentDTO data)
+        {
+            Key = data.Key;
+            Name = data.Name;
+            DateTimeStart = data.DateTimeStart;
+            Year = data.Year;
+            TSportKey = data.TSportKey;
+            TBracketSizeKey = data.TBracketSizeKey;
+            MasterTBracketKey = data.MasterTBracketKey;
+            MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+        }
+    }
+}

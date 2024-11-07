@@ -42,11 +42,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 
         protected override async Task OnInitializedAsync()
         {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
             await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
         }
     }

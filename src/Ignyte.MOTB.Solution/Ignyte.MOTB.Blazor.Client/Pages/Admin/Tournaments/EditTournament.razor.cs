@@ -1,0 +1,233 @@
+﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+using Ignyte.MOTB.BusinessLayer.BracketSizes;
+using Ignyte.MOTB.BusinessLayer.Sports;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.QuickGrid;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
+{
+    public partial class EditTournament : ComponentBase
+    {
+        [Parameter] public Guid? Key { get; set; }
+        [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public Guid BracketSizeKeyParameter
+        {
+            get => vm.Model.TBracketSizeKey;
+            set
+            {
+                if (vm.Model.TBracketSizeKey != value)
+                {
+                    vm.Model.TBracketSizeKey = value;
+                    // Update additional properties based on the new value
+                    var selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == value);
+                    if (selectedBracketSize != null)
+                    {
+                        // vm.Model.BracketSize = selectedBracketSize.Size;
+                        _selectedBracketSize = selectedBracketSize.Size;
+                        // Update other properties as needed
+
+                        _scoringTable = GetScoringTable();
+                        StateHasChanged();
+                    }
+                }
+            }
+        }
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private List<Sport> _sportList = new List<Sport>();
+        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
+        IEnumerable<ScoringRound> _scoringTable = new List<ScoringRound>();
+        int _selectedBracketSize = 0;
+
+        private string _currentOperation = "Edit";
+
+        private string _renderMode = "unknown";
+        private string _errorMessage = string.Empty;
+        public bool IsInteractive { get; set; }
+
+        private bool _showAddTournamentToTeam = false;
+        private bool _showEditTournamentToTeam = false;
+        private Guid _keyForEdit = Guid.Empty;
+
+        private async Task DeleteTournament(Guid? key)
+        {
+            if (key == null) return;
+            vm.Model.Delete();
+            await vm.SaveAsync();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        StateHasChanged();
+                    }
+                }
+            }
+
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+            _showAddTournamentToTeam = false;
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
+            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/tournaments");
+            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+            _sportList = (await sportListPortal.FetchAsync()).ToList();
+            _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
+
+            if (Key is null)
+            {
+                await vm.RefreshAsync(() => tournamentPortal.CreateAsync());
+                vm.Model.TSportKey = Guid.Empty;
+                vm.Model.TBracketSizeKey = Guid.Empty;
+                vm.Model.MaxEntriesPerPlayer = 1;
+                _selectedBracketSize = 0;
+                _currentOperation = "Add";
+            }
+            else
+            {
+                await vm.RefreshAsync(() => tournamentPortal.FetchAsync(Key));
+                _selectedBracketSize = vm.Model.BracketSize;
+                _currentOperation = "Edit";
+            }
+
+            _scoringTable = GetScoringTable();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task OnSave()
+        {
+            await vm.SaveAsync();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeamDTO"></param>
+        private void AddTournamentToTeamList(TournamentToTeamDTO tournamentToTeamDTO)
+        {
+            if (Key is not null)
+            {
+                tournamentToTeamDTO.TTournamentKey = Key.Value;
+            }
+
+            vm.Model.TournamentToTeamItems.Add(tournamentToTeamChildPortal.CreateChild(tournamentToTeamDTO));
+
+            _showAddTournamentToTeam = false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        private Task DeleteSelectedTournamentToTeam(Guid? key)
+        {
+            try
+            {
+                if (key == null) return Task.CompletedTask;
+                vm.Model.TournamentToTeamItems.Remove(vm.Model.TournamentToTeamItems.First(p => p.Key == key));
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                _errorMessage = $"Delete failed: {ex.Message}";
+                // Optionally log the error
+            }
+
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        private void EditSelectedTournamentToTeam(Guid? key)
+        {
+            _keyForEdit = key!.Value;
+            _showEditTournamentToTeam = true;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeamDTO"></param>
+        /// <returns></returns>
+        private async Task EditTournamentToTeamList(TournamentToTeamDTO tournamentToTeamDTO)
+        {
+            var tournamentToTeam = vm.Model.TournamentToTeamItems.FirstOrDefault(p => p.Key == _keyForEdit);
+            if (tournamentToTeam != null)
+            {
+                tournamentToTeam.TeamName = tournamentToTeamDTO.TeamName;
+                tournamentToTeam.TeamShortName = tournamentToTeamDTO.TeamShortName;
+                tournamentToTeam.Conference = tournamentToTeamDTO.Conference;
+                tournamentToTeam.ConferenceRecord = tournamentToTeamDTO.ConferenceRecord;
+                tournamentToTeam.OverallRecord = tournamentToTeamDTO.OverallRecord;
+                tournamentToTeam.Seed = tournamentToTeamDTO.Seed;
+                tournamentToTeam.FantasyValue = tournamentToTeamDTO.FantasyValue;
+            }
+
+            _showEditTournamentToTeam = false;
+            await InvokeAsync(StateHasChanged);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IEnumerable<ScoringRound> GetScoringTable()
+        {
+            int totalRounds = (int)Math.Ceiling(Math.Log2(_selectedBracketSize));
+            int points = 1;
+            var rounds = new List<ScoringRound>();
+
+            for (int i = 1; i <= totalRounds; i++)
+            {
+                rounds.Add(new ScoringRound { RoundName = $"Round {i}", Points = points });
+                points *= 2; // Doubling points each round
+            }
+
+            return rounds;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public class ScoringRound
+        {
+            public string RoundName { get; set; } = "";
+            public int Points { get; set; }
+        }
+    }
+}

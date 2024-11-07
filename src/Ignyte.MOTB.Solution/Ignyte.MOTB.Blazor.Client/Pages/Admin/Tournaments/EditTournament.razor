@@ -1,0 +1,158 @@
+﻿@page "/administrator/edittournament"
+@page "/administrator/edittournament/{Key:guid}"
+
+@using Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.BracketSizes
+@using Ignyte.MOTB.BusinessLayer.Sports
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+
+@* @attribute [StreamRendering] *@
+@* @rendermode  InteractiveServer *@
+@* @rendermode  InteractiveWebAssembly *@
+@rendermode  InteractiveAuto
+
+@inject IDataPortal<Tournament> tournamentPortal
+@inject IDataPortal<SportList> sportListPortal
+@inject IDataPortal<BracketSizeList> bracketSizeListPortal
+@inject IChildDataPortal<TournamentToTeam> tournamentToTeamChildPortal
+@inject ViewModel<Tournament> vm
+@inject ILogger<EditTournament> Logger
+
+<PageTitle>Edit tournament</PageTitle>
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+@* @if (vm.Exception is not null)
+{
+    <p class="alert-danger">@vm.Exception.ToString()</p>
+} *@
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Tournament ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>@_currentOperation Tournament</FadeInUpTitle>
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                    <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
+                    <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>
+                    <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></IntegerInputRow>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="group-name-short-name-field-input-label">
+                            <label for="selectedSport">@(vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName)<span class="red-color">*</span></label>
+                            <select id="selectedSport" @bind="vm.Model.TSportKey" class="form-select">
+                                <option selected value="@(Guid.Empty)">-- Select Sport --</option>
+                                @foreach (var sport in _sportList)
+                                {
+                                    <option value="@sport.Key">@sport.Name</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="group-name-short-name-field-input-label">
+                            <label for="bracketSize">@(vm.GetPropertyInfo(() => vm.Model.BracketSize).FriendlyName)<span class="red-color">*</span></label>
+                            <select id="bracketSize" @bind="BracketSizeKeyParameter" class="form-select">
+                                <option selected value="@(Guid.Empty)">-- Select Bracket size --</option>
+                                @foreach (var bracketSize in _bracketSizeList.OrderBy(bracketSize => bracketSize.Size))
+                                {
+                                    <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <BackDeleteSaveGroup>
+                            <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add team</button>
+                        </BackDeleteSaveGroup>
+                    </div>
+
+                    <div class="panel-motb-highlighted">
+                        <div class="row">
+                            <div class="col">
+                                <QuickGrid Items="@vm.Model.TournamentToTeamItems.AsQueryable()" class="table table-bordered individual-group-table mb-0" Pagination="@_pagination">
+                                    <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true" />
+
+                                    <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
+                                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam.Key))">Edit</div>
+                                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam.Key))">Delete</div>
+                                    </TemplateColumn>
+                                </QuickGrid>
+                                <Paginator State="@_pagination" />
+                            </div>
+
+                            @if (_showAddTournamentToTeam)
+                            {
+                                <EditTournamentToTeam OnSaveClick="AddTournamentToTeamList" OnCancelClick="() => _showAddTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
+                            }
+
+                            @if (_showEditTournamentToTeam)
+                            {
+                                <EditTournamentToTeam Key="_keyForEdit" OnSaveClick="EditTournamentToTeamList" OnCancelClick="() => _showEditTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
+                            }
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                    <div style="display: flex;">
+                        <!-- Left Column: Game Types Selection -->
+                        <div style="flex: 1; margin-right: 20px;">Left side</div>
+
+                        <!-- Right Column: Scoring Table -->
+                        <div style="flex: 1;">
+                            <h3>Scoring</h3>
+                            <table style="border-collapse: collapse; width: 100%;">
+                                <thead>
+                                <tr>
+                                    <th style="border: 1px solid gray; padding: 5px; background-color: lightgray;">Round</th>
+                                    <th style="border: 1px solid gray; padding: 5px; background-color: lightgray;">Points</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var round in _scoringTable)
+                                {
+                                    <tr>
+                                        <td style="border: 1px solid gray; padding: 5px;">@round.RoundName</td>
+                                        <td style="border: 1px solid gray; padding: 5px;">@round.Points</td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="group-create-cancel-create-btn mb-5">
+                        <BackDeleteSaveGroup>
+                            <a class="back-btn" href="/administrator/tournaments">Back to Tournaments</a>
+                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
+                            <button class="create-btn" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                        </BackDeleteSaveGroup>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}

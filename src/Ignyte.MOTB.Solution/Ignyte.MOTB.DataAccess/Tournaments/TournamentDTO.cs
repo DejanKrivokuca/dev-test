@@ -1,0 +1,28 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
+
+namespace Ignyte.MOTB.DataAccess.Tournaments
+{
+
+  public class TournamentDTO
+  {
+    public Guid? Key { get; set; }
+        
+    [Required] public Guid TSportKey { get; set; }
+    public string SportName { get; set; } = "";
+
+    [Required] public Guid MasterTBracketKey { get; set; }
+
+    [Required] public Guid TBracketSizeKey { get; set; }
+
+    public int BracketSize { get; set; }
+
+    [Required] [StringLength(100)] public string Name { get; set; } = "";
+
+    [Required] public int Year { get; set; }= -1;
+
+    [Required] public DateTime DateTimeStart { get; set; }
+
+    public int MaxEntriesPerPlayer { get; set; } = 1;
+  }
+}
