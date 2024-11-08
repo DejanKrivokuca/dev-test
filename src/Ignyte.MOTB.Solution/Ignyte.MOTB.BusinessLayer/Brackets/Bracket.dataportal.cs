@@ -4,43 +4,8 @@ using Ignyte.MOTB.DataAccess.Brackets;
 
 namespace Ignyte.MOTB.BusinessLayer.Brackets
 {
-    [Serializable]
-    public class BracketEdit : BusinessBase<BracketEdit>
+    public partial class Bracket 
     {
-        public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
-
-        public Guid? Key
-        {
-            get => GetProperty(KeyProperty);
-            set => SetProperty(KeyProperty, value);
-        }
-
-        public static readonly PropertyInfo<DateTime> DateTimeCreatedProperty = RegisterProperty<DateTime>(c => c.DateTimeCreated);
-
-        [Required]
-        public DateTime? DateTimeCreated
-        {
-            get => GetProperty(DateTimeCreatedProperty);
-            set => SetProperty(DateTimeCreatedProperty, value);
-        }
-
-        public static readonly PropertyInfo<DateTime>? DateTimeUpdatedProperty = RegisterProperty<DateTime>(c => c.DateTimeUpdated);
-
-        public DateTime? DateTimeUpdated
-        {
-            get => GetProperty(DateTimeUpdatedProperty);
-            set => SetProperty(DateTimeUpdatedProperty, value);
-        }
-
-        public static readonly PropertyInfo<bool> IsCompletedProperty = RegisterProperty<bool>(c => c.IsCompleted);
-
-        [Required]
-        public bool IsCompleted
-        {
-            get => GetProperty(IsCompletedProperty);
-            set => SetProperty(IsCompletedProperty, value);
-        }
-
         protected override void AddBusinessRules()
         {
             base.AddBusinessRules();
@@ -48,13 +13,6 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
             //BusinessRules.AddRule(new CheckCase(NameProperty));
             //BusinessRules.AddRule(new NoZAllowed(NameProperty));
             //BusinessRules.AddRule(new LetterCount(NameProperty, NameLengthProperty));
-        }
-
-        [Create, RunLocal]
-        private void Create()
-        {
-            Key = Guid.Empty;
-            base.Child_Create();
         }
 
         [FetchChild]

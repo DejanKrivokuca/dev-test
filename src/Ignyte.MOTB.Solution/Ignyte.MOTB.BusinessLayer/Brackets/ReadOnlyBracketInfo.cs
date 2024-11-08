@@ -4,7 +4,7 @@ using Ignyte.MOTB.DataAccess.Brackets;
 namespace Ignyte.MOTB.BusinessLayer.Brackets
 {
     [Serializable]
-    public partial class BracketInfo : ReadOnlyBase<BracketInfo>
+    public partial class ReadOnlyBracketInfo : ReadOnlyBase<ReadOnlyBracketInfo>
     {
         public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
 
@@ -36,15 +36,6 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
         {
             get => GetProperty(IsCompletedProperty);
             private set => LoadProperty(IsCompletedProperty, value);
-        }
-
-        [FetchChild]
-        private void Fetch(BracketDTO data)
-        {
-            Key = data.Key;
-            DateTimeCreated = data.DateTimeCreated;
-            DateTimeUpdated = data.DateTimeUpdated;
-            IsCompleted = data.IsCompleted;
         }
     }
 }

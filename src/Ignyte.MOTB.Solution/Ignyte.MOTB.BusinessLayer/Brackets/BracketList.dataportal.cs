@@ -8,7 +8,7 @@ using Ignyte.MOTB.DataAccess.Brackets.Query;
 namespace Ignyte.MOTB.BusinessLayer.Brackets
 {
     [Serializable]
-    public class BracketList() : BusinessListBase<BracketList, BracketEdit>
+    public class BracketList() : BusinessListBase<BracketList, Bracket>
     {
         // Example of an additional property
 
@@ -23,7 +23,7 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
         {
             using (LoadListMode)
             {
-                var portal = childPortalFactory.GetPortal<BracketEdit>();
+                var portal = childPortalFactory.GetPortal<Bracket>();
                 List<BracketDTO> list = name == null ? dal.Fetch() : dal.Fetch(name);
                 foreach (var item in list)
                     Add(portal.FetchChild(item));
@@ -35,7 +35,7 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
         {
             using (LoadListMode)
             {
-                var portal = childPortalFactory.GetPortal<BracketEdit>();
+                var portal = childPortalFactory.GetPortal<Bracket>();
                 if (criteria.BracketListQueryPageObject == null) return;
                 var bracketListWithTotalCountModel = dal.FetchPaged(criteria.BracketListQueryPageObject);
 
@@ -50,7 +50,7 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
             
             using (LoadListMode)
             {
-                var portal = childPortalFactory.GetPortal<BracketEdit>();
+                var portal = childPortalFactory.GetPortal<Bracket>();
                 // Deserialize the JSON data
                 Debug.WriteLine(jsonData);
                 var myData = JsonSerializer.Deserialize<BracketListQueryPageObject>(jsonData);

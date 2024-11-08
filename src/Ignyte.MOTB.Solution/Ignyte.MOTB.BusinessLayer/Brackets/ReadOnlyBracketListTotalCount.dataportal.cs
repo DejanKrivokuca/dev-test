@@ -8,21 +8,8 @@ using Ignyte.MOTB.DataAccess.Brackets.Query;
 
 namespace Ignyte.MOTB.BusinessLayer.Brackets
 {
-    [Serializable]
-    public class BracketListTotalCount() : BusinessBase<BracketListTotalCount>
+    public partial class ReadOnlyBracketListTotalCount
     {
-
-        public static readonly PropertyInfo<int> TotalCountProperty = RegisterProperty<int>(c => c.TotalCount);
-
-        [DataMember]
-        public int TotalCount
-        {
-            get => GetProperty(TotalCountProperty);
-            set => SetProperty(TotalCountProperty, value);
-        }
-        // Example of an additional property
-
-
         [Fetch]
         private void Fetch(BracketListQueryPageObjectCriteria criteria, [Inject] IBracketDal dal)
         {
