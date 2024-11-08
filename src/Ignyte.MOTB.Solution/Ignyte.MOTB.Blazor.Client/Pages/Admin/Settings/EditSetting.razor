@@ -46,7 +46,7 @@ else
                         <div class="group-create-cancel-create-btn">
                             <a class="back-btn" href="/administrator/settings">Back to Settings</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save setting</button>
+
                         </div>
                     </div>
                 </div>

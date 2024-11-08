@@ -53,7 +53,7 @@ else
                     </div>
                 </div>
                 
-
+                <div class="container-fluid mt-3">
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                         <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
@@ -62,8 +62,9 @@ else
                         <FilterInput FilterName="Value" ComponentId="valueFilterInput" OnChanged="ValueClicked"></FilterInput>
                         <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
 
-                    <div class="col-md view-bracket-button-section">
-                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting"))">Add setting</button>
+                        <div class="col-md view-bracket-button-section">
+                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting"))">Add setting</button>
+                        </div>
                     </div>
                 </div>
 

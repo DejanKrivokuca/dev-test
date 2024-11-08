@@ -48,9 +48,6 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
 
             Debug.WriteLine($"Total number of elements: {this.TotalCount}");
         }
-
-
-
     }
 }
 

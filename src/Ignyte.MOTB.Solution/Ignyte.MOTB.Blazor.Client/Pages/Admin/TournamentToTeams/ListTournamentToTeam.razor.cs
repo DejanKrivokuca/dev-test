@@ -1,3 +1,4 @@
+using Csla;
 using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
@@ -8,7 +9,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 {
-    public partial class ListTournamentToTeam() : ComponentBase
+    public partial class ListTournamentToTeam : ComponentBase
     {
         [Parameter] public bool AsComponent { get; set; } = false;
         private const int TimerValue = 300;
@@ -28,6 +29,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         private string Conference => string.IsNullOrEmpty(_conferenceFilter) ? "Conference" : "Conference (F)";
 
         GridItemsProvider<TournamentToTeam>? _tournamentToTeamListProvider;
+
+        public ListTournamentToTeam()
+        {
+
+        }
 
         /// <summary>
         /// 
@@ -135,6 +141,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                         await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyTournamentToTeamListTotalCount.FetchAsync(jsonData)).TotalCount;
 
+                        // var criteria = tournamentToTeamListQueryPageObject != null ? new TournamentToTeamListQueryPageObjectCriteria(tournamentToTeamListQueryPageObject) : new TournamentToTeamListQueryPageObjectCriteria(new TournamentToTeamListQueryPageObject());
+                        // await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(criteria));
+                        // _totalCount = (await tournamentToTeamListTotalCountPortal.FetchAsync(criteria)).TotalCount;
+
                         StateHasChanged();
 
                         if (vm.Model != null)
@@ -168,6 +178,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 // Optionally log the error
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private async Task GoToPageAsync(int pageIndex)
+        {
+            await _pagination.SetCurrentPageIndexAsync(pageIndex);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private string? PageButtonClass(int pageIndex)
+            => _pagination.CurrentPageIndex == pageIndex ? "current" : null;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private string? AriaCurrentValue(int pageIndex)
+            => _pagination.CurrentPageIndex == pageIndex ? "page" : null;
     }
 }
 

@@ -1,3 +1,4 @@
+using Csla;
 using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Teams;
@@ -8,7 +9,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
-    public partial class ListTeam(): ComponentBase
+    public partial class ListTeam : ComponentBase
     {
         [Parameter] public bool AsComponent { get; set; } = false;
         private const int TimerValue = 300;
@@ -31,6 +32,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
+
+        public ListTeam()
+        {
+
+        }
 
         /// <summary>
         /// 
@@ -158,6 +164,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                         await vm.RefreshAsync(() => teamListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyTeamListTotalCount.FetchAsync(jsonData)).TotalCount;
 
+                        // var criteria = teamListQueryPageObject != null ? new TeamListQueryPageObjectCriteria(teamListQueryPageObject) : new TeamListQueryPageObjectCriteria(new TeamListQueryPageObject());
+                        // await vm.RefreshAsync(() => teamListPortal.FetchAsync(criteria));
+                        // _totalCount = (await teamListTotalCountPortal.FetchAsync(criteria)).TotalCount;
+
                         StateHasChanged();
 
                         if (vm.Model != null)
@@ -191,6 +201,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 // Optionally log the error
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private async Task GoToPageAsync(int pageIndex)
+        {
+            await _pagination.SetCurrentPageIndexAsync(pageIndex);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private string? PageButtonClass(int pageIndex)
+            => _pagination.CurrentPageIndex == pageIndex ? "current" : null;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pageIndex"></param>
+        /// <returns></returns>
+        private string? AriaCurrentValue(int pageIndex)
+            => _pagination.CurrentPageIndex == pageIndex ? "page" : null;
     }
 }
 

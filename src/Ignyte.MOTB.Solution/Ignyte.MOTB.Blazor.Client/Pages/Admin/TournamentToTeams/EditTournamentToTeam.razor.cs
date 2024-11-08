@@ -90,6 +90,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// <returns></returns>
         private Task OnSaveClickMethod(MouseEventArgs arg)
         {
+            Logger?.LogInformation($"Save clicked with: {arg}");
+            Logger?.LogInformation($"Short name: {vm.Model.TeamShortName}");
+            Logger?.LogInformation($"Name: {vm.Model.TeamName}");
+            Logger?.LogInformation($"IsSavable: {vm.Model.IsSavable}");
+
             var result = new TournamentToTeamDTO()
             {
                 Key = vm.Model.Key,

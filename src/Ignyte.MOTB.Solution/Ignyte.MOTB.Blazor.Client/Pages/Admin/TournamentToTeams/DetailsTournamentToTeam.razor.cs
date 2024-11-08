@@ -10,6 +10,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
         [Parameter] public bool AsComponent { get; set; } = false;
+
         [Parameter] public EventCallback<MouseEventArgs> OnCancelClick { get; set; } 
 
         private string _renderMode = "unknown";

@@ -7,6 +7,7 @@
 @using Ignyte.MOTB.BusinessLayer.Sports
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
+
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
 @* @rendermode  InteractiveWebAssembly *@
@@ -101,6 +102,7 @@ else
                                 </QuickGrid>
                                 <Paginator State="@_pagination" />
                             </div>
+                            <Paginator State="@_pagination" />
 
                             @if (_showAddTournamentToTeam)
                             {
@@ -113,35 +115,35 @@ else
                             }
                         </div>
                     </div>
-                    <br />
-                    <br />
-                    <br />
-                    <br />
-                    <br />
-                    <div style="display: flex;">
-                        <!-- Left Column: Game Types Selection -->
-                        <div style="flex: 1; margin-right: 20px;">Left side</div>
 
-                        <!-- Right Column: Scoring Table -->
-                        <div style="flex: 1;">
-                            <h3>Scoring</h3>
-                            <table style="border-collapse: collapse; width: 100%;">
-                                <thead>
-                                <tr>
-                                    <th style="border: 1px solid gray; padding: 5px; background-color: lightgray;">Round</th>
-                                    <th style="border: 1px solid gray; padding: 5px; background-color: lightgray;">Points</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var round in _scoringTable)
-                                {
+                    <div class="col-md-12">
+                        <div class="row">
+                            <!-- Left Column: Game Types Selection -->
+                            <div class="col-md-6">
+                                <h5 class="group-subtitle mb-3">Left side</h5>
+                            </div>
+
+                            <!-- Right Column: Scoring Table -->
+                            <div class="col-md-6">
+                                <h5 class="group-subtitle mb-3">Scoring</h5>
+                                <table class="table-default table individual-group-table-sm">
+                                    <thead>
                                     <tr>
-                                        <td style="border: 1px solid gray; padding: 5px;">@round.RoundName</td>
-                                        <td style="border: 1px solid gray; padding: 5px;">@round.Points</td>
+                                        <th><div class="col-title">Round</div></th>
+                                        <th><div class="col-title">Points</div></th>
                                     </tr>
-                                }
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                    @foreach (var round in _scoringTable)
+                                    {
+                                        <tr>
+                                            <td>@round.RoundName</td>
+                                            <td>@round.Points</td>
+                                        </tr>
+                                    }
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                     <div class="group-create-cancel-create-btn mb-5">

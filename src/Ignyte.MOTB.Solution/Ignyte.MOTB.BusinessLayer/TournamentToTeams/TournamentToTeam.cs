@@ -49,6 +49,7 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
         }
         
         public static readonly PropertyInfo<string> ConferenceProperty = RegisterProperty<string>(c => c.Conference);
+        [Required]
         public string Conference
         {
             get => GetProperty(ConferenceProperty);

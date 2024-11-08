@@ -1,6 +1,8 @@
 ﻿@page "/administrator/tournaments"
 
 @using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.DataAccess.Tournaments.Query
+@using Newtonsoft.Json
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
@@ -43,7 +45,7 @@ else
         <section class="individual-group-table-section group-create-section">
             <div class="container">
                 <FadeInUpTitle>Tournaments</FadeInUpTitle>
-                <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <div class="row wow fadeInLeft mt-4 align-items-center" data-wow-delay="500ms">
                     <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
                     <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                     <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked"></FilterInput>
@@ -52,22 +54,26 @@ else
                         <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament"))">Add tournament</button>
                     </div>
                 </div>
+
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
-                        <QuickGrid ItemsProvider="@_tournamentListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.SportName)" Title="@Sport" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.BracketSize)" Title="@BracketSize" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.DateTimeStart)" Title="@DateTimeStart" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.MaxEntriesPerPlayer)" Title="@MaxEntriesPerPlayer" class="align-middle text-start name-width" Sortable="true"/>
-                            <TemplateColumn Context="tournament" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteTournament(tournament.Key))">Delete</div>
-                            </TemplateColumn>
-                        </QuickGrid>
-                        <Paginator State="@_pagination"/>
+                        <div class="table-responsive grid-shadow">
+                            <QuickGrid ItemsProvider="@_tournamentListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentListGrid">
+                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                                <PropertyColumn Property="@(p => p.SportName)" Title="@Sport" class="align-middle text-start name-width" Sortable="true"/>
+                                <PropertyColumn Property="@(p => p.BracketSize)" Title="@BracketSize" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" Sortable="true"/>
+                                <PropertyColumn Property="@(p => p.DateTimeStart)" Title="@DateTimeStart" class="align-middle text-start name-width" Sortable="true"/>
+                                <PropertyColumn Property="@(p => p.MaxEntriesPerPlayer)" Title="@MaxEntriesPerPlayer" class="align-middle text-start name-width" Sortable="true"/>
+                                <TemplateColumn Context="tournament" class="text-center multi-button-rounded">
+                                    <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
+                                    <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
+                                    <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteTournament(tournament.Key))">Delete</div>
+                                </TemplateColumn>
+                            </QuickGrid>
+                            <Paginator State="@_pagination" />
+                        </div>
+                        <Paginator State="@_pagination" />
                     </div>
                 </div>
             </div>

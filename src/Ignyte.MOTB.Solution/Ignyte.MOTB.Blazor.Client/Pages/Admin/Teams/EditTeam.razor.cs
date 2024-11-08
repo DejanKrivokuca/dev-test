@@ -1,8 +1,10 @@
+using System.Diagnostics;
 using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.DataAccess.Teams;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
@@ -86,6 +88,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// <returns></returns>
         private Task OnSaveClickMethod(MouseEventArgs arg)
         {
+            Logger?.LogInformation($"Save clicked with: {arg}");
+            Logger?.LogInformation($"Short name: {vm.Model.ShortName}");
+            Logger?.LogInformation($"Name: {vm.Model.Name}");
+            Logger?.LogInformation($"IsSavable: {vm.Model.IsSavable}");
+
             var result = new TeamDTO()
             {
                 Key = vm.Model.Key,

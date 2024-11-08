@@ -37,6 +37,8 @@ else
     </StaticText>
 }
 
+
+
 @if (!IsInteractive || vm.Model == null)
 {
     <StaticText>
@@ -57,6 +59,7 @@ else
             <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start name-width" Sortable="true"/>
             <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start name-width" Sortable="true"/>
             <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start name-width" Sortable="true"/>
+
 
             <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournamentToTeam/{tournamentToTeam.Key}"))">Edit</div>
@@ -118,4 +121,5 @@ else
             </section>
         </MainContainer>
     }
+
 }
