@@ -37,7 +37,7 @@ else
     <MainContainer>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Edit Setting</FadeInUpTitle>
+                <FadeInUpTitle>@_currentOperation Setting</FadeInUpTitle>
                 <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Value))"></TextInputRow>
@@ -46,7 +46,7 @@ else
                         <div class="group-create-cancel-create-btn">
                             <a class="back-btn" href="/administrator/settings">Back to Settings</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
-
+                            <button class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save setting</button>
                         </div>
                     </div>
                 </div>

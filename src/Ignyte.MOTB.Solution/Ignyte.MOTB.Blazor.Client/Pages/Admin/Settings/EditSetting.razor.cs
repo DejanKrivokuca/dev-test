@@ -16,6 +16,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
+        private string _currentOperation = "Edit";
+
         private async Task DeleteSetting(Guid? key)
         {
             if (key == null) return;
@@ -59,9 +61,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
+            {
                 await vm.RefreshAsync(() => settingPortal.CreateAsync());
+                _currentOperation = "Add";
+            }
             else
-                await vm.RefreshAsync(() => settingPortal.FetchAsync( Key));
+            {
+                await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
+                _currentOperation = "Edit";
+            }
         }
     }
 }
