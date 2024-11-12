@@ -70,7 +70,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         private string _renderMode = "unknown";
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "ShortName" : "ShortName (F)";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
         GridItemsProvider<Group>? _groupListProvider;
 

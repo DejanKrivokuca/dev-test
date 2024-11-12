@@ -1,0 +1,26 @@
+﻿namespace Ignyte.MOTB.DataAccess.Users
+{
+    public class UserDTO
+    {
+        // Identity
+        public Guid? Id { get; set; } = default;
+        public string Username { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public bool EmailConfirmed { get; set; } = false;
+        public string PhoneNumber { get; set; } = string.Empty;
+        public bool PhoneNumberConfirmed { get; set; } = false;
+        public bool TwoFactorEnabled { get; set; } = false;
+
+        // General data
+        public Guid TStateProvinceKey { get; set; } = default;
+        public Guid TCountryKey { get; set; } = default;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
+        public string StreetAddress1 { get; set; } = string.Empty;
+        public string StreetAddress2 { get; set; } = string.Empty;
+        public string City { get; set; } = string.Empty;
+        public string ZipPostalCode { get; set; } = string.Empty;
+        public DateTime? DateLastAccessed { get; set; } = default;
+        public DateTime? DateJoined { get; set; } = default;
+    }
+}

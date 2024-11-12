@@ -1,0 +1,37 @@
+﻿@if (UseMainWrapper)
+{
+    <div class="main-wrapper">
+        <section>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title-text">
+                            @ChildContent
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+}
+else
+{
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-title-text">
+                        @ChildContent
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool UseMainWrapper { get; set; }
+}

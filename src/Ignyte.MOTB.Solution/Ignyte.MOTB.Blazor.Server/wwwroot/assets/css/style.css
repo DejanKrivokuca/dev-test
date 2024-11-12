@@ -1547,11 +1547,6 @@ textarea {
     background: none;
 }
 
-.mobile-menu .header-login-btn,
-.mobile-menu .header-login-btn:hover {
-    background: none;
-}
-
 .header-sign-up-btn:hover {
     background: #008cd6;
 }
@@ -1693,8 +1688,8 @@ textarea {
         height: 100%;
         object-position: center;
         position: absolute;
-        left:0;
-        top:0;
+        left: 0;
+        top: 0;
     }
 
 .avatar-email {
@@ -1838,8 +1833,15 @@ textarea {
     color: #fff;
 }
 
-
 /* dashboard desktop menu css end*/
+
+
+/* user profile start */
+.group-user-profile-form .group-name-short-name-field-input-label {
+    margin-bottom: 2rem;
+}
+/* user profile end */
+
 /* group create desktop css start */
 .group-create-section .individual-group-select-section {
     text-align: left;
@@ -1869,7 +1871,8 @@ textarea {
 }
 
 .group-name-short-name-field-input-label input,
-.group-name-short-name-field-input-label .input-mask {
+.group-name-short-name-field-input-label .input-mask,
+.group-name-short-name-field-input-label .input-mask-read-only {
     width: 100%;
     padding: 15px 25px;
     border-radius: 9px;
@@ -1884,22 +1887,20 @@ textarea {
         box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
     }
 
-    .group-name-short-name-field-input-label input:focus,
-    .group-name-short-name-field-input-label .input-mask:focus {
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
-    }
-
-    .group-name-short-name-field-input-label input:focus,
-    .group-name-short-name-field-input-label .input-mask:focus {
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
-    }
-
-.group-name-short-name-field-input-label .input-mask {
+.group-name-short-name-field-input-label .input-mask,
+.group-name-short-name-field-input-label .input-mask-read-only {
     background-color: rgba(255,255,255,0.5);
     line-height: 25px;
     border: solid 1px #cdd3fc;
     border-radius: 0;
 }
+
+    .group-name-short-name-field-input-label .input-mask-read-only,
+    .group-name-short-name-field-input-label .input-mask-read-only:focus {
+        border-radius: 0;
+        line-height: 25px;
+        box-shadow: none;
+    }
 
     .group-name-short-name-field-input-label input::placeholder,
     .group-name-short-name-field-input-label .input-mask::placeholder {
@@ -1907,15 +1908,63 @@ textarea {
         font-size: 16px;
     }
 
-
 .group-name-short-name-field-input-label .text-danger,
 .group-name-short-name-field-input-label .text-warning,
 .group-name-short-name-field-input-label .text-info {
-    position: absolute;
-    text-align: right;
-    bottom: 19px;
-    right: 15px;
+    margin-top: 5px;
+    display: block;
 }
+
+.input-with-btn-r {
+    position: relative;
+}
+
+    .input-with-btn-r .checkbox-container {
+        position: absolute;
+        right: 0;
+        top: 0;
+        margin: 0;
+        height: 100%;
+    }
+
+    .input-with-btn-r > input {
+        padding-right: 50px !important;
+    }
+
+    .input-with-btn-r .checkbox-container label {
+        font-size: 24px;
+        cursor: pointer;
+        padding-right: 10px;
+        color: #8fa2b3;
+    }
+
+        .input-with-btn-r .checkbox-container label .fa-eye {
+            padding-right: 1px;
+        }
+
+        .input-with-btn-r .checkbox-container label .fa-eye {
+            display: none;
+        }
+
+        .input-with-btn-r .checkbox-container label:hover {
+            color: #008cd6;
+        }
+
+    .input-with-btn-r .checkbox-container > input {
+        visibility: hidden;
+    }
+
+        .input-with-btn-r .checkbox-container > input:checked + label {
+            color: #008cd6;
+        }
+
+            .input-with-btn-r .checkbox-container > input:checked + label .fa-eye {
+                display: inline-block;
+            }
+
+            .input-with-btn-r .checkbox-container > input:checked + label .fa-eye-slash {
+                display: none;
+            }
 
 .group-name-short-name-pricing-field-section {
     margin-top: 30px;
@@ -2051,11 +2100,11 @@ textarea {
         background: #cc3d3d;
     }
 
-.back-btn {
+.back-btn, .edit-btn {
     background: #008cd6;
 }
 
-    .back-btn:hover {
+    .back-btn:hover, .edit-btn:hover {
         background: #2c5f80;
     }
 
@@ -2240,7 +2289,7 @@ textarea {
 
 /* custom checkbox css end */
 .login-card {
-    padding: 50px 100px;
+    padding: 30px 50px;
     background: #fff;
     border-radius: 5px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
@@ -2256,16 +2305,20 @@ textarea {
 .login-form-input input {
     width: 100%;
     background: #F1F2F9;
-    padding: 25px 25px;
+    padding: 15px 20px;
     font-size: 16px;
     color: #000;
     border-radius: 9px;
 }
 
-    .login-form-input input::placeholder {
-        font-size: 16px;
-        color: #8086AD;
-    }
+.login-form-input br {
+    display: block;
+}
+
+.login-form-input input::placeholder {
+    font-size: 16px;
+    color: #8086AD;
+}
 
 .login-form-input {
     margin-bottom: 15px;
@@ -2641,6 +2694,14 @@ textarea {
     font-size: 25px;
 }
 
+@media (min-width: 768px) {
+    .official-tournament-dashboard-icon-number-section {
+        display: flex;
+        flex-direction: column;
+        min-height: 190px;
+    }
+}
+
 .official-tournament-dashboard-group-card-rocket-icon i {
     color: #00BAF2;
     font-size: 24px;
@@ -2682,12 +2743,20 @@ textarea {
         color: #3A4178;
     }
 
-.official-tournament-card-team-name-icon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 35px;
+@media (min-width: 768px) {
+    .official-tournament-card-team-name-icon {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 }
+
+@media (max-width: 767.98px) {
+    .official-tournament-card-team-name-icon {
+        margin-top: 35px;
+    }
+}
+
 
 .official-tournament-card-team-name-text h5 {
     font-size: 16px;
@@ -2700,6 +2769,14 @@ textarea {
     color: #008CD6;
 }
 
+
+@media (min-width: 1200px) {
+    .official-tournament-dashboard-group-card {
+        display: flex;
+        height: 100%;
+    }
+}
+
 .official-tournament-dashboard-group-card a {
     width: 100%;
     background: #fff;
@@ -2707,23 +2784,45 @@ textarea {
     display: inline-block;
     border-radius: 6px;
     border: 2px solid transparent;
+    height: 100%;
 }
+
 
     .official-tournament-dashboard-group-card a:hover {
         border: 2px solid #00BAF2;
         box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px;
     }
 
-.create-new-group a {
-    width: 100%;
-    background: #008AA8;
-    display: inline-block;
+.create-new-group {
+    height: 100%;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 254px;
-    border-radius: 6px;
 }
+
+
+    .create-new-group a {
+        width: 100%;
+        background: #008AA8;
+        display: inline-block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 254px;
+        height: 100%;
+        border-radius: 6px;
+    }
+
+@media (max-width: 767.98px) {
+    .create-new-group a {
+        min-height: 170px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .create-new-group a {
+        min-height: 120px;
+    }
+}
+
 
 .create-new-group-plus-icon {
     text-align: center;
@@ -2776,15 +2875,24 @@ textarea {
 
 .search-icon {
     position: absolute;
-    right: 20px;
-    top: 13px;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 50px;
 }
 
     .search-icon button {
         color: #6B6B6B;
         font-size: 19px;
         background: none;
+        width: 100%;
+        height: 100%;
     }
+
+        .search-icon button:hover {
+            color: #008CD6;
+        }
+
 
 .official-tournament-dashboard-inner-title-section p {
     color: #3A4178;
@@ -2802,24 +2910,32 @@ textarea {
     border: 1px solid transparent;
 }
 
-.official-tournament-card-bottom-btn {
-    margin-top: 25px;
+@media (min-width: 768px) {
+    .official-tournament-dashboard-group-card-section-two .official-tournament-dashboard-icon-number-section {
+        min-height: 215px;
+    }
 }
 
-    .official-tournament-card-bottom-btn a {
-        display: inline-block;
-        width: 100%;
-        padding: 15px 25px;
-        text-align: center;
-        border-radius: 9px;
-        font-size: 20px;
-        font-weight: 600;
+@media (max-width: 767.98px) {
+    .official-tournament-card-bottom-btn {
+        margin-top: 25px;
     }
+}
 
-        .official-tournament-card-bottom-btn a:hover {
-            background: #181E47;
-            color: #fff;
-        }
+.official-tournament-card-bottom-btn a {
+    display: inline-block;
+    width: 100%;
+    padding: 15px 25px;
+    text-align: center;
+    border-radius: 9px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+    .official-tournament-card-bottom-btn a:hover {
+        background: #181E47;
+        color: #fff;
+    }
 
 .view-entries-btn {
     background: #A6EAFE;
@@ -4426,6 +4542,12 @@ h5.group-subtitle {
 /* table responsive end */
 
 /* global and helpers start */
+.element-highlighted {
+    border: 2px solid #00BAF2 !important;
+    background: #f2fcff !important;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;
+}
+
 .panel-motb, .panel-motb-highlighted {
     position: relative;
     padding: 40px 35px;

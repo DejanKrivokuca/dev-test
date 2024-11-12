@@ -891,6 +891,10 @@
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectAllCountByPredict.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

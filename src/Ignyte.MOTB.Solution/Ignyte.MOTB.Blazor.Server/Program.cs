@@ -14,7 +14,8 @@ using Ignyte.MOTB.Blazor.Client.Services;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Ignyte.MOTB.Blazor.Server.Components;
-
+using Csla;
+using Ignyte.MOTB.RazorComponents.Services;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -82,6 +83,7 @@ builder.Services.AddCsla(o => o
 // configure DAL
 // for DLG
 builder.Services.AddDLGDal();
+builder.Services.AddSingleton<ToastService>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -117,6 +119,12 @@ builder.Services.Configure<PasswordHasherOptions>(options =>
 {
     options.IterationCount = 250_000;
 });
+
+// Logging
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.SetMinimumLevel(LogLevel.Debug);
+Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "true";
 
 var app = builder.Build();
 

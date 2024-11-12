@@ -91,7 +91,7 @@ else
                 <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
                     <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.IsPublic)" Title="IsPublic" class="align-middle text-start">
+                    <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start">
                     </PropertyColumn>
                     <TemplateColumn Context="group" class="text-center multi-button-rounded">
                         <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/editgroup/{group.Key}"))">Edit</div>

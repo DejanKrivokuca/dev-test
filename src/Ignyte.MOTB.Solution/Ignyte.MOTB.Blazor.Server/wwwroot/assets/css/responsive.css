@@ -115,7 +115,7 @@
     }
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 1199.98px) {
 
     /* dashboard mobile version css start */
 
@@ -1686,6 +1686,7 @@
         height: auto;
         border-radius: 6px;
         padding: 15px 0px;
+        margin-bottom: 22px;
     }
 
     .create-new-group-plus-icon {
@@ -1747,7 +1748,7 @@
         position: relative;
     }
 
-    .search-icon {
+/*    .search-icon {
         position: absolute;
         right: 20px;
         top: 13px;
@@ -1757,7 +1758,7 @@
             color: #6B6B6B;
             font-size: 19px;
             background: none;
-        }
+        }*/
 
     .official-tournament-dashboard-inner-title-section p {
         color: #3A4178;
@@ -1778,7 +1779,7 @@
     }
 
     .official-tournament-card-bottom-btn {
-        margin-top: 8px;
+        /*margin-top: 8px;*/
     }
 
         .official-tournament-card-bottom-btn a {
@@ -2630,7 +2631,7 @@
     }
 
     .official-tournament-dashboard-icon-number {
-        margin: 0px 5px;
+        /*margin: 0px 5px;*/
     }
 
     .official-tournament-dashboard-number h5 {
@@ -3687,7 +3688,7 @@
     }
 }
 
-@media (max-width: 360.98px) {
+@media (max-width: 360px) {
     .interior-section {
         min-height: 454px;
     }

@@ -1,0 +1,49 @@
+﻿@if (Property.CanRead)
+{
+    if (UsePlaceholder)
+    {
+        ﻿<div>
+            <input @bind-value="TextValue" @bind-value:event="oninput" disabled="@(!Property.CanWrite)" placeholder=@(Property.FriendlyName) />
+
+        </div>
+        <div>
+            <br />
+            <span class="text-danger">@Property.ErrorText</span>
+            <span class="text-warning">@Property.WarningText</span>
+            <span class="text-info">@Property.InformationText</span>
+        </div>
+    }
+    else
+    {
+        <tr>
+            <td>@(Property.FriendlyName)</td>
+            <td>
+                ﻿<div>
+                    <input @bind-value="TextValue" @bind-value:event="oninput" disabled="@(!Property.CanWrite)" />
+
+                </div>
+                <div>
+                    <br />
+                    <span class="text-danger">@Property.ErrorText</span>
+                    <span class="text-warning">@Property.WarningText</span>
+                    <span class="text-info">@Property.InformationText</span>
+                </div>
+            </td>
+        </tr>
+    }
+}
+
+@code {
+#nullable disable
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public bool UsePlaceholder { get; set; }
+
+    private string TextValue
+    {
+        get => (string)Property.Value;
+        set => Property.Value = value;
+    }
+}

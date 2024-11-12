@@ -1,0 +1,130 @@
+﻿@if (Property.CanRead)
+{
+    if (UsePlaceholder)
+    {
+        <div>
+            <div class="input-container input-with-btn-r">
+                @* <div class="input-with-icon"> *@
+                @if (IsPassword)
+                {
+                    <div class="password-show-hide-eye-icon">
+                        <span @onclick="TogglePasswordVisibilityIcon" class="fa fa-fw @(IsMasked ? "fa-eye-slash" : "fa-eye") field-icon toggle-password"></span>
+                    </div>
+                }
+                <input type="@InputType"
+                       @bind-value="TextValue"
+                       @bind-value:event="oninput"
+                       disabled="@(!Property.CanWrite)"
+                       placeholder="@Property.FriendlyName"
+                       aria-label="@Property.FriendlyName"/>
+
+@*                 @if (IsPassword)
+                {
+                    <div class="checkbox-container">
+                        <input type="checkbox"
+                               id="@($"{Property.FriendlyName}_toggle")"
+                               checked="@(!IsMasked)"
+                               @onchange="TogglePasswordVisibility"
+                               aria-describedby="@($"{Property.FriendlyName}_toggle_label")" />
+                        <label for="@($"{Property.FriendlyName}_toggle")" id="@($"{Property.FriendlyName}_toggle_label")">
+                            <i class="fa-regular fa-eye"></i>
+                            <i class="fa-regular fa-eye-slash"></i>
+                        </label>
+                    </div>
+                } *@
+            </div>
+
+            <div>
+                <br />
+                <span class="text-danger">@Property.ErrorText</span>
+                <span class="text-warning">@Property.WarningText</span>
+                <span class="text-info">@Property.InformationText</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <tr>
+            <td>@Property.FriendlyName</td>
+            <td>
+                <div class="input-container input-with-btn-r">
+                    @if (IsPassword)
+                    {
+                        <div class="password-show-hide-eye-icon">
+                            <span @onclick="TogglePasswordVisibilityIcon" class="fa fa-fw @(IsMasked ? "fa-eye-slash" : "fa-eye") field-icon toggle-password"></span>
+                        </div>
+                    }
+                    <input type="@InputType"
+                           @bind-value="TextValue"
+                           @bind-value:event="oninput"
+                           disabled="@(!Property.CanWrite)"
+                           aria-label="@Property.FriendlyName"/>
+
+@*                     @if (IsPassword)
+                    {
+                        <div class="checkbox-container">
+                            <input type="checkbox"
+                                   id="@($"{Property.FriendlyName}_toggle")"
+                                   checked="@(!IsMasked)"
+                                   @onchange="TogglePasswordVisibility"
+                                   aria-describedby="@($"{Property.FriendlyName}_toggle_label")" />
+                            <label for="@($"{Property.FriendlyName}_toggle")" id="@($"{Property.FriendlyName}_toggle_label")">
+                                <i class="fa-regular fa-eye"></i>
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </label>
+                        </div>
+                    } *@
+                </div>
+
+                <div>
+                    <span class="text-danger">@Property.ErrorText</span>
+                    <span class="text-warning">@Property.WarningText</span>
+                    <span class="text-info">@Property.InformationText</span>
+                </div>
+            </td>
+        </tr>
+    }
+}
+
+@code {
+#nullable disable
+    [Parameter]
+    public IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public bool UsePlaceholder { get; set; }
+
+    [Parameter]
+    public bool IsPassword { get; set; } = false;
+
+    [Parameter]
+    public string CssClass { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<bool> OnToggleVisibility { get; set; }
+
+    private string TextValue
+    {
+        get => Property.Value as string;
+        set => Property.Value = value;
+    }
+
+    private bool IsMasked { get; set; } = true;
+
+    private string InputType => IsPassword && IsMasked ? "password" : "text";
+
+    private void TogglePasswordVisibilityIcon()
+    {
+        IsMasked = !IsMasked;
+    }
+
+    private async Task TogglePasswordVisibility(ChangeEventArgs e)
+    {
+        // The checkbox is checked when password is shown (IsMasked = false)
+        IsMasked = !(bool)e.Value;
+        if (OnToggleVisibility.HasDelegate)
+        {
+            await OnToggleVisibility.InvokeAsync(IsMasked);
+        }
+    }
+}

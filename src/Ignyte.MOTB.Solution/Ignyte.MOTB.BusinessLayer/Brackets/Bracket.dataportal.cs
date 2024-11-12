@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Csla;
+using Csla.Rules;
 using Ignyte.MOTB.DataAccess.Brackets;
 
 namespace Ignyte.MOTB.BusinessLayer.Brackets

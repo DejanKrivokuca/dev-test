@@ -1,0 +1,127 @@
+﻿using Csla;
+using Ignyte.MOTB.DataAccess.Users;
+
+namespace Ignyte.MOTB.BusinessLayer.Users
+{
+    partial class User
+    {
+        [Fetch]
+        private async Task FetchAsync(string? username, [Inject] IUserDal dal)
+        {
+            UserDTO user = await dal.FetchAsync(username);
+
+            if (user != null)
+            {
+                using (BypassPropertyChecks)
+                {
+                    // Identity
+                    Id = user.Id;
+                    Username = user.Username;
+                    Email = user.Email;
+                    EmailConfirmed = user.EmailConfirmed;
+                    PhoneNumber = user.PhoneNumber;
+                    PhoneNumberConfirmed = user.PhoneNumberConfirmed;
+                    TwoFactorEnabled = user.TwoFactorEnabled;
+
+                    // General data
+                    TStateProvinceKey = user.TStateProvinceKey;
+                    TCountryKey = user.TCountryKey;
+                    FirstName = user.FirstName;
+                    LastName = user.LastName;
+                    StreetAddress1 = user.StreetAddress1;
+                    StreetAddress2 = user.StreetAddress2;
+                    City = user.City;
+                    ZipPostalCode = user.ZipPostalCode;
+                    DateLastAccessed = user.DateLastAccessed;
+                    DateJoined = user.DateJoined;
+                }
+
+                BusinessRules.CheckRules();
+            }
+            else
+            {
+                throw new Exception("User not found");
+            }
+        }
+
+        [Fetch]
+        private void Fetch(Guid? id, [Inject] IUserDal dal)
+        {
+            UserDTO user = dal.Fetch(id);
+
+            if (user != null)
+            {
+                using (BypassPropertyChecks)
+                {
+                    // Identity
+                    Id = user.Id;
+                    Username = user.Username;
+                    Email = user.Email;
+                    EmailConfirmed = user.EmailConfirmed;
+                    PhoneNumber = user.PhoneNumber;
+                    PhoneNumberConfirmed = user.PhoneNumberConfirmed;
+                    TwoFactorEnabled = user.TwoFactorEnabled;
+
+                    // General data
+                    TStateProvinceKey = user.TStateProvinceKey;
+                    TCountryKey = user.TCountryKey;
+                    FirstName = user.FirstName;
+                    LastName = user.LastName;
+                    StreetAddress1 = user.StreetAddress1;
+                    StreetAddress2 = user.StreetAddress2;
+                    City = user.City;
+                    ZipPostalCode = user.ZipPostalCode;
+                    DateLastAccessed = user.DateLastAccessed;
+                    DateJoined = user.DateJoined;
+                }
+
+                BusinessRules.CheckRules();
+            }
+            else
+            {
+                throw new Exception("User not found");
+            }
+        }
+
+
+        [FetchChild]
+        private void FetchChild(UserDTO data)
+        {
+            Id = data.Id;
+            Username = data.Username;
+            Email = data.Email;
+        }
+
+        [Csla.Update]
+        private void Update([Inject] IUserDal dal)
+        {
+            using (BypassPropertyChecks)
+            {
+                UserDTO user = new UserDTO
+                {
+                    // Identity
+                    Id = this.Id,
+                    Username = this.Username,
+                    Email = this.Email,
+                    EmailConfirmed = this.EmailConfirmed,
+                    PhoneNumber = this.PhoneNumber,
+                    PhoneNumberConfirmed = this.PhoneNumberConfirmed,
+                    TwoFactorEnabled = this.TwoFactorEnabled,
+
+                    // General data
+                    TStateProvinceKey = this.TStateProvinceKey,
+                    TCountryKey = this.TCountryKey,
+                    FirstName = this.FirstName,
+                    LastName = this.LastName,
+                    StreetAddress1 = this.StreetAddress1,
+                    StreetAddress2 = this.StreetAddress2,
+                    City = this.City,
+                    ZipPostalCode = this.ZipPostalCode,
+                    DateLastAccessed = this.DateLastAccessed,
+                    DateJoined = this.DateJoined
+                };
+                dal.UpdateAsync(user);
+            }
+        }
+    }
+}

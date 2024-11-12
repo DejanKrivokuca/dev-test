@@ -1,0 +1,111 @@
+﻿@page "/detailsuser/{username}"
+
+@rendermode InteractiveServer
+@using Ignyte.MOTB.BusinessLayer.Users
+
+@inject IDataPortal<User> userPortal
+@inject ViewModel<User> vm
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading User...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <div class="individual-group-section-title">
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Details of User</h4>
+                        <p>This component demonstrates editing a BusinessBase-derived object.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col-md-12">
+                    <table class="table table-bordered individual-group-table mt-5 bg-white">
+                        <tbody>
+                        <tr>
+                            <td>Id</td>
+                            <td>@vm.Model.Id</td>
+                        </tr>
+                        <tr>
+                            <td>Username</td>
+                            <td>@vm.Model.Username</td>
+                        </tr>
+                        <tr>
+                            <td>Email</td>
+                            <td>@vm.Model.Email</td>
+                        </tr>
+                        <tr>
+                            <td>Email confirmed</td>
+                            <td>@vm.Model.EmailConfirmed</td>
+                        </tr>
+                        <tr>
+                            <td>Phone number</td>
+                            <td>@vm.Model.PhoneNumber</td>
+                        </tr>
+                        <tr>
+                            <td>Phone number confirmed</td>
+                            <td>@vm.Model.PhoneNumberConfirmed</td>
+                        </tr>
+                        <tr>
+                            <td>Two factor authentication</td>
+                            <td>@vm.Model.TwoFactorEnabled</td>
+                        </tr>
+                        <tr>
+                            <td>State province</td>
+                            <td>@vm.Model.TStateProvinceKey</td>
+                        </tr>
+                        <tr>
+                            <td>Country</td>
+                            <td>@vm.Model.TCountryKey</td>
+                        </tr>
+                        <tr>
+                            <td>Ferst name</td>
+                            <td>@vm.Model.FirstName</td>
+                        </tr>
+                        <tr>
+                            <td>Last name</td>
+                            <td>@vm.Model.LastName</td>
+                        </tr>
+                        <tr>
+                            <td>Street address</td>
+                            <td>@vm.Model.StreetAddress1</td>
+                        </tr>
+                        <tr>
+                            <td>Street address 2</td>
+                            <td>@vm.Model.StreetAddress2</td>
+                        </tr>
+                        <tr>
+                            <td>City</td>
+                            <td>@vm.Model.City</td>
+                        </tr>
+                        <tr>
+                            <td>Zip code</td>
+                            <td>@vm.Model.ZipPostalCode</td>
+                        </tr>
+                        <tr>
+                            <td>Last accssesd</td>
+                            <td>@vm.Model.DateLastAccessed</td>
+                        </tr>
+                        <tr>
+                            <td>Joined date</td>
+                            <td>@vm.Model.DateJoined</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12">
+                    <div class="group-create-cancel-create-btn">
+                        <a class="back-btn" href="/users">Back to Users list</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
