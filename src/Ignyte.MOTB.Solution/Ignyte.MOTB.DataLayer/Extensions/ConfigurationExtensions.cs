@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.BracketSizes;
+using Ignyte.MOTB.DataAccess.Countries;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Messages;
 using Ignyte.MOTB.DataAccess.Settings;
@@ -36,6 +37,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
       services.AddTransient<IBracketSizeDal, BracketSizeDLGDal>();
       services.AddTransient<IMessageDal, MessageDLGDal>();
       services.AddTransient<IUserDal, UserDLGDal>();
+      services.AddTransient<ICountryDal, CountryDLGDal>();
     }
   }
 }

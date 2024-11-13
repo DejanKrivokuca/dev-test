@@ -1,0 +1,54 @@
+﻿@page "/administrator/detailscountry/{Key:guid}"
+@using Ignyte.MOTB.BusinessLayer.Countries
+
+@inject IDataPortal<Country> countryPortal
+@inject ViewModel<Country> vm
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Country ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Details of Country</FadeInUpTitle>
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="col-md-12">
+                        <table class="table table-bordered individual-group-table mt-5 bg-white">
+                            <tbody>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName</td>
+                                <td>@vm.Model.Name</td>
+                            </tr>
+                            <tr>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.Code).FriendlyName</td>
+                                <td>@vm.Model.Code</td>
+                            </tr>
+                            <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.PhoneCode).FriendlyName</td>
+                                <td>@vm.Model.PhoneCode</td>
+                            </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn" href="/administrator/countries">Back to Countries</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}
