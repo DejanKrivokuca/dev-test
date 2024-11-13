@@ -5,7 +5,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
     public partial class DetailsUser : ComponentBase
     {
         [Parameter]
-        public string? username { get; set; }
+        public Guid? Key { get; set; }
 
         /*
         [CascadingParameter]
@@ -20,7 +20,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 
-            await vm.RefreshAsync(() => userPortal.FetchAsync(username));
+            await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
         }
     }
 }

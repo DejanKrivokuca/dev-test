@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class DetailsGroup : ComponentBase
     {

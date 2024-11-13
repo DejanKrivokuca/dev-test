@@ -1,11 +1,11 @@
-﻿@page "/editgroup"
-@page "/editgroup/{Key:guid}"
+﻿@page "/administrator/editgroup"
+@page "/administrator/editgroup/{Key:guid}"
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 
 @attribute [StreamRendering]
-@rendermode  InteractiveAuto
-@* @rendermode InteractiveServer *@
+@* @rendermode  InteractiveAuto *@
+@rendermode InteractiveServer
 
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupList> groupListPortal
@@ -144,7 +144,7 @@ else
 
                                 <div class="col-md-12">
                                     <div class="group-create-cancel-create-btn">
-                                        <a class="back-btn" href="/groups">Back to Groups</a>
+                                        <a class="back-btn" href="/administrator/groups">Back to Groups</a>
                                         <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteGroup(Key))">Delete</a>
                                         <button class="create-btn" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
                                     </div>

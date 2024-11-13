@@ -4,7 +4,7 @@ using Ignyte.MOTB.DataAccess.Groups.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class ListGroup : ComponentBase
     {

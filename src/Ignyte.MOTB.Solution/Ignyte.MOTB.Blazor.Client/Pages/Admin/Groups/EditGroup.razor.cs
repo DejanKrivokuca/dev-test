@@ -3,7 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class EditGroup : ComponentBase
     {
@@ -56,7 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/groups");
+            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/groups");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroups = (await groupListPortal.FetchAsync()).ToList();
 

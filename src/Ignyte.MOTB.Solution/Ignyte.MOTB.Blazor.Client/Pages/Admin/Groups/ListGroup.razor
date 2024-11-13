@@ -1,11 +1,11 @@
-﻿@page "/groups"
+﻿@page "/administrator/groups"
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 
 @attribute [StreamRendering]
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@rendermode InteractiveAuto
-@* @rendermode InteractiveServer *@
+@* @rendermode InteractiveAuto *@
+@rendermode InteractiveServer
 
 @inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupList> vm
@@ -82,7 +82,7 @@ else
                 </div>
             </div>
             <div class="col-md view-bracket-button-section">
-                <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/editgroup"))">Add group</button>
+                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup"))">Add group</button>
             </div>
         </div>
 
@@ -94,8 +94,8 @@ else
                     <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start">
                     </PropertyColumn>
                     <TemplateColumn Context="group" class="text-center multi-button-rounded">
-                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/editgroup/{group.Key}"))">Edit</div>
-                        <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/detailsgroup/{group.Key}"))">Details</div>
+                            <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
+                            <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
                         <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
                     </TemplateColumn>
                 </QuickGrid>

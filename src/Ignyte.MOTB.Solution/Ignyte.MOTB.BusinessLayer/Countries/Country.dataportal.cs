@@ -1,4 +1,5 @@
 ﻿using Csla;
+using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.DataAccess.Countries;
 
@@ -10,10 +11,16 @@ public partial class Country
     protected override void AddBusinessRules()
     {
         base.AddBusinessRules();
-        //BusinessRules.AddRule(new InfoText(NameProperty, "Country name (required)"));
-        //BusinessRules.AddRule(new CheckCase(NameProperty));
-        //BusinessRules.AddRule(new NoZAllowed(NameProperty));
-        BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
+
+        BusinessRules.AddRule(new Required(NameProperty) { MessageText = $"{NameProperty.FriendlyName} required" });
+        BusinessRules.AddRule(new MaxLength(NameProperty, 100) { Priority = 1, MessageText = "{0} cannot be longer than {1} chars" });
+
+        BusinessRules.AddRule(new Required(CodeProperty) { MessageText = $"{CodeProperty.FriendlyName} required" });
+        BusinessRules.AddRule(new MaxLength(CodeProperty, 3) { Priority = 1, MessageText = "{0} cannot be longer than {1} chars" });
+
+        BusinessRules.AddRule(new Required(PhoneCodeProperty) { MessageText = $"{PhoneCodeProperty.FriendlyName} required" });
+        BusinessRules.AddRule(new MaxLength(PhoneCodeProperty, 3) { Priority = 1, MessageText = "{0} cannot be longer than {1} chars" });
+
     }
 
     [FetchChild]
