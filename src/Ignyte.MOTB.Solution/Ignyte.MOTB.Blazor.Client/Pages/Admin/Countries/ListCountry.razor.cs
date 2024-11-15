@@ -6,6 +6,9 @@ using Ignyte.MOTB.DataAccess.Countries.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
+using Telerik.Blazor;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {
@@ -34,6 +37,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         private string PhoneCode => string.IsNullOrEmpty(_phoneCodeFilter) ? "PhoneCode" : "PhoneCode (F)";
 
         GridItemsProvider<Country>? _countryListProvider;
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success{ get; set; }
 
         public ListCountry()
         {
@@ -168,6 +175,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
                 var mainCriteria = new CountryListQueryPageObjectCriteria(new CountryListQueryPageObject());
                 await vm.RefreshAsync(() => countryListPortal.FetchAsync(mainCriteria));
 
+                if (success == "true")
+                {
+                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "country"));
+                }
+
                 _countryListProvider = async req =>
                 {
                     try
@@ -250,5 +262,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         /// <returns></returns>
         private string? AriaCurrentValue(int pageIndex)
             => _pagination.CurrentPageIndex == pageIndex ? "page" : null;
+
     }
+
 }

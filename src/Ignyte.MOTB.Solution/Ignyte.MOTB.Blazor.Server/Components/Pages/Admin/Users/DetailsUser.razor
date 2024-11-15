@@ -3,8 +3,8 @@
 @rendermode InteractiveServer
 @using Ignyte.MOTB.BusinessLayer.Users
 
-@inject IDataPortal<User> userPortal
-@inject ViewModel<User> vm
+@inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
+@inject ViewModel<Ignyte.MOTB.BusinessLayer.Users.User> vm
 
 @if (vm.Model == null)
 {

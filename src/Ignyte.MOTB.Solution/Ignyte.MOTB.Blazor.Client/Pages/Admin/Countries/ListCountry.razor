@@ -1,5 +1,7 @@
 ﻿@page "/administrator/countries"
 @using Ignyte.MOTB.BusinessLayer.Countries
+@using Telerik.Blazor.Components
+@using Telerik.Blazor
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
@@ -15,6 +17,10 @@
 
 
 <PageTitle>Countries</PageTitle>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 @if (vm.Exception is not null)
@@ -52,7 +58,7 @@ else
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="container-fluid mt-3">
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
@@ -73,9 +79,9 @@ else
                     <div class="individual-group-table-total-section">
                         @* <QuickGrid Items="@vm.Model.AsQueryable()" class="table table-striped" Pagination="@_pagination">  *@
                         <QuickGrid ItemsProvider="@_countryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_countryListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.Code)" Title="@Code" class="align-middle text-start code-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.PhoneCode)" Title="@PhoneCode" class="align-middle text-start phonecode-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Code)" Title="@Code" class="align-middle text-start code-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.PhoneCode)" Title="@PhoneCode" class="align-middle text-start phonecode-width" Sortable="true" />
 
                             <TemplateColumn Context="country" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editcountry/{country.Key}"))">Edit</div>
@@ -83,7 +89,7 @@ else
                                 <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteCountry(country.Key))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>
-                        <Paginator State="@_pagination"/>
+                        <Paginator State="@_pagination" />
                     </div>
                 </div>
             </div>

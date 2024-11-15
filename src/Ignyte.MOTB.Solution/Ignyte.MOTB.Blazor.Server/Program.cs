@@ -126,6 +126,9 @@ builder.Logging.AddConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "true";
 
+// Register the Telerik services.
+builder.Services.AddTelerikBlazor();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

@@ -1,6 +1,9 @@
 ﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
+using Telerik.Blazor;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {
@@ -10,8 +13,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         public Guid? Key { get; set; }
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
+        public TelerikNotification? NotificationReference { get; set; }
 
-        
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
@@ -57,7 +60,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/countries");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
@@ -71,5 +73,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
                 _currentOperation = "Edit";
             }
         }
+
+        public async void clickSave()
+        {
+            try
+            {
+                await vm.SaveAsync();
+                NavigationManagerInstance.NavigateTo("/administrator/countries?success=true");
+            }
+            catch
+            {
+                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, "country"));
+            }
+        }
+
     }
 }
