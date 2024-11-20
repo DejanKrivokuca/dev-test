@@ -103,6 +103,64 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="userIdFilter"></param>
+        /// <returns></returns>
+        public List<GroupDTO> FetchByUserId(Guid userIdFilter)
+        {
+            var dbGroupsToUser = TGroupToUser.SelectAll();
+            var dbGroupToTournament = TGroupToTournament.SelectAll();
+            var dbTournaments = TTournament.SelectAll();
+
+            // Calculate member counts per group
+            var groupMemberCounts = dbGroupsToUser
+                .GroupBy(gu => gu.TGroupKey)
+                .Select(group => new
+                {
+                    TGroupKey = group.Key,
+                    NumberOfMembers = group.Select(gu => gu.TIdentityUserId).Distinct().Count()
+                })
+                .ToDictionary(x => x.TGroupKey, x => x.NumberOfMembers);
+
+            // Calculate tournament counts and tournament name if only one tournament
+            var groupTournamentData = dbGroupToTournament
+                .GroupBy(gt => gt.TGroupKey)
+                .Select(group => new
+                {
+                    TGroupKey = group.Key,
+                    NumberOfTournaments = group.Select(gt => gt.TTournamentKey).Distinct().Count(),
+                    TournamentName = group.Select(gt => gt.TTournamentKey).Distinct().Count() == 1
+                        ? dbTournaments.FirstOrDefault(t => t.Key == group.Select(gt => gt.TTournamentKey).FirstOrDefault())?.Name
+                        : null
+                })
+                .ToDictionary(x => x.TGroupKey, x => new
+                {
+                    x.NumberOfTournaments,
+                    x.TournamentName
+                });
+
+            var dbGroups = from gu in dbGroupsToUser
+                           join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
+                           where gu.TIdentityUserId == userIdFilter
+                           select new GroupDTO
+                           {
+                               Key = g.Key,
+                               MessageBoardKey = g.TMessageBoardKey,
+                               Name = g.Name,
+                               IsPublic = g.IsPublic,
+                               ShortName = g.ShortName,
+                               NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
+                               NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
+                               TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
+                                   ? groupTournamentData[(Guid)g.Key].TournamentName
+                                   : null
+                           };
+
+            return dbGroups.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="GroupListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>

@@ -9,5 +9,8 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public string Name { get; set; } = "";
         public bool? IsPublic { get; set; }
         public string ShortName { get; set; } = "";
+        public int NumberOfMembers { get; set; }
+        public int NumberOfTournaments { get; set; }
+        public string TournamentName { get; set; } = "";
     }
 }

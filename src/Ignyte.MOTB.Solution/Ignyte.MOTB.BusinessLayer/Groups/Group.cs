@@ -54,6 +54,30 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             get => GetProperty(ShortNameProperty);
             set => SetProperty(ShortNameProperty, value);
-        } 
+        }
+
+        public static readonly PropertyInfo<int> NumberOfMembersProperty = RegisterProperty<int>(c => c.NumberOfMembers);
+
+        public int NumberOfMembers
+        {
+            get => GetProperty(NumberOfMembersProperty);
+            set => SetProperty(NumberOfMembersProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NumberOfTournamentsProperty = RegisterProperty<int>(c => c.NumberOfTournaments);
+
+        public int NumberOfTournaments
+        {
+            get => GetProperty(NumberOfTournamentsProperty);
+            set => SetProperty(NumberOfTournamentsProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> TournamentNameProperty = RegisterProperty<string>(c => c.TournamentName);
+
+        public string TournamentName
+        {
+            get => GetProperty(TournamentNameProperty);
+            set => SetProperty(TournamentNameProperty, value);
+        }
     }
 }

@@ -11,6 +11,8 @@ namespace Ignyte.MOTB.DataAccess.Groups
         Task<List<GroupDTO>> FetchAsync(string nameFilter);
         List<GroupDTO> Fetch(string nameFilter);
 
+        List<GroupDTO> FetchByUserId(Guid userIdFilter);
+
         Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject GroupListQueryPageObject);
         GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject GroupListQueryPageObject);
 

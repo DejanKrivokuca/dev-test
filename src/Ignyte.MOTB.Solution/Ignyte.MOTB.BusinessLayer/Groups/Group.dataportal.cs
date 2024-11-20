@@ -35,6 +35,9 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             Name = data.Name;
             IsPublic = data.IsPublic;
             ShortName = data.ShortName;
+            NumberOfMembers = data.NumberOfMembers;
+            NumberOfTournaments = data.NumberOfTournaments;
+            TournamentName = data.TournamentName;
         }
 
         [Fetch]
