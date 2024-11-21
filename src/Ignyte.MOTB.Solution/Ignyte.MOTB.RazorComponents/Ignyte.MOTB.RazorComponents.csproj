@@ -13,6 +13,13 @@
 
   <ItemGroup>
     <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.7" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="CSLA\MaskedInputWithPlaceholder.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
   </ItemGroup>
 
 </Project>

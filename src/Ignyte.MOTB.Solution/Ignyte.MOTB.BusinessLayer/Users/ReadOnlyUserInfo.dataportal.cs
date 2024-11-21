@@ -11,5 +11,7 @@ public partial class ReadOnlyUserInfo
         Id = user.Id;
         Username = user.Username;
         Email = user.Email;
+        FirstName = user.FirstName;
+        LastName = user.LastName;
     }
 }

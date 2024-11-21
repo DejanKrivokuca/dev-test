@@ -9,6 +9,7 @@ using Ignyte.MOTB.DataAccess.Sports;
 using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.UserRoles;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
@@ -38,6 +39,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
       services.AddTransient<IMessageDal, MessageDLGDal>();
       services.AddTransient<IUserDal, UserDLGDal>();
       services.AddTransient<ICountryDal, CountryDLGDal>();
+      services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
     }
   }
 }

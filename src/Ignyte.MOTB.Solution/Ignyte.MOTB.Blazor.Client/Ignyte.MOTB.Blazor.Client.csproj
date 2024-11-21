@@ -39,13 +39,9 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.7" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="System.Private.Uri" Version="4.3.2" />
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
     <PackageReference Include="Telerik.UI.for.Blazor.Trial" Version="7.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
-    <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -54,6 +50,11 @@
 
   <ItemGroup>
     <Folder Include="Pages\Customer\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,36 +1,11 @@
 ﻿@page "/signup"
+@inherits Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users.UserCreatorComponentBase
 
 @rendermode InteractiveServer
 
-@using Ignyte.MOTB.BusinessLayer.Users
-
-@inject IDataPortal<UserIdentityValidator> identityDataPortal
-@inject IDataPortal<UserPasswordValidator> passwordDataPortal
-@inject ViewModel<UserIdentityValidator> identityVm
-@inject ViewModel<UserPasswordValidator> passwordVm
-@inject UserManager<ApplicationUser> UserManager
-
 <PageTitle>Sign up</PageTitle>
 
-<p class="alert-danger">@identityVm.ViewModelErrorText</p>
-@if (identityVm.Exception is not null)
-{
-    <p class="alert-danger">@identityVm.Exception.ToString()</p>
-}
-
-@if (_errors.Count > 0)
-{
-    foreach (var error in _errors)
-    {
-        <p class="alert-danger">@error</p>
-    }
-}
-
-<StaticText UseMainWrapper="false">
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
-
-@if (!IsInteractive || identityVm.Model == null)
+@if (userIdentityValidator.Model == null || identityUserRole.Model == null)
 {
     <StaticText UseMainWrapper="false">
         <h4>
@@ -51,19 +26,19 @@ else
                                     <h5>Sign Up</h5>
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(identityVm.GetPropertyInfo(() => identityVm.Model.Username)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Username)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(identityVm.GetPropertyInfo(() => identityVm.Model.Email)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Email)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(identityVm.GetPropertyInfo(() => identityVm.Model.PhoneNumber)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.PhoneNumber)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <MaskedInput IsPassword="true" Property=@(passwordVm.GetPropertyInfo(() => passwordVm.Model.Password)) UsePlaceholder=true />
+                                    <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) UsePlaceholder=true />
                                 </div>
                                 <div class="d-grid gap-2 sign-up-btn">
-                                    <button class="btn btn-primary btn-lg" @onclick=SignUpUser disabled="@(!(identityVm.Model.IsSavable && passwordVm.Model.IsSavable))">Sign Up</button>
+                                    <button class="btn btn-primary btn-lg" @onclick="() => CreteNewUserAsync(CustomerRoleId)" disabled="@(!(userIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
                                 </div>
                                 <div class="sign-up-now-text-btn">
                                     <p>Already have an account? <a class="sign-up-text-button docs-creator" @onclick=GoToLogin>Login Now</a></p>

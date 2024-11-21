@@ -4,16 +4,26 @@
             <span class="input-group-text" id="@ComponentId">@FilterName</span>
         </div>
         <input type="search" 
-               placeholder="@FilterName..." 
-               class="form-control" 
-               aria-describedby="@ComponentId" 
-               @oninput="OnChanged" 
-               @oninput:preventDefault />
+        placeholder="@FilterNamePlaceholder..." 
+        class="form-control" 
+        aria-describedby="@ComponentId" 
+        @oninput="OnChanged" 
+        @oninput:preventDefault />
     </div>
 </div>
 
 @code {
     [Parameter] public EventCallback<ChangeEventArgs> OnChanged { get; set; }
     [Parameter] public string? FilterName { get; set; }
+    [Parameter] public string? FilterNamePlaceholder { get; set; }
     [Parameter] public string? ComponentId { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        // Postavljanje default vrednosti
+        if (string.IsNullOrEmpty(FilterNamePlaceholder) && !string.IsNullOrEmpty(FilterName))
+        {
+            FilterNamePlaceholder = FilterName;
+        }
+    }
 }

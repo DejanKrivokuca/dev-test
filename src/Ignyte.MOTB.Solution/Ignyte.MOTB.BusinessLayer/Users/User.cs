@@ -10,8 +10,8 @@ namespace Ignyte.MOTB.BusinessLayer.Users
 
         #region Identity
 
-        public static readonly PropertyInfo<Guid?> IdProperty = RegisterProperty<Guid?>(c => c.Id);
-        public Guid? Id
+        public static readonly PropertyInfo<Guid> IdProperty = RegisterProperty<Guid>(c => c.Id);
+        public Guid Id
         {
             get => GetProperty(IdProperty);
             set => SetProperty(IdProperty, value);
@@ -154,13 +154,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         [RunLocal]
         [Create]
         internal void Create()
-        {
-            base.Child_Create();
-        }
-
-        [RunLocal]
-        [Create]
-        internal void CreateAsync()
         {
             base.Child_Create();
         }

@@ -28,5 +28,21 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             get => GetProperty(EmailProperty);
             private set => LoadProperty(EmailProperty, value);
         }
+
+        public static readonly PropertyInfo<string> FistNameProperty = RegisterProperty<string>(c => c.FirstName, friendlyName: "First name");
+        [Required]
+        public string FirstName
+        {
+            get => GetProperty(FistNameProperty);
+            private set => LoadProperty(FistNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> LastNameProperty = RegisterProperty<string>(c => c.LastName, friendlyName: "Last name");
+        [Required]
+        public string LastName
+        {
+            get => GetProperty(LastNameProperty);
+            private set => LoadProperty(LastNameProperty, value);
+        }
     }
 }

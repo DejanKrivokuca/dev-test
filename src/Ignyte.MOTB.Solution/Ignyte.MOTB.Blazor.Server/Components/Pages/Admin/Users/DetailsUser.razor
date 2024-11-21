@@ -1,4 +1,4 @@
-﻿@page "/detailsuser/{Key:guid}"
+﻿@page "/administrator/detailsuser/{Key:guid}"
 
 @rendermode InteractiveServer
 @using Ignyte.MOTB.BusinessLayer.Users
@@ -20,7 +20,6 @@ else
                 <div class="col-md-12">
                     <div class="individual-group-section-title">
                         <h4 class="wow fadeInUp" data-wow-duration="500ms">Details of User</h4>
-                        <p>This component demonstrates editing a BusinessBase-derived object.</p>
                     </div>
                 </div>
             </div>
@@ -30,71 +29,59 @@ else
                     <table class="table table-bordered individual-group-table mt-5 bg-white">
                         <tbody>
                         <tr>
-                            <td>Id</td>
-                            <td>@vm.Model.Id</td>
-                        </tr>
-                        <tr>
-                            <td>Username</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.Username).FriendlyName</td>
                             <td>@vm.Model.Username</td>
                         </tr>
                         <tr>
-                            <td>Email</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.Email).FriendlyName</td>
                             <td>@vm.Model.Email</td>
                         </tr>
                         <tr>
-                            <td>Email confirmed</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.EmailConfirmed).FriendlyName</td>
                             <td>@vm.Model.EmailConfirmed</td>
                         </tr>
                         <tr>
-                            <td>Phone number</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.PhoneNumber).FriendlyName</td>
                             <td>@vm.Model.PhoneNumber</td>
                         </tr>
                         <tr>
-                            <td>Phone number confirmed</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.PhoneNumberConfirmed).FriendlyName</td>
                             <td>@vm.Model.PhoneNumberConfirmed</td>
                         </tr>
                         <tr>
-                            <td>Two factor authentication</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.TwoFactorEnabled).FriendlyName</td>
                             <td>@vm.Model.TwoFactorEnabled</td>
                         </tr>
                         <tr>
-                            <td>State province</td>
-                            <td>@vm.Model.TStateProvinceKey</td>
-                        </tr>
-                        <tr>
-                            <td>Country</td>
-                            <td>@vm.Model.TCountryKey</td>
-                        </tr>
-                        <tr>
-                            <td>Ferst name</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.FirstName).FriendlyName</td>
                             <td>@vm.Model.FirstName</td>
                         </tr>
                         <tr>
-                            <td>Last name</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.LastName).FriendlyName</td>
                             <td>@vm.Model.LastName</td>
                         </tr>
                         <tr>
-                            <td>Street address</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.StreetAddress1).FriendlyName</td>
                             <td>@vm.Model.StreetAddress1</td>
                         </tr>
                         <tr>
-                            <td>Street address 2</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.StreetAddress2).FriendlyName</td>
                             <td>@vm.Model.StreetAddress2</td>
                         </tr>
                         <tr>
-                            <td>City</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.City).FriendlyName</td>
                             <td>@vm.Model.City</td>
                         </tr>
                         <tr>
-                            <td>Zip code</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.ZipPostalCode).FriendlyName</td>
                             <td>@vm.Model.ZipPostalCode</td>
                         </tr>
                         <tr>
-                            <td>Last accssesd</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.DateLastAccessed).FriendlyName</td>
                             <td>@vm.Model.DateLastAccessed</td>
                         </tr>
                         <tr>
-                            <td>Joined date</td>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.DateJoined).FriendlyName</td>
                             <td>@vm.Model.DateJoined</td>
                         </tr>
                         </tbody>
@@ -102,7 +89,7 @@ else
                 </div>
                 <div class="col-md-12">
                     <div class="group-create-cancel-create-btn">
-                        <a class="back-btn" href="/users">Back to Users list</a>
+                        <a class="back-btn" href="/administrator/users">Back to Users list</a>
                     </div>
                 </div>
             </div>

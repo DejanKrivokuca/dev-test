@@ -3,6 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.Identity;
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
@@ -10,53 +11,31 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
     public partial class ListUser : ComponentBase
     {
         private const int TimerUsername = 300;
-        private Timer? _timerId;
         private Timer? _timerUsername;
         private Timer? _timerEmail;
+        private Timer? _timerFistName;
+        private Timer? _timerLastName;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<User> _userListGrid = new();
+        QuickGrid<BusinessLayer.Users.User> _userListGrid = new();
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        private string _idFilter = string.Empty;
         private string _usernameFilter = string.Empty;
         private string _emailFilter = string.Empty;
+        private string _firstNameFilter = string.Empty;
+        private string _lastNameFilter = string.Empty;
         private int _totalCount = 0;
 
-        private string Id => string.IsNullOrEmpty(_idFilter) ? "ID" : "ID (F)";
         private string Username => string.IsNullOrEmpty(_usernameFilter) ? "Username" : "Username (F)";
         private string Email => string.IsNullOrEmpty(_emailFilter) ? "Email" : "Email (F)";
+        private string FistName => string.IsNullOrEmpty(_firstNameFilter) ? "First name" : "First name (F)";
+        private string LastName => string.IsNullOrEmpty(_lastNameFilter) ? "Last name" : "Last name (F)";
 
-        GridItemsProvider<User>? _userListProvider;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="e"></param>
-        private void IdClicked(ChangeEventArgs e)
-        {
-            if (e.Value == null) return;
-            if (_idFilter == (string)e.Value) return;
-
-            _timerId?.Dispose();
-            _timerId = new Timer(
-                async _ =>
-                {
-                    await InvokeAsync(async () =>
-                    {
-                        _idFilter = (string)e.Value;
-                        await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
-                    });
-                },
-                null,
-                TimerUsername,
-                Timeout.Infinite
-            ); // 300ms delay
-        }
+        GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
 
         /// <summary>
         /// 
@@ -102,6 +81,46 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="e"></param>
+        private void FistNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_firstNameFilter == (string)e.Value) return;
+
+            _timerFistName?.Dispose();
+            _timerFistName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _firstNameFilter = (string)e.Value;
+                    await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerUsername, Timeout.Infinite); // 300ms delay
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void LastNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_lastNameFilter == (string)e.Value) return;
+
+            _timerLastName?.Dispose();
+            _timerLastName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _lastNameFilter = (string)e.Value;
+                    await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerUsername, Timeout.Infinite); // 300ms delay
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
         protected override Task OnAfterRenderAsync(bool firstRender)
@@ -142,7 +161,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
                 var mainUserListQueryPageObject = new UserListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainUserListQueryPageObject);
-                await vm.RefreshAsync(() => userListPortal.FetchAsync(mainJsonData));
+                await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(mainJsonData));
 
                 _userListProvider = async req =>
                 {
@@ -154,27 +173,28 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                             Take = req.Count,
                             SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                             SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            IdSearchTerm = _idFilter.Trim(),
                             UsernameSearchTerm = _usernameFilter.Trim(),
-                            EmailSearchTerm = _emailFilter.Trim()
+                            EmailSearchTerm = _emailFilter.Trim(),
+                            FirstNameSearchTerm = _firstNameFilter.Trim(),
+                            LastNameSearchTerm = _lastNameFilter.Trim()
                         };
 
                         string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
-                        await vm.RefreshAsync(() => userListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyUserListTotalCount.FetchAsync(jsonData)).TotalCount;
+                        await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(jsonData, ""));
+                        _totalCount = (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
 
                         StateHasChanged();
 
-                        if (vm.Model != null)
+                        if (userListVm.Model != null)
                         {
                             return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
+                                items: userListVm.Model.ToList(),
                                 totalItemCount: _totalCount);
                         }
                         else
                         {
                             return GridItemsProviderResult.From(
-                                items: (List<User>) [],
+                                items: (List<BusinessLayer.Users.User>) [],
                                 totalItemCount: 0);
                         }
                     }
@@ -183,8 +203,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                         Logger.LogError(ex, "Data fetch failed.");
                         _errorMessage = $"Data fetch failed: {ex.Message}";
                         // Optionally log the error
-                        return GridItemsProviderResult.From<User>(
-                            items: (List<User>) [],
+                        return GridItemsProviderResult.From<BusinessLayer.Users.User>(
+                            items: (List<BusinessLayer.Users.User>) [],
                             totalItemCount: 0);
                     }
                 };
@@ -203,22 +223,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         /// <param name="id"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        private async Task DeleteUserAsync(Guid? id)
+        private async Task DeleteUserAsync(Guid? UserId)
         {
-            if (id != null)
+            if (UserId != null)
             {
-                ApplicationUser? user = await UserManager.FindByIdAsync(id.ToString()!);
+                await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(UserId));
 
-                if (user != null)
-                {
-                    await UserManager.DeleteAsync(user);
-                    StateHasChanged();
-                    await _userListGrid.RefreshDataAsync();
-                }
-                else
-                {
-                    throw new Exception("User for delete not found");
-                }
+                await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)UserId!);
+
+                await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
             }
         }
     }

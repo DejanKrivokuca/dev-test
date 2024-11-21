@@ -1,23 +1,25 @@
-﻿@page "/users"
+﻿@page "/administrator/users"
 
 @rendermode InteractiveServer
-
+@using Ignyte.MOTB.BusinessLayer.UserRoles
 @using Ignyte.MOTB.BusinessLayer.Users
 
-@inject IDataPortal<UserList> userListPortal
-@inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCount
-@inject ViewModel<UserList> vm
+@inject IDataPortal<UserList> userListDataPortal
+@inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCountDataPortal
+@inject ViewModel<UserList> userListVm
 @inject ILogger<ListUser> Logger
 
 @inject UserManager<ApplicationUser> UserManager
 
+@inject IDataPortal<UserRole> userRoleDataPortal
+@inject Csla.Blazor.ViewModel<UserRole> userRoleVm
 
 <PageTitle>Users</PageTitle>
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
+<p class="alert-danger">@userListVm.ViewModelErrorText</p>
+@if (userListVm.Exception is not null)
 {
-    <p class="alert-danger">@vm.Exception.ToString()</p>
+    <p class="alert-danger">@userListVm.Exception.ToString()</p>
 }
 
 @if (!string.IsNullOrEmpty(_errorMessage))
@@ -29,7 +31,7 @@
     <ReadEnvironment>@_renderMode</ReadEnvironment>
 </StaticText>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive || userListVm.Model == null)
 {
     <StaticText>
         <h4>
@@ -63,12 +65,13 @@ else
                         </div>
                     </div>
                     
-                    <FilterInput FilterName="Id" ComponentId="idFilterInput" OnChanged="IdClicked"/>
                     <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged=@UsernameClicked/>
                     <FilterInput FilterName="Email" ComponentId="emailFilterInput" OnChanged=@EmailClicked/>
+                    <FilterInput FilterName="FirstName" FilterNamePlaceholder="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
+                    <FilterInput FilterName="LastName" FilterNamePlaceholder="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
                     
                     <div class="col-md view-bracket-button-section">
-                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/signup"))">Add user</button>
+                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add user</button>
                     </div>
                 </div>
                 
@@ -77,13 +80,14 @@ else
                     <div class="individual-group-table-total-section">
                         
                         <QuickGrid ItemsProvider="@_userListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_userListGrid">
-                            <PropertyColumn Property="@(p => p.Id)" Title="@Id" class="align-middle text-start name-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start value-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start description-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.FirstName)" Title="@FistName" class="align-middle text-start description-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.LastName)" Title="@LastName" class="align-middle text-start description-width" Sortable="true" />
                             
                             <TemplateColumn Context="user" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/edituser/{user.Id}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/detailsuser/{user.Id}"))">Details</div>
+                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">Edit</div>
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">Details</div>
                                 <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteUserAsync(user.Id))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>

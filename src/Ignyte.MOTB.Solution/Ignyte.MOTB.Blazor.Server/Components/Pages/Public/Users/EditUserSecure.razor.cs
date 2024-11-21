@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.DataAccess.UserRoles;
+using Ignyte.MOTB.DataLayer.Scripts;
+using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
@@ -10,6 +12,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         string? currentPassword;
         string? passwordChangeStatus;
 
+        RoleKeys roleKey { get; set; }
+
         /// <summary>
         /// 
         /// </summary>
@@ -17,17 +21,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// <exception cref="Exception"></exception>
         private async Task DeleteUserAsync()
         {
-            ApplicationUser? user = await UserManager.FindByIdAsync(vm.Model.Id.ToString()!);
+            await UserDbHelper.DeleteUserAsync(UserManager, identityUserRole, (Guid)userVm.Model.Id!);
 
-            if (user != null)
-            {
-                await UserManager.DeleteAsync(user);
-                NavigationManagerInstance.NavigateTo("/");
-            }
-            else
-            {
-                throw new Exception("User for delete not found");
-            }
+            NavigationManagerInstance.NavigateTo("/");
         }
 
         /// <summary>
@@ -37,13 +33,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// <exception cref="Exception"></exception>
         private async Task SaveAsync()
         {
-            ApplicationUser? user = await UserManager.FindByIdAsync(vm.Model.Id.ToString()!);
+            ApplicationUser? user = await UserManager.FindByIdAsync(userVm.Model.Id.ToString()!);
 
             if (user != null)
             {
-                user.Username = identityValidator.Model.Username;
-                user.Email = identityValidator.Model.Email;
-                user.PhoneNumber = identityValidator.Model.PhoneNumber;
+                user.Username = identityVm.Model.Username;
+                user.Email = identityVm.Model.Email;
+                user.PhoneNumber = identityVm.Model.PhoneNumber;
 
                 await UserManager.UpdateAsync(user);
                 NavigationManagerInstance.NavigateTo($"edituser/{user.Username}");
@@ -61,13 +57,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// <exception cref="Exception"></exception>
         private async Task SavePasswordAsync()
         {
-            ApplicationUser? user = await UserManager.FindByIdAsync(vm.Model.Id.ToString()!);
+            ApplicationUser? user = await UserManager.FindByIdAsync(userVm.Model.Id.ToString()!);
 
             if (user != null && currentPassword != null)
             {
                 var asd = await UserManager.CheckPasswordAsync(user, currentPassword);
 
-                var result = await UserManager.ChangePasswordAsync(user, currentPassword, passwordValidator.Model.Password);
+                var result = await UserManager.ChangePasswordAsync(user, currentPassword, passwordVm.Model.Password);
                 if (result.Succeeded)
                 {
                     passwordChangeStatus = "Password changed successfully";
@@ -83,6 +79,21 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             }
         }
 
+        private async Task SaveRoleAsync()
+        {
+            identityUserRole.Model.RoleId = DatabaseUserRolesController.GetRoleByKey(roleKey).Id;
+            await identityUserRole.SaveAsync();
+
+            await identityUserRole.RefreshAsync(() => identityUserRole_DataPortal.FetchAsync((Guid)userVm.Model.Id!));
+            StateHasChanged();
+        }
+
+        void OnRoleSelected()
+        {
+            //isRoleSelected = true;
+            StateHasChanged();
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -92,17 +103,23 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            identityValidator.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            passwordValidator.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            userVm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            identityVm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            passwordVm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            identityUserRole.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            await vm.RefreshAsync(() => dataPortal.FetchAsync(username));
-            await identityValidator.RefreshAsync(() => identity_dataPortal.CreateAsync());
-            await passwordValidator.RefreshAsync(() => password_dataPortal.CreateAsync());
+            await userVm.RefreshAsync(() => userDataPortal.FetchAsync(username));
+            await identityVm.RefreshAsync(() => identityDataPortal.CreateAsync());
+            await passwordVm.RefreshAsync(() => passwordDataPortal.CreateAsync());
+            
+            if (userVm.Model != null)
+            {
+                await identityUserRole.RefreshAsync(() => identityUserRole_DataPortal.FetchAsync((Guid)userVm.Model.Id!));
 
-            identityValidator.Model.Username = vm.Model.Username;
-            identityValidator.Model.Email = vm.Model.Email;
-            identityValidator.Model.PhoneNumber = vm.Model.PhoneNumber;
+                identityVm.Model.Username = userVm.Model.Username;
+                identityVm.Model.Email = userVm.Model.Email;
+                identityVm.Model.PhoneNumber = userVm.Model.PhoneNumber;
+            }
         }
     }
 }

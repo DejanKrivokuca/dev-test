@@ -4,6 +4,8 @@
     {
         Id,
         Username,
-        Email
+        Email,
+        FistName,
+        LastName
     }
 }

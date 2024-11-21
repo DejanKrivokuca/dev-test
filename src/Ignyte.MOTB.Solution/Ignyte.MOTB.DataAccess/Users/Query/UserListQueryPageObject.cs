@@ -9,10 +9,9 @@ namespace Ignyte.MOTB.DataAccess.Users.Query
         public int Skip { get; set; } = 10;
         public string SortBy { get; set; } = "Username";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
-        public string IdSearchTerm { get; set; } = "";
         public string UsernameSearchTerm { get; set; } = "";
         public string EmailSearchTerm { get; set; } = "";
-
-
+        public string FirstNameSearchTerm { get; set; } = "";
+        public string LastNameSearchTerm { get; set; } = "";
     }
 }

@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+﻿
+using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
@@ -19,7 +20,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         private void GoToSecureEdit()
         {
-            NavigationManagerInstance.NavigateTo($"/editusersecure/{vm.Model.Username}");
+            NavigationManagerInstance.NavigateTo($"/administrator/editusersecure/{vm.Model.Username}");
         }
 
         private async Task SaveAsync()

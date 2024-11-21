@@ -5,7 +5,6 @@ using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.DataLayer.Authentication.Extensions;
 using Ignyte.MOTB.DataLayer.Authentication.Services;
-using Ignyte.MOTB.DataLayer.Entities;
 using Ignyte.Testplanr.Blazor;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Identity;
@@ -147,9 +146,6 @@ app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 app.UseAntiforgery();
-app.MapControllers();
-
-app.MapControllers();
 
 app.UseCsla();
 
@@ -157,11 +153,12 @@ app.UseCors(BlazorClientPolicy); // This must be used or failed to Fetch will be
 
 app.MapControllers();
 
-app.MapControllers();
-
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AddInteractiveWebAssemblyRenderMode()
     .AddAdditionalAssemblies(typeof(Ignyte.MOTB.Blazor.Client._Imports).Assembly);
+
+//  Adding and verification user roles to database
+Ignyte.MOTB.DataLayer.Scripts.DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
 
 app.Run();

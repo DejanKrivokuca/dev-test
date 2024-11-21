@@ -29,6 +29,50 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             get => GetProperty(PhoneNumberProperty);
             set => SetProperty(PhoneNumberProperty, value);
         }
+
+        public static readonly PropertyInfo<string> FirstNameProperty = RegisterProperty<string>(c => c.FirstName, friendlyName: "First name");
+        [Required]
+        public string FirstName
+        {
+            get => GetProperty(FirstNameProperty);
+            set => SetProperty(FirstNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> LastNameProperty = RegisterProperty<string>(c => c.LastName, friendlyName: "Last name");
+        [Required]
+        public string LastName
+        {
+            get => GetProperty(LastNameProperty);
+            set => SetProperty(LastNameProperty, value);
+        }  
+
+        public static readonly PropertyInfo<string> StreetAddress1Property = RegisterProperty<string>(c => c.StreetAddress1, friendlyName: "Street address 1");
+        public string StreetAddress1
+        {
+            get => GetProperty(StreetAddress1Property);
+            set => SetProperty(StreetAddress1Property, value);
+        }        
+        
+        public static readonly PropertyInfo<string> StreetAddress2Property = RegisterProperty<string>(c => c.StreetAddress2, friendlyName: "Street address 2");
+        public string StreetAddress2
+        {
+            get => GetProperty(StreetAddress2Property);
+            set => SetProperty(StreetAddress2Property, value);
+        }        
+        
+        public static readonly PropertyInfo<string> CityProperty = RegisterProperty<string>(c => c.City);
+        public string City
+        {
+            get => GetProperty(CityProperty);
+            set => SetProperty(CityProperty, value);
+        }        
+        
+        public static readonly PropertyInfo<string> ZipPostalCodeProperty = RegisterProperty<string>(c => c.ZipPostalCode, friendlyName: "Zip postal code");
+        public string ZipPostalCode
+        {
+            get => GetProperty(ZipPostalCodeProperty);
+            set => SetProperty(ZipPostalCodeProperty, value);
+        }
         
         [RunLocal]
         [Create]

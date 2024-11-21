@@ -1,5 +1,6 @@
 ﻿using Csla;
 using Ignyte.MOTB.DataAccess.Users;
+using Microsoft.AspNetCore.Identity;
 
 namespace Ignyte.MOTB.BusinessLayer.Users
 {
@@ -15,7 +16,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                 using (BypassPropertyChecks)
                 {
                     // Identity
-                    Id = user.Id;
+                    Id = user.Id!.Value;
                     Username = user.Username;
                     Email = user.Email;
                     EmailConfirmed = user.EmailConfirmed;
@@ -54,7 +55,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                 using (BypassPropertyChecks)
                 {
                     // Identity
-                    Id = user.Id;
+                    Id = user.Id!.Value;
                     Username = user.Username;
                     Email = user.Email;
                     EmailConfirmed = user.EmailConfirmed;
@@ -87,9 +88,11 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         [FetchChild]
         private void FetchChild(UserDTO data)
         {
-            Id = data.Id;
+            Id = data.Id!.Value;
             Username = data.Username;
             Email = data.Email;
+            FirstName = data.FirstName;
+            LastName = data.LastName;
         }
 
         [Csla.Update]

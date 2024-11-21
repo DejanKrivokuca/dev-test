@@ -8,6 +8,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class UserDLGDal : IUserDal
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<UserDTO> FetchAsync(Guid? id)
         {
             TIdentityUsers dbUsers = await TIdentityUser.SelectByFieldAsync("Id", id);
@@ -17,71 +23,33 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 throw new Exception($"More than 1 user found in the database");
             }
 
-            var result =
-                new UserDTO
-                {
-                    // Identity
-                    Id = dbUsers[0].Id,
-                    Username = dbUsers[0].Username,
-                    Email = dbUsers[0].Email,
-                    EmailConfirmed = dbUsers[0].EmailConfirmed,
-                    PhoneNumber = dbUsers[0].PhoneNumber,
-                    PhoneNumberConfirmed = dbUsers[0].PhoneNumberConfirmed,
-                    TwoFactorEnabled = dbUsers[0].TwoFactorEnabled,
-
-                    // CSLA
-                    TStateProvinceKey = dbUsers[0].TStateProvinceKey,
-                    TCountryKey = dbUsers[0].TCountryKey,
-                    StreetAddress1 = dbUsers[0].StreetAddress1,
-                    StreetAddress2 = dbUsers[0].StreetAddress2,
-                    FirstName = dbUsers[0].FirstName,
-                    LastName = dbUsers[0].LastName,
-                    City = dbUsers[0].City,
-                    ZipPostalCode = dbUsers[0].ZipPostalCode,
-                    DateLastAccessed = dbUsers[0].DateLastAccessed,
-                    DateJoined = dbUsers[0].DateJoined
-                };
-
-            return result;
+            return CreateDTOForFetch(dbUsers[0]);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<UserDTO> FetchAsync(string? username)
         {
             TIdentityUsers dbUsers = await TIdentityUser.SelectByFieldAsync("Username", username);
-
 
             if (dbUsers.Count > 1)
             {
                 throw new Exception($"More than 1 user found in the database");
             }
 
-            var result =
-                new UserDTO
-                {
-                    // Identity
-                    Id = dbUsers[0].Id,
-                    Username = dbUsers[0].Username,
-                    Email = dbUsers[0].Email,
-                    EmailConfirmed = dbUsers[0].EmailConfirmed,
-                    PhoneNumber = dbUsers[0].PhoneNumber,
-                    PhoneNumberConfirmed = dbUsers[0].PhoneNumberConfirmed,
-                    TwoFactorEnabled = dbUsers[0].TwoFactorEnabled,
-
-                    // CSLA
-                    TStateProvinceKey = dbUsers[0].TStateProvinceKey,
-                    TCountryKey = dbUsers[0].TCountryKey,
-                    StreetAddress1 = dbUsers[0].StreetAddress1,
-                    StreetAddress2 = dbUsers[0].StreetAddress2,
-                    FirstName = dbUsers[0].FirstName,
-                    LastName = dbUsers[0].LastName,
-                    City = dbUsers[0].City,
-                    ZipPostalCode = dbUsers[0].ZipPostalCode,
-                    DateLastAccessed = dbUsers[0].DateLastAccessed,
-                    DateJoined = dbUsers[0].DateJoined
-                };
-
-            return result;
+            return CreateDTOForFetch(dbUsers[0]);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public UserDTO Fetch(Guid? id)
         {
             TIdentityUsers dbUsers = TIdentityUser.SelectByField("Id", id);
@@ -91,33 +59,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 throw new Exception($"More than 1 user found in the database");
             }
 
-            var result =
-                new UserDTO
-                {
-                    // Identity
-                    Id = dbUsers[0].Id,
-                    Username = dbUsers[0].Username,
-                    Email = dbUsers[0].Email,
-                    EmailConfirmed = dbUsers[0].EmailConfirmed,
-                    PhoneNumber = dbUsers[0].PhoneNumber,
-                    PhoneNumberConfirmed = dbUsers[0].PhoneNumberConfirmed,
-                    TwoFactorEnabled = dbUsers[0].TwoFactorEnabled,
-
-                    // CSLA
-                    TStateProvinceKey = dbUsers[0].TStateProvinceKey,
-                    TCountryKey = dbUsers[0].TCountryKey,
-                    StreetAddress1 = dbUsers[0].StreetAddress1,
-                    StreetAddress2 = dbUsers[0].StreetAddress2,
-                    FirstName = dbUsers[0].FirstName,
-                    LastName = dbUsers[0].LastName,
-                    City = dbUsers[0].City,
-                    ZipPostalCode = dbUsers[0].ZipPostalCode,
-                    DateLastAccessed = dbUsers[0].DateLastAccessed,
-                    DateJoined = dbUsers[0].DateJoined
-                };
-
-            return result;
+            return CreateDTOForFetch(dbUsers[0]);
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public UserDTO Fetch(string? username)
         {
             TIdentityUsers dbUsers = TIdentityUser.SelectByField("Username", username);
@@ -127,210 +77,79 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 throw new Exception($"More than 1 user found in the database");
             }
 
-            var result =
-                new UserDTO
-                {
-                    // Identity
-                    Id = dbUsers[0].Id,
-                    Username = dbUsers[0].Username,
-                    Email = dbUsers[0].Email,
-                    EmailConfirmed = dbUsers[0].EmailConfirmed,
-                    PhoneNumber = dbUsers[0].PhoneNumber,
-                    PhoneNumberConfirmed = dbUsers[0].PhoneNumberConfirmed,
-                    TwoFactorEnabled = dbUsers[0].TwoFactorEnabled,
-
-                    // CSLA
-                    TStateProvinceKey = dbUsers[0].TStateProvinceKey,
-                    TCountryKey = dbUsers[0].TCountryKey,
-                    StreetAddress1 = dbUsers[0].StreetAddress1,
-                    StreetAddress2 = dbUsers[0].StreetAddress2,
-                    FirstName = dbUsers[0].FirstName,
-                    LastName = dbUsers[0].LastName,
-                    City = dbUsers[0].City,
-                    ZipPostalCode = dbUsers[0].ZipPostalCode,
-                    DateLastAccessed = dbUsers[0].DateLastAccessed,
-                    DateJoined = dbUsers[0].DateJoined
-                };
-
-            return result;
+            return CreateDTOForFetch(dbUsers[0]);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<UserDTO>> FetchListAsync()
         {
             var dbUsers = await TIdentityUser.SelectAllAsync();
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
         public async Task<List<UserDTO>> FetchListAsync(string? username)
         {
             var dbUsers = await TIdentityUser.SelectByFieldAsync("Username", username);
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<List<UserDTO>> FetchListAsync(Guid? id)
         {
             var dbUsers = await TIdentityUser.SelectByFieldAsync("Id", id);
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public List<UserDTO> FetchList()
         {
             var dbUsers = TIdentityUser.SelectAll();
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
         public List<UserDTO> FetchList(string? username)
         {
             var dbUsers = TIdentityUser.SelectByField("Username", username);
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public List<UserDTO> FetchList(Guid? id)
         {
             var dbUsers = TIdentityUser.SelectByField("Id", id);
-            var result = from r in dbUsers
-                         select new UserDTO()
-                         {
-                             // Identity
-                             Id = r.Id,
-                             Username = r.Username,
-                             Email = r.Email,
-                             EmailConfirmed = r.EmailConfirmed,
-                             PhoneNumber = r.PhoneNumber,
-                             PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                             TwoFactorEnabled = r.TwoFactorEnabled,
-
-                             // CSLA
-                             TStateProvinceKey = r.TStateProvinceKey,
-                             TCountryKey = r.TCountryKey,
-                             StreetAddress1 = r.StreetAddress1,
-                             StreetAddress2 = r.StreetAddress2,
-                             FirstName = r.FirstName,
-                             LastName = r.LastName,
-                             City = r.City,
-                             ZipPostalCode = r.ZipPostalCode,
-                             DateLastAccessed = r.DateLastAccessed,
-                             DateJoined = r.DateJoined
-                         };
-            return result.ToList();
+            return dbUsers.Select(CreateDTOForFetch).ToList();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<UserListWithTotalCountModel> FetchPagedAsync(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
@@ -345,59 +164,35 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                     var dbUserTotalCount = await TIdentityUser.SelectAllCountByPredictAsync(predict);
 
-                    // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                    var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty: $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
+                    var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
 
-                    // Calculate total pages
-                    var totalPages =
-                        (int)Math.Ceiling((double)dbUserTotalCount / (int)userListQueryPageObject.Take);
+                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / (int)userListQueryPageObject.Take);
 
                     var pageSize = userListQueryPageObject.Take;
-                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) /
-                                   userListQueryPageObject.Take;
+                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) / userListQueryPageObject.Take;
 
                     if (goToPage > totalPages || goToPage <= 0)
                     {
                         goToPage = 1;
                     }
 
-                    var dbUserDTOList = (await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(
-                        r => new UserDTO()
-                        {
-                            // Identity
-                            Id = r.Id,
-                            Username = r.Username,
-                            Email = r.Email,
-                            EmailConfirmed = r.EmailConfirmed,
-                            PhoneNumber = r.PhoneNumber,
-                            PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                            TwoFactorEnabled = r.TwoFactorEnabled,
+                    var dbUserDTOList = (await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(CreateDTOForFetch).ToList();
 
-                            // CSLA
-                            TStateProvinceKey = r.TStateProvinceKey,
-                            TCountryKey = r.TCountryKey,
-                            StreetAddress1 = r.StreetAddress1,
-                            StreetAddress2 = r.StreetAddress2,
-                            FirstName = r.FirstName,
-                            LastName = r.LastName,
-                            City = r.City,
-                            ZipPostalCode = r.ZipPostalCode,
-                            DateLastAccessed = r.DateLastAccessed,
-                            DateJoined = r.DateJoined
-                        }).ToList();
-                    
-                    return new UserListWithTotalCountModel()
-                    { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
-                }  
+                    return new UserListWithTotalCountModel() { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
+                }
             }
             else
             {
                 throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
             }
-
-                
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public UserListWithTotalCountModel FetchPaged(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
@@ -420,41 +215,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         (int)Math.Ceiling((double)dbUserTotalCount / (int)userListQueryPageObject.Take);
 
                     var pageSize = userListQueryPageObject.Take;
-                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) /
-                                   userListQueryPageObject.Take;
+                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) / userListQueryPageObject.Take;
 
                     if (goToPage > totalPages || goToPage <= 0)
                     {
                         goToPage = 1;
                     }
 
-                    var dbUserDTOList = (TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(
-                        r => new UserDTO()
-                        {
-                            // Identity
-                            Id = r.Id,
-                            Username = r.Username,
-                            Email = r.Email,
-                            EmailConfirmed = r.EmailConfirmed,
-                            PhoneNumber = r.PhoneNumber,
-                            PhoneNumberConfirmed = r.PhoneNumberConfirmed,
-                            TwoFactorEnabled = r.TwoFactorEnabled,
+                    var dbUserDTOList = (TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(CreateDTOForFetch).ToList();
 
-                            // CSLA
-                            TStateProvinceKey = r.TStateProvinceKey,
-                            TCountryKey = r.TCountryKey,
-                            StreetAddress1 = r.StreetAddress1,
-                            StreetAddress2 = r.StreetAddress2,
-                            FirstName = r.FirstName,
-                            LastName = r.LastName,
-                            City = r.City,
-                            ZipPostalCode = r.ZipPostalCode,
-                            DateLastAccessed = r.DateLastAccessed,
-                            DateJoined = r.DateJoined
-                        }).ToList();
-
-                    return new UserListWithTotalCountModel()
-                    { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
+                    return new UserListWithTotalCountModel() { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
                 }
             }
             else
@@ -463,6 +233,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<int> FetchPagedTotalCountAsync(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
@@ -475,13 +251,19 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var predict = CreatePredict(userListQueryPageObject);
 
                 return await TIdentityUser.SelectAllCountByPredictAsync(predict);
-
             }
             else
             {
                 throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public int FetchPagedTotalCount(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
@@ -494,7 +276,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var predict = CreatePredict(userListQueryPageObject);
 
                 return TIdentityUser.SelectAllCountByPredict(predict);
-
             }
             else
             {
@@ -502,6 +283,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<UserDTO> UpdateAsync(UserDTO user)
         {
             if (TIdentityUser.ExistsByField("Id", user.Id))
@@ -518,7 +305,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     dbUser.PhoneNumber = user.PhoneNumber;
                     dbUser.PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     dbUser.TwoFactorEnabled = user.TwoFactorEnabled;
-                    
+
                     // CSLA
                     dbUser.TStateProvinceKey = user.TStateProvinceKey;
                     dbUser.TCountryKey = user.TCountryKey;
@@ -542,8 +329,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
         }
 
-
         // Support methods
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sortDirection"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
         private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
         {
             SortDirection.Ascending => " ASC",
@@ -552,9 +344,46 @@ namespace Ignyte.MOTB.DataLayer.Entities
             _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
         };
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
         private static string CreatePredict(UserListQueryPageObject userListQueryPageObject)
         {
-            return $"[Id] LIKE '%{userListQueryPageObject.IdSearchTerm}%' AND [Username] LIKE '%{userListQueryPageObject.UsernameSearchTerm}%' AND [Email] LIKE '%{userListQueryPageObject.EmailSearchTerm}%'";
+            return $"[Username] LIKE '%{userListQueryPageObject.UsernameSearchTerm}%' AND [Email] LIKE '%{userListQueryPageObject.EmailSearchTerm}%' AND [FirstName] LIKE '%{userListQueryPageObject.FirstNameSearchTerm}%' AND [LastName] LIKE '%{userListQueryPageObject.LastNameSearchTerm}%'";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dbUser"></param>
+        /// <returns></returns>
+        private static UserDTO CreateDTOForFetch(TIdentityUser dbUser)
+        {
+            return new UserDTO
+            {
+                // Identity
+                Id = dbUser.Id,
+                Username = dbUser.Username,
+                Email = dbUser.Email,
+                EmailConfirmed = dbUser.EmailConfirmed,
+                PhoneNumber = dbUser.PhoneNumber,
+                PhoneNumberConfirmed = dbUser.PhoneNumberConfirmed,
+                TwoFactorEnabled = dbUser.TwoFactorEnabled,
+
+                // CSLA
+                TStateProvinceKey = dbUser.TStateProvinceKey,
+                TCountryKey = dbUser.TCountryKey,
+                StreetAddress1 = dbUser.StreetAddress1,
+                StreetAddress2 = dbUser.StreetAddress2,
+                FirstName = dbUser.FirstName,
+                LastName = dbUser.LastName,
+                City = dbUser.City,
+                ZipPostalCode = dbUser.ZipPostalCode,
+                DateLastAccessed = dbUser.DateLastAccessed,
+                DateJoined = dbUser.DateJoined
+            };
         }
     }
 }

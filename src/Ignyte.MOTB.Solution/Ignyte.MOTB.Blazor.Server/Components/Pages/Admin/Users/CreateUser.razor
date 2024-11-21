@@ -1,0 +1,78 @@
+﻿@page "/administrator/createuser"
+@inherits UserCreatorComponentBase
+
+@rendermode InteractiveServer
+
+@using Ignyte.MOTB.DataAccess.UserRoles
+@using Ignyte.MOTB.RazorComponents;
+@using Ignyte.MOTB.RazorComponents.CSLA;
+
+@if (userIdentityValidator.Model == null || identityUserRole.Model == null)
+{
+    <StaticText>
+        <p>Loading ...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <FadeInUpTitle>Create user</FadeInUpTitle>
+            <div class="row wow fadeInLeft  pt-5 mt-4 group-user-profile-form" data-wow-delay="500ms">
+                <div class="col-lg-12 col-md-6">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-12">
+                            <div class="group-name-short-name-field-input-label">
+                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Username))/>
+                            </div>
+                            <div class="group-name-short-name-field-input-label">
+                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Email)) />
+                            </div>
+                            <div class="group-name-short-name-field-input-label">
+                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.PhoneNumber)) />
+                            </div>
+                            <div class="group-name-short-name-field-input-label">
+                                <MaskedInput IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password))/>
+                            </div>
+                            <div class="group-name-short-name-field-input-label">
+                                <GenericSelectUserRole TEnum="RoleKeys" DefaultValue="RoleKeys.Customer" @bind-value=@roleKey/>
+                            </div>
+                        </div>
+                        <div class="col-lg-8 col-md-6">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.FirstName))" />
+                                    </div>
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.LastName))" />
+                                    </div>
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.City))" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.StreetAddress1))" />
+                                    </div>
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.StreetAddress2))" />
+                                    </div>
+                                    <div class="group-name-short-name-field-input-label">
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.ZipPostalCode))" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="group-create-cancel-create-btn">
+                    <a class="back-btn" href="/administrator/users">Back to Settings</a>
+                    <button class="create-btn" @onclick="() => CreteNewUserAsync(CustomerRoleId)" disabled="@(!(userIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Create</button>
+                </div>
+            </div>
+        </div>
+    </section>
+}

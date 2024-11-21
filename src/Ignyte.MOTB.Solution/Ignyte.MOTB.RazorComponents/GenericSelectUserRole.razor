@@ -1,0 +1,43 @@
+﻿@typeparam TEnum where TEnum : struct, Enum
+
+<div>
+    <label for="selectedRole">Role<span class="red-color">*</span></label>
+    <select id="selectedRole" @onchange="OnSelectChanged" class="form-select">
+        @foreach (TEnum enumValue in Enum.GetValues(typeof(TEnum)))
+        {
+            <option value="@enumValue">@enumValue</option>
+        }
+    </select>
+</div>
+
+@code {
+    [Parameter]
+    public TEnum Value { get; set; }
+
+    [Parameter]
+    public EventCallback<TEnum> ValueChanged { get; set; }
+
+    [Parameter]
+    public TEnum DefaultValue { get; set; }
+
+    [Parameter]
+    public EventCallback OnSelectionChanged { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (EqualityComparer<TEnum>.Default.Equals(Value, default(TEnum)))
+        {
+            Value = DefaultValue;
+        }
+    }
+
+    private async Task OnSelectChanged(ChangeEventArgs e)
+    {
+        if (Enum.TryParse<TEnum>(e.Value!.ToString(), out var newValue))
+        {
+            Value = newValue;
+            await ValueChanged.InvokeAsync(newValue);
+            await OnSelectionChanged.InvokeAsync();
+        }
+    }
+}
