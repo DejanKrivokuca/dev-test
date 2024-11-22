@@ -9,5 +9,7 @@ namespace Ignyte.MOTB.DataAccess.Messages
         public string GroupName { get; set; } = "";
         public string MessageText { get; set; } = "";
         public DateTime DateTimeSent { get; set; }
+        public Guid TIdentityUserId { get; set; }
+        public string UserFullName { get; set; } = "";
     }
 }

@@ -36,6 +36,8 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
             MessageText = data.MessageText;
             GroupName = data.GroupName;
             DateTimeSent = data.DateTimeSent;
+            TIdentityUserId = data.TIdentityUserId;
+            UserFullName = data.UserFullName;
         }
 
         [Fetch]
@@ -112,7 +114,8 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                     Key = Key,
                     DateTimeSent = DateTimeSent,
                     MessageBoardKey = MessageBoardKey,
-                    MessageText = MessageText ?? string.Empty
+                    MessageText = MessageText ?? string.Empty,
+                    TIdentityUserId = TIdentityUserId
                 };
                 await dal.UpdateAsync(item);
                 Key = item.Key;

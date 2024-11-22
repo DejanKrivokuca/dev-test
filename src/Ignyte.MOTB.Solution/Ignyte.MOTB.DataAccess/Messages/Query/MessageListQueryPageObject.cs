@@ -14,7 +14,8 @@ namespace Ignyte.MOTB.DataAccess.Messages.Query
         public string DateCreatedSearchTerm { get; set; } = "";
         //public bool IsPublicSearchTerm { get; set; }
         //public string IsPublicSearchTerm { get; set; } = "All";
+        public Guid MessageBoardKey { get; set; } = Guid.Empty;
 
-
+        public bool OnePageOnlyWithOffset { get; set; } = false;
     }
 }

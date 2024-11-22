@@ -40,13 +40,6 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
             set => SetProperty(DateTimeSentProperty, value);
         }
 
-        //public static readonly PropertyInfo<int> NameLengthProperty = RegisterProperty<int>(nameof(NameLength));
-        //public int NameLength
-        //{
-        //    get => GetProperty(NameLengthProperty);
-        //    set => SetProperty(NameLengthProperty, value);
-        //}
-
         public static readonly PropertyInfo<string?> MessageProperty = RegisterProperty<string?>(c => c.MessageText);
 
         [Required]
@@ -56,12 +49,20 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
             set => SetProperty(MessageProperty, value);
         }
 
-        //public static readonly PropertyInfo<DateTime?> DateTimeProperty = RegisterProperty<DateTime?>(c => c.DateTime);
+        public static readonly PropertyInfo<string?> UserFullNameProperty = RegisterProperty<string?>(c => c.UserFullName);
 
-        //public DateTime? DateTime
-        //{
-        //    get => GetProperty(DateTimeProperty);
-        //    set => SetProperty(DateTimeProperty, value);
-        //}
+        public string? UserFullName
+        {
+            get => GetProperty(UserFullNameProperty);
+            set => SetProperty(UserFullNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid> TIdentityUserIdProperty = RegisterProperty<Guid>(c => c.TIdentityUserId);
+
+        public Guid TIdentityUserId
+        {
+            get => GetProperty(TIdentityUserIdProperty);
+            set => SetProperty(TIdentityUserIdProperty, value);
+        }
     }
 }

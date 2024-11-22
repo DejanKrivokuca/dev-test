@@ -55,27 +55,21 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<List<MessageDTO>> FetchAsync(string messageFilter)
         {
-            //var dbMessages = await TMessageBoardItem.SelectByFieldAsync("Message", messageFilter);
-            //var result = from r in dbMessages
-            //             select new MessageDTO
-            //             {
-            //                 Key = r.Key,
-            //                 MessageText = r.Message
-            //             };
-            //return result.ToList();
-
             var dbMessages = await TMessageBoardItem.SelectAllAsync();
 
             // Join with TMessageBoard and TGroup to fetch GroupName
             var result = from message in dbMessages
                          join b in TMessageBoard.SelectAll() on message.TMessageBoardKey equals b.Key
                          join g in TGroup.SelectAll() on b.Key equals g.TMessageBoardKey
+                         join u in TIdentityUser.SelectAll() on message.TIdentityUserId equals u.Id
                          select new MessageDTO
                          {
                              Key = message.Key,
                              MessageText = message.Message,
                              GroupName = g.Name,
-                             DateTimeSent = message.DateTimeSent
+                             DateTimeSent = message.DateTimeSent,
+                             UserFullName = $"{u.FirstName} {u.LastName}",
+                             TIdentityUserId = message.TIdentityUserId
                          };
 
             return result.ToList();
@@ -92,12 +86,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var result = from message in dbMessages
                          join b in TMessageBoard.SelectAll() on message.TMessageBoardKey equals b.Key
                          join g in TGroup.SelectAll() on b.Key equals g.TMessageBoardKey
+                         join u in TIdentityUser.SelectAll() on message.TIdentityUserId equals u.Id
                          select new MessageDTO
                          {
                              Key = message.Key,
                              MessageText = message.Message,
                              GroupName = g.Name,
-                             DateTimeSent = message.DateTimeSent
+                             DateTimeSent = message.DateTimeSent,
+                             UserFullName = $"{u.FirstName} {u.LastName}",
+                             TIdentityUserId = message.TIdentityUserId
                          };
             return result.ToList();
         }
@@ -223,13 +220,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var messageBoard = TMessageBoard.SelectAll().FirstOrDefault(b => b.Key == element.TMessageBoardKey);
                 var group = TGroup.SelectAll().FirstOrDefault(g => g.TMessageBoardKey == messageBoard.Key);
+                var user = TIdentityUser.SelectAll().FirstOrDefault(u => u.Id == element.TIdentityUserId);
+                var userFullName = $"{user.FirstName} {user.LastName}";
 
                 return new MessageDTO()
                 {
                     Key = element.Key,
                     MessageText = element.Message,
                     GroupName = group?.Name,
-                    DateTimeSent = element.DateTimeSent
+                    DateTimeSent = element.DateTimeSent,
+                    UserFullName = userFullName,
+                    TIdentityUserId = element.TIdentityUserId
                 };
             })
             .ToList();
@@ -395,25 +396,81 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var predict = $"[Message] LIKE '%{messageListQueryPageObject.MessageSearchTerm}%'";
 
-            //if (messageListQueryPageObject.IsPublicSearchTerm == "Public")
-            //{
-
-            //    predict =
-            //        $"[Name] LIKE '%{messageListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{messageListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 1";
-            //}
-            //else if (messageListQueryPageObject.IsPublicSearchTerm == "Private")
-            //{
-
-            //    predict =
-            //        $"[Name] LIKE '%{messageListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{messageListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 0";
-            //}
-            //else
-            //{
-            //    predict =
-            //        $"[Name] LIKE '%{messageListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{messageListQueryPageObject.ShortNameSearchTerm}%'";
-            //}
+            if (messageListQueryPageObject.MessageBoardKey != Guid.Empty)
+            {
+                predict += $" AND [TMessageBoardKey] = '{messageListQueryPageObject.MessageBoardKey}'";
+            }
 
             return predict;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="messageListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        /// <exception cref="Exception"></exception>
+        public MessageListWithTotalCountModel FetchOnePageWithOffset(MessageListQueryPageObject messageListQueryPageObject)
+        {
+            if (messageListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (messageListQueryPageObject.Take <= 0) return new MessageListWithTotalCountModel();
+
+                var predict = CreatePredict(messageListQueryPageObject);
+
+                // int dbMessageTotalCount = (int)messageListQueryPageObject.Take; // TODOI
+                int dbMessageTotalCount = TMessageBoardItem.SelectAllCountByPredict(predict);
+
+                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
+                var sortByWithDirection = "";
+                if (!string.IsNullOrEmpty(messageListQueryPageObject.SortBy))
+                {
+                    sortByWithDirection = $"[{messageListQueryPageObject.SortBy}]";
+                    switch (messageListQueryPageObject.SortDirection)
+                    {
+                        case SortDirection.Descending:
+                            sortByWithDirection += " DESC";
+                            break;
+                        case SortDirection.Ascending:
+                            sortByWithDirection += " ASC";
+                            break;
+                        case SortDirection.Auto:
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+                }
+
+                // Offset and size of one message page
+                var offset = messageListQueryPageObject.Skip;
+                var size = messageListQueryPageObject.Take;
+
+                var dbMessageDTOList = TMessageBoardItem.SelectByOffset(predict, offset, (int)size, sortByWithDirection)
+            .Select(element =>
+            {
+                var messageBoard = TMessageBoard.SelectAll().FirstOrDefault(b => b.Key == element.TMessageBoardKey);
+                var group = TGroup.SelectAll().FirstOrDefault(g => g.TMessageBoardKey == messageBoard.Key);
+                var user = TIdentityUser.SelectAll().FirstOrDefault(u => u.Id == element.TIdentityUserId);
+                var userFullName = $"{user.FirstName} {user.LastName}";
+
+                return new MessageDTO()
+                {
+                    Key = element.Key,
+                    MessageText = element.Message,
+                    GroupName = group?.Name,
+                    DateTimeSent = element.DateTimeSent,
+                    UserFullName = userFullName,
+                    TIdentityUserId = element.TIdentityUserId
+                };
+            })
+            .ToList();
+                return new MessageListWithTotalCountModel()
+                { TotalCount = dbMessageTotalCount, MessageList = dbMessageDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {messageListQueryPageObject.Take}, pageCountParameter: {messageListQueryPageObject.Skip}");
         }
     }
 }

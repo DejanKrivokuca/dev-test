@@ -13,6 +13,7 @@ namespace Ignyte.MOTB.DataAccess.Messages
 
         Task<MessageListWithTotalCountModel> FetchAsyncPaged(MessageListQueryPageObject MessageListQueryPageObject);
         MessageListWithTotalCountModel FetchPaged(MessageListQueryPageObject MessageListQueryPageObject);
+        MessageListWithTotalCountModel FetchOnePageWithOffset(MessageListQueryPageObject MessageListQueryPageObject);
 
         Task<MessageDTO> FetchAsync(Guid key);
         MessageDTO Fetch(Guid key);

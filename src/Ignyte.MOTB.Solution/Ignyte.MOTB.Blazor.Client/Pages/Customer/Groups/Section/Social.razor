@@ -1,0 +1,95 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Messages
+@using Ignyte.MOTB.RazorComponents
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@rendermode InteractiveServer
+
+@inject IDataPortal<MessageList> messageListPortal
+@inject ViewModel<MessageList> messageListViewModel
+@inject IDataPortal<Message> messageEditPortal
+@inject ViewModel<Message> messageViewModel
+@inject ILogger<Social> Logger
+@inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
+
+<h3>Social</h3>
+
+<p class="alert-danger">@messageListViewModel.ViewModelErrorText</p>
+
+<StaticText>
+    <div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@if (messageListViewModel.Model == null || !IsInteractive)
+{
+    <StaticText>
+        <p>Loading Group Messages...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <div class="individual-group-section-title">
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Group Messages</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div id="groupMessagesDiv" class="individual-group-table-total-section motb-message-grid-container" style="height:500px;overflow-y:scroll">
+                    <div id="innerMessageDiv">
+                        <QuickGrid ItemsProvider="@_messageListProvider"
+                                   class="table individual-group-table motb-message-grid"
+                                   Virtualize="true"
+                                   @ref="_messageListGrid">
+                            <TemplateColumn Context="message" class="align-middle text-start name-width">
+                                <div class="@getMessageCSSClass(@message.TIdentityUserId,@CurrentUserId)">
+                                    <span class="avatar">
+                                        <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                    </span>
+
+                                    <div class="motb-message-container">
+                                        <span class="motb-message-user-name">@message.UserFullName</span>
+                                        <span class="motb-message-body">@message.MessageText</span>
+                                        <span class="motb-message-date">@message.DateTimeSent.ToString("dddd, dd MMMM yyyy HH:mm:ss")</span>
+                                    </div>
+                                </div>
+                            </TemplateColumn>
+                        </QuickGrid>
+                    </div>
+                </div>
+            </div>
+           
+
+            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <div class="col-md">
+                    <div class="form-select-compact my-3">
+                        New message
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class=" my-3">
+                        <div class="input-group-prepend d-none">
+                            <span class="input-group-text" id="messageFilterInput">Message</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4 test">
+                    <div class="group-name-short-name-field-input-label">
+                        <TextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></TextInputRow>
+                    </div>
+                </div>
+
+                <div class="col-md view-bracket-button-section">
+                    <button class="create-btn text-nowrap" @onclick="clickSaveAsync">Save message</button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+}

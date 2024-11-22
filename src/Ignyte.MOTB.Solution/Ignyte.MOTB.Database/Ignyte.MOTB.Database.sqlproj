@@ -899,6 +899,7 @@
     <Build Include="dbo\Stored Procedures\usp_TCountry_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TCountry_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TCountry_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TMessageBoardItem_SelectByOffset.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

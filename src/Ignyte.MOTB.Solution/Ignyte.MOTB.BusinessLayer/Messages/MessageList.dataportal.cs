@@ -46,11 +46,30 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
             using (LoadListMode)
             {
                 if (criteria.MessageListQueryPageObject == null) return;
-                var messageListWithTotalCountModel = dal.FetchPaged(criteria.MessageListQueryPageObject);
-                TotalCount = messageListWithTotalCountModel.TotalCount;
+                switch (criteria.MessageListQueryPageObject.OnePageOnlyWithOffset)
+                {
+                    case true:
+                        {
+                            var messageListWithTotalCountModel = dal.FetchOnePageWithOffset(criteria.MessageListQueryPageObject);
+                            TotalCount = messageListWithTotalCountModel.TotalCount;
 
-                foreach (var item in messageListWithTotalCountModel.MessageList)
-                    Add(portal.FetchChild(item));
+                            foreach (var item in messageListWithTotalCountModel.MessageList)
+                                Add(portal.FetchChild(item));
+                        }
+                        break
+                ;
+                    case false:
+                    default:
+                        {
+                            var messageListWithTotalCountModel = dal.FetchPaged(criteria.MessageListQueryPageObject);
+                            TotalCount = messageListWithTotalCountModel.TotalCount;
+                            foreach (var item in messageListWithTotalCountModel.MessageList)
+                                Add(portal.FetchChild(item));
+                        }
+                        break;
+                }
+
+                
             }
         }
 
@@ -64,10 +83,25 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                 // Deserialize the JSON data
                 var myData = JsonSerializer.Deserialize<MessageListQueryPageObject>(jsonData);
                 if (myData == null) return;
-                var messageListWithTotalCountModel = dal.FetchPaged(myData);
 
-                foreach (var item in messageListWithTotalCountModel.MessageList)
-                    Add(portal.FetchChild(item));
+                switch (myData.OnePageOnlyWithOffset)
+                {
+                    case true:
+                        {
+                            var messageListWithTotalCountModel = dal.FetchOnePageWithOffset(myData);
+                            foreach (var item in messageListWithTotalCountModel.MessageList)
+                                Add(portal.FetchChild(item));
+                        }
+                        break;
+                    case false:
+                    default:
+                        {
+                            var messageListWithTotalCountModel = dal.FetchPaged(myData);
+                            foreach (var item in messageListWithTotalCountModel.MessageList)
+                                Add(portal.FetchChild(item));
+                        }
+                        break;
+                }
             }
         }
 

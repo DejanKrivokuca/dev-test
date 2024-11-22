@@ -12,4 +12,6 @@ public partial class MessageListModel : IModel
     [MaxLength(512)] public string? Message { get; set; }
 
     public DateTime? DateCreated { get; set; }
+    
+    [MaxLength(64)] public string? UserFullName { get; set; }
 }
