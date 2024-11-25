@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 
 namespace Ignyte.MOTB.Blazor.Server.RenderModeElements

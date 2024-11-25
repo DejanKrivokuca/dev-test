@@ -1,6 +1,9 @@
 ﻿@page "/customer/dashboard"
+@attribute [Authorize(Roles = "Customer")]
 
 @using Ignyte.MOTB.BusinessLayer.Groups
+
+@using System.Security.Claims
 
 @attribute [StreamRendering]
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -10,6 +13,8 @@
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
 @* @inject IDataPortal<GroupList> groupListPortal *@
 @inject ViewModel<GroupList> vm
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
 
 <PageTitle>Dashboard</PageTitle>
 
@@ -22,6 +27,8 @@
         <div class="col-md-7">
             <div class="individual-group-section-title">
                 <h4>Dashboard</h4>
+                <font color="red" size="3">(UserID: @GetClaim("UserID"))</font>
+                <font color="red" size="3">(User roles: @("{" + string.Join(", ", GetRoles().Select(r => $"\"{r}\"")) + "}"))</font>
             </div>
         </div>
         <div class="col-md-5">
@@ -39,6 +46,7 @@
                 <div class="col-md-12">
                     <div class="official-tournament-dashboard-inner-title-section">
                         <h5>My Group</h5>
+
                     </div>
                 </div>
             </div>

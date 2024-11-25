@@ -1,8 +1,8 @@
 ﻿using Csla;
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;

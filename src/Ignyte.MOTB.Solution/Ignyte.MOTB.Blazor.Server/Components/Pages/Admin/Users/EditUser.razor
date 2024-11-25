@@ -1,8 +1,7 @@
 ﻿@page "/administrator/edituser/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveServer
-
-@using Ignyte.MOTB.BusinessLayer.Users
 
 @inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
 @inject ViewModel<Ignyte.MOTB.BusinessLayer.Users.User> vm
@@ -105,7 +104,7 @@ else
             </div>
             <div class="row">
                 <div class="group-create-cancel-create-btn">
-                    <a class="back-btn" href="/administrator/users">Back to Settings</a>
+                    <a class="back-btn" href="/administrator/users">Back to Users</a>
                     <button class="create-btn" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
                     @* <button class="edit-btn" @onclick=GoToSecureEdit>Edit secure data</button> *@
                 </div>

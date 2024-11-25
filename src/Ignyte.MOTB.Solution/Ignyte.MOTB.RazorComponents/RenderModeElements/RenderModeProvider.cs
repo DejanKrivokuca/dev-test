@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 
-namespace Ignyte.MOTB.Blazor.Client.RenderModeElements
+namespace Ignyte.MOTB.RazorComponents.RenderModeElements
 {
     public class RenderModeProvider(ActiveCircuitState activeCircuitState)
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Ignyte.MOTB.DataLayer.Authentication.Entities;
+namespace Ignyte.MOTB.DataAccess.Users.Entities;
 
 public class DlgIdentityUser : DlgIdentityUser<DlgIdentityRole, DlgIdentityUserClaim, DlgIdentityUserLogin> { }
 
@@ -91,17 +91,17 @@ public class DlgIdentityUser<TRole, TUserClaim, TUserLogin>
     /// <summary>
     /// Navigation property for the roles this user belongs to.
     /// </summary>
-    public virtual IReadOnlyCollection<TRole> Roles { get; internal set; } = [];
+    public virtual IReadOnlyCollection<TRole> Roles { get; set; } = [];
 
     /// <summary>
     /// Navigation property for the claims this user possesses.
     /// </summary>
-    public virtual IReadOnlyCollection<TUserClaim> Claims { get; internal set; } = [];
+    public virtual IReadOnlyCollection<TUserClaim> Claims { get; set; } = [];
 
     /// <summary>
     /// Navigation property for this users login accounts.
     /// </summary>
-    public virtual IReadOnlyCollection<TUserLogin> Logins { get; internal set; } = [];
+    public virtual IReadOnlyCollection<TUserLogin> Logins { get; set; } = [];
 
     /// <summary>
     /// Returns the username for this user.

@@ -1,4 +1,6 @@
 @page "/administrator/detailstournamentToTeam/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal

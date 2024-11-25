@@ -1,14 +1,11 @@
 @page "/administrator/edittournamentToTeam"
 @page "/administrator/edittournamentToTeam/{Key:guid}"
-@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@attribute [Authorize(Roles = "Administrator")]
 
-@* @attribute [StreamRendering] *@
-@* @rendermode  InteractiveServer *@
-@rendermode  InteractiveAuto
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
 @inject ViewModel<TournamentToTeam> vm
-
 
 @if (AsComponent)
 {
@@ -16,6 +13,10 @@
 }
 else
 {
+    @* @attribute [StreamRendering] *@
+    @* @rendermode  InteractiveServer *@
+    @rendermode  InteractiveAuto
+
     <PageTitle>Edit tournamentToTeam</PageTitle>
 
     <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>

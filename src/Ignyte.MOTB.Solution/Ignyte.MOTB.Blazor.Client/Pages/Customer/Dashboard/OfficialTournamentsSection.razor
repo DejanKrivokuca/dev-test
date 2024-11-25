@@ -1,0 +1,189 @@
+﻿<!-- Shared/OfficialTournamentsSection.razor -->
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="official-tournament-dashboard-search-card-section">
+    <div class="container">
+        <div class="row align-items-center">
+            @if (!IsMobile)
+            {
+                <div class="col-md-7">
+                    <div class="official-tournament-dashboard-inner-title-section">
+                        <h5>Official Tournaments</h5>
+                        <p>2024 NCAA Men's Basketball</p>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="official-tournament-dashboard-search-field-section">
+                        <div class="search-icon">
+                            <button @onclick="SearchTournaments"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                        <InputText @bind-Value="SearchQuery" placeholder="Search For Official Tournaments" class="form-control" />
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="official-tournament-dashboard-inner-title-section">
+                        <h5>Official Tournaments</h5>
+                        <p>2024 NCAA Men's Basketball</p>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="official-tournament-dashboard-search-field-section">
+                        <div class="search-icon">
+                            <button @onclick="SearchTournaments"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </div>
+                        <InputText @bind-Value="SearchQuery" placeholder="Search For Official Tournaments" class="form-control" />
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="official-tournament-dashboard-group-card-total-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                @foreach (var tournament in Tournaments)
+                {
+                    <div class="@GetColumnClass() mb-3">
+                        <div class="official-tournament-dashboard-group-card-section-two">
+                            <div class="official-tournament-dashboard-group-card-title-section">
+                                <div class="official-tournament-dashboard-group-card-title-rocket-icon">
+                                    <div class="official-tournament-dashboard-group-card-title">
+                                        <h4>@tournament.Type</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="official-tournament-dashboard-icon-number-section">
+                                <div class="row g-2">
+                                    <div class="col-md-6 col-6">
+                                        <div class="official-tournament-dashboard-icon-number">
+                                            <div class="official-tournament-dashboard-icon">
+                                                <i class="fa-solid fa-user"></i>
+                                            </div>
+                                            <div class="official-tournament-dashboard-number">
+                                                <h5>@tournament.ParticipantCount</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="official-tournament-dashboard-icon-number">
+                                            <div class="official-tournament-dashboard-icon">
+                                                <i class="fa-regular fa-clock"></i>
+                                            </div>
+                                            <div class="official-tournament-dashboard-number">
+                                                <h5>@tournament.Duration</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="official-tournament-dashboard-icon-number">
+                                            <div class="official-tournament-dashboard-icon">
+                                                <img src="assets/images/dolar-icon-image.png" alt="Dollar Icon">
+                                            </div>
+                                            <div class="official-tournament-dashboard-number">
+                                                <h5>@tournament.Prize</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-6">
+                                        <div class="official-tournament-dashboard-icon-number">
+                                            <div class="official-tournament-dashboard-icon">
+                                                <img src="assets/images/star-icon-image.png" alt="Star Icon">
+                                            </div>
+                                            <div class="official-tournament-dashboard-number">
+                                                <h5>@tournament.StarRating</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="official-tournament-card-bottom-btn">
+                                            <a class="@(tournament.IsViewEntries ? "view-entries-btn" : "play-now-btn")" href="@tournament.ActionLink">
+                                                @(tournament.IsViewEntries ? "View Entries" : "Play Now")
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public bool IsMobile { get; set; } = false;
+
+    private string SearchQuery { get; set; } = string.Empty;
+
+    private List<Tournament> Tournaments = new()
+    {
+        new Tournament
+        {
+            Type = "Traditional",
+            ParticipantCount = 2197,
+            Duration = "1 Day",
+            Prize = "$1000",
+            StarRating = "2 / 3",
+            ActionLink = "/view-entries",
+            IsViewEntries = true
+        },
+        new Tournament
+        {
+            Type = "Fantasy",
+            ParticipantCount = 3109,
+            Duration = "1 Day",
+            Prize = "$1000",
+            StarRating = "2 / 3",
+            ActionLink = "#",
+            IsViewEntries = false
+        },
+        new Tournament
+        {
+            Type = "Random Pick",
+            ParticipantCount = 1593,
+            Duration = "1 Day",
+            Prize = "$1000",
+            StarRating = "2 / 3",
+            ActionLink = "/spin",
+            IsViewEntries = false
+        }
+    };
+
+    private List<Tournament> FilteredTournaments => string.IsNullOrWhiteSpace(SearchQuery)
+        ? Tournaments
+        : Tournaments.Where(t => t.Type != null && t.Type.Contains(SearchQuery, StringComparison.OrdinalIgnoreCase)).ToList();
+
+    private void SearchTournaments()
+    {
+        // Implement search functionality as needed
+        // For demonstration, we're filtering the list based on the SearchQuery
+    }
+
+    private string GetColumnClass()
+    {
+        if (IsMobile)
+        {
+            return "col-12";
+        }
+        else
+        {
+            return "col-lg-4 col-md-6";
+        }
+    }
+
+    public class Tournament
+    {
+        public string? Type { get; set; }
+        public int ParticipantCount { get; set; }
+        public string? Duration { get; set; }
+        public string? Prize { get; set; }
+        public string? StarRating { get; set; }
+        public string? ActionLink { get; set; }
+        public bool IsViewEntries { get; set; }
+    }
+}

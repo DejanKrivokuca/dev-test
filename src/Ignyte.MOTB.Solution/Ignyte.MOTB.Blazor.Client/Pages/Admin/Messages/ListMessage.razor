@@ -1,4 +1,5 @@
 ﻿@page "/administrator/messages"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Messages
 @using Ignyte.MOTB.BusinessLayer.Groups

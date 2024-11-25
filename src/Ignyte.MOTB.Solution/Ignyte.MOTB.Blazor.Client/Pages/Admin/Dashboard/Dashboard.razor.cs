@@ -1,6 +1,6 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;

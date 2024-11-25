@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.DataLayer.Authentication.Entities;
+﻿using Ignyte.MOTB.DataAccess.Users.Entities;
 
 namespace Ignyte.Testplanr.Blazor;
 

@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
@@ -7,6 +6,7 @@ using Telerik.Blazor;
 using Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {

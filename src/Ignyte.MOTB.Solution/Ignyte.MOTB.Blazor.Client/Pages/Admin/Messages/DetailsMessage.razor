@@ -1,4 +1,5 @@
 ﻿@page "/administrator/detailsmessage/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Messages
 @using Ignyte.MOTB.RazorComponents

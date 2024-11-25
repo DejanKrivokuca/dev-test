@@ -4,6 +4,7 @@
 @using Ignyte.MOTB.BusinessLayer.UserRoles
 @using Ignyte.MOTB.BusinessLayer.Users
 @using Ignyte.MOTB.DataAccess.UserRoles
+@using Ignyte.MOTB.DataAccess.Users
 
 
 @inject UserManager<ApplicationUser> UserManager
@@ -13,8 +14,8 @@
 @inject ViewModel<UserPasswordValidator> passwordVm
 @inject IDataPortal<UserPasswordValidator> passwordDataPortal
 
-@inject ViewModel<UserIdentityValidator> identityVm
-@inject IDataPortal<UserIdentityValidator> identityDataPortal
+@inject ViewModel<UserCreateIdentityValidator> identityCreateVm
+@inject IDataPortal<UserCreateIdentityValidator> identityCreateDataPortal
 
 @inject Csla.Blazor.ViewModel<UserRole> identityUserRole
 @inject Csla.IDataPortal<UserRole> identityUserRole_DataPortal
@@ -49,21 +50,21 @@
                     <div class="row">
                         <div class="col-12 mb-4">
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property="@(identityVm.GetPropertyInfo(() => identityVm.Model.Username))" />
+                                <TextInputRow UseInternalCss="false" Property="@(identityCreateVm.GetPropertyInfo(() => identityCreateVm.Model.Username))" />
                             </div>
                         </div>
                         <div class="col-12 mb-4">
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property="@(identityVm.GetPropertyInfo(() => identityVm.Model.Email))" />
+                                <TextInputRow UseInternalCss="false" Property="@(identityCreateVm.GetPropertyInfo(() => identityCreateVm.Model.Email))" />
                             </div>
                         </div>
                         <div class="col-12 mb-4">
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property="@(identityVm.GetPropertyInfo(() => identityVm.Model.PhoneNumber))" />
+                                <TextInputRow UseInternalCss="false" Property="@(identityCreateVm.GetPropertyInfo(() => identityCreateVm.Model.PhoneNumber))" />
                             </div>
                         </div>
                         <div class="col-md-12 group-create-cancel-create-btn mb-4">
-                            <button class="create-btn" @onclick=SaveAsync disabled="@(!identityVm.Model.IsSavable)">Save</button>
+                            <button class="create-btn" @onclick=SaveAsync disabled="@(!identityCreateVm.Model.IsSavable)">Save</button>
                             <button class="cancel-btn" @onclick=@(async () => await DeleteUserAsync())>Delete user</button>
                         </div>
                     </div>

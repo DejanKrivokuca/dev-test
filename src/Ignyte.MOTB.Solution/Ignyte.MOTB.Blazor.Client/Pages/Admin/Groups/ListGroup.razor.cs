@@ -1,9 +1,11 @@
 ﻿using Csla;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class ListGroup : ComponentBase
@@ -94,10 +96,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModeElements.RenderModes.WasmInteractive or RenderModeElements.RenderModes.ServerInteractive)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModeElements.RenderModes.ServerInteractive)
+                    if (localRenderMode is RenderModes.ServerInteractive)
                     {
                         StateHasChanged();
                         _groupListGrid.RefreshDataAsync();

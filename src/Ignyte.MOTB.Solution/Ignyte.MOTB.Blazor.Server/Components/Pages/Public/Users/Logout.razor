@@ -1,0 +1,34 @@
+﻿@page "/logout"
+
+@rendermode InteractiveServer
+
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@using System.Security.Claims
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager NavigationManager
+
+<h3>Logout</h3>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        var httpContext = httpContextAccessor.HttpContext;
+        if (httpContext != null)
+        {
+            var principal = httpContext.User;
+            if (principal.Identity is not null && principal.Identity.IsAuthenticated)
+            {
+                await httpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+
+                httpContext.Response.Cookies.Delete(".AspNetCore.Identity.Application", new CookieOptions { Path = "/", });
+
+                httpContext.Response.Cookies.Delete(".AspNetCore.Identity.External", new CookieOptions { Path = "/" });
+
+                httpContext.Response.Cookies.Delete(".AspNetCore.Identity.TwoFactor", new CookieOptions { Path = "/" });
+            }
+        }
+
+        NavigationManager.NavigateTo("/");
+    }
+}

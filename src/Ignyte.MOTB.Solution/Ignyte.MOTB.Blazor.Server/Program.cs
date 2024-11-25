@@ -1,5 +1,4 @@
 using Csla.Configuration;
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
@@ -14,7 +13,8 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Ignyte.MOTB.Blazor.Server.Components;
 using Csla;
-using Ignyte.MOTB.RazorComponents.Services;
+using Ignyte.MOTB.DataAccess.Users;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -82,7 +82,6 @@ builder.Services.AddCsla(o => o
 // configure DAL
 // for DLG
 builder.Services.AddDLGDal();
-builder.Services.AddSingleton<ToastService>();
 
 builder.Services.AddAuthentication(options =>
 {
@@ -103,8 +102,9 @@ builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/login";
-    options.LogoutPath = "/signout";
+    options.LogoutPath = "/logout";
     options.AccessDeniedPath = "/accessdenied";
+    options.ReturnUrlParameter = "ReturnUrl";
     options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
     options.Cookie.MaxAge = options.ExpireTimeSpan;
     options.SlidingExpiration = true;

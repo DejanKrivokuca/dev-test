@@ -1,11 +1,9 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Entities;
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.DataAccess.Groups.Query;
 using Microsoft.AspNetCore.Components;
+using System.Security.Claims;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.QuickGrid;
-using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
@@ -15,9 +13,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         public List<Group> listGroupsMemberCount = new List<Group>();
         public int publicGroupCount = 0;
         public int privateGroupCount = 0;
+        private AuthenticationState authState = null!;
 
-        public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+        private string _errorMessage = string.Empty;
+        public bool IsInteractive { get; set; }
+
+        private string GetClaim(string claimType)
+        {
+            var claimContent = "N/A";
+            try
+            {
+                claimContent  = authState.User.FindFirst(claimType)?.Value ?? "N/A";
+            }catch (Exception ex)
+            {
+                _errorMessage = ex.Message;
+            }
+
+            return claimContent;
+        }
+
+        private IEnumerable<string> GetRoles()
+        {
+            return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
+        }
 
         /// <summary>
         ///
@@ -43,11 +62,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             return Task.CompletedTask;
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
+            authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();

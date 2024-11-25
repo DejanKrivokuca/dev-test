@@ -1,4 +1,4 @@
-﻿namespace Ignyte.MOTB.DataLayer.Authentication.Entities;
+﻿namespace Ignyte.MOTB.DataAccess.Users.Entities;
 
 public class DlgIdentityRole : DlgIdentityRole<DlgIdentityUser, DlgIdentityRoleClaim>
 {
@@ -28,12 +28,12 @@ public class DlgIdentityRole<TUser, TRoleClaim>
     /// <summary>
     /// A navigation property for the users in this role.
     /// </summary>
-    public virtual IReadOnlyCollection<TUser> Users { get; internal set; } = [];
+    public virtual IReadOnlyCollection<TUser> Users { get; set; } = [];
 
     /// <summary>
     /// A navigation property for the claims this role has.
     /// </summary>
-    public virtual IReadOnlyCollection<TRoleClaim> Claims { get; internal set; } = [];
+    public virtual IReadOnlyCollection<TRoleClaim> Claims { get; set; } = [];
 
     /// <summary>
     /// Returns the name of the role.

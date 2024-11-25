@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace Ignyte.MOTB.DataLayer.Authentication.Entities;
+namespace Ignyte.MOTB.DataAccess.Users.Entities;
 
 public class DlgIdentityUserLogin
 {

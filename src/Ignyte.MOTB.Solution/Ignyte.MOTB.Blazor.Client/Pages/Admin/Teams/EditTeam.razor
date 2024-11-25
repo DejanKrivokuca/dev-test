@@ -1,14 +1,11 @@
 @page "/administrator/editteam"
 @page "/administrator/editteam/{Key:guid}"
-@using Ignyte.MOTB.BusinessLayer.Teams
+@attribute [Authorize(Roles = "Administrator")]
 
-@* @attribute [StreamRendering] *@
-@* @rendermode  InteractiveServer *@
-@rendermode  InteractiveAuto
+@using Ignyte.MOTB.BusinessLayer.Teams
 
 @inject IDataPortal<Team> teamPortal
 @inject ViewModel<Team> vm
-
 
 @if (AsComponent)
 {
@@ -16,6 +13,10 @@
 }
 else
 {
+    @* @attribute [StreamRendering] *@
+    @* @rendermode  InteractiveServer *@
+    @rendermode  InteractiveAuto
+
     <PageTitle>Edit team</PageTitle>
 
     <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
@@ -44,11 +45,12 @@ else
 else
 {
     if (AsComponent)
-    {   <div class="container">
-        <div class="row mb-child-remove mt-4">
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
-        </div>
+    {
+        <div class="container">
+            <div class="row mb-child-remove mt-4">
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+            </div>
         </div>
         <BackDeleteSaveGroup>
             <a class="cancel-btn" @onclick="OnCancelClickMethod">Cancel</a>

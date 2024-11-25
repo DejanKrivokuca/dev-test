@@ -1,5 +1,5 @@
 ﻿
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users

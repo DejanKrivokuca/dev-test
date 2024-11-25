@@ -1,9 +1,9 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using System.Diagnostics;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {

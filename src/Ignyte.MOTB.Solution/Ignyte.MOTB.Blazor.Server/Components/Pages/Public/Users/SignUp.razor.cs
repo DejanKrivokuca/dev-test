@@ -1,9 +1,6 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users;
+﻿using Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users;
 using Ignyte.MOTB.DataAccess.UserRoles;
 using Ignyte.MOTB.DataLayer.Scripts;
-using Ignyte.MOTB.RazorComponents.Services;
-using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {

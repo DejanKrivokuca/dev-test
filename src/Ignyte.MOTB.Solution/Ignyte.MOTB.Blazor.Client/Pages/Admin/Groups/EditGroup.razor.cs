@@ -1,5 +1,5 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 

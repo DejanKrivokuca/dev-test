@@ -4,6 +4,8 @@ using Ignyte.MOTB.DataAccess.Messages.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {
     public partial class ListMessage : ComponentBase
@@ -96,10 +98,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModeElements.RenderModes.WasmInteractive or RenderModeElements.RenderModes.ServerInteractive)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModeElements.RenderModes.ServerInteractive)
+                    if (localRenderMode is RenderModes.ServerInteractive)
                     {
                         StateHasChanged();
                         _messageListGrid.RefreshDataAsync();

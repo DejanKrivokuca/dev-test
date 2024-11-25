@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
@@ -38,10 +39,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModeElements.RenderModes.WasmInteractive or RenderModeElements.RenderModes.ServerInteractive)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModeElements.RenderModes.ServerInteractive)
+                    if (localRenderMode is RenderModes.ServerInteractive)
                     {
                         try
                         {

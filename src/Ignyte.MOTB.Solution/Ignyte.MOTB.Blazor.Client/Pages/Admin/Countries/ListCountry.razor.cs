@@ -1,5 +1,4 @@
 ﻿using Csla;
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Countries;
 using Ignyte.MOTB.DataAccess.Countries.Query;
@@ -9,6 +8,7 @@ using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 using Telerik.Blazor;
 using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {

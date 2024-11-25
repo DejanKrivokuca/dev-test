@@ -1,5 +1,6 @@
 ﻿@page "/administrator/editgroup"
 @page "/administrator/editgroup/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 

@@ -1,13 +1,25 @@
 ﻿@page "/administrator/createuser"
+@attribute [Authorize(Roles = "Administrator")]
+
 @inherits UserCreatorComponentBase
 
 @rendermode InteractiveServer
 
 @using Ignyte.MOTB.DataAccess.UserRoles
-@using Ignyte.MOTB.RazorComponents;
-@using Ignyte.MOTB.RazorComponents.CSLA;
 
-@if (userIdentityValidator.Model == null || identityUserRole.Model == null)
+<PageTitle>Create user</PageTitle>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
+
+<p style="background-color:red;color:white">@userVm.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@userCreateIdentityValidator.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@userPasswordValidator.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@identityUserRole.ViewModelErrorText</p>
+
+
+@if (userCreateIdentityValidator.Model == null || identityUserRole.Model == null)
 {
     <StaticText>
         <p>Loading ...</p>
@@ -23,13 +35,13 @@ else
                     <div class="row">
                         <div class="col-lg-4 col-md-12">
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Username))/>
+                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Username)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Email)) />
+                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Email)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.PhoneNumber)) />
+                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.PhoneNumber)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
                                 <MaskedInput IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password))/>
@@ -42,24 +54,24 @@ else
                             <div class="row">
                                 <div class="col-lg-6 col-md-12">
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.FirstName))" />
+                                        <TextInputRow UseInternalCss="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.FirstName))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.LastName))" />
+                                        <TextInputRow UseInternalCss="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.LastName))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.City))" />
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.City))" />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-md-12">
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.StreetAddress1))" />
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress1))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.StreetAddress2))" />
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress2))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.ZipPostalCode))" />
+                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.ZipPostalCode))" />
                                     </div>
                                 </div>
                             </div>
@@ -69,8 +81,8 @@ else
             </div>
             <div class="row">
                 <div class="group-create-cancel-create-btn">
-                    <a class="back-btn" href="/administrator/users">Back to Settings</a>
-                    <button class="create-btn" @onclick="() => CreteNewUserAsync(CustomerRoleId)" disabled="@(!(userIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Create</button>
+                    <a class="back-btn" href="/administrator/users">Back to Users</a>
+                    <button class="create-btn" @onclick="() => CreateNewUserAsync(CustomerRoleId)" disabled="@(!(userCreateIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Create</button>
                 </div>
             </div>
         </div>

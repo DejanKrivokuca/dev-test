@@ -1,7 +1,7 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.BracketSizes;
+﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;

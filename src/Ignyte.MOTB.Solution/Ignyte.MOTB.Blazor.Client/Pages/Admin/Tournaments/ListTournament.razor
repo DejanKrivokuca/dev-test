@@ -1,8 +1,7 @@
 ﻿@page "/administrator/tournaments"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Tournaments
-@using Ignyte.MOTB.DataAccess.Tournaments.Query
-@using Newtonsoft.Json
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@

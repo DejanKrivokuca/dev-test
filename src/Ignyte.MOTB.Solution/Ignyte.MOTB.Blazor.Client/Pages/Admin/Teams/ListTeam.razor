@@ -1,12 +1,7 @@
 @page "/administrator/teams"
-@using Ignyte.MOTB.BusinessLayer.Teams
+@attribute [Authorize(Roles = "Administrator")]
 
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
-@rendermode InteractiveAuto
+@using Ignyte.MOTB.BusinessLayer.Teams
 
 @inject IDataPortal<TeamList> teamListPortal
 @inject IDataPortal<ReadOnlyTeamListTotalCount> readOnlyTeamListTotalCount
@@ -19,6 +14,13 @@
 }
 else
 {
+    @* @attribute [StreamRendering] *@
+    @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
+    @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+    @* @rendermode InteractiveServer *@
+    @* @rendermode InteractiveWebAssembly *@
+    @rendermode InteractiveAuto
+
     <PageTitle>Teams</PageTitle>
 
     <p class="alert-danger">@vm.ViewModelErrorText</p>

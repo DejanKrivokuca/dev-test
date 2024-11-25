@@ -1,7 +1,6 @@
 using Csla.Configuration;
 using Ignyte.MOTB.Blazor.Client;
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.Services;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -19,7 +18,6 @@ var basUrl = builder.Configuration.Get<ClientAppSettings>()?.BaseURL;
 var dataPortalUrl = builder.Configuration.Get<ClientAppSettings>()?.DataPortalURL;
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(basUrl ?? string.Empty) });
-builder.Services.AddSingleton<ToastService>();
 
 builder.Services.AddCsla(o => o
     .AddBlazorWebAssembly(o => o.SyncContextWithServer = true)

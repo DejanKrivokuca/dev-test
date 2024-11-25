@@ -1,17 +1,13 @@
 @page "/administrator/tournamentToTeams"
-@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@attribute [Authorize(Roles = "Administrator")]
 
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
-@rendermode InteractiveAuto
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 @inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
 @inject IDataPortal<ReadOnlyTournamentToTeamListTotalCount> readOnlyTournamentToTeamListTotalCount
 @inject ViewModel<TournamentToTeamList> vm
 @inject ILogger<ListTournamentToTeam> Logger
+
 
 @if (AsComponent)
 {
@@ -19,6 +15,13 @@
 }
 else
 {
+    @* @attribute [StreamRendering] *@
+    @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
+    @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+    @* @rendermode InteractiveServer *@
+    @* @rendermode InteractiveWebAssembly *@
+    @rendermode InteractiveAuto
+
     <PageTitle>TournamentToTeams</PageTitle>
 
     <p class="alert-danger">@vm.ViewModelErrorText</p>

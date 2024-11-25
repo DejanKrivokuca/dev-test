@@ -1,0 +1,150 @@
+﻿<!-- Shared/MyGroupSection.razor -->
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="official-tournament-dashboard-my-group-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="official-tournament-dashboard-inner-title-section">
+                    <h5>My Group</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="official-tournament-dashboard-group-card-total-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                @foreach (var group in Groups)
+                {
+                    <div class="@GetColumnClass()">
+                        <div class="official-tournament-dashboard-group-card">
+                            <a href="@group.Link">
+                                <div class="official-tournament-dashboard-group-card-title-section">
+                                    <div class="official-tournament-dashboard-group-card-title-rocket-icon">
+                                        <div class="official-tournament-dashboard-group-card-title">
+                                            <h4>@group.Name</h4>
+                                        </div>
+                                        <div class="official-tournament-dashboard-group-card-rocket-icon">
+                                            <i class="fa-solid fa-rocket"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="official-tournament-dashboard-icon-number-section">
+                                    <div class="row g-2">
+                                        <div class="col-md-6 col-6">
+                                            <div class="official-tournament-dashboard-icon-number">
+                                                <div class="official-tournament-dashboard-icon">
+                                                    <i class="fa-solid fa-user"></i>
+                                                </div>
+                                                <div class="official-tournament-dashboard-number">
+                                                    <h5>@group.UserCount</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-6">
+                                            <div class="official-tournament-dashboard-icon-number">
+                                                <div class="official-tournament-dashboard-icon">
+                                                    <img src="@group.ChartIcon" alt="Chart Icon">
+                                                </div>
+                                                <div class="official-tournament-dashboard-number">
+                                                    <h5>@group.Rank</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="official-tournament-card-team-name-icon">
+                                                <div class="official-tournament-card-team-name-text">
+                                                    <h5>@group.TournamentName</h5>
+                                                </div>
+                                                <div class="official-tournament-card-team-icon">
+                                                    <i class="@group.LockIconClass"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+                <div class="@GetColumnClass()">
+                    <div class="create-new-group">
+                        <a href="/group-create">
+                            <div class="create-new-group-plus-icon-text-section">
+                                <div class="create-new-group-plus-icon">
+                                    <i class="fa-solid fa-circle-plus"></i>
+                                </div>
+                                <div class="create-new-group-text">
+                                    <h5>Create A New Group</h5>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public bool IsMobile { get; set; } = false;
+
+    private List<Group> Groups = new()
+    {
+        new Group
+        {
+            Name = "The Guns",
+            Link = "/group-dashboard-home",
+            UserCount = 10,
+            ChartIcon = "assets/images/chart-column-icon-image.png",
+            Rank = "8th",
+            TournamentName = "2024 NCAA Men's Football",
+            LockIconClass = "fa-solid fa-lock-keyhole"
+        },
+        new Group
+        {
+            Name = "Fun Boys",
+            Link = "#",
+            UserCount = 156,
+            ChartIcon = "assets/images/chart-column-icon-image.png",
+            Rank = "8th",
+            TournamentName = "2024 NCAA Men's Football",
+            LockIconClass = "fa-regular fa-lock-keyhole-open"
+        },
+        new Group
+        {
+            Name = "Sport Maniacs",
+            Link = "#",
+            UserCount = 6,
+            ChartIcon = "assets/images/chart-column-icon-image.png",
+            Rank = "3rd",
+            TournamentName = "3 Active Tournaments",
+            LockIconClass = "fa-solid fa-lock-keyhole"
+        }
+    };
+
+    private string GetColumnClass()
+    {
+        if (IsMobile)
+        {
+            return "col-12 mb-3";
+        }
+        else
+        {
+            return "col-xl-3 col-lg-4 col-md-6";
+        }
+    }
+
+    public class Group
+    {
+        public string? Name { get; set; }
+        public string? Link { get; set; }
+        public int UserCount { get; set; }
+        public string? ChartIcon { get; set; }
+        public string? Rank { get; set; }
+        public string? TournamentName { get; set; }
+        public string? LockIconClass { get; set; }
+    }
+}

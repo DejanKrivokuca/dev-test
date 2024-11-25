@@ -3,11 +3,56 @@ using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Model;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.Identity;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class UserDLGDal : IUserDal
     {
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
+
+        public UserDLGDal(
+            UserManager<ApplicationUser> userManager,
+            SignInManager<ApplicationUser> signInManager)
+        {
+            _userManager = userManager;
+            _signInManager = signInManager;
+        }
+        public async Task<ApplicationUser> FetchAsync(string? username, string? password)
+        {
+            try
+            {
+                var result = await _signInManager.PasswordSignInAsync(username, password, isPersistent: false,
+                    lockoutOnFailure: false);
+
+                if (result.Succeeded)
+                {
+                    var user = await _userManager.FindByNameAsync(username);
+
+
+                    var activeRole = string.Empty;
+                    if (user != null)
+                    {
+                        activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
+                    }
+
+                    user.ActiveRole = activeRole ?? string.Empty;
+
+                    return user;
+                }
+                else
+                {
+                    return await Task.FromResult<ApplicationUser>(null);
+                }
+            }
+            catch (Exception ex)
+            { 
+                return await Task.FromResult<ApplicationUser>(null);
+            }
+
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -164,12 +209,20 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                     var dbUserTotalCount = await TIdentityUser.SelectAllCountByPredictAsync(predict);
 
+                    // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
                     var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
 
-                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / (int)userListQueryPageObject.Take);
+                    var defaultTake = 10;
+                    if (userListQueryPageObject.Take != null)
+                    {
+                        defaultTake = userListQueryPageObject.Take.Value;
+                    }
 
-                    var pageSize = userListQueryPageObject.Take;
-                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) / userListQueryPageObject.Take;
+                    // Calculate total pages
+                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / defaultTake);
+
+                    var pageSize = defaultTake;
+                    var goToPage = (defaultTake + userListQueryPageObject.Skip) / defaultTake;
 
                     if (goToPage > totalPages || goToPage <= 0)
                     {
@@ -210,12 +263,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
                     var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
 
-                    // Calculate total pages
-                    var totalPages =
-                        (int)Math.Ceiling((double)dbUserTotalCount / (int)userListQueryPageObject.Take);
+                    var defaultTake = 10;
+                    if (userListQueryPageObject.Take != null)
+                    {
+                        defaultTake = userListQueryPageObject.Take.Value;
+                    }
 
-                    var pageSize = userListQueryPageObject.Take;
-                    var goToPage = (userListQueryPageObject.Take + userListQueryPageObject.Skip) / userListQueryPageObject.Take;
+                    // Calculate total pages
+                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / defaultTake);
+
+                    var pageSize = defaultTake;
+                    var goToPage = (defaultTake + userListQueryPageObject.Skip) / defaultTake;
 
                     if (goToPage > totalPages || goToPage <= 0)
                     {
@@ -359,8 +417,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="dbUser"></param>
         /// <returns></returns>
-        private static UserDTO CreateDTOForFetch(TIdentityUser dbUser)
+        private UserDTO CreateDTOForFetch(TIdentityUser dbUser)
         {
+            var user = _userManager.FindByNameAsync(dbUser.Username).GetAwaiter().GetResult();
+
+
+            var activeRole = string.Empty;
+            if (user != null)
+            {
+                activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
+            }
+
             return new UserDTO
             {
                 // Identity
@@ -371,6 +438,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 PhoneNumber = dbUser.PhoneNumber,
                 PhoneNumberConfirmed = dbUser.PhoneNumberConfirmed,
                 TwoFactorEnabled = dbUser.TwoFactorEnabled,
+                ActiveRole = activeRole ?? string.Empty,
 
                 // CSLA
                 TStateProvinceKey = dbUser.TStateProvinceKey,

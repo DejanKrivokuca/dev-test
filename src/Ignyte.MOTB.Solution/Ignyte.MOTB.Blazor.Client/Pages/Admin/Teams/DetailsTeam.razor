@@ -1,4 +1,6 @@
 @page "/administrator/detailsteam/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.Teams
 
 @inject IDataPortal<Team> teamPortal

@@ -1,8 +1,10 @@
 ﻿@page "/administrator/users"
+@attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveServer
 @using Ignyte.MOTB.BusinessLayer.UserRoles
 @using Ignyte.MOTB.BusinessLayer.Users
+@using Ignyte.MOTB.DataAccess.Users
 
 @inject IDataPortal<UserList> userListDataPortal
 @inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCountDataPortal
@@ -84,7 +86,8 @@ else
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.FirstName)" Title="@FistName" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.LastName)" Title="@LastName" class="align-middle text-start description-width" Sortable="true" />
-                            
+                            <PropertyColumn Property="@(p => p.ActiveRole)" Title="@ActiveRole" class="align-middle text-start description-width" Sortable="true" />
+
                             <TemplateColumn Context="user" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">Edit</div>
                                 <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">Details</div>

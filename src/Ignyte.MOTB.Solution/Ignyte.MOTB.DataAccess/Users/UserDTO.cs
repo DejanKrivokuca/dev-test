@@ -1,4 +1,6 @@
-﻿namespace Ignyte.MOTB.DataAccess.Users
+﻿using Microsoft.AspNetCore.Authorization.Infrastructure;
+
+namespace Ignyte.MOTB.DataAccess.Users
 {
     public class UserDTO
     {
@@ -10,7 +12,9 @@
         public string PhoneNumber { get; set; } = string.Empty;
         public bool PhoneNumberConfirmed { get; set; } = false;
         public bool TwoFactorEnabled { get; set; } = false;
-
+        public string[] Roles { get; set; } = Array.Empty<string>();
+        public string ActiveRole { get; set; } = string.Empty;
+            
         // General data
         public Guid TStateProvinceKey { get; set; } = default;
         public Guid TCountryKey { get; set; } = default;

@@ -6,7 +6,7 @@ using Ignyte.MOTB.DataAccess.Users;
 
 namespace Ignyte.MOTB.BusinessLayer.Users
 {
-    public partial class UserIdentityValidator
+    public partial class UserCreateIdentityValidator
     {
 
         protected override void AddBusinessRules()
@@ -18,6 +18,10 @@ namespace Ignyte.MOTB.BusinessLayer.Users
 
             BusinessRules.AddRule(new Required(UserNameProperty){MessageText = $"{UserNameProperty.FriendlyName} is required"});
             BusinessRules.AddRule(new UserUsernameRule(UserNameProperty){Priority = 1});
+
+            BusinessRules.AddRule(new Required(FirstNameProperty){MessageText = $"{FirstNameProperty.FriendlyName} is required"});
+
+            BusinessRules.AddRule(new Required(LastNameProperty){MessageText = $"{LastNameProperty.FriendlyName} is required"});
         }
 
 
@@ -33,6 +37,12 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     Username = data.Username;
                     Email = data.Email;
                     PhoneNumber = data.PhoneNumber;
+                    FirstName = data.FirstName;
+                    LastName = data.LastName;
+                    StreetAddress1 = data.StreetAddress1;
+                    StreetAddress2 = data.StreetAddress2;
+                    City = data.City;
+                    ZipPostalCode = data.ZipPostalCode;
                 }
                 BusinessRules.CheckRules();
             }

@@ -1,4 +1,6 @@
 ﻿@page "/administrator/detailscountry/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.Countries
 
 @inject IDataPortal<Country> countryPortal

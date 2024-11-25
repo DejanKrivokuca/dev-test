@@ -1,4 +1,4 @@
-using Ignyte.MOTB.Blazor.Client.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;

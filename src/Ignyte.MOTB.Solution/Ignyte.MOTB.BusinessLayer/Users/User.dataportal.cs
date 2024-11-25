@@ -23,6 +23,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     PhoneNumber = user.PhoneNumber;
                     PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     TwoFactorEnabled = user.TwoFactorEnabled;
+                    ActiveRole = user.ActiveRole;
 
                     // General data
                     TStateProvinceKey = user.TStateProvinceKey;
@@ -36,7 +37,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     DateLastAccessed = user.DateLastAccessed;
                     DateJoined = user.DateJoined;
                 }
-
                 BusinessRules.CheckRules();
             }
             else
@@ -62,6 +62,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     PhoneNumber = user.PhoneNumber;
                     PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     TwoFactorEnabled = user.TwoFactorEnabled;
+                    ActiveRole = user.ActiveRole;
 
                     // General data
                     TStateProvinceKey = user.TStateProvinceKey;
@@ -93,6 +94,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             Email = data.Email;
             FirstName = data.FirstName;
             LastName = data.LastName;
+            ActiveRole = data.ActiveRole;
         }
 
         [Csla.Update]

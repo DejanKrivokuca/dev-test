@@ -1,4 +1,6 @@
 ﻿@page "/administrator/detailsgroup/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.Groups
 
 @inject IDataPortal<Group> groupEditPortal

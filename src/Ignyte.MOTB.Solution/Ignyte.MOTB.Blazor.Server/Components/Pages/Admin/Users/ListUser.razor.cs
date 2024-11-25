@@ -1,6 +1,7 @@
-﻿using Ignyte.MOTB.Blazor.Client.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Users;
+﻿using Ignyte.MOTB.BusinessLayer.Users;
+using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
@@ -34,6 +35,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private string Email => string.IsNullOrEmpty(_emailFilter) ? "Email" : "Email (F)";
         private string FistName => string.IsNullOrEmpty(_firstNameFilter) ? "First name" : "First name (F)";
         private string LastName => string.IsNullOrEmpty(_lastNameFilter) ? "Last name" : "Last name (F)";
+        public string ActiveRole =>  "Active role";
 
         GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
 

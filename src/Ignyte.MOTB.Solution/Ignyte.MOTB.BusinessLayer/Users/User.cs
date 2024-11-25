@@ -61,10 +61,15 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             set => SetProperty(TwoFactorEnabledProperty, value);
         }
 
+        public static readonly PropertyInfo<string> ActiveRoleProperty = RegisterProperty<string>(c => c.ActiveRole, friendlyName: "Active role");
+        public string ActiveRole
+        {
+            get => GetProperty(ActiveRoleProperty); 
+            set => SetProperty(ActiveRoleProperty, value);
+        }
+
         #endregion
-
-
-
+        
         public static readonly PropertyInfo<Guid> TStateProvinceKeyProperty = RegisterProperty<Guid>(c => c.TStateProvinceKey);
         public Guid TStateProvinceKey
         {

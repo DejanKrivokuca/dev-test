@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.DataLayer.Authentication.Entities;
+﻿using Ignyte.MOTB.DataAccess.Users.Entities;
 using Ignyte.MOTB.DataLayer.Authentication.Stores;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;

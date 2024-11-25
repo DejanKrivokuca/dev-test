@@ -1,6 +1,6 @@
-﻿using Ignyte.MOTB.DataLayer.Authentication.Entities;
+﻿using Ignyte.MOTB.DataAccess.Users.Entities;
 
-namespace Ignyte.MOTB.Blazor.Server;
+namespace Ignyte.MOTB.DataAccess.Users;
 
 public class ApplicationUser : DlgIdentityUser
 {
@@ -14,6 +14,7 @@ public class ApplicationUser : DlgIdentityUser
     public string ZipPostalCode { get; set; } = string.Empty;
     public string CreatedBy { get; set; } = string.Empty;
     public string Source { get; set; } = string.Empty;
+    public string ActiveRole { get; set; } = string.Empty;
     public DateTime? DateLastAccessed { get; set; } = default;
     public DateTime? DateJoined { get; set; } = default;
     public DateTime? DateCreated { get; set; } = default;

@@ -12,7 +12,7 @@ namespace Ignyte.MOTB.BusinessLayer.Rules
     {
         public ValidObjectKeyRule(IPropertyInfo primaryProperty) : base(primaryProperty)
         {
-            InputProperties = new List<IPropertyInfo> { PrimaryProperty };
+            InputProperties = new List<IPropertyInfo> { primaryProperty };
         }
 
         protected override void Execute(IRuleContext context)

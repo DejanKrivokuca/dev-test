@@ -1,134 +1,165 @@
-﻿<section class="nav">
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <NavLink class="brand" href="/administrator">
-                    <img class="img-fluid" src="/assets/images/logo.png" alt="">
-                </NavLink>
-                <div class="burger-phone-icon-section">
-                    <button type="button" class="burger" id="burger">
-                        <span class="burger-line"></span>
-                        <span class="burger-line"></span>
-                        <span class="burger-line"></span>
-                    </button>
-                </div>
-                <span class="overlay" id="overlay"></span>
-                <div class="menu menu-section has-user-avatar" id="menu">
-                    <ul class="menu-block">
-                        <li class="menu-item">
-                            <a class="menu-link" href="/administrator/dashboard">Dashboard</a>
-                        </li>
-                        <li class="menu-item">
-                            <a class="menu-link" href="/administrator/users">Users</a>
-                        </li>
-                        <li class="menu-item">
-                            <NavLink class="menu-link" href="/administrator/groups">Groups</NavLink>
-                        </li>
-                        <li class="menu-item">
-                            <a class="menu-link" href="/administrator/tournaments">Tournaments </a>
-                        </li>
-                        <li class="menu-item">
-                            <a class="menu-link" href="/administrator/messages">Messages</a>
-                        </li>
-                        <li class="menu-item">
-                            <a class="menu-link" href="/administrator/settings">Settings</a>
-                        </li>
-                    </ul>
-                    <div class="header-user-avatar-section">
-                        <div class="dropdown user-avatar">
-                            <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <span class="avatar">VS</span>
-                            </button>
-                            <div class="dropdown-menu">
-                                <a href="#" class="avatar-email text-break">avatarname.surname@isolutions.rs</a>
-                                <span class="avatar-big">VS</span>
-                                <h5 class="avatar-name">Avatarname Surname</h5>
-                                <div class="user-avatar-dropdown-links btn-block-vertical">
-                                    <a class="btn-base btn-logout" href="/login">Sign Out</a>
-                                </div>
+﻿@using System.Security.Claims
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
+<AuthorizeView Roles="Administrator">
+    <Authorized>
+        <section class="nav">
+            <header class="header">
+                <div class="container">
+                    <nav class="navbar">
+                        <NavLink class="brand" href="/administrator">
+                            <img class="img-fluid" src="/assets/images/logo.png" alt="">
+                        </NavLink>
+                        <div class="burger-phone-icon-section">
+                            <button type="button" class="burger" id="burger">
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                                <span class="burger-line"></span>
+                            </button>
+                        </div>
+                        <span class="overlay" id="overlay"></span>
+                        <div class="menu menu-section has-user-avatar" id="menu">
+                            <ul class="menu-block">
+                                <li class="menu-item">
+                                    <a class="menu-link" href="/administrator/dashboard">Dashboard</a>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="/administrator/users">Users</a>
+                                </li>
+                                <li class="menu-item">
+                                    <NavLink class="menu-link" href="/administrator/groups">Groups</NavLink>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="/administrator/tournaments">Tournaments </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="/administrator/messages">Messages</a>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="/administrator/settings">Settings</a>
+                                </li>
+                            </ul>
+                            <div class="header-user-avatar-section">
+                                <div class="dropdown user-avatar">
+                                    <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <span class="avatar">VS</span>
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
+                                        <span class="avatar-big">VS</span>
+                                        <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
+                                        <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
+                                        <div class="user-avatar-dropdown-links btn-block-vertical">
+                                            <a class="btn-base btn-logout" href="/logout">Sign Out</a>
+                                        </div>
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </nav>
                 </div>
-            </nav>
-        </div>
-    </header>
-</section>
-<section class="mobile-menu">
-    <section class="dashboard-mobile-version-nav">
-        <div class="nav-logo-bars-section">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-6 col-6">
-                        <div class="dashboard-mobile-version-nav-logo">
-                            <NavLink href="/administrator">
-                                <img src="/assets/images/logo.png" alt="">
-                            </NavLink>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-6">
-                        <div class="bar-and-login-btn">
-                            <div class="container">
-                                <div class="row align-items-center flex-nowrap">
-                                    <div class="col-10 navbar justify-content-end">
+            </header>
+        </section>
+        <section class="mobile-menu">
+            <section class="dashboard-mobile-version-nav">
+                <div class="nav-logo-bars-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 col-6">
+                                <div class="dashboard-mobile-version-nav-logo">
+                                    <NavLink href="/administrator">
+                                        <img src="/assets/images/logo.png" alt="">
+                                    </NavLink>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-6">
+                                <div class="bar-and-login-btn">
+                                    <div class="container">
+                                        <div class="row align-items-center flex-nowrap">
+                                            <div class="col-10 navbar justify-content-end">
 
-                                        <div class="dropdown user-avatar">
-                                            <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <span class="avatar">VS</span>
-                                            </button>
-                                            <div class="dropdown-menu">
-                                                <a href="#" class="avatar-email text-break">avatarname.surname@isolutions.rs</a>
-                                                <span class="avatar-big">VS</span>
-                                                <h5 class="avatar-name">Avatarname Surname</h5>
-                                                <div class="user-avatar-dropdown-links btn-block-vertical">
-                                                    <a class="btn-base btn-logout" href="/login">Sign Out</a>
+                                                <div class="dropdown user-avatar">
+                                                    <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        <span class="avatar">VS</span>
+                                                    </button>
+                                                    <div class="dropdown-menu">
+                                                        <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
+                                                        <span class="avatar-big">VS</span>
+                                                        <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
+                                                        <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
+                                                        <div class="user-avatar-dropdown-links btn-block-vertical">
+                                                            <a class="btn-base btn-logout" href="/logout">Sign Out</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-2">
+                                                <div class="dashboard-mobile-version-bars-icon">
+                                                    <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                                    <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-2">
-                                        <div class="dashboard-mobile-version-bars-icon">
-                                            <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
-                                            <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-    <section class="dashboard-mobile-version-nav-link-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="dashboard-mobile-version-nav-link">
-                        <ul>
-                            <li>
-                                <a href="/administrator/dashboard">DASHBOARD</a>
-                            </li>
-                            <li>
-                                <a href="/administrator/users">USERS</a>
-                            </li>
-                            <li>
-                                <NavLink href="/administrator/groups">GROUPS</NavLink>
-                            </li>
-                            <li>
-                                <a href="/administrator/tournaments">TOURNAMENTS</a>
-                            </li>
-                            <li>
-                                <NavLink href="/administrator/messages">MESSAGES</NavLink>
-                            </li>
-                            <li>
-                                <NavLink href="/administrator/settings">SETTINGS</NavLink>
-                            </li>
-                        </ul>
+            </section>
+            <section class="dashboard-mobile-version-nav-link-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="dashboard-mobile-version-nav-link">
+                                <ul>
+                                    <li>
+                                        <a href="/administrator/dashboard">DASHBOARD</a>
+                                    </li>
+                                    <li>
+                                        <a href="/administrator/users">USERS</a>
+                                    </li>
+                                    <li>
+                                        <NavLink href="/administrator/groups">GROUPS</NavLink>
+                                    </li>
+                                    <li>
+                                        <a href="/administrator/tournaments">TOURNAMENTS</a>
+                                    </li>
+                                    <li>
+                                        <NavLink href="/administrator/messages">MESSAGES</NavLink>
+                                    </li>
+                                    <li>
+                                        <NavLink href="/administrator/settings">SETTINGS</NavLink>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-</section>
+            </section>
+        </section>
+    </Authorized>
+    <NotAuthorized>
+        <Header></Header>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    private AuthenticationState authState = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+    }
+
+    private string GetClaim(string claimType)
+    {
+        return authState.User.FindFirst(claimType)?.Value ?? "N/A";
+    }
+
+    private IEnumerable<string> GetRoles()
+    {
+        return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
+    }
+}

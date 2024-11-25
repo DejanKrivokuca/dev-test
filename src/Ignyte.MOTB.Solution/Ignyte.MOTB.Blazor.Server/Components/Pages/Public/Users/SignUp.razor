@@ -4,8 +4,16 @@
 @rendermode InteractiveServer
 
 <PageTitle>Sign up</PageTitle>
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
-@if (userIdentityValidator.Model == null || identityUserRole.Model == null)
+<p style="background-color:red;color:white">@userVm.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@userSignUpIdentityValidator.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@userPasswordValidator.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@identityUserRole.ViewModelErrorText</p>
+
+@if (userSignUpIdentityValidator.Model == null || identityUserRole.Model == null)
 {
     <StaticText UseMainWrapper="false">
         <h4>
@@ -26,19 +34,19 @@ else
                                     <h5>Sign Up</h5>
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Username)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.Username)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.Email)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.Email)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(userIdentityValidator.GetPropertyInfo(() => userIdentityValidator.Model.PhoneNumber)) UsePlaceholder=true />
+                                    <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.PhoneNumber)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
                                     <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) UsePlaceholder=true />
                                 </div>
                                 <div class="d-grid gap-2 sign-up-btn">
-                                    <button class="btn btn-primary btn-lg" @onclick="() => CreteNewUserAsync(CustomerRoleId)" disabled="@(!(userIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
+                                    <button class="btn btn-primary btn-lg" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
                                 </div>
                                 <div class="sign-up-now-text-btn">
                                     <p>Already have an account? <a class="sign-up-text-button docs-creator" @onclick=GoToLogin>Login Now</a></p>

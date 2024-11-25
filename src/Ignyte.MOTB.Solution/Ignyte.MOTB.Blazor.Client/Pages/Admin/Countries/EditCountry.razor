@@ -1,8 +1,9 @@
 ﻿@page "/administrator/editcountry"
 @page "/administrator/editcountry/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.Countries
-@using Telerik.Blazor.Components
-@using Telerik.Blazor
+
 
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@

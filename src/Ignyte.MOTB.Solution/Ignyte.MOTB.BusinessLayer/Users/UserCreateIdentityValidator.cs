@@ -6,7 +6,7 @@ using Ignyte.MOTB.DataAccess.Users;
 namespace Ignyte.MOTB.BusinessLayer.Users
 {
     [Serializable]
-    public partial class UserIdentityValidator : BusinessBase<UserIdentityValidator>
+    public partial class UserCreateIdentityValidator : BusinessBase<UserCreateIdentityValidator>
     {
 
         public static readonly PropertyInfo<string> UserNameProperty = RegisterProperty<string>(c => c.Username);

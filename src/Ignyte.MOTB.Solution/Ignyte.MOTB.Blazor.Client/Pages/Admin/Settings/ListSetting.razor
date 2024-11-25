@@ -1,6 +1,7 @@
 ﻿@page "/administrator/settings"
+@attribute [Authorize(Roles = "Administrator")]
+
 @using Ignyte.MOTB.BusinessLayer.Settings
-@using Ignyte.MOTB.RazorComponents
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@

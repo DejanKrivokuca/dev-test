@@ -1,5 +1,6 @@
 ﻿@using System.Net.Http
 @using System.Net.Http.Json
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Forms
 @using Microsoft.AspNetCore.Components.Routing
 @using Microsoft.AspNetCore.Components.Web
@@ -14,11 +15,10 @@
 @using Ignyte.MOTB.BusinessLayer
 @using Ignyte.MOTB.RazorComponents
 @using Ignyte.MOTB.RazorComponents.CSLA
-@using Ignyte.MOTB.Blazor.Client.RenderModeElements
-@using Ignyte.MOTB.RazorComponents.Services
+@using Ignyte.MOTB.RazorComponents.RenderModeElements
 @using Microsoft.AspNetCore.Components.QuickGrid
+@using Telerik.Blazor.Components
+@using Telerik.Blazor
 @inject RenderModeProvider RenderModeProviderInstance
 @inject StateManager StateManagerInstance
 @inject NavigationManager NavigationManagerInstance
-@inject ToastService ToastService
-

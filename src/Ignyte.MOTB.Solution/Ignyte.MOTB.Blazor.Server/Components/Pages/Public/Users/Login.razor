@@ -1,0 +1,56 @@
+﻿@page "/login"
+
+@using Ignyte.MOTB.BusinessLayer.Commands
+
+@inject IHttpContextAccessor httpContextAccessor
+@inject IDataPortal<UserValidation> portal
+
+<PageTitle>Sign up</PageTitle>
+
+<StaticText UseMainWrapper="false">
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+<!-- Login Section -->
+<section class="login-desktop-section">
+    <div class="container">
+        <div class="row justify-content-lg-center">
+            <div class="col-md-12">
+                <div class="row justify-content-md-center">
+                    <div class="col-xl-5 col-lg-8 col-md-9 col-12">
+                        <div class="login-card">
+                            <div class="login-card-title">
+                                <h5>Login</h5>
+                            </div>
+                            <EditForm Model="loginModel" OnSubmit="LoginUser" FormName="loginform" class="login-form">
+                                <DataAnnotationsValidator/>
+                                <ValidationSummary/>
+
+                                <div class="login-form-input">
+                                    <InputText @bind-Value="loginModel.Username" type="text" placeholder="Username" class="form-control"/>
+                                </div>
+                                <div class="login-form-input">
+                                    <div class="password-show-hide-eye-icon">
+                                        <span @onclick="TogglePasswordVisibility" class="fa fa-fw @(isPasswordVisible ? "fa-eye-slash" : "fa-eye") field-icon toggle-password"></span>
+                                    </div>
+                                    <InputText @bind-Value="loginModel.Password" type="@(isPasswordVisible ? "text" : "password")" placeholder="Password" class="form-control"/>
+                                </div>
+                                <div class="forgot-password-checkbox">
+                                    <InputCheckbox @bind-Value="loginModel.ForgotPassword" id="ForgotPassword"/>
+                                    <label for="ForgotPassword">Forgot Password?</label>
+                                </div>
+                                <div class="d-grid login-btn">
+                                    <button class="btn btn-primary btn-lg">Login</button>
+                                </div>
+                                <div class="sign-up-now-text-btn">
+                                    <p>Don’t have an account? <a class="sign-up-text-button" href="/signup">Sign up Now</a></p>
+                                </div>
+                            </EditForm>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -10,6 +10,8 @@
     <ProjectReference Include="..\Ignyte.MOTB.Blazor.Client\Ignyte.MOTB.Blazor.Client.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
+    <PackageReference Include="Azure.Identity" Version="1.11.4" />
     <PackageReference Include="Csla" Version="8.2.7" />
     <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
     <PackageReference Include="Csla.Blazor" Version="8.2.7" />

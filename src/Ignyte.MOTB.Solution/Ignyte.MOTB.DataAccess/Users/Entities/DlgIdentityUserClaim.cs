@@ -1,32 +1,32 @@
 ﻿using System.Security.Claims;
 
-namespace Ignyte.MOTB.DataLayer.Authentication.Entities;
+namespace Ignyte.MOTB.DataAccess.Users.Entities;
 
-public class DlgIdentityRoleClaim
+public class DlgIdentityUserClaim
 {
-    public DlgIdentityRoleClaim() { }
+    public DlgIdentityUserClaim() { }
 
-    public DlgIdentityRoleClaim(string type, string value)
+    public DlgIdentityUserClaim(string type, string value)
     {
         ClaimType = type;
         ClaimValue = value;
     }
 
-    public DlgIdentityRoleClaim(Claim claim)
+    public DlgIdentityUserClaim(Claim claim)
     {
         ClaimType = claim.Type;
         ClaimValue = claim.Value;
     }
 
     /// <summary>
-    /// Gets or sets the identifier for this role claim.
+    /// Gets or sets the identifier for this user claim.
     /// </summary>
     public virtual Guid? Id { get; set; } = default;
 
     /// <summary>
-    /// Gets or sets the of the primary key of the role associated with this claim.
+    /// Gets or sets the primary key of the user associated with this claim.
     /// </summary>
-    public virtual Guid RoleId { get; set; } = default!;
+    public virtual Guid UserId { get; set; } = default!;
 
     /// <summary>
     /// Gets or sets the claim type for this claim.
@@ -39,11 +39,11 @@ public class DlgIdentityRoleClaim
     public virtual string ClaimValue { get; set; } = string.Empty;
 
     /// <summary>
-    /// Constructs a new claim with the type and value.
+    /// Converts the entity into a Claim instance.
     /// </summary>
-    /// <returns>The <see cref="Claim"/> that was produced.</returns>
+    /// <returns></returns>
     public virtual Claim ToClaim()
     {
-        return new Claim(ClaimType!, ClaimValue!);
+        return new Claim(ClaimType, ClaimValue);
     }
 }

@@ -1,5 +1,6 @@
 ﻿@page "/administrator/editmessage"
 @page "/administrator/editmessage/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Messages
 @using Ignyte.MOTB.BusinessLayer.Groups

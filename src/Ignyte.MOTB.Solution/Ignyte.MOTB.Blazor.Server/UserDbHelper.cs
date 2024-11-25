@@ -1,4 +1,5 @@
 ﻿using Csla.Blazor;
+using Ignyte.MOTB.DataAccess.Users;
 using Microsoft.AspNetCore.Identity;
 
 namespace Ignyte.MOTB.Blazor.Server

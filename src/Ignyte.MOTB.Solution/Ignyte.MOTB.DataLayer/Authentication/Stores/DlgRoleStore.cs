@@ -1,7 +1,7 @@
-﻿using Ignyte.MOTB.DataLayer.Authentication.Entities;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using System.Security.Claims;
+using Ignyte.MOTB.DataAccess.Users.Entities;
 
 namespace Ignyte.MOTB.DataLayer.Authentication.Stores;
 

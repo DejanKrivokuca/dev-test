@@ -1,5 +1,6 @@
 ﻿@page "/administrator/edittournament"
 @page "/administrator/edittournament/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments

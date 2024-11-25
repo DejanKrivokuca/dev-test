@@ -1,4 +1,4 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.RenderModeElements
+﻿namespace Ignyte.MOTB.RazorComponents.RenderModeElements
 {
     public class ActiveCircuitState
     {
