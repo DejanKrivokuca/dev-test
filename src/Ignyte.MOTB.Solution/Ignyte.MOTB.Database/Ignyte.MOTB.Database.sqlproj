@@ -891,6 +891,14 @@
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracketSize_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGameType_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGameType_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGameType_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGameType_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToTournament_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToTournament_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToTournament_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToTournament_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_TIdentityUser_SelectAllCountByField.sql" />

@@ -383,6 +383,59 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(group);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Group"></param>
+        /// <returns></returns>
+        public async Task<GroupDTO> InsertPrivateGroupAsync(GroupDTO group)
+        {
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = EntityConstants.TIdentityUsername,
+                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                };
+                await dbMessageBoard.InsertAsync(true);
+
+                var dbGroup = new TGroup()
+                {
+                    Name = group.Name,
+                    IsPublic = group.IsPublic,
+                    ShortName = group.ShortName,
+                    LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                    TMessageBoardKey = (Guid)dbMessageBoard.Key
+                };
+
+                await dbGroup.InsertAsync(true);
+
+                var dbGroupToUser = new TGroupToUser()
+                {
+                    TGroupKey = dbGroup.Key.Value,
+                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    TStamp = DateTime.UtcNow,
+                    DateCreated = DateTime.UtcNow,
+                    CreatedBy = Environment.UserName,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+                
+                await dbGroupToUser.InsertAsync(true);
+
+                group.Key = dbGroup.Key;
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
+
+            return await Task.FromResult(group);
+        }
+
 
         /// <summary>
         /// 
@@ -415,6 +468,27 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
             {
+                var groupKeyQuery = from gt in TGroupToTournament.SelectAll()
+                                    where gt.TGroupKey == key
+                                    select gt.Key;
+
+                var groupToUserKeyQuery = from gu in TGroupToUser.SelectAll()
+                                          where gu.TGroupKey == key
+                                          select gu.Key;
+
+                var groupToTournamentKey = groupKeyQuery.FirstOrDefault();
+                var groupToUserKey = groupToUserKeyQuery.FirstOrDefault();
+
+                if (groupToTournamentKey != null)
+                {
+                    await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey((groupToTournamentKey)));
+                }
+
+                if (groupToUserKey != null)
+                {
+                    await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey((groupToUserKey)));
+                }
+
                 return await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
             }
 

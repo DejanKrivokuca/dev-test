@@ -78,7 +78,7 @@ else
                         <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteMessage(message.Key))">Delete</div>
                     </TemplateColumn>
                 </QuickGrid>
-                <Paginator State="@_pagination" />
+                @* <Paginator State="@_pagination" /> *@
             </div>
         </div>
 

@@ -2203,7 +2203,7 @@
         background: #fff;
         border-radius: 9px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-        height: 586px;
+        height: auto;
     }
 
     .group-dashboard-chatbox-left-side-contact-title-search-btn {

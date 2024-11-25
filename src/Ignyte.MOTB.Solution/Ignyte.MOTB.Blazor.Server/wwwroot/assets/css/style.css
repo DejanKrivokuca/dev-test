@@ -3270,6 +3270,10 @@ h5.group-subtitle {
     margin: 0px 0px;
 }
 
+.group-dashboard-stats-desktop-section .select-view-bracket-field-section .form-select {
+    margin-right: 1rem;
+}
+
 /* group-dashboard-stats-desktop-section css end*/
 
 /* group-dashboard-member-desktop-section css start */
@@ -4705,27 +4709,107 @@ h5.group-subtitle {
 
 /* bootstrap mod end */
 
-/* telerik notification start */
-.custom-notification-parent {
-    position: absolute; /* lets the notifications use this parent for positioning */
-    left: 50%;
-    top: 160px !important;
-    transform: translateX(-50%);
-    z-index: 9876; /* depends on other z-indexes on the page */
+/* telerik mod start ------------------------------- */
+/* telerik tab strip start */
+.motb-tab-strip .k-tabstrip-content {
+    padding: 0;
+    overflow: visible;
+    outline: 0 !important;
 }
 
-.custom-positioned-notifications {
-    position: relative; /* force the individual notifications respect the position of their parent */
-    flex-wrap: nowrap !important; /* display the individual notifications in a single column */
+.motb-tab-strip.k-tabstrip-top {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
 }
 
-.custom-notification-parent .k-notification-container .k-notification {
-    min-width: 300px;
-    width: auto;
-    max-width: 600px;
-    height: 42px !important;
-    font-size: 1rem;
-    text-align: center;
-    align-items: center;
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item {
+        color: #9095B5;
+        font-size: 16px;
+        font-weight: 500;
+        padding: 0 20px 20px;
+    }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover {
+            background: none;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
+            right: 20px;
+            left: 20px;
+            transition: all 0.2s ease-in-out;
+            display: block;
+            visibility: hidden;
+        }
+
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:active,
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active {
+            color: #181E47;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
+            border-bottom-width: 5px;
+            border-color: transparent;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active::after {
+            color: #181E47;
+            border-color: #008CD6;
+            visibility: visible;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
+            border-color: #008CD6;
+            visibility: visible;
+        }
+
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item > .k-link {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-tabstrip-items {
+        text-transform: none;
+    }
+
+@media (min-width: 576px) {
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child {
+        padding-left: 0;
+    }
+
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child {
+        padding-right: 0;
+    }
+
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child::after {
+        left: 0;
+    }
+
+    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child::after {
+        right: 0;
+    }
 }
-/* telerik notification end */
+
+@media (max-width: 1198.98px) {
+    .motb-tab-strip .k-tabstrip-items-wrapper {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        overflow-x: visible;
+        scrollbar-width: thin;
+    }
+
+        .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items {
+            display: block;
+        }
+
+            .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items .k-item {
+                display: inline-block;
+            }
+}
+
+/* telerik tab strip end */
+/* telerik mod end ------------------------------- */
