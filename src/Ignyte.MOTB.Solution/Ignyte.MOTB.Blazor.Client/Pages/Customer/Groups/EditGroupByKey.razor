@@ -6,6 +6,7 @@
 @using Telerik.Blazor
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Game
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
 @attribute [StreamRendering]
 @rendermode InteractiveAuto
@@ -2210,7 +2211,8 @@ else
                         </div>
                     </TabStripTab>
                     <TabStripTab Title="Social">
-                        <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-dashboard-home-mobile-section">
+                        <Social></Social>
+                        @* <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-dashboard-home-mobile-section">
 
 
 
@@ -2410,7 +2412,7 @@ else
                                 </div>
                             </div>
 
-                        </div>
+                        </div> *@
                     </TabStripTab>
                     <TabStripTab Title="Settings">
                         <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">

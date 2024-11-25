@@ -12,13 +12,13 @@
 @inject ILogger<Social> Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
 
-<h3>Social</h3>
+@* <h3>Social</h3> *@
 
 <p class="alert-danger">@messageListViewModel.ViewModelErrorText</p>
 
-<StaticText>
+@* <StaticText>
     <div class="alert-info">@_renderMode</div>
-</StaticText>
+</StaticText> *@
 
 @if (messageListViewModel.Model == null || !IsInteractive)
 {
@@ -34,7 +34,7 @@ else
             <div class="row align-items-center">
                 <div class="col-md-12">
                     <div class="individual-group-section-title">
-                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Group Messages</h4>
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Messages</h4>
                     </div>
                 </div>
             </div>

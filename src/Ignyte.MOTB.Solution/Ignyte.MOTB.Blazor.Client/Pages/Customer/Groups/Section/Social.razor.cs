@@ -43,7 +43,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     IsInteractive = true;
                     if (localRenderMode is RenderModeElements.RenderModes.ServerInteractive)
                     {
-                        StateHasChanged();
+                        try
+                        {
+                            StateHasChanged();
+                        }
+                        catch (Exception)
+                        {
+                            
+                        }
+                        
                         // _messageListGrid.RefreshDataAsync();
                     }
                 }
@@ -74,7 +82,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             _messageListProvider = async req =>
             {
-                Logger.LogInformation($"Mesage data provider StartIndex: {req.StartIndex} Count: {req.Count}\"");
+                //Logger.LogInformation($"Mesage data provider StartIndex: {req.StartIndex} Count: {req.Count}\"");
 
                 var messageListQueryPageObject = new MessageListQueryPageObject()
                 {
@@ -92,10 +100,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(jsonData, ""));
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                Logger.LogInformation($"Messages from database: {messageListViewModel.Model.Count} TotalCount: {_totalCount}\"");
-                Logger.LogInformation($"Message First: {messageListViewModel.Model.ToList()[0].MessageText}\"");
-                var lastMessageIndex = messageListViewModel.Model.ToList().Count - 1;
-                Logger.LogInformation($"Messages Last: {messageListViewModel.Model.ToList()[lastMessageIndex].MessageText}\"");
+                //Logger.LogInformation($"Messages from database: {messageListViewModel.Model.Count} TotalCount: {_totalCount}\"");
+                //Logger.LogInformation($"Message First: {messageListViewModel.Model.ToList()[0].MessageText}\"");
+                //var lastMessageIndex = messageListViewModel.Model.ToList().Count - 1;
+                //Logger.LogInformation($"Messages Last: {messageListViewModel.Model.ToList()[lastMessageIndex].MessageText}\"");
 
                 StateHasChanged();
                 if (messageListViewModel.Model != null)
