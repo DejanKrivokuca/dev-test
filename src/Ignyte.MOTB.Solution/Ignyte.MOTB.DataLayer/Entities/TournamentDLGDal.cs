@@ -249,6 +249,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         Name = tournament.Name,
                         DateTimeStart = tournament.DateTimeStart,
+                        DateTimeEnd = tournament.DateTimeEnd,
                         Year = tournament.Year,
                         TSportKey = tournament.TSportKey,
                         MasterTBracketKey = dbBracket.Key!.Value,
@@ -286,6 +287,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     dbTournament.Name = tournament.Name;
                     dbTournament.DateTimeStart = tournament.DateTimeStart;
+                    dbTournament.DateTimeEnd = tournament.DateTimeEnd;
                     dbTournament.Year = tournament.Year;
                     dbTournament.TSportKey = tournament.TSportKey;
                     dbTournament.MasterTBracketKey = (Guid)tournament.MasterTBracketKey!;
@@ -379,6 +381,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Key = tournament.Key,
                 Name = tournament.Name,
                 DateTimeStart = tournament.DateTimeStart,
+                DateTimeEnd = tournament.DateTimeEnd,
                 Year = tournament.Year,
                 TSportKey = tournament.TSportKey,
                 SportName = dbSport?.Name ?? "",

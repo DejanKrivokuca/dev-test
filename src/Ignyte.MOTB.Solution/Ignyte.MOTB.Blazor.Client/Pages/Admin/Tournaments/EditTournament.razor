@@ -49,6 +49,7 @@ else
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                     <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
                     <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>
+                    <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeEnd))" IsRequiredField="false"></DateInputRow>
                     <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></IntegerInputRow>
                     
                     <div class="col-md-6 mb-4">

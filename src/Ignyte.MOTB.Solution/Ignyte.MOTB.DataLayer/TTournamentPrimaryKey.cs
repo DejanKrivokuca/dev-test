@@ -1,7 +1,7 @@
 //
 // Class	:	TTournamentPrimaryKey.cs
-// Author	:  	Ignyte Software © 2011 (DLG 5.0.10.3)
-// Date		:	2024-10-23 12:50:49
+// Author	:  	Ignyte Software © 2011 (DLG 5.0.12.0)
+// Date		:	11/15/2024 1:58:19 PM
 //
 
 using System;
@@ -78,7 +78,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			2024-10-23 12:50:49				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///

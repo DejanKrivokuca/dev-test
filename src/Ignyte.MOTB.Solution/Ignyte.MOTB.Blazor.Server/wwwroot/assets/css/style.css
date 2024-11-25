@@ -4698,6 +4698,11 @@ h5.group-subtitle {
 .form-select {
     cursor: pointer;
 }
+
+.modal-content {
+    background-color: #F1F2F9;
+}
+
 /* bootstrap mod end */
 
 /* telerik notification start */

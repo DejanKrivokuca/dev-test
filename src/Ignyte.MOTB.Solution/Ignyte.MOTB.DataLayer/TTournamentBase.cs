@@ -1,7 +1,7 @@
 //
 // Class	:	TTournamentBase.cs
-// Author	:  	Ignyte Software © 2011 (DLG 5.0.10.3)
-// Date		:	2024-10-23 12:50:49
+// Author	:  	Ignyte Software © 2011 (DLG 5.0.12.0)
+// Date		:	11/15/2024 1:58:19 PM
 //
 
 using System;
@@ -31,6 +31,7 @@ namespace Ignyte.MOTB.DataLayer
 		public const string CreatedBy                 = "CreatedBy";
 		public const string LastUpdatedBy             = "LastUpdatedBy";
 		public const string Source                    = "Source";
+		public const string DateTimeEnd               = "DateTimeEnd";
 	}
 	
 	/// <summary>
@@ -57,6 +58,11 @@ namespace Ignyte.MOTB.DataLayer
 		private string?        	_createdBy               	= null;
 		private string?        	_lastUpdatedBy           	= null;
 		private string?        	_source                  	= null;
+		private DateTime?      	_dateTimeEnd             	= null;
+
+		private TGroupToTournaments? _tGroupToTournamentsTTournamentKey = null;
+		private TOfficialTournamentToGameTypes? _tOfficialTournamentToGameTypesTTournamentKey = null;
+		private TTournamentToTeams? _tTournamentToTeamsTTournamentKey = null;
 		
 		#endregion
 		
@@ -357,7 +363,85 @@ namespace Ignyte.MOTB.DataLayer
 				}
 			}
 		}
-      		
+      
+
+		
+		/// <summary>
+		/// This property is mapped to the "DateTimeEnd" field.  If null, the database will use the default value.
+		/// </summary>
+		public DateTime? DateTimeEnd
+		{
+			get 
+			{ 
+				return _dateTimeEnd;
+			}
+			set 
+			{
+			
+				_dateTimeEnd = value; 
+			}
+		}
+      
+
+		/// <summary>
+		/// Provides access to the related table 'TGroupToTournament'
+		/// </summary>
+		public TGroupToTournaments? TGroupToTournamentsUsingTTournamentKey
+		{
+			get 
+			{
+				if (_tGroupToTournamentsTTournamentKey is null && Key is not null)
+				{
+					_tGroupToTournamentsTTournamentKey = new TGroupToTournaments();
+					_tGroupToTournamentsTTournamentKey = TGroupToTournament.SelectAllByForeignKeyTTournamentKey(new TTournamentPrimaryKey(Key), _databaseHelper);
+				}                
+				return _tGroupToTournamentsTTournamentKey; 
+			}
+			set 
+			{
+				  _tGroupToTournamentsTTournamentKey = value;
+			}
+		}
+
+		/// <summary>
+		/// Provides access to the related table 'TOfficialTournamentToGameType'
+		/// </summary>
+		public TOfficialTournamentToGameTypes? TOfficialTournamentToGameTypesUsingTTournamentKey
+		{
+			get 
+			{
+				if (_tOfficialTournamentToGameTypesTTournamentKey is null && Key is not null)
+				{
+					_tOfficialTournamentToGameTypesTTournamentKey = new TOfficialTournamentToGameTypes();
+					_tOfficialTournamentToGameTypesTTournamentKey = TOfficialTournamentToGameType.SelectAllByForeignKeyTTournamentKey(new TTournamentPrimaryKey(Key), _databaseHelper);
+				}                
+				return _tOfficialTournamentToGameTypesTTournamentKey; 
+			}
+			set 
+			{
+				  _tOfficialTournamentToGameTypesTTournamentKey = value;
+			}
+		}
+
+		/// <summary>
+		/// Provides access to the related table 'TTournamentToTeam'
+		/// </summary>
+		public TTournamentToTeams? TTournamentToTeamsUsingTTournamentKey
+		{
+			get 
+			{
+				if (_tTournamentToTeamsTTournamentKey is null && Key is not null)
+				{
+					_tTournamentToTeamsTTournamentKey = new TTournamentToTeams();
+					_tTournamentToTeamsTTournamentKey = TTournamentToTeam.SelectAllByForeignKeyTTournamentKey(new TTournamentPrimaryKey(Key), _databaseHelper);
+				}                
+				return _tTournamentToTeamsTTournamentKey; 
+			}
+			set 
+			{
+				  _tTournamentToTeamsTTournamentKey = value;
+			}
+		}		
 		//This property is related to the table name that exist in database
 		public static string TableName
 		{
@@ -382,7 +466,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -460,7 +544,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -536,7 +620,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -590,7 +674,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -652,7 +736,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM		Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -731,7 +815,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM		Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -806,7 +890,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -868,7 +952,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -933,7 +1017,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -999,7 +1083,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1066,7 +1150,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1130,7 +1214,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1193,7 +1277,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1214,7 +1298,7 @@ namespace Ignyte.MOTB.DataLayer
 			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
 			
-			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectbyPrimaryKey");
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectByPrimaryKey");
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			if (dr.Read())
@@ -1247,7 +1331,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1268,7 +1352,7 @@ namespace Ignyte.MOTB.DataLayer
 			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
 			
-			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectbyPrimaryKey");
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectByPrimaryKey");
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			if (dr.Read())
@@ -1300,7 +1384,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1312,13 +1396,19 @@ namespace Ignyte.MOTB.DataLayer
             dh.CommandTimeOut = CommandTimeOut;
 			bool wasExecutionSuccessful = false;
 			
-			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@whereClause", DBNull.Value);
+			dh.AddParameter("@numberOfRecordsToReturn", DBNull.Value);	
+						// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
 			
 			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectAll");
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;	
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1337,7 +1427,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1349,13 +1439,133 @@ namespace Ignyte.MOTB.DataLayer
             dh.CommandTimeOut = CommandTimeOut;
 			bool wasExecutionSuccessful = false;
 			
-			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@whereClause", DBNull.Value);
+			dh.AddParameter("@numberOfRecordsToReturn", DBNull.Value);	
+						// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
 			
 			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectAll");
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
+			dr.Close();
+			dh.Dispose();
+			return list;
+			
+		}
+
+		/// <summary>
+		/// This method will return a filtered list of objects representing all records in the table.
+		/// </summary>
+		///
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		/// <param name="queryBuilderFunc" type="Func<IWhereStage, IOrderStage>">A function that accepts an `IWhereStage` to build a query using the fluent API.</param>
+		/// <param name="numberOfRecordsToReturn" type="int?">Specify the count for the records to be return, default all records.</param>
+		///
+		/// <returns>list of objects of class TTournament in the form of object of TTournaments </returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAll(Func<IWhereStage, IOrderStage> queryBuilderFunc, int? numberOfRecordsToReturn = null, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			
+			var builder = new QueryBuilder();
+            queryBuilderFunc(builder);
+            string query = builder.Build().ToString();
+			
+			// Pass the specified field and its value to the stored procedure.
+			if (!string.IsNullOrEmpty(query))
+			    dh.AddParameter("@whereClause", query);
+			else
+			    dh.AddParameter("@whereClause", DBNull.Value);
+			
+			if (numberOfRecordsToReturn is not null)
+			    dh.AddParameter("@numberOfRecordsToReturn", numberOfRecordsToReturn);
+			else
+			    dh.AddParameter("@numberOfRecordsToReturn", DBNull.Value);
+						// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectAll");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;	
+			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
+			dr.Close();
+			dh.Dispose();
+			return list;
+			
+		}
+
+		/// <summary>
+		/// This method will asynchronously return a filtered list of objects representing all records in the table.
+		/// </summary>
+		///
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		/// <param name="queryBuilderFunc" type="Func<IWhereStage, IOrderStage>">A function that accepts an `IWhereStage` to build a query using the fluent API.</param>
+		/// <param name="numberOfRecordsToReturn" type="int?">Specify the count for the records to be return, default all records.</param>
+		///
+		/// <returns>list of objects of class TTournament in the form of object of TTournaments </returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllAsync(Func<IWhereStage, IOrderStage> queryBuilderFunc, int? numberOfRecordsToReturn = null, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			
+			var builder = new QueryBuilder();
+            queryBuilderFunc(builder);
+            string query = builder.Build().ToString();
+			
+			// Pass the specified field and its value to the stored procedure.
+			if (!string.IsNullOrEmpty(query))
+			    dh.AddParameter("@whereClause", query);
+			else
+			    dh.AddParameter("@whereClause", DBNull.Value);
+			
+			if (numberOfRecordsToReturn is not null)
+			    dh.AddParameter("@numberOfRecordsToReturn", numberOfRecordsToReturn);
+			else
+			    dh.AddParameter("@numberOfRecordsToReturn", DBNull.Value);
+						// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectAll");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }	
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1376,7 +1586,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1402,7 +1612,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1430,7 +1640,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1465,6 +1675,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;	
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1487,7 +1701,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1522,6 +1736,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1543,7 +1761,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1567,6 +1785,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1588,7 +1810,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1612,6 +1834,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1638,7 +1864,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1669,6 +1895,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1695,7 +1925,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1726,6 +1956,10 @@ namespace Ignyte.MOTB.DataLayer
 			var dr = executionResult.Result!;
 			wasExecutionSuccessful = executionResult.WasSuccessful;
 			TTournaments list = PopulateObjectsFromReader(dr, dh);
+			foreach (var entity in list)
+            {
+				entity._databaseHelper = null;
+            }
 			dr.Close();
 			dh.Dispose();
 			return list;
@@ -1744,7 +1978,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1786,7 +2020,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1831,7 +2065,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1880,7 +2114,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1928,7 +2162,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1982,7 +2216,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2023,6 +2257,342 @@ namespace Ignyte.MOTB.DataLayer
 		}
 
 		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTGroupToTournamentsUsingTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectOneWithTGroupToTournamentsUsingTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TGroupToTournamentsUsingTTournamentKey = TGroupToTournament.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTGroupToTournamentsUsingTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectOneWithTGroupToTournamentsUsingTTournamentKey");			
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TGroupToTournamentsUsingTTournamentKey = TGroupToTournament.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TOfficialTournamentToGameTypesUsingTTournamentKey = TOfficialTournamentToGameType.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey");			
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TOfficialTournamentToGameTypesUsingTTournamentKey = TOfficialTournamentToGameType.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTTournamentToTeamsUsingTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectOneWithTTournamentToTeamsUsingTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TTournamentToTeamsUsingTTournamentKey = TTournamentToTeam.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTTournamentToTeamsUsingTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectOneWithTTournamentToTeamsUsingTTournamentKey");			
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TTournamentToTeamsUsingTTournamentKey = TTournamentToTeam.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
 		/// This method will select record based on the unique key value
 		/// </summary>
 		///
@@ -2036,7 +2606,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2093,7 +2663,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2150,7 +2720,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2195,7 +2765,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2235,7 +2805,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM		Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2311,7 +2881,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM		Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2390,7 +2960,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2440,7 +3010,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2490,7 +3060,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2539,7 +3109,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2588,7 +3158,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2639,7 +3209,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2693,7 +3263,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2748,7 +3318,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2801,7 +3371,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2872,7 +3442,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2945,7 +3515,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2994,7 +3564,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3043,7 +3613,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3094,7 +3664,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3148,7 +3718,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3203,7 +3773,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3256,7 +3826,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3327,7 +3897,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3400,7 +3970,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3449,7 +4019,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3498,7 +4068,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3549,7 +4119,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3603,7 +4173,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3658,7 +4228,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3711,7 +4281,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3782,7 +4352,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3853,7 +4423,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3879,6 +4449,11 @@ namespace Ignyte.MOTB.DataLayer
 			}
 			
 			obj.Source = rdr.GetString(rdr.GetOrdinal(TTournamentFields.Source));
+			if (!rdr.IsDBNull(rdr.GetOrdinal(TTournamentFields.DateTimeEnd)))
+			{
+				obj.DateTimeEnd = rdr.GetDateTime(rdr.GetOrdinal(TTournamentFields.DateTimeEnd));
+			}
+			
 
 		}
 
@@ -3895,7 +4470,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3928,7 +4503,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3971,7 +4546,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			10-23-2024 12:50:49 PM				Created function
+		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4038,6 +4613,12 @@ namespace Ignyte.MOTB.DataLayer
 			  dh.AddParameter("@Source", _source);
 			else
 			  dh.AddParameter("@Source", DBNull.Value );
+
+			// Pass the value of '_dateTimeEnd' as parameter 'DateTimeEnd' of the stored procedure.
+			if(_dateTimeEnd is not null)
+			  dh.AddParameter("@DateTimeEnd", _dateTimeEnd);
+			else
+			  dh.AddParameter("@DateTimeEnd", DBNull.Value );
 
 			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);

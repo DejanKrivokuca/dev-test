@@ -1,3 +1,52 @@
 ﻿@page "/customer/tournaments"
 
-<h1>Tournaments page</h1>
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
+
+<PageTitle>Tournaments</PageTitle>
+
+<LiveAndUpcomingTournaments />
+<PastTournaments />
+
+<!-- Modal -->
+<div class="modal fade" id="filter-btn-Modal" tabindex="-1" aria-labelledby="filter-btn-ModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <button type="button" class="btn-close filter-btn-close" data-bs-dismiss="modal"
+                    aria-label="Close">
+                <i class="fa-regular fa-circle-xmark"></i>
+            </button>
+            <div class="modal-header">
+                <h5 class="modal-title" id="filter-btn-ModalLabel">Filter By:</h5>
+            </div>
+            <div class="modal-body">
+                <div class="filter-button-select-option-section">
+                    <div class="mb-3">
+                        <select name="cars" id="cars" class="form-select">
+                            <option selected disabled value="year">Year</option>
+                            <option>2022</option>
+                            <option>2023</option>
+                            <option>2024</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <select name="cars" id="cars" class="form-select">
+                            <option selected disabled value="year">Pick a Sport</option>
+                            <option>Example 1</option>
+                            <option>Example 2</option>
+                            <option>Example 3</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <select name="cars" id="cars" class="form-select">
+                            <option selected disabled value="year">Pick a Tournament</option>
+                            <option>Example 1</option>
+                            <option>Example 2</option>
+                            <option>Example 3</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

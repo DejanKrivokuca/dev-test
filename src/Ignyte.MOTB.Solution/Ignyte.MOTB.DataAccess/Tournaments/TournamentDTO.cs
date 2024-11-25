@@ -22,6 +22,7 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
     [Required] public int Year { get; set; }= -1;
 
     [Required] public DateTime DateTimeStart { get; set; }
+    public DateTime? DateTimeEnd { get; set; }
 
     public int MaxEntriesPerPlayer { get; set; } = 1;
   }

@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_SelectAllByForeignKeyMasterTBracketKey
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.10.3)
-DATE	:	2024-10-23 12:50:48
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	11/15/2024 3:52:47 PM
 
 INPUTS	: 
 		@Key uniqueidentifier 

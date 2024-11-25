@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_Upsert
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.10.3)
-DATE	:	2024-10-23 12:50:48
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	11/15/2024 3:52:47 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -19,6 +19,7 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
+		@DateTimeEnd datetime = null  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -41,6 +42,7 @@ CREATE PROCEDURE [dbo].[gsp_TTournament_Upsert]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
+@DateTimeEnd datetime = null , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -58,12 +60,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TTournament_Insert @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournament_Insert @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TTournament WHERE [Key] = @Key)
-	EXEC gsp_TTournament_Update @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournament_Update @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@dlgErrorCode
 ELSE
-	EXEC gsp_TTournament_Insert @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournament_Insert @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_SelectByUQ_TTournament_YearName
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.10.3)
-DATE	:	2024-10-23 12:50:48
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	11/15/2024 3:52:47 PM
 
 INPUTS	: 
 		@Name nvarchar(100) 
@@ -24,7 +24,7 @@ AS
 SET NOCOUNT ON
 
 -- SELECT a row from the table
-SELECT	[Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source]
+SELECT	[Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd]
 FROM	[dbo].[TTournament]
 WHERE
 	[Name] = @Name

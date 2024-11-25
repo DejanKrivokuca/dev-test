@@ -70,6 +70,13 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             private set => LoadProperty(DateTimeStartProperty, value);
         }
 
+        public static readonly PropertyInfo<DateTime?> DateTimeEndProperty = RegisterProperty<DateTime?>(c => c.DateTimeEnd);
+        public DateTime? DateTimeEnd
+        {
+            get => GetProperty(DateTimeEndProperty);
+            private set => LoadProperty(DateTimeEndProperty, value);
+        }
+
         public static readonly PropertyInfo<int> MaxEntriesPerPlayerProperty = RegisterProperty<int>(c => c.MaxEntriesPerPlayer);
         public int MaxEntriesPerPlayer
         {

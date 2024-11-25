@@ -12,6 +12,7 @@ public partial class TournamentListModel: IModel
     public int Year { get; set; }
 
     public DateTime DateTimeStart { get; set; }
+    public DateTime? DateTimeEnd { get; set; }
 
     public int MaxEntriesPerPlayer { get; set; }
 

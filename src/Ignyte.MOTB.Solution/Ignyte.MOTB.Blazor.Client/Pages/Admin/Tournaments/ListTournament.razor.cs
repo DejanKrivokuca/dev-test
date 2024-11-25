@@ -33,6 +33,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
         public string? Year => "Year";
         public string? DateTimeStart => "DateTime start";
+        public string? DateTimeEnd => "DateTime end";
+
         public string? MaxEntriesPerPlayer => "Max entries per player";
 
         GridItemsProvider<Tournament>? _tournamentListProvider;

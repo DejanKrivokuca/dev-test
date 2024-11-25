@@ -1,0 +1,192 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.Sports
+@using Ignyte.MOTB.BusinessLayer.BracketSizes
+@using Ignyte.MOTB.DataAccess.Tournaments.Query
+@using Newtonsoft.Json
+
+@* @attribute [StreamRendering] *@
+@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
+@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+@* @rendermode InteractiveServer *@
+@* @rendermode InteractiveWebAssembly *@
+@rendermode InteractiveAuto
+
+@inject IDataPortal<TournamentList> tournamentListPortal
+@inject IDataPortal<SportList> sportListPortal
+@inject IDataPortal<BracketSizeList> bracketSizeListPortal
+@inject IDataPortal<ReadOnlyTournamentListTotalCount> tournamentListTotalCountPortal
+@inject ViewModel<TournamentList> vm
+@* @inject ILogger<ListTournament> Logger *@
+
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+@if (vm.Exception is not null)
+{
+    <p class="alert-danger">@vm.Exception.ToString()</p>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <p class="alert-danger">@_errorMessage</p>
+}
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Tournaments...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section tournament-page-tournament-inner-section">
+            <div class="tournament-card-total-section">
+                <div class="container">
+                    <div class="row g-xl-5 g-md-4">
+
+                        <div class="col-md-12">
+                            <div class="tournament-card-section-title">
+                                <div class="official-tournament-dashboard-inner-title-section">
+                                    <p>Live & Upcoming Tournaments</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="select-view-bracket-section for-desktop">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-12">
+                            <div class="all-select-section">
+                                <div class="row select-view-bracket-field-section">
+
+                                    <div class="col-md-3">
+                                        <select name="year" id="sources" @onchange="YearFilterChanged" class="form-select" placeholder="Select a Year">
+                                            <option value="-1">All years</option>
+                                            @foreach (var year in GetDistinctYears())
+                                            {
+                                                <option value="@year">@year</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <select name="sport" id="sources" @onchange="SportFilterChanged" class="form-select" placeholder="Select a Sport">
+                                            <option value="-1">All sports</option>
+                                            @foreach (var sport in _sportList)
+                                            {
+                                                <option value="@sport.Name">@sport.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <select name="bracketSize" id="sources" @onchange="BracketSizeFilterChanged" class="form-select" placeholder="Select a Bracket Size">
+                                            <option value="-1">All bracket sizes</option>
+                                            @foreach (var bracketSize in _bracketSizeList)
+                                            {
+                                                <option value="@bracketSize.Size">@bracketSize.Size</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="select-view-bracket-section for-mobile">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-6">
+                            <div class="individual-group-section-title">
+                                <h4>Find a Past Tournament </h4>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="view-bracket-button-section filter-button2">
+                                <a class="mobile-filter-btn" href="#" data-bs-toggle="modal"
+                                   data-bs-target="#filter-btn-Modal">
+                                    Filter &nbsp;<i class="fa-regular fa-angle-down"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tournament-card-total-section">
+                <div class="container">
+                    <div class="row g-xl-5 g-md-4">
+                        @foreach (var tournament in _filteredTournaments)
+                        {
+                            <div class="col-lg-4 col-md-6">
+                                <div class="tournament-card" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/detailstournament/{tournament.Key}"))">
+                                    <div class="tournament-card-image">
+                                        <img src="assets/images/tournament-card-image-02.jpg" alt="Tournament Image">
+                                    </div>
+                                    <div class="tournament-card-team-name">
+                                        <h4>@tournament.Name</h4>
+                                    </div>
+                                    <div class="tournament-card-timing-date">
+                                        @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
+                                        {
+                                            <h5>Starts @tournament.DateTimeStart.ToString("h:mm tt") EST</h5>
+                                        }
+                                        else
+                                        {
+                                            <h5>Started @tournament.DateTimeStart.ToString("h:mm tt") EST</h5>
+                                        }
+                                        <h5>@tournament.DateTimeStart.ToString("MMMM dd, yyyy")</h5>
+                                    </div>
+
+                                    <div class="tournament-card-timing-section">
+
+                                        @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
+                                        {
+                                            <div class="tournament-card-timing-icon-text-section">
+                                                <div class="tournament-card-timing-icon">
+                                                    <i class="fa-regular fa-clock"></i>
+                                                </div>
+                                                <div class="tournament-card-timing-text">
+                                                    <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
+                                                </div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="tournament-card-timing-icon-text-section">
+                                                <div class="tournament-card-timing-icon">
+                                                    <i class="fa-solid fa-futbol"></i>
+                                                </div>
+                                                <div class="tournament-card-progress-bar">
+                                                    <div class="progress">
+                                                        <div class="progress-value"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+
+                                        <div class="tournament-card-timing-icon-text-section">
+                                            <div class="tournament-card-timing-icon">
+                                                <i class="fa-solid fa-user-group"></i>
+                                            </div>
+                                            <div class="tournament-card-timing-text">
+                                                <h5>@tournament.BracketSize Teams</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </MainContainer>
+}

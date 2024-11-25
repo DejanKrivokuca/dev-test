@@ -30,6 +30,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             Key = data.Key;
             Name = data.Name;
             DateTimeStart = data.DateTimeStart;
+            DateTimeEnd = data.DateTimeEnd;
             Year = data.Year;
             TSportKey = data.TSportKey;
             SportName = data.SportName;
@@ -62,6 +63,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                         {
                             Name = Name,
                             DateTimeStart = DateTimeStart,
+                            DateTimeEnd = DateTimeEnd,
                             Year = Year,
                             TSportKey = TSportKey,
                             TBracketSizeKey = TBracketSizeKey,
@@ -84,6 +86,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     Key = Key,
                     Name = Name,
                     DateTimeStart = DateTimeStart,
+                    DateTimeEnd = DateTimeEnd,
                     Year = Year,
                     TSportKey = TSportKey,
                     MasterTBracketKey = MasterTBracketKey,
@@ -133,6 +136,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     Key = Key,
                     Name = Name,
                     DateTimeStart = DateTimeStart,
+                    DateTimeEnd = DateTimeEnd,
                     Year = Year,
                     TSportKey = TSportKey,
                     MasterTBracketKey = MasterTBracketKey,
