@@ -1566,11 +1566,11 @@ textarea {
     }
 
 .header-login-btn, .btn-sky-blue {
-    background: #008cd6;
+    background: #008cd6 !important;
 }
 
     .header-login-btn:hover, .btn-sky-blue:hover {
-        background: #2c5f80;
+        background: #2c5f80 !important;
     }
 
 .header-sign-up-btn {
@@ -2991,6 +2991,8 @@ textarea {
 
 .group-dashboard-home-desktop-top-icon {
     margin-left: 20px;
+    display: flex;
+    align-items: center;
 }
 
     .group-dashboard-home-desktop-top-icon a {
@@ -3004,11 +3006,30 @@ textarea {
         color: #fff;
         font-size: 20px;
         margin-right: 6px;
+        vertical-align: middle;
     }
 
         .group-dashboard-home-desktop-top-icon a:hover {
             background: #181E47;
         }
+
+.per-entry-notice {
+    text-align: center;
+    display: inline-block;
+    color: #2C5F80;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.per-entry-value {
+    letter-spacing: 0.02em;
+}
+
+.per-entry-notice > label {
+    display: block;
+    margin: 0;
+    font-size:0.94em;
+}
 
 .group-dashboard-home-desktop-top-title-icon-section {
     display: flex;
