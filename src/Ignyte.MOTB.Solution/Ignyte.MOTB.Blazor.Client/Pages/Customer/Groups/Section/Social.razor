@@ -3,8 +3,6 @@
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 
-@rendermode InteractiveServer
-
 @inject IDataPortal<MessageList> messageListPortal
 @inject ViewModel<MessageList> messageListViewModel
 @inject IDataPortal<Message> messageEditPortal
@@ -33,8 +31,8 @@ else
 
             <div class="row align-items-center">
                 <div class="col-md-12">
-                    <div class="individual-group-section-title">
-                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Messages</h4>
+                    <div class="group-dashboard-home-table-title">
+                        <h5>Messages</h5>
                     </div>
                 </div>
             </div>

@@ -137,7 +137,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         private string getMessageCSSClass(Guid messageCreatorId, Guid currentUserId)
         {
-            return messageCreatorId == currentUserId ? "motb-message  motb-message-actual-user" : "motb - message";
+            return messageCreatorId == currentUserId ? "motb-message  motb-message-actual-user" : "motb-message";
         }
 
         async ValueTask IAsyncDisposable.DisposeAsync()
