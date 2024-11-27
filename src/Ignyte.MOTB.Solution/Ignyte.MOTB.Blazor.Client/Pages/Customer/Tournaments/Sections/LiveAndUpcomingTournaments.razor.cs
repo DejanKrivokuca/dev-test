@@ -6,33 +6,23 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 {
     public partial class LiveAndUpcomingTournaments() : ComponentBase
     {
+        [Parameter]
+        public string tournamentRedirectionRoute { get; set; } = "/customer/tournaments/tournamentbracket/{0}";
+
         private const int TimerValue = 300;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<Tournament> _tournamentListGrid = new();
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        string _nameFilter = string.Empty;
-        string _sportFilter = string.Empty;
-        int _bracketSizeFilter = -1;
         private string _renderMode = "unknown";
-
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
-        private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
-        public string? Year => "Year";
-        public string? DateTimeStart => "DateTime start";
-        public string? DateTimeEnd => "DateTime end";
-
-        public string? MaxEntriesPerPlayer => "Max entries per player";
 
         List<Tournament> _tournaments = new List<Tournament>();
         List<Tournament> _filteredTournaments = new List<Tournament>();

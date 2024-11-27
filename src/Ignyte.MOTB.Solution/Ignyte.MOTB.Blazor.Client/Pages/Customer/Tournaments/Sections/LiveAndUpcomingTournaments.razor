@@ -125,7 +125,8 @@ else
                         @foreach (var tournament in _filteredTournaments)
                         {
                             <div class="col-lg-4 col-md-6">
-                                <div class="tournament-card" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/detailstournament/{tournament.Key}"))">
+                                
+                                <div class="tournament-card" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(tournamentRedirectionRoute, tournament.Key)))">
                                     <div class="tournament-card-image">
                                         <img src="assets/images/tournament-card-image-02.jpg" alt="Tournament Image">
                                     </div>
