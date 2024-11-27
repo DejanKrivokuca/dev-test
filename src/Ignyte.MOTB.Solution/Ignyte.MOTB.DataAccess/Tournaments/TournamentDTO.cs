@@ -25,5 +25,10 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
     public DateTime? DateTimeEnd { get; set; }
 
     public int MaxEntriesPerPlayer { get; set; } = 1;
-  }
+
+    public string GameType { get; set; } = "";
+    public int TotalEntryCount { get; set; }
+    public int DistinctUserCount { get; set; }
+
+    }
 }

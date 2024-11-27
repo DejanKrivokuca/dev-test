@@ -49,8 +49,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             }
         }
 
-
-
         [Fetch]
         private void Fetch(GroupListQueryPageObjectCriteria criteria, [Inject] IGroupDal dal, [Inject] IChildDataPortal<Group> portal)
         {

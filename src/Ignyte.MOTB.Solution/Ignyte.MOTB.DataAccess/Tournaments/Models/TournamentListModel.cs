@@ -23,4 +23,9 @@ public partial class TournamentListModel: IModel
     public Guid TSportKey { get; set; }
 
     public Guid? MasterTBracketKey { get; set; }
+    public string? GameType { get; set; }
+
+    public int TotalEntryCount { get; set; } = 0;
+    public int DistinctUserCount { get; set; } = 0;
+    
 }

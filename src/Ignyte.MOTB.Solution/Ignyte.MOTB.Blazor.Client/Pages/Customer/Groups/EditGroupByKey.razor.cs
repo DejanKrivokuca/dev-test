@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.Blazor.Client.Entities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
@@ -13,9 +14,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     public partial class EditGroupByKey : ComponentBase
     {
         public List<Group> listGroups = new List<Group>();
+        public List<Group> listGroupsInfo = new List<Group>();
+        public List<Tournament> listTournaments = new List<Tournament>();
         public string WarningMessage { get; set; } = "";
         public TelerikNotification? NotificationReference { get; set; }
         private string? originalShortName;
+        public int numberOfMembers = 0;
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -67,7 +71,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             vm.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroups = (await groupListPortal.FetchAsync()).ToList();
-            
+            listTournaments = (await groupToTournamentListPortal.FetchAsync(Key)).ToList();
+            listGroupsInfo = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+
+            var targetGroup = listGroupsInfo.FirstOrDefault(group => group.Key == Key);
+
+            if(targetGroup != null)
+                numberOfMembers = targetGroup.NumberOfMembers;
 
             await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
             originalShortName = vm.Model.ShortName;

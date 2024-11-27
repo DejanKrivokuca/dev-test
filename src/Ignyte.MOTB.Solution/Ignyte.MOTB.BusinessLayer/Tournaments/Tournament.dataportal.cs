@@ -39,7 +39,10 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             BracketSize = data.BracketSize;
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
             LoadProperty(TournamentToTeamItemsProperty, childDataPortal.FetchChild(data.Key));
-        }
+            GameType = data.GameType;
+            TotalEntryCount = data.TotalEntryCount;
+            DistinctUserCount = data.DistinctUserCount;
+    }
 
         [Fetch]
         private void Fetch(Guid key, [Inject] ITournamentDal dal,  [Inject] IChildDataPortalFactory childPortalFactory)

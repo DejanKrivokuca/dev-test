@@ -12,6 +12,7 @@ using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.DataAccess.Groups;
 using Microsoft.Extensions.Logging;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Ignyte.MOTB.DataAccess.Tournaments;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -135,7 +136,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 .ToDictionary(x => x.TGroupKey, x => new
                 {
                     x.NumberOfTournaments,
-                    x.TournamentName
+                    x.TournamentName,
                 });
 
             var dbGroups = from gu in dbGroupsToUser
@@ -157,6 +158,51 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             return dbGroups.ToList();
         }
+
+        public List<TournamentDTO> FetchTournamentsByGroupId(Guid groupId)
+        {
+            // Fetch all relevant data
+            var groupToTournaments = TGroupToTournament.SelectAll();
+            var tournaments = TTournament.SelectAll();
+            var gameTypes = TGameType.SelectAll();
+            var traditionalEntries = TTraditionalEntry.SelectAll();
+            var fantasyEntries = TFantasyEntry.SelectAll();
+
+            // Join data to retrieve tournaments for the specified group ID
+            var result = from gtt in groupToTournaments
+                         join t in tournaments on gtt.TTournamentKey equals t.Key
+                         join gt in gameTypes on gtt.TGameTypeKey equals gt.Key
+                         where gtt.TGroupKey == groupId
+                         select new TournamentDTO
+                         {
+                             Key = t.Key,
+                             Name = t.Name,
+                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
+                             GameType = gt.Name,
+                             TotalEntryCount =
+                                // Count the number of entries in both TraditionalEntry and FantasyEntry
+                                (traditionalEntries.Count(te => te.TGroupToTournamentKey == gtt.Key) +
+                                 fantasyEntries.Count(fe => fe.TGroupToTournamentKey == gtt.Key)),
+                             // Count distinct CreatedBy users across both entries tables (Traditional + Fantasy)
+                             DistinctUserCount =
+                                // Combine the CreatedBy users from both tables, remove duplicates and count
+                                traditionalEntries
+                                    .Where(te => te.TGroupToTournamentKey == gtt.Key)
+                                    .Select(te => te.CreatedBy)
+                                    .Concat(
+                                        fantasyEntries
+                                            .Where(fe => fe.TGroupToTournamentKey == gtt.Key)
+                                            .Select(fe => fe.CreatedBy)
+                                    )
+                                    .Distinct()
+                                    .Count()
+                         };
+
+            var a = result;
+            return result.ToList();
+        }
+
+
 
         /// <summary>
         /// 

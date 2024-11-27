@@ -15,6 +15,8 @@
 
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupList> groupListPortal
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject IDataPortal<GroupToUserList> groupToUserListPortal
 @inject ViewModel<Group> vm
 @inject ILogger<EditGroup> Logger
 
@@ -75,9 +77,20 @@ else
                             </div>
                             <div class="group-dashboard-home-desktop-top-icon">
                                 <a href="#"><i class="fa-solid fa-rocket"></i></a>
-                                <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a>
+                                @* <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a> *@
+                                @if (vm.Model.IsPublic == true)
+
+                                {
+                                    <a href="#"><i class="fa-solid fa-lock-open"></i></a>
+                                }
+
+                                else
+
+                                {
+                                    <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a>
+                                }
                                 <a href="#"><i class="fa-solid fa-user"></i></a>
-                                <a class="pool-eight-icon" href="#"><i class="fa-solid fa-8"></i></a>
+                                <h4>@numberOfMembers</h4>
                             </div>
                         </div>
                     </div>
@@ -110,23 +123,27 @@ else
                                                             <th scope="col">Max. Entries</th>
                                                             <th scope="col">Total Entries</th>
                                                             <th scope="col">Total Players</th>
+                                                            <th scope="col">New Entry</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr class="clickable-row" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
-                                                            <td> 2024 NCAA Men's Basketball</td>
-                                                            <td>Fantasy</td>
-                                                            <td>2/Player</td>
-                                                            <td>16</td>
-                                                            <td>8</td>
-                                                        </tr>
-                                                        <tr style="vertical-align: middle;">
-                                                            <td>2024 NCAA Men's Basketball</td>
-                                                            <td>Traditional</td>
-                                                            <td>2/Player</td>
-                                                            <td>5</td>
-                                                            <td>3</td>
-                                                        </tr>
+                                                        @foreach (var tournament in listTournaments)
+                                                        {
+
+                                                            <tr class="clickable-row" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
+                                                                <td>@tournament.Name</td>
+                                                                <td>@tournament.GameType</td>
+                                                                <td>@tournament.MaxEntriesPerPlayer/Player</td>
+                                                                <td>@tournament.TotalEntryCount</td>
+                                                                <td>@tournament.DistinctUserCount</td>
+                                                                <td>
+                                                                    <a href="/customer/entries" class="btn btn-primary">
+                                                                        New Entry
+                                                                    </a>
+                                                                </td>
+                                                            </tr>
+
+                                                        }
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -299,138 +316,83 @@ else
                                                     <h5>Active Tournaments</h5>
                                                 </div>
                                                 <ul class="faq-tab my-entries-mobile-faq-tab">
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>1. 2024 NCAA Men's Basketball</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Tournament:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>2024 NCAA Men's Basketball</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Game Type:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Fantasy</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Max. Entries:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>2/Player</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Total Entries:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>16</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Total Players:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>8</h5>
-                                                                            </div>
-                                                                        </div>
+                                                    @foreach (var tournament in listTournaments)
+                                                    {
+
+                                                        <li>
+                                                            <a href="javascript:void(0);">
+                                                                <div class="team-name-pts-number-section">
+                                                                    <div class="team-name">
+                                                                        <h5>@tournament.Name</h5>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>2. 2024 NCAA Men's Basketball</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Tournament:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>2024 NCAA Men's Basketball</h5>
+                                                                <i class="fa-solid fa-plus plus-minus-icon"></i>
+                                                            </a>
+                                                            <div class="faq-content">
+                                                                <div class="team-details-section">
+                                                                    <div class="team-details-inner-list-section">
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="team-details-inner-list-title">
+                                                                                <h5>Tournament:</h5>
+                                                                            </div>
+                                                                            <div class="bracket-name-image-section">
+                                                                                <div class="bracket-name">
+                                                                                    <h5>@tournament.Name</h5>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Game Type:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Traditional</h5>
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="team-details-inner-list-title">
+                                                                                <h5>Game Type:</h5>
+                                                                            </div>
+                                                                            <div class="bracket-name-image-section">
+                                                                                <div class="bracket-name">
+                                                                                    <h5>@tournament.GameType</h5>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Max. Entries:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>2/Player</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Total Entries:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>5</h5>
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="points-gametype-section">
+                                                                                <div class="points-text">
+                                                                                    <h5>Max. Entries:</h5>
+                                                                                </div>
+                                                                                <div class="points-number">
+                                                                                    <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Total Players:</h5>
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="points-gametype-section">
+                                                                                <div class="points-text">
+                                                                                    <h5>Total Entries:</h5>
+                                                                                </div>
+                                                                                <div class="points-number">
+                                                                                    <h5>@tournament.TotalEntryCount</h5>
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="points-number">
-                                                                                <h5>3</h5>
+                                                                        </div>
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="points-gametype-section">
+                                                                                <div class="points-text">
+                                                                                    <h5>Total Players:</h5>
+                                                                                </div>
+                                                                                <div class="points-number">
+                                                                                    <h5>@tournament.DistinctUserCount</h5>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="team-details-inner-list-total-section">
+                                                                            <div class="points-gametype-section">
+                                                                                <a href="/customer/entries" class="btn btn-primary">
+                                                                                    New Entry
+                                                                                </a>
                                                                             </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    </li>
+                                                        </li>
+                                                    }
                                                 </ul>
                                             </div>
                                             <div class="faq-blocks my-entries-faq-section">

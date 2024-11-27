@@ -99,6 +99,30 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(MaxEntriesPerPlayerProperty, value);
         }
 
+        public static readonly PropertyInfo<string> GameTypeProperty = RegisterProperty<string>(c => c.GameType);
+
+        public string GameType
+        {
+            get => GetProperty(GameTypeProperty);
+            set => SetProperty(GameTypeProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> TotalEntryCountProperty = RegisterProperty<int>(c => c.TotalEntryCount);
+
+        public int TotalEntryCount
+        {
+            get => GetProperty(TotalEntryCountProperty);
+            set => SetProperty(TotalEntryCountProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> DistinctUserCountProperty = RegisterProperty<int>(c => c.DistinctUserCount);
+
+        public int DistinctUserCount
+        {
+            get => GetProperty(DistinctUserCountProperty);
+            set => SetProperty(DistinctUserCountProperty, value);
+        }
+
         public static readonly PropertyInfo<TournamentToTeamList> TournamentToTeamItemsProperty = RegisterProperty<TournamentToTeamList>(c => c.TournamentToTeamItems, RelationshipTypes.LazyLoad);
         
         public TournamentToTeamList TournamentToTeamItems

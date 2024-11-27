@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.Tournaments;
 
 namespace Ignyte.MOTB.DataAccess.Groups
 {
@@ -12,6 +13,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
         List<GroupDTO> Fetch(string nameFilter);
 
         List<GroupDTO> FetchByUserId(Guid userIdFilter);
+        List<TournamentDTO> FetchTournamentsByGroupId(Guid groupId);
 
         Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject GroupListQueryPageObject);
         GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject GroupListQueryPageObject);
