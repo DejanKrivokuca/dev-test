@@ -8,6 +8,7 @@ using Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -17,7 +18,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<Group> listGroupsInfo = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
         public string WarningMessage { get; set; } = "";
-        public TelerikNotification? NotificationReference { get; set; }
         private string? originalShortName;
         public int numberOfMembers = 0;
 
@@ -28,6 +28,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private Task<AuthenticationState>? AuthenticationState { get; set; }
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+
+        public TelerikNotification? NotificationReference { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -73,6 +79,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             listGroups = (await groupListPortal.FetchAsync()).ToList();
             listTournaments = (await groupToTournamentListPortal.FetchAsync(Key)).ToList();
             listGroupsInfo = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+
+            if (success == "true")
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
+            }
 
             var targetGroup = listGroupsInfo.FirstOrDefault(group => group.Key == Key);
 

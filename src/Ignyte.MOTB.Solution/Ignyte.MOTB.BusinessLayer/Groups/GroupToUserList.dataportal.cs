@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -20,6 +21,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
 
         // Example of an additional property
         public int TotalCount { get; set; }
+
 
         [Fetch]
         private void Fetch([Inject] IGroupDal dal, [Inject] IChildDataPortal<Group> portal)
@@ -91,20 +93,26 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             }
         }
 
-    }
-
-    [Serializable]
-    public class GroupToUserListQueryPageObjectCriteria : CriteriaBase<GroupListQueryPageObjectCriteria>
-    {
-        public GroupListQueryPageObject? GroupListQueryPageObject { get; private set; }
-
-        // Parameterless constructor for serialization
-        public GroupToUserListQueryPageObjectCriteria()
-        { }
-
-        public GroupToUserListQueryPageObjectCriteria(GroupListQueryPageObject groupListQueryPageObject)
+        [Fetch]
+        private async Task Fetch(Guid groupId, [Inject] IGroupDal dal)
         {
-            GroupListQueryPageObject = groupListQueryPageObject ?? throw new ArgumentNullException(nameof(groupListQueryPageObject)); ;
+            var result = await dal.InsertGroupToUserAsync(groupId);
+
+        }
+
+        [Serializable]
+        public class GroupToUserListQueryPageObjectCriteria : CriteriaBase<GroupListQueryPageObjectCriteria>
+        {
+            public GroupListQueryPageObject? GroupListQueryPageObject { get; private set; }
+
+            // Parameterless constructor for serialization
+            public GroupToUserListQueryPageObjectCriteria()
+            { }
+
+            public GroupToUserListQueryPageObjectCriteria(GroupListQueryPageObject groupListQueryPageObject)
+            {
+                GroupListQueryPageObject = groupListQueryPageObject ?? throw new ArgumentNullException(nameof(groupListQueryPageObject)); ;
+            }
         }
     }
 }

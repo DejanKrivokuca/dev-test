@@ -44,7 +44,6 @@
     <PackageReference Include="Telerik.UI.for.Blazor.Trial" Version="7.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Pages\Customer\" />
     <Folder Include="Pages\Customer\UserAvatar\" />
     <Folder Include="Pages\Public\Authentication\" />
   </ItemGroup>

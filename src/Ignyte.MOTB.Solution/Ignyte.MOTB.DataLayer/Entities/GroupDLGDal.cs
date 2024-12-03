@@ -429,6 +429,35 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(group);
         }
 
+        public async Task<Guid> InsertGroupToUserAsync(Guid groupId)
+        {
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbGroupToUser = new TGroupToUser()
+                {
+                    TGroupKey = groupId,
+                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    CreatedBy = Environment.UserName,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+
+
+                await dbGroupToUser.InsertAsync(true);
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
+
+            return await Task.FromResult(groupId);
+        }
+
+
         /// <summary>
         /// 
         /// </summary>

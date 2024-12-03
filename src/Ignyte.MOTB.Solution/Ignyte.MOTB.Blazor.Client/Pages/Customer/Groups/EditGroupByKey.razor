@@ -23,6 +23,10 @@
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
+
 <StaticText>
     <div class="alert-info">@_renderMode</div>
 </StaticText>

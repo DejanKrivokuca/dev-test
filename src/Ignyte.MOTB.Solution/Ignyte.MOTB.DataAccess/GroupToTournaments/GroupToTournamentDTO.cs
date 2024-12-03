@@ -16,6 +16,10 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         [Required]
         public Guid TGameTypeKey { get; set; }
 
+        public string GameTypeName { get; set; } = "";
+
+        public int Players { get; set; } = 0;
+
         [Required]
         public Guid TMessageBoard { get; set; }
 
@@ -54,5 +58,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public string Name { get; set; } = "";
         public bool? IsPublic { get; set; }
         public string ShortName { get; set; } = "";
+        public string TournamentName { get; set; } = "";
     }
 }

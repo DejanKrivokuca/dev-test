@@ -1,0 +1,90 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+using Csla;
+using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
+{
+    [Serializable]
+    public class GroupToTournamentLists() : BusinessListBase<GroupToTournamentLists, GroupToTournament>
+    {
+
+        // Example of an additional property
+        public int TotalCount { get; set; }
+
+        [Fetch]
+        private void Fetch([Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
+        {
+            Fetch(name: null, dal, portal);
+        }
+
+        [Fetch]
+        private void Fetch(string? name, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
+        {
+            using (LoadListMode)
+            {
+                List<GroupToTournamentDTO> list = name == null ? dal.Fetch() : dal.Fetch(name);
+                foreach (var item in list)
+                    Add(portal.FetchChild(item));
+            }
+        }
+
+        [Fetch]
+        private async Task Fetch(GroupToTournamentListQueryPageObjectCriteria criteria, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
+        {
+            AddRange(new List<GroupToTournament>());
+
+            using (LoadListMode)
+            {
+                if (criteria.GroupToTournamentListQueryPageObject == null) return;
+                var GroupToTournamentListWithTotalCountModel = await dal.FetchPaged(criteria.GroupToTournamentListQueryPageObject);
+                TotalCount = GroupToTournamentListWithTotalCountModel.TotalCount;
+
+                foreach (var item in GroupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                    Add(portal.FetchChild(item));
+            }
+        }
+
+        [Fetch]
+        private async Task Fetch(string jsonData, string emptyElement, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        {
+
+            using (LoadListMode)
+            {
+                var portal = childPortalFactory.GetPortal<GroupToTournament>();
+                // Deserialize the JSON data
+                var myData = JsonSerializer.Deserialize<GroupToTournamentListQueryPageObject>(jsonData);
+                if (myData == null) return;
+                var GroupToTournamentListWithTotalCountModel = await dal.FetchPaged(myData);
+
+                foreach (var item in GroupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                    Add(portal.FetchChild(item));
+            }
+        }
+
+    }
+
+    [Serializable]
+    public class GroupToTournamentListQueryPageObjectCriteria : CriteriaBase<GroupToTournamentListQueryPageObjectCriteria>
+    {
+        public GroupToTournamentListQueryPageObject? GroupToTournamentListQueryPageObject { get; private set; }
+
+        // Parameterless constructor for serialization
+        public GroupToTournamentListQueryPageObjectCriteria()
+        { }
+
+        public GroupToTournamentListQueryPageObjectCriteria(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
+        {
+            GroupToTournamentListQueryPageObject = GroupToTournamentListQueryPageObject ?? throw new ArgumentNullException(nameof(GroupToTournamentListQueryPageObject)); ;
+        }
+    }
+}

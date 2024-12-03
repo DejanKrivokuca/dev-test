@@ -6,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Ignyte.MOTB.BusinessLayer.Rules;
-using Ignyte.MOTB.DataAccess.Groups;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Linq;
 
@@ -22,38 +21,35 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
             base.Child_Create();
         }
 
-        [Insert]
-        private async Task InsertGroupToTournament([Inject] IGroupToTournamentDal dal, [Inject] IGroupDal dalGroup)
+        [FetchChild]
+        private void Fetch(GroupToTournamentDTO data)
         {
-            using (BypassPropertyChecks)
-            {
-                if (IsPublic == false)
-                {
-                    var data = new GroupDTO()
-                    {
-                        Name = Name,
-                        IsPublic = IsPublic,
-                        ShortName = ShortName ?? string.Empty
-                    };
-                    var result = await dalGroup.InsertPrivateGroupAsync(data);
-                    Key = result.Key;
-                }
-                else
-                {
-                    var data = new GroupToTournamentDTO()
-                    {
-                        TTournamentKey = TTournamentKey,
-                        TGameTypeKey = TGameTypeKey,
-                        Name = Name,
-                        IsPublic = IsPublic,
-                        ShortName = ShortName ?? string.Empty
-                    };
+            Key = data.Key;
+            TGroupKey = data.TGroupKey;
+            TTournamentKey = data.TTournamentKey;
+            TGameTypeKey = data.TGameTypeKey;
+            MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+            IncludesPrizePool = data.IncludesPrizePool;
+            EntryPaymentMethod = data.EntryPaymentMethod;
+            EntryPrice = data.EntryPrice;
+            TStamp = data.TStamp;
+            DateCreated = data.DateCreated;
+            CreatedBy = data.CreatedBy;
+            LastUpdatedBy = data.LastUpdatedBy;
+            Source = data.Source;
+            Name = data.Name;
+            TournamentName = data.TournamentName;
+            GameTypeName = data.GameTypeName;
+            Players = data.Players;
+        }
 
-                    var result = await dal.InsertAsync(data);
-                    Key = result.Key;
-                }
-                
-            }
+        [Fetch]
+        private void Fetch(Guid key, [Inject] IGroupToTournamentDal dal)
+        {
+            var data = dal.Fetch(key);
+            using (BypassPropertyChecks)
+                Csla.Data.DataMapper.Map(data, this);
+            BusinessRules.CheckRules();
         }
     }
 }

@@ -33,6 +33,19 @@ namespace Ignyte.MOTB.Blazor.Client.Services
             return model;
         }
 
+        public static NotificationModel? GetSuccessNotificationModel(string message)
+        {
+            NotificationModel? model;
+
+            model = new NotificationModel()
+            {
+                Text = message,
+                ThemeColor = ThemeConstants.Notification.ThemeColor.Success
+            };
+
+            return model;
+        }
+
         public static class NotificationType
         {
             public const string Success = "success";
