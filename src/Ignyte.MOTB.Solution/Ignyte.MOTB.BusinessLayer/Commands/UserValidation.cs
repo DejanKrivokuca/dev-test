@@ -15,6 +15,36 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
       private set => LoadProperty(IsValidProperty, value);
     }
 
+
+    public static readonly PropertyInfo<bool> IsNotAllowedProperty = RegisterProperty<bool>(nameof(IsNotAllowed));
+    public bool IsNotAllowed
+    {
+        get => ReadProperty(IsNotAllowedProperty);
+        private set => LoadProperty(IsNotAllowedProperty, value);
+    }
+
+
+    public static readonly PropertyInfo<bool> IsLockedOutProperty = RegisterProperty<bool>(nameof(IsLockedOut));
+    public bool IsLockedOut
+    {
+        get => ReadProperty(IsLockedOutProperty);
+        private set => LoadProperty(IsLockedOutProperty, value);
+    }
+
+    public static readonly PropertyInfo<bool> RequiresTwoFactorProperty = RegisterProperty<bool>(nameof(RequiresTwoFactor));
+    public bool RequiresTwoFactor
+    {
+        get => ReadProperty(RequiresTwoFactorProperty);
+        private set => LoadProperty(RequiresTwoFactorProperty, value);
+    }
+
+    public static readonly PropertyInfo<bool> SucceededProperty = RegisterProperty<bool>(nameof(Succeeded));
+    public bool Succeeded
+    {
+        get => ReadProperty(SucceededProperty);
+        private set => LoadProperty(SucceededProperty, value);
+    }
+
     public static readonly PropertyInfo<MobileList<DlgIdentityRole>> RolesProperty = RegisterProperty<MobileList<DlgIdentityRole>>(nameof(Roles));
     public MobileList<DlgIdentityRole> Roles
     {
@@ -74,7 +104,11 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
       FirstName = user.FirstName;
       LastName = user.LastName;
       ActiveRole = user.ActiveRole;
-            Id = user.Id ?? Guid.Empty;
+      Id = user.Id ?? Guid.Empty;
+      IsNotAllowed = user.IsNotAllowed;
+      IsLockedOut = user.IsLockedOut;
+      RequiresTwoFactor = user.RequiresTwoFactor;
+      Succeeded = user.Succeeded;
 
       RolesNames = [.. user.Roles];
     }
@@ -84,17 +118,34 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
     {
         var user = await dal.FetchAsync(username, password);
 
-        IsValid = (user is not null);
+        IsValid = user is { Succeeded: true };
+
         if (IsValid)
+        {
             if (user != null)
             {
                 Email = user.Email;
                 FirstName = user.FirstName;
                 LastName = user.LastName;
                 ActiveRole = user.ActiveRole;
+                IsNotAllowed = user.IsNotAllowed;
+                IsLockedOut = user.IsLockedOut;
+                RequiresTwoFactor = user.RequiresTwoFactor;
+                Succeeded = user.Succeeded;
                 Id = user.Id ?? Guid.Empty;
                 Roles = [.. user.Roles];
             }
+        }
+        else
+        {
+            if (user != null)
+            {
+                IsNotAllowed = user.IsNotAllowed;
+                IsLockedOut = user.IsLockedOut;
+                RequiresTwoFactor = user.RequiresTwoFactor;
+                Succeeded = user.Succeeded;
+            }
+        }
     }
   }
 }

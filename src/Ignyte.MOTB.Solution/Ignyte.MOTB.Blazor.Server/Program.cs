@@ -1,3 +1,4 @@
+using BlazorAppWithIdentity.Components.Account;
 using Csla.Configuration;
 using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.Blazor.Server;
@@ -13,8 +14,10 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Ignyte.MOTB.Blazor.Server.Components;
 using Csla;
+using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.Blazor.Server.Services;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -30,6 +33,8 @@ builder.Services.AddRazorComponents()
 
 //Configure Authentication
 builder.Services.AddCascadingAuthenticationState();
+builder.Services.AddScoped<IdentityUserAccessor>();
+builder.Services.AddScoped<IdentityRedirectManager>();
 
 builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
@@ -112,7 +117,9 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddTransient<CookieEvents>();
 
-builder.Services.AddSingleton<IEmailSender<ApplicationUser>, DlgNoOpEmailSender<ApplicationUser>>();
+//builder.Services.AddSingleton<IEmailSender<ApplicationUser>, DlgNoOpEmailSender<ApplicationUser>>();
+builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+
 
 builder.Services.Configure<PasswordHasherOptions>(options =>
 {

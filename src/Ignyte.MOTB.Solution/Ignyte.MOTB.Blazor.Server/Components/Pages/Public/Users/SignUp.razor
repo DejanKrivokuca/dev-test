@@ -45,6 +45,10 @@ else
                                 <div class="login-form-input">
                                     <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) UsePlaceholder=true />
                                 </div>
+                                <div class="login-form-input">
+                                    <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword)) UsePlaceholder=true />
+                                </div>
+
                                 <div class="d-grid gap-2 sign-up-btn">
                                     <button class="btn btn-primary btn-lg" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
                                 </div>

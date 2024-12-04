@@ -2,11 +2,13 @@
 ﻿<div>
     <input @bind="TextValue"
            disabled="@(!Property.CanWrite)"
-           format-value="MM/dd/yyyy" /><br />
-    <span class="text-danger">@Property.ErrorText</span>
-    <span class="text-warning">@Property.WarningText</span>
-    <span class="text-info">@Property.InformationText</span>
+           format-value="MM/dd/yyyy" />
 </div>
+ <div>
+     <span class="text-danger">@Property.ErrorText</span>
+     <span class="text-warning">@Property.WarningText</span>
+     <span class="text-info">@Property.InformationText</span>
+ </div>
 
 @code {
   #nullable disable

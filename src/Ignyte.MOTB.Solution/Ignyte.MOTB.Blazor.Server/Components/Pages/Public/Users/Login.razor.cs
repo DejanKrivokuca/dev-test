@@ -1,10 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
@@ -18,14 +20,19 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
         [SupplyParameterFromForm]
 
-        private LoginModel loginModel { get; set; } = new();
+        private LoginModel loginModel { get; set; } = new();        
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success{ get; set; }
 
-
-        public string Message { get; set; } = "";
+        public StatusMessage.MessageObject MessageData { get; set; } = new StatusMessage.MessageObject();
 
         private async Task LoginUser()
         {
-            Message = "";
+            MessageData.Message = "";
+            MessageData.AlertType = StatusMessage.AlertType.Information;
+
             var userValidation = await portal.ExecuteAsync(loginModel.Username, loginModel.Password);
             if (userValidation.IsValid)
             {
@@ -86,10 +93,18 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                     }
                 }
             }
+            else if (userValidation.IsNotAllowed)
+            {
+                MessageData.Message = "Confirm email before login.";
+                MessageData.AlertType = StatusMessage.AlertType.Information;
+                NavigationManagerInstance.NavigateTo("/emailconfirmationneeded");
+
+            }
             else
             {
-                Message = "Invalid credentials";
-                //StateHasChanged();
+                MessageData.Message = "Invalid credentials";
+                MessageData.AlertType = StatusMessage.AlertType.Error;
+                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error,MessageData.Message));
             }
         }
 
@@ -128,6 +143,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
+
+            if (success == "true")
+            {
+                MessageData.Message = "User created";
+                MessageData.AlertType = StatusMessage.AlertType.Success;
+                NotificationReference?.Show(
+                    NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "user"));
+            }
 
             var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
             if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("ReturnUrl", out var returnUrlValues))

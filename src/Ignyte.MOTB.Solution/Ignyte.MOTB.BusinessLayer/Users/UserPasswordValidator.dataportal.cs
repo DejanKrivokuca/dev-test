@@ -13,7 +13,9 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             base.AddBusinessRules();
 
             BusinessRules.AddRule(new Required(PasswordProperty){MessageText = $"{PasswordProperty.FriendlyName} is required"});
+            BusinessRules.AddRule(new Required(ConfirmPasswordProperty){MessageText = $"{ConfirmPasswordProperty.FriendlyName} is required"});
             BusinessRules.AddRule(new UserPasswordRule(PasswordProperty){Priority = 1});
+            BusinessRules.AddRule(new CustomPasswordMatchRule(PasswordProperty, ConfirmPasswordProperty){Priority = 1});
         }
 
     }

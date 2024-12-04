@@ -1,6 +1,8 @@
 ﻿
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
@@ -12,11 +14,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [Parameter]
         public Guid? Key { get; set; }
 
+        public TelerikNotification? NotificationReference { get; set; }
+
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
-        
-        private string _infoMessage = string.Empty;
-        private string _errorMessage = string.Empty;
 
         private void GoToSecureEdit()
         {
@@ -28,14 +29,19 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             try
             {
                 await vm.SaveAsync();
-                _infoMessage = "User saved";
-                StateHasChanged();
-                await Task.Delay(5000);
-                NavigationManagerInstance.NavigateTo($"/login");
+                //NavigationManagerInstance.NavigateTo($"/administrator/users?successSave=true");
+                NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/users",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
             }
             catch(Exception ex)
             {
-                _errorMessage = ex.Message;
+                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error,ex.Message));
                 StateHasChanged();
             }
         }

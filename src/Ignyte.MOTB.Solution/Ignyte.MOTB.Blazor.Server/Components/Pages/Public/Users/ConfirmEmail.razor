@@ -1,0 +1,73 @@
+﻿@page "/confirmemail"
+@using Microsoft.IdentityModel.Tokens
+
+@inject ILogger<ConfirmEmail> Logger
+
+<h3>Email confirmation</h3>
+
+@if (_status == ConfirmationStatus.Pending)
+{
+    <p>Email confirmation in progress ...</p>
+}
+else if (_status == ConfirmationStatus.Success)
+{
+    <p>Email confirmation successful. You can <a href="/login">login</a>.</p>
+}
+else
+{
+    <p>Error in email confirmation.</p>
+}
+
+@code {
+    [Parameter]
+    public required string UserId { get; set; }
+
+    [Parameter]
+    public required string Code { get; set; }
+
+    private ConfirmationStatus _status = ConfirmationStatus.Pending;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+
+        if (query.TryGetValue("userId", out var userId) && query.TryGetValue("code", out var code))
+        {
+            if (userId.IsNullOrEmpty())
+            {
+                _status = ConfirmationStatus.Error;
+            }else
+            {
+                var user = await UserManager.FindByIdAsync(userId!);
+                if (user != null)
+                {
+                    if (code.IsNullOrEmpty())
+                    {
+                        _status = ConfirmationStatus.Error;
+                    }
+                    else
+                    {
+                        var result = await UserManager.ConfirmEmailAsync(user, code!);
+                        _status = result.Succeeded ? ConfirmationStatus.Success : ConfirmationStatus.Error;
+                    }
+                }
+                else
+                {
+                    _status = ConfirmationStatus.Error;
+                }
+            }
+        }
+        else
+        {
+            _status = ConfirmationStatus.Error;
+        }
+    }
+
+    private enum ConfirmationStatus
+    {
+        Pending,
+        Success,
+        Error
+    }
+}

@@ -29,10 +29,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             try
             {
                 await vm.SaveAsync();
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "User saved"));
-                StateHasChanged();
-                await Task.Delay(5000);
-                NavigationManagerInstance.NavigateTo($"/login");
+                NavigationManagerInstance.NavigateTo($"/login?success=true");
             }
             catch(Exception ex)
             {

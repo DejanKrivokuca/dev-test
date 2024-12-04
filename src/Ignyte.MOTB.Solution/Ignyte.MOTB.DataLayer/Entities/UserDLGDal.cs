@@ -19,31 +19,39 @@ namespace Ignyte.MOTB.DataLayer.Entities
             _userManager = userManager;
             _signInManager = signInManager;
         }
-        public async Task<ApplicationUser> FetchAsync(string? username, string? password)
+        public async Task<ApplicationUser?> FetchAsync(string? username, string? password)
         {
             try
             {
                 var result = await _signInManager.PasswordSignInAsync(username, password, isPersistent: false,
                     lockoutOnFailure: false);
 
+
                 if (result.Succeeded)
                 {
                     var user = await _userManager.FindByNameAsync(username);
 
-
-                    var activeRole = string.Empty;
                     if (user != null)
                     {
-                        activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
+                        var activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
+                        user.ActiveRole = activeRole ?? string.Empty;
+                        user.IsNotAllowed = result.IsNotAllowed;
+                        user.IsLockedOut = result.IsLockedOut;
+                        user.RequiresTwoFactor = result.RequiresTwoFactor;
+                        user.Succeeded = result.Succeeded;
                     }
-
-                    user.ActiveRole = activeRole ?? string.Empty;
 
                     return user;
                 }
                 else
                 {
-                    return await Task.FromResult<ApplicationUser>(null);
+                    return await Task.FromResult<ApplicationUser>(new ApplicationUser()
+                    {
+                        IsNotAllowed = result.IsNotAllowed,
+                        IsLockedOut = result.IsLockedOut,
+                        RequiresTwoFactor = result.RequiresTwoFactor,
+                        Succeeded = result.Succeeded
+                    });
                 }
             }
             catch (Exception ex)

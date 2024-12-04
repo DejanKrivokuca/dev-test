@@ -1,6 +1,13 @@
-﻿using Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users;
+using Ignyte.MOTB.Blazor.Server.EmailTemplates;
+using Ignyte.MOTB.BusinessLayer.UserRoles;
 using Ignyte.MOTB.DataAccess.UserRoles;
+using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataLayer.Scripts;
+using Microsoft.AspNetCore.Identity;
+using Telerik.Blazor;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
@@ -20,3 +27,4 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         }
     }
 }
+

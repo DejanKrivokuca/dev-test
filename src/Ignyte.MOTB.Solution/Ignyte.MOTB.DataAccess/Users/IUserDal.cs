@@ -6,7 +6,7 @@ namespace Ignyte.MOTB.DataAccess.Users
     public interface IUserDal
     {
         Task<UserDTO> FetchAsync(string? username);
-        Task<ApplicationUser> FetchAsync(string? username, string? password);
+        Task<ApplicationUser?> FetchAsync(string? username, string? password);
 
         Task<UserDTO> FetchAsync(Guid? id);
 

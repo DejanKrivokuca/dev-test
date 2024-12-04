@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.Users;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -6,11 +7,21 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
 using Newtonsoft.Json;
+using Telerik.Blazor;
+using Telerik.Blazor.Components;
+using Telerik.SvgIcons;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
     public partial class ListUser : ComponentBase
     {
+        [Parameter] public string OperationState { get; set; } = String.Empty;
+        
+        public TelerikNotification? NotificationReference { get; set; }
+        [SupplyParameterFromQuery] public bool successSave { get; set; } = false;
+        [SupplyParameterFromQuery] public bool successCreate { get; set; } = false;
+
+
         private const int TimerUsername = 300;
         private Timer? _timerUsername;
         private Timer? _timerEmail;
@@ -156,6 +167,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 
+                Console.WriteLine($"OperationState: {OperationState}");
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
@@ -164,6 +177,26 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 var mainUserListQueryPageObject = new UserListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainUserListQueryPageObject);
                 await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(mainJsonData));
+
+                if (successSave)
+                {
+                    NotificationReference?.Show(new NotificationModel()
+                    {
+                        Closable = true,
+                        Text = $"User successfully saved",
+                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
+                    });
+                }
+
+                if (successCreate)
+                {
+                    NotificationReference?.Show(new NotificationModel()
+                    {
+                        Closable = true,
+                        Text = $"User successfully created",
+                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
+                    });
+                }
 
                 _userListProvider = async req =>
                 {

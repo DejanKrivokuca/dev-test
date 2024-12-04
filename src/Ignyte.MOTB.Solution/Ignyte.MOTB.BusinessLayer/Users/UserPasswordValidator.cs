@@ -13,6 +13,13 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             set => SetProperty(PasswordProperty, value);
         }
 
+        public static readonly PropertyInfo<string> ConfirmPasswordProperty = RegisterProperty<string>(c => c.ConfirmPassword, friendlyName: "Confirm password");
+        public string ConfirmPassword
+        {
+            get => GetProperty(ConfirmPasswordProperty);
+            set => SetProperty(ConfirmPasswordProperty, value);
+        }
+
         [RunLocal]
         [Create]
         internal void Create()

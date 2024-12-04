@@ -17,6 +17,7 @@
 @using Csla.Blazor.State
 @using Ignyte.MOTB.Blazor.Client
 @using Ignyte.MOTB.BusinessLayer
+@using Ignyte.MOTB.DataAccess.Users
 @using Ignyte.MOTB.RazorComponents
 @using Ignyte.MOTB.RazorComponents.CSLA
 @using Ignyte.MOTB.RazorComponents.RenderModeElements
@@ -27,3 +28,4 @@
 @inject RenderModeProvider RenderModeProviderInstance
 @inject StateManager StateManagerInstance
 @inject NavigationManager NavigationManagerInstance
+@inject UserManager<ApplicationUser> UserManager

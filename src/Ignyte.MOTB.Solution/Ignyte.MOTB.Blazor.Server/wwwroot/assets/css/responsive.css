@@ -1108,7 +1108,6 @@
         cursor: pointer;
         font-weight: 400;
         font-size: 16px;
-        color: #FF3C3C;
     }
 
         .forgot-password-checkbox label:before {
@@ -1158,7 +1157,7 @@
     .login-form-input input {
         width: 100%;
         background: #F1F2F9;
-        padding: 25px 25px;
+        padding: 15px 20px;
         font-size: 16px;
         color: #000;
         border-radius: 9px;
@@ -1729,15 +1728,6 @@
     .select-view-bracket-section {
         margin-top: 25px !important;
         margin-bottom: 15px;
-    }
-
-    .official-tournament-dashboard-search-field-section input {
-        width: 100%;
-        padding: 15px 50px 15px 25px;
-        border-radius: 9px;
-        color: #000;
-        font-size: 16px;
-        background: #fff;
     }
 
         .official-tournament-dashboard-search-field-section input::placeholder {
@@ -2786,7 +2776,7 @@
     }
 
     .footer {
-        margin: 92px 0px 0px 0px;
+        margin: 24px 0px 0px 0px;
     }
 
     #filter-btn-Modal .modal-content {

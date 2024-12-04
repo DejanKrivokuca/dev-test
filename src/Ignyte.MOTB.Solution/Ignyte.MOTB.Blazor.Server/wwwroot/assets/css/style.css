@@ -218,7 +218,7 @@ textarea {
 .main-wrapper {
     width: 100%;
     height: auto;
-    overflow-x: hidden;
+    /*overflow-x: hidden;*/
 }
 
 /** Basic css end here **/
@@ -1145,6 +1145,14 @@ textarea {
             background: #3A4178;
         }
 
+.btn-orange-blue-hover {
+    background: #F38A29;
+}
+
+    .btn-orange-blue-hover:hover {
+        background: #3A4178;
+    }
+
 .select-view-bracket-section {
     margin-top: 40px;
 }
@@ -1181,8 +1189,9 @@ textarea {
     background: #fff;
     border-radius: 9px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    padding:10px 20px;
+    padding: 10px 20px;
 }
+
 .quickgrid[theme="default"].table.motb-message-grid {
     background: none;
     box-shadow: none;
@@ -1196,19 +1205,19 @@ textarea {
         border: 0;
     }
 
-.quickgrid[theme="default"].table.motb-message-grid thead {
-    background: none;
-}
+        .quickgrid[theme="default"].table.motb-message-grid thead {
+            background: none;
+        }
 
-.quickgrid[theme="default"].table.motb-message-grid th {
-    padding: 0;
-    font-weight: 400;
-}
+        .quickgrid[theme="default"].table.motb-message-grid th {
+            padding: 0;
+            font-weight: 400;
+        }
 
-.quickgrid[theme="default"].table.motb-message-grid td {
-    padding: 0;
-    font-weight: 400;
-}
+        .quickgrid[theme="default"].table.motb-message-grid td {
+            padding: 0;
+            font-weight: 400;
+        }
 
 
 .table-number-section {
@@ -1549,6 +1558,40 @@ textarea {
     text-align: center;
 }
 
+.btn-base {
+    margin-left: 0;
+}
+
+
+@media (max-width: 767.98px) {
+    .btn-group-responsive-max-768 {
+        display: flex !important;
+    }
+
+        .btn-group-responsive-max-768 .btn-base {
+            display: flex !important;
+            font-size: 14px;
+            text-align: center;
+            align-items: center !important;
+            padding: 8px 14px;
+            line-height: 1.1;
+        }
+}
+
+@media (max-width: 575.98px) {
+
+    .btn-group-responsive-max-768 .btn-base {
+        margin-right: 10px;
+        font-size: 12px;
+        padding: 7px 13px;
+    }
+
+        .btn-group-responsive-max-768 .btn-base:last-child {
+            margin-right: 0;
+        }
+}
+
+
 .btn-default {
     background: #717695;
 }
@@ -1585,6 +1628,15 @@ textarea {
 .header-sign-up-btn:hover {
     background: #008cd6;
 }
+
+.below-title-btn-container .btn-base {
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+    .below-title-btn-container .btn-base:last-child {
+        margin-right: 0;
+    }
 
 @media only screen and (min-width: 991px) {
     .header .menu-link {
@@ -2287,7 +2339,6 @@ textarea {
     cursor: pointer;
     font-weight: 400;
     font-size: 16px;
-    color: #FF3C3C;
 }
 
     .forgot-password-checkbox label:before {
@@ -2360,8 +2411,23 @@ textarea {
 .password-show-hide-eye-icon {
     position: absolute;
     right: 13px;
-    top: 25px;
+    top: 50%;
+    transform: translateY(-44%);
+    cursor: pointer;
 }
+
+    .password-show-hide-eye-icon .fa-eye {
+       padding-right: 1px;
+    }
+
+    .password-show-hide-eye-icon .fa-eye-slash:hover {
+        color: #008cd6;
+    }
+
+        .password-show-hide-eye-icon .fa-eye,
+        .password-show-hide-eye-icon .fa-eye:hover {
+            color: #008cd6;
+        }
 
     .password-show-hide-eye-icon span {
         color: #939AC9;
@@ -2422,7 +2488,18 @@ textarea {
 /* sign up desktop css start */
 .sign-up-btn input {
     background: #2D5F80;
+    width: 100%;
 }
+
+.sign-up-btn .btn, .login-btn .btn {
+    padding: 15px 20px;
+}
+
+    .sign-up-btn .btn:disabled, .login-btn .btn:disabled {
+        background-color: #375e7e;
+        border-color: #375e7e;
+        opacity: 0.4;
+    }
 
 /* sign up desktop css end*/
 
@@ -2890,7 +2967,8 @@ textarea {
 
 .official-tournament-dashboard-search-field-section input {
     width: 100%;
-    padding: 15px 50px 15px 25px;
+    padding: 11px 50px 11px 25px;
+    line-height: 24px;
     border-radius: 9px;
     color: #000;
     font-size: 16px;
@@ -3028,7 +3106,7 @@ textarea {
 .per-entry-notice > label {
     display: block;
     margin: 0;
-    font-size:0.94em;
+    font-size: 0.94em;
 }
 
 .group-dashboard-home-desktop-top-title-icon-section {
@@ -3113,12 +3191,6 @@ h5.group-subtitle {
     margin-top: 50px;
 }
 
-.chat-user-name-image-section {
-    display: flex;
-    align-items: center;
-    padding: 22px 22px;
-}
-
 .chat-user-image img {
     width: 34px;
     height: 34px;
@@ -3145,7 +3217,8 @@ h5.group-subtitle {
     margin-right: 10px;
 }
 
-.chat-text-section {
+.chat-text-section,
+.create-entry-selected {
     border-top: 1px solid #E8E8E8;
     padding: 16px 16px;
     border-bottom: 1px solid #E8E8E8;
@@ -3315,7 +3388,8 @@ h5.group-subtitle {
     margin-top: 0px;
 }
 
-.group-dashboard-chatbox-left-side-contact {
+.group-dashboard-chatbox-left-side-contact,
+.group-create-entry-left-side {
     background: #fff;
     border-radius: 9px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
@@ -3403,7 +3477,8 @@ h5.group-subtitle {
         justify-content: center;
     }
 
-.group-dashboard-chatbox-contact-user-name-section {
+.group-dashboard-chatbox-contact-user-name-section,
+.group-create-entry-list {
     padding: 22px 22px;
 }
 
@@ -3457,6 +3532,9 @@ h5.group-subtitle {
 }
 
 .chat-user-name-image-section {
+    display: flex;
+    align-items: center;
+    padding: 22px 22px;
     position: relative;
 }
 
@@ -3474,6 +3552,260 @@ h5.group-subtitle {
 
 /* group-dashboard-chatbox-desktop css end*/
 
+/* create entry start */
+.group-create-entry-right-section {
+    background: #fff;
+    border-radius: 9px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.create-entry-title-section {
+    display: flex;
+    align-items: center;
+    padding: 22px 22px;
+    position: relative;
+}
+
+.create-entry-title-section {
+    justify-content: center;
+}
+
+.group-create-entry-left-side, .group-create-entry-right-section {
+    height: 100%;
+    padding-bottom: 15px;
+}
+
+.group-create-entry-left-side-title h4, .create-entry-title-section h4 {
+    color: #3A4178;
+}
+
+.group-create-entry-list {
+    padding: 22px;
+}
+
+.group-create-entry-list, .create-entry-selected {
+    height: 100%;
+    max-height: 52vh;
+    overflow: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    border-bottom: 1px solid #E8E8E8;
+}
+
+.group-create-entry-team-image img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    object-position: center center;
+}
+
+.btn-circle {
+    --btn-circle-dimension: 48px;
+    width: var(--btn-circle-dimension);
+    height: var(--btn-circle-dimension);
+    border-radius: 50%;
+    padding: 0;
+    line-height: var(--btn-circle-dimension);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0 !important;
+}
+
+.team-title h3 {
+    color: #000;
+    line-height: 1.1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: start;
+}
+
+.entry-selected-label {
+    margin-bottom: 10px;
+    font-size: 18px;
+    align-items: center;
+}
+
+    .entry-selected-label .btn-circle-xs {
+        margin-left: auto;
+    }
+
+    .entry-selected-label .team-title h3 {
+        font-size: 19px;
+    }
+
+.btn-circle-sm {
+    --btn-circle-sm-dimension: 36px;
+    width: var(--btn-circle-sm-dimension);
+    height: var(--btn-circle-sm-dimension);
+    line-height: var(--btn-circle-sm-dimension);
+}
+
+.btn-circle-xs {
+    --btn-circle-xs-dimension: 30px;
+    width: var(--btn-circle-xs-dimension);
+    height: var(--btn-circle-xs-dimension);
+    line-height: var(--btn-circle-xs-dimension);
+}
+
+.group-create-entry .mobile-spec-responsive .official-tournament-dashboard-search-field-section input {
+    padding: 11px 25px;
+}
+
+.group-create-entry .view-bracket-button-section {
+    height: 100%;
+}
+
+    .group-create-entry .view-bracket-button-section .btn-orange-blue-hover {
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+.entry-info {
+    text-align: center;
+}
+
+.team-title .seed {
+    display: inline-block;
+    min-width: 1.5em;
+    border: solid 1px #00BAF2;
+    border-radius: 3px;
+    padding: 0 0.15em;
+    text-align: center;
+    margin-right: 0.3em;
+}
+
+.team-name {
+    display: inline-block;
+}
+
+.group-create-entry .individual-group-section-title h4 {
+    line-height: 1;
+}
+
+@media (min-width:768px) {
+    .entry-info {
+        flex-direction: column;
+    }
+}
+
+@media (max-width:767.98px) {
+    .group-create-entry-list {
+        padding: 10px;
+    }
+
+        .group-create-entry-list .btn-circle {
+            --btn-circle-sm-dimension: 36px;
+            width: var(--btn-circle-sm-dimension);
+            height: var(--btn-circle-sm-dimension);
+            line-height: var(--btn-circle-sm-dimension);
+        }
+
+    .group-create-entry .official-tournament-dashboard-search-field-section input {
+        padding: 5px 25px;
+        line-height: 1;
+        border-radius: 9px;
+        font-size: 16px;
+    }
+
+    .group-create-entry .view-bracket-button-section .btn-orange-blue-hover {
+        padding: 5px 10px;
+        line-height: 1;
+    }
+
+    .group-create-entry .group-dashboard-home-desktop-top-title-icon-section {
+        margin-bottom: 10px;
+    }
+
+    .group-create-entry-list, .create-entry-selected {
+        max-height: 24vh;
+    }
+
+    .group-create-entry .group-dashboard-chatbox-left-side-contact-title-search-btn,
+    .create-entry-title-section {
+        padding: 15px;
+    }
+
+    .group-create-entry-team-image img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .group-create-entry-list h3 {
+        font-size: 18px;
+    }
+
+    .group-create-entry-list .group-dashboard-chatbox-contact-user-btn a {
+        padding: 10px 12px;
+    }
+
+    .entry-info {
+        font-size: 13px;
+    }
+
+    .entry-selected-label {
+        margin-bottom: 9px;
+        font-size: 16px;
+    }
+
+        .entry-selected-label .team-title h3 {
+            font-size: 18px;
+        }
+}
+
+@media (max-width:575.98px) {
+
+    .group-create-entry-list .btn-circle {
+        --btn-circle-xs-dimension: 30px;
+        width: var(--btn-circle-xs-dimension);
+        height: var(--btn-circle-xs-dimension);
+        line-height: var(--btn-circle-xs-dimension);
+    }
+
+    .group-create-entry-list {
+        padding: 5px;
+    }
+
+    .group-create-entry .group-dashboard-chatbox-left-side-contact-title-search-btn,
+    .create-entry-title-section {
+        padding: 10px;
+    }
+
+    .group-create-entry-team-image img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .group-create-entry-list h3 {
+        font-size: 16px;
+    }
+
+    .group-create-entry-list .group-dashboard-chatbox-contact-user-btn a {
+        padding: 8px 9px;
+    }
+
+    .entry-info {
+        font-size: 12px;
+    }
+
+    .entry-selected-label {
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+        .entry-selected-label .team-title h3 {
+            font-size: 16px;
+        }
+}
+
+/* create entry end */
 /* group dashboard setting desktop css start */
 .group-dashboard-setting-form-field-section .individual-group-select-section {
     text-align: left;
@@ -4585,14 +4917,14 @@ h5.group-subtitle {
 
 .motb-message .avatar {
     margin-right: 15px;
-    display:inline-flex;
-    flex-shrink:0;
+    display: inline-flex;
+    flex-shrink: 0;
 }
 
 .motb-message.motb-message-actual-user .avatar {
     order: 2;
     margin-right: 0;
-    margin-left:15px;
+    margin-left: 15px;
 }
 
 .motb-message-user-name {
@@ -4606,13 +4938,13 @@ h5.group-subtitle {
 }
 
 .motb-message-body {
-    font-size:12px;
+    font-size: 12px;
 }
 
 .motb-message-date {
-    font-size:10px;
+    font-size: 10px;
     text-align: right;
-    opacity:0.6;
+    opacity: 0.6;
 }
 
 /* motb message end */
@@ -4685,6 +5017,42 @@ h5.group-subtitle {
 .mb-child-remove .mb-4 {
     margin-bottom: 0 !important;
 }
+
+.c-sky-blue {
+    color: #008cd6 !important;
+}
+
+.bg-sky-blue {
+    background-color: #008cd6 !important;
+}
+
+.d-flex-items-vh-center {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.d-flex-items-h-center {
+    display: flex !important;
+    justify-content: center !important;
+}
+
+.d-flex-items-v-center {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.img-h-100-w-auto {
+    height: 100% !important;
+    width: auto !important;
+}
+
+.img-w-h-100 {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
 /* global and helpers end */
 
 /* bootstrap mod start */
@@ -4699,6 +5067,7 @@ h5.group-subtitle {
 
 .btn-outline-primary {
     border-color: #008cd6;
+    color: #008cd6;
 }
 
     .btn-outline-primary:active, .btn-outline-primary:hover {

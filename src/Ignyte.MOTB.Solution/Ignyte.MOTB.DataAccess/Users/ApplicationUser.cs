@@ -15,6 +15,10 @@ public class ApplicationUser : DlgIdentityUser
     public string CreatedBy { get; set; } = string.Empty;
     public string Source { get; set; } = string.Empty;
     public string ActiveRole { get; set; } = string.Empty;
+    public bool IsLockedOut { get; set; } = false;
+    public bool IsNotAllowed { get; set; } = false;
+    public bool RequiresTwoFactor { get; set; } = false;
+    public bool Succeeded { get; set; } = false;
     public DateTime? DateLastAccessed { get; set; } = default;
     public DateTime? DateJoined { get; set; } = default;
     public DateTime? DateCreated { get; set; } = default;

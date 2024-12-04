@@ -14,6 +14,10 @@ namespace Ignyte.MOTB.DataAccess.Users
         public bool TwoFactorEnabled { get; set; } = false;
         public string[] Roles { get; set; } = Array.Empty<string>();
         public string ActiveRole { get; set; } = string.Empty;
+        public bool IsLockedOut { get; set; } = false;
+        public bool IsNotAllowed { get; set; } = false;
+        public bool RequiresTwoFactor { get; set; } = false;
+        public bool Succeeded { get; set; } = false;
             
         // General data
         public Guid TStateProvinceKey { get; set; } = default;
