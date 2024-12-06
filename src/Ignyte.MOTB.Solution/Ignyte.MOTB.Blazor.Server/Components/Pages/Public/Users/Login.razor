@@ -25,7 +25,7 @@
                 <div class="row justify-content-md-center">
                     <div class="col-xl-5 col-lg-8 col-md-9 col-12">
                         <div class="login-card">
-                            <div class="login-card-title">
+                            <div class="login-card-title mb-3">
                                 <h5>Login</h5>
                             </div>
                             <StatusMessage MessageData="@MessageData" />
@@ -33,14 +33,14 @@
                                 <DataAnnotationsValidator/>
                                 <ValidationSummary/>
 
-                                <div class="login-form-input">
+                                <div class="login-form-input mb-4">
                                     <InputText @bind-Value="loginModel.Username" type="text" placeholder="Username" class="form-control"/>
                                 </div>
                                 <div class="login-form-input">
                                     <div class="password-show-hide-eye-icon">
                                         <span id="togglePassword" class="fa-regular fa-eye-slash field-icon toggle-password"></span>
                                     </div>
-                                    <InputText id="passwordInput" @bind-Value="loginModel.Password" type="password" placeholder="Password" class="form-control" />
+                                    <InputText id="passwordInput" @bind-Value="loginModel.Password" type="password" placeholder="Password" class="form-control pe-4" />
                                 </div>
                                 <div class="forgot-password-checkbox">
                                     <a class="sign-up-text-button" href="/ForgotPassword">Forgot Password?</a>

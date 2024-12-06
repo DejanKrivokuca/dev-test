@@ -53,7 +53,7 @@ else
                                     <button class="btn btn-primary btn-lg" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
                                 </div>
                                 <div class="sign-up-now-text-btn">
-                                    <p>Already have an account? <a class="sign-up-text-button docs-creator" @onclick=GoToLogin>Login Now</a></p>
+                                    <p>Already have an account? <a href="#" class="sign-up-text-button docs-creator" @onclick=GoToLogin>Login Now</a></p>
                                 </div>
                             </div>
                         </div>
