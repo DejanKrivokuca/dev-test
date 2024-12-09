@@ -15,11 +15,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GameType> listGameTypes = new List<GameType>();
         public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-        public string WarningMessage { get; set; } = "";
 
         private Guid? SelectedTournamentKey { get; set; }
         private Guid? SelectedGameTypeKey { get; set; }
-        private Guid? GroupKey => vm.Model?.Key;
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -30,11 +28,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private async Task DeleteGroup(Guid? key)
         {
-            if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
+            if (CurrentGroupState == GroupState.Public)
+            {
+                if (key == null) return;
+                vmGroupToTournament.Model.Delete();
+                await vmGroupToTournament.SaveAsync();
+            }
+            else
+            {
+                if (key == null) return;
+                vmGroup.Model.Delete();
+                await vmGroup.SaveAsync();
+            }
+                
         }
 
+        public enum GroupState { Public, Private }
+
+        public GroupState CurrentGroupState { get; set; }
         /// <summary>
         /// 
         /// </summary>
@@ -61,42 +72,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         protected override async Task OnInitializedAsync()
         {
+            CurrentGroupState = GroupState.Private;
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard");
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            //listGroups = (await groupListPortal.FetchAsync()).ToList();
-            listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
-            listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+            vmGroupToTournament.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard");
+            vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            await vm.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+            listGroups = (await groupListPortal.FetchAsync()).ToList();
+
+            await vmGroup.RefreshAsync(() => groupEditPortal.CreateAsync());
+            await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
         }
 
-        public async Task ClickSave()
+        public void PublicChecked()
         {
-            if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
-            {
-                WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
-                return;
-            }
+            vmGroupToTournament.Model.IsPublic = true;
+            vmGroup.Model.IsPublic = false;
+            CurrentGroupState = GroupState.Public;
+        }
 
-            try
-            {
-                WarningMessage = string.Empty;
-
-                await vm.SaveAsync();
-
-                Logger.LogInformation("Group and GroupToTournament saved successfully.");
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Error saving Group or GroupToTournament.");
-                WarningMessage = "An error occurred while saving. Please try again.";
-            }
+        public void PrivateChecked()
+        {
+            vmGroupToTournament.Model.IsPublic = false;
+            vmGroup.Model.IsPublic = true;
+            CurrentGroupState = GroupState.Private;
         }
     }
 }

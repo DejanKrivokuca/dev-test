@@ -1,7 +1,5 @@
-﻿using System;
+﻿using Csla;
 using System.ComponentModel.DataAnnotations;
-using Csla;
-using Ignyte.MOTB.DataAccess.GroupToTournaments;
 
 namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
 {
@@ -22,14 +20,16 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
             set => SetProperty(TGroupKeyProperty, value);
         }
 
-        public static readonly PropertyInfo<Guid> TTournamentKeyProperty = RegisterProperty<Guid>(c => c.TTournamentKey);
+        public static readonly PropertyInfo<Guid> TTournamentKeyProperty = RegisterProperty<Guid>(c => c.TTournamentKey, friendlyName: "Tournament");
+        [Required]
         public Guid TTournamentKey
         {
             get => GetProperty(TTournamentKeyProperty);
             set => SetProperty(TTournamentKeyProperty, value);
         }
 
-        public static readonly PropertyInfo<Guid> TGameTypeKeyProperty = RegisterProperty<Guid>(c => c.TGameTypeKey);
+        public static readonly PropertyInfo<Guid> TGameTypeKeyProperty = RegisterProperty<Guid>(c => c.TGameTypeKey, friendlyName: "Game Type");
+        [Required]
         public Guid TGameTypeKey
         {
             get => GetProperty(TGameTypeKeyProperty);
@@ -66,7 +66,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<string> TournamentNameProperty = RegisterProperty<string>(c => c.TournamentName);
-        [Required]
         public string TournamentName
         {
             get => GetProperty(TournamentNameProperty);
@@ -89,7 +88,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<int> MaxEntriesPerPlayerProperty = RegisterProperty<int>(c => c.MaxEntriesPerPlayer);
-        [Range(1, int.MaxValue, ErrorMessage = "Max entries per player must be at least 1.")]
         public int MaxEntriesPerPlayer
         {
             get => GetProperty(MaxEntriesPerPlayerProperty);
@@ -104,7 +102,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<string> EntryPaymentMethodProperty = RegisterProperty<string>(c => c.EntryPaymentMethod);
-        [StringLength(50, ErrorMessage = "Entry payment method must not exceed 50 characters.")]
         public string EntryPaymentMethod
         {
             get => GetProperty(EntryPaymentMethodProperty);
@@ -112,7 +109,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<decimal> EntryPriceProperty = RegisterProperty<decimal>(c => c.EntryPrice);
-        [Range(0, double.MaxValue, ErrorMessage = "Entry price must be non-negative.")]
         public decimal EntryPrice
         {
             get => GetProperty(EntryPriceProperty);
@@ -134,7 +130,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy);
-        [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy
         {
             get => GetProperty(CreatedByProperty);
@@ -142,7 +137,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<string?> LastUpdatedByProperty = RegisterProperty<string?>(c => c.LastUpdatedBy);
-        [StringLength(50, ErrorMessage = "LastUpdatedBy must not exceed 50 characters.")]
         public string? LastUpdatedBy
         {
             get => GetProperty(LastUpdatedByProperty);
@@ -150,7 +144,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         }
 
         public static readonly PropertyInfo<string> SourceProperty = RegisterProperty<string>(c => c.Source);
-        [StringLength(50, ErrorMessage = "Source must not exceed 50 characters.")]
         public string Source
         {
             get => GetProperty(SourceProperty);

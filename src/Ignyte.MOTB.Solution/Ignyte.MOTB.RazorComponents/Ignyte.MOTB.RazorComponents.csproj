@@ -20,6 +20,9 @@
     <Content Update="CSLA\MaskedInputWithPlaceholder.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="CSLA\CSLAMessages.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
   </ItemGroup>
 
 </Project>

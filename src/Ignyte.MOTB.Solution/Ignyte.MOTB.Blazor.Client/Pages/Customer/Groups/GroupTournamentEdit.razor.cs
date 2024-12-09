@@ -7,6 +7,7 @@ using Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -14,8 +15,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
         public List<Group> listGroups = new List<Group>();
         public string WarningMessage { get; set; } = "";
-        public TelerikNotification? NotificationReference { get; set; }
-        //private string? originalShortName;
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -24,6 +23,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private Task<AuthenticationState>? AuthenticationState { get; set; }
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -66,52 +70,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             vm.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            //listGroups = (await groupListPortal.FetchAsync()).ToList();
 
+            if (success == "true")
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully added Group to Tournament"));
+            }
 
             await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-            //originalShortName = vm.Model.ShortName;
         }
-
-        //public async Task clickSave()
-        //{
-
-        //    if (originalShortName != vm.Model.ShortName)
-        //    {
-        //        if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
-        //        {
-        //            WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
-        //            AddNotification("error");
-        //            return;
-        //        }
-        //        else
-        //        {
-        //            try
-        //            {
-        //                await vm.SaveAsync();
-        //                AddNotification("success");
-        //                WarningMessage = string.Empty;
-        //            }
-        //            catch
-        //            {
-        //                AddNotification("error");
-        //            }
-        //        }
-        //    }
-        //    else
-        //    {
-        //        try
-        //        {
-        //            await vm.SaveAsync();
-        //            AddNotification("success");
-        //            WarningMessage = string.Empty;
-        //        }
-        //        catch
-        //        {
-        //            AddNotification("error");
-        //        }
-        //    }
-        //}
 
         public void AddNotification(string state)
         {

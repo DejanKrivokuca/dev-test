@@ -1,0 +1,113 @@
+﻿@* <h3>EditGroupPrivate</h3> *@
+@using Ignyte.MOTB.BusinessLayer.Groups
+@inject ViewModel<Group> vmGroup
+@inject ViewModel<GroupPrivate> vmGroupPrivate
+@inject ILogger<EditGroupPrivate> Logger
+@inject IDataPortal<Group> groupEditPortal
+@inject IDataPortal<GroupPrivate> groupPrivateEditPortal
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
+
+@if (vmGroupPrivate.Model == null)
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                </div>
+            </div>
+        </div>
+    </MainContainer>
+}
+else
+{
+<div class="col-md-6 mb-4">
+        <div class="group-name-short-name-field-input-label">
+            <label for="">@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.Name).FriendlyName)<span class="red-color">*</span></label>
+            <TextInput Property="@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.Name))"></TextInput>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="group-name-short-name-field-input-label">
+            <label for="">@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.ShortName).FriendlyName)<span class="red-color">*</span></label>
+            <TextInput Property="@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.ShortName))"></TextInput>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="url-text">
+            <h5>URL: www.masterofthebracket.com/@vmGroupPrivate.Model.ShortName</h5>
+        </div>
+    </div>
+                        
+    <div class="group-create-pricing-section">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="group-name-short-name-field-input-label">
+                    <label for="">Pricing<span class="red-color">*</span></label>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="select-pricing-total-section">
+                    <input checked type="radio" id="pricing1" name="pricing">
+                    <label for="pricing1">
+                        <div class="pricing-select-inner-section">
+                            <div class="pricing-title-text">
+                                <h5>Free</h5>
+                            </div>
+                            <div class="pricing-offer-list">
+                                <ul>
+                                    <li>1-4 Members</li>
+                                    <li>Unlimited Tournaments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="select-pricing-total-section">
+                    <input type="radio" id="tournament" name="pricing">
+                    <label for="tournament">
+                        <div class="pricing-select-inner-section">
+                            <div class="pricing-title-text">
+                                <h5><sup><span class="sup-text">$</span></sup>2/<sub><span class="sub-text">Tournament</span></sub></h5>
+                            </div>
+                            <div class="pricing-offer-list">
+                                <ul>
+                                    <li>Unlimited Members</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="select-pricing-total-section">
+                    <input type="radio" id="year" name="pricing">
+                    <label for="year">
+                        <div class="pricing-select-inner-section">
+                            <div class="pricing-title-text">
+                                <h5><sup><span class="sup-text">$</span></sup>5/<sub><span class="sub-text">Year</span></sub></h5>
+                            </div>
+                            <div class="pricing-offer-list">
+                                <ul>
+                                    <li>Unlimited Everything</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+    </div>
+    </div> 
+    <div class="col-md-12">
+    <div class="group-create-cancel-create-btn">
+        <a class="back-btn" href="/customer/dashboard">Back to Groups</a>
+        <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroupPrivate.Model.IsSavable)">Save group</button>
+    </div>
+</div>
+
+}

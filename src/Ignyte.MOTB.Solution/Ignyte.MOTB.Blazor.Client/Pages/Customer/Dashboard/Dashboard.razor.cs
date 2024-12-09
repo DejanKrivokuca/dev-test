@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
@@ -18,6 +20,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
 
         private string GetClaim(string claimType)
         {
@@ -76,6 +83,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             _renderMode = localRenderMode.ToString();
 
             listGroups = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+
+            if (success == "true")
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully created group"));
+            }
         }
     }
 }

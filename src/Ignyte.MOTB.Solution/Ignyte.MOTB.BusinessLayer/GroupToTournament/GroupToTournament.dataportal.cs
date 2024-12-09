@@ -1,18 +1,18 @@
 ﻿using Csla;
-using Ignyte.MOTB.DataAccess.GroupToTournaments;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Ignyte.MOTB.BusinessLayer.Rules;
-using System.Security.Cryptography.X509Certificates;
-using System.Xml.Linq;
+using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 
 namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
 {
     public partial class GroupToTournament
     {
+        protected override void AddBusinessRules()
+        {
+            base.AddBusinessRules();
+            BusinessRules.AddRule(new ValidObjectKeyRule(TTournamentKeyProperty));
+            BusinessRules.AddRule(new ValidObjectKeyRule(TGameTypeKeyProperty));
+        }
 
         [Create]
         private void Create()
@@ -50,6 +50,25 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
             using (BypassPropertyChecks)
                 Csla.Data.DataMapper.Map(data, this);
             BusinessRules.CheckRules();
+        }
+
+        [Insert]
+        private async Task InsertPublicGroupToTournament([Inject] IGroupToTournamentDal dal)
+        {
+            using (BypassPropertyChecks)
+            {
+                    var data = new GroupToTournamentDTO()
+                    {
+                        TTournamentKey = TTournamentKey,
+                        TGameTypeKey = TGameTypeKey,
+                        Name = Name,
+                        IsPublic = IsPublic,
+                        ShortName = ShortName ?? string.Empty
+                    };
+
+                    var result = await dal.InsertAsync(data);
+                    Key = result.Key;
+            }
         }
     }
 }

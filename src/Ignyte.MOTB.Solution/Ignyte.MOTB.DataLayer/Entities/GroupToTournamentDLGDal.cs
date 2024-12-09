@@ -173,6 +173,56 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
+        /// Async insert
+        /// </summary>
+        /// <param name="groupToTournament"></param>
+        /// <returns></returns>
+        public async Task<GroupToTournamentDTO> InsertGroupToTournamentAsync(GroupToTournamentDTO groupToTournament)
+        {
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = EntityConstants.TIdentityUsername,
+                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                };
+                await dbMessageBoard.InsertAsync(true);
+
+                var dbGroupToTournament = new TGroupToTournament()
+                {
+                    TGroupKey = groupToTournament.TGroupKey,
+                    TTournamentKey = groupToTournament.TTournamentKey,
+                    TGameTypeKey = groupToTournament.TGameTypeKey,
+                    TMessageBoard = dbMessageBoard.Key!.Value,
+                    MaxEntriesPerPlayer = groupToTournament.MaxEntriesPerPlayer,
+                    IncludesPrizePool = groupToTournament.IncludesPrizePool,
+                    EntryPaymentMethod = groupToTournament.EntryPaymentMethod,
+                    EntryPrice = groupToTournament.EntryPrice,
+                    TStamp = DateTime.UtcNow,
+                    DateCreated = DateTime.UtcNow,
+                    CreatedBy = Environment.UserName,
+                    LastUpdatedBy = null,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+
+                await dbGroupToTournament.InsertAsync(true);
+
+                groupToTournament.Key = dbGroupToTournament.Key;
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
+
+            return await Task.FromResult(groupToTournament);
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="nameFilter"></param>

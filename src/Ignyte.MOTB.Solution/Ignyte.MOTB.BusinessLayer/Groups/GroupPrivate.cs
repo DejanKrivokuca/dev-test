@@ -1,0 +1,83 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Csla;
+using Ignyte.MOTB.DataAccess.Groups;
+
+namespace Ignyte.MOTB.BusinessLayer.Groups
+{
+    [Serializable]
+    public partial class GroupPrivate : BusinessBase<GroupPrivate>
+    {
+        public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
+
+        public Guid? Key
+        {
+            get => GetProperty(KeyProperty);
+            set => SetProperty(KeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid> MessageBoardKeyProperty = RegisterProperty<Guid>(c => c.MessageBoardKey);
+
+        public Guid? MessageBoardKey
+        {
+            get => GetProperty(MessageBoardKeyProperty);
+            set => SetProperty(MessageBoardKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
+
+        [Required]
+        public string Name
+        {
+            get => GetProperty(NameProperty);
+            set => SetProperty(NameProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NameLengthProperty = RegisterProperty<int>(nameof(NameLength));
+        public int NameLength
+        {
+            get => GetProperty(NameLengthProperty);
+            set => SetProperty(NameLengthProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
+
+        public bool? IsPublic
+        {
+            get => GetProperty(IsPublicProperty);
+            set => SetProperty(IsPublicProperty, value);
+        }
+
+        public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName, friendlyName: "Short Name");
+
+        [Required]
+        public string? ShortName
+        {
+            get => GetProperty(ShortNameProperty);
+            set => SetProperty(ShortNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NumberOfMembersProperty = RegisterProperty<int>(c => c.NumberOfMembers);
+
+        public int NumberOfMembers
+        {
+            get => GetProperty(NumberOfMembersProperty);
+            set => SetProperty(NumberOfMembersProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NumberOfTournamentsProperty = RegisterProperty<int>(c => c.NumberOfTournaments);
+
+        public int NumberOfTournaments
+        {
+            get => GetProperty(NumberOfTournamentsProperty);
+            set => SetProperty(NumberOfTournamentsProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> TournamentNameProperty = RegisterProperty<string>(c => c.TournamentName);
+
+        public string TournamentName
+        {
+            get => GetProperty(TournamentNameProperty);
+            set => SetProperty(TournamentNameProperty, value);
+        }
+    }
+}
