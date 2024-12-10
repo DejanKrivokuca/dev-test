@@ -1,3 +1,116 @@
 ﻿@page "/groups"
 
-<h1>Groups page</h1>
+@using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.Game
+
+@* @attribute [StreamRendering] *@
+@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
+@* @rendermode InteractiveAuto *@
+@rendermode InteractiveServer
+
+@inject IDataPortal<GroupToTournamentLists> groupToTournamentListPortal
+@inject ViewModel<GroupToTournamentLists> vm
+@* @inject ILogger<ListToTournamentGroup> Logger *@
+@inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
+@inject IDataPortal<GroupToUser> groupToUserPortal
+@inject IDataPortal<GroupToUserList> groupToUserListPortal
+@inject IDataPortal<GameTypeList> gameTypeListPortal
+
+<PageTitle>Group list</PageTitle>
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="individual-group-section-title">
+                <h4 class="wow fadeInUp" data-wow-duration="500ms">Group list</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@if (vm.Model == null || !IsInteractive)
+{
+    <StaticText>
+        <p>Loading Group List...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <div class="col-md">
+                    <div class="form-select-compact my-3">
+                        <label for="selectPageSize" class="form-select-label">Items per page:</label>
+                        <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
+                            <option>5</option>
+                            <option selected>10</option>
+                            <option>20</option>
+                            <option>50</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class=" my-3">
+                        <div class="input-group-prepend d-none">
+                            <span class="input-group-text" id="groupNameFilterInput">Name</span>
+                        </div>
+                        <input type="search" @oninput="GroupNameClicked" placeholder="Group Name..." @oninput:preventDefault class="form-control" aria-describedby="GroupNameFilterInput" />
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="my-3">
+                        <div class="input-group-prepend d-none">
+                            <span class="input-group-text" id="tournamentNameFilterInput">Short name</span>
+                        </div>
+                        <input type="search" @oninput="TournamentNameClicked" placeholder="Tournament name..." @oninput:preventDefault class="form-control" aria-describedby="TournamentNameFilterInput" />
+                    </div>
+                </div>
+                <div class="col-md">
+                    <div class="my-3">
+                        <div class="input-group-prepend d-none">
+                            <label class="input-group-text" for="groupVisibilityFilter">Game types</label>
+                        </div>
+                        <select @onchange="GameTypeFilterChanged" class="form-select">
+                            @foreach(var gameType in listGameTypes) 
+                            {
+                                <option value="@gameType.Key">@gameType.Name</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md view-bracket-button-section">
+                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/editgroup"))">Add group</button>
+                </div>
+            </div>
+
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="individual-group-table-total-section">
+                    <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
+                        <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="true" />
+                        <TemplateColumn Title="Join Group" Context="group" class="text-center multi-button-rounded">
+                            <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(group.TGroupKey))">Join Group</div>
+                        </TemplateColumn>
+                    </QuickGrid>
+                    <Paginator State="@_pagination" />
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+}

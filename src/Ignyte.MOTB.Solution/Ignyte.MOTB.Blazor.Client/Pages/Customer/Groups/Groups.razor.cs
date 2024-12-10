@@ -78,8 +78,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
         string _groupNameFilter = string.Empty;
         string _tournamentNameFilter = string.Empty;
         Guid _gameTypeIdFilter = Guid.Empty;

@@ -82,8 +82,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
             }
+            else if (success == "showinfo")
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Group is already joined"));
+            }
 
-            var targetGroup = listGroupsInfo.FirstOrDefault(group => group.Key == Key);
+                var targetGroup = listGroupsInfo.FirstOrDefault(group => group.Key == Key);
 
             if(targetGroup != null)
                 numberOfMembers = targetGroup.NumberOfMembers;

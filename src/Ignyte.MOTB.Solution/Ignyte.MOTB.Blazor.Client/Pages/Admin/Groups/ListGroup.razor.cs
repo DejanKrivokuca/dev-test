@@ -64,8 +64,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
         string _nameFilter = string.Empty;
         string _shortNameFilter = string.Empty;
 
