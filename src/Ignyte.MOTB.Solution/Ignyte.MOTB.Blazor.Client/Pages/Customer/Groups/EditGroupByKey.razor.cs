@@ -24,8 +24,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter]
         public Guid? Key { get; set; }
 
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 

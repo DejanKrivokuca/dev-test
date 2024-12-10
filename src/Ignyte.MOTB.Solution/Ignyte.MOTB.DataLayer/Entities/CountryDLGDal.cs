@@ -5,11 +5,19 @@ using Ignyte.MOTB.DataAccess.Countries.Model;
 using Ignyte.MOTB.DataAccess.Countries.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class CountryDLGDal : ICountryDal
     {
+        private ILogger<CountryDLGDal> _logger;
+        
+        public CountryDLGDal(ILogger<CountryDLGDal> logger)
+        {
+            _logger = logger;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -19,13 +27,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             var dbCountries = await TCountry.SelectAllAsync();
             var result = from r in dbCountries
-                select new CountryDTO()
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Code = r.Code,
-                    PhoneCode = r.PhoneCode
-                };
+                         select new CountryDTO()
+                         {
+                             Key = r.Key,
+                             Name = r.Name,
+                             Code = r.Code,
+                             PhoneCode = r.PhoneCode
+                         };
             return result.ToList();
         }
 
@@ -37,13 +45,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbCountries = TCountry.SelectAll();
             var result = from r in dbCountries
-                select new CountryDTO()
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Code = r.Code,
-                    PhoneCode = r.PhoneCode
-                };
+                         select new CountryDTO()
+                         {
+                             Key = r.Key,
+                             Name = r.Name,
+                             Code = r.Code,
+                             PhoneCode = r.PhoneCode
+                         };
             return result.ToList();
         }
 
@@ -56,13 +64,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbCountries = await TCountry.SelectByFieldAsync("Name", nameFilter);
             var result = from r in dbCountries
-                select new CountryDTO
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Code = r.Code,
-                    PhoneCode = r.PhoneCode
-                };
+                         select new CountryDTO
+                         {
+                             Key = r.Key,
+                             Name = r.Name,
+                             Code = r.Code,
+                             PhoneCode = r.PhoneCode
+                         };
             return result.ToList();
         }
 
@@ -75,13 +83,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbCountries = TCountry.SelectByField("Name", nameFilter);
             var result = from r in dbCountries
-                select new CountryDTO
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Code = r.Code,
-                    PhoneCode = r.PhoneCode
-                };
+                         select new CountryDTO
+                         {
+                             Key = r.Key,
+                             Name = r.Name,
+                             Code = r.Code,
+                             PhoneCode = r.PhoneCode
+                         };
             return result.ToList();
         }
 
@@ -98,7 +106,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (countryListQueryPageObject.Take <= 0) return new CountryListWithTotalCountModel();
 
                 var predict = CreatePredict(countryListQueryPageObject);
-                
+
                 var dbCountryTotalCount =
                     await TCountry.SelectAllCountByPredictAsync(predict);
 
@@ -130,7 +138,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Key = element.Key
                     }).ToList();
                 return new CountryListWithTotalCountModel()
-                    { TotalCount = dbCountryTotalCount, CountryList = dbCountryDTOList };
+                { TotalCount = dbCountryTotalCount, CountryList = dbCountryDTOList };
             }
 
             throw new Exception(
@@ -181,7 +189,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Key = element.Key
                     }).ToList();
                 return new CountryListWithTotalCountModel()
-                    { TotalCount = dbCountryTotalCount, CountryList = dbCountryDTOList };
+                { TotalCount = dbCountryTotalCount, CountryList = dbCountryDTOList };
             }
 
             throw new Exception(
@@ -202,7 +210,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (countryListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(countryListQueryPageObject);
-                
+
                 return await TCountry.SelectAllCountByPredictAsync(predict);
 
             }
@@ -220,7 +228,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public int FetchPagedTotalCount(CountryListQueryPageObject countryListQueryPageObject)
         {
             if (countryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {   
+            {
                 if (countryListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(countryListQueryPageObject);
@@ -242,7 +250,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbCountry = await TCountry.SelectOneAsync(new TCountryPrimaryKey(key));
             if (dbCountry == null)
                 throw new DataNotFoundException("Project");
-            var result = 
+            var result =
                 new CountryDTO
                 {
                     Key = dbCountry.Key,
@@ -265,7 +273,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbCountry = TCountry.SelectOne(new TCountryPrimaryKey(key));
             if (dbCountry == null)
                 throw new DataNotFoundException("Project");
-            var result = 
+            var result =
                 new CountryDTO
                 {
                     Key = dbCountry.Key,
@@ -284,16 +292,30 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<CountryDTO> InsertAsync(CountryDTO country)
         {
-            var dbCountry = 
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                var dbCountry =
                 new TCountry()
                 {
                     Name = country.Name,
                     Code = country.Code,
-                    PhoneCode = country.PhoneCode
+                    PhoneCode = country.PhoneCode,
+                    CreatedBy = country.CreatedBy
                 };
 
-            await dbCountry.InsertAsync(true);
-            country.Key = dbCountry.Key;
+                await dbCountry.InsertAsync(true);
+                country.Key = dbCountry.Key;
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Insert Country failed with {ex}");
+                throw;
+            }
 
             return await Task.FromResult(country);
         }
@@ -313,6 +335,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     dbCountry.PhoneCode = country.PhoneCode;
                     dbCountry.Name = country.Name;
                     dbCountry.Code = country.Code;
+                    dbCountry.LastUpdatedBy = country.LastUpdatedBy;
                     await dbCountry.UpdateAsync();
                 }
             }

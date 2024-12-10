@@ -51,7 +51,8 @@ public partial class Country
             {
                 Name = Name,
                 Code = Code,
-                PhoneCode = PhoneCode
+                PhoneCode = PhoneCode,
+                CreatedBy = CreatedBy 
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -68,7 +69,8 @@ public partial class Country
                 Key = Key,
                 Name = Name,
                 Code = Code,
-                PhoneCode = PhoneCode
+                PhoneCode = PhoneCode,
+                LastUpdatedBy = LastUpdatedBy
             };
             dal.UpdateAsync(data);
         }
@@ -105,7 +107,8 @@ public partial class Country
                 Key = Key,
                 Name = Name,
                 Code = Code,
-                PhoneCode = PhoneCode
+                PhoneCode = PhoneCode,
+                LastUpdatedBy = LastUpdatedBy   
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

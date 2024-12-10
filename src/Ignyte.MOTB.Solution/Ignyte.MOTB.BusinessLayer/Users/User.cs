@@ -18,7 +18,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         public static readonly PropertyInfo<string> UsernameProperty = RegisterProperty<string>(c => c.Username);
-        [Required]
         public string Username
         {
             get => GetProperty(UsernameProperty);
@@ -26,7 +25,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         public static readonly PropertyInfo<string> EmailProperty = RegisterProperty<string>(c => c.Email);
-        [Required]
         public string Email
         {
             get => GetProperty(EmailProperty); 
@@ -85,7 +83,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         public static readonly PropertyInfo<string> FirstNameProperty = RegisterProperty<string>(c => c.FirstName, friendlyName: "First name");
-        [Required]
         public string FirstName
         {
             get => GetProperty(FirstNameProperty);
@@ -93,7 +90,6 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         public static readonly PropertyInfo<string> LastNameProperty = RegisterProperty<string>(c => c.LastName, friendlyName: "Last name");
-        [Required]
         public string LastName
         {
             get => GetProperty(LastNameProperty);
@@ -143,18 +139,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         #endregion
-
-        #region BusnessRules
-
-        protected override void AddBusinessRules()
-        {
-            base.AddBusinessRules();
-
-            //BusinessRules.AddRule(new EmailRule(Email_Property));
-            //BusinessRules.AddRule(new PhoneNumberRule(PhoneNumber_Property));
-        }
-        
-        #endregion
+       
 
         [RunLocal]
         [Create]

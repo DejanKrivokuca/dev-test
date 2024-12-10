@@ -1,4 +1,5 @@
-﻿using Csla;
+﻿using System.Diagnostics;
+using Csla;
 using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.GroupToTournament;
@@ -11,6 +12,7 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Telerik.Blazor.Components;
 using Ignyte.MOTB.BusinessLayer.Game;
 using System.Linq;
+using Microsoft.AspNetCore.Components.Authorization;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {

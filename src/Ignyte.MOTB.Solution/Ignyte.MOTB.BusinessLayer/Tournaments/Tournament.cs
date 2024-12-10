@@ -23,7 +23,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         }
 
 
-        public static readonly PropertyInfo<Guid> TSportKeyProperty = RegisterProperty<Guid>(c => c.TSportKey);
+        public static readonly PropertyInfo<Guid> TSportKeyProperty = RegisterProperty<Guid>(c => c.TSportKey, friendlyName: "Sport");
         [Required]
         public Guid TSportKey
         {
@@ -46,7 +46,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(MasterTBracketKeyProperty, value);
         }
 
-        public static readonly PropertyInfo<Guid> TBracketSizeKeyProperty = RegisterProperty<Guid>(c => c.TBracketSizeKey);
+        public static readonly PropertyInfo<Guid> TBracketSizeKeyProperty = RegisterProperty<Guid>(c => c.TBracketSizeKey, friendlyName: "Bracket size");
         [Required]
         public Guid TBracketSizeKey
         {

@@ -1,4 +1,6 @@
 ﻿using Csla;
+using Csla.Rules.CommonRules;
+using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.DataAccess.Users;
 using Microsoft.AspNetCore.Identity;
 
@@ -6,6 +8,24 @@ namespace Ignyte.MOTB.BusinessLayer.Users
 {
     partial class User
     {
+
+        protected override void AddBusinessRules()
+        {
+            base.AddBusinessRules();
+
+            BusinessRules.AddRule(new Required(EmailProperty) { MessageText = $"{EmailProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserEmailRule(EmailProperty) { Priority = 1 });
+
+            BusinessRules.AddRule(new Required(PhoneNumberProperty) { MessageText = $"{PhoneNumberProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserPhoneNumberRule(PhoneNumberProperty) { Priority = 1 });
+
+            BusinessRules.AddRule(new Required(UsernameProperty) { MessageText = $"{UsernameProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserUsernameRule(UsernameProperty) { Priority = 1 });
+
+            BusinessRules.AddRule(new Required(FirstNameProperty) { MessageText = $"{FirstNameProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new Required(LastNameProperty) { MessageText = $"{LastNameProperty.FriendlyName} is required" });
+        }
+
         [Fetch]
         private async Task FetchAsync(string? username, [Inject] IUserDal dal)
         {

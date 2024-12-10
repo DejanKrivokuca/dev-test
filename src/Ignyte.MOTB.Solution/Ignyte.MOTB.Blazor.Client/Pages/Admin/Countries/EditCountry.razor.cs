@@ -4,10 +4,12 @@ using Telerik.Blazor.Components;
 using Telerik.Blazor;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents;
+using Ignyte.MOTB.DataAccess.Settings.Model;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {
-    public partial class EditCountry : ComponentBase
+    public partial class EditCountry : CustomComponentBase
     {
         [Parameter]
         public Guid? Key { get; set; }
@@ -19,7 +21,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        private string _currentOperation = "Edit";
+        private Operation _currentOperation = Operation.Edit;
+        private enum Operation { Add, Edit }
 
         private async Task DeleteCountry(Guid? key)
         {
@@ -65,12 +68,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
             if (Key is null)
             {
                 await vm.RefreshAsync(() => countryPortal.CreateAsync());
-                _currentOperation = "Add";
+                _currentOperation = Operation.Add;
             }
             else
             {
                 await vm.RefreshAsync(() => countryPortal.FetchAsync(Key));
-                _currentOperation = "Edit";
+                _currentOperation = Operation.Edit;
             }
         }
 
@@ -78,14 +81,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         {
             try
             {
-                await vm.SaveAsync();
-                NavigationManagerInstance.NavigateTo("/administrator/countries?success=true");
+                switch (_currentOperation)
+                {
+                    case Operation.Add:
+                        vm.Model.CreatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    case Operation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance.NavigateTo("/administrator/countries?success=true");
+                }
+                else
+                {
+                    var message = new NotificationModel() { Text = $"Country save failied:{vm.ViewModelErrorText}", ThemeColor = ThemeConstants.Notification.ThemeColor.Error };
+                    NotificationReference?.Show(message);
+                }
             }
             catch
             {
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, "country"));
+                var message = new NotificationModel() { Text = $"Country save failied:{vm.ViewModelErrorText}", ThemeColor = ThemeConstants.Notification.ThemeColor.Error };
+                NotificationReference?.Show(message);
             }
         }
-
     }
 }

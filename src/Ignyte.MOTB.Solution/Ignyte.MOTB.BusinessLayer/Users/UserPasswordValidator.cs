@@ -1,4 +1,5 @@
-﻿using Csla;
+﻿using System.ComponentModel.DataAnnotations;
+using Csla;
 using Ignyte.MOTB.BusinessLayer.Rules;
 
 namespace Ignyte.MOTB.BusinessLayer.Users
@@ -24,7 +25,8 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         [Create]
         internal void Create()
         {
-            
+            //BusinessRules.CheckRules();
+            base.Child_Create();   
         }
     }
 }

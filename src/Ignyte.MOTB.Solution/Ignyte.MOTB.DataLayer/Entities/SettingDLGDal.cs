@@ -1,10 +1,12 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using System.Data.Odbc;
+using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Model;
 using Ignyte.MOTB.DataAccess.Settings.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -16,16 +18,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<List<SettingDTO>> FetchAsync()
         {
-
             var dbSettings = await TSetting.SelectAllAsync();
-            var result = from r in dbSettings
-                select new SettingDTO()
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Description = r.Description,
-                    Value = r.Value
-                };
+            var result = dbSettings.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -36,14 +30,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<SettingDTO> Fetch()
         {
             var dbSettings = TSetting.SelectAll();
-            var result = from r in dbSettings
-                select new SettingDTO()
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Description = r.Description,
-                    Value = r.Value
-                };
+            var result = dbSettings.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -55,14 +42,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<SettingDTO>> FetchAsync(string nameFilter)
         {
             var dbSettings = await TSetting.SelectByFieldAsync("Name", nameFilter);
-            var result = from r in dbSettings
-                select new SettingDTO
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Description = r.Description,
-                    Value = r.Value
-                };
+            var result = dbSettings.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -74,14 +54,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<SettingDTO> Fetch(string nameFilter)
         {
             var dbSettings = TSetting.SelectByField("Name", nameFilter);
-            var result = from r in dbSettings
-                select new SettingDTO
-                {
-                    Key = r.Key,
-                    Name = r.Name,
-                    Description = r.Description,
-                    Value = r.Value
-                };
+            var result = dbSettings.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -98,14 +71,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (settingListQueryPageObject.Take <= 0) return new SettingListWithTotalCountModel();
 
                 var predict = CreatePredict(settingListQueryPageObject);
-                
-                var dbSettingTotalCount =
-                    await TSetting.SelectAllCountByPredictAsync(predict);
+
+                var dbSettingTotalCount = await GetCountOverPredictAsync(predict);
 
                 // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                var sortByWithDirection = string.IsNullOrWhiteSpace(settingListQueryPageObject.SortBy)
-                    ? string.Empty
-                    : $"[{settingListQueryPageObject.SortBy}]{GetSortDirection(settingListQueryPageObject.SortDirection)}";
+                var sortByWithDirection = GetSortByWithDirection(settingListQueryPageObject);
 
                 // Calculate total pages
                 var totalPages =
@@ -120,17 +90,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     goToPage = 1;
                 }
 
-                var dbSettingDTOList = (await TSetting.SelectByPredictPagedAsync(predict,
-                        (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(element => new SettingDTO()
-                    {
-                        Name = element.Name,
-                        Value = element.Value,
-                        Description = element.Description,
-                        Key = element.Key
-                    }).ToList();
+                var dbSettingDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
                 return new SettingListWithTotalCountModel()
-                    { TotalCount = dbSettingTotalCount, SettingList = dbSettingDTOList };
+                { TotalCount = dbSettingTotalCount, SettingList = dbSettingDTOList };
             }
 
             throw new Exception(
@@ -150,13 +113,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (settingListQueryPageObject.Take <= 0) return new SettingListWithTotalCountModel();
 
                 var predict = CreatePredict(settingListQueryPageObject);
-                var dbSettingTotalCount =
-                    TSetting.SelectAllCountByPredict(predict);
+                var dbSettingTotalCount = GetCountOverPredict(predict);
 
                 // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                var sortByWithDirection = string.IsNullOrWhiteSpace(settingListQueryPageObject.SortBy)
-                    ? string.Empty
-                    : $"[{settingListQueryPageObject.SortBy}]{GetSortDirection(settingListQueryPageObject.SortDirection)}";
+                var sortByWithDirection = GetSortByWithDirection(settingListQueryPageObject);
 
                 // Calculate total pages
                 var totalPages =
@@ -171,23 +131,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     goToPage = 1;
                 }
 
-                var dbSettingDTOList = TSetting.SelectByPredictPaged(predict,
-                        (int)goToPage, (int)pageSize, sortByWithDirection)
-                    .Select(element => new SettingDTO()
-                    {
-                        Name = element.Name,
-                        Value = element.Value,
-                        Description = element.Description,
-                        Key = element.Key
-                    }).ToList();
+                var dbSettingDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+
                 return new SettingListWithTotalCountModel()
-                    { TotalCount = dbSettingTotalCount, SettingList = dbSettingDTOList };
+                { TotalCount = dbSettingTotalCount, SettingList = dbSettingDTOList };
             }
 
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {settingListQueryPageObject.Take}, pageCountParameter: {settingListQueryPageObject.Skip}");
         }
-
 
         /// <summary>
         /// 
@@ -202,9 +155,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (settingListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(settingListQueryPageObject);
-                
-                return await TSetting.SelectAllCountByPredictAsync(predict);
 
+                return await GetCountOverPredictAsync(predict);
             }
 
             throw new Exception(
@@ -220,11 +172,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public int FetchPagedTotalCount(SettingListQueryPageObject settingListQueryPageObject)
         {
             if (settingListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {   
+            {
                 if (settingListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(settingListQueryPageObject);
-                return TSetting.SelectAllCountByPredict(predict);
+                return GetCountOverPredict(predict);
             }
 
             throw new Exception(
@@ -242,14 +194,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbSetting = await TSetting.SelectOneAsync(new TSettingPrimaryKey(key));
             if (dbSetting == null)
                 throw new DataNotFoundException("Project");
-            var result = 
-                new SettingDTO
-                {
-                    Key = dbSetting.Key,
-                    Name = dbSetting.Name,
-                    Description = dbSetting.Description,
-                    Value = dbSetting.Value
-                };
+            var result = CreateDTO(dbSetting);
 
             return result;
         }
@@ -265,14 +210,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbSetting = TSetting.SelectOne(new TSettingPrimaryKey(key));
             if (dbSetting == null)
                 throw new DataNotFoundException("Project");
-            var result = 
-                new SettingDTO
-                {
-                    Key = dbSetting.Key,
-                    Name = dbSetting.Name,
-                    Description = dbSetting.Description,
-                    Value = dbSetting.Value
-                };
+            var result = CreateDTO(dbSetting);
 
             return result;
         }
@@ -284,12 +222,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<SettingDTO> InsertAsync(SettingDTO setting)
         {
-            var dbSetting = 
+            var dbSetting =
                 new TSetting()
                 {
                     Name = setting.Name,
                     Description = setting.Description,
-                    Value = setting.Value
+                    Value = setting.Value,
+                    CreatedBy = setting.CreatedBy
                 };
 
             await dbSetting.InsertAsync(true);
@@ -313,6 +252,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     dbSetting.Value = setting.Value;
                     dbSetting.Name = setting.Name;
                     dbSetting.Description = setting.Description;
+                    dbSetting.LastUpdatedBy = setting.LastUpdatedBy;
                     await dbSetting.UpdateAsync();
                 }
             }
@@ -332,6 +272,118 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return await Task.FromResult(false);
+        }
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="settingListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(SettingListQueryPageObject settingListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(settingListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{settingListQueryPageObject.SortBy}]{GetSortDirection(settingListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await TSetting.SelectAllCountAsync();
+            }
+            else
+            { 
+                return await TSetting.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TSetting.SelectAllCount();
+            }
+            else
+            {
+                return TSetting.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<SettingDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await TSetting.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TSetting.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<SettingDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TSetting.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return TSetting.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Creates a SettingDTO from a TSetting entity.
+        /// </summary>
+        /// <param name="r">The TSetting entity.</param>
+        /// <returns>A new SettingDTO instance.</returns>
+        private static SettingDTO CreateDTO(TSetting r)
+        {
+            return new SettingDTO
+            {
+                Key = r.Key,
+                Name = r.Name,
+                Description = r.Description,
+                Value = r.Value
+            };
         }
 
         // Helper method to map SortDirection enum to SQL direction string

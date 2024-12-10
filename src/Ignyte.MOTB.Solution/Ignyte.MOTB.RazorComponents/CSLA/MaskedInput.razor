@@ -12,20 +12,17 @@
                        aria-label="@Property.FriendlyName"/>
             </div>
 
-            @if (IsPassword)
-            {
-                <div class="checkbox-container">
-                    <input type="checkbox"
-                           id="@($"{Property.FriendlyName}_toggle")"
-                           checked="@(!IsMasked)"
-                           @onchange="TogglePasswordVisibility"
-                           aria-describedby="@($"{Property.FriendlyName}_toggle_label")"/>
-                    <label for="@($"{Property.FriendlyName}_toggle")" id="@($"{Property.FriendlyName}_toggle_label")">
-                        <i class="fa-regular fa-eye"></i>
-                        <i class="fa-regular fa-eye-slash"></i>
-                    </label>
-                </div>
-            }
+            <div class="checkbox-container">
+                <input type="checkbox"
+                       id="@($"{Property.FriendlyName}_toggle")"
+                       checked="@(!IsMasked)"
+                       @onchange="TogglePasswordVisibility"
+                       aria-describedby="@($"{Property.FriendlyName}_toggle_label")"/>
+                <label for="@($"{Property.FriendlyName}_toggle")" id="@($"{Property.FriendlyName}_toggle_label")">
+                    <i class="fa-regular fa-eye"></i>
+                    <i class="fa-regular fa-eye-slash"></i>
+                </label>
+            </div>
         </div>
 
         <div>
@@ -41,15 +38,9 @@
 #nullable disable
     [Parameter]
     public IPropertyInfo Property { get; set; }
-
-    [Parameter]
-    public bool IsPassword { get; set; } = false;
-
+    
     [Parameter]
     public string CssClass { get; set; } = string.Empty;
-
-    [Parameter]
-    public EventCallback<bool> OnToggleVisibility { get; set; }
 
     private string TextValue
     {
@@ -59,20 +50,16 @@
 
     private bool IsMasked { get; set; } = true;
 
-    private string InputType => IsPassword && IsMasked ? "password" : "text";
+    private string InputType => IsMasked ? "password" : "text";
 
     private void TogglePasswordVisibilityIcon()
     {
         IsMasked = !IsMasked;
     }
 
-    private async Task TogglePasswordVisibility(ChangeEventArgs e)
+    private void TogglePasswordVisibility(ChangeEventArgs e)
     {
         // The checkbox is checked when password is shown (IsMasked = false)
         IsMasked = !(bool)e.Value;
-        if (OnToggleVisibility.HasDelegate)
-        {
-            await OnToggleVisibility.InvokeAsync(IsMasked);
-        }
     }
 }

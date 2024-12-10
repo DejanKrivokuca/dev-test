@@ -19,7 +19,10 @@ namespace Ignyte.MOTB.BusinessLayer.Rules
         {
             var objectKey = (Guid?)context.InputPropertyValues[PrimaryProperty];
             if (!objectKey.HasValue || objectKey == Guid.Empty)
-                context.AddErrorResult(string.Format($"{PrimaryProperty.FriendlyName} is not valid"));
+            {
+                context.AddErrorResult(string.Format($"Selected {PrimaryProperty.FriendlyName.ToLower()} is not valid"));
+
+            }
         }
     }
 }

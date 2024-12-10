@@ -63,6 +63,11 @@ else
                                     <option value="@sport.Key">@sport.Name</option>
                                 }
                             </select>
+                            <div>
+                                <span class="text-danger">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).ErrorText)</span>
+                                <span class="text-warning">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).WarningText)</span>
+                                <span class="text-info">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).InformationText)</span>
+                            </div>
                         </div>
                     </div>
                     
@@ -76,6 +81,11 @@ else
                                     <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
                                 }
                             </select>
+                            <div>
+                                <span class="text-danger">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).ErrorText)</span>
+                                <span class="text-warning">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).WarningText)</span>
+                                <span class="text-info">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).InformationText)</span>
+                            </div>
                         </div>
                     </div>
 

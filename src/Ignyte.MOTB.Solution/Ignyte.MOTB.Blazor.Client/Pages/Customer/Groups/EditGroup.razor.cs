@@ -21,8 +21,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         [Parameter]
         public Guid? Key { get; set; }
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -39,8 +38,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (key == null) return;
                 vmGroup.Model.Delete();
                 await vmGroup.SaveAsync();
-            }
-                
+            }                
         }
 
         public enum GroupState { Public, Private }
@@ -94,7 +92,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             vmGroup.Model.IsPublic = false;
             CurrentGroupState = GroupState.Public;
         }
-
         public void PrivateChecked()
         {
             vmGroupToTournament.Model.IsPublic = false;

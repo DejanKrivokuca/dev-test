@@ -32,7 +32,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
 
 //Configure Authentication
-builder.Services.AddCascadingAuthenticationState();
+
 builder.Services.AddScoped<IdentityUserAccessor>();
 builder.Services.AddScoped<IdentityRedirectManager>();
 
@@ -93,6 +93,8 @@ builder.Services.AddAuthentication(options =>
     options.DefaultScheme = IdentityConstants.ApplicationScheme;
     options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
 });
+
+builder.Services.AddCascadingAuthenticationState();
 
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 {

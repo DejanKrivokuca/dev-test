@@ -8,20 +8,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
     {
         [Parameter]
         public Guid? Key { get; set; }
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
 
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
         
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
-
-        private string _currentOperation = "Edit";
-
+        
         private async Task DeleteSetting(Guid? key)
         {
             if (key == null) return;
             vm.Model.Delete();
+            await vm.SaveAsync();
+        }
+
+        private async Task<string> GetUserName(){
+            var user = (await AuthenticationStateTask!).User;
+            return user.Identity?.Name ?? string.Empty;
+        }
+
+        private async Task<string> GetUserId(){
+            var user = (await AuthenticationStateTask!).User;
+            var userid = user.FindFirst(u => u.Type.Contains("UserID"))?.Value;
+            return userid ?? string.Empty;
+        } 
+
+        public async Task clickSave()
+        {
+            vm.Model.LastUpdatedBy = await GetUserName();
             await vm.SaveAsync();
         }
 
@@ -59,17 +74,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 
             vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/settings");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            if (Key is null)
-            {
-                await vm.RefreshAsync(() => settingPortal.CreateAsync());
-                _currentOperation = "Add";
-            }
-            else
-            {
-                await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
-                _currentOperation = "Edit";
-            }
+            
+            await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
         }
     }
 }

@@ -1,6 +1,7 @@
-﻿@page "/administrator/editcountry"
+﻿@page "/administrator/createcountry"
 @page "/administrator/editcountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.Countries
 
@@ -17,17 +18,6 @@
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
-
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
 
 <StaticText>
     <ReadEnvironment>@_renderMode</ReadEnvironment>

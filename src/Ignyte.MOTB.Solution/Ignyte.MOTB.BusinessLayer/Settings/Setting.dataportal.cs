@@ -44,7 +44,9 @@ public partial class Setting
             {
                 Name = Name,
                 Value = Value,
-                Description = Description
+                Description = Description,
+                CreatedBy = CreatedBy,
+                LastUpdatedBy = LastUpdatedBy
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -61,7 +63,9 @@ public partial class Setting
                 Key = Key,
                 Name = Name,
                 Value = Value,
-                Description = Description
+                Description = Description,
+                CreatedBy = CreatedBy,
+                LastUpdatedBy = LastUpdatedBy
             };
             dal.UpdateAsync(data);
         }
@@ -98,7 +102,9 @@ public partial class Setting
                 Key = Key,
                 Name = Name,
                 Value = Value,
-                Description = Description
+                Description = Description,
+                CreatedBy = CreatedBy,
+                LastUpdatedBy = LastUpdatedBy
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

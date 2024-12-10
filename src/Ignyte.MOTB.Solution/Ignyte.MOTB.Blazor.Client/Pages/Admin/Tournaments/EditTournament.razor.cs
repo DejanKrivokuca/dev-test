@@ -32,6 +32,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                         _scoringTable = GetScoringTable();
                         StateHasChanged();
                     }
+                    else
+                    {
+                        _scoringTable = new List<ScoringRound>();
+                    }
                 }
             }
         }

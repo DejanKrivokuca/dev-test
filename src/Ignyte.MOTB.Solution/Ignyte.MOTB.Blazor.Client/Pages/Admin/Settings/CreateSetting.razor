@@ -1,0 +1,59 @@
+﻿@page "/administrator/createsetting"
+@attribute [Authorize(Roles = "Administrator")]
+
+@inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.Settings
+
+@* @attribute [StreamRendering] *@
+@* @rendermode  InteractiveServer *@
+@rendermode  InteractiveAuto
+
+@inject IDataPortal<Setting> settingPortal
+@inject ViewModel<Setting> vm
+
+<PageTitle>Create setting</PageTitle>
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+@if (vm.Exception is not null)
+{
+    <p class="alert-danger">@vm.Exception.ToString()</p>
+}
+
+@if (!string.IsNullOrEmpty(_errorMessage))
+{
+    <p class="alert-danger">@_errorMessage</p>
+}
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Setting ...</p>
+    </StaticText>
+}
+else
+{
+    <MainContainer>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Create Setting</FadeInUpTitle>
+                <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Value))"></TextInputRow>
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></TextInputRow>
+                    <div class="col-md-12 mt-4">
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn" href="/administrator/settings">Back to Settings</a>
+                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
+                            <button class="create-btn" href="#" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}

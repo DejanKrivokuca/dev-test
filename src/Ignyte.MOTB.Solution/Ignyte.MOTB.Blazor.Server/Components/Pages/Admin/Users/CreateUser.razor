@@ -44,10 +44,10 @@ else
                                 <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.PhoneNumber)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <MaskedInput IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password))/>
+                                <MaskedInput Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password))/>
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <MaskedInput IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword))/>
+                                <MaskedInput Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword))/>
                             </div>
                             <div class="group-name-short-name-field-input-label">
                                 <GenericSelectUserRole TEnum="RoleKeys" DefaultValue="RoleKeys.Customer" @bind-value=@roleKey/>

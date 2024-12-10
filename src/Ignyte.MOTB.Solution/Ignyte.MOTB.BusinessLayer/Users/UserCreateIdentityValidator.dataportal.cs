@@ -13,14 +13,16 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         {
             base.AddBusinessRules();
 
-            BusinessRules.AddRule(new UserEmailRule(EmailProperty));
-            BusinessRules.AddRule(new UserPhoneNumberRule(PhoneNumberProperty));
+            BusinessRules.AddRule(new Required(EmailProperty) { MessageText = $"{EmailProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserEmailRule(EmailProperty) { Priority = 1 });
+
+            BusinessRules.AddRule(new Required(PhoneNumberProperty) { MessageText = $"{PhoneNumberProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserPhoneNumberRule(PhoneNumberProperty) { Priority = 1 });
 
             BusinessRules.AddRule(new Required(UserNameProperty){MessageText = $"{UserNameProperty.FriendlyName} is required"});
             BusinessRules.AddRule(new UserUsernameRule(UserNameProperty){Priority = 1});
 
             BusinessRules.AddRule(new Required(FirstNameProperty){MessageText = $"{FirstNameProperty.FriendlyName} is required"});
-
             BusinessRules.AddRule(new Required(LastNameProperty){MessageText = $"{LastNameProperty.FriendlyName} is required"});
         }
 

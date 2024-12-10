@@ -43,10 +43,10 @@ else
                                     <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.PhoneNumber)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) UsePlaceholder=true />
+                                    <MaskedInputWithPlaceholder Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) />
                                 </div>
                                 <div class="login-form-input">
-                                    <MaskedInputWithPlaceholder IsPassword="true" Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword)) UsePlaceholder=true />
+                                    <MaskedInputWithPlaceholder Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword)) />
                                 </div>
 
                                 <div class="d-grid gap-2 sign-up-btn">
