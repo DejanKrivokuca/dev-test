@@ -1,0 +1,19 @@
+﻿<div>
+    <input @bind-value="DecimalValue" @bind-value:event="oninput"
+           disabled="@(!Property.CanWrite)" type="number" step="0.01" /><br />
+    <span class="text-danger">@Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">@Property.InformationText</span>
+</div>
+
+@code {
+#nullable disable
+    [Parameter]
+    public IPropertyInfo Property { get; set; }
+
+    private decimal DecimalValue
+    {
+        get => (decimal)Property.Value;
+        set => Property.Value = value;
+    }
+}

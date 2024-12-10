@@ -1,9 +1,11 @@
-﻿/*
+﻿
+
+/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TOfficialTournamentToGameType_SelectOneWithTTraditionalEntriesUsingTOfficialTournamentToGameTypeKey
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:23 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	12/3/2024 10:37:21 AM
 
 INPUTS	: 
 		@Key uniqueidentifier 

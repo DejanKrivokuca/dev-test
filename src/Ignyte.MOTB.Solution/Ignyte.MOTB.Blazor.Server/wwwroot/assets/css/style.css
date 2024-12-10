@@ -1939,13 +1939,19 @@ textarea {
     position: relative;
 }
 
-    .group-name-short-name-field-input-label label {
+    .group-name-short-name-field-input-label label,
+    .group-name-short-name-field-input-label.group-label-small label {
         color: #181E47;
         font-size: 18px;
         font-weight: 500;
         display: block;
         margin-bottom: 15px;
         text-align: left;
+    }
+
+    .group-name-short-name-field-input-label.group-label-small label {
+        font-size: 14px;
+        margin-bottom: 10px;
     }
 
 .red-color {
@@ -3148,6 +3154,13 @@ textarea {
 h5.group-subtitle {
     color: #181E47;
     font-size: 22px;
+    font-weight: 500;
+}
+
+.group-dashboard-home-table-title h6,
+h6.group-subtitle {
+    color: #181E47;
+    font-size: 20px;
     font-weight: 500;
 }
 

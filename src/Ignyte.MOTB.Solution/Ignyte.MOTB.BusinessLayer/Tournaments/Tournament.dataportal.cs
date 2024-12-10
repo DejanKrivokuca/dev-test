@@ -3,7 +3,9 @@ using Csla.Data;
 using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Tournaments;
+using Ignyte.MOTB.DataAccess.SharedConstants;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
@@ -13,17 +15,17 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         {
             base.AddBusinessRules();
 
-            BusinessRules.AddRule(new Required(NameProperty) {MessageText = $"{NameProperty.FriendlyName} required"});
-            BusinessRules.AddRule(new MaxLength(NameProperty,100) {Priority = 1, MessageText = "{0} cannot be longer than {1} chars"});
+            BusinessRules.AddRule(new Required(NameProperty) { MessageText = $"{NameProperty.FriendlyName} required" });
+            BusinessRules.AddRule(new MaxLength(NameProperty, 100) { Priority = 1, MessageText = "{0} cannot be longer than {1} chars" });
 
-            BusinessRules.AddRule(new  ValidDateRule(DateTimeStartProperty) {Priority = 1});
-            BusinessRules.AddRule(new  ValidObjectKeyRule(TSportKeyProperty));
-            BusinessRules.AddRule(new  ValidObjectKeyRule(TBracketSizeKeyProperty));
+            BusinessRules.AddRule(new ValidDateRule(DateTimeStartProperty) { Priority = 1 });
+            BusinessRules.AddRule(new ValidObjectKeyRule(TSportKeyProperty));
+            BusinessRules.AddRule(new ValidObjectKeyRule(TBracketSizeKeyProperty));
         }
 
         [FetchChild]
         private void FetchChild
-            (TournamentDTO data,  [Inject] IChildDataPortalFactory childPortalFactory)
+            (TournamentDTO data, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             var childDataPortal = childPortalFactory.GetPortal<TournamentToTeamList>();
 
@@ -42,18 +44,47 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             GameType = data.GameType;
             TotalEntryCount = data.TotalEntryCount;
             DistinctUserCount = data.DistinctUserCount;
-    }
+        }
 
         [Fetch]
-        private void Fetch(Guid key, [Inject] ITournamentDal dal,  [Inject] IChildDataPortalFactory childPortalFactory)
+        private void Fetch(Guid key, [Inject] ITournamentDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
             {
-                DataMapper.Map(data, this, ignoreList: "TournamentToTeamList");
+                DataMapper.Map(data, this, ignoreList: ["TournamentToTeamList", "OfficialTournamentToGameTypeDTOList"]);
 
                 var childDataPortal = childPortalFactory.GetPortal<TournamentToTeamList>();
                 LoadProperty(TournamentToTeamItemsProperty, childDataPortal.FetchChild(data.Key));
+
+                var traditionalGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Traditional);
+                if (traditionalGameType != null)
+                {
+                    LoadProperty(OfficialTraditionalTournamentProperty, traditionalGameType!.IsPlayableOfficially);
+                    LoadProperty(GroupTraditionalTournamentProperty, traditionalGameType!.IsPlayableByGroup);
+                    LoadProperty(OfficialTraditionalTournamentPrizepoolProperty, traditionalGameType!.Prizepool);
+                    LoadProperty(TraditionalGameTypeKeyProperty, traditionalGameType!.Key);
+                }
+
+                var fantasyGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Fantasy);
+                if (fantasyGameType != null)
+                {
+                    LoadProperty(OfficialFantasyTournamentProperty, fantasyGameType.IsPlayableOfficially);
+                    LoadProperty(GroupFantasyTournamentProperty, fantasyGameType!.IsPlayableByGroup);
+                    LoadProperty(OfficialFantasyTournamentPrizepoolProperty, fantasyGameType!.Prizepool);
+                    LoadProperty(OfficialFantasyTournamentSalaryCupProperty, fantasyGameType!.FantasySalaryCup);
+                    LoadProperty(FantasyGameTypeKeyProperty, fantasyGameType!.Key);
+                }
+
+                var randomPickGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.RandomPick);
+                if (randomPickGameType != null)
+                {
+                    LoadProperty(OfficialRandomPickTournamentProperty, randomPickGameType!.IsPlayableOfficially);
+                    LoadProperty(GroupRandomPickTournamentProperty, randomPickGameType!.IsPlayableByGroup);
+                    LoadProperty(OfficialRandomPickTournamentPrizepoolProperty, randomPickGameType!.Prizepool);
+                    LoadProperty(RandomPickGameTypeKeyProperty, randomPickGameType!.Key);
+                }
+
             }
         }
 
@@ -62,21 +93,55 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         {
             using (BypassPropertyChecks)
             {
-                        var data = new TournamentDTO()
-                        {
-                            Name = Name,
-                            DateTimeStart = DateTimeStart,
-                            DateTimeEnd = DateTimeEnd,
-                            Year = Year,
-                            TSportKey = TSportKey,
-                            TBracketSizeKey = TBracketSizeKey,
-                            MaxEntriesPerPlayer = MaxEntriesPerPlayer,
-                        };
-                        var result = await dal.InsertAsync(data);
+                List<OfficialTournamentToGameTypeDTO> officialTournamentToGameTypeDTOs = CreateGameTypeDTOs();
+                var data = new TournamentDTO()
+                {
+                    Name = Name,
+                    DateTimeStart = DateTimeStart,
+                    DateTimeEnd = DateTimeEnd,
+                    Year = Year,
+                    TSportKey = TSportKey,
+                    TBracketSizeKey = TBracketSizeKey,
+                    MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs
+                };
+
+                var result = await dal.InsertAsync(data);
                 MasterTBracketKey = result.MasterTBracketKey;
                 Key = result.Key;
                 await FieldManager.UpdateChildrenAsync(this);
             }
+        }
+
+        private List<OfficialTournamentToGameTypeDTO> CreateGameTypeDTOs()
+        {
+            var officialTournamentToGameTypeDTOs = new List<OfficialTournamentToGameTypeDTO>();
+            officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()
+            {
+                Prizepool = OfficialTraditionalTournamentPrizepool,
+                IsPlayableOfficially = OfficialTraditionalTournament,
+                IsPlayableByGroup = GroupTraditionalTournament,
+                TGameTypeKey = EntityConstants.GameTypes.Traditional,
+                Key = TraditionalGameTypeKey
+            });
+            officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()
+            {
+                Prizepool = OfficialFantasyTournamentPrizepool,
+                IsPlayableOfficially = OfficialFantasyTournament,
+                IsPlayableByGroup = GroupFantasyTournament,
+                TGameTypeKey = EntityConstants.GameTypes.Fantasy,
+                FantasySalaryCup = OfficialFantasyTournamentSalaryCup,
+                Key = FantasyGameTypeKey
+            });
+            officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()
+            {
+                Prizepool = OfficialRandomPickTournamentPrizepool,
+                IsPlayableOfficially = OfficialRandomPickTournament,
+                IsPlayableByGroup = GroupRandomPickTournament,
+                TGameTypeKey = EntityConstants.GameTypes.RandomPick,
+                Key = RandomPickGameTypeKey
+            });
+            return officialTournamentToGameTypeDTOs;
         }
 
         [Update]
@@ -84,6 +149,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         {
             using (BypassPropertyChecks)
             {
+                List<OfficialTournamentToGameTypeDTO> officialTournamentToGameTypeDTOs = CreateGameTypeDTOs();
+
                 var data = new TournamentDTO()
                 {
                     Key = Key,
@@ -95,6 +162,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs
                 };
                 dal.UpdateAsync(data);
 
@@ -128,7 +196,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 }
             }
         }
-        
+
         [UpdateChild]
         private async Task UpdateChild([Inject] ITournamentDal dal)
         {

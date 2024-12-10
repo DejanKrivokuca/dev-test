@@ -132,6 +132,116 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     () => ApplicationContext.GetRequiredService<IChildDataPortal<TournamentToTeamList>>().CreateChild());
         }
 
+
+        // Game Type Section Parameters - start
+        public static readonly PropertyInfo<bool> OfficialTraditionalTournamentProperty = RegisterProperty<bool>(c => c.OfficialTraditionalTournament);
+
+        public bool OfficialTraditionalTournament
+        {
+            get => GetProperty(OfficialTraditionalTournamentProperty);
+            set => SetProperty(OfficialTraditionalTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> OfficialFantasyTournamentProperty = RegisterProperty<bool>(c => c.OfficialFantasyTournament);
+
+        public bool OfficialFantasyTournament
+        {
+            get => GetProperty(OfficialFantasyTournamentProperty);
+            set => SetProperty(OfficialFantasyTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> OfficialRandomPickTournamentProperty = RegisterProperty<bool>(c => c.OfficialRandomPickTournament);
+
+        public bool OfficialRandomPickTournament
+        {
+            get => GetProperty(OfficialRandomPickTournamentProperty);
+            set => SetProperty(OfficialRandomPickTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<decimal> OfficialTraditionalTournamentPrizepoolProperty = RegisterProperty<decimal>(c => c.OfficialTraditionalTournamentPrizepool, friendlyName: "Traditional Prizepool");
+
+        public decimal OfficialTraditionalTournamentPrizepool
+        {
+            get => GetProperty(OfficialTraditionalTournamentPrizepoolProperty);
+            set => SetProperty(OfficialTraditionalTournamentPrizepoolProperty, value);
+        }
+
+        public static readonly PropertyInfo<decimal> OfficialFantasyTournamentPrizepoolProperty = RegisterProperty<decimal>(c => c.OfficialFantasyTournamentPrizepool, friendlyName: "Fantasy Prizepool");
+
+        public decimal OfficialFantasyTournamentPrizepool
+        {
+            get => GetProperty(OfficialFantasyTournamentPrizepoolProperty);
+            set => SetProperty(OfficialFantasyTournamentPrizepoolProperty, value);
+        }
+
+        public static readonly PropertyInfo<decimal> OfficialFantasyTournamentSalaryCupProperty = RegisterProperty<decimal>(c => c.OfficialFantasyTournamentSalaryCup, friendlyName: "Fantasy Salarycup");
+
+        public decimal OfficialFantasyTournamentSalaryCup
+        {
+            get => GetProperty(OfficialFantasyTournamentSalaryCupProperty);
+            set => SetProperty(OfficialFantasyTournamentSalaryCupProperty, value);
+        }
+
+        public static readonly PropertyInfo<decimal> OfficialRandomPickTournamentPrizepoolProperty = RegisterProperty<decimal>(c => c.OfficialRandomPickTournamentPrizepool, friendlyName: "Randompick Prizepool");
+
+        public decimal OfficialRandomPickTournamentPrizepool
+        {
+            get => GetProperty(OfficialRandomPickTournamentPrizepoolProperty);
+            set => SetProperty(OfficialRandomPickTournamentPrizepoolProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> GroupTraditionalTournamentProperty = RegisterProperty<bool>(c => c.GroupTraditionalTournament);
+
+        public bool GroupTraditionalTournament
+        {
+            get => GetProperty(GroupTraditionalTournamentProperty);
+            set => SetProperty(GroupTraditionalTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> GroupFantasyTournamentProperty = RegisterProperty<bool>(c => c.GroupFantasyTournament);
+
+        public bool GroupFantasyTournament
+        {
+            get => GetProperty(GroupFantasyTournamentProperty);
+            set => SetProperty(GroupFantasyTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> GroupRandomPickTournamentProperty = RegisterProperty<bool>(c => c.GroupRandomPickTournament);
+
+        public bool GroupRandomPickTournament
+        {
+            get => GetProperty(GroupRandomPickTournamentProperty);
+            set => SetProperty(GroupRandomPickTournamentProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid> TraditionalGameTypeKeyProperty = RegisterProperty<Guid>(c => c.TraditionalGameTypeKey);
+        public Guid TraditionalGameTypeKey
+        {
+            get => GetProperty(TraditionalGameTypeKeyProperty);
+            set => SetProperty(TraditionalGameTypeKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid> FantasyGameTypeKeyProperty = RegisterProperty<Guid>(c => c.FantasyGameTypeKey);
+        public Guid FantasyGameTypeKey
+        {
+            get => GetProperty(FantasyGameTypeKeyProperty);
+            set => SetProperty(FantasyGameTypeKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid> RandomPickGameTypeKeyProperty = RegisterProperty<Guid>(c => c.RandomPickGameTypeKey);
+        public Guid RandomPickGameTypeKey
+        {
+            get => GetProperty(RandomPickGameTypeKeyProperty);
+            set => SetProperty(RandomPickGameTypeKeyProperty, value);
+        }
+
+
+
+
+
+        // Game Type Section Parameters - end
+
+
         [Create, RunLocal]
         private void Create()
         {

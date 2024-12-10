@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.SharedModels;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Models;
@@ -27,7 +28,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournaments = await TTournament.SelectAllAsync();
             var result = from dbTournament in dbTournaments
-                select CreateDTOForFetch(dbTournament);
+                         select CreateDTOForFetch(dbTournament);
             return result.ToList();
         }
 
@@ -39,7 +40,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournaments = TTournament.SelectAll();
             var result = from dbTournament in dbTournaments
-                select CreateDTOForFetch(dbTournament);
+                         select CreateDTOForFetch(dbTournament);
             return result.ToList();
         }
 
@@ -52,7 +53,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournaments = await TTournament.SelectByFieldAsync("Name", nameFilter);
             var result = from dbTournament in dbTournaments
-                select CreateDTOForFetch(dbTournament);
+                         select CreateDTOForFetch(dbTournament);
             return result.ToList();
         }
 
@@ -65,7 +66,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournaments = TTournament.SelectByField("Name", nameFilter);
             var result = from dbTournament in dbTournaments
-                select CreateDTOForFetch(dbTournament);
+                         select CreateDTOForFetch(dbTournament);
             return result.ToList();
         }
 
@@ -113,8 +114,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 if (tournamentListQueryPageObject.Take <= 0) return new TournamentListWithTotalCountModel();
 
-                var predict = CreatePredict(tournamentListQueryPageObject);;
-                
+                var predict = CreatePredict(tournamentListQueryPageObject); ;
+
                 var dbTournamentTotalCount = await GetCountOverPredictAsync(predict);
 
                 // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
@@ -134,9 +135,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
 
                 var dbTournamentDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
-                
+
                 return new TournamentListWithTotalCountModel()
-                    { TotalCount = dbTournamentTotalCount, TournamentList = dbTournamentDTOList };
+                { TotalCount = dbTournamentTotalCount, TournamentList = dbTournamentDTOList };
             }
 
             throw new Exception(
@@ -177,7 +178,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbTournamentDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new TournamentListWithTotalCountModel()
-                    { TotalCount = dbTournamentTotalCount, TournamentList = dbTournamentDTOList };
+                { TotalCount = dbTournamentTotalCount, TournamentList = dbTournamentDTOList };
             }
 
             throw new Exception(
@@ -242,8 +243,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 };
                 await dbBracket.InsertAsync(true);
 
-                //throw new Exception("poruka");
-
                 var dbTournament =
                     new TTournament()
                     {
@@ -259,6 +258,26 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 await dbTournament.InsertAsync(true);
                 tournament.Key = dbTournament.Key;
+
+                // Insert 3 Official Tournament to Game Type record
+                foreach (var item in tournament.OfficialTournamentToGameTypeDTOList)
+                {
+                    var dbMessageBoard = new TMessageBoard();
+                    await dbMessageBoard.InsertAsync(true);
+
+                    var dbTOfficialTournamentToGameType = new TOfficialTournamentToGameType()
+                    {
+                        TTournamentKey = dbTournament.Key!.Value,
+                        TGameTypeKey = item.TGameTypeKey,
+                        TMessageBoard = dbMessageBoard.Key!.Value,
+                        IsPlayableOfficially = item.IsPlayableOfficially,
+                        IsPlayableByGroup = item.IsPlayableByGroup,
+                        FantasySalaryCup = item.FantasySalaryCup,
+                        Prizepool = item.Prizepool
+                    };
+
+                    await dbTOfficialTournamentToGameType.InsertAsync(true);
+                }
 
                 TransactionHelper.CommitTransaction();
             }
@@ -280,23 +299,64 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TournamentDTO> UpdateAsync(TournamentDTO tournament)
         {
-            if (await TTournament.ExistsAsync(new TTournamentPrimaryKey(tournament.Key)))
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbTournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(tournament.Key));
-                if (dbTournament != null)
+                if (await TTournament.ExistsAsync(new TTournamentPrimaryKey(tournament.Key)))
                 {
-                    dbTournament.Name = tournament.Name;
-                    dbTournament.DateTimeStart = tournament.DateTimeStart;
-                    dbTournament.DateTimeEnd = tournament.DateTimeEnd;
-                    dbTournament.Year = tournament.Year;
-                    dbTournament.TSportKey = tournament.TSportKey;
-                    dbTournament.MasterTBracketKey = (Guid)tournament.MasterTBracketKey!;
-                    dbTournament.TBracketSizeKey = tournament.TBracketSizeKey;
-                    dbTournament.MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer;
+                    var dbTournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(tournament.Key));
+                    if (dbTournament != null)
+                    {
+                        dbTournament.Name = tournament.Name;
+                        dbTournament.DateTimeStart = tournament.DateTimeStart;
+                        dbTournament.DateTimeEnd = tournament.DateTimeEnd;
+                        dbTournament.Year = tournament.Year;
+                        dbTournament.TSportKey = tournament.TSportKey;
+                        dbTournament.MasterTBracketKey = (Guid)tournament.MasterTBracketKey!;
+                        dbTournament.TBracketSizeKey = tournament.TBracketSizeKey;
+                        dbTournament.MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer;
 
-                    await dbTournament.UpdateAsync();
+                        await dbTournament.UpdateAsync();
+                    }
+
+                    // Update 3 Official Tournament to Game Type record
+                    if (tournament.OfficialTournamentToGameTypeDTOList.Count != 3)
+                    {
+                        throw new Exception($"Tournament update- Official Tournament to Game Type records is not 3, it is {tournament.OfficialTournamentToGameTypeDTOList.Count} ");
+                    }
+
+                    foreach (var item in tournament.OfficialTournamentToGameTypeDTOList)
+                    {
+                        if (await TOfficialTournamentToGameType.ExistsAsync(new TOfficialTournamentToGameTypePrimaryKey(item.Key)))
+                        {
+                            var dbOfficialTournamentToGameType = await TOfficialTournamentToGameType.SelectOneAsync(new TOfficialTournamentToGameTypePrimaryKey(item.Key));
+                            if (dbOfficialTournamentToGameType != null)
+                            {
+                                dbOfficialTournamentToGameType.IsPlayableByGroup = item.IsPlayableByGroup;
+                                dbOfficialTournamentToGameType.IsPlayableOfficially = item.IsPlayableOfficially;
+                                dbOfficialTournamentToGameType.Prizepool = item.Prizepool;
+                                if (item.TGameTypeKey == DataAccess.SharedConstants.EntityConstants.GameTypes.Fantasy)
+                                {
+                                    dbOfficialTournamentToGameType.FantasySalaryCup = item.FantasySalaryCup;
+                                }
+                                await dbOfficialTournamentToGameType.UpdateAsync();
+                            }
+                        }
+                    }
                 }
+
+                TransactionHelper.CommitTransaction();
             }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update failed with {ex}");
+                throw;
+            }
+
+
             return await Task.FromResult(tournament);
         }
 
@@ -375,6 +435,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbSport = TSport.SelectOne(new TSportPrimaryKey(tournament.TSportKey));
             var dbBracketSize = TBracketSize.SelectOne(new TBracketSizePrimaryKey(tournament.TBracketSizeKey));
             var dbTournamentToTeams = TTournamentToTeam.SelectByField("TTournamentKey", tournament.Key);
+            var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", tournament.Key);
 
             return new TournamentDTO()
             {
@@ -388,7 +449,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 MasterTBracketKey = tournament.MasterTBracketKey,
                 TBracketSizeKey = tournament.TBracketSizeKey,
                 BracketSize = dbBracketSize?.Size ?? 0,
-                MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer ?? 1
+                MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer ?? 1,
+                OfficialTournamentToGameTypeDTOList = dbOfficialTournamentToGameTypes.Select(a => new OfficialTournamentToGameTypeDTO()
+                {
+                    Key = a.Key,
+                    TGameTypeKey = a.TGameTypeKey,
+                    IsPlayableByGroup = a.IsPlayableByGroup,
+                    IsPlayableOfficially = a.IsPlayableOfficially,
+                    Prizepool = a.Prizepool,
+                    FantasySalaryCup = a.FantasySalaryCup
+                }).ToList()
             };
         }
 
@@ -404,7 +474,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return await TTournament.SelectAllCountAsync();
             }
             else
-            { 
+            {
                 return await TTournament.SelectAllCountByPredictAsync(predict);
             }
         }

@@ -1,34 +1,39 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 
 namespace Ignyte.MOTB.DataAccess.Tournaments
 {
 
-  public class TournamentDTO
-  {
-    public Guid? Key { get; set; }
-        
-    [Required] public Guid TSportKey { get; set; }
-    public string SportName { get; set; } = "";
+    public class TournamentDTO
+    {
+        public TournamentDTO()
+        {
+            this.OfficialTournamentToGameTypeDTOList = new List<OfficialTournamentToGameTypeDTO>();
+        }
+        public Guid? Key { get; set; }
 
-    [Required] public Guid MasterTBracketKey { get; set; }
+        [Required] public Guid TSportKey { get; set; }
+        public string SportName { get; set; } = "";
 
-    [Required] public Guid TBracketSizeKey { get; set; }
+        [Required] public Guid MasterTBracketKey { get; set; }
 
-    public int BracketSize { get; set; }
+        [Required] public Guid TBracketSizeKey { get; set; }
 
-    [Required] [StringLength(100)] public string Name { get; set; } = "";
+        public int BracketSize { get; set; }
 
-    [Required] public int Year { get; set; }= -1;
+        [Required][StringLength(100)] public string Name { get; set; } = "";
 
-    [Required] public DateTime DateTimeStart { get; set; }
-    public DateTime? DateTimeEnd { get; set; }
+        [Required] public int Year { get; set; } = -1;
 
-    public int MaxEntriesPerPlayer { get; set; } = 1;
+        [Required] public DateTime DateTimeStart { get; set; }
+        public DateTime? DateTimeEnd { get; set; }
 
-    public string GameType { get; set; } = "";
-    public int TotalEntryCount { get; set; }
-    public int DistinctUserCount { get; set; }
+        public int MaxEntriesPerPlayer { get; set; } = 1;
 
+        public string GameType { get; set; } = "";
+        public int TotalEntryCount { get; set; }
+        public int DistinctUserCount { get; set; }
+        public List<OfficialTournamentToGameTypeDTO> OfficialTournamentToGameTypeDTOList { get; set; }
     }
 }

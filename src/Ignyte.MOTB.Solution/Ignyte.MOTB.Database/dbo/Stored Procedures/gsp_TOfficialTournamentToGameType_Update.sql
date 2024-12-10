@@ -1,9 +1,11 @@
-﻿/*
+﻿
+
+/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TOfficialTournamentToGameType_Update
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:23 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	12/3/2024 10:37:21 AM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -11,6 +13,9 @@ INPUTS	:
 		@TGameTypeKey uniqueidentifier  
 		@TMessageBoard uniqueidentifier  
 		@Prizepool float  
+		@FantasySalaryCup float  
+		@IsPlayableOfficially bit  
+		@IsPlayableByGroup bit  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -30,6 +35,9 @@ CREATE PROCEDURE [dbo].[gsp_TOfficialTournamentToGameType_Update]
 @TGameTypeKey uniqueidentifier , 
 @TMessageBoard uniqueidentifier , 
 @Prizepool float , 
+@FantasySalaryCup float , 
+@IsPlayableOfficially bit , 
+@IsPlayableByGroup bit , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -41,6 +49,15 @@ AS
 
 SET NOCOUNT ON
 
+
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @Prizepool = ISNULL(@Prizepool, ((0.0)));
+SET @FantasySalaryCup = ISNULL(@FantasySalaryCup, ((0.0)));
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
 -- UPDATE a row in the table
 UPDATE [dbo].[TOfficialTournamentToGameType]
 SET
@@ -49,6 +66,9 @@ SET
 	[TGameTypeKey] = @TGameTypeKey ,
 	[TMessageBoard] = @TMessageBoard ,
 	[Prizepool] = @Prizepool ,
+	[FantasySalaryCup] = @FantasySalaryCup ,
+	[IsPlayableOfficially] = @IsPlayableOfficially ,
+	[IsPlayableByGroup] = @IsPlayableByGroup ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,
