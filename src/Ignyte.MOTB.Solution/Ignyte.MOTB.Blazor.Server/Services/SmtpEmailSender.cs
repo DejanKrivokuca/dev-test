@@ -1,6 +1,7 @@
 ﻿using System.Configuration;
 using System.Net;
 using System.Net.Mail;
+using System.Resources;
 using Ignyte.MOTB.Blazor.Server.EmailTemplates;
 
 namespace Ignyte.MOTB.Blazor.Server.Services
@@ -58,11 +59,15 @@ namespace Ignyte.MOTB.Blazor.Server.Services
                 EnableSsl = Convert.ToBoolean(_configuration["Smtp:UseSsl"]),
             };
 
+            ResourceManager rm = new ResourceManager("Ignyte.MOTB.Blazor.Server.Properties.Resources", typeof(SmtpEmailSender).Assembly);
+            var emailTemplate = rm.GetString("ConfirmationEmail") ?? string.Empty;
+
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
                 Subject = subject,
-                Body = await GetMailBodyFromTemplate(emailData, "EmailTemplates/ConfirmationEmail.html"),
+                //Body = await GetMailBodyFromTemplate(emailData, "EmailTemplates/ConfirmationEmail.html"),
+                Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
             };
             mailMessage.To.Add(email);
@@ -86,11 +91,14 @@ namespace Ignyte.MOTB.Blazor.Server.Services
                 EnableSsl = Convert.ToBoolean(_configuration["Smtp:UseSsl"]),
             };
 
+            ResourceManager rm = new ResourceManager("Ignyte.MOTB.Blazor.Server.Properties.Resources", typeof(SmtpEmailSender).Assembly);
+            var emailTemplate = rm.GetString("ResetPasswordEmail") ?? string.Empty;
+
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
                 Subject = subject,
-                Body = await GetMailBodyFromTemplate(emailData, "EmailTemplates/ResetPasswordEmail.html"),
+                Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
             };
             mailMessage.To.Add(email);
@@ -104,11 +112,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         /// <param name="emailData"></param>
         /// <param name="emailTemplate"></param>
         /// <returns></returns>
-        public async Task<string> GetMailBodyFromTemplate(EmailData emailData, string emailTemplate)
+        public string GetMailBodyFromTemplate(EmailData emailData, string emailTemplate)
         {
-            var template = await File.ReadAllTextAsync(emailTemplate);
-
-            var returnBody = template
+            var returnBody = emailTemplate
                 .Replace("%RETURN_URL%", emailData.ReturnURL)
                 .Replace("%ICON_URL%", emailData.IconURL);
 

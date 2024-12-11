@@ -56,6 +56,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [Inject]
         protected IEmailSender EmailSender { get; set; } = default!;
 
+        [Inject] private ILogger<UserCreatorComponentBase>? Logger { get; set; }
+
         public TelerikNotification? NotificationReference { get; set; }
 
         #endregion
@@ -76,47 +78,57 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         private async Task CreateUserWithEmailConfirmation(ApplicationUser user, string password, Guid userRoleId, Func<ApplicationUser, string> getRedirectUrl)
         {
-            // User creation
-            IdentityResult userResult = await ApplicationUserManager.CreateAsync(user, password);
-
-            if (userResult.Succeeded)
+            try
             {
-                // Role creation
-                identityUserRole.Model.RoleId = userRoleId;
+                // User creation
+                IdentityResult userResult = await ApplicationUserManager.CreateAsync(user, password);
 
-                if (user.Id != null)
+                if (userResult.Succeeded)
                 {
-                    identityUserRole.Model.UserId = user.Id.Value;
+                    // Role creation
+                    identityUserRole.Model.RoleId = userRoleId;
+
+                    if (user.Id != null)
+                    {
+                        identityUserRole.Model.UserId = user.Id.Value;
+                    }
+                    else
+                    {
+                        throw new NullReferenceException("User ID is null after creation.");
+                    }
+
+                    await identityUserRole.SaveAsync();
+
+                    // Generate email confirmation token
+                    var code = await ApplicationUserManager.GenerateEmailConfirmationTokenAsync(user);
+                    var callbackUrl = $"{NavigationManager.BaseUri}confirmemail?userId={user.Id}&code={Uri.EscapeDataString(code)}";
+
+                    // Send email
+                    await EmailSender.SendEmailWithTemplateAsync(user.Email,
+                        "MOTB - Please confirm your email", new EmailData
+                        {
+                            ReturnURL = callbackUrl,
+                            IconURL = $"{NavigationManager.BaseUri}assets/images/logo.png",
+                        });
+
+                    Logger?.LogInformation($"Email not sent to {user.Email}");
+
+                    // Navigate to the specified URL
+                    NavigationManager.NavigateTo(getRedirectUrl(user));
                 }
                 else
                 {
-                    throw new NullReferenceException("User ID is null after creation.");
-                }
-
-                await identityUserRole.SaveAsync();
-
-                // Generate email confirmation token
-                var code = await ApplicationUserManager.GenerateEmailConfirmationTokenAsync(user);
-                var callbackUrl = $"{NavigationManager.BaseUri}confirmemail?userId={user.Id}&code={Uri.EscapeDataString(code)}";
-
-                // Send email
-                await EmailSender.SendEmailWithTemplateAsync(user.Email,
-                    "MOTB - Please confirm your email", new EmailData
+                    foreach (var error in userResult.Errors)
                     {
-                        ReturnURL = callbackUrl,
-                        IconURL = $"{NavigationManager.BaseUri}assets/images/logo.png",
-                    });
-
-                // Navigate to the specified URL
-                NavigationManager.NavigateTo(getRedirectUrl(user));
-            }
-            else
-            {
-                foreach (var error in userResult.Errors)
-                {
-                    Console.WriteLine(error.Description);
-                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, error.Description));
+                        Console.WriteLine(error.Description);
+                        NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, error.Description));
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                Logger?.LogError(ex.Message, "Email not sent to user");
+                throw;
             }
         }
 

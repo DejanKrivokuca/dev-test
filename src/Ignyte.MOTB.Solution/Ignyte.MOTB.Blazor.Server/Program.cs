@@ -131,6 +131,10 @@ builder.Services.Configure<PasswordHasherOptions>(options =>
 // Logging
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
+builder.Logging.AddEventLog(options =>
+{
+    options.SourceName = "MOTB"; // Customize source name
+});
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "true";
 
