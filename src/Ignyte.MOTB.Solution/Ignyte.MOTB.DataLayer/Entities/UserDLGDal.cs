@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.Settings.Query;
+﻿using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.Settings.Query;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Model;
 using Ignyte.MOTB.DataAccess.Users.Query;
@@ -19,6 +20,50 @@ namespace Ignyte.MOTB.DataLayer.Entities
             _userManager = userManager;
             _signInManager = signInManager;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userIdFilter"></param>
+        /// <returns></returns>
+        public List<UserDTO> FetchGroupMembers(Guid groupId)
+        {
+            var dbGroupsToUser = TGroupToUser.SelectAll();
+            var dbIdentityUsers = TIdentityUser.SelectAll();
+
+            var groupToUserEntries = dbGroupsToUser
+                .Where(gu => gu.TGroupKey == groupId)
+                .ToList();
+
+            var users =
+                from gu in groupToUserEntries
+                join user in dbIdentityUsers
+                on gu.TIdentityUserId equals user.Id
+                select new UserDTO
+                {
+                    Id = user.Id,
+                    Username = user.Username,
+                    Email = user.Email,
+                    EmailConfirmed = user.EmailConfirmed,
+                    PhoneNumber = user.PhoneNumber,
+                    PhoneNumberConfirmed = user.PhoneNumberConfirmed,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    StreetAddress1 = user.StreetAddress1,
+                    StreetAddress2 = user.StreetAddress2,
+                    City = user.City,
+                    ZipPostalCode = user.ZipPostalCode,
+                    TStateProvinceKey = user.TStateProvinceKey,
+                    TCountryKey = user.TCountryKey,
+                    DateJoined = user.DateJoined,
+                    DateLastAccessed = user.DateLastAccessed,
+                    TwoFactorEnabled = user.TwoFactorEnabled,
+                    IsLockedOut = user.LockoutEnd.HasValue
+                };
+
+            return users.ToList();
+            }
+
         public async Task<ApplicationUser?> FetchAsync(string? username, string? password)
         {
             try

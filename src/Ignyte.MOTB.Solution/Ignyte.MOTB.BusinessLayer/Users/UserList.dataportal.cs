@@ -36,6 +36,18 @@ namespace Ignyte.MOTB.BusinessLayer.Users
         }
 
         [Fetch]
+        private void Fetch(Guid groupId, [Inject] IUserDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        {
+            using (LoadListMode)
+            {
+                var portal = childPortalFactory.GetPortal<User>();
+                List<UserDTO> list = dal.FetchGroupMembers(groupId);
+                foreach (var item in list)
+                    Add(portal.FetchChild(item));
+            }
+        }
+
+        [Fetch]
         private void Fetch(UserListQueryPageObjectCriteria criteria, [Inject] IUserDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             using (LoadListMode)

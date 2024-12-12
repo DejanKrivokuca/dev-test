@@ -28,5 +28,7 @@ namespace Ignyte.MOTB.DataAccess.Users
         int FetchPagedTotalCount(UserListQueryPageObject userListQueryPageObject);
 
         Task<UserDTO> UpdateAsync(UserDTO user);
+
+        List<UserDTO> FetchGroupMembers(Guid groupId);
     }
 }

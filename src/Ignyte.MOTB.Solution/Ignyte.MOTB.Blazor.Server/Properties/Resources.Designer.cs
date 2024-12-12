@@ -75,7 +75,7 @@ namespace Ignyte.MOTB.Blazor.Server.Properties {
         ///    &lt;/style&gt;
         ///    &lt;![endif]--&gt;
         ///&lt;/head&gt;
-        ///&lt;body style=&quot;background [rest of string was truncated]&quot;;.
+        ///&lt;body style=&quot;background-color: #F1F2F [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ConfirmationEmail {
             get {
@@ -98,7 +98,7 @@ namespace Ignyte.MOTB.Blazor.Server.Properties {
         ///    &lt;/style&gt;
         ///    &lt;![endif]--&gt;
         ///&lt;/head&gt;
-        ///&lt;body style=&quot;background-color [rest of string was truncated]&quot;;.
+        ///&lt;body style=&quot;background-color: #F1F2F9; mar [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ResetPasswordEmail {
             get {

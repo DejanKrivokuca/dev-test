@@ -115,6 +115,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             FirstName = data.FirstName;
             LastName = data.LastName;
             ActiveRole = data.ActiveRole;
+            DateJoined = data.DateJoined;
         }
 
         [Csla.Update]

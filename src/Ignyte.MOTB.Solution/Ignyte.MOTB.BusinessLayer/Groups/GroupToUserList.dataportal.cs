@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-using Csla;
-using Ignyte.MOTB.DataAccess;
+﻿using Csla;
 using Ignyte.MOTB.DataAccess.Groups;
-using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using System.Text.Json;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
 {
