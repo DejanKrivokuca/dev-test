@@ -9,10 +9,11 @@ using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
-    public partial class EditGroupByKey : ComponentBase
+    public partial class EditGroupByKey : CustomComponentBase
     {
         public List<Group> listGroups = new List<Group>();
         public List<Group> listGroupsInfo = new List<Group>();
@@ -28,6 +29,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string _renderMode = "unknown";
 
         public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         [Parameter]
         [SupplyParameterFromQuery]
@@ -109,15 +111,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 }
                 else
                 {
+                    WarningMessage = string.Empty;
+
                     try
                     {
-                        await vm.SaveAsync();
-                        AddNotification("success");
-                        WarningMessage = string.Empty;
+                        switch (_currentOperation)
+                        {
+                            case PageOperation.Add:
+                                vm.Model.CreatedBy = await GetUserName();
+                                await vm.SaveAsync();
+                                break;
+                            case PageOperation.Edit:
+                                vm.Model.LastUpdatedBy = await GetUserName();
+                                await vm.SaveAsync();
+                                break;
+                            default:
+                                break;
+                        }
+
+                        if (vm.Exception != null)
+                        {
+                            NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        }
                     }
                     catch
                     {
-                        AddNotification("error");
+                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                     }
                 }
             }
@@ -125,14 +144,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 try
                 {
-                    await vm.SaveAsync();
-                    AddNotification("success");
                     WarningMessage = string.Empty;
+
+                    switch (_currentOperation)
+                    {
+                        case PageOperation.Add:
+                            vm.Model.CreatedBy = await GetUserName();
+                            await vm.SaveAsync();
+                            break;
+                        case PageOperation.Edit:
+                            vm.Model.LastUpdatedBy = await GetUserName();
+                            await vm.SaveAsync();
+                            break;
+                        default:
+                            break;
+                    }
+
+                    if (vm.Exception != null)
+                    {
+                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    }
                 }
                 catch
                 {
-                    AddNotification("error");
+                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                 }
+
             }
         }
 

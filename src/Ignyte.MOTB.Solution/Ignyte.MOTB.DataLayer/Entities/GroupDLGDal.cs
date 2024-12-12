@@ -13,11 +13,20 @@ using Ignyte.MOTB.DataAccess.Groups;
 using Microsoft.Extensions.Logging;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Ignyte.MOTB.DataAccess.Tournaments;
+using System.Diagnostics.Metrics;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class GroupDLGDal : IGroupDal
     {
+
+        private ILogger<GroupDLGDal> _logger;
+
+        public GroupDLGDal(ILogger<GroupDLGDal> logger)
+        {
+            _logger = logger;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -393,7 +402,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="Group"></param>
+        /// <param name="group"></param>
         /// <returns></returns>
         public async Task<GroupDTO> InsertAsync(GroupDTO group)
         {
@@ -403,8 +412,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbMessageBoard = new TMessageBoard()
                 {
-                    CreatedBy = EntityConstants.TIdentityUsername,
-                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                    CreatedBy = group.CreatedBy,
                 };
                 await dbMessageBoard.InsertAsync(true);
 
@@ -414,7 +422,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
-                    TMessageBoardKey = (Guid)dbMessageBoard.Key
+                    TMessageBoardKey = dbMessageBoard.Key!.Value,
+                    CreatedBy = group.CreatedBy
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -461,7 +470,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="Group"></param>
+        /// <param name="group"></param>
         /// <returns></returns>
         public async Task<GroupDTO> InsertPrivateGroupAsync(GroupDTO group)
         {
@@ -471,8 +480,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbMessageBoard = new TMessageBoard()
                 {
-                    CreatedBy = EntityConstants.TIdentityUsername,
-                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                    CreatedBy = group.CreatedBy
                 };
                 await dbMessageBoard.InsertAsync(true);
 
@@ -482,18 +490,19 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
-                    TMessageBoardKey = (Guid)dbMessageBoard.Key
+                    TMessageBoardKey = dbMessageBoard.Key!.Value,
+                    CreatedBy = group.CreatedBy
                 };
 
                 await dbGroup.InsertAsync(true);
 
                 var dbGroupToUser = new TGroupToUser()
                 {
-                    TGroupKey = dbGroup.Key.Value,
+                    TGroupKey = dbGroup.Key!.Value,
                     TIdentityUserId = EntityConstants.TIdentityUserId,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
-                    CreatedBy = Environment.UserName,
+                    CreatedBy = group.CreatedBy,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
                 
@@ -515,23 +524,39 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="Group"></param>
+        /// <param name="group"></param>
         /// <returns></returns>
-        public async Task<GroupDTO> UpdateAsync(GroupDTO Group)
+        public async Task<GroupDTO> UpdateAsync(GroupDTO group)
         {
-            if (await TGroup.ExistsAsync(new TGroupPrimaryKey(Group.Key)))
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(Group.Key));
-                if (dbGroup != null)
+                if (await TGroup.ExistsAsync(new TGroupPrimaryKey(group.Key)))
                 {
-                    dbGroup.Name = Group.Name;
-                    dbGroup.IsPublic = Group.IsPublic;
-                    dbGroup.ShortName = Group.ShortName;
-                    //Group.GroupPricing = Group.GroupPricing;
-                    await dbGroup.UpdateAsync();
+                    var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(group.Key));
+                    if (dbGroup != null)
+                    {
+                        dbGroup.Name = group.Name;
+                        dbGroup.IsPublic = group.IsPublic;
+                        dbGroup.ShortName = group.ShortName;
+                        dbGroup.LastUpdatedBy = group.LastUpdatedBy;
+                        //Group.GroupPricing = Group.GroupPricing;
+                        await dbGroup.UpdateAsync();
+                    }
                 }
+
+                TransactionHelper.CommitTransaction();
             }
-            return await Task.FromResult(Group);
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Group failed with {ex}");
+                throw;
+            }
+
+            return await Task.FromResult(group);
         }
 
         /// <summary>
@@ -541,30 +566,44 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var groupKeyQuery = from gt in TGroupToTournament.SelectAll()
-                                    where gt.TGroupKey == key
-                                    select gt.Key;
-
-                var groupToUserKeyQuery = from gu in TGroupToUser.SelectAll()
-                                          where gu.TGroupKey == key
-                                          select gu.Key;
-
-                var groupToTournamentKey = groupKeyQuery.FirstOrDefault();
-                var groupToUserKey = groupToUserKeyQuery.FirstOrDefault();
-
-                if (groupToTournamentKey != null)
+                if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
                 {
-                    await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey((groupToTournamentKey)));
+                    var groupKeyQuery = from gt in TGroupToTournament.SelectAll()
+                        where gt.TGroupKey == key
+                        select gt.Key;
+
+                    var groupToUserKeyQuery = from gu in TGroupToUser.SelectAll()
+                        where gu.TGroupKey == key
+                        select gu.Key;
+
+                    var groupToTournamentKey = groupKeyQuery.FirstOrDefault();
+                    var groupToUserKey = groupToUserKeyQuery.FirstOrDefault();
+
+                    if (groupToTournamentKey != null)
+                    {
+                        await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey((groupToTournamentKey)));
+                    }
+
+                    if (groupToUserKey != null)
+                    {
+                        await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey((groupToUserKey)));
+                    }
+
+                    return await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
                 }
 
-                if (groupToUserKey != null)
-                {
-                    await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey((groupToUserKey)));
-                }
-
-                return await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Delete Group failed with {ex}");
+                throw;
             }
 
             return await Task.FromResult(false);

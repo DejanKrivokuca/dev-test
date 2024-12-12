@@ -4,12 +4,14 @@ using Ignyte.MOTB.BusinessLayer.GroupToTournament;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
-    public partial class EditGroup : ComponentBase
+    public partial class EditGroup : CustomComponentBase
     {
         public List<Group> listGroups = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
@@ -24,6 +26,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+
+        public TelerikNotification? NotificationReference { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {

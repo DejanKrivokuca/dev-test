@@ -34,7 +34,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
             EntryPrice = data.EntryPrice;
             TStamp = data.TStamp;
             DateCreated = data.DateCreated;
-            CreatedBy = data.CreatedBy;
             LastUpdatedBy = data.LastUpdatedBy;
             Source = data.Source;
             Name = data.Name;
@@ -63,7 +62,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
                         TGameTypeKey = TGameTypeKey,
                         Name = Name,
                         IsPublic = IsPublic,
-                        ShortName = ShortName ?? string.Empty
+                        ShortName = ShortName ?? string.Empty,
+                        CreatedBy = CreatedBy
                     };
 
                     var result = await dal.InsertAsync(data);

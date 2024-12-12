@@ -327,18 +327,33 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<CountryDTO> UpdateAsync(CountryDTO country)
         {
-            if (await TCountry.ExistsAsync(new TCountryPrimaryKey(country.Key)))
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbCountry = await TCountry.SelectOneAsync(new TCountryPrimaryKey(country.Key));
-                if (dbCountry != null)
+                if (await TCountry.ExistsAsync(new TCountryPrimaryKey(country.Key)))
                 {
-                    dbCountry.PhoneCode = country.PhoneCode;
-                    dbCountry.Name = country.Name;
-                    dbCountry.Code = country.Code;
-                    dbCountry.LastUpdatedBy = country.LastUpdatedBy;
-                    await dbCountry.UpdateAsync();
+                    var dbCountry = await TCountry.SelectOneAsync(new TCountryPrimaryKey(country.Key));
+                    if (dbCountry != null)
+                    {
+                        dbCountry.PhoneCode = country.PhoneCode;
+                        dbCountry.Name = country.Name;
+                        dbCountry.Code = country.Code;
+                        dbCountry.LastUpdatedBy = country.LastUpdatedBy;
+                        await dbCountry.UpdateAsync();
+                    }
                 }
+
+                TransactionHelper.CommitTransaction();
             }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Country failed with {ex}");
+                throw;
+            }
+
             return await Task.FromResult(country);
         }
 
@@ -349,9 +364,25 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TCountry.ExistsAsync(new TCountryPrimaryKey(key)))
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                return await TCountry.DeleteAsync(new TCountryPrimaryKey(key));
+                if (await TCountry.ExistsAsync(new TCountryPrimaryKey(key)))
+                {
+                    return await TCountry.DeleteAsync(new TCountryPrimaryKey(key));
+                }
+
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Delete Country failed with {ex}");
+                throw;
             }
 
             return await Task.FromResult(false);

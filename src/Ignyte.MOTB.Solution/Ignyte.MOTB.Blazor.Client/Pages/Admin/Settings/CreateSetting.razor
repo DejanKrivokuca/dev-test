@@ -1,29 +1,21 @@
 ﻿@page "/administrator/createsetting"
 @attribute [Authorize(Roles = "Administrator")]
 
-@inherits CustomComponentBase
-
-@using Ignyte.MOTB.BusinessLayer.Settings
-
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
 @rendermode  InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.Settings
+@inherits CustomComponentBase
 
 @inject IDataPortal<Setting> settingPortal
 @inject ViewModel<Setting> vm
 
 <PageTitle>Create setting</PageTitle>
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 <StaticText>
     <ReadEnvironment>@_renderMode</ReadEnvironment>
@@ -49,7 +41,7 @@ else
                         <div class="group-create-cancel-create-btn">
                             <a class="back-btn" href="/administrator/settings">Back to Settings</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                         </div>
                     </div>
                 </div>

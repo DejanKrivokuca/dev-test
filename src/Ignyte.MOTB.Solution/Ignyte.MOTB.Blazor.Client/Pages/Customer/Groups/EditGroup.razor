@@ -1,4 +1,4 @@
-﻿@page "/customer/editgroup"
+﻿@page "/customer/creategroup"
 @attribute [Authorize(Roles = "Customer")]
 
 @* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
@@ -17,10 +17,11 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
-@* @inject ViewModel<GroupToTournament> vm *@
 @inject ViewModel<GroupToTournament> vmGroupToTournament
 @inject ViewModel<Group> vmGroup
 @inject ILogger<EditGroup> Logger
+
+@inherits CustomComponentBase
 
 <p style="background-color:red;color:white">@vmGroup.ViewModelErrorText</p>
 <p style="background-color:red;color:white">@vmGroupToTournament.ViewModelErrorText</p>

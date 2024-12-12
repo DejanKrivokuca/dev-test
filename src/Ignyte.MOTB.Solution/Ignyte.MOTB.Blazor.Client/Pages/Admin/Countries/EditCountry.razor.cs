@@ -1,11 +1,9 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
-using Telerik.Blazor;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents;
-using Ignyte.MOTB.DataAccess.Settings.Model;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {
@@ -18,11 +16,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         public TelerikNotification? NotificationReference { get; set; }
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        private Operation _currentOperation = Operation.Edit;
-        private enum Operation { Add, Edit }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteCountry(Guid? key)
         {
@@ -68,26 +64,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
             if (Key is null)
             {
                 await vm.RefreshAsync(() => countryPortal.CreateAsync());
-                _currentOperation = Operation.Add;
+                _currentOperation = PageOperation.Add;
             }
             else
             {
                 await vm.RefreshAsync(() => countryPortal.FetchAsync(Key));
-                _currentOperation = Operation.Edit;
+                _currentOperation = PageOperation.Edit;
             }
         }
 
-        public async void clickSave()
+        public async void ClickSave()
         {
             try
             {
                 switch (_currentOperation)
                 {
-                    case Operation.Add:
+                    case PageOperation.Add:
                         vm.Model.CreatedBy = await GetUserName();
                         await vm.SaveAsync();
                         break;
-                    case Operation.Edit:
+                    case PageOperation.Edit:
                         vm.Model.LastUpdatedBy = await GetUserName();
                         await vm.SaveAsync();
                         break;
@@ -101,14 +97,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
                 }
                 else
                 {
-                    var message = new NotificationModel() { Text = $"Country save failied:{vm.ViewModelErrorText}", ThemeColor = ThemeConstants.Notification.ThemeColor.Error };
-                    NotificationReference?.Show(message);
+                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch
             {
-                var message = new NotificationModel() { Text = $"Country save failied:{vm.ViewModelErrorText}", ThemeColor = ThemeConstants.Notification.ThemeColor.Error };
-                NotificationReference?.Show(message);
+                NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
             }
         }
     }

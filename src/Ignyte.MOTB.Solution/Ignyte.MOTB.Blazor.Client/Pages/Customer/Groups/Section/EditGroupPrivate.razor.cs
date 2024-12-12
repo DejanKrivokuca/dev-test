@@ -1,14 +1,13 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups;
-using static Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.EditGroup;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Telerik.Blazor.Components;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
 using Telerik.Blazor;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class EditGroupPrivate
+    public partial class EditGroupPrivate : CustomComponentBase
     {
         public string WarningMessage { get; set; } = "";
 
@@ -16,6 +15,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public List<Group> Groups { get; set; } = new List<Group>();
 
         public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         protected override async Task OnInitializedAsync()
         {
@@ -25,6 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             vmGroupPrivate.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
+            _currentOperation = PageOperation.Add;
         }
         public async Task ClickSave()
         {
@@ -45,7 +46,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 WarningMessage = string.Empty;
 
-                await vmGroupPrivate.SaveAsync();
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vmGroupPrivate.Model.CreatedBy = await GetUserName();
+                        await vmGroupPrivate.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vmGroupPrivate.Model.LastUpdatedBy = await GetUserName();
+                        await vmGroupPrivate.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vmGroupPrivate.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
+                }
 
                 Logger.LogInformation("Group and GroupToTournament saved successfully.");
             }
@@ -53,14 +71,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                NotificationReference?.ShowError(WarningMessage);
             }
-
         }
     }
-
 }

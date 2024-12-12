@@ -1,14 +1,13 @@
 ﻿@page "/administrator/createcountry"
 @page "/administrator/editcountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
-@inherits CustomComponentBase
-
-@using Ignyte.MOTB.BusinessLayer.Countries
-
 
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
-@rendermode  InteractiveAuto
+@rendermode InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.Countries
+@inherits CustomComponentBase
 
 @inject IDataPortal<Country> countryPortal
 @inject ViewModel<Country> vm
@@ -43,7 +42,7 @@ else
                         <div class="group-create-cancel-create-btn">
                             <a class="back-btn" href="/administrator/countries">Back to Countries</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteCountry(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
+                            <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
                         </div>
                     </div>
                 </div>

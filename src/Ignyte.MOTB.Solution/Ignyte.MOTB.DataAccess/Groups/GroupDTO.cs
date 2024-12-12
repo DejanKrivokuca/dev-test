@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.DataAccess.SharedModels;
 
 namespace Ignyte.MOTB.DataAccess.Groups
 {
-    public class GroupDTO
+    public class GroupDTO: BaseDTO
     {
         public Guid? Key { get; set; }
         public Guid MessageBoardKey { get; set; }

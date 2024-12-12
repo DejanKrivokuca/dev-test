@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Ignyte.MOTB.DataAccess.SharedModels;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 {
-    public class GroupToTournamentDTO
+    public class GroupToTournamentDTO : BaseDTO
     {
         public Guid? Key { get; set; }
 
@@ -28,10 +29,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 
         public DateTime TStamp { get; set; } = DateTime.UtcNow;
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
-
-        public string CreatedBy { get; set; } = Environment.UserName; 
-
-        public string? LastUpdatedBy { get; set; }
 
         public string Source { get; set; } = AppDomain.CurrentDomain.FriendlyName;
 

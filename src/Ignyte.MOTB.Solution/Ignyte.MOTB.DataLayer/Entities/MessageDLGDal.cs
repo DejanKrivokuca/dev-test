@@ -1,20 +1,21 @@
 ﻿using Ignyte.MOTB.DataAccess;
-using System.Data.Odbc;
-using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.IdentityModel.Tokens;
-using System.Xml.Linq;
-using static Azure.Core.HttpHeader;
-using System.Security.Cryptography.X509Certificates;
-using System;
-using System.Diagnostics;
+using Ignyte.MOTB.DataAccess.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Models;
 using Ignyte.MOTB.DataAccess.Messages.Query;
-using Ignyte.MOTB.DataAccess.Messages;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class MessageDLGDal : IMessageDal
     {
+        private ILogger<MessageDLGDal> _logger;
+
+        public MessageDLGDal(ILogger<MessageDLGDal> logger)
+        {
+            _logger = logger;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -299,18 +300,32 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<MessageDTO> InsertAsync(MessageDTO message)
         {
+            TransactionHelper.BeginTransaction();
 
-            var dbMessage = new TMessageBoardItem()
+            try
             {
-                Message = message.MessageText,
-                TMessageBoardKey = message.MessageBoardKey,
-                TIdentityUserId = EntityConstants.TIdentityUserId,
-                DateTimeSent = DateTime.Now
-            };
+                var dbMessage = new TMessageBoardItem()
+                {
+                    Message = message.MessageText,
+                    TMessageBoardKey = message.MessageBoardKey,
+                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    DateTimeSent = DateTime.Now,
+                    CreatedBy = message.CreatedBy,
+                };
 
-            await dbMessage.InsertAsync(true);
-            message.Key = dbMessage.Key;
-            
+                await dbMessage.InsertAsync(true);
+                message.Key = dbMessage.Key;
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Message failed with {ex}");
+                throw;
+            }
+
             return await Task.FromResult(message);
         }
 
@@ -322,16 +337,33 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<MessageDTO> UpdateAsync(MessageDTO Message)
         {
-            if (await TMessageBoardItem.ExistsAsync(new TMessageBoardItemPrimaryKey(Message.Key)))
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbMessage = await TMessageBoardItem.SelectOneAsync(new TMessageBoardItemPrimaryKey(Message.Key));
-                if (dbMessage != null)
+
+                if (await TMessageBoardItem.ExistsAsync(new TMessageBoardItemPrimaryKey(Message.Key)))
                 {
-                    dbMessage.Message = Message.MessageText;
-                    dbMessage.DateTimeSent = Message.DateTimeSent;
-                    await dbMessage.UpdateAsync();
+                    var dbMessage = await TMessageBoardItem.SelectOneAsync(new TMessageBoardItemPrimaryKey(Message.Key));
+                    if (dbMessage != null)
+                    {
+                        dbMessage.Message = Message.MessageText;
+                        dbMessage.DateTimeSent = Message.DateTimeSent;
+                        dbMessage.LastUpdatedBy = Message.LastUpdatedBy;
+                        await dbMessage.UpdateAsync();
+                    }
                 }
+
+                TransactionHelper.CommitTransaction();
             }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Message failed with {ex}");
+                throw;
+            }
+
             return await Task.FromResult(Message);
         }
 

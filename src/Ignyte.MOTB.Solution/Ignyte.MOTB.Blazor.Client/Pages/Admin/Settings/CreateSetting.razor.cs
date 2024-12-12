@@ -1,7 +1,9 @@
-﻿using Ignyte.MOTB.RazorComponents;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 {
@@ -11,8 +13,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         public Guid? Key { get; set; }
                
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
+        public TelerikNotification? NotificationReference { get; set; }
 
         private async Task DeleteSetting(Guid? key)
         {
@@ -21,10 +23,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             await vm.SaveAsync();
         }
 
-        public async Task clickSave()
+        public async Task ClickSave()
         {
-            vm.Model.CreatedBy = await GetUserName();
-            await vm.SaveAsync();
+            try
+            {
+                vm.Model.CreatedBy = await GetUserName();
+                await vm.SaveAsync();
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Setting create failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Setting create failed: {vm.ViewModelErrorText}");
+            }
         }
 
         /// <summary>

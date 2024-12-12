@@ -2,15 +2,15 @@
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.GroupToTournament;
-
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Telerik.Blazor.Components;
 using Telerik.Blazor;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class EditGroupPublic
+    public partial class EditGroupPublic : CustomComponentBase
     {
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GameType> listGameTypes = new List<GameType>();
@@ -23,6 +23,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public string WarningMessage { get; set; } = "";
 
         public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -41,6 +42,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
 
             await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+            _currentOperation = PageOperation.Add;
         }
 
         public async Task ClickSave()
@@ -61,7 +63,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 WarningMessage = string.Empty;
 
-                await vmGroupToTournament.SaveAsync();
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vmGroupToTournament.Model.CreatedBy = await GetUserName();
+                        await vmGroupToTournament.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vmGroupToTournament.Model.LastUpdatedBy = await GetUserName();
+                        await vmGroupToTournament.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vmGroupToTournament.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
+                }
 
                 Logger.LogInformation("Group and GroupToTournament saved successfully.");
             }
@@ -69,11 +88,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                NotificationReference?.ShowError(WarningMessage);
             }
         }
     }

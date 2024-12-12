@@ -118,7 +118,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
             var mainCriteria = new GroupListQueryPageObjectCriteria(new GroupListQueryPageObject());
             await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainCriteria));
+            
+            GroupListProviderInit();
+        }
 
+        private void GroupListProviderInit()
+        {
             _groupListProvider = async req =>
             {
                 var groupListQueryPageObject = new GroupListQueryPageObject()

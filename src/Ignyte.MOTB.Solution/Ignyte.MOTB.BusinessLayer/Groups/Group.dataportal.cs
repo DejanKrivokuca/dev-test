@@ -1,11 +1,6 @@
 ﻿using Csla;
-using Ignyte.MOTB.DataAccess.Groups;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.DataAccess.Groups;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
 {
@@ -14,9 +9,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         protected override void AddBusinessRules()
         {
             base.AddBusinessRules();
-            //BusinessRules.AddRule(new InfoText(NameProperty, "Group name (required)"));
-            //BusinessRules.AddRule(new CheckCase(NameProperty));
-            //BusinessRules.AddRule(new NoZAllowed(NameProperty));
             BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
         }
 
@@ -58,7 +50,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                 {
                     Name = Name,
                     IsPublic = IsPublic,
-                    ShortName = ShortName ?? string.Empty
+                    ShortName = ShortName ?? string.Empty,
+                    CreatedBy = CreatedBy
                 };
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;
@@ -75,7 +68,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Key = Key,
                     Name = Name,
                     IsPublic = IsPublic,
-                    ShortName = ShortName ?? string.Empty
+                    ShortName = ShortName ?? string.Empty,
+                    LastUpdatedBy = LastUpdatedBy
                 };
                 dal.UpdateAsync(data);
             }
@@ -112,7 +106,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Key = Key,
                     Name = Name,
                     IsPublic = IsPublic,
-                    ShortName = ShortName ?? string.Empty
+                    ShortName = ShortName ?? string.Empty,
+                    LastUpdatedBy = LastUpdatedBy
                     //GroupPricing = this.GroupPricing
                 };
                 await dal.UpdateAsync(item);

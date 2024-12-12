@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 
-namespace Ignyte.MOTB.RazorComponents
+namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public abstract class CustomComponentBase : ComponentBase
     {
@@ -12,7 +12,8 @@ namespace Ignyte.MOTB.RazorComponents
         /// 
         /// </summary>
         /// <returns></returns>
-        protected async Task<string> GetUserName(){
+        protected async Task<string> GetUserName()
+        {
             var user = (await AuthenticationStateTask!).User;
             return user.Identity?.Name ?? string.Empty;
         }
@@ -21,10 +22,11 @@ namespace Ignyte.MOTB.RazorComponents
         /// 
         /// </summary>
         /// <returns></returns>
-        protected async Task<string> GetUserId(){
+        protected async Task<string> GetUserId()
+        {
             var user = (await AuthenticationStateTask!).User;
             var userid = user.FindFirst(u => u.Type.Contains("UserID"))?.Value;
             return userid ?? string.Empty;
-        } 
+        }
     }
 }

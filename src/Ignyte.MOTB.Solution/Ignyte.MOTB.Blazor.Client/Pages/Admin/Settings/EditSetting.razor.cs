@@ -1,21 +1,20 @@
-﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 {
-    public partial class EditSetting : ComponentBase
+    public partial class EditSetting : CustomComponentBase
     {
         [Parameter]
         public Guid? Key { get; set; }
-
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
         
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
-        
+        public TelerikNotification? NotificationReference { get; set; }
+
         private async Task DeleteSetting(Guid? key)
         {
             if (key == null) return;
@@ -23,21 +22,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             await vm.SaveAsync();
         }
 
-        private async Task<string> GetUserName(){
-            var user = (await AuthenticationStateTask!).User;
-            return user.Identity?.Name ?? string.Empty;
-        }
-
-        private async Task<string> GetUserId(){
-            var user = (await AuthenticationStateTask!).User;
-            var userid = user.FindFirst(u => u.Type.Contains("UserID"))?.Value;
-            return userid ?? string.Empty;
-        } 
-
-        public async Task clickSave()
+        public async Task ClickSave()
         {
-            vm.Model.LastUpdatedBy = await GetUserName();
-            await vm.SaveAsync();
+            try
+            {
+                vm.Model.LastUpdatedBy = await GetUserName();
+                await vm.SaveAsync();
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}"); }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}");
+            }
         }
 
         /// <summary>

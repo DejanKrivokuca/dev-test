@@ -3,6 +3,7 @@ using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
 
@@ -10,6 +11,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class GroupToTournamentDLGDal : IGroupToTournamentDal
     {
+        private ILogger<GroupToTournamentDLGDal> _logger;
+
+        public GroupToTournamentDLGDal(ILogger<GroupToTournamentDLGDal> logger)
+        {
+            _logger = logger;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -110,8 +118,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbMessageBoard = new TMessageBoard()
                 {
-                    CreatedBy = EntityConstants.TIdentityUsername,
-                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                    CreatedBy = groupToTournament.CreatedBy
                 };
                 await dbMessageBoard.InsertAsync(true);
 
@@ -121,7 +128,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = groupToTournament.IsPublic,
                     ShortName = groupToTournament.ShortName,
                     LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
-                    TMessageBoardKey = (Guid)dbMessageBoard.Key
+                    TMessageBoardKey = (Guid)dbMessageBoard.Key,
+                    CreatedBy = groupToTournament.CreatedBy
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -139,7 +147,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     EntryPrice = 0.00m,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
-                    CreatedBy = Environment.UserName,
+                    CreatedBy = groupToTournament.CreatedBy,
                     LastUpdatedBy = null,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
@@ -151,7 +159,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TIdentityUserId = EntityConstants.TIdentityUserId,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
-                    CreatedBy = Environment.UserName,
+                    CreatedBy = groupToTournament.CreatedBy,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
 
@@ -185,8 +193,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbMessageBoard = new TMessageBoard()
                 {
-                    CreatedBy = EntityConstants.TIdentityUsername,
-                    LastUpdatedBy = EntityConstants.TIdentityUsername
+                    CreatedBy = groupToTournament.CreatedBy
                 };
                 await dbMessageBoard.InsertAsync(true);
 
@@ -202,7 +209,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     EntryPrice = groupToTournament.EntryPrice,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
-                    CreatedBy = Environment.UserName,
+                    CreatedBy = groupToTournament.CreatedBy,
                     LastUpdatedBy = null,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };

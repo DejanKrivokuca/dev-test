@@ -1,4 +1,4 @@
-﻿@page "/administrator/editmessage"
+﻿@page "/administrator/createmessage"
 @page "/administrator/editmessage/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
@@ -14,8 +14,13 @@
 @inject ViewModel<Message> vm
 @inject IDataPortal<GroupList> groupListPortal
 @inject ILogger<EditMessage> Logger
+@inherits CustomComponentBase
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 <StaticText>
 <div class="alert-info">@_renderMode</div>
@@ -89,7 +94,7 @@ else
                                     <div class="group-create-cancel-create-btn">
                                         <a class="back-btn" href="/administrator/messages">Back to Messages</a>
                                         <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteMessage(Key))">Delete</a>
-                                        <button class="create-btn" href="#" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save message</button>
+                                        <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save message</button>
                                     </div>
                                 </div>
 

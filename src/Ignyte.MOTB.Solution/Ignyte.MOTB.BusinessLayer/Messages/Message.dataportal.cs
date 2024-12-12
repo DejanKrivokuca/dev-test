@@ -61,7 +61,8 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                 var data = new MessageDTO()
                 {
                     MessageText = MessageText ?? string.Empty,
-                    MessageBoardKey = MessageBoardKey
+                    MessageBoardKey = MessageBoardKey,
+                    CreatedBy = CreatedBy
                 };
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;
@@ -77,7 +78,8 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                 {
                     Key = Key,
                     DateTimeSent = DateTimeSent,
-                    MessageText = MessageText ?? string.Empty
+                    MessageText = MessageText ?? string.Empty,
+                    LastUpdatedBy = LastUpdatedBy
                 };
                 dal.UpdateAsync(data);
             }
@@ -115,7 +117,8 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                     DateTimeSent = DateTimeSent,
                     MessageBoardKey = MessageBoardKey,
                     MessageText = MessageText ?? string.Empty,
-                    TIdentityUserId = TIdentityUserId
+                    TIdentityUserId = TIdentityUserId,
+                    LastUpdatedBy = LastUpdatedBy
                 };
                 await dal.UpdateAsync(item);
                 Key = item.Key;

@@ -1,15 +1,15 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.DataAccess.Groups.Query;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using System.Diagnostics;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {
-    public partial class EditMessage : ComponentBase
+    public partial class EditMessage : CustomComponentBase
     {
-        //public List<Group> listGroups = new List<Group>();
         public List<Group> listGroups = new List<Group>();
         public Guid messageBoardKey = Guid.Empty;
 
@@ -17,6 +17,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
         public Guid? Key { get; set; }
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -66,18 +69,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             {
                 listGroups = (await groupListPortal.FetchAsync()).ToList();
                 await vm.RefreshAsync(() => messageEditPortal.CreateAsync());
+                _currentOperation = PageOperation.Add;
             }
             else
+            {
                 await vm.RefreshAsync(() => messageEditPortal.FetchAsync(Key));
+                _currentOperation = PageOperation.Edit;
+            }
+                
         }
 
-        public void clickSave()
+        public async Task ClickSave()
         {
-            Logger.LogInformation($"IsDirty: {vm.Model.IsDirty}");
-            Logger.LogInformation($"IsSavable: {vm.Model.IsSavable}");
-            Logger.LogInformation($"MessageBoardKey: {vm.Model.MessageBoardKey}");
-            Logger.LogInformation($"MessageText: {vm.Model.MessageText}");
-            vm.SaveAsync();
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vm.Model.CreatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Message save failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Message save failed: {vm.ViewModelErrorText}");
+            }
         }
     }
 }

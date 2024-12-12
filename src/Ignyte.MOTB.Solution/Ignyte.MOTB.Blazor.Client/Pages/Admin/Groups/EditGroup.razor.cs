@@ -1,19 +1,21 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
-    public partial class EditGroup : ComponentBase
+    public partial class EditGroup : CustomComponentBase
     {
-        public List<Group> listGroups = new List<Group>();
-        public string WarningMessage { get; set; } = "";
-
         [Parameter]
         public Guid? Key { get; set; }
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public List<Group> listGroups = new List<Group>();
+
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -63,24 +65,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             if (Key is null)
             {
                 await vm.RefreshAsync(() => groupEditPortal.CreateAsync());
+                _currentOperation = PageOperation.Add;
             }
             else
             {
                 await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                _currentOperation = PageOperation.Edit;
             }
         }
 
-        public void clickSave()
+        public async Task ClickSave()
         {
             if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
             {
-                WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
-                return;
+                NotificationReference?.ShowError($"The ShortName '{vm.Model.ShortName}' already exists.");
             }
             else
             {
-                vm.SaveAsync();
-                WarningMessage = string.Empty;
+                try
+                {
+                    switch (_currentOperation)
+                    {
+                        case PageOperation.Add:
+                            vm.Model.CreatedBy = await GetUserName();
+                            await vm.SaveAsync();
+                            break;
+                        case PageOperation.Edit:
+                            vm.Model.LastUpdatedBy = await GetUserName();
+                            await vm.SaveAsync();
+                            break;
+                        default:
+                            break;
+                    }
+
+                    if (vm.Exception != null)
+                    {
+                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    }
+                }
+                catch
+                {
+                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                }
             }
         }
     }

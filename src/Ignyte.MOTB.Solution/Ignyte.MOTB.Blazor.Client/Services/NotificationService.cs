@@ -33,6 +33,11 @@ namespace Ignyte.MOTB.Blazor.Client.Services
             return model;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <returns></returns>
         public static NotificationModel? GetSuccessNotificationModel(string message)
         {
             NotificationModel? model;
@@ -41,6 +46,60 @@ namespace Ignyte.MOTB.Blazor.Client.Services
             {
                 Text = message,
                 ThemeColor = ThemeConstants.Notification.ThemeColor.Success
+            };
+
+            return model;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <returns></returns>
+        public static NotificationModel? GetErrorNotificationModel(string message)
+        {
+            NotificationModel? model;
+
+            model = new NotificationModel()
+            {
+                Text = message,
+                ThemeColor = ThemeConstants.Notification.ThemeColor.Error
+            };
+
+            return model;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <returns></returns>
+        public static NotificationModel? GetInfoNotificationModel(string message)
+        {
+            NotificationModel? model;
+
+            model = new NotificationModel()
+            {
+                Text = message,
+                ThemeColor = ThemeConstants.Notification.ThemeColor.Info
+            };
+
+            return model;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="message"></param>
+        /// <returns></returns>
+        public static NotificationModel? GetWarningNotificationModel(string message)
+        {
+            NotificationModel? model;
+
+            model = new NotificationModel()
+            {
+                Text = message,
+                ThemeColor = ThemeConstants.Notification.ThemeColor.Warning
             };
 
             return model;

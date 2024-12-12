@@ -1,19 +1,22 @@
-﻿@page "/administrator/editgroup"
+﻿@page "/administrator/creategroup"
 @page "/administrator/editgroup/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
-@using Ignyte.MOTB.BusinessLayer.Groups
-
-@attribute [StreamRendering]
+@* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveAuto *@
 @rendermode InteractiveServer
+
+@using Ignyte.MOTB.BusinessLayer.Groups
+@inherits CustomComponentBase
 
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<Group> vm
 @inject ILogger<EditGroup> Logger
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 <StaticText>
 <div class="alert-info">@_renderMode</div>
@@ -71,13 +74,6 @@ else
                                 <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
                             </div>
                         </div>
-                        @if (!string.IsNullOrEmpty(WarningMessage))
-
-                        {
-                            <div class="alert alert-warning">
-                                @WarningMessage
-                            </div>
-                        }
                         <div class="col-12">
                             <div class="url-text">
                                 <h5>URL: www.masterofthebracket.com/@vm.Model.ShortName</h5>
@@ -147,7 +143,7 @@ else
                                     <div class="group-create-cancel-create-btn">
                                         <a class="back-btn" href="/administrator/groups">Back to Groups</a>
                                         <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteGroup(Key))">Delete</a>
-                                        <button class="create-btn" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
+                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
                                     </div>
                                 </div>
 

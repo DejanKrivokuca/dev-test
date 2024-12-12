@@ -36,7 +36,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                 {
                     Name = Name,
                     IsPublic = IsPublic,
-                    ShortName = ShortName ?? string.Empty
+                    ShortName = ShortName ?? string.Empty,
+                    CreatedBy = CreatedBy
                 };
                 var result = await dal.InsertPrivateGroupAsync(data);
                 Key = result.Key;
