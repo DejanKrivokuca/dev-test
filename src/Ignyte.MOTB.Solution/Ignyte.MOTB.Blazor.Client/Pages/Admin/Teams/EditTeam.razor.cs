@@ -1,27 +1,32 @@
-using System.Diagnostics;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
-using Microsoft.Extensions.Logging;
+using Telerik.Blazor.Components;
+
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
-    public partial class EditTeam : ComponentBase
+    public partial class EditTeam : CustomComponentBase
     {
         [Inject] private ILogger<EditTeam>? Logger { get; set; }
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
 
         [Parameter] public bool AsComponent { get; set; } = false;
-        [Parameter] public EventCallback<MouseEventArgs> OnCancelClickMethod { get; set; } 
-        [Parameter] public EventCallback<TeamDTO> OnSaveClick{ get; set; } 
-        
+        [Parameter] public EventCallback<MouseEventArgs> OnCancelClickMethod { get; set; }
+        [Parameter] public EventCallback<TeamDTO> OnSaveClick { get; set; }
+
 
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
+
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteTeam(Guid? key)
         {
@@ -76,9 +81,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
+            {
                 await vm.RefreshAsync(() => teamPortal.CreateAsync());
+                _currentOperation = PageOperation.Add;
+            }
             else
+            {
                 await vm.RefreshAsync(() => teamPortal.FetchAsync(Key));
+                _currentOperation = PageOperation.Edit;
+            }
         }
 
         /// <summary>
@@ -86,7 +97,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// </summary>
         /// <param name="arg"></param>
         /// <returns></returns>
-        private Task OnSaveClickMethod(MouseEventArgs arg)
+        private async Task OnSaveClickMethod(MouseEventArgs arg)
         {
             Logger?.LogInformation($"Save clicked with: {arg}");
             Logger?.LogInformation($"Short name: {vm.Model.ShortName}");
@@ -100,7 +111,62 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 ShortName = vm.Model.ShortName,
             };
 
-            return OnSaveClick.InvokeAsync(result);
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vm.Model.CreatedBy = await GetUserName();
+                        result.CreatedBy = vm.Model.CreatedBy;
+                        await OnSaveClick.InvokeAsync(result);
+                        break;
+                    case PageOperation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        result.LastUpdatedBy = vm.Model.LastUpdatedBy;
+                        await OnSaveClick.InvokeAsync(result);
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+            }
+        }
+
+        public async Task ClickSave()
+        {
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vm.Model.CreatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+            }
         }
     }
 }

@@ -5,11 +5,19 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess.Teams.Models;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class TeamDLGDal : ITeamDal
     {
+        private ILogger<TeamDLGDal> _logger;
+
+        public TeamDLGDal(ILogger<TeamDLGDal> logger)
+        {
+            _logger = logger;
+        }
+
         /// <summary>
         /// Async fetch of all elements
         /// </summary>
@@ -224,15 +232,27 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TeamDTO> InsertAsync(TeamDTO team)
         {
-            var dbTeam = 
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbTeam = 
                 new TTeam()
                 {
                     Name = team.Name,
-                    ShortName = team.ShortName
+                    ShortName = team.ShortName,
+                    CreatedBy = team.CreatedBy
                 };
 
-            await dbTeam.InsertAsync(true);
-            team.Key = dbTeam.Key;
+                await dbTeam.InsertAsync(true);
+                team.Key = dbTeam.Key;
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
 
             return await Task.FromResult(team);
         }
@@ -244,17 +264,32 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TeamDTO> UpdateAsync(TeamDTO team)
         {
-            if (await TTeam.ExistsAsync(new TTeamPrimaryKey(team.Key)))
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbTeam = await TTeam.SelectOneAsync(new TTeamPrimaryKey(team.Key));
-                if (dbTeam != null)
-                {
-                    dbTeam.Name = team.Name;
-                    dbTeam.ShortName = team.ShortName;
 
-                    await dbTeam.UpdateAsync();
+                if (await TTeam.ExistsAsync(new TTeamPrimaryKey(team.Key)))
+                {
+                    var dbTeam = await TTeam.SelectOneAsync(new TTeamPrimaryKey(team.Key));
+                    if (dbTeam != null)
+                    {
+                        dbTeam.Name = team.Name;
+                        dbTeam.ShortName = team.ShortName;
+                        dbTeam.LastUpdatedBy = team.LastUpdatedBy;
+
+                        await dbTeam.UpdateAsync();
+                    }
                 }
+                TransactionHelper.CommitTransaction();
             }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Team failed with {ex}");
+                throw;
+            }
+
             return await Task.FromResult(team);
         }
 

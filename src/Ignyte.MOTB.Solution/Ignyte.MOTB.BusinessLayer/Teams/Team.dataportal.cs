@@ -43,6 +43,7 @@ public partial class Team
             {
                 Name = Name,
                 ShortName = ShortName,
+                CreatedBy = CreatedBy
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -59,6 +60,7 @@ public partial class Team
                 Key = Key,
                 Name = Name,
                 ShortName = ShortName,
+                LastUpdatedBy = LastUpdatedBy
             };
             dal.UpdateAsync(data);
         }
@@ -94,7 +96,8 @@ public partial class Team
             {
                 Key = Key,
                 Name = Name,
-                ShortName = ShortName
+                ShortName = ShortName,
+                LastUpdatedBy = LastUpdatedBy
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

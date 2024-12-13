@@ -86,6 +86,23 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
             set => SetProperty(FantasyValueProperty, value);
         }
 
+        public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
+        [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
+        public string CreatedBy
+        {
+            get => GetProperty(CreatedByProperty);
+            set => SetProperty(CreatedByProperty, value);
+        }
+
+        public static readonly PropertyInfo<string?> LastUpdatedByProperty =
+            RegisterProperty<string?>(c => c.LastUpdatedBy, friendlyName: "Last updated by");
+        [StringLength(50, ErrorMessage = "LastUpdatedBy must not exceed 50 characters.")]
+        public string? LastUpdatedBy
+        {
+            get => GetProperty(LastUpdatedByProperty);
+            set => SetProperty(LastUpdatedByProperty, value);
+        }
+
         [Create, RunLocal]
         private void Create()
         {

@@ -103,7 +103,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     TSportKey = TSportKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
-                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs
+                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
+                    CreatedBy = CreatedBy
                 };
 
                 var result = await dal.InsertAsync(data);
@@ -162,7 +163,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
-                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs
+                    OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
+                    LastUpdatedBy = LastUpdatedBy
                 };
                 dal.UpdateAsync(data);
 
@@ -213,6 +215,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    LastUpdatedBy = LastUpdatedBy
                     //TournamentToTeamList = TournamentToTeamList
                 };
                 await dal.UpdateAsync(item);

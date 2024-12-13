@@ -1,9 +1,10 @@
+using Ignyte.MOTB.DataAccess.SharedModels;
 using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.DataAccess.TournamentToTeams
 {
     [Serializable]
-    public class TournamentToTeamDTO
+    public class TournamentToTeamDTO: BaseDTO
     {
         public Guid? Key { get; set; }
         [Required] public Guid TTournamentKey { get; set; }
@@ -15,6 +16,7 @@ namespace Ignyte.MOTB.DataAccess.TournamentToTeams
         [Required] [StringLength(7)] public string ConferenceRecord { get; set; } = "";
         [Required] public int Seed { get; set; }
         [Required] public int FantasyValue { get; set; }
+
     }
 }
 

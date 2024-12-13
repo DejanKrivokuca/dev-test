@@ -239,7 +239,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     DateTimeCreated = DateTime.Now,
                     DateTimeUpdated = null,
-                    IsCompleted = false
+                    IsCompleted = false,
+                    CreatedBy = tournament.CreatedBy
                 };
                 await dbBracket.InsertAsync(true);
 
@@ -253,7 +254,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         TSportKey = tournament.TSportKey,
                         MasterTBracketKey = dbBracket.Key!.Value,
                         TBracketSizeKey = tournament.TBracketSizeKey,
-                        MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer
+                        MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
+                        CreatedBy = tournament.CreatedBy
                     };
 
                 await dbTournament.InsertAsync(true);
@@ -262,7 +264,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 // Insert 3 Official Tournament to Game Type record
                 foreach (var item in tournament.OfficialTournamentToGameTypeDTOList)
                 {
-                    var dbMessageBoard = new TMessageBoard();
+                    var dbMessageBoard = new TMessageBoard()
+                    {
+                        CreatedBy = tournament.CreatedBy
+                    };
                     await dbMessageBoard.InsertAsync(true);
 
                     var dbTOfficialTournamentToGameType = new TOfficialTournamentToGameType()
@@ -273,7 +278,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         IsPlayableOfficially = item.IsPlayableOfficially,
                         IsPlayableByGroup = item.IsPlayableByGroup,
                         FantasySalaryCup = item.FantasySalaryCup,
-                        Prizepool = item.Prizepool
+                        Prizepool = item.Prizepool,
+                        CreatedBy = tournament.CreatedBy
                     };
 
                     await dbTOfficialTournamentToGameType.InsertAsync(true);
@@ -316,6 +322,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbTournament.MasterTBracketKey = (Guid)tournament.MasterTBracketKey!;
                         dbTournament.TBracketSizeKey = tournament.TBracketSizeKey;
                         dbTournament.MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer;
+                        dbTournament.LastUpdatedBy = tournament.LastUpdatedBy;
 
                         await dbTournament.UpdateAsync();
                     }

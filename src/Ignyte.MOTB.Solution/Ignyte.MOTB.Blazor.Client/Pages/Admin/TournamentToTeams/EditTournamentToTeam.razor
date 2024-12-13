@@ -1,4 +1,4 @@
-@page "/administrator/edittournamentToTeam"
+@page "/administrator/cratetournamentToTeam"
 @page "/administrator/edittournamentToTeam/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
@@ -6,6 +6,8 @@
 
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
 @inject ViewModel<TournamentToTeam> vm
+
+@inherits CustomComponentBase
 
 @if (AsComponent)
 {
@@ -20,6 +22,11 @@ else
     <PageTitle>Edit tournamentToTeam</PageTitle>
 
     <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+    <div class="custom-notification-parent">
+        <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+    </div>
+
     @if (vm.Exception is not null)
     {
         <p class="alert-danger">@vm.Exception.ToString()</p>
@@ -74,7 +81,7 @@ else
                         <BackDeleteSaveGroup>
                             <a class="back-btn" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournamentToTeam(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="vm.SaveAsync" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                         </BackDeleteSaveGroup>
                     </div>
                 </div>

@@ -42,7 +42,7 @@ public partial class TournamentToTeam
         ConferenceRecord = data.ConferenceRecord;
         Seed = data.Seed;
         FantasyValue = data.FantasyValue;
-
+        LastUpdatedBy = data.LastUpdatedBy;
     }
 
     [Fetch]
@@ -68,7 +68,8 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
-            };;
+                CreatedBy = CreatedBy
+            };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
         }
@@ -99,6 +100,7 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
+                LastUpdatedBy = LastUpdatedBy
             };
             dal.UpdateAsync(data);
         }
@@ -139,6 +141,7 @@ public partial class TournamentToTeam
         ConferenceRecord = data.ConferenceRecord;
         Seed = data.Seed;
         FantasyValue = data.FantasyValue;
+        LastUpdatedBy = data.LastUpdatedBy;
     }
 
     [InsertChild]
@@ -160,6 +163,7 @@ public partial class TournamentToTeam
                     ConferenceRecord = tournamentToTeam.ConferenceRecord,
                     Seed = tournamentToTeam.Seed,
                     FantasyValue = tournamentToTeam.FantasyValue,
+                    CreatedBy = parent.CreatedBy
                 };
 
                 Debug.WriteLine($"tournamentToTeam {tournamentToTeam.Key}, IsSavable: {tournamentToTeam.IsSavable}, IsNew: {tournamentToTeam.IsNew}");
@@ -207,7 +211,8 @@ public partial class TournamentToTeam
                 Seed = Seed,
                 FantasyValue = FantasyValue,
                 TeamName = TeamName,
-                TeamShortName = TeamShortName
+                TeamShortName = TeamShortName,
+                LastUpdatedBy = LastUpdatedBy
             };
             await dal.UpdateWithTeamAsync(item);
             Key = item.Key;

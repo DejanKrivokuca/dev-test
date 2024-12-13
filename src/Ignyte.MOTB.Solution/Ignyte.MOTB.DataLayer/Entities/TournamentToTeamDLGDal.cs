@@ -264,19 +264,32 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TournamentToTeamDTO> InsertAsync(TournamentToTeamDTO tournamentToTeam)
         {
-            var dbTournamentToTeam = new TTournamentToTeam()
-            {
-                TTeamKey = tournamentToTeam.TTeamKey,
-                TTournamentKey = tournamentToTeam.TTournamentKey,
-                Conference = tournamentToTeam.Conference,
-                OverallRecord = tournamentToTeam.OverallRecord,
-                ConferenceRecord = tournamentToTeam.ConferenceRecord,
-                Seed = tournamentToTeam.Seed,
-                FantasyValue = tournamentToTeam.FantasyValue
-            };
-            await dbTournamentToTeam.InsertAsync(true);
-            tournamentToTeam.Key = dbTournamentToTeam.Key;
+            TransactionHelper.BeginTransaction();
 
+            try
+            {
+                var dbTournamentToTeam = new TTournamentToTeam()
+                {
+                    TTeamKey = tournamentToTeam.TTeamKey,
+                    TTournamentKey = tournamentToTeam.TTournamentKey,
+                    Conference = tournamentToTeam.Conference,
+                    OverallRecord = tournamentToTeam.OverallRecord,
+                    ConferenceRecord = tournamentToTeam.ConferenceRecord,
+                    Seed = tournamentToTeam.Seed,
+                    FantasyValue = tournamentToTeam.FantasyValue,
+                    CreatedBy = tournamentToTeam.CreatedBy
+                };
+
+                await dbTournamentToTeam.InsertAsync(true);
+                tournamentToTeam.Key = dbTournamentToTeam.Key;
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                throw ex;
+            }
 
 
             return await Task.FromResult(tournamentToTeam);
@@ -299,7 +312,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     var dbTeam = new TTeam()
                     {
                         ShortName = tournamentToTeam.TeamShortName,
-                        Name = tournamentToTeam.TeamName
+                        Name = tournamentToTeam.TeamName,
+                        CreatedBy = tournamentToTeam.CreatedBy
                     };
                     await dbTeam.InsertAsync(true);
                     tournamentToTeam.TTeamKey = dbTeam.Key!.Value;
@@ -313,7 +327,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     OverallRecord = tournamentToTeam.OverallRecord,
                     ConferenceRecord = tournamentToTeam.ConferenceRecord,
                     Seed = tournamentToTeam.Seed,
-                    FantasyValue = tournamentToTeam.FantasyValue
+                    FantasyValue = tournamentToTeam.FantasyValue,
+                    CreatedBy = tournamentToTeam.CreatedBy
                 };
                 await dbTournamentToTeam.InsertAsync(true);
                 tournamentToTeam.Key = dbTournamentToTeam.Key;
@@ -337,24 +352,36 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TournamentToTeamDTO> UpdateAsync(TournamentToTeamDTO tournamentToTeam)
         {
-            if (await TTournamentToTeam.ExistsAsync(new TTournamentToTeamPrimaryKey(tournamentToTeam.Key)))
+            TransactionHelper.BeginTransaction();
+            try
             {
-                var dbTournamentToTeam =
-                    await TTournamentToTeam.SelectOneAsync(new TTournamentToTeamPrimaryKey(tournamentToTeam.Key));
-                if (dbTournamentToTeam != null)
+                if (await TTournamentToTeam.ExistsAsync(new TTournamentToTeamPrimaryKey(tournamentToTeam.Key)))
                 {
-                    dbTournamentToTeam.TTeamKey = tournamentToTeam.TTeamKey;
-                    dbTournamentToTeam.TTournamentKey = tournamentToTeam.TTournamentKey;
-                    dbTournamentToTeam.Conference = tournamentToTeam.Conference;
-                    dbTournamentToTeam.OverallRecord = tournamentToTeam.OverallRecord;
-                    dbTournamentToTeam.ConferenceRecord = tournamentToTeam.ConferenceRecord;
-                    dbTournamentToTeam.Seed = tournamentToTeam.Seed;
-                    dbTournamentToTeam.FantasyValue = tournamentToTeam.FantasyValue;
+                    var dbTournamentToTeam =
+                        await TTournamentToTeam.SelectOneAsync(new TTournamentToTeamPrimaryKey(tournamentToTeam.Key));
+                    if (dbTournamentToTeam != null)
+                    {
+                        dbTournamentToTeam.TTeamKey = tournamentToTeam.TTeamKey;
+                        dbTournamentToTeam.TTournamentKey = tournamentToTeam.TTournamentKey;
+                        dbTournamentToTeam.Conference = tournamentToTeam.Conference;
+                        dbTournamentToTeam.OverallRecord = tournamentToTeam.OverallRecord;
+                        dbTournamentToTeam.ConferenceRecord = tournamentToTeam.ConferenceRecord;
+                        dbTournamentToTeam.Seed = tournamentToTeam.Seed;
+                        dbTournamentToTeam.FantasyValue = tournamentToTeam.FantasyValue;
+                        dbTournamentToTeam.LastUpdatedBy = tournamentToTeam.LastUpdatedBy;
 
-                    await dbTournamentToTeam.UpdateAsync();
+                        await dbTournamentToTeam.UpdateAsync();
+                    }
                 }
+                TransactionHelper.CommitTransaction();
             }
-
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Team failed with {ex}");
+                throw;
+            }
 
             return await Task.FromResult(tournamentToTeam);
         }
@@ -378,6 +405,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         dbTeam.ShortName = tournamentToTeam.TeamShortName;
                         dbTeam.Name = tournamentToTeam.TeamName;
+                        dbTeam.LastUpdatedBy = tournamentToTeam.LastUpdatedBy;
                         await dbTeam.UpdateAsync();
                     }
                 }
@@ -395,6 +423,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbTournamentToTeam.ConferenceRecord = tournamentToTeam.ConferenceRecord;
                         dbTournamentToTeam.Seed = tournamentToTeam.Seed;
                         dbTournamentToTeam.FantasyValue = tournamentToTeam.FantasyValue;
+                        dbTournamentToTeam.LastUpdatedBy = tournamentToTeam.LastUpdatedBy;
 
                         await dbTournamentToTeam.UpdateAsync();
                     }

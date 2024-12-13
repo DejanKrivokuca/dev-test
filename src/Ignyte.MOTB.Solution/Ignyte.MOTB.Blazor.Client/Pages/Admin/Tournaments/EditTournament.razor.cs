@@ -1,14 +1,17 @@
-﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
-    public partial class EditTournament : ComponentBase
+    public partial class EditTournament : CustomComponentBase
     {
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
@@ -47,7 +50,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         IEnumerable<ScoringRound> _scoringTable = new List<ScoringRound>();
         int _selectedBracketSize = 0;
 
-        private string _currentOperation = "Edit";
+        //private string _currentOperation = "Edit";
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
 
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
@@ -114,13 +119,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 vm.Model.TBracketSizeKey = Guid.Empty;
                 vm.Model.MaxEntriesPerPlayer = 1;
                 _selectedBracketSize = 0;
-                _currentOperation = "Add";
+                _currentOperation = PageOperation.Add;
             }
             else
             {
                 await vm.RefreshAsync(() => tournamentPortal.FetchAsync(Key));
                 _selectedBracketSize = vm.Model.BracketSize;
-                _currentOperation = "Edit";
+                _currentOperation = PageOperation.Edit;
             }
 
             _scoringTable = GetScoringTable();
@@ -132,6 +137,31 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// <returns></returns>
         private async Task OnSave()
         {
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vm.Model.CreatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        await vm.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
+            }
             await vm.SaveAsync();
         }
 
@@ -200,6 +230,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 tournamentToTeam.OverallRecord = tournamentToTeamDTO.OverallRecord;
                 tournamentToTeam.Seed = tournamentToTeamDTO.Seed;
                 tournamentToTeam.FantasyValue = tournamentToTeamDTO.FantasyValue;
+                tournamentToTeam.LastUpdatedBy = tournamentToTeamDTO.LastUpdatedBy;
             }
 
             _showEditTournamentToTeam = false;

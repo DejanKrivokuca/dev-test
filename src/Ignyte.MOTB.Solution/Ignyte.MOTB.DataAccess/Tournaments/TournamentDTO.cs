@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.SharedModels;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 
 namespace Ignyte.MOTB.DataAccess.Tournaments
 {
 
-    public class TournamentDTO
+    public class TournamentDTO : BaseDTO
     {
         public TournamentDTO()
         {
