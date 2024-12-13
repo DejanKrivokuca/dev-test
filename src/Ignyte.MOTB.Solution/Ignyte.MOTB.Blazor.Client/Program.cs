@@ -1,6 +1,7 @@
 using Csla.Configuration;
 using Ignyte.MOTB.Blazor.Client;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.TournamentBracket.Blazor;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -34,6 +35,7 @@ builder.Services.AddCsla(o => o
         });
     }));
 
+builder.Services.AddScoped<TournamentBracketService>();
 
 //builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 

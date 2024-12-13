@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using Csla;
 using Ignyte.MOTB.BusinessLayer.Criteria;
@@ -76,7 +77,7 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
         }
 
         [FetchChild]
-        private void Child_Fetch(Guid tournamentKey,  [Inject] ITournamentToTeamDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        private void Child_Fetch(Guid tournamentKey, [Inject] ITournamentToTeamDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             using (LoadListMode)
             {

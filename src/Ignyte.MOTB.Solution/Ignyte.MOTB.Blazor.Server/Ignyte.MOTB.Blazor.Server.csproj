@@ -16,9 +16,9 @@
     <PackageReference Include="Csla" Version="8.2.7" />
     <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
     <PackageReference Include="Csla.Blazor" Version="8.2.7" />
-    <PackageReference Include="Ignyte.AddressDataTree" Version="3.1.0" />
-    <PackageReference Include="Ignyte.TournamentBracket" Version="3.1.0" />
-    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="3.1.0" />
+    <PackageReference Include="Ignyte.AddressDataTree" Version="4.4.1" />
+    <PackageReference Include="Ignyte.TournamentBracket" Version="4.4.1" />
+    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="4.4.1" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="8.0.10" />
     <PackageReference Include="SendGrid" Version="9.29.3" />
   </ItemGroup>

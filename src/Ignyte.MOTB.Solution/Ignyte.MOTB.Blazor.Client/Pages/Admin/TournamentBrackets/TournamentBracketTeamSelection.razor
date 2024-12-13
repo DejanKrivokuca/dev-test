@@ -1,0 +1,38 @@
+﻿@page "/administrator/tournamentbracket/teamselection/{Key:guid}"
+@inherits TournamentBracketPageWithDropdownListBase
+
+@rendermode InteractiveWebAssembly
+
+@using Ignyte.TournamentBracket.Blazor.Prefabs
+@using Ignyte.MOTB.BusinessLayer.Teams
+
+<MainContainer>
+    <h1>Tournament bracket first edit </h1>
+
+    @if (notFirstRender && gamesListVM.Model != null && teams != null)
+    {
+        <TournamentBracketView Tournament="@tournamentCell" OnTeamBoxClicked="@OnTeamBoxClicked" />
+
+        <button class="create-btn" @onclick=@SaveResult>Save initial teams position</button>
+
+        <h4>@massage</h4>
+    }
+    else
+    {
+        <h2>Loading bracket...</h2>
+    }
+
+    @if (teams != null)
+    {
+        <DropdownList 
+            TItem="@Team"
+            Items="@teams"
+            ItemTemplate="@(item => item.Name)"
+            OnItemSelected="@SelectTeamInDropdown"
+            PositionX="@DropdownListPositionX"
+            PositionY="@DropdownListPositionY"
+            IsOpen="@isDropdownOpen"
+          />
+    }
+
+</MainContainer>

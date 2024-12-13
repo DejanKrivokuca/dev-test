@@ -18,6 +18,7 @@ using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Services;
+using Ignyte.TournamentBracket.Blazor;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -140,6 +141,8 @@ Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "tru
 
 // Register the Telerik services.
 builder.Services.AddTelerikBlazor();
+
+builder.Services.AddScoped<TournamentBracketService>();
 
 var app = builder.Build();
 

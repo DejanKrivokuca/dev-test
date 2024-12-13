@@ -1,0 +1,49 @@
+﻿@typeparam TItem
+
+@if (IsOpen)
+{
+    <div class="overlay" @onclick="Close"></div>
+    <div class="dropdown-list" style="top:@GetPositionAsStringY(); left: @GetPositionAsStringX();">
+        @foreach (var item in Items)
+        {
+            <div @onclick="(() => SelectItem(item))">@ItemTemplate(item)</div>
+        }
+    </div>
+}
+
+<style>
+    .dropdown-list {
+        position: absolute;
+        background-color: white;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        z-index: 1010;
+        max-height: 300px; 
+        overflow-y: auto;
+        
+    }
+
+        .dropdown-list div {
+            display: block;
+            padding: 10px;
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+            .dropdown-list div:hover {
+                background-color: #f1f1f1;
+            }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.15); 
+        z-index: 1000; 
+    }
+</style>

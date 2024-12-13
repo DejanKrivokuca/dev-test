@@ -1,0 +1,23 @@
+﻿@page "/administrator/tournamentbracket/view/{Key:guid}"
+@inherits TournamentBracketPageBase
+
+@rendermode InteractiveWebAssembly
+
+@using Ignyte.TournamentBracket.Blazor.Prefabs
+
+<MainContainer>
+    <h1>Tournament bracket view</h1>
+
+    @if (notFirstRender && gamesListVM.Model != null)
+    {
+        <TournamentBracketView 
+            Tournament="@tournamentCell"
+            ComponentMode=Ignyte.TournamentBracket.Blazor.BracketComponentMode.WinnerSelection
+            OnTeamBoxClicked=@OnTeamBoxClicked
+            />
+    }
+    else
+    {
+        <h2>Loading bracket...</h2>
+    }
+</MainContainer>

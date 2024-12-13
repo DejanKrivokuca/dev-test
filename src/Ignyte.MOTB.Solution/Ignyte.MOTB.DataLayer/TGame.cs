@@ -1,51 +1,52 @@
 //
 // Class	:	TGame.cs
-// Author	:  	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-// Date		:	8/12/2024 2:32:27 PM
+// Author	:  	DLG Software © 2011 (DLG 5.0.12.0)
+// Date		:	Nov 21, 2024 17:20:44
 //
 
+using System;
 namespace Ignyte.MOTB.DataLayer
 {
+	
+	/// <summary>
+	/// Data access class for the "TGame" table.
+	/// </summary>
+	[Serializable]
+	public class TGame : TGameBase
+	{
+	
+		#region Class Level Variables
 
-    /// <summary>
-    /// Data access class for the "TGame" table.
-    /// </summary>
-    [Serializable]
-    public class TGame : TGameBase
-    {
+		#endregion
+		
+		#region Constants
+		
+		#endregion
 
-        #region Class Level Variables
+		#region Constructors / Destructors 
+		
+		public TGame() : base()
+		{
+		}
+    
+    public TGame(DatabaseHelper? databaseHelper) : base(databaseHelper)
+		{
+		}
 
-        #endregion
+		#endregion
 
-        #region Constants
+		#region Properties
 
-        #endregion
+		#endregion
 
-        #region Constructors / Destructors 
+		#region Methods (Public)
 
-        public TGame() : base()
-        {
-        }
+		#endregion
+		
+		#region Methods (Private)
 
-        public TGame(DatabaseHelper? databaseHelper) : base(databaseHelper)
-        {
-        }
+		#endregion
 
-        #endregion
-
-        #region Properties
-
-        #endregion
-
-        #region Methods (Public)
-
-        #endregion
-
-        #region Methods (Private)
-
-        #endregion
-
-    }
-
+	}
+	
 }

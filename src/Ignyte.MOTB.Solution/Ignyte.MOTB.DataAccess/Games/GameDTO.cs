@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Ignyte.MOTB.DataAccess.Games
+{
+    public class GameDTO
+    {
+        public Guid? Key { get; set; }
+
+        public Guid TBracketKey { get; set; }
+       
+        public Guid? Team1TTeamKey { get; set; }
+                     
+        public Guid? Team1PreviousTGameKey { get; set; }
+                     
+        public Guid? Team2TTeamKey { get; set; }
+                     
+        public Guid? Team2PreviousTGameKey { get; set; }
+                     
+        public Guid? WinnerTTeamKey { get; set; }
+
+        public int? Team1Score { get; set; }
+
+        public int? Team2Score { set; get; }
+
+        public DateTime DateTimeStart { get; set; }
+
+        public int RoundNumber { get; set; }
+
+        public int GameNumber { get; set; }
+    }
+}

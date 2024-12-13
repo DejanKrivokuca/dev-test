@@ -23,6 +23,6 @@
     CONSTRAINT [FK_TGame_TTeam] FOREIGN KEY ([Team1TTeamKey]) REFERENCES [dbo].[TTeam] ([Key]),
     CONSTRAINT [FK_TGame_TTeam1] FOREIGN KEY ([Team2TTeamKey]) REFERENCES [dbo].[TTeam] ([Key]),
     CONSTRAINT [FK_TGame_TTeam2] FOREIGN KEY ([WinnerTTeamKey]) REFERENCES [dbo].[TTeam] ([Key]),
-    CONSTRAINT [UQ_TGame_RoundNumberGameNumber] UNIQUE NONCLUSTERED ([RoundNumber] ASC, [GameNumber] ASC)
+    CONSTRAINT [UQ_TGame_RoundNumberGameNumber] UNIQUE NONCLUSTERED ([TBracketKey] ASC, [RoundNumber] ASC, [GameNumber] ASC)
 );
 

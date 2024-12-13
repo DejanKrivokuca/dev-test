@@ -44,6 +44,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
       services.AddTransient<IUserDal, UserDLGDal>();
       services.AddTransient<ICountryDal, CountryDLGDal>();
       services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
+      services.AddTransient<IGameDal, GameDLGDal>();
     }
   }
 }
