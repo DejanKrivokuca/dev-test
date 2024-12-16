@@ -3,10 +3,12 @@ using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Telerik.Blazor.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
-    public partial class EditUser : ComponentBase
+    public partial class EditUser : CustomComponentBase
     {
         [Parameter]
         public string? username { get; set; }
@@ -28,6 +30,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         {
             try
             {
+                vm.Model.LastUpdatedBy = await GetUserName();
                 await vm.SaveAsync();
                 //NavigationManagerInstance.NavigateTo($"/administrator/users?successSave=true");
                 NavigationManagerInstance

@@ -13,6 +13,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
     public partial class SignUp : UserCreatorComponentBase
     {
+        protected override Task OnInitializedAsync()
+        {
+            this.IsPublicEnvironment = true;
+            return base.OnInitializedAsync();
+        }
+
         Guid CustomerRoleId
         {
             get { return DatabaseUserRolesController.GetRoleByKey(RoleKeys.Customer).Id; }

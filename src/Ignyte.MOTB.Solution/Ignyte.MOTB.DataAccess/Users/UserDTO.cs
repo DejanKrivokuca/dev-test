@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization.Infrastructure;
+﻿using Ignyte.MOTB.DataAccess.SharedModels;
+using Microsoft.AspNetCore.Authorization.Infrastructure;
 
 namespace Ignyte.MOTB.DataAccess.Users
 {
-    public class UserDTO
+    public class UserDTO: BaseDTO
     {
         // Identity
         public Guid? Id { get; set; } = default;

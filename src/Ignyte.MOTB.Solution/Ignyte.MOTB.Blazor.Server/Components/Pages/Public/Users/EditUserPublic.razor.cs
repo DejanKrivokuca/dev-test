@@ -2,7 +2,9 @@
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
+using static Ignyte.MOTB.DataAccess.SharedConstants.EntityConstants;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
@@ -13,11 +15,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
         [Parameter]
         public Guid? Key { get; set; }
+
         public TelerikNotification? NotificationReference { get; set; }
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
-        
 
         private void GoToSecureEdit()
         {
@@ -28,6 +30,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         {
             try
             {
+                vm.Model.LastUpdatedBy = SuperAdminUser.Username;
                 await vm.SaveAsync();
                 NavigationManagerInstance.NavigateTo($"/login?success=true");
             }

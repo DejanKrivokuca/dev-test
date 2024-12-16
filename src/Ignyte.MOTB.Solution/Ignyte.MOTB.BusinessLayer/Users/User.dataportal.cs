@@ -133,6 +133,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     PhoneNumber = this.PhoneNumber,
                     PhoneNumberConfirmed = this.PhoneNumberConfirmed,
                     TwoFactorEnabled = this.TwoFactorEnabled,
+                    LastUpdatedBy = this.LastUpdatedBy,
 
                     // General data
                     TStateProvinceKey = this.TStateProvinceKey,

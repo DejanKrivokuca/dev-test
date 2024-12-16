@@ -4,13 +4,16 @@ using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.BusinessLayer.UserRoles;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Telerik.Blazor.Components;
+using static Ignyte.MOTB.DataAccess.SharedConstants.EntityConstants;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
-    public abstract class UserCreatorComponentBase : ComponentBase
+    public abstract class UserCreatorComponentBase : CustomComponentBase
     {
         #region Injection
 
@@ -62,6 +65,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         #endregion
 
+        [CascadingParameter]
+        protected bool IsPublicEnvironment { get; set; } = false;
+
+   
         protected override async Task OnInitializedAsync()
         {
             await StateManager.InitializeAsync();
@@ -145,6 +152,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 StreetAddress2 = userCreateIdentityValidator.Model.StreetAddress2,
                 City = userCreateIdentityValidator.Model.City,
                 ZipPostalCode = userCreateIdentityValidator.Model.ZipPostalCode,
+                CreatedBy = await GetCurrentUser()
             };
 
             var navigationUrl = NavigationManager
@@ -157,6 +165,20 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, _ => navigationUrl);
         }
 
+        private async Task<string> GetCurrentUser()
+        {
+            var result = string.Empty;
+            if (!IsPublicEnvironment)
+            {
+                result = await GetUserName();
+            }
+            else
+            {
+                result = SuperAdminUser.Username;
+            }
+            return result;
+        }
+
         protected async Task SignUpNewUserAsync(Guid userRoleId)
         {
             ApplicationUser user = new ApplicationUser
@@ -164,6 +186,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 Username = userSignUpIdentityValidator.Model.Username,
                 Email = userSignUpIdentityValidator.Model.Email,
                 PhoneNumber = userSignUpIdentityValidator.Model.PhoneNumber,
+                CreatedBy = await GetCurrentUser()
             };
 
             await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser => $"/edituserpublic/{createdUser.Id}");

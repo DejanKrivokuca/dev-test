@@ -416,6 +416,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     dbUser.PhoneNumber = user.PhoneNumber;
                     dbUser.PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     dbUser.TwoFactorEnabled = user.TwoFactorEnabled;
+                    dbUser.LastUpdatedBy = user.LastUpdatedBy;
 
                     // CSLA
                     dbUser.TStateProvinceKey = user.TStateProvinceKey;
