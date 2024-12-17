@@ -1,4 +1,5 @@
 using Csla;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.DataAccess.Teams.Query;
@@ -6,6 +7,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
@@ -32,6 +34,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         public ListTeam()
         {
@@ -145,6 +152,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 var mainTeamListQueryPageObject = new TeamListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainTeamListQueryPageObject);
                 await vm.RefreshAsync(() => teamListPortal.FetchAsync(mainJsonData, ""));
+
+                if (successSave)
+                {
+                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved team"));
+                }
 
                 _teamListProvider = async req =>
                 {

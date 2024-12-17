@@ -21,7 +21,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
             await StateManagerInstance.InitializeAsync();
 
-            vmGroupPrivate.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             vmGroupPrivate.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
@@ -60,7 +59,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         break;
                 }
 
-                if (vmGroupPrivate.Exception != null)
+                if (vmGroupPrivate.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/customer/dashboard",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
                 }

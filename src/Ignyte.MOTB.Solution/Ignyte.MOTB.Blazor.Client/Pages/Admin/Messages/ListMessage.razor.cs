@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Telerik.Blazor.Components;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {
@@ -72,6 +74,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 
         private string _renderMode = "unknown";
 
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private string Name => string.IsNullOrEmpty(_messageFilter) ? "Name" : "Name (F)";
         private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
         //private string DateCreated => string.IsNullOrEmpty(_dateCreatedFilter) ? "GroupName" : "GroupName (F)";
@@ -122,6 +129,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 
             var mainCriteria = new MessageListQueryPageObjectCriteria(new MessageListQueryPageObject());
             await vm.RefreshAsync(() => messageListPortal.FetchAsync(mainCriteria));
+
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved message"));
+            }
 
             _messageListProvider = async req =>
             {

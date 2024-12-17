@@ -34,8 +34,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         protected override async Task OnInitializedAsync()
         {
-
-            vmGroupToTournament.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
@@ -77,7 +75,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         break;
                 }
 
-                if (vmGroupToTournament.Exception != null)
+                if (vmGroupToTournament.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/customer/dashboard",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
                 }

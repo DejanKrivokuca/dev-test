@@ -74,13 +74,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () =>
-            {
-                if (AsComponent is false)
-                {
-                    NavigationManagerInstance.NavigateTo("/administrator/tournamentToTeams");
-                }
-            };
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
@@ -139,7 +132,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
                 if (vm.Exception != null)
                 {
-                    NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
+                    NotificationReference?.ShowInfo($"TournamentToTeam is added.");
                 }
             }
             catch
@@ -166,7 +159,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                         break;
                 }
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/tournamentToTeams",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }

@@ -106,7 +106,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/tournaments");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             _sportList = (await sportListPortal.FetchAsync()).ToList();
@@ -153,7 +152,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                         break;
                 }
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/tournaments",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
                 }
@@ -179,6 +189,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             vm.Model.TournamentToTeamItems.Add(tournamentToTeamChildPortal.CreateChild(tournamentToTeamDTO));
 
             _showAddTournamentToTeam = false;
+
+            NotificationReference?.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
         }
 
         /// <summary>
@@ -235,6 +247,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 
             _showEditTournamentToTeam = false;
             await InvokeAsync(StateHasChanged);
+
+            NotificationReference?.ShowInfo($"Team is updated. Please click on Save button on the bottom of the page.");
         }
 
         /// <summary>

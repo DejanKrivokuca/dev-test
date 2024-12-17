@@ -62,7 +62,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/messages");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
@@ -97,7 +96,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
                         break;
                 }
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/messages",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"Message save failed: {vm.ViewModelErrorText}");
                 }

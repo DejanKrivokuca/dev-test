@@ -15,6 +15,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
         public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         private async Task DeleteSetting(Guid? key)
         {
@@ -30,9 +33,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 vm.Model.CreatedBy = await GetUserName();
                 await vm.SaveAsync();
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
                 {
-                    NotificationReference?.ShowError($"Setting create failed: {vm.ViewModelErrorText}");
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/settings",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
+                {
+                    NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch
@@ -73,7 +87,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/settings");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             await vm.RefreshAsync(() => settingPortal.CreateAsync());

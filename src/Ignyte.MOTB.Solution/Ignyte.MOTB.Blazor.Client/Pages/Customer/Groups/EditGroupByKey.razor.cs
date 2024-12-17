@@ -35,6 +35,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery]
         public string? success { get; set; }
 
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private async Task DeleteGroup(Guid? key)
         {
             if (key == null) return;
@@ -74,11 +78,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroups = (await groupListPortal.FetchAsync()).ToList();
             listTournaments = (await groupToTournamentListPortal.FetchAsync(Key)).ToList();
             listGroupsInfo = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined group"));
+            }
+
 
             if (success == "true")
             {
@@ -129,9 +138,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                                 break;
                         }
 
-                        if (vm.Exception != null)
+                        if (vm.Exception == null)
                         {
-                            NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                            NavigationManagerInstance
+                            .NavigateTo(
+                                NavigationManagerInstance
+                                    .GetUriWithQueryParameters($"/customer/dashboard",
+                                        new Dictionary<string, object?>
+                                        {
+                                            ["successSave"] = true
+                                        }));
+                        }
+                        else
+                        {
+                            NotificationReference?.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
                         }
                     }
                     catch

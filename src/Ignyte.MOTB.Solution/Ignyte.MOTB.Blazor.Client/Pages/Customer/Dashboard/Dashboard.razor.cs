@@ -6,6 +6,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
 using Ignyte.MOTB.Blazor.Client.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
@@ -24,15 +25,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
-        public string? success { get; set; }
+        public bool successSave { get; set; } = false;
 
         private string GetClaim(string claimType)
         {
             var claimContent = "N/A";
             try
             {
-                claimContent  = authState.User.FindFirst(claimType)?.Value ?? "N/A";
-            }catch (Exception ex)
+                claimContent = authState.User.FindFirst(claimType)?.Value ?? "N/A";
+            }
+            catch (Exception ex)
             {
                 _errorMessage = ex.Message;
             }
@@ -42,7 +44,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 
         private IEnumerable<string> GetRoles()
         {
-            return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
+            var roles = Enumerable.Empty<string>();
+            try
+            {
+                roles = authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
+            }
+            catch { }
+
+            return roles;
+
         }
 
         /// <summary>
@@ -84,9 +94,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 
             listGroups = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
 
-            if (success == "true")
+            if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully created group"));
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
             }
         }
     }

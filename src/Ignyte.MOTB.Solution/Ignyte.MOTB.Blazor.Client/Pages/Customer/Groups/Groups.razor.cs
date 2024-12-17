@@ -25,6 +25,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
         public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         public Groups()
         {
@@ -134,6 +137,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var mainCriteria = new GroupToTournamentListQueryPageObjectCriteria(new GroupToTournamentListQueryPageObject());
             await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainCriteria));
 
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+            }
+
             listGroupsToUser = (await groupToUserListPortal.FetchAsync(Entities.EntityConstants.TIdentityUserId)).ToList();
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
             var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
@@ -163,7 +171,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var groupToUserList = await groupToUserPortal.FetchAsync(groupId);
 
                 //await groupToUserList.SaveAsync();
-                NavigationManagerInstance.NavigateTo($"/customer/editgroup/{groupId}?success=true");
+                NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/customer/editgroup/{groupId}",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successSave"] = true
+                                    }));
             }
             catch
             {

@@ -58,7 +58,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/groups");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroups = (await groupListPortal.FetchAsync()).ToList();
 
@@ -98,14 +97,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                             break;
                     }
 
-                    if (vm.Exception != null)
+                    if (vm.Exception == null)
                     {
-                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/administrator/groups",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successSave"] = true
+                                    }));
+                    }
+                    else
+                    {
+                        NotificationReference?.ShowError($"Group save failed: {vm.ViewModelErrorText}");
                     }
                 }
                 catch
                 {
-                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    NotificationReference?.ShowError($"Group save failed: {vm.ViewModelErrorText}");
                 }
             }
         }

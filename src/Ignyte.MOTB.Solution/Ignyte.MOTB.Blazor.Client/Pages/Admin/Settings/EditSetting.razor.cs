@@ -29,9 +29,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 vm.Model.LastUpdatedBy = await GetUserName();
                 await vm.SaveAsync();
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
                 {
-                    NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}"); }
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/settings",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
+                {
+                    NotificationReference?.ShowError($"Settings save failed: {vm.ViewModelErrorText}");
+                }
             }
             catch
             {
@@ -71,7 +83,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/administrator/settings");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             
             await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));

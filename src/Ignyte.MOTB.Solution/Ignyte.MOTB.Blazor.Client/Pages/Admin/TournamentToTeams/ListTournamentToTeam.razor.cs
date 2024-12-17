@@ -1,4 +1,5 @@
 using Csla;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams.Query;
@@ -6,6 +7,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 {
@@ -25,6 +27,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         private string _conferenceFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         private string Conference => string.IsNullOrEmpty(_conferenceFilter) ? "Conference" : "Conference (F)";
 
@@ -123,6 +130,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 var mainTournamentToTeamListQueryPageObject = new TournamentToTeamListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainTournamentToTeamListQueryPageObject);
                 await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(mainJsonData, ""));
+
+                if (successSave)
+                {
+                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved Tournament to Team"));
+                }
 
                 _tournamentToTeamListProvider = async req =>
                 {

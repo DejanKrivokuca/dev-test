@@ -1,10 +1,12 @@
-﻿using Ignyte.MOTB.BusinessLayer.Criteria;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
@@ -36,6 +38,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         public string? DateTimeEnd => "DateTime end";
 
         public string? MaxEntriesPerPlayer => "Max entries per player";
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         GridItemsProvider<Tournament>? _tournamentListProvider;
 
@@ -185,6 +192,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
                 await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
+
+                if (successSave)
+                {
+                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved tournament"));
+                }
+
 
                 _tournamentListProvider = async req =>
                 {

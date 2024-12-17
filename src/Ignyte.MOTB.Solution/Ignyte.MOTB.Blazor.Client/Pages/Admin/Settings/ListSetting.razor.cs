@@ -1,4 +1,5 @@
 ﻿using Csla;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Query;
@@ -6,6 +7,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 {
@@ -34,6 +36,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
 
         GridItemsProvider<Setting>? _settingListProvider;
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
 
         public ListSetting()
         {
@@ -167,6 +174,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 
                 var mainCriteria = new SettingListQueryPageObjectCriteria(new SettingListQueryPageObject());
                 await vm.RefreshAsync(() => settingListPortal.FetchAsync(mainCriteria));
+
+                if (successSave)
+                {
+                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved settings"));
+                }
 
                 _settingListProvider = async req =>
                 {

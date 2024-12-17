@@ -71,13 +71,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () =>
-            {
-                if (!AsComponent)
-                {
-                    NavigationManagerInstance.NavigateTo("/administrator/teams");
-                }
-            };
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (Key is null)
@@ -93,7 +86,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         }
 
         /// <summary>
-        /// 
+        /// Save when edit team is used as component
         /// </summary>
         /// <param name="arg"></param>
         /// <returns></returns>
@@ -129,17 +122,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                         break;
                 }
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
                 {
-                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    NotificationReference?.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
+                }
+                else
+                {
+                    NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch
             {
-                NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
             }
         }
 
+        /// <summary>
+        /// Save when edit team is NOT used as component
+        /// </summary>
+        /// <returns></returns>
         public async Task ClickSave()
         {
             try
@@ -158,7 +159,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                         break;
                 }
 
-                if (vm.Exception != null)
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/teams",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successSave"] = true
+                                }));
+                }
+                else
                 {
                     NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
                 }
