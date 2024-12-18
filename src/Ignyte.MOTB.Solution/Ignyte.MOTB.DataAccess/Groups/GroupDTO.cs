@@ -6,6 +6,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
     public class GroupDTO: BaseDTO
     {
         public Guid? Key { get; set; }
+        public Guid LeaderTIdentityUserId { get; set; }
         public Guid MessageBoardKey { get; set; }
         public string Name { get; set; } = "";
         public bool? IsPublic { get; set; }

@@ -3,6 +3,7 @@
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Telerik.Blazor.Components
 @using Telerik.Blazor
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -1539,7 +1540,7 @@ else
     </TabStripTab>
 
     <TabStripTab Title="Social">
-        <Social></Social>
+        <Social CurrentGroup="CurrentGroup"></Social>
     </TabStripTab>
 
     <TabStripTab Title="Settings">

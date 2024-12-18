@@ -1,5 +1,6 @@
 ﻿using Csla;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 
@@ -63,7 +64,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
                         Name = Name,
                         IsPublic = IsPublic,
                         ShortName = ShortName ?? string.Empty,
-                        CreatedBy = CreatedBy
+                        CreatedBy = CreatedBy,
+                        GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext)
                     };
 
                     var result = await dal.InsertAsync(data);

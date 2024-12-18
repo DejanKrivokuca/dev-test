@@ -13,21 +13,26 @@ using Telerik.Blazor.Components;
 using Ignyte.MOTB.BusinessLayer.Game;
 using System.Linq;
 using Microsoft.AspNetCore.Components.Authorization;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
-    public partial class Groups: ComponentBase
+    public partial class Groups : CustomComponentBase
     {
         private const int TimerValue = 300;
         private Timer? _timerGroupName;
         private Timer? _timerTournamentName;
-        public List<Group> listGroupsToUser = new List<Group>();
+        public List<Group> listGroupsForCurrentUser = new List<Group>();
         public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
         public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public Guid joinGroupId { get; set; } = Guid.Empty;
 
         public Groups()
         {
@@ -136,13 +141,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             var mainCriteria = new GroupToTournamentListQueryPageObjectCriteria(new GroupToTournamentListQueryPageObject());
             await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainCriteria));
+            await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
 
             if (successSave)
             {
                 NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
             }
 
-            listGroupsToUser = (await groupToUserListPortal.FetchAsync(Entities.EntityConstants.TIdentityUserId)).ToList();
+            if (joinGroupId != Guid.Empty)
+            {
+                await JoinGroup(joinGroupId);
+            }
+
+            var currentUserId = await GetUserId();
+            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
             var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
             listGameTypes.Insert(0, gameTypeAll);
@@ -166,11 +178,37 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public async void clickJoin(Guid groupId)
         {
+            await JoinGroup(groupId);
+        }
+
+        private async Task JoinGroup(Guid groupId)
+        {
+            // Validate if user is already group memeber
+            var currentUserId = await GetUserId();
+            var listGroupsToUser = (await groupToUserListPortal.FetchAsync(currentUserId)).ToList();
+            if (listGroupsToUser.Any(userGroup => userGroup.TGroupKey == groupId))
+            {
+                NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/customer/editgroup/{groupId}",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["success"] = "alreadyjoined"
+                                    }));
+
+            }
+
+            // Add user to group
             try
             {
-                var groupToUserList = await groupToUserPortal.FetchAsync(groupId);
+                
+                var currentUsername = await GetUserName();
+                groupToUserViewModel.Model.TGroupKey = groupId;
+                groupToUserViewModel.Model.TIdentityUserId = currentUserId;
+                groupToUserViewModel.Model.CreatedBy = currentUsername;
 
-                //await groupToUserList.SaveAsync();
+                await groupToUserViewModel.SaveAsync();
                 NavigationManagerInstance
                         .NavigateTo(
                             NavigationManagerInstance
@@ -199,7 +237,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             await _groupListGrid.RefreshDataAsync();
         }
 
-        private void GroupListProviderInit() 
+        private void GroupListProviderInit()
         {
             _groupListProvider = async req =>
             {

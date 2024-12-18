@@ -17,4 +17,9 @@
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.7" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="GroupToUser\Models\" />
+    <Folder Include="GroupToUser\Query\" />
+  </ItemGroup>
+
 </Project>

@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Client.Entities;
-using Ignyte.MOTB.BusinessLayer.Users;
+﻿using Ignyte.MOTB.BusinessLayer.Users;
 using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;

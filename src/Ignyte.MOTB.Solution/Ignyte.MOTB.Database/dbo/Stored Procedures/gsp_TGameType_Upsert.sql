@@ -1,9 +1,11 @@
-﻿/*
+﻿
+
+/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGameType_Upsert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:15 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	16/12/2024 17:24:45
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -39,6 +41,13 @@ AS
 
 SET NOCOUNT ON
 
+
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)

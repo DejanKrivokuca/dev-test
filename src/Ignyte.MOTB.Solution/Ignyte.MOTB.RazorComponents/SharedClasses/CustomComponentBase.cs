@@ -22,11 +22,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <returns></returns>
-        protected async Task<string> GetUserId()
+        protected async Task<Guid> GetUserId()
         {
             var user = (await AuthenticationStateTask!).User;
-            var userid = user.FindFirst(u => u.Type.Contains("UserID"))?.Value;
-            return userid ?? string.Empty;
+            var userid = Guid.Empty;
+            Guid.TryParse(user.FindFirst(u => u.Type.Contains("UserID"))?.Value, out userid);
+            return userid;
         }
     }
 }

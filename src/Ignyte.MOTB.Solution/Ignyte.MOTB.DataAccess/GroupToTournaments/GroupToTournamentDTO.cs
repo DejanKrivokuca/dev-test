@@ -36,5 +36,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public bool? IsPublic { get; set; }
         public string ShortName { get; set; } = "";
         public string TournamentName { get; set; } = "";
+        public Guid GroupLeaderId { get; set; }
     }
 }

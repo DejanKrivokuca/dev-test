@@ -1,0 +1,30 @@
+﻿/*
+---------------------------------------------------------------------------------------------------
+OBJECT NAME : gsp_TTournament_SelectOneWithTTournamentToTeamsUsingTTournamentKey
+						
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
+DATE	:	17/12/2024 10:33:41
+
+INPUTS	: 
+		@Key uniqueidentifier 
+
+OUTPUTS	: 
+		@Error     - The return code indicating if there was an error
+
+DESCRIPTION : This stored procedure will select a row from the table 'TTournament' and also the respective child records from 'TTournamentToTeams'
+----------------------------------------------------------------------------------------------------
+*/
+CREATE PROCEDURE [dbo].[gsp_TTournament_SelectOneWithTTournamentToTeamsUsingTTournamentKey]
+@Key uniqueidentifier ,
+@dlgErrorCode int OUTPUT
+AS
+
+SET NOCOUNT ON
+
+-- SELECT a row from the main table
+											
+EXEC gsp_TTournament_SelectByPrimaryKey @Key = @Key ,@dlgErrorCode=@dlgErrorCode
+EXEC gsp_TTournamentToTeam_SelectAllByForeignKeyTTournamentKey  @Key = @Key, @dlgErrorCode=@dlgErrorCode
+
+-- Get the Error Code for the statment just executed
+SET @dlgErrorCode = @@ERROR

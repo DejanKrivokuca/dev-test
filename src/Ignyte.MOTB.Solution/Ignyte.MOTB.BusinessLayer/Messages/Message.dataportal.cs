@@ -62,6 +62,7 @@ namespace Ignyte.MOTB.BusinessLayer.Messages
                 {
                     MessageText = MessageText ?? string.Empty,
                     MessageBoardKey = MessageBoardKey,
+                    TIdentityUserId = TIdentityUserId,
                     CreatedBy = CreatedBy
                 };
                 var result = await dal.InsertAsync(data);

@@ -1,5 +1,6 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Messages
 @using Ignyte.MOTB.RazorComponents
+@inherits CustomComponentBase
 @implements IAsyncDisposable
 @inject IJSRuntime JS
 
@@ -13,6 +14,10 @@
 @* <h3>Social</h3> *@
 
 <p class="alert-danger">@messageListViewModel.ViewModelErrorText</p>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 @* <StaticText>
     <div class="alert-info">@_renderMode</div>

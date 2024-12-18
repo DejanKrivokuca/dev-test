@@ -22,7 +22,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
         GroupDTO Fetch(Guid key);
 
         Task<GroupDTO> InsertAsync(GroupDTO Group);
-        Task<Guid> InsertGroupToUserAsync(Guid groupId);
+        Task<Guid> InsertGroupToUserAsync(Guid groupId, Guid userId);
         Task<GroupDTO> InsertPrivateGroupAsync(GroupDTO Group);
         Task<GroupDTO> UpdateAsync(GroupDTO Group);
         Task<bool> DeleteAsync(Guid key);

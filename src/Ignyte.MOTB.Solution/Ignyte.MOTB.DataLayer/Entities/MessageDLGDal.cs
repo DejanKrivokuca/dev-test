@@ -308,7 +308,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     Message = message.MessageText,
                     TMessageBoardKey = message.MessageBoardKey,
-                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    TIdentityUserId = message.TIdentityUserId, 
                     DateTimeSent = DateTime.Now,
                     CreatedBy = message.CreatedBy,
                 };
@@ -451,7 +451,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var predict = CreatePredict(messageListQueryPageObject);
 
-                // int dbMessageTotalCount = (int)messageListQueryPageObject.Take; // TODOI
+                // int dbMessageTotalCount = (int)messageListQueryPageObject.Take;
                 int dbMessageTotalCount = TMessageBoardItem.SelectAllCountByPredict(predict);
 
                 // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending

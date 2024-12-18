@@ -2,16 +2,20 @@
 @attribute [Authorize(Roles = "Customer")]
 
 @using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.Game
 
+@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @* @rendermode InteractiveAuto *@
 @rendermode InteractiveServer
 
 @inject IDataPortal<GroupToTournamentLists> groupToTournamentListPortal
+@inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupToTournamentLists> vm
+@inject ViewModel<GroupToUser> groupToUserViewModel
 @* @inject ILogger<ListToTournamentGroup> Logger *@
 @inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
 @inject IDataPortal<GroupToUser> groupToUserPortal
@@ -104,7 +108,7 @@ else
                         <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="true" />
                         <TemplateColumn Title="Join Group" Context="group" class="text-center multi-button-rounded">
-                            @if (!listGroupsToUser.Any(userGroup => userGroup.Key == group.TGroupKey))
+                            @if (!listGroupsForCurrentUser.Any(userGroup => userGroup.Key == group.TGroupKey))
                             {
                                 <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(group.TGroupKey))">Join Group</div>
                             }

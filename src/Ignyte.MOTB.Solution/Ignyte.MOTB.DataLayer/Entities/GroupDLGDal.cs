@@ -421,7 +421,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = group.Name,
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
-                    LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                    LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy
                 };
@@ -438,7 +438,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(group);
         }
 
-        public async Task<Guid> InsertGroupToUserAsync(Guid groupId)
+        public async Task<Guid> InsertGroupToUserAsync(Guid groupId, Guid userId)
         {
             TransactionHelper.BeginTransaction();
 
@@ -447,7 +447,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbGroupToUser = new TGroupToUser()
                 {
                     TGroupKey = groupId,
-                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    TIdentityUserId = userId,
                     CreatedBy = Environment.UserName,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
@@ -489,7 +489,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = group.Name,
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
-                    LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                    LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy
                 };
@@ -499,7 +499,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbGroupToUser = new TGroupToUser()
                 {
                     TGroupKey = dbGroup.Key!.Value,
-                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    TIdentityUserId = group.LeaderTIdentityUserId,// EntityConstants.TIdentityUserId,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
                     CreatedBy = group.CreatedBy,

@@ -149,24 +149,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             await _groupListGrid.RefreshDataAsync();
         }
 
-        public async void clickJoin(Guid groupId)
+        public void clickJoin(Guid groupId)
         {
             try
             {
-                NavigationManagerInstance.NavigateTo($"/login");
-
-                listGroupsToUser = (await groupToUserListPortal.FetchAsync(Entities.EntityConstants.TIdentityUserId)).ToList();
-
-                if (!listGroupsToUser.Any(userGroup => userGroup.Key == groupId))
-                {
-                    var groupToUserList = await groupToUserPortal.FetchAsync(groupId);
-
-                    NavigationManagerInstance.NavigateTo($"/customer/editgroup/{groupId}?success=true");
-                }
-                else
-                {
-                    NavigationManagerInstance.NavigateTo($"/customer/editgroup/{groupId}?success=showinfo");
-                }
+                NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={groupId}");
             }
             catch
             {

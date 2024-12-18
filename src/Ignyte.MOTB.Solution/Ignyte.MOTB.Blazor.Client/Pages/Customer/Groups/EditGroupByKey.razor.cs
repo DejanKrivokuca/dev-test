@@ -1,5 +1,4 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.Blazor.Client.Entities;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
@@ -15,8 +14,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class EditGroupByKey : CustomComponentBase
     {
-        public List<Group> listGroups = new List<Group>();
-        public List<Group> listGroupsInfo = new List<Group>();
+        public List<Group> listGroupsAll = new List<Group>();
+        public List<Group> listGroupsForCurrentUser = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
         public string WarningMessage { get; set; } = "";
         private string? originalShortName;
@@ -38,6 +37,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
+
+        public Group? CurrentGroup { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -79,32 +80,39 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             _renderMode = localRenderMode.ToString();
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            listGroups = (await groupListPortal.FetchAsync()).ToList();
+            listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
             listTournaments = (await groupToTournamentListPortal.FetchAsync(Key)).ToList();
-            listGroupsInfo = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+            var currentUserId = await GetUserId();
+            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+            ShowNotifications();
 
+            var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+            
+
+            if (targetGroup != null) {
+                numberOfMembers = targetGroup.NumberOfMembers;
+                CurrentGroup = targetGroup;
+            }
+                
+
+            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+            originalShortName = vm.Model.ShortName;
+        }
+
+        private void ShowNotifications()
+        {
             if (successSave)
             {
                 NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined group"));
             }
-
-
             if (success == "true")
             {
                 NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
             }
-            else if (success == "showinfo")
+            else if (success == "alreadyjoined")
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Group is already joined"));
+                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Group is already joined"));
             }
-
-                var targetGroup = listGroupsInfo.FirstOrDefault(group => group.Key == Key);
-
-            if(targetGroup != null)
-                numberOfMembers = targetGroup.NumberOfMembers;
-
-            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-            originalShortName = vm.Model.ShortName;
         }
 
         public async Task clickSave()
@@ -112,7 +120,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             if (originalShortName != vm.Model.ShortName)
             {
-                if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
+                if (listGroupsAll.Any(group => group.ShortName == vm.Model.ShortName))
                 {
                     WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
                     AddNotification("error");

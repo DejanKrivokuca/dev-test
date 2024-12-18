@@ -4,13 +4,14 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 
 @using System.Security.Claims
+@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 
 @attribute [StreamRendering]
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
 
-@inject IDataPortal<GroupToUserList> groupToUserListPortal
+@inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupList> vm
 @inject AuthenticationStateProvider AuthenticationStateProvider
 

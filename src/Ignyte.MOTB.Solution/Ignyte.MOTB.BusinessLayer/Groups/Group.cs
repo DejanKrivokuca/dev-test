@@ -15,6 +15,14 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(KeyProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid> LeaderTIdentityUserIdProperty = RegisterProperty<Guid>(c => c.LeaderTIdentityUserId);
+
+        public Guid? LeaderTIdentityUserId
+        {
+            get => GetProperty(LeaderTIdentityUserIdProperty);
+            set => SetProperty(LeaderTIdentityUserIdProperty, value);
+        }
+
         public static readonly PropertyInfo<Guid> MessageBoardKeyProperty = RegisterProperty<Guid>(c => c.MessageBoardKey);
 
         public Guid? MessageBoardKey

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
 {
@@ -37,7 +38,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Name = Name,
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
-                    CreatedBy = CreatedBy
+                    CreatedBy = CreatedBy,
+                    LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext)
                 };
                 var result = await dal.InsertPrivateGroupAsync(data);
                 Key = result.Key;

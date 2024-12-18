@@ -127,7 +127,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = groupToTournament.Name,
                     IsPublic = groupToTournament.IsPublic,
                     ShortName = groupToTournament.ShortName,
-                    LeaderTIdentityUserId = EntityConstants.TIdentityUserId,
+                    LeaderTIdentityUserId = groupToTournament.GroupLeaderId,
                     TMessageBoardKey = (Guid)dbMessageBoard.Key,
                     CreatedBy = groupToTournament.CreatedBy
                 };
@@ -156,7 +156,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbGroupToUser = new TGroupToUser()
                 {
                     TGroupKey = dbGroup.Key.Value,
-                    TIdentityUserId = EntityConstants.TIdentityUserId,
+                    TIdentityUserId = dbGroup.LeaderTIdentityUserId,
                     TStamp = DateTime.UtcNow,
                     DateCreated = DateTime.UtcNow,
                     CreatedBy = groupToTournament.CreatedBy,

@@ -281,56 +281,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             return await Task.FromResult(officialTournamentToGameType);
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="officialTournamentToGameType"></param>
-        /// <returns></returns>
-        //public async Task<OfficialTournamentToGameTypeDTO> InsertWithTeamAsync(OfficialTournamentToGameTypeDTO officialTournamentToGameType)
-        //{
-        //      TODOI
-        //    // Begin the transaction context
-        //    TransactionHelper.BeginTransaction();
-        //    try
-        //    {
-        //        var teamExist = await TTeam.ExistsAsync(new TTeamPrimaryKey(officialTournamentToGameType.TTeamKey));
-        //        if (!teamExist)
-        //        {
-        //            var dbTeam = new TTeam()
-        //            {
-        //                ShortName = officialTournamentToGameType.TeamShortName,
-        //                Name = officialTournamentToGameType.TeamName
-        //            };
-        //            await dbTeam.InsertAsync(true);
-        //            officialTournamentToGameType.TTeamKey = dbTeam.Key!.Value;
-        //        }
-
-        //        var dbOfficialTournamentToGameType = new TOfficialTournamentToGameType()
-        //        {
-        //            TTeamKey = officialTournamentToGameType.TTeamKey,
-        //            TTournamentKey = officialTournamentToGameType.TTournamentKey,
-        //            Conference = officialTournamentToGameType.Conference,
-        //            OverallRecord = officialTournamentToGameType.OverallRecord,
-        //            ConferenceRecord = officialTournamentToGameType.ConferenceRecord,
-        //            Seed = officialTournamentToGameType.Seed,
-        //            FantasyValue = officialTournamentToGameType.FantasyValue
-        //        };
-        //        await dbOfficialTournamentToGameType.InsertAsync(true);
-        //        officialTournamentToGameType.Key = dbOfficialTournamentToGameType.Key;
-
-        //        TransactionHelper.CommitTransaction();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Rollback is automatic if scope.Complete() is not called
-        //        TransactionHelper.RollbackTransaction();
-        //        _logger.LogError($"Insert failed with {ex}");
-        //        throw;
-        //    }
-
-        //    return await Task.FromResult(officialTournamentToGameType);
-        //}
+        
         /// <summary>
         /// 
         /// </summary>
@@ -360,60 +311,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(officialTournamentToGameType);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="officialTournamentToGameType"></param>
-        /// <returns></returns>
-        //public async Task<OfficialTournamentToGameTypeDTO> UpdateWithTeamAsync(OfficialTournamentToGameTypeDTO officialTournamentToGameType)
-        //{
-        // TODOI
-        //    // Begin the transaction context
-        //    TransactionHelper.BeginTransaction();
-        //    try
-        //    {
-        //        var teamExist = await TTeam.ExistsAsync(new TTeamPrimaryKey(officialTournamentToGameType.TTeamKey));
-        //        if (teamExist)
-        //        {
-        //            var dbTeam = await TTeam.SelectOneAsync(new TTeamPrimaryKey(officialTournamentToGameType.TTeamKey));
-        //            if (dbTeam != null)
-        //            {
-        //                dbTeam.ShortName = officialTournamentToGameType.TeamShortName;
-        //                dbTeam.Name = officialTournamentToGameType.TeamName;
-        //                await dbTeam.UpdateAsync();
-        //            }
-        //        }
-
-        //        if (await TOfficialTournamentToGameType.ExistsAsync(new TOfficialTournamentToGameTypePrimaryKey(officialTournamentToGameType.Key)))
-        //        {
-        //            var dbOfficialTournamentToGameType =
-        //                await TOfficialTournamentToGameType.SelectOneAsync(new TOfficialTournamentToGameTypePrimaryKey(officialTournamentToGameType.Key));
-        //            if (dbOfficialTournamentToGameType != null)
-        //            {
-        //                dbOfficialTournamentToGameType.TTeamKey = officialTournamentToGameType.TTeamKey;
-        //                dbOfficialTournamentToGameType.TTournamentKey = officialTournamentToGameType.TTournamentKey;
-        //                dbOfficialTournamentToGameType.Conference = officialTournamentToGameType.Conference;
-        //                dbOfficialTournamentToGameType.OverallRecord = officialTournamentToGameType.OverallRecord;
-        //                dbOfficialTournamentToGameType.ConferenceRecord = officialTournamentToGameType.ConferenceRecord;
-        //                dbOfficialTournamentToGameType.Seed = officialTournamentToGameType.Seed;
-        //                dbOfficialTournamentToGameType.FantasyValue = officialTournamentToGameType.FantasyValue;
-
-        //                await dbOfficialTournamentToGameType.UpdateAsync();
-        //            }
-        //        }
-
-        //        TransactionHelper.CommitTransaction();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Rollback is automatic if scope.Complete() is not called
-        //        TransactionHelper.RollbackTransaction();
-        //        _logger.LogError($"Update failed with {ex}");
-        //        throw;
-        //    }
-
-        //    return await Task.FromResult(officialTournamentToGameType);
-        //}
+        
 
         /// <summary>
         /// 

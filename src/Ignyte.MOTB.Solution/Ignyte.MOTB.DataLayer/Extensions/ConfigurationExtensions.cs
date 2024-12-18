@@ -15,6 +15,7 @@ using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
+using Ignyte.MOTB.DataAccess.GroupToUsers;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -22,29 +23,30 @@ namespace Ignyte.MOTB.DataLayer.Extensions
     /// Configuration extension methods
     /// </summary>
     public static class ConfigurationExtensions
-  {
-    /// <summary>
-    /// Add the services for ProjectTracker.Dal that
-    /// use Entity Framework
-    /// </summary>
-    /// <param name="services"></param>
-    public static void AddDLGDal(this IServiceCollection services)
     {
-      services.AddTransient<ISettingDal, SettingDLGDal>();
-      services.AddTransient<IGroupDal, GroupDLGDal>();
-      services.AddTransient<ITeamDal, TeamDLGDal>();
-      services.AddTransient<ITournamentDal, TournamentDLGDal>();
-      services.AddTransient<IBracketDal, BracketDLGDal>();
-      services.AddTransient<ITournamentToTeamDal, TournamentToTeamDLGDal>();
-      services.AddTransient<ISportDal, SportDLGDal>();
-      services.AddTransient<IBracketSizeDal, BracketSizeDLGDal>();
-      services.AddTransient<IMessageDal, MessageDLGDal>();
-      services.AddTransient<IGameTypeDal, GameTypeDLGDal>();
-      services.AddTransient<IGroupToTournamentDal, GroupToTournamentDLGDal>();
-      services.AddTransient<IUserDal, UserDLGDal>();
-      services.AddTransient<ICountryDal, CountryDLGDal>();
-      services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
-      services.AddTransient<IGameDal, GameDLGDal>();
+        /// <summary>
+        /// Add the services for ProjectTracker.Dal that
+        /// use Entity Framework
+        /// </summary>
+        /// <param name="services"></param>
+        public static void AddDLGDal(this IServiceCollection services)
+        {
+            services.AddTransient<ISettingDal, SettingDLGDal>();
+            services.AddTransient<IGroupDal, GroupDLGDal>();
+            services.AddTransient<ITeamDal, TeamDLGDal>();
+            services.AddTransient<ITournamentDal, TournamentDLGDal>();
+            services.AddTransient<IBracketDal, BracketDLGDal>();
+            services.AddTransient<ITournamentToTeamDal, TournamentToTeamDLGDal>();
+            services.AddTransient<ISportDal, SportDLGDal>();
+            services.AddTransient<IBracketSizeDal, BracketSizeDLGDal>();
+            services.AddTransient<IMessageDal, MessageDLGDal>();
+            services.AddTransient<IGameTypeDal, GameTypeDLGDal>();
+            services.AddTransient<IGroupToTournamentDal, GroupToTournamentDLGDal>();
+            services.AddTransient<IUserDal, UserDLGDal>();
+            services.AddTransient<ICountryDal, CountryDLGDal>();
+            services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
+            services.AddTransient<IGameDal, GameDLGDal>();
+            services.AddTransient<IGroupToUserDal, GroupToUserDLGDal>();
+        }
     }
-  }
 }

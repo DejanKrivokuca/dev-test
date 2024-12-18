@@ -3,14 +3,16 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class Social : ComponentBase
+    public partial class Social : CustomComponentBase
     {
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -25,8 +27,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         string _groupNameFilter = string.Empty;
 
         public Guid CurrentGroupId { get; set; }
+        [Parameter]
+        public Group? CurrentGroup { get; set; }
         public Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
+
+        public TelerikNotification? NotificationReference { get; set; }
 
         /// <summary>
         ///
@@ -77,8 +83,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(mainCriteria));
             await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
 
-            CurrentGroupId = EntityConstantsService.TGroupId;
-            CurrentUserId = EntityConstantsService.TIdentityUserId;
+            CurrentGroupId = CurrentGroup!.Key ?? Guid.Empty;
+            CurrentUserId = await GetUserId();
 
 
             _messageListProvider = async req =>
@@ -93,7 +99,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     SortDirection = SortDirection.Ascending,
                     MessageSearchTerm = _messageFilter.Trim(),
                     GroupNameSearchTerm = _groupNameFilter.Trim(),
-                    MessageBoardKey = EntityConstantsService.TMessageBoardKey,
+                    MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty,
                     OnePageOnlyWithOffset = true
                 };
 
@@ -124,16 +130,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         public async Task clickSaveAsync()
         {
-            messageViewModel.Model.MessageBoardKey = EntityConstantsService.TMessageBoardKey;
-            await messageViewModel.SaveAsync();
-            var key = messageViewModel.Model?.Key?.ToString();
-
-            // reset message view model
-            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
-            var keyEmpty = messageViewModel.Model?.Key?.ToString();
-            // refresh message grid
-            await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
-
+            try
+            {
+                messageViewModel.Model.MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty;
+                messageViewModel.Model.TIdentityUserId = CurrentUserId;
+                await messageViewModel.SaveAsync();
+                var key = messageViewModel.Model?.Key;
+                if (key != Guid.Empty)
+                {
+                    // reset message view model
+                    await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+                    var keyEmpty = messageViewModel.Model?.Key?.ToString();
+                    // refresh message grid
+                    await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
+                }
+                else {
+                    NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Error! Message is not added"));
+                }
+            }
+            catch (Exception ex)
+            {
+                NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Message add error{ex.Message}"));
+                
+            }
         }
 
         private string getMessageCSSClass(Guid messageCreatorId, Guid currentUserId)

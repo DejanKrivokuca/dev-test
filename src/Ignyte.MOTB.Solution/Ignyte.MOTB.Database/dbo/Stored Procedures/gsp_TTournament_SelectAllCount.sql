@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TTournament_SelectAllCount
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	11/15/2024 3:52:47 PM
+DATE	:	17/12/2024 10:33:41
 
 INPUTS	: 
 		

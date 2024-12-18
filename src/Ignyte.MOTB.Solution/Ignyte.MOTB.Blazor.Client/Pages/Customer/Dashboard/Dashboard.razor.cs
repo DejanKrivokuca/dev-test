@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Client.Entities;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -7,10 +6,11 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Microsoft.Extensions.Logging;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
-    public partial class Dashboard : ComponentBase
+    public partial class Dashboard : CustomComponentBase
     {
         public List<Group> listGroups = new List<Group>();
         public List<Group> listGroupsMemberCount = new List<Group>();
@@ -92,7 +92,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            listGroups = (await groupToUserListPortal.FetchAsync(EntityConstants.TIdentityUserId)).ToList();
+            var currentUserId = await GetUserId();
+            listGroups = (await groupListPortal.FetchAsync(currentUserId)).ToList();
 
             if (successSave)
             {

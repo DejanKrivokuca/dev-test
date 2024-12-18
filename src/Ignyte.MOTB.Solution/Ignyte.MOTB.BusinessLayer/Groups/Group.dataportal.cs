@@ -23,6 +23,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         private void Fetch(GroupDTO data)
         {
             Key = data.Key;
+            LeaderTIdentityUserId = data.LeaderTIdentityUserId;
             MessageBoardKey = data.MessageBoardKey;
             Name = data.Name;
             IsPublic = data.IsPublic;
