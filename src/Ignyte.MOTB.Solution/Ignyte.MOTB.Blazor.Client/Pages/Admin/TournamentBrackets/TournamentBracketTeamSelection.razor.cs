@@ -139,7 +139,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             }
         }
 
-        async Task SaveResult()
+        async Task SaveInitialBracketPosition()
         {
             bool isEmptyCell = false;
 
@@ -174,6 +174,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                 await SaveTournamentInDb();
                 massage = "Initial position of teams saved";
             }
+        }
+
+        private void GoToPickWinners() {
+            if (Key == Guid.Empty) return;
+            NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/winnerselection/{Key}");
+        }
+
+        private void GoToTournamet()
+        {
+            if (Key == Guid.Empty) return;
+            NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{Key}");
         }
     }
 }

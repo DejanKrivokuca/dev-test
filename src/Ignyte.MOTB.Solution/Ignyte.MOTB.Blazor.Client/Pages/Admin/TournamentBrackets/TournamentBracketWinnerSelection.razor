@@ -7,35 +7,40 @@
 @using Ignyte.TournamentBracket.Blazor.Prefabs
 @using Ignyte.MOTB.BusinessLayer.Teams
 
-<MainContainer>
-    <h1>Edit winners team</h1>
+<PageTitle>Tournament - Edit winner teams</PageTitle>
 
+<MainContainer>
     @if (notFirstRender && gamesListVM.Model != null)
     {
-        <TournamentBracketView
-            Tournament="@tournamentCell" 
-            OnTeamBoxClicked="@OnTeamBoxClicked"
-            ViewMode=@TournamentBracketView.TournamentBracketViewMode.HorizontalLeftToRight
-            ComponentMode=@BracketComponentMode.WinnerSelection
-        />
+        <section>
+            <div class="container">
+                <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
+                <TournamentBracketView Tournament="@tournamentCell"
+                                       OnTeamBoxClicked="@OnTeamBoxClicked"
+                                       ViewMode=@TournamentBracketView.TournamentBracketViewMode.HorizontalLeftToRight
+                                       ComponentMode=@BracketComponentMode.WinnerSelection />
 
-        <button class="create-btn" @onclick=@SaveResult>Save bracket</button>
 
-        <h4>@massage</h4>
+                <div class="group-create-cancel-create-btn mb-5">
+                    <button class="back-btn" @onclick=@GoToTournamet>Back to Tournament</button>
+                    <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
+                    <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
+                </div>
+                <h4>@massage</h4>
+            </div>
+        </section>
     }
     else
     {
         <h2>Loading bracket...</h2>
     }
 
-    <DropdownList 
-        TItem="@string"
-        Items="@dropdownListItems"
-        ItemTemplate="@(item => item)"
-        OnItemSelected="@SelectInDropdown"
-        PositionX="@DropdownListPositionX"
-        PositionY="@DropdownListPositionY"
-        IsOpen="@isDropdownOpen" 
-    />
+    <DropdownList TItem="@string"
+                  Items="@dropdownListItems"
+                  ItemTemplate="@(item => item)"
+                  OnItemSelected="@SelectInDropdown"
+                  PositionX="@DropdownListPositionX"
+                  PositionY="@DropdownListPositionY"
+                  IsOpen="@isDropdownOpen" />
 
 </MainContainer>

@@ -215,6 +215,7 @@ else
                     <div class="group-create-cancel-create-btn mb-5">
                         <BackDeleteSaveGroup>
                             <a class="back-btn" href="/administrator/tournaments">Back to Tournaments</a>
+                            <a class="back-btn" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go to Bracket</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
                             <button class="create-btn" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                         </BackDeleteSaveGroup>

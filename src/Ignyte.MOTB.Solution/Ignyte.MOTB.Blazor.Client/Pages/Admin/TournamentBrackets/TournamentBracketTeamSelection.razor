@@ -6,16 +6,29 @@
 @using Ignyte.TournamentBracket.Blazor.Prefabs
 @using Ignyte.MOTB.BusinessLayer.Teams
 
+<PageTitle>Tournament - Bracket first edit</PageTitle>
+
 <MainContainer>
-    <h1>Tournament bracket first edit </h1>
+
+    @* <h1>Tournament bracket first edit </h1> *@
 
     @if (notFirstRender && gamesListVM.Model != null && teams != null)
     {
-        <TournamentBracketView Tournament="@tournamentCell" OnTeamBoxClicked="@OnTeamBoxClicked" />
+        <section>
+            <div class="container">
+                <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Bracket first edit</FadeInUpTitle>
 
-        <button class="create-btn" @onclick=@SaveResult>Save initial teams position</button>
+                <TournamentBracketView Tournament="@tournamentCell" OnTeamBoxClicked="@OnTeamBoxClicked" />
 
-        <h4>@massage</h4>
+                <div class="group-create-cancel-create-btn mb-5">
+                    <button class="back-btn" @onclick=@GoToTournamet>Back to Tournament</button>
+                    <button class="back-btn" @onclick=@GoToPickWinners>Go to Pick winners</button>
+                    <button class="create-btn" @onclick=@SaveInitialBracketPosition>Save initial teams position</button>
+                </div>
+
+                <h4>@massage</h4>
+            </div>
+        </section>
     }
     else
     {
@@ -24,15 +37,13 @@
 
     @if (teams != null)
     {
-        <DropdownList 
-            TItem="@Team"
-            Items="@teams"
-            ItemTemplate="@(item => item.Name)"
-            OnItemSelected="@SelectTeamInDropdown"
-            PositionX="@DropdownListPositionX"
-            PositionY="@DropdownListPositionY"
-            IsOpen="@isDropdownOpen"
-          />
+        <DropdownList TItem="@Team"
+                      Items="@teams"
+                      ItemTemplate="@(item => item.Name)"
+                      OnItemSelected="@SelectTeamInDropdown"
+                      PositionX="@DropdownListPositionX"
+                      PositionY="@DropdownListPositionY"
+                      IsOpen="@isDropdownOpen" />
     }
 
 </MainContainer>

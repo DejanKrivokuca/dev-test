@@ -28,10 +28,22 @@
             isDropdownOpen = false;
         }
 
-        async Task SaveResult()
+        async Task SaveBracket()
         {
             await SaveTournamentInDb();
             massage = "Winners saved";
+        }
+
+        private void GoToInitialBracketPosition()
+        {
+            if (Key == Guid.Empty) return;
+            NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{Key}");
+        }
+
+        private void GoToTournamet()
+        {
+            if (Key == Guid.Empty) return;
+            NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{Key}");
         }
 
     }

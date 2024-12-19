@@ -69,6 +69,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             await vm.SaveAsync();
         }
 
+        private void GoToTournamentBracket(Guid? key)
+        {
+            if (key == null) return;
+            NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{key}");
+        }
+
         /// <summary>
         /// 
         /// </summary>
