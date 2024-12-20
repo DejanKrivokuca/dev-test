@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
     [Serializable]
     public partial class ReadOnlyGroupToTournamentListTotalCount() : ReadOnlyBase<ReadOnlyGroupToTournamentListTotalCount>

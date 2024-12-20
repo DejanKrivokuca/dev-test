@@ -1,7 +1,7 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.GroupToTournament;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;

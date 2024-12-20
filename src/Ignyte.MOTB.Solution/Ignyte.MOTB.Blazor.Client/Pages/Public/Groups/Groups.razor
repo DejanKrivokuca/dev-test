@@ -1,6 +1,6 @@
 ﻿@page "/groups"
 
-@using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.Game
@@ -10,8 +10,8 @@
 @* @rendermode InteractiveAuto *@
 @rendermode InteractiveServer
 
-@inject IDataPortal<GroupToTournamentLists> groupToTournamentListPortal
-@inject ViewModel<GroupToTournamentLists> vm
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject ViewModel<GroupToTournamentList> vm
 @* @inject ILogger<ListToTournamentGroup> Logger *@
 @inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
 @inject IDataPortal<GroupToUser> groupToUserPortal

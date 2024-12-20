@@ -2,7 +2,7 @@
 @attribute [Authorize(Roles = "Customer")]
 
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Telerik.Blazor.Components
 @using Telerik.Blazor
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -12,13 +12,13 @@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
 
-@inject IDataPortal<Group> groupEditPortal
-@inject IDataPortal<GroupList> groupListPortal
-@inject ViewModel<Group> vm
-@inject ILogger<EditGroup> Logger
+@inject IDataPortal<GroupToTournament> groupToTournamentEditPortal
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject ViewModel<GroupToTournament> groupToTournamentViewModel
+@inject ILogger<GroupTournamentEdit> Logger
 
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+<p style="background-color:red;color:white">@groupToTournamentViewModel.ViewModelErrorText</p>
 
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
@@ -28,7 +28,7 @@
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@if (vm.Model == null || !IsInteractive)
+@if (groupToTournamentViewModel.Model == null || !IsInteractive)
 
 
 
@@ -37,7 +37,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament ...</p></h4>
                 </div>
             </div>
         </div>
@@ -74,7 +74,7 @@ else
                     <div class="col-md-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4>@vm.Model.Name 2024 NCAA Men's Basketball<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
+                                <h4>@groupToTournamentViewModel.Model.Name 2024 NCAA Men's Basketball<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
                             </div>
                             <div class="group-dashboard-home-desktop-top-icon">
                                 <a href="#"><i class="fa-solid fa-rocket"></i></a>

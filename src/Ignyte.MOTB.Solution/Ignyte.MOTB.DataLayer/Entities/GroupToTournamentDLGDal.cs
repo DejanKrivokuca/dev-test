@@ -546,6 +546,45 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return predict;
         }
 
+
+        public List<GroupToTournamentDTO> FetchByGroupId(Guid groupId)
+        {
+
+            // Fetch all required tables synchronously
+            var dbGroupToTournaments = TGroupToTournament.SelectAll();
+            var dbGroups = TGroup.SelectAll();
+            var dbTournaments = TTournament.SelectAll();
+            var dbGameTypes = TGameType.SelectAll();
+
+            // Join GroupToTournament with Group, Tournament, and GameType tables
+            var result = from gtt in dbGroupToTournaments
+                         join g in dbGroups on gtt.TGroupKey equals g.Key
+                         join t in dbTournaments on gtt.TTournamentKey equals t.Key
+                         join gt in dbGameTypes on gtt.TGameTypeKey equals gt.Key
+                         where g.Key == groupId
+                         select new GroupToTournamentDTO()
+                         {
+                             Key = gtt.Key,
+                             TGroupKey = gtt.TGroupKey,
+                             TTournamentKey = gtt.TTournamentKey,
+                             TGameTypeKey = gtt.TGameTypeKey,
+                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
+                             IncludesPrizePool = (bool)gtt.IncludesPrizePool,
+                             EntryPaymentMethod = gtt.EntryPaymentMethod,
+                             EntryPrice = gtt.EntryPrice,
+                             TStamp = (DateTime)gtt.TStamp,
+                             DateCreated = (DateTime)gtt.DateCreated,
+                             CreatedBy = gtt.CreatedBy,
+                             LastUpdatedBy = gtt.LastUpdatedBy,
+                             Source = gtt.Source,
+                             Name = g.Name,
+                             TournamentName = t.Name,
+                             GameTypeName = gt.Name
+                         };
+
+            return result.ToList();
+        }
+
         /// <summary>
         /// Create list of elements filtered by predict if exist otherwise list of all elements
         /// </summary>

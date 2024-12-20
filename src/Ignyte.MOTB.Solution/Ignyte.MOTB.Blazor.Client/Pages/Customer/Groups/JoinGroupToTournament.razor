@@ -5,7 +5,7 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Game
-@using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -16,7 +16,7 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject IDataPortal<GroupJoinToTournament> groupJoinToTournamentPortal
-@inject IDataPortal<GroupToTournamentLists> groupToTournamentListPortal
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject ViewModel<GroupJoinToTournament> vm
 @inject ILogger<EditGroup> Logger
 

@@ -1,0 +1,76 @@
+﻿using Csla;
+using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
+using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
+
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
+{
+    public partial class GroupToTournament
+    {
+        protected override void AddBusinessRules()
+        {
+            base.AddBusinessRules();
+            BusinessRules.AddRule(new ValidObjectKeyRule(TTournamentKeyProperty));
+            BusinessRules.AddRule(new ValidObjectKeyRule(TGameTypeKeyProperty));
+        }
+
+        [Create]
+        private void Create()
+        {
+            Key = Guid.Empty;
+            base.Child_Create();
+        }
+
+        [FetchChild]
+        private void Fetch(GroupToTournamentDTO data)
+        {
+            Key = data.Key;
+            TGroupKey = data.TGroupKey;
+            TTournamentKey = data.TTournamentKey;
+            TGameTypeKey = data.TGameTypeKey;
+            MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+            IncludesPrizePool = data.IncludesPrizePool;
+            EntryPaymentMethod = data.EntryPaymentMethod;
+            EntryPrice = data.EntryPrice;
+            TStamp = data.TStamp;
+            DateCreated = data.DateCreated;
+            LastUpdatedBy = data.LastUpdatedBy;
+            Source = data.Source;
+            Name = data.Name;
+            TournamentName = data.TournamentName;
+            GameTypeName = data.GameTypeName;
+            Players = data.Players;
+        }
+
+        [Fetch]
+        private void Fetch(Guid key, [Inject] IGroupToTournamentDal dal)
+        {
+            var data = dal.Fetch(key);
+            using (BypassPropertyChecks)
+                Csla.Data.DataMapper.Map(data, this, GroupToTournamentDTO.PropertyIgnoreList);
+            BusinessRules.CheckRules();
+        }
+
+        [Insert]
+        private async Task InsertPublicGroupToTournament([Inject] IGroupToTournamentDal dal)
+        {
+            using (BypassPropertyChecks)
+            {
+                    var data = new GroupToTournamentDTO()
+                    {
+                        TTournamentKey = TTournamentKey,
+                        TGameTypeKey = TGameTypeKey,
+                        Name = Name,
+                        IsPublic = IsPublic,
+                        ShortName = ShortName ?? string.Empty,
+                        CreatedBy = CreatedBy,
+                        GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext)
+                    };
+
+                    var result = await dal.InsertAsync(data);
+                    Key = result.Key;
+            }
+        }
+    }
+}

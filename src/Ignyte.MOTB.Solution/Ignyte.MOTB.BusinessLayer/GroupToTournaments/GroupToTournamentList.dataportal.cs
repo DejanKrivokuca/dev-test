@@ -12,10 +12,10 @@ using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 
-namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
     [Serializable]
-    public class GroupToTournamentLists() : BusinessListBase<GroupToTournamentLists, GroupToTournament>
+    public class GroupToTournamentList() : BusinessListBase<GroupToTournamentList, GroupToTournament>
     {
 
         // Example of an additional property
@@ -33,6 +33,17 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
             using (LoadListMode)
             {
                 List<GroupToTournamentDTO> list = name == null ? dal.Fetch() : dal.Fetch(name);
+                foreach (var item in list)
+                    Add(portal.FetchChild(item));
+            }
+        }
+
+        [Fetch]
+        private void Fetch(Guid groupId, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
+        {
+            using (LoadListMode)
+            {
+                List<GroupToTournamentDTO> list = dal.FetchByGroupId(groupId);
                 foreach (var item in list)
                     Add(portal.FetchChild(item));
             }

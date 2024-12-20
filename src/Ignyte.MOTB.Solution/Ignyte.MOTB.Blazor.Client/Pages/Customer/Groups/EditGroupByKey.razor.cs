@@ -9,6 +9,7 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -17,6 +18,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<Group> listGroupsAll = new List<Group>();
         public List<Group> listGroupsForCurrentUser = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
         public string WarningMessage { get; set; } = "";
         private string? originalShortName;
         public int numberOfMembers = 0;
@@ -81,19 +83,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-            listTournaments = (await groupToTournamentListPortal.FetchAsync(Key)).ToList();
+            listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
+
             var currentUserId = await GetUserId();
             listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
             ShowNotifications();
 
             var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-            
 
-            if (targetGroup != null) {
+
+            if (targetGroup != null)
+            {
                 numberOfMembers = targetGroup.NumberOfMembers;
                 CurrentGroup = targetGroup;
             }
-                
+
 
             await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
             originalShortName = vm.Model.ShortName;
@@ -222,6 +226,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 default:
                     break;
             }
+        }
+
+        public async void ActiveTournamentsRowClicked(Guid? tournamentKey)
+        {
+            // Validate
+            listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
+            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey);
+            if (groupTournaments.Count() != 1)
+            {
+                throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+            }
+            var groupTournamentKey = groupTournaments.First().Key;
+
+            // Navigate
+            NavigationManagerInstance.NavigateTo($"/customer/grouptournamentedit/{groupTournamentKey}");
         }
     }
 }

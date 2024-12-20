@@ -1,6 +1,6 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.GroupToTournament;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
@@ -69,7 +69,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
-            vm.Saved += () => NavigationManagerInstance.NavigateTo($"/customer/grouptournamentedit/{Key}?success=true");
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             listGroups = (await groupListPortal.FetchAsync()).ToList();
             listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
@@ -116,10 +115,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             try
             {
                 WarningMessage = string.Empty;
-
                 await vm.SaveAsync();
-
+                var groupToTournamentKey = vm.Model.Key;
                 Logger.LogInformation("GroupToTournament saved successfully.");
+
+                NavigationManagerInstance.NavigateTo($"/customer/grouptournamentedit/{groupToTournamentKey}?success=true");
             }
             catch (Exception ex)
             {

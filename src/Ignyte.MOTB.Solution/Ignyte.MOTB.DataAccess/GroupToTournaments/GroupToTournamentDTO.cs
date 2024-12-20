@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess.SharedModels;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.Serialization;
 
 namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 {
@@ -37,5 +38,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public string ShortName { get; set; } = "";
         public string TournamentName { get; set; } = "";
         public Guid GroupLeaderId { get; set; }
-    }
+
+        public static string[] PropertyIgnoreList = new[] { "GroupLeaderId" };
+}
 }

@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 
-namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
     public partial class ReadOnlyGroupToTournamentListTotalCount
     {

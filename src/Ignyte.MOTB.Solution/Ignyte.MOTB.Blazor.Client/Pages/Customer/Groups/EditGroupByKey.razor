@@ -2,7 +2,7 @@
 @attribute [Authorize(Roles = "Customer")]
 
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournament
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Telerik.Blazor.Components
 @using Telerik.Blazor
@@ -16,7 +16,8 @@
 
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupList> groupListPortal
-@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListForGroupPortal
+@inject IDataPortal<TournamentListForGroup> tournamentListForGroupPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
 @inject ViewModel<Group> vm
 @inject ILogger<EditGroup> Logger
@@ -134,7 +135,7 @@ else
                                 <tbody>
                                 @foreach (var tournament in listTournaments)
                                 {
-                                    <tr class="clickable-row" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
+                                                            <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
                                         <td>@tournament.Name</td>
                                         <td>@tournament.GameType</td>
                                         <td>@tournament.MaxEntriesPerPlayer/Player</td>

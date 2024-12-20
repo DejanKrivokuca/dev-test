@@ -29,13 +29,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery]
         public string? success { get; set; }
 
-        private async Task DeleteGroup(Guid? key)
-        {
-            if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
-        }
-
         /// <summary>
         /// 
         /// </summary>
@@ -68,15 +61,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            groupToTournamentViewModel.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
+            groupToTournamentViewModel.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (success == "true")
             {
                 NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully added Group to Tournament"));
             }
 
-            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+            await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
         }
 
         public void AddNotification(string state)

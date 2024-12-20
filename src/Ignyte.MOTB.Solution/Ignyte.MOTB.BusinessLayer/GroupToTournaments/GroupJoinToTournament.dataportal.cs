@@ -3,7 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 
-namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
+namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
     public partial class GroupJoinToTournament
     {
@@ -43,7 +43,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournament
         {
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
-                Csla.Data.DataMapper.Map(data, this);
+                Csla.Data.DataMapper.Map(data, this, GroupToTournamentDTO.PropertyIgnoreList);
             BusinessRules.CheckRules();
         }
 

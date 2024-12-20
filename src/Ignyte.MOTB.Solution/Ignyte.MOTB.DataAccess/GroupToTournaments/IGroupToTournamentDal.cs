@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataAccess.Tournaments;
 
 namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 {
@@ -8,6 +9,8 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
     {
         List<GroupToTournamentDTO> Fetch();
         Task<List<GroupToTournamentDTO>> FetchAsync(string nameFilter);
+        List<GroupToTournamentDTO> FetchByGroupId(Guid groupId);
+
         Task<GroupToTournamentDTO> InsertAsync(GroupToTournamentDTO groupToTournament);
         Task<GroupToTournamentDTO> InsertGroupToTournamentAsync(GroupToTournamentDTO groupToTournament);
         List<GroupToTournamentDTO> Fetch(string nameFilter);
