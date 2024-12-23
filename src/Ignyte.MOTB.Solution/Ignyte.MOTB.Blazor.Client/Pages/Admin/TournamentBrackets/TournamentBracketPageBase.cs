@@ -75,6 +75,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             await gamesListVM.RefreshAsync(() => gamesListPortal.FetchAsync(tournamentVM.Model.MasterTBracketKey));
 
             await FillTournamentFormDb();
+
+            await CheckAndFillTeamPreviousGameKeysInDB();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -162,13 +164,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                             }
                         }
 
+                        // Filling games data
+                        FillGameData(roundCell.GetGame(gc).GameData);
+
                         // Up gameIndex
                         g++;
 
                     }
                     else
                     {
-                        roundCell.SetChildCell(gc, new EmptyHierarchyCell());
+                        roundCell.SetChildCell(gc, new NullableHierarchyCell());
                     }
                 }
             }
@@ -202,6 +207,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                         roundCell.GetGame(gameCellIndex).SetChildCell(teamCellIndex, DbTeamToTeamCell(teamVM.Model));
                     }
                 }
+            }
+
+            void FillGameData(GameData data)
+            {
+                // Key
+                data.DatabaseId = (Guid)gameVM.Model.Key!;
+
+                // Setting score
+                data.Score[0] = (int)gameVM.Model.Team1Score!;
+                data.Score[1] = (int)gameVM.Model.Team2Score!;
             }
         }
 
@@ -308,6 +323,44 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             }
         }
 
+        protected async Task CheckAndFillTeamPreviousGameKeysInDB()
+        {
+            for (int r = 1; r < tournamentCell!.ChildCells.Count; r++)
+            {
+                for (int g = 0; g < tournamentCell.GetRound(r).ChildCells.Count; g++)
+                {
+                    // Setting current game model
+                    Guid currentKey = tournamentCell.GetRound(r).GetGame(g).GameData.DatabaseId;
+                    await gameVM.RefreshAsync(() => gamePortal.FetchAsync(currentKey));
+                    
+                    if (gameVM.Model != null && tournamentCell.GetRound(r).ChildCells[g] is not NullableHierarchyCell)
+                    {
+                        Address previousAddress;
+
+                        // Setting previous key 1
+                        previousAddress = GetGameCellAddressForWinnerInPreviousRound(new Address() { r, g, 0 });
+                        
+                        if(tournamentCell.GetRound(previousAddress[0]).ChildCells[previousAddress[1]] is not NullableHierarchyCell)
+                        {
+                            gameVM.Model.Team1PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).GameData.DatabaseId;
+                        }
+
+
+                        // Setting previous key 2
+                        previousAddress = GetGameCellAddressForWinnerInPreviousRound(new Address() { r, g, 1 });
+
+                        if (tournamentCell.GetRound(previousAddress[0]).ChildCells[previousAddress[1]] is not NullableHierarchyCell)
+                        {
+                            gameVM.Model.Team2PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).GameData.DatabaseId;
+                        }
+
+                        // Save
+                        await gameVM.SaveAsync();
+                    }
+                }
+            }
+        }
+
         protected async Task<Pattern> SetPatternAndTournamentCellCount(int bracketSize)
         {
             pattern = new Pattern();
@@ -355,7 +408,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 
         public Address GetGameCellAddressForWinnerInPreviousRound(Address teamAddress)
         {
-            if (teamAddress[1] % 2 == 0)
+            if (teamAddress[2] % 2 == 0)
             {
                 return new Address { teamAddress[0] - 1, teamAddress[1] * 2 };
             }

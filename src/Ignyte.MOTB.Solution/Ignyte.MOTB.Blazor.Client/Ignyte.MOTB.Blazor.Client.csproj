@@ -33,9 +33,9 @@
 
   <ItemGroup>
     <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.7" />
-    <PackageReference Include="Ignyte.AddressDataTree" Version="4.4.1" />
-    <PackageReference Include="Ignyte.TournamentBracket" Version="4.4.1" />
-    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="4.4.1" />
+    <PackageReference Include="Ignyte.AddressDataTree" Version="5.1.2" />
+    <PackageReference Include="Ignyte.TournamentBracket" Version="5.1.2" />
+    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="5.1.2" />
     <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="8.0.10" />
     <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />

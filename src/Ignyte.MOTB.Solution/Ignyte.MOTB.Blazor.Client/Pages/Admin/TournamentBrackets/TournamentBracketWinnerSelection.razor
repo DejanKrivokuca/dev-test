@@ -35,12 +35,16 @@
         <h2>Loading bracket...</h2>
     }
 
-    <DropdownList TItem="@string"
-                  Items="@dropdownListItems"
-                  ItemTemplate="@(item => item)"
-                  OnItemSelected="@SelectInDropdown"
-                  PositionX="@DropdownListPositionX"
-                  PositionY="@DropdownListPositionY"
-                  IsOpen="@isDropdownOpen" />
+    <DropdownList 
+        TItem="@string"
+        Items="@dropdownListItems"
+        ItemTemplate="@(item => item)"
+        OnItemSelected="@SelectInDropdown"
+        PositionX="@DropdownListPositionX"
+        PositionY="@DropdownListPositionY"
+        IsOpen="@isDropdownOpen"
+    >
+        <TeamScoreSelector Value=@GetScoreValueByTeamBoxAddress() OnValueSave=@SetScoreValueByTeamBoxAddress />
+    </DropdownList>
 
 </MainContainer>

@@ -64,8 +64,8 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         public static readonly PropertyInfo<int?> Team2ScoreProperty = RegisterProperty<int?>(c => c.Team2Score);
         public int? Team2Score
         {
-            get => GetProperty(Team1ScoreProperty);
-            set => SetProperty(Team1ScoreProperty, value);
+            get => GetProperty(Team2ScoreProperty);
+            set => SetProperty(Team2ScoreProperty, value);
         }        
         
         public static readonly PropertyInfo<DateTime> DateTimeStartProperty = RegisterProperty<DateTime>(c => c.DateTimeStart);

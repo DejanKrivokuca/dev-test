@@ -34,6 +34,17 @@
             massage = "Winners saved";
         }
 
+        int GetScoreValueByTeamBoxAddress()
+        {
+            return tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]];
+        }
+
+        void SetScoreValueByTeamBoxAddress(int value)
+        {
+            tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]] = value;
+            isDropdownOpen = false;
+        }
+
         private void GoToInitialBracketPosition()
         {
             if (Key == Guid.Empty) return;

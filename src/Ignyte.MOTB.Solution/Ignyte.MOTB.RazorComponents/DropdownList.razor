@@ -6,7 +6,12 @@
     <div class="dropdown-list" style="top:@GetPositionAsStringY(); left: @GetPositionAsStringX();">
         @foreach (var item in Items)
         {
-            <div @onclick="(() => SelectItem(item))">@ItemTemplate(item)</div>
+            <div class="dropdown-list-item" @onclick="(() => SelectItem(item))">@ItemTemplate(item)</div>
+        }
+        
+        @if(ChildContent != null)
+        {
+            @ChildContent
         }
     </div>
 }
@@ -25,12 +30,16 @@
         
     }
 
+    .dropdown-list-item
+    {
+        cursor: pointer;
+    }
+
         .dropdown-list div {
             display: block;
             padding: 10px;
             color: black;
             text-decoration: none;
-            cursor: pointer;
         }
 
             .dropdown-list div:hover {

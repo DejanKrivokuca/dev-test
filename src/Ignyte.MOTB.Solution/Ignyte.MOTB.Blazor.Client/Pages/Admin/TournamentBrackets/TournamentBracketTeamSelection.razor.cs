@@ -97,7 +97,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                 }
                 else
                 {
-                    tournamentCell.GetRound(roundIndex).SetChildCell(g, new EmptyHierarchyCell());
+                    tournamentCell.GetRound(roundIndex).SetChildCell(g, new NullableHierarchyCell());
                 }
 
             }

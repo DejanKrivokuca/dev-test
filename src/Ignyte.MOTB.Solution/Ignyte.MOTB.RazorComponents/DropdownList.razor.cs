@@ -25,6 +25,9 @@ namespace Ignyte.MOTB.RazorComponents
         [Parameter]
         public int PositionY { get; set; } = 0;
 
+        [Parameter]
+        public RenderFragment? ChildContent { get; set; } = null;
+
         private async Task SelectItem(TItem item)
         {
             if (OnItemSelected.HasDelegate)
