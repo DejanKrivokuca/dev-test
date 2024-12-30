@@ -16,6 +16,8 @@ using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using Ignyte.MOTB.DataAccess.GroupToUsers;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -47,6 +49,9 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
             services.AddTransient<IGameDal, GameDLGDal>();
             services.AddTransient<IGroupToUserDal, GroupToUserDLGDal>();
+            services.AddTransient<ITraditionalEntryDal, TraditionalEntryDLGDal>();
+            services.AddScoped<IOfficialTournamentToGameTypeDal, OfficialTournamentToGameTypeDLGDal>();
+
         }
     }
 }

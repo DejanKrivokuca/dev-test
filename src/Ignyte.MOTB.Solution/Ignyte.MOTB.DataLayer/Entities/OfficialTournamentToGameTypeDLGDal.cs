@@ -10,6 +10,7 @@ using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -492,7 +493,39 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return $"";
         }
 
-      
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public OfficialTournamentToGameTypeDTO Fetch(Guid gameTypeKey, Guid tournamentKey)
+        {
+            var dbOfficialTournamentToGameType = from t in TOfficialTournamentToGameType.SelectAll()
+                                                 where t.TGameTypeKey == gameTypeKey && t.TTournamentKey == tournamentKey
+                                                 select new OfficialTournamentToGameTypeDTO
+                                                 {
+                                                     Key = t.Key,
+                                                     TTournamentKey = t.TTournamentKey,
+                                                     TGameTypeKey = t.TGameTypeKey,
+                                                     TMessageBoard = t.TMessageBoard,
+                                                     Prizepool = t.Prizepool,
+                                                     FantasySalaryCup = t.FantasySalaryCup,
+                                                     IsPlayableOfficially = t.IsPlayableOfficially,
+                                                     IsPlayableByGroup = t.IsPlayableByGroup
+                                                 };
+
+            var result = dbOfficialTournamentToGameType.FirstOrDefault();
+
+            if (result == null)
+            {
+                throw new DataNotFoundException($"No data found for TournamentKey: {tournamentKey} and GameTypeKey: {gameTypeKey}");
+            }
+
+            return result;
+        }
+
+
     }
 }
 

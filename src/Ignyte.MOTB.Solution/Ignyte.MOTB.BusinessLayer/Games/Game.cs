@@ -88,5 +88,20 @@ namespace Ignyte.MOTB.BusinessLayer.Games
             get => GetProperty(GameNumberProperty);
             set => SetProperty(GameNumberProperty, value);
         }
+
+        public static readonly PropertyInfo<string?> Team1NameProperty = RegisterProperty<string?>(c => c.Team1Name);
+        public string? Team1Name
+        {
+            get => GetProperty(Team1NameProperty);
+            set => SetProperty(Team1NameProperty, value);
+        }
+
+        public static readonly PropertyInfo<string?> Team2NameProperty = RegisterProperty<string?>(c => c.Team2Name);
+        public string? Team2Name
+        {
+            get => GetProperty(Team2NameProperty);
+            set => SetProperty(Team2NameProperty, value);
+        }
+
     }
 }

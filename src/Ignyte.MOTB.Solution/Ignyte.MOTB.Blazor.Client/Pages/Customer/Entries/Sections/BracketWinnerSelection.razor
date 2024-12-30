@@ -1,0 +1,40 @@
+﻿@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
+@using Ignyte.TournamentBracket.Blazor
+@using Ignyte.TournamentBracket.Blazor.Prefabs
+@using Ignyte.MOTB.BusinessLayer.Teams
+@inherits BracketWinnerPageWithDropdownListBase
+
+@* <h3>BracketWinnerSelection</h3> *@
+
+@if (notFirstRender && Games.Count() > 0)
+{
+    <section>
+        <div class="container">
+            @* <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle> *@
+            <TournamentBracketView Tournament="@tournamentCell"
+                                   OnTeamBoxClicked="@OnTeamBoxClicked"
+                                   ViewMode=@TournamentBracketView.TournamentBracketViewMode.HorizontalLeftToRight
+                                   ComponentMode=@BracketComponentMode.WinnerSelection />
+
+            <h4>@massage</h4>
+
+            @* <div class="group-create-cancel-create-btn mb-5">
+        <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
+        </div> *@
+        </div>
+    </section>
+}
+else
+{
+    <h2>Loading bracket...</h2>
+}
+
+<DropdownList TItem="@string"
+              Items="@dropdownListItems"
+              ItemTemplate="@(item => item)"
+              OnItemSelected="@SelectInDropdown"
+              PositionX="@DropdownListPositionX"
+              PositionY="@DropdownListPositionY"
+              IsOpen="@isDropdownOpen">
+    <TeamScoreSelector Value=@GetScoreValueByTeamBoxAddress() OnValueSave=@SetScoreValueByTeamBoxAddress />
+</DropdownList>

@@ -23,6 +23,8 @@ namespace Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes
         Task<OfficialTournamentToGameTypeDTO> InsertAsync(OfficialTournamentToGameTypeDTO officialTournamentToGameType);
         Task<OfficialTournamentToGameTypeDTO> UpdateAsync(OfficialTournamentToGameTypeDTO officialTournamentToGameType);
         Task<bool> DeleteAsync(Guid key);
+
+        OfficialTournamentToGameTypeDTO Fetch(Guid gameTypeKey, Guid tournamentKey);
     }
 }
 

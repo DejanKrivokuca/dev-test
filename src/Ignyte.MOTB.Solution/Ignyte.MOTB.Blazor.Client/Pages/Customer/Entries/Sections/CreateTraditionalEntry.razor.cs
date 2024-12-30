@@ -1,6 +1,291 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
+﻿using Csla.Blazor;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
+using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.BusinessLayer.Games;
+using Ignyte.MOTB.BusinessLayer.TraditionalEntry;
+
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
-    public partial class CreateTraditionalEntry
+    public partial class CreateTraditionalEntry : CustomComponentBase
     {
+        [Inject]
+        protected Csla.Blazor.ViewModel<Game> gameViewModel { get; set; } = default!;
+        [Inject]
+        protected Csla.IDataPortal<Game> gamePortal { get; set; } = default!;
+
+        [Parameter]
+        public Guid? Key { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public Guid? groupToTournamentId { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
+        public Guid? officialTournamentToGameTypeKey { get; set; }
+
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
+        public bool IsInteractive { get; set; }
+        private string _renderMode = "unknown";
+        private Tournament? tournament = null;
+        private List<Game> tournamentGames = new List<Game>();
+        BracketWinnerSelection? bracketWinnerSelection;
+
+
+        #region Component Events
+
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
+            traditionalEntryViewModel.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            traditionalEntryViewModel.Saved += async () => await TraditionalEntryViewModel_Saved();
+
+            if (Key is null)
+            {
+                // Create new traditional entry
+                _currentOperation = PageOperation.Add;
+                await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.CreateAsync());
+                if (groupToTournamentId != null)
+                {
+                    await DataLoadForAddOperation(groupToTournamentId);
+                }
+            }
+            else
+            {
+                // Update exisitng traditional entry
+                _currentOperation = PageOperation.Edit;
+                await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(Key));
+                await DataLoadForEditOperation(traditionalEntryViewModel.Model);
+            }
+
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved message"));
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        StateHasChanged();
+                    }
+                }
+            }
+
+            return Task.CompletedTask;
+        }
+
+        #endregion
+
+        #region Actions
+        public async Task SaveEntry()
+        {
+            Guid? traditionalEntryKey = Guid.Empty;
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        traditionalEntryViewModel.Model.TOfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey;
+                        traditionalEntryViewModel.Model.TGroupToTournamentKey = groupToTournamentId;
+                        Guid userId = await GetUserId();
+                        traditionalEntryViewModel.Model.TIdentityUserId = userId;
+                        traditionalEntryViewModel.Model.CreatedBy = await GetUserName();
+                        var newGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+                        traditionalEntryViewModel.Model.GameList.AddRange(newGames);
+                        await traditionalEntryViewModel.SaveAsync();
+                        traditionalEntryKey = traditionalEntryViewModel.Model.Key;
+                        break;
+                    case PageOperation.Edit:
+                        traditionalEntryViewModel.Model.LastUpdatedBy = await GetUserName();
+                        var oldGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+                        traditionalEntryViewModel.Model.GameList.Clear();
+                        traditionalEntryViewModel.Model.GameList.AddRange(oldGames);
+                        await traditionalEntryViewModel.SaveAsync();
+                        traditionalEntryKey = traditionalEntryViewModel.Model.Key;
+                        break;
+                    default:
+                        break;
+                }
+
+                if (traditionalEntryViewModel.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Traditional entry save failed: {traditionalEntryViewModel.Exception.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                NotificationReference?.ShowError($"Traditional entry save failed: {ex.Message}");
+            }
+        }
+
+        private async Task TraditionalEntryViewModel_Saved()
+        {
+            switch (_currentOperation)
+            {
+                case PageOperation.Add:
+                    NavigationManagerInstance
+                   .NavigateTo(
+                       NavigationManagerInstance
+                           .GetUriWithQueryParameters($"/customer/traditionalEntry/{traditionalEntryViewModel.Model.Key}",
+                               new Dictionary<string, object?>
+                               {
+                                   ["successSave"] = true
+                               }));
+                    break;
+                case PageOperation.Edit:
+                    await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
+                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "Traditional entry is saved."));
+                    StateHasChanged();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        public async Task DeleteEntry(Guid? key)
+        {
+            if (key == null) return;
+            traditionalEntryViewModel.Model.Delete();
+            await traditionalEntryViewModel.SaveAsync();
+        }
+        #endregion
+
+        #region Bracket setup
+        private Guid GetBracketKey()
+        {
+            Guid bracketKey = Guid.Empty;
+            switch (_currentOperation)
+            {
+                case PageOperation.Add:
+                    bracketKey = Guid.Empty;
+                    break;
+                case PageOperation.Edit:
+                    bracketKey = traditionalEntryViewModel.Model.TBracketKey;
+                    break;
+                default:
+                    break;
+            }
+
+            return bracketKey;
+        }
+
+        private int GetBracketSize()
+        {
+            return tournament?.BracketSize ?? 0;
+        }
+
+        private List<Game> GetBracketInitialGames()
+        {
+            return tournamentGames;
+        }
+        #endregion
+
+        private async Task DataLoadForAddOperation(Guid? groupToTournamentKey)
+        {
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
+            var gameTypeKey = groupToTournament.TGameTypeKey;
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+
+            var officalTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
+            officialTournamentToGameTypeKey = officalTournamentToGameType.Key;
+
+            var games = (await gameListPortal.FetchAsync(tournament.MasterTBracketKey)).ToList();
+            BrockeConnectionWithOldBracketAndGames(games);
+            if (games != null)
+            {
+                tournamentGames.AddRange(games);
+            }
+        }
+
+        private async Task DataLoadForEditOperation(TraditionalEntry traditionalEntry)
+        {
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(traditionalEntry.TGroupToTournamentKey);
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+
+            var games = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();
+            if (games != null)
+            {
+                tournamentGames.AddRange(games);
+            }
+        }
+
+        private void BrockeConnectionWithOldBracketAndGames(List<Game> games)
+        {
+            // Broke conneciton between master bracket and the games. 
+            // Change game keys
+            Dictionary<Guid, Guid> gameNewIds = new Dictionary<Guid, Guid>();
+            foreach (var game in games)
+            {
+                game.TBracketKey = Guid.Empty;
+                var currentGameKey = game.Key ?? Guid.Empty;
+                var currentGameTeam1PreviousTGameKey = game.Team1PreviousTGameKey ?? Guid.Empty;
+                var currentGameTeam2PreviousTGameKey = game.Team2PreviousTGameKey ?? Guid.Empty;
+
+                // Generate new game keys
+                if (!gameNewIds.ContainsKey(currentGameKey) && (currentGameKey != Guid.Empty))
+                {
+                    gameNewIds.Add(currentGameKey, Guid.NewGuid());
+                }
+
+                if (!gameNewIds.ContainsKey(currentGameTeam1PreviousTGameKey) && (currentGameTeam1PreviousTGameKey != Guid.Empty))
+                {
+                    gameNewIds.Add(currentGameTeam1PreviousTGameKey, Guid.NewGuid());
+                }
+
+                if (!gameNewIds.ContainsKey(currentGameTeam2PreviousTGameKey) && (currentGameTeam2PreviousTGameKey != Guid.Empty))
+                {
+                    gameNewIds.Add(currentGameTeam2PreviousTGameKey, Guid.NewGuid());
+                }
+
+                // Set new game keys
+                if (currentGameKey != Guid.Empty)
+                {
+                    game.Key = gameNewIds[currentGameKey];
+                }
+                if (currentGameTeam1PreviousTGameKey != Guid.Empty)
+                {
+                    game.Team1PreviousTGameKey = gameNewIds[currentGameTeam1PreviousTGameKey];
+                }
+                if (currentGameTeam2PreviousTGameKey != Guid.Empty)
+                {
+                    game.Team2PreviousTGameKey = gameNewIds[currentGameTeam2PreviousTGameKey];
+                }
+            }
+        }
+
+
     }
 }

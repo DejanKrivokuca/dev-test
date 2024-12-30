@@ -1,0 +1,61 @@
+﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets;
+using Ignyte.MOTB.BusinessLayer.Games;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
+{
+    public partial class BracketWinnerSelection : BracketWinnerPageWithDropdownListBase
+    {
+        string massage { get; set; } = "";
+
+        string[] dropdownListItems =
+        [
+            "Push team to next round as winner",
+            "Remove win of team after this round"
+        ];
+
+        void SelectInDropdown(string value)
+        {
+            if (value == dropdownListItems[0])
+            {
+                tournamentCell!.SetWinnerOnBracketLine(selectedAddress!);
+            }
+            else if (value == dropdownListItems[1])
+            {
+                tournamentCell!.ClearWinnerBracketLine(selectedAddress!);
+            }
+            else
+            {
+                throw new NotImplementedException();
+            }
+
+            isDropdownOpen = false;
+        }
+
+        public List<Game>  GetBracketGames()
+        {
+            var games = GetAllGames();
+            return games;
+        }
+
+        int GetScoreValueByTeamBoxAddress()
+        {
+            return tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]];
+        }
+
+        void SetScoreValueByTeamBoxAddress(int value)
+        {
+            tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]] = value;
+            isDropdownOpen = false;
+        }
+
+        protected override void OnAfterRender(bool firstRender)
+        {
+            base.OnAfterRender(firstRender);
+        }
+
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            return base.OnAfterRenderAsync(firstRender);
+        }
+    }
+}

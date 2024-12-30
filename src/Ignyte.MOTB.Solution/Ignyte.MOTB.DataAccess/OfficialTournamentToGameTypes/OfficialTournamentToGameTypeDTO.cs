@@ -1,9 +1,10 @@
+using Ignyte.MOTB.DataAccess.SharedModels;
 using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes
 {
     [Serializable]
-    public class OfficialTournamentToGameTypeDTO
+    public class OfficialTournamentToGameTypeDTO: BaseDTO
     {
         public Guid? Key { get; set; }
         [Required] public Guid TTournamentKey { get; set; }

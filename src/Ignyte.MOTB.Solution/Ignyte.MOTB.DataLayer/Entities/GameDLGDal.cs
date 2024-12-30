@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Games;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -8,6 +9,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<GameDTO> FetchAsync(Guid key)
         {
             TGame tGame = await TGame.SelectOneAsync(new TGamePrimaryKey(key));
+            TTeam tTeam1 = await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team1TTeamKey));
+            TTeam tTeam2 = await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey));
 
             if (tGame != null)
             {
@@ -25,6 +28,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     DateTimeStart = tGame.DateTimeStart,
                     RoundNumber = tGame.RoundNumber,
                     GameNumber = tGame.GameNumber,
+                    Team1Name = tTeam1.Name,
+                    Team2Name = tTeam2.Name
                 };
 
                 return gameDTO;
@@ -33,31 +38,52 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 throw new DataNotFoundException($"Game with key \"{key}\" not found");
             }
-            
+
         }
 
         public async Task<List<GameDTO>> FetchListAsync(Guid bracketKey)
         {
+            var gameDTOs = new List<GameDTO>();
             TGames tGames = await TGame.SelectByFieldAsync("TBracketKey", bracketKey);
-            
-            var gameDTOs = from tGame in tGames
-                select new GameDTO()
-                {
-                    Key = tGame.Key,
-                    TBracketKey = tGame.TBracketKey,
-                    Team1TTeamKey = tGame.Team1TTeamKey,
-                    Team1PreviousTGameKey = tGame.Team1PreviousTGameKey,
-                    Team2TTeamKey = tGame.Team2TTeamKey,
-                    Team2PreviousTGameKey = tGame.Team2PreviousTGameKey,
-                    WinnerTTeamKey = tGame.WinnerTTeamKey,
-                    Team1Score = tGame.Team1Score,
-                    Team2Score = tGame.Team2Score,
-                    DateTimeStart = tGame.DateTimeStart,
-                    RoundNumber = tGame.RoundNumber,
-                    GameNumber = tGame.GameNumber,
-                };  
 
-            return gameDTOs.ToList();
+            foreach (TGame tGame in tGames)
+            {
+                TTeam? tTeam1 = tGame.Team1TTeamKey != null ?
+                                await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team1TTeamKey))
+                                : null;
+                TTeam? tTeam2 = tGame.Team2TTeamKey != null ? 
+                                await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey)) 
+                                : null;
+
+                if (tGame != null)
+                {
+                    GameDTO gameDTO = new GameDTO()
+                    {
+                        Key = tGame.Key,
+                        TBracketKey = tGame.TBracketKey,
+                        Team1TTeamKey = tGame.Team1TTeamKey,
+                        Team1PreviousTGameKey = tGame.Team1PreviousTGameKey,
+                        Team2TTeamKey = tGame.Team2TTeamKey,
+                        Team2PreviousTGameKey = tGame.Team2PreviousTGameKey,
+                        WinnerTTeamKey = tGame.WinnerTTeamKey,
+                        Team1Score = tGame.Team1Score,
+                        Team2Score = tGame.Team2Score,
+                        DateTimeStart = tGame.DateTimeStart,
+                        RoundNumber = tGame.RoundNumber,
+                        GameNumber = tGame.GameNumber,
+                        Team1Name = tTeam1?.Name,
+                        Team2Name = tTeam2?.Name
+                    };
+
+                    gameDTOs.Add(gameDTO);
+                }
+                else
+                {
+                    throw new DataNotFoundException($"Game with key \"{tGame.Key}\" not found");
+                }
+            }
+
+            return gameDTOs;
         }
 
         public async Task<GameDTO> UpdateAsync(GameDTO gameDTO)
@@ -66,7 +92,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TGame tGame = await TGame.SelectOneAsync(new TGamePrimaryKey(gameDTO.Key));
 
-                if(tGame != null)
+                if (tGame != null)
                 {
                     tGame.TBracketKey = gameDTO.TBracketKey;
                     tGame.Team1TTeamKey = gameDTO.Team1TTeamKey;

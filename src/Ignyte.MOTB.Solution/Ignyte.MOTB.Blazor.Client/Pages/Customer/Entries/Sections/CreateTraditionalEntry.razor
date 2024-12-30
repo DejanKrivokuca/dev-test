@@ -1,43 +1,95 @@
-﻿<section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
-    <div class="container">
-        <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
-            <div class="col-lg-7 col-xl-8">
-                <div class="group-dashboard-home-desktop-top-title-icon-section">
-                    <div class="individual-group-section-title">
-                        <h4 class="mb-3">2024 NCAA Men's Basketball Traditional Tournament Entry</h4>
-                        <div class="below-title-btn-container btn-group-responsive-max-768">
-                            <a class="btn-base btn-sky-blue" href="#">Pick For Me</a>
-                            <a class="btn-base btn-default" href="#">Link Existing Entry</a>
-                            <a class="btn-base btn-default" href="#">Copy Existing Entry</a>
-                        </div>
-                    </div>
+﻿@page "/customer/traditionalEntry/{Key:guid}"
+@page "/customer/traditionalEntry"
+@attribute [Authorize(Roles = "Customer")]
 
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.TraditionalEntry
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.Games
+@* @using Ignyte.MOTB.BusinessLayer.BracketSizes *@
+
+@* @attribute [StreamRendering] *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
+
+@inject IDataPortal<TraditionalEntry> traditionalEntryPortal
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
+@inject IDataPortal<Tournament> tournamentPortal
+@inject IDataPortal<GameList> gameListPortal
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
+@inject ViewModel<TraditionalEntry> traditionalEntryViewModel
+@inject ILogger<TraditionalEntry> Logger
+@inherits CustomComponentBase
+
+<p style="background-color:red;color:white">@traditionalEntryViewModel.ViewModelErrorText</p>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
+
+<StaticText>
+    <div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@* <h3>Traditional Entry</h3> *@
+
+@if (!IsInteractive || traditionalEntryViewModel.Model == null)
+{
+
+    <StaticText>
+        <p>Loading Traditional Entry ...</p>
+    </StaticText>
+
+}
+else
+{
+    <MainContainer>
+    <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+        <div class="container">
+            <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+                <div class="col-lg-7 col-xl-8">
+                    <div class="group-dashboard-home-desktop-top-title-icon-section">
+                        <div class="individual-group-section-title">
+                            <h4 class="mb-3">2024 NCAA Men's Basketball Traditional Tournament Entry</h4>
+                            <div class="below-title-btn-container btn-group-responsive-max-768">
+                                <a class="btn-base btn-sky-blue" href="#">Pick For Me</a>
+                                @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
+                                <a class="btn-base btn-default" href="#">Copy Existing Entry</a>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-5 col-xl-4">
-                <div class="row">
-                    <div class="col-8 col-sm-9 col-lg-8">
-                        <div class="official-tournament-dashboard-search-field-section">
-                            <input type="text" placeholder="Bracket Name #1">
+                <div class="col-lg-5 col-xl-4">
+                    <div class="row">
+                        <div class="col-8 col-sm-9 col-lg-8">
+                            <div class="official-tournament-dashboard-search-field-section">
+                                    <TextInputRow Property="@(traditionalEntryViewModel.GetPropertyInfo(() => traditionalEntryViewModel.Model.Name))" UseInternalCss="false"></TextInputRow>
+                                    
+                            </div>
+                        </div>
+                        <div class="col-4 col-sm-3 col-lg-4">
+                            <div class="view-bracket-button-section">
+                                <button class="create-btn" @onclick="SaveEntry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-4 col-sm-3 col-lg-4">
-                        <div class="view-bracket-button-section">
-                            <a class="btn-base btn-orange-blue-hover" href="#">
-                                Submit
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
-        </div>
 
         <div class="row">
            <div class="col">
-                <img class="img-fluid w-100" src="/assets/images/bracket.png" alt="">
+                @* <img class="img-fluid w-100" src="/assets/images/bracket.png" alt=""> *@
+                @* <BracketWinnerSelection @ref="bracketWinnerSelection" Key="@GetTournamentKey()" BracketKey="@GetBracketKey()"/> *@
+                <BracketWinnerSelection @ref="bracketWinnerSelection" Games="@GetBracketInitialGames()" BracketKey="@GetBracketKey()" BracketSize="@GetBracketSize()"/>
+                @* <BracketWinnerSelection @ref="bracketWinnerSelection" Games="@GetBracketGames()" BracketSize="@GetBracketSize()"/> *@
            </div>
         </div>
 
-    </div>
+        </div>
 
-</section>
+    </section>
+    </MainContainer>
+
+}

@@ -3,6 +3,7 @@ using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.DataAccess.Groups;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ignyte.MOTB.BusinessLayer.Games
 {
@@ -22,21 +23,10 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         {
             GameDTO gameDTO = await gameDal.FetchAsync(key);
 
-            if (gameDTO != null)
-            {
-                Key = gameDTO.Key;
-                TBracketKey = gameDTO.TBracketKey;
-                Team1TTeamKey = gameDTO.Team1TTeamKey;
-                Team1PreviousTGameKey = gameDTO.Team1PreviousTGameKey;
-                Team2TTeamKey = gameDTO.Team2TTeamKey;
-                Team2PreviousTGameKey = gameDTO.Team2PreviousTGameKey;
-                WinnerTTeamKey = gameDTO.WinnerTTeamKey;
-                Team1Score = gameDTO.Team1Score;
-                Team2Score = gameDTO.Team2Score;
-                DateTimeStart = gameDTO.DateTimeStart;
-                RoundNumber = gameDTO.RoundNumber;
-                GameNumber = gameDTO.GameNumber;
-            }
+            using (BypassPropertyChecks)
+                Csla.Data.DataMapper.Map(gameDTO, this);
+            BusinessRules.CheckRules();
+
         }
 
         [Update]
@@ -111,6 +101,8 @@ namespace Ignyte.MOTB.BusinessLayer.Games
             DateTimeStart = gameDTO.DateTimeStart;
             RoundNumber = gameDTO.RoundNumber;
             GameNumber = gameDTO.GameNumber;
+            Team1Name = gameDTO.Team1Name;
+            Team2Name = gameDTO.Team2Name;
         }
 
         [UpdateChild]

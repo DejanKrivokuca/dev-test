@@ -11,15 +11,15 @@ namespace Ignyte.MOTB.DataAccess.Games
         public Guid? Key { get; set; }
 
         public Guid TBracketKey { get; set; }
-       
+
         public Guid? Team1TTeamKey { get; set; }
-                     
+
         public Guid? Team1PreviousTGameKey { get; set; }
-                     
+
         public Guid? Team2TTeamKey { get; set; }
-                     
+
         public Guid? Team2PreviousTGameKey { get; set; }
-                     
+
         public Guid? WinnerTTeamKey { get; set; }
 
         public int? Team1Score { get; set; }
@@ -31,5 +31,8 @@ namespace Ignyte.MOTB.DataAccess.Games
         public int RoundNumber { get; set; }
 
         public int GameNumber { get; set; }
+
+        public string? Team1Name { get; set; }
+        public string? Team2Name { get; set; }
     }
 }
