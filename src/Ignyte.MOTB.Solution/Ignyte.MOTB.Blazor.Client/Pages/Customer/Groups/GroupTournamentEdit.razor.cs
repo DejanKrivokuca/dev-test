@@ -2,10 +2,6 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
-using Telerik.Blazor;
-using Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments;
-using Ignyte.MOTB.BusinessLayer.Game;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.Blazor.Client.Services;
 
@@ -15,6 +11,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
         public List<Group> listGroups = new List<Group>();
         public string WarningMessage { get; set; } = "";
+
+        public Guid? gameTypeKey { get; set; }
+        public string? gameTypeName { get; set; }
+
+        public Guid? tournamentKey { get; set; }
+        public string? tournamentName { get; set; }
+
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -61,12 +64,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
+            var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
+tournamentKey = groupToTournament.TTournamentKey;
+            gameTypeKey = groupToTournament.TGameTypeKey;
+            
+            var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
+            gameTypeName = gameTypeItem.Name;
+
+            var tournamentItem = await tournamentPortal.FetchAsync(tournamentKey);
+            tournamentName = tournamentItem.Name;
+
             groupToTournamentViewModel.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
             groupToTournamentViewModel.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (success == "true")
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully added Group to Tournament"));
+                NotificationReference?.ShowSuccess("Successfully added Group to Tournament");
             }
 
             await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
@@ -77,18 +90,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             switch (state)
             {
                 case "error":
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Text = "Failed to save group",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                    });
+                    NotificationReference?.ShowError("Failed to save group");
                     break;
                 case "success":
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Text = "Successfully saved group",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
-                    });
+                    NotificationReference?.ShowSuccess("Successfully saved group");
                     break;
                 default:
                     break;

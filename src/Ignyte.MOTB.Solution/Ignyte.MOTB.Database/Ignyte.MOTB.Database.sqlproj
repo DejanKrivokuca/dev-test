@@ -915,6 +915,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TTournament_SelectOneWithTTournamentToTeamsUsingTTournamentKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TTournament_SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TTournament_SelectOneWithTGroupToTournamentsUsingTTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_SelectByPredictPaged.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

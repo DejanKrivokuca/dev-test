@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -14,6 +15,12 @@ namespace Ignyte.MOTB.BusinessLayer.Service
             Guid userId = Guid.Empty;
             Guid.TryParse(applicationContext.Principal.Claims?.FirstOrDefault(x => x.Type == "UserID")?.Value ?? string.Empty, out userId);
             return userId;
+        }
+
+        public static String CurrentUserName(ApplicationContext applicationContext)
+        {
+            String userName = applicationContext.Principal.Claims?.FirstOrDefault(x => x.Type == ClaimTypes.Name)?.Value ?? string.Empty;
+            return userName;
         }
     }
 }

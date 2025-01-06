@@ -77,7 +77,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved message"));
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved entry"));
             }
         }
 

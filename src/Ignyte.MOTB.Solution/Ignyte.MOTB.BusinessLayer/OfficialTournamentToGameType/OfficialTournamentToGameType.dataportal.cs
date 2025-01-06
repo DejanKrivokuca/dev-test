@@ -1,6 +1,7 @@
 ﻿using Csla;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.Settings;
 
 
 namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
@@ -27,6 +28,15 @@ namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
             IsPlayableByGroup = data.IsPlayableByGroup;
             CreatedBy = data.CreatedBy;
             LastUpdatedBy = data.LastUpdatedBy;
+        }
+
+        [Fetch]
+        private void Fetch(Guid key, [Inject] IOfficialTournamentToGameTypeDal dal)
+        {
+            var data = dal.Fetch(key);
+            using (BypassPropertyChecks)
+                Csla.Data.DataMapper.Map(data, this);
+            BusinessRules.CheckRules();
         }
 
         [Fetch]

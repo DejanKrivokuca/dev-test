@@ -1,0 +1,551 @@
+﻿using System.Diagnostics.CodeAnalysis;
+
+using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
+using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Ignyte.MOTB.DataAccess.FantasyEntries.Model;
+using Ignyte.MOTB.DataAccess.FantasyEntries.Query;
+using Ignyte.MOTB.DataAccess.Games;
+
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.Extensions.Logging;
+using Microsoft.IdentityModel.Tokens;
+
+namespace Ignyte.MOTB.DataLayer.Entities
+{
+    public class FantasyEntryDLGDal : IFantasyEntryDal
+    {
+        private readonly ILogger<FantasyEntryDLGDal> _logger;
+        private IFantasyDraftedTeamDal _fantasyDraftedTeamDal;
+
+        public FantasyEntryDLGDal(ILogger<FantasyEntryDLGDal> logger, IFantasyDraftedTeamDal fantasyDraftedTeamDal)
+        {
+            _logger = logger;
+            _fantasyDraftedTeamDal = fantasyDraftedTeamDal;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<FantasyEntryDTO>> FetchAsync()
+        {
+            var dbFantasyEntries = await TFantasyEntry.SelectAllAsync();
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public List<FantasyEntryDTO> Fetch()
+        {
+            var dbFantasyEntries = TFantasyEntry.SelectAll();
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<FantasyEntryDTO>> FetchAsync(string nameFilter)
+        {
+            var dbFantasyEntries = await TFantasyEntry.SelectByFieldAsync("Name", nameFilter);
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public List<FantasyEntryDTO> Fetch(string nameFilter)
+        {
+            var dbFantasyEntries = TFantasyEntry.SelectByField("Name", nameFilter);
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<FantasyEntryListWithTotalCountModel> FetchAsyncPaged(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            if (fantasyEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (fantasyEntryListQueryPageObject.Take <= 0) return new FantasyEntryListWithTotalCountModel();
+
+                var predict = CreatePredict(fantasyEntryListQueryPageObject);
+
+                var dbFantasyEntryTotalCount = await GetCountOverPredictAsync(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(fantasyEntryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbFantasyEntryTotalCount / (int)fantasyEntryListQueryPageObject.Take);
+
+                var pageSize = fantasyEntryListQueryPageObject.Take;
+                var goToPage = (fantasyEntryListQueryPageObject.Take + fantasyEntryListQueryPageObject.Skip) /
+                               fantasyEntryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbFantasyEntryDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new FantasyEntryListWithTotalCountModel()
+                { TotalCount = dbFantasyEntryTotalCount, FantasyEntryList = dbFantasyEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fantasyEntryListQueryPageObject.Take}, pageCountParameter: {fantasyEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public FantasyEntryListWithTotalCountModel FetchPaged(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            if (fantasyEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (fantasyEntryListQueryPageObject.Take <= 0) return new FantasyEntryListWithTotalCountModel();
+
+                var predict = CreatePredict(fantasyEntryListQueryPageObject);
+                var dbFantasyEntryTotalCount = GetCountOverPredict(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(fantasyEntryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbFantasyEntryTotalCount / (int)fantasyEntryListQueryPageObject.Take);
+
+                var pageSize = fantasyEntryListQueryPageObject.Take;
+                var goToPage = (fantasyEntryListQueryPageObject.Take + fantasyEntryListQueryPageObject.Skip) /
+                               fantasyEntryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbFantasyEntryDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+
+                return new FantasyEntryListWithTotalCountModel()
+                { TotalCount = dbFantasyEntryTotalCount, FantasyEntryList = dbFantasyEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fantasyEntryListQueryPageObject.Take}, pageCountParameter: {fantasyEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchAsyncPagedTotalCount(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            if (fantasyEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (fantasyEntryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(fantasyEntryListQueryPageObject);
+
+                return await GetCountOverPredictAsync(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fantasyEntryListQueryPageObject.Take}, pageCountParameter: {fantasyEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            if (fantasyEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (fantasyEntryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(fantasyEntryListQueryPageObject);
+                return GetCountOverPredict(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fantasyEntryListQueryPageObject.Take}, pageCountParameter: {fantasyEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<FantasyEntryDTO> FetchAsync(Guid key)
+        {
+            var dbFantasyEntry = await TFantasyEntry.SelectOneAsync(new TFantasyEntryPrimaryKey(key));
+            if (dbFantasyEntry == null)
+                throw new DataNotFoundException("Fantasy Entry");
+            var result = CreateDTO(dbFantasyEntry);
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public FantasyEntryDTO Fetch(Guid key)
+        {
+            var dbFantasyEntry = TFantasyEntry.SelectOne(new TFantasyEntryPrimaryKey(key));
+            if (dbFantasyEntry == null)
+                throw new DataNotFoundException("Project");
+            var result = CreateDTO(dbFantasyEntry);
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="officialTournamentToGameTypeKey"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<List<FantasyEntryDTO>> FetchAsync(Guid userId, Guid officialTournamentToGameTypeKey)
+        {
+            var dbFantasyEntries = await TFantasyEntry.SelectByPredictAsync($"[TIdentityUserId] like '{userId}' AND [TOfficialTournamentToGameTypeKey] like '{officialTournamentToGameTypeKey}'");
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="officialTournamentToGameTypeKey"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public List<FantasyEntryDTO> Fetch(Guid userId, Guid officialTournamentToGameTypeKey)
+        {
+            var dbFantasyEntries = TFantasyEntry.SelectByPredict($"[TIdentityUserId] like '{userId}' AND [TOfficialTournamentToGameTypeKey] like '{officialTournamentToGameTypeKey}'");
+            var result = dbFantasyEntries.Select(r => CreateDTO(r));
+
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="FantasyEntry"></param>
+        /// <returns></returns>
+        public async Task<FantasyEntryDTO> InsertAsync(FantasyEntryDTO entry)
+        {
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbEntry = new TFantasyEntry()
+                {
+                    TIdentityUserId = entry.TIdentityUserId,
+                    TOfficialTournamentToGameTypeKey = entry.TOfficialTournamentToGameTypeKey,
+                    TGroupToTournamentKey = entry.TGroupToTournamentKey,
+                    Name = entry.Name,
+                    DateTimeEntered = entry.DateTimeEntered,
+                    DateTimeUpdated = entry.DateTimeUpdated,
+                    CreatedBy = entry.CreatedBy,
+                };
+                await dbEntry.InsertAsync(true);
+
+                entry.Key = dbEntry.Key;
+                foreach (var fantasyDraftedTeam in entry.FantasyDraftedTeamList)
+                {
+                    fantasyDraftedTeam.FantasyEntryKey = entry.Key ?? Guid.Empty;
+
+                    var dbFantasyDraftedTeam = new TFantasyDraftedTeam()
+                    {
+                        TFantasyEntryKey = fantasyDraftedTeam.FantasyEntryKey,
+                        TTeamKey = fantasyDraftedTeam.TeamKey,
+                        CreatedBy = fantasyDraftedTeam.CreatedBy,
+                    };
+                    await dbFantasyDraftedTeam.InsertAsync(true);
+
+                    fantasyDraftedTeam.Key = dbFantasyDraftedTeam.Key;
+                    // Using directly the DAL to insert the child object
+                    // Created SQL error due to transaction overlapings
+                    // For that reasong instead of method call, the code is inlined
+                    //await _fantasyDraftedTeamDal.InsertAsync(fantasyDraftedTeam);
+                }
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Fantasy Entry failed with {ExceptionObject}", ex);
+                throw ex;
+            }
+
+            return await Task.FromResult(entry);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="FantasyEntry"></param>
+        /// <returns></returns>
+        public async Task<FantasyEntryDTO> UpdateAsync(FantasyEntryDTO entry)
+        {
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+
+                if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(entry.Key)))
+                {
+                    var dbEntry = await TFantasyEntry.SelectOneAsync(new TFantasyEntryPrimaryKey(entry.Key));
+                    if (dbEntry != null)
+                    {
+                        dbEntry.TIdentityUserId = entry.TIdentityUserId;
+                        dbEntry.TOfficialTournamentToGameTypeKey = entry.TOfficialTournamentToGameTypeKey;
+                        dbEntry.TGroupToTournamentKey = entry.TGroupToTournamentKey;
+                        dbEntry.Name = entry.Name;
+                        dbEntry.DateTimeEntered = entry.DateTimeEntered;
+                        dbEntry.DateTimeUpdated = entry.DateTimeUpdated;
+                        dbEntry.LastUpdatedBy = entry.LastUpdatedBy;
+                        await dbEntry.UpdateAsync();
+                    }
+                }
+
+                // Fantasy drafted team update
+
+                // Remove deleted teams
+                var currentFTDList = await TFantasyDraftedTeam.SelectAllByForeignKeyTFantasyEntryKeyAsync(new TFantasyEntryPrimaryKey(entry.Key));
+                foreach (var ftd in currentFTDList)
+                {
+                    if (!entry.FantasyDraftedTeamList.Select(x => x.Key).Contains(ftd.Key))
+                    {
+                        var ftdDbEntry = await TFantasyDraftedTeam.SelectOneAsync(new TFantasyDraftedTeamPrimaryKey(ftd.Key));
+                        if (ftdDbEntry != null)
+                        {
+                            await ftdDbEntry.DeleteAsync();
+                        }
+                    }
+                }
+
+                // Update existing and add new teams
+                foreach (var fantasyDraftedTeam in entry.FantasyDraftedTeamList)
+                {
+                    if (fantasyDraftedTeam.Key != null && fantasyDraftedTeam.Key != Guid.Empty)
+                    {
+                        var fantasyTeamDbEntry = await TFantasyDraftedTeam.SelectOneAsync(new TFantasyDraftedTeamPrimaryKey(fantasyDraftedTeam.Key));
+                        if (fantasyTeamDbEntry != null)
+                        {
+                            // Existing fantasy team
+                            fantasyTeamDbEntry.LastUpdatedBy = fantasyDraftedTeam.LastUpdatedBy;
+                            await fantasyTeamDbEntry.UpdateAsync();
+                        }
+                    }
+                    else
+                    {
+                        // Add new fantasy team
+                        fantasyDraftedTeam.FantasyEntryKey = entry.Key ?? Guid.Empty;
+
+                        // Check for Guid.empty keys                        
+                        var dbFantasyDraftedTeam = new TFantasyDraftedTeam()
+                        {
+                            TFantasyEntryKey = fantasyDraftedTeam.FantasyEntryKey,
+                            TTeamKey = fantasyDraftedTeam.TeamKey,
+                            CreatedBy = fantasyDraftedTeam.CreatedBy,
+                        };
+                        await dbFantasyDraftedTeam.InsertAsync(true);
+                    }
+                }
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Fantasy Entry failed with {ex}");
+                throw;
+            }
+
+            return await Task.FromResult(entry);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public async Task<bool> DeleteAsync(Guid key)
+        {
+            if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(key)))
+            {
+                return await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(key));
+            }
+
+            return await Task.FromResult(false);
+        }
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(fantasyEntryListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{fantasyEntryListQueryPageObject.SortBy}]{GetSortDirection(fantasyEntryListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await TFantasyEntry.SelectAllCountAsync();
+            }
+            else
+            {
+                return await TFantasyEntry.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TFantasyEntry.SelectAllCount();
+            }
+            else
+            {
+                return TFantasyEntry.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<FantasyEntryDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await TFantasyEntry.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TFantasyEntry.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<FantasyEntryDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TFantasyEntry.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return TFantasyEntry.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Creates a FantasyEntryDTO from a TFantasyEntry entity.
+        /// </summary>
+        /// <param name="r">The TFantasyEntry entity.</param>
+        /// <returns>A new FantasyEntryDTO instance.</returns>
+        private static FantasyEntryDTO CreateDTO(TFantasyEntry r)
+        {
+            return new FantasyEntryDTO
+            {
+                Key = r.Key,
+                TIdentityUserId = r.TIdentityUserId,
+                TOfficialTournamentToGameTypeKey = r.TOfficialTournamentToGameTypeKey,
+                TGroupToTournamentKey = r.TGroupToTournamentKey,
+                Name = r.Name,
+                DateTimeEntered = r.DateTimeEntered,
+                DateTimeUpdated = r.DateTimeUpdated
+            };
+        }
+
+        // Helper method to map SortDirection enum to SQL direction string
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        private static string CreatePredict(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+        {
+            //return $"[Name] LIKE '%{fantasyEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{fantasyEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{fantasyEntryListQueryPageObject.DescriptionSearchTerm}%'";
+            return "";
+        }
+    }
+}

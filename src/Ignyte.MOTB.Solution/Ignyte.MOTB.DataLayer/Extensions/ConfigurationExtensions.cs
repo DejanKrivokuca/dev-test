@@ -18,6 +18,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Ignyte.MOTB.DataAccess.GroupToUsers;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
+using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -49,8 +51,11 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
             services.AddTransient<IGameDal, GameDLGDal>();
             services.AddTransient<IGroupToUserDal, GroupToUserDLGDal>();
-            services.AddTransient<ITraditionalEntryDal, TraditionalEntryDLGDal>();
+            services.AddTransient<IFantasyEntryDal,FantasyEntryDLGDal>();
             services.AddScoped<IOfficialTournamentToGameTypeDal, OfficialTournamentToGameTypeDLGDal>();
+            services.AddTransient<IFantasyDraftedTeamDal, FantasyDraftedTeamDLGDal>();
+            services.AddTransient<ITraditionalEntryDal, TraditionalEntryDLGDal>();
+
 
         }
     }

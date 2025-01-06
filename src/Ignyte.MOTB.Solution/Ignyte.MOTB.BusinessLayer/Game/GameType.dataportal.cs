@@ -26,6 +26,15 @@ namespace Ignyte.MOTB.BusinessLayer.Game
             Key = data.Key;
             Name = data.Name;
         }
+
+        [Fetch]
+        private void Fetch(Guid key, [Inject] IGameTypeDal dal)
+        {
+            var data = dal.Fetch(key);
+            using (BypassPropertyChecks)
+                Csla.Data.DataMapper.Map(data, this);
+            BusinessRules.CheckRules();
+        }
     }
 }
 

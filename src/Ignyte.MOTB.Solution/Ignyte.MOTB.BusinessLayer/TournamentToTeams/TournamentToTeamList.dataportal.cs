@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Csla;
+using Csla.Rules;
 using Ignyte.MOTB.BusinessLayer.Criteria;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams.Query;
 
@@ -89,6 +92,25 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
                     Add(portal.FetchChild(item));
             }
         }
+
+        [Fetch]
+        private void Fetch(Guid key, [Inject] ITournamentToTeamDal dal, [Inject] IChildDataPortal<TournamentToTeam> portal)
+        {
+            var data = dal.FetchByTournamentKey(key);
+            foreach (var item in data)
+                Add(portal.FetchChild(item));
+        }
+
+        [Fetch]
+        //private void Fetch(Guid userId, [Inject] IGroupDal dal, [Inject] IChildDataPortal<Group> portal)
+        //{
+        //    using (LoadListMode)
+        //    {
+        //        List<GroupDTO> list = dal.FetchByUserId(userId);
+        //        foreach (var item in list)
+        //            Add(portal.FetchChild(item));
+        //    }
+        //}
 
         [Update]
         private void Update()

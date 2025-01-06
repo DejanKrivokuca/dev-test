@@ -14,6 +14,8 @@
 
 @inject IDataPortal<GroupToTournament> groupToTournamentEditPortal
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject IDataPortal<GameType> gameTypePortal
+@inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<GroupToTournament> groupToTournamentViewModel
 @inject ILogger<GroupTournamentEdit> Logger
 
@@ -29,9 +31,6 @@
 </StaticText>
 
 @if (groupToTournamentViewModel.Model == null || !IsInteractive)
-
-
-
 {
     <MainContainer>
         <div class="row">
@@ -43,13 +42,7 @@
         </div>
     </MainContainer>
 }
-
-
-
 else
-
-
-
 {
     <MainContainer>
 
@@ -74,7 +67,7 @@ else
                     <div class="col-md-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4>@groupToTournamentViewModel.Model.Name 2024 NCAA Men's Basketball<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
+                                <h4>@groupToTournamentViewModel.Model.Name @tournamentName<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
                             </div>
                             <div class="group-dashboard-home-desktop-top-icon">
                                 <a href="#"><i class="fa-solid fa-rocket"></i></a>
@@ -85,16 +78,24 @@ else
                     </div>
                     <div class="col-md-4">
                         <div class="view-bracket-button-section">
-                            <a href="/customer/traditionalEntry?groupToTournamentId=@Key">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                            @if(gameTypeName == "Traditional")
+                            {
+                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                            }
+                            else if(gameTypeName == "Fantasy")
+                            {
+                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                            }
+                            else
+                            {
+                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                            }
                         </div>
                     </div>
                 </div>
 
-
                 <TelerikTabStrip Class="motb-tab-strip">
-
                     <TabStripTab Title="Summary" Class="">
-
                         <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section for-desktop">
                             <div class="container px-0">
                                 <div class="row">
@@ -127,7 +128,7 @@ else
                                                     </thead>
                                                     <tbody>
                                                         <tr style="vertical-align: middle;">
-                                                            <td>2024 NCAA Men's Basketball</td>
+                                                            <td>@tournamentName</td>
                                                             <td>Fantasy</td>
                                                             <td>
                                                                 <div class="bracket-name">

@@ -6,6 +6,7 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Teams;
 using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.DataAccess.Groups;
 
 namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 

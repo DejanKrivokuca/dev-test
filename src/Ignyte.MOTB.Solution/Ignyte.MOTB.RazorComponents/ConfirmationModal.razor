@@ -1,0 +1,60 @@
+﻿<div class="modal @(_modalOpen ? "fadeInAnimation" : "")" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true" style="display:@(_modalOpen ? " block" : "none")">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmationModalLabel">@Title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @onclick="CloseModal"></button>
+            </div>
+            <div class="modal-body">
+                <p>@Content</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" @onclick="CloseModal">@CancelButtonLabel</button>
+                <button type="button" class="btn btn-danger" @onclick="ConfirmDeleteAsync">@ConfirmButtonLabel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (_modalOpen)
+{
+    <div class="modal-backdrop show"></div>
+}
+
+@code 
+{
+    [Parameter]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public required string Content { get; set; }
+
+    [Parameter]
+    public required string ConfirmButtonLabel { get; set; }
+
+    [Parameter]
+    public required string CancelButtonLabel { get; set; } = "Cancel";
+
+    [Parameter]
+    public EventCallback<bool> ConfirmedCallback { get; set; }
+
+    private bool _modalOpen = false;
+
+    public void OpenModal()
+    {
+        _modalOpen = true;
+        StateHasChanged();
+    }
+
+    public void CloseModal()
+    {
+        _modalOpen = false;
+        StateHasChanged();
+    }
+
+    private async Task ConfirmDeleteAsync()
+    {
+        CloseModal();
+        await ConfirmedCallback.InvokeAsync();
+    }
+}

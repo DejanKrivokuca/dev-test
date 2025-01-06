@@ -1,6 +1,458 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Telerik.Blazor.Components;
+using Ignyte.MOTB.BusinessLayer.FantasyEntries;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Microsoft.AspNetCore.Components.Web;
+
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
-    public partial class CreateFantasyEntry
+    public partial class CreateFantasyEntry : CustomComponentBase
     {
+        [Parameter]
+        public Guid? Key { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public Guid? groupToTournamentId { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
+        public Guid? officialTournamentToGameTypeKey { get; set; }
+
+        private Tournament? tournament = null;
+        public List<TournamentToTeam> tournamentToTeams { get; set; } = new List<TournamentToTeam>();
+        public List<TournamentToTeam> selectedTeams = new List<TournamentToTeam>();
+        public int TotalFantasyValue => selectedTeams.Sum(team => team.FantasyValue);
+
+
+        private decimal fantasyTournamentSalaryCap = -1;
+        private string tournamentName = string.Empty;
+
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public TelerikNotification? NotificationReference { get; set; }
+        private PageOperation _currentOperation = PageOperation.Edit;
+        public bool IsInteractive { get; set; }
+        private string _renderMode = "unknown";
+
+        private List<FantasyEntry> fantasyEntries = new List<FantasyEntry>();
+
+        private bool IsModalLoading;
+
+        private Guid _userId;
+
+        #region Component Events
+
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
+            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            vm.Saved += async () => await FantasyEntryViewModel_Saved();
+            _userId = await GetUserId();
+
+            if (Key is null)
+            {
+                // Create new fantasy entry
+                await vm.RefreshAsync(() => fantasyEntryPortal.CreateAsync());
+                _currentOperation = PageOperation.Add;
+                if (groupToTournamentId != null)
+                {
+                    await DataLoadForAddOperation();
+                }
+            }
+            else
+            {
+                // Update existing fantasy entry
+                await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(Key));
+                _currentOperation = PageOperation.Edit;
+                await DataLoadForEditOperation(vm.Model);
+
+            }
+
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved entry"));
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        StateHasChanged();
+                    }
+                }
+            }
+
+            return Task.CompletedTask;
+        }
+
+        #endregion
+
+        #region Actions
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task SaveEntry()
+        {
+            try
+            {
+                switch (_currentOperation)
+                {
+                    case PageOperation.Add:
+                        vm.Model.TOfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey;
+                        vm.Model.TGroupToTournamentKey = groupToTournamentId;
+                        Guid userId = await GetUserId();
+                        vm.Model.TIdentityUserId = userId;
+                        vm.Model.CreatedBy = await GetUserName();
+                        foreach (var team in selectedTeams)
+                        {
+                            var dtoElement = new FantasyDraftedTeamDTO()
+                            {
+                                TeamKey = team.TTeamKey,
+                                CreatedBy = await GetUserName()
+                            };
+                            vm.Model.FantasyDraftedTeamList.Add(fantasyDraftedTeamChildPortal.CreateChild(dtoElement));
+                        }
+                        await vm.SaveAsync();
+                        break;
+                    case PageOperation.Edit:
+                        vm.Model.LastUpdatedBy = await GetUserName();
+                        var selectedTeamKeys = selectedTeams.Select(x => x.TTeamKey).ToList();
+                        var removedTeamKeys = vm.Model.FantasyDraftedTeamList.Where(t => !selectedTeamKeys.Contains(t.TeamKey)).Select(x => x.TeamKey).ToList();
+                        var addedTeamKeys = selectedTeamKeys.Where( key => !vm.Model.FantasyDraftedTeamList.Any(t => t.TeamKey == key)).ToList();
+                        foreach (var teamKey in removedTeamKeys)
+                        {
+                            var teamToRemove = vm.Model.FantasyDraftedTeamList.First( x => x.TeamKey == teamKey );
+                            vm.Model.FantasyDraftedTeamList.Remove(teamToRemove);
+                        }
+                        foreach (var teamKey in addedTeamKeys)
+                        {
+                            var dtoElement = new FantasyDraftedTeamDTO()
+                            {
+                                TeamKey = teamKey,
+                                FantasyEntryKey = vm.Model.Key ?? Guid.Empty,
+                                CreatedBy = await GetUserName()
+                            };
+                            vm.Model.FantasyDraftedTeamList.Add(fantasyDraftedTeamChildPortal.CreateChild(dtoElement));
+                        }
+                        await vm.SaveAsync();
+                        break;
+                    default:
+                        break;
+                }
+
+                if (vm.Exception != null)
+                {
+                    NotificationReference?.ShowError($"Fantasy entry save failed: {vm.Exception.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+
+                NotificationReference?.ShowError($"Fantasy entry save failed: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task FantasyEntryViewModel_Saved()
+        {
+            switch (_currentOperation)
+            {
+                case PageOperation.Add:
+                    NavigationManagerInstance
+                   .NavigateTo(
+                       NavigationManagerInstance
+                           .GetUriWithQueryParameters($"/customer/fantasyEntry/{vm.Model.Key}",
+                               new Dictionary<string, object?>
+                               {
+                                   ["successSave"] = true
+                               }));
+                    break;
+                case PageOperation.Edit:
+                    await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(vm.Model.Key));
+                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "Fantasy entry is saved."));
+                    StateHasChanged();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        private async Task DeleteEntry(Guid? key)
+        {
+            if (key == null) return;
+            vm.Model.Delete();
+            await vm.SaveAsync();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task DataLoadForAddOperation()
+        {
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentId);
+
+            var gameTypeKey = groupToTournament.TGameTypeKey;
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            tournamentName = tournament.Name;
+            var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
+            officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
+
+            // Get teams
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+
+            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntry"></param>
+        /// <returns></returns>
+        private async Task DataLoadForEditOperation(FantasyEntry fantasyEntry)
+        {
+            officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            tournamentName = tournament.Name;
+
+            // Get all teams
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+            var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
+
+            // Get currently selected teams
+            selectedTeams = tournamentToTeams.Where(x => currentlySelectedTeamKeys.Contains(x.TTeamKey)).ToList();
+
+            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        private void AddTeam(TournamentToTeam tournamentToTeam)
+        {
+            if (!selectedTeams.Contains(tournamentToTeam))
+            {
+                var currentTotalFantasyValue = selectedTeams.Sum(team => team.FantasyValue);
+
+                if (currentTotalFantasyValue + tournamentToTeam.FantasyValue > fantasyTournamentSalaryCap)
+                {
+                    NotificationReference?.ShowError("Fantasy value limit exceeded");
+                    return;
+                }
+
+                selectedTeams.Add(tournamentToTeam);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntry"></param>
+        private void SelectFantasyEntry(FantasyEntry fantasyEntry)
+        {
+            selectedTeams.Clear();
+            fantasyEntry.FantasyDraftedTeamList.ToList().ForEach(x =>
+            {
+                var team = tournamentToTeams.FirstOrDefault(t => t.TTeamKey == x.TeamKey);
+                if (team != null)
+                {
+                    selectedTeams.Add(team);
+                }
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        private void RemoveTeam(TournamentToTeam tournamentToTeam)
+        {
+            selectedTeams.Remove(tournamentToTeam);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        /// <returns></returns>
+        private string IsTeamSelectedClass(TournamentToTeam tournamentToTeam)
+        {
+            if (selectedTeams.Contains(tournamentToTeam))
+            {
+                return "btn btn-success btn-circle";
+            }
+            else
+            {
+                return "btn btn-outline-primary btn-circle border-2";
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        /// <returns></returns>
+        private string IsTeamSelectedIClass(TournamentToTeam tournamentToTeam)
+        {
+            if (selectedTeams.Contains(tournamentToTeam))
+            {
+                return "fa-sharp fa-solid fa-check  fa-xl";
+            }
+            else
+            {
+                return "fa-sharp fa-solid fa-plus fa-xl";
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        private Task PickForMe(MouseEventArgs arg)
+        {
+            //List<TournamentToTeam> selectedElements = SelectRandomElementsOptimized(tournamentToTeams, fantasyTournamentSalaryCap);
+            //selectedTeams.AddRange(selectedElements);
+
+            selectedTeams = AddRandomElementsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap);
+
+            NotificationReference?.ShowInfo("Pick For Me selected");
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Adds random elements to an existing list as long as the sum of their FantasyValue does not exceed FantasySalaryCup.
+        /// </summary>
+        /// <param name="allElements">The original list of all elements.</param>
+        /// <param name="existingSelected">The existing list of selected elements.</param>
+        /// <param name="fantasySalaryCup">The maximum allowed sum of FantasyValue.</param>
+        /// <returns>The updated list of selected elements.</returns>
+        public static List<TournamentToTeam> AddRandomElementsUpToBudget(
+            List<TournamentToTeam> allElements,
+            List<TournamentToTeam> existingSelected,
+            decimal fantasySalaryCup)
+        {
+            // Create a copy of the existing selected list to avoid modifying the original
+            var selected = new List<TournamentToTeam>(existingSelected);
+            decimal total = selected.Sum(e => e.FantasyValue);
+
+            // Create a list of remaining elements (those not already selected)
+            var remaining = allElements.Except(selected).ToList();
+
+            Random rand = new Random();
+            bool canAddMore = true;
+
+            while (canAddMore && remaining.Count > 0)
+            {
+                // Shuffle the remaining elements
+                var shuffled = remaining.OrderBy(e => rand.Next()).ToList();
+                canAddMore = false;
+
+                foreach (var elem in shuffled)
+                {
+                    if (total + elem.FantasyValue <= fantasySalaryCup)
+                    {
+                        selected.Add(elem);
+                        total += elem.FantasyValue;
+                        remaining.Remove(elem);
+                        canAddMore = true; // We can try again
+                    }
+                }
+            }
+
+            return selected;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        private async Task CopyExistingEntry(MouseEventArgs arg)
+        {
+            IsModalLoading = true;
+            fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).ToList();
+
+            IsModalLoading = false;
+            StateHasChanged();
+        }
+
+        private Task RemoveAllTeams()
+        {
+            selectedTeams.Clear();
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntry"></param>
+        /// <param name="teamText"></param>
+        /// <param name="teamsValue"></param>
+        /// <returns></returns>
+        private int TeamsCountAndValues(FantasyEntry fantasyEntry, out string teamText, out int teamsValue)
+        {
+            var teamsCount = @fantasyEntry.FantasyDraftedTeamList.Count;
+            teamText = teamsCount == 1 ? "team" : "teams";
+
+            teamsValue = 0;
+            foreach (var team in fantasyEntry.FantasyDraftedTeamList)
+            {
+                var selectedTeam = tournamentToTeams.FirstOrDefault(x => x.TTeamKey == team.TeamKey);
+                if (selectedTeam != null)
+                {
+                    teamsValue += selectedTeam.FantasyValue;
+                }
+            }
+
+            return teamsCount;
+        }
     }
 }

@@ -29,7 +29,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbOfficialTournamentToGameTypes = await TOfficialTournamentToGameType.SelectAllAsync();
             var result = from dbOfficialTournamentToGameType in dbOfficialTournamentToGameTypes
-                select CreateDTOForFetch(dbOfficialTournamentToGameType);
+                         select CreateDTOForFetch(dbOfficialTournamentToGameType);
             return result.ToList();
         }
 
@@ -41,7 +41,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectAll();
             var result = from dbOfficialTournamentToGameType in dbOfficialTournamentToGameTypes
-                select CreateDTOForFetch(dbOfficialTournamentToGameType);
+                         select CreateDTOForFetch(dbOfficialTournamentToGameType);
             return result.ToList();
         }
 
@@ -54,7 +54,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbOfficialTournamentToGameTypes = await TOfficialTournamentToGameType.SelectByFieldAsync("Name", nameFilter);
             var result = from dbOfficialTournamentToGameType in dbOfficialTournamentToGameTypes
-                select CreateDTOForFetch(dbOfficialTournamentToGameType);
+                         select CreateDTOForFetch(dbOfficialTournamentToGameType);
             return result.ToList();
         }
 
@@ -67,7 +67,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("Name", nameFilter);
             var result = from dbOfficialTournamentToGameType in dbOfficialTournamentToGameTypes
-                select CreateDTOForFetch(dbOfficialTournamentToGameType);
+                         select CreateDTOForFetch(dbOfficialTournamentToGameType);
             return result.ToList();
         }
 
@@ -91,7 +91,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             List<OfficialTournamentToGameTypeDTO> resultList = new List<OfficialTournamentToGameTypeDTO>();
 
-            var dbOfficialTournamentToGameTypes = (await TOfficialTournamentToGameType.SelectAllByForeignKeyTTournamentKeyAsync( new TTournamentPrimaryKey(key)));
+            var dbOfficialTournamentToGameTypes = (await TOfficialTournamentToGameType.SelectAllByForeignKeyTTournamentKeyAsync(new TTournamentPrimaryKey(key)));
             if (dbOfficialTournamentToGameTypes == null)
                 throw new DataNotFoundException("OfficialTournamentToGameType");
 
@@ -167,7 +167,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbOfficialTournamentToGameTypeDTOList = await GetListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new OfficialTournamentToGameTypeListWithTotalCountModel()
-                    { TotalCount = dbOfficialTournamentToGameTypeTotalCount, OfficialTournamentToGameTypeList = dbOfficialTournamentToGameTypeDTOList };
+                { TotalCount = dbOfficialTournamentToGameTypeTotalCount, OfficialTournamentToGameTypeList = dbOfficialTournamentToGameTypeDTOList };
             }
 
             throw new Exception(
@@ -209,7 +209,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbOfficialTournamentToGameTypeDTOList = GetListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new OfficialTournamentToGameTypeListWithTotalCountModel()
-                    { TotalCount = dbOfficialTournamentToGameTypeTotalCount, OfficialTournamentToGameTypeList = dbOfficialTournamentToGameTypeDTOList };
+                { TotalCount = dbOfficialTournamentToGameTypeTotalCount, OfficialTournamentToGameTypeList = dbOfficialTournamentToGameTypeDTOList };
             }
 
             throw new Exception(
@@ -230,7 +230,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (officialTournamentToGameTypeListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(officialTournamentToGameTypeListQueryPageObject);
-                
+
                 return await GetCountOverPredictAsync(predict);
             }
 
@@ -247,7 +247,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public int FetchPagedTotalCount(OfficialTournamentToGameTypeListQueryPageObject officialTournamentToGameTypeListQueryPageObject)
         {
             if (officialTournamentToGameTypeListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {   
+            {
                 if (officialTournamentToGameTypeListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(officialTournamentToGameTypeListQueryPageObject);
@@ -282,7 +282,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             return await Task.FromResult(officialTournamentToGameType);
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -312,7 +312,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(officialTournamentToGameType);
         }
 
-        
+
 
         /// <summary>
         /// 
@@ -359,7 +359,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             else
             {
                 return (await TOfficialTournamentToGameType.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(dbOfficialTournamentToGameType =>  CreateDTOForFetch(dbOfficialTournamentToGameType))
+                    .Select(dbOfficialTournamentToGameType => CreateDTOForFetch(dbOfficialTournamentToGameType))
                     .ToList();
             }
         }
@@ -434,7 +434,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return await TOfficialTournamentToGameType.SelectAllCountAsync();
             }
             else
-            { 
+            {
                 return await TOfficialTournamentToGameType.SelectAllCountByPredictAsync(predict);
             }
         }
@@ -489,7 +489,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string CreatePredict(OfficialTournamentToGameTypeListQueryPageObject officialTournamentToGameTypeListQueryPageObject)
         {
-			// $"[Name] LIKE '%{officialTournamentToGameTypeListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{officialTournamentToGameTypeListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{officialTournamentToGameTypeListQueryPageObject.DescriptionSearchTerm}%'";
+            // $"[Name] LIKE '%{officialTournamentToGameTypeListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{officialTournamentToGameTypeListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{officialTournamentToGameTypeListQueryPageObject.DescriptionSearchTerm}%'";
             return $"";
         }
 
