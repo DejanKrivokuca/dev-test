@@ -58,7 +58,7 @@ else
                                 <div class="below-title-btn-container btn-group-responsive-max-768">
                                     <button class="btn-base btn-sky-blue" @onclick="PickForMe" title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</button>
                                     @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
-                                    <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#exampleModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
+                                    <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
                                 </div>
                             </div>
 
@@ -177,11 +177,11 @@ else
     </MainContainer>
 
     <!-- Modal -->
-    <div class="modal fade" id="existingFanatasyEntriesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="existingFanatasyEntriesModal" tabindex="-1" role="dialog" aria-labelledby="existingFanatasyEntriesModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <div class="modal-title" id="exampleModalLabel">
+                    <div class="modal-title" id="existingFanatasyEntriesModalLabel">
                         <h5>Fantasy entries for tournament:</h5>
                         <h5>@tournamentName</h5>
                     </div>
