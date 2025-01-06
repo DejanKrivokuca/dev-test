@@ -9,8 +9,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<GameDTO> FetchAsync(Guid key)
         {
             TGame tGame = await TGame.SelectOneAsync(new TGamePrimaryKey(key));
-            TTeam tTeam1 = await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team1TTeamKey));
-            TTeam tTeam2 = await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey));
+            TTeam? tTeam1 = tGame.Team1TTeamKey != null ? await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team1TTeamKey)) : null;
+            TTeam? tTeam2 = tGame.Team2TTeamKey != null ? await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey)) : null;
 
             if (tGame != null)
             {
@@ -28,8 +28,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     DateTimeStart = tGame.DateTimeStart,
                     RoundNumber = tGame.RoundNumber,
                     GameNumber = tGame.GameNumber,
-                    Team1Name = tTeam1.Name,
-                    Team2Name = tTeam2.Name
+                    Team1Name = tTeam1?.Name,
+                    Team2Name = tTeam2?.Name
                 };
 
                 return gameDTO;
