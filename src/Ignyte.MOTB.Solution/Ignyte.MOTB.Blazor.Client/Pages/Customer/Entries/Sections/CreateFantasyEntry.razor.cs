@@ -256,6 +256,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             // Create a copy of the existing selected list to avoid modifying the original
             var selected = new List<TournamentToTeam>(existingSelected);
+            var initialSelectedCount = selected.Count;
             decimal total = selected.Sum(e => e.FantasyValue);
 
             // Create a list of remaining elements (those not already selected)
@@ -264,6 +265,33 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             Random rand = new Random();
             bool canAddMore = true;
 
+            CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
+
+            if (initialSelectedCount == selected.Count)
+            {
+                selected.Clear();
+                total = 0;
+                remaining = allElements.ToList();
+                rand = new Random();
+                canAddMore = true;
+                CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
+            }
+
+            return selected;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="fantasySalaryCup"></param>
+        /// <param name="canAddMore"></param>
+        /// <param name="remaining"></param>
+        /// <param name="rand"></param>
+        /// <param name="total"></param>
+        /// <param name="selected"></param>
+        private static void CreateListPickForMe(decimal fantasySalaryCup, bool canAddMore, List<TournamentToTeam> remaining, Random rand,
+            decimal total, List<TournamentToTeam> selected)
+        {
             while (canAddMore && remaining.Count > 0)
             {
                 // Shuffle the remaining elements
@@ -281,8 +309,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     }
                 }
             }
-
-            return selected;
         }
 
         #endregion
