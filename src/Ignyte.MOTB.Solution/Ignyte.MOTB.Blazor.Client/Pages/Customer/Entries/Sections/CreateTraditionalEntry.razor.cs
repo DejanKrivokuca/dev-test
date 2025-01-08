@@ -149,6 +149,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
+        public void PickForMe()
+        {
+            var currentGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+            currentGames.OrderBy(g => g.RoundNumber);
+            var lastRound = currentGames.Select(g => g.RoundNumber).Max();
+            var allWinnersAreSelected = currentGames.All(g => g.WinnerTTeamKey != null);
+            foreach (var game in currentGames)
+            {
+                // Add winners only for not selected games
+                // If all winners are selected, select all winners again
+                if (allWinnersAreSelected || game.WinnerTTeamKey == null)
+                {
+                    // Chose winner
+                    Random r = new Random();
+                    int rInt = r.Next(1, 3); // random int 1 or 2
+                    var randomGameTeamWinnerKey = rInt == 1 ? game.Team1TTeamKey : game.Team2TTeamKey;
+                    game.WinnerTTeamKey = randomGameTeamWinnerKey;
+                    // Set winner as next round team
+                    var nextRoundTeam1TGame = currentGames.FirstOrDefault(g => g.Team1PreviousTGameKey.Equals(game.Key));
+                    var nextRoundTeam2TGame = currentGames.FirstOrDefault(g => g.Team2PreviousTGameKey.Equals(game.Key));
+                    if (nextRoundTeam1TGame != null && nextRoundTeam2TGame == null)
+                    {
+                        nextRoundTeam1TGame.Team1TTeamKey = randomGameTeamWinnerKey;
+                    }
+                    else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame != null)
+                    {
+                        nextRoundTeam2TGame.Team2TTeamKey = randomGameTeamWinnerKey;
+                    }
+                    else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame == null && game.RoundNumber == lastRound)
+                    {
+                        // no next games for last round
+                    }
+                    else
+                    {
+                        NotificationReference?.ShowError($"Games are not properly setup, game (round,number ) =({game.RoundNumber},{game.GameNumber})");
+                    }
+                }
+            }
+
+            bracketWinnerSelection?.ReloadGames(currentGames);
+        }
+
         private async Task TraditionalEntryViewModel_Saved()
         {
             switch (_currentOperation)

@@ -57,5 +57,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             return base.OnAfterRenderAsync(firstRender);
         }
+
+        internal async Task ReloadGames(List<Game> newGames)
+        {
+            Games = newGames;
+            await GamesInitialSetup();
+            StateHasChanged();
+        }
     }
 }

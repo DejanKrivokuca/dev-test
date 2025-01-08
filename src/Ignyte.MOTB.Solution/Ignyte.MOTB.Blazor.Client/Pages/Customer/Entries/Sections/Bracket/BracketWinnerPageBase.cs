@@ -53,16 +53,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
         {
             // Every page _must_ initialize the state manager
             await StateManager.InitializeAsync();
-
-
-            await SetPatternAndTournamentCellCount(BracketSize);
-
-            await CheckAndAddNonexistentGamesInDb(pattern!);
-
-
-            FillTournamentFormDb();
-
-            CheckAndFillTeamPreviousGameKeysInDB();
+            await GamesInitialSetup();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -75,6 +66,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
             }
 
             await base.OnAfterRenderAsync(firstRender);
+        }
+
+        protected async Task GamesInitialSetup()
+        {
+            await SetPatternAndTournamentCellCount(BracketSize);
+
+            await CheckAndAddNonexistentGamesInDb(pattern!);
+
+
+            FillTournamentFormDb();
+
+            CheckAndFillTeamPreviousGameKeysInDB();
         }
 
         protected virtual void FillTournamentFormDb()
