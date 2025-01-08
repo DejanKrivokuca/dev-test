@@ -16,9 +16,9 @@ using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataLayer.Entities;
 using Microsoft.Extensions.DependencyInjection;
 using Ignyte.MOTB.DataAccess.GroupToUsers;
-using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 
 namespace Ignyte.MOTB.DataLayer.Extensions

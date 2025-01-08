@@ -54,7 +54,7 @@ else
                     <div class="col-lg-7 col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4 class="mb-3">@tournamentName Fantasy Tournament Entry</h4>
+                                <h4 class="mb-3">@tournament?.Name Fantasy Tournament Entry</h4>
                                 <div class="below-title-btn-container btn-group-responsive-max-768">
                                     <button class="btn-base btn-sky-blue" @onclick="PickForMe" title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</button>
                                     @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
@@ -183,7 +183,7 @@ else
                 <div class="modal-header">
                     <div class="modal-title" id="existingFanatasyEntriesModalLabel">
                         <h5>Fantasy entries for tournament:</h5>
-                        <h5>@tournamentName</h5>
+                        <h5>@tournament?.Name</h5>
                     </div>
                     <button type="button" class="close" style="color: red;cursor: pointer;font-size: 1rem;" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">

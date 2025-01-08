@@ -35,7 +35,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
 
         private decimal fantasyTournamentSalaryCap = -1;
-        private string tournamentName = string.Empty;
 
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
@@ -225,131 +224,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         #endregion
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private async Task DataLoadForAddOperation()
-        {
-            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentId);
-
-            var gameTypeKey = groupToTournament.TGameTypeKey;
-            var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
-            tournamentName = tournament.Name;
-            var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
-            officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
-
-            // Get teams
-            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
-
-            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
-
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="fantasyEntry"></param>
-        /// <returns></returns>
-        private async Task DataLoadForEditOperation(FantasyEntry fantasyEntry)
-        {
-            officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
-            var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
-            var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
-            tournamentName = tournament.Name;
-
-            // Get all teams
-            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
-            var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
-
-            // Get currently selected teams
-            selectedTeams = tournamentToTeams.Where(x => currentlySelectedTeamKeys.Contains(x.TTeamKey)).ToList();
-
-            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
-
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tournamentToTeam"></param>
-        private void AddTeam(TournamentToTeam tournamentToTeam)
-        {
-            if (!selectedTeams.Contains(tournamentToTeam))
-            {
-                var currentTotalFantasyValue = selectedTeams.Sum(team => team.FantasyValue);
-
-                if (currentTotalFantasyValue + tournamentToTeam.FantasyValue > fantasyTournamentSalaryCap)
-                {
-                    NotificationReference?.ShowError("Fantasy value limit exceeded");
-                    return;
-                }
-
-                selectedTeams.Add(tournamentToTeam);
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="fantasyEntry"></param>
-        private void SelectFantasyEntry(FantasyEntry fantasyEntry)
-        {
-            selectedTeams.Clear();
-            fantasyEntry.FantasyDraftedTeamList.ToList().ForEach(x =>
-            {
-                var team = tournamentToTeams.FirstOrDefault(t => t.TTeamKey == x.TeamKey);
-                if (team != null)
-                {
-                    selectedTeams.Add(team);
-                }
-            });
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tournamentToTeam"></param>
-        private void RemoveTeam(TournamentToTeam tournamentToTeam)
-        {
-            selectedTeams.Remove(tournamentToTeam);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tournamentToTeam"></param>
-        /// <returns></returns>
-        private string IsTeamSelectedClass(TournamentToTeam tournamentToTeam)
-        {
-            if (selectedTeams.Contains(tournamentToTeam))
-            {
-                return "btn btn-success btn-circle";
-            }
-            else
-            {
-                return "btn btn-outline-primary btn-circle border-2";
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="tournamentToTeam"></param>
-        /// <returns></returns>
-        private string IsTeamSelectedIClass(TournamentToTeam tournamentToTeam)
-        {
-            if (selectedTeams.Contains(tournamentToTeam))
-            {
-                return "fa-sharp fa-solid fa-check  fa-xl";
-            }
-            else
-            {
-                return "fa-sharp fa-solid fa-plus fa-xl";
-            }
-        }
+        #region PickForMe
 
         /// <summary>
         /// 
@@ -410,6 +285,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             return selected;
         }
 
+        #endregion
+
+        #region CopyExistingEntry
+
         /// <summary>
         /// 
         /// </summary>
@@ -418,16 +297,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private async Task CopyExistingEntry(MouseEventArgs arg)
         {
             IsModalLoading = true;
-            fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).ToList();
+            fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).OrderBy(entry => entry.Name).ToList();
 
             IsModalLoading = false;
             StateHasChanged();
         }
 
-        private Task RemoveAllTeams()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntry"></param>
+        private void SelectFantasyEntry(FantasyEntry fantasyEntry)
         {
             selectedTeams.Clear();
-            return Task.CompletedTask;
+            fantasyEntry.FantasyDraftedTeamList.ToList().ForEach(x =>
+            {
+                var team = tournamentToTeams.FirstOrDefault(t => t.TTeamKey == x.TeamKey);
+                if (team != null)
+                {
+                    selectedTeams.Add(team);
+                }
+            });
         }
 
         /// <summary>
@@ -439,7 +329,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <returns></returns>
         private int TeamsCountAndValues(FantasyEntry fantasyEntry, out string teamText, out int teamsValue)
         {
-            var teamsCount = @fantasyEntry.FantasyDraftedTeamList.Count;
+            var teamsCount = fantasyEntry.FantasyDraftedTeamList.Count;
             teamText = teamsCount == 1 ? "team" : "teams";
 
             teamsValue = 0;
@@ -454,5 +344,127 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             return teamsCount;
         }
+
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task DataLoadForAddOperation()
+        {
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentId);
+
+            var gameTypeKey = groupToTournament.TGameTypeKey;
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
+            officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
+
+            // Get teams
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+
+            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="fantasyEntry"></param>
+        /// <returns></returns>
+        private async Task DataLoadForEditOperation(FantasyEntry fantasyEntry)
+        {
+            officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
+            var tournamentKey = groupToTournament.TTournamentKey;
+            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+
+            // Get all teams
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+            var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
+
+            // Get currently selected teams
+            selectedTeams = tournamentToTeams.Where(x => currentlySelectedTeamKeys.Contains(x.TTeamKey)).ToList();
+
+            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        private void AddTeam(TournamentToTeam tournamentToTeam)
+        {
+            if (!selectedTeams.Contains(tournamentToTeam))
+            {
+                var currentTotalFantasyValue = selectedTeams.Sum(team => team.FantasyValue);
+
+                if (currentTotalFantasyValue + tournamentToTeam.FantasyValue > fantasyTournamentSalaryCap)
+                {
+                    NotificationReference?.ShowError("Fantasy value limit exceeded");
+                    return;
+                }
+
+                selectedTeams.Add(tournamentToTeam);
+            }
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        private void RemoveTeam(TournamentToTeam tournamentToTeam)
+        {
+            selectedTeams.Remove(tournamentToTeam);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private Task RemoveAllTeams()
+        {
+            selectedTeams.Clear();
+            return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        /// <returns></returns>
+        private string IsTeamSelectedClass(TournamentToTeam tournamentToTeam)
+        {
+            if (selectedTeams.Contains(tournamentToTeam))
+            {
+                return "btn btn-success btn-circle";
+            }
+            else
+            {
+                return "btn btn-outline-primary btn-circle border-2";
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentToTeam"></param>
+        /// <returns></returns>
+        private string IsTeamSelectedIClass(TournamentToTeam tournamentToTeam)
+        {
+            if (selectedTeams.Contains(tournamentToTeam))
+            {
+                return "fa-sharp fa-solid fa-check  fa-xl";
+            }
+            else
+            {
+                return "fa-sharp fa-solid fa-plus fa-xl";
+            }
+        }
+
+
     }
 }

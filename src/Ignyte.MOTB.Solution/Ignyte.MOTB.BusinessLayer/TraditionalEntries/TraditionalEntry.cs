@@ -1,9 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Csla;
 using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
 
-namespace Ignyte.MOTB.BusinessLayer.TraditionalEntry
+namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
 {
     [Serializable]
     public partial class TraditionalEntry : BusinessBase<TraditionalEntry>

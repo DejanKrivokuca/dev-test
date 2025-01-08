@@ -1,6 +1,5 @@
 ﻿using Ignyte.MOTB.DataAccess.Countries;
 using Ignyte.MOTB.DataAccess;
-using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Messages;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
@@ -8,6 +7,13 @@ using Microsoft.Extensions.Logging;
 using System.Runtime.InteropServices;
 using Ignyte.MOTB.DataAccess.Games;
 using System.Security.Cryptography.Xml;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Model;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -30,18 +36,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<TraditionalEntryDTO>> FetchAsync()
         {
             var dbEntries = await TTraditionalEntry.SelectAllAsync();
-            var result = from r in dbEntries
-                         select new TraditionalEntryDTO()
-                         {
-                             Key = r.Key,
-                             TIdentityUserId = r.TIdentityUserId,
-                             TBracketKey = r.TBracketKey,
-                             TOfficialTournamentToGameTypeKey = r.TOfficialTournamentToGameTypeKey,
-                             TGroupToTournamentKey = r.TGroupToTournamentKey,
-                             Name = r.Name,
-                             DateTimeEntered = r.DateTimeEntered,
-                             DateTimeUpdated = r.DateTimeUpdated
-                         };
+            var result = dbEntries.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -52,19 +47,173 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<TraditionalEntryDTO> Fetch()
         {
             var dbEntries = TTraditionalEntry.SelectAll();
-            var result = from r in dbEntries
-                         select new TraditionalEntryDTO()
-                         {
-                             Key = r.Key,
-                             TIdentityUserId = r.TIdentityUserId,
-                             TBracketKey = r.TBracketKey,
-                             TOfficialTournamentToGameTypeKey = r.TOfficialTournamentToGameTypeKey,
-                             TGroupToTournamentKey = r.TGroupToTournamentKey,
-                             Name = r.Name,
-                             DateTimeEntered = r.DateTimeEntered,
-                             DateTimeUpdated = r.DateTimeUpdated
-                         };
+            var result = dbEntries.Select(r => CreateDTO(r));
             return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<TraditionalEntryDTO>> FetchAsync(string nameFilter)
+        {
+            var dbTraditionalEntries = await TTraditionalEntry.SelectByFieldAsync("Name", nameFilter);
+            var result = dbTraditionalEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public List<TraditionalEntryDTO> Fetch(string nameFilter)
+        {
+            var dbTraditionalEntries = TTraditionalEntry.SelectByField("Name", nameFilter);
+            var result = dbTraditionalEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<TraditionalEntryListWithTotalCountModel> FetchAsyncPaged(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+            if (traditionalEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (traditionalEntryListQueryPageObject.Take <= 0) return new TraditionalEntryListWithTotalCountModel();
+
+                var predict = CreatePredict(traditionalEntryListQueryPageObject);
+
+                var dbTraditionalEntryTotalCount = await GetCountOverPredictAsync(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(traditionalEntryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbTraditionalEntryTotalCount / (int)traditionalEntryListQueryPageObject.Take);
+
+                var pageSize = traditionalEntryListQueryPageObject.Take;
+                var goToPage = (traditionalEntryListQueryPageObject.Take + traditionalEntryListQueryPageObject.Skip) /
+                               traditionalEntryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbTraditionalEntryDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new TraditionalEntryListWithTotalCountModel()
+                { TotalCount = dbTraditionalEntryTotalCount, TraditionalEntryList = dbTraditionalEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {traditionalEntryListQueryPageObject.Take}, pageCountParameter: {traditionalEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public TraditionalEntryListWithTotalCountModel FetchPaged(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+            if (traditionalEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (traditionalEntryListQueryPageObject.Take <= 0) return new TraditionalEntryListWithTotalCountModel();
+
+                var predict = CreatePredict(traditionalEntryListQueryPageObject);
+                var dbTraditionalEntryTotalCount = GetCountOverPredict(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(traditionalEntryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbTraditionalEntryTotalCount / (int)traditionalEntryListQueryPageObject.Take);
+
+                var pageSize = traditionalEntryListQueryPageObject.Take;
+                var goToPage = (traditionalEntryListQueryPageObject.Take + traditionalEntryListQueryPageObject.Skip) /
+                               traditionalEntryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbTraditionalEntryDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+
+                return new TraditionalEntryListWithTotalCountModel()
+                { TotalCount = dbTraditionalEntryTotalCount, TraditionalEntryList = dbTraditionalEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {traditionalEntryListQueryPageObject.Take}, pageCountParameter: {traditionalEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchAsyncPagedTotalCount(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+            if (traditionalEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (traditionalEntryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(traditionalEntryListQueryPageObject);
+
+                return await GetCountOverPredictAsync(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {traditionalEntryListQueryPageObject.Take}, pageCountParameter: {traditionalEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+            if (traditionalEntryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (traditionalEntryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(traditionalEntryListQueryPageObject);
+                return GetCountOverPredict(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {traditionalEntryListQueryPageObject.Take}, pageCountParameter: {traditionalEntryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<TraditionalEntryDTO> FetchAsync(Guid key)
+        {
+            var dbTraditionalEntry = await TTraditionalEntry.SelectOneAsync(new TTraditionalEntryPrimaryKey(key));
+            if (dbTraditionalEntry == null)
+                throw new DataNotFoundException("Project");
+            var result = CreateDTO(dbTraditionalEntry);
+
+            return result;
         }
 
         /// <summary>
@@ -92,6 +241,36 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 };
 
             return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="officialTournamentToGameTypeKey"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<List<TraditionalEntryDTO>> FetchAsync(Guid userId, Guid officialTournamentToGameTypeKey)
+        {
+            var dbTraditionalEntries = await TTraditionalEntry.SelectByPredictAsync($"[TIdentityUserId] like '{userId}' AND [TOfficialTournamentToGameTypeKey] like '{officialTournamentToGameTypeKey}'");
+            var result = dbTraditionalEntries.Select(r => CreateDTO(r));
+
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="officialTournamentToGameTypeKey"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public List<TraditionalEntryDTO> Fetch(Guid userId, Guid officialTournamentToGameTypeKey)
+        {
+            var dbTraditionalEntries = TTraditionalEntry.SelectByPredict($"[TIdentityUserId] like '{userId}' AND [TOfficialTournamentToGameTypeKey] like '{officialTournamentToGameTypeKey}'");
+            var result = dbTraditionalEntries.Select(r => CreateDTO(r));
+
+            return result.ToList();
         }
 
         /// <summary>
@@ -225,6 +404,143 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return await Task.FromResult(false);
+        }
+
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(traditionalEntryListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{traditionalEntryListQueryPageObject.SortBy}]{GetSortDirection(traditionalEntryListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await TTraditionalEntry.SelectAllCountAsync();
+            }
+            else
+            {
+                return await TTraditionalEntry.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TTraditionalEntry.SelectAllCount();
+            }
+            else
+            {
+                return TTraditionalEntry.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<TraditionalEntryDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await TTraditionalEntry.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TTraditionalEntry.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<TraditionalEntryDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TTraditionalEntry.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return TTraditionalEntry.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Creates a TraditionalEntryDTO from a TTraditionalEntry entity.
+        /// </summary>
+        /// <param name="r">The TTraditionalEntry entity.</param>
+        /// <returns>A new TraditionalEntryDTO instance.</returns>
+        private static TraditionalEntryDTO CreateDTO(TTraditionalEntry r)
+        {
+            return new TraditionalEntryDTO
+            {
+                Key = r.Key,
+                Name = r.Name,
+                TIdentityUserId = r.TIdentityUserId,
+                TBracketKey = r.TBracketKey,
+                TOfficialTournamentToGameTypeKey = r.TOfficialTournamentToGameTypeKey,
+                TGroupToTournamentKey = r.TGroupToTournamentKey,
+                DateTimeEntered = r.DateTimeEntered,
+                DateTimeUpdated = r.DateTimeUpdated
+            };
+        }
+
+        // Helper method to map SortDirection enum to SQL direction string
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntryListQueryPageObject"></param>
+        /// <returns></returns>
+        private static string CreatePredict(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
+        {
+           //return $"[Name] LIKE '%{traditionalEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{traditionalEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{traditionalEntryListQueryPageObject.DescriptionSearchTerm}%'";
+           return string.Empty;
         }
     }
 }

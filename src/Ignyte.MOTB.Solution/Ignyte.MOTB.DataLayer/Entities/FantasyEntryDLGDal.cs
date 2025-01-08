@@ -545,7 +545,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private static string CreatePredict(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
         {
             //return $"[Name] LIKE '%{fantasyEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{fantasyEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{fantasyEntryListQueryPageObject.DescriptionSearchTerm}%'";
-            return "";
+            return string.Empty;
         }
     }
 }

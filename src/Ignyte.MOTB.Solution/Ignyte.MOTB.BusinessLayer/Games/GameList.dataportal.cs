@@ -1,6 +1,5 @@
 ﻿using Csla;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
-using Ignyte.MOTB.DataAccess.Entries.TraditionalEntry;
 using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 
