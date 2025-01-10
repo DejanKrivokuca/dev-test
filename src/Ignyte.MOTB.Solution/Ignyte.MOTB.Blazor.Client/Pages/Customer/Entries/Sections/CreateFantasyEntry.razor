@@ -98,7 +98,7 @@ else
                                         <div class="row group-create-entry-list-row">
                                             <div class="col-8">
                                                 <div class="row">
-@*                                                     <div class="col-4 col-md-3 d-flex-items-v-center">
+                                                    @*                                                     <div class="col-4 col-md-3 d-flex-items-v-center">
                                                         <div class="group-create-entry-team-image">
                                                             <img src="assets/images/uk.png" alt="">
                                                         </div>
@@ -170,9 +170,10 @@ else
                         </div>
                     </div>
                 </div>
-
+                <div class="mt-5">
+                    <div type="button" class="btn btn-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</div> 
+                </div>
             </div>
-
         </section>
     </MainContainer>
 

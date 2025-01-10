@@ -2,6 +2,7 @@
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Countries;
+using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Messages;
@@ -55,8 +56,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddScoped<IOfficialTournamentToGameTypeDal, OfficialTournamentToGameTypeDLGDal>();
             services.AddTransient<IFantasyDraftedTeamDal, FantasyDraftedTeamDLGDal>();
             services.AddTransient<ITraditionalEntryDal, TraditionalEntryDLGDal>();
-
-
+            services.AddTransient<IEntryDal, EntryDLGDal>();
         }
     }
 }

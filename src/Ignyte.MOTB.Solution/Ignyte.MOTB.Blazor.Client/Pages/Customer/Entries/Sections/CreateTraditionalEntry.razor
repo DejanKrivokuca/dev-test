@@ -87,9 +87,10 @@ else
                         <BracketWinnerSelection @ref="bracketWinnerSelection" Games="@GetBracketInitialGames()" BracketKey="@GetBracketKey()" BracketSize="@GetBracketSize()"/>
                     </div>
                 </div>
-
+                <div class="mt-5">
+                    <div type="button" class="btn btn-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</div>
+                </div>
             </div>
-
         </section>
     </MainContainer>
     
@@ -154,4 +155,3 @@ else
         </div>
     }
 
-}

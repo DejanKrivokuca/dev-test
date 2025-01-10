@@ -59,6 +59,7 @@
     <Folder Include="dbo\" />
     <Folder Include="dbo\Tables\" />
     <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="dbo\Views\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\TTraditionalEntry.sql" />
@@ -923,6 +924,19 @@
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Views\VEntry.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectByFieldPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectAllPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectAllCount.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_SelectAll.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_ExistsByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VEntry_ExistsByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VEntry_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VEntry_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VEntry_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VEntry_SelectByPredictPaged.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

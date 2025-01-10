@@ -1,0 +1,430 @@
+using Ignyte.MOTB.DataAccess;
+using System.Data.Odbc;
+using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.Entries;
+using Ignyte.MOTB.DataAccess.Entries.Model;
+using Ignyte.MOTB.DataAccess.Entries.Query;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.IdentityModel.Tokens;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
+
+namespace Ignyte.MOTB.DataLayer.Entities
+{
+    public class EntryDLGDal : IEntryDal
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<EntryDTO>> FetchAsync()
+        {
+            var dbEntries = await VEntry.SelectAllAsync();
+            var result = dbEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public List<EntryDTO> Fetch()
+        {
+            var dbEntries = VEntry.SelectAll();
+            var result = dbEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<EntryDTO>> FetchAsync(string nameFilter)
+        {
+            var dbEntries = await VEntry.SelectByFieldAsync("Name", nameFilter);
+            var result = dbEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public List<EntryDTO> Fetch(string nameFilter)
+        {
+            var dbEntries = VEntry.SelectByField("Name", nameFilter);
+            var result = dbEntries.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<EntryListWithTotalCountModel> FetchAsyncPaged(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            if (entryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (entryListQueryPageObject.Take <= 0) return new EntryListWithTotalCountModel();
+
+                var predict = CreatePredict(entryListQueryPageObject);
+
+                var dbEntryTotalCount = await GetCountOverPredictAsync(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(entryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbEntryTotalCount / (int)entryListQueryPageObject.Take);
+
+                var pageSize = entryListQueryPageObject.Take;
+                var goToPage = (entryListQueryPageObject.Take + entryListQueryPageObject.Skip) /
+                               entryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbEntryDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new EntryListWithTotalCountModel()
+                { TotalCount = dbEntryTotalCount, EntryList = dbEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {entryListQueryPageObject.Take}, pageCountParameter: {entryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public EntryListWithTotalCountModel FetchPaged(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            if (entryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (entryListQueryPageObject.Take <= 0) return new EntryListWithTotalCountModel();
+
+                var predict = CreatePredict(entryListQueryPageObject);
+                var dbEntryTotalCount = GetCountOverPredict(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(entryListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbEntryTotalCount / (int)entryListQueryPageObject.Take);
+
+                var pageSize = entryListQueryPageObject.Take;
+                var goToPage = (entryListQueryPageObject.Take + entryListQueryPageObject.Skip) /
+                               entryListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbEntryDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+
+                return new EntryListWithTotalCountModel()
+                { TotalCount = dbEntryTotalCount, EntryList = dbEntryDTOList };
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {entryListQueryPageObject.Take}, pageCountParameter: {entryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchAsyncPagedTotalCount(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            if (entryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (entryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(entryListQueryPageObject);
+
+                return await GetCountOverPredictAsync(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {entryListQueryPageObject.Take}, pageCountParameter: {entryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            if (entryListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (entryListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(entryListQueryPageObject);
+                return GetCountOverPredict(predict);
+            }
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {entryListQueryPageObject.Take}, pageCountParameter: {entryListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<EntryDTO> FetchAsync(Guid key)
+        {
+            var dbEntry = await VEntry.SelectOneAsync(new VEntryPrimaryKey(key));
+            if (dbEntry == null)
+                throw new DataNotFoundException("Project");
+            var result = CreateDTO(dbEntry);
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public EntryDTO Fetch(Guid key)
+        {
+            var dbEntry = VEntry.SelectOne(new VEntryPrimaryKey(key));
+            if (dbEntry == null)
+                throw new DataNotFoundException("Project");
+            var result = CreateDTO(dbEntry);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(entryListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{entryListQueryPageObject.SortBy}]{GetSortDirection(entryListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await VEntry.SelectAllCountAsync();
+            }
+            else
+            { 
+                return await VEntry.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return VEntry.SelectAllCount();
+            }
+            else
+            {
+                return VEntry.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<EntryDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await VEntry.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await VEntry.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<EntryDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return VEntry.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return VEntry.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Creates a EntryDTO from a VEntry entity.
+        /// </summary>
+        /// <param name="item">The VEntry entity.</param>
+        /// <returns>A new EntryDTO instance.</returns>
+        private static EntryDTO CreateDTO(VEntry item)
+        {
+            var dbUser = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(item.TIdentityUserId));
+            
+            var tournamentName = string.Empty;
+            var groupName = string.Empty;
+            var teamName = string.Empty;
+            var isGroupPublic = false;
+
+            if (item.TOfficialTournamentToGameTypeKey != null)
+            {
+                var dbTournamentToGameType =
+                    TOfficialTournamentToGameType.SelectOne(
+                        new TOfficialTournamentToGameTypePrimaryKey(item.TOfficialTournamentToGameTypeKey));
+                if (dbTournamentToGameType != null)
+                {
+                    var dbTournament =
+                        TTournament.SelectOne(new TTournamentPrimaryKey(dbTournamentToGameType.TTournamentKey));
+
+                    if (dbTournament != null)
+                    {
+                        tournamentName = dbTournament.Name;
+                    }
+                }
+            }
+
+            if (item.TGroupToTournamentKey != null)
+            {
+                var dbGroupToTournament =
+                    TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(item.TGroupToTournamentKey));
+                if (dbGroupToTournament != null)
+                {
+                    var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(dbGroupToTournament.TGroupKey));
+                    if (dbGroup != null)
+                    {
+                        isGroupPublic = dbGroup.IsPublic ?? false;
+                        groupName = dbGroup.Name;
+                    }
+                }
+
+            }
+
+            if (item.TTeamKey != null)
+            {
+                var dbTeam = TTeam.SelectOne(new TTeamPrimaryKey(item.TTeamKey));
+
+                if (dbTeam != null)
+                {
+                    teamName = dbTeam.Name;
+                }
+            }
+
+
+
+            return new EntryDTO
+            {
+                Key = item.Key,
+                Name = item.Name,
+                Type = item.Type.Replace("Entry", ""),
+                TIdentityUserId = item.TIdentityUserId,
+                Username = dbUser?.Username ?? string.Empty,
+                TBracketKey = item.TBracketKey,
+                TOfficialTournamentToGameTypeKey = item.TOfficialTournamentToGameTypeKey,
+                TournamentName = tournamentName,
+                TGroupToTournamentKey = item.TGroupToTournamentKey,
+                GroupName = groupName,
+                IsGroupPublic = isGroupPublic,
+                TTeamKey = item.TTeamKey,
+                TeamName = teamName,
+                DateTimeEntered = item.DateTimeEntered,
+                DateTimeUpdated = item.DateTimeUpdated,
+                Rank = 0,
+                Points = 0,
+                PossiblePoints = 0
+            };
+        }
+
+        // Helper method to map SortDirection enum to SQL direction string
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        private static string CreatePredict(EntryListQueryPageObject entryListQueryPageObject)
+        {
+            var predict =
+                $"([Name] LIKE '%{entryListQueryPageObject.NameSearchTerm}%' OR [Name] IS NULL) AND [Type] LIKE '%{entryListQueryPageObject.TypeSearchTerm}%'";
+
+            var predictGameType = $"[TIdentityUserId] IN ('{entryListQueryPageObject.UserIdSearchTerm}')";
+
+            if (predict == String.Empty && entryListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            {
+                predict = predictGameType;
+            }
+            else if (predict != String.Empty && entryListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            {
+                predict = predict + " AND " + predictGameType;
+            }
+            return predict;
+            //return string.Empty;
+        }
+    }
+}
+
