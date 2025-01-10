@@ -1120,6 +1120,8 @@ textarea {
     }
 
 /* custom select css end*/
+
+
 .select-view-bracket-field-section {
     display: flex;
     align-items: center;
@@ -1144,6 +1146,11 @@ textarea {
         .view-bracket-button-section button:hover {
             background: #3A4178;
         }
+
+
+.input-label-button-group .view-bracket-button-section .create-btn {
+    width:100%;
+}
 
 .btn-orange-blue-hover {
     background: #F38A29;
@@ -1576,6 +1583,11 @@ textarea {
             padding: 8px 14px;
             line-height: 1.1;
         }
+
+    .input-label-button-group .view-bracket-button-section .create-btn {
+        padding-top: 10.5px;
+        padding-bottom: 10.5px;
+    }
 }
 
 @media (max-width: 575.98px) {
@@ -2000,6 +2012,13 @@ textarea {
         color: #7178A7;
         font-size: 16px;
     }
+
+.text-danger,
+.text-warning,
+.text-info {
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+}
 
 .group-name-short-name-field-input-label .text-danger,
 .group-name-short-name-field-input-label .text-warning,
@@ -2993,6 +3012,14 @@ textarea {
     margin: 60px 0px;
 }
 
+.official-tournament-dashboard-search-field-section > label {
+    color: #0E0E0E;
+}
+
+    .official-tournament-dashboard-search-field-section > label .red-color {
+        padding-left:0.25rem;
+    }
+
 .official-tournament-dashboard-search-field-section input {
     width: 100%;
     padding: 11px 50px 11px 25px;
@@ -3616,6 +3643,12 @@ h6.group-subtitle {
 
 .group-create-entry-list {
     padding: 22px;
+}
+
+.group-create-entry-list-row {
+    align-items: center;
+    padding: 5px 0;
+    margin-bottom:5px;
 }
 
 .group-create-entry-list, .create-entry-selected {
@@ -4813,7 +4846,7 @@ h6.group-subtitle {
 }
 
     .individual-group-table-sm thead {
-        background: #DFE1ED;
+        background: #DFE1ED !important;
     }
 
         .individual-group-table-sm thead tr th {
@@ -4826,6 +4859,10 @@ h6.group-subtitle {
         padding: 18px 9px;
         min-height: initial;
         font-size: 15px;
+    }
+
+    .individual-group-table-sm th.col-title {
+        background: none;
     }
 
     .individual-group-table-sm tbody tr td {
@@ -5149,11 +5186,82 @@ h6.group-subtitle {
     cursor: pointer;
 }
 
+/* Modals */
+.modal-backdrop {
+    z-index: 10005;
+}
+
+.modal {
+    z-index: 10010;
+}
+
 .modal-content {
     background-color: #F1F2F9;
+    border-radius: 0.75rem;
+}
+
+.modal-header {
+    border-top-left-radius: calc(0.75rem - 2px);
+    border-top-right-radius: calc(0.75rem - 2px);
+}
+
+.modal-create-new-entry .modal-content {
+    background-color: #fff;
+}
+
+.modal-create-new-entry .close {
+    color: #717695;
+    padding: 2px 10px;
+    background-color:#fff;
+    transition: all 0.2s ease-in-out;
+}
+
+    .modal-create-new-entry .close:hover {
+        color: #e52e2e;
+        transform: rotate(90deg);
+    }
+
+.modal-create-new-entry .modal-title h4 {
+    font-size: 1rem;
+
+}
+.modal-create-new-entry .modal-title h4 {
+    color: #0E0E0E;
+    font-family: 'Tw Cen MT', sans-serif;
+    font-weight: 600;
+    font-size:1.75rem;
+}
+
+.modal-header-blue {
+    background-color: #008cd6;
+    color:#fff;
+}
+
+    .modal-header-blue .modal-title h4 {
+        color: #fff;
+    }
+
+    .modal-header-blue .modal-title h5 {
+        color: rgba(255,255,255,0.75);
+    }
+
+    .modal-header-blue .close {
+        background-color: transparent;
+        color: #fff;
+    }
+
+.modal-create-new-entry .modal-body {
+    padding:0;
+}
+
+.modal-create-new-entry .modal-body .group-create-entry-list {
+    padding: 30px;
+    border:0;
 }
 
 /* bootstrap mod end */
+
+
 
 /* telerik notification start */
 .custom-notification-parent {

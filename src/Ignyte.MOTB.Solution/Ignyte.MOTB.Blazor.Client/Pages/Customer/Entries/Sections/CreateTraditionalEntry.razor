@@ -65,15 +65,16 @@ else
                         </div>
                     </div>
                     <div class="col-lg-5 col-xl-4">
-                        <div class="row">
+                        <div class="row input-label-button-group">
                             <div class="col-8 col-sm-9 col-lg-8">
                                 <div class="official-tournament-dashboard-search-field-section">
                                     <TextInputRow Property="@(traditionalEntryViewModel.GetPropertyInfo(() => traditionalEntryViewModel.Model.Name))" UseInternalCss="false"></TextInputRow>
                                     
                                 </div>
                             </div>
-                            <div class="col-4 col-sm-3 col-lg-4">
+                            <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                 <div class="view-bracket-button-section">
+                                    <span class="d-block">&nbsp;</span>
                                     <button class="create-btn" @onclick="SaveEntry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
                                 </div>
                             </div>
@@ -93,15 +94,15 @@ else
     </MainContainer>
     
         <!-- Modal -->
-        <div class="modal fade" id="existingTraditionalEntriesModal" tabindex="-1" role="dialog" aria-labelledby="existingTraditionalEntriesModallLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
+        <div class="modal modal-create-new-entry fade" id="existingTraditionalEntriesModal" tabindex="-1" role="dialog" aria-labelledby="existingTraditionalEntriesModallLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
                 <div class="modal-content">
-                    <div class="modal-header">
+                <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="existingTraditionalEntriesModalLabel">
-                            <h5>Traditional entries for tournament:</h5>
-                            <h5>@tournament?.Name</h5>
+                            <h5>Traditional entries for tournament</h5>
+                            <h4>@tournament?.Name</h4>
                         </div>
-                        <button type="button" class="close" style="color: red;cursor: pointer;font-size: 1rem;" data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">
                                 <i class="fa fa-times fa-2x"></i>
                             </span>
@@ -116,11 +117,11 @@ else
                                 }
                                 else if (traditionalEntries != null && traditionalEntries.Any())
                                 {
-                                    <table class="table table-striped table-hover table-bordered align-middle">
+                                <table class="table table-striped table-hover table-bordered align-middle individual-group-table-sm">
                                         <thead class="table-primary">
                                         <tr>
-                                            <th scope="col">Name</th>
-                                            <th scope="col" class="text-center">Action</th>
+                                            <th scope="col" class="col-title">Name</th>
+                                            <th scope="col" class="text-center col-title">Action</th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -147,6 +148,7 @@ else
                             </div>
                         </div>
                     </div>
+                    <div class="modal-footer"></div>
                 </div>
             </div>
         </div>
