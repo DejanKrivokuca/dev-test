@@ -1,0 +1,15 @@
+::deep .name-width {
+    max-width: 300px;
+    min-width: 300px;
+}
+
+::deep .value-width {
+    max-width: 150px;
+    min-width: 150px;
+}
+
+::deep .description-width {
+    max-width: 200px;
+    min-width: 200px;
+}
+

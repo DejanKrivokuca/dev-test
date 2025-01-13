@@ -1,3 +1,4 @@
+using System.Data.Common;
 using Ignyte.MOTB.DataAccess;
 using System.Data.Odbc;
 using System.Diagnostics.CodeAnalysis;
@@ -405,25 +406,80 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="entryListQueryPageObject"></param>
         /// <returns></returns>
         private static string CreatePredict(EntryListQueryPageObject entryListQueryPageObject)
         {
-            var predict =
-                $"([Name] LIKE '%{entryListQueryPageObject.NameSearchTerm}%' OR [Name] IS NULL) AND [Type] LIKE '%{entryListQueryPageObject.TypeSearchTerm}%'";
+            var predict = string.Empty;
 
-            var predictGameType = $"[TIdentityUserId] IN ('{entryListQueryPageObject.UserIdSearchTerm}')";
+            if (!entryListQueryPageObject.TournamentNameSearchTerm.IsNullOrEmpty())
+            {
+                var dbTournamentsWhere = $"[TOfficialTournamentToGameTypeKey] IN (select ot.[Key] from TOfficialTournamentToGameType ot where ot.TTournamentKey in (select t.[Key] from TTournament t where t.[Name] LIKE '%{entryListQueryPageObject.TournamentNameSearchTerm}%'))";
+                predict = AppendCondition(predict, dbTournamentsWhere);
+            }
 
-            if (predict == String.Empty && entryListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            if (!entryListQueryPageObject.GroupNameSearchTerm.IsNullOrEmpty())
             {
-                predict = predictGameType;
+                var dbGroupsWhere = $"[TGroupToTournamentKey] IN ( select gtt.[Key] from TGroupToTournament gtt where gtt.TGroupKey in (select g.[Key] from TGroup g where g.[Name] LIKE '%{entryListQueryPageObject.GroupNameSearchTerm}%' ))";
+                predict = AppendCondition(predict, dbGroupsWhere);
             }
-            else if (predict != String.Empty && entryListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+
+            if (!entryListQueryPageObject.UsernameSearchTerm.IsNullOrEmpty())
             {
-                predict = predict + " AND " + predictGameType;
+                var dbUsersWhere = $"[TIdentityUserId] IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.UsernameSearchTerm}%' )";
+                predict = AppendCondition(predict, dbUsersWhere);
             }
+
+            if (entryListQueryPageObject is { FromDateTimeEntered: not null, ToDateTimeEntered: not null })
+            {
+                if (entryListQueryPageObject.ToDateTimeEntered > entryListQueryPageObject.FromDateTimeEntered)
+                {
+                    var dbDateTimeEntered =
+                        $"[DateTimeEntered] BETWEEN '{entryListQueryPageObject.FromDateTimeEntered.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeEntered.Value.ToString("O")}'";
+                    predict = AppendCondition(predict, dbDateTimeEntered);
+                }
+            }
+
+            if (entryListQueryPageObject is { FromDateTimeUpdated: not null, ToDateTimeUpdated: not null })
+            {
+                if (entryListQueryPageObject.ToDateTimeUpdated > entryListQueryPageObject.FromDateTimeUpdated)
+                {
+                    var dbDateTimeUpdated =
+                        $"[DateTimeUpdated] BETWEEN '{entryListQueryPageObject.FromDateTimeUpdated.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeUpdated.Value.ToString("O")}'";
+                    predict = AppendCondition(predict, dbDateTimeUpdated);
+                }
+            }
+
+            if (!entryListQueryPageObject.NameSearchTerm.IsNullOrEmpty())
+            {
+                var dbName = $"([Name] LIKE '%{entryListQueryPageObject.NameSearchTerm}%' OR [Name] IS NULL)";
+                predict = AppendCondition(predict, dbName);
+            }
+
+            if (!entryListQueryPageObject.TypeSearchTerm.IsNullOrEmpty())
+            {
+                var dbType = $"[Type] LIKE '%{entryListQueryPageObject.TypeSearchTerm}%'";
+                predict = AppendCondition(predict, dbType);
+            }
+
+            if (entryListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            {
+                var dbIdentityUserId = $"[TIdentityUserId] IN ('{entryListQueryPageObject.UserIdSearchTerm}')";
+                predict = AppendCondition(predict, dbIdentityUserId);
+            }
+
             return predict;
-            //return string.Empty;
         }
     }
 }

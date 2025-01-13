@@ -11,7 +11,15 @@ namespace Ignyte.MOTB.DataAccess.Entries.Query
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public string NameSearchTerm { get; set; } = "";
         public string TypeSearchTerm { get; set; } = "";
+        public string UsernameSearchTerm { get; set; } = "";
+        public string GroupNameSearchTerm { get; set; } = "";
+        public string TournamentNameSearchTerm { get; set; } = "";
         public Guid UserIdSearchTerm { get; set; } = Guid.Empty;
+
+        public DateOnly? FromDateTimeEntered { get; set; }
+        public DateOnly? ToDateTimeEntered { get; set; }
+        public DateOnly? FromDateTimeUpdated { get; set; }
+        public DateOnly? ToDateTimeUpdated { get; set; }
     }
 }
 

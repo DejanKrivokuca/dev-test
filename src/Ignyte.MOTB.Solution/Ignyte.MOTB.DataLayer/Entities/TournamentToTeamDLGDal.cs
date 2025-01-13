@@ -608,7 +608,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string CreatePredict(TournamentToTeamListQueryPageObject tournamentToTeamListQueryPageObject)
         {
-			// $"[Name] LIKE '%{tournamentToTeamListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{tournamentToTeamListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{tournamentToTeamListQueryPageObject.DescriptionSearchTerm}%'";
+            // $"[Name] LIKE '%{tournamentToTeamListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{tournamentToTeamListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{tournamentToTeamListQueryPageObject.DescriptionSearchTerm}%'";
             return $"";
         }
     }
