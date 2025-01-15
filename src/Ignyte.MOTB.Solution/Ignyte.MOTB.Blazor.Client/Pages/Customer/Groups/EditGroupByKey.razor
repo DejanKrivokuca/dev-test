@@ -135,7 +135,7 @@ else
                                 <tbody>
                                 @foreach (var tournament in listTournaments)
                                 {
-                                                            <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
+                                        <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
                                         <td>@tournament.Name</td>
                                         <td>@tournament.GameType</td>
                                         <td>@tournament.MaxEntriesPerPlayer/Player</td>

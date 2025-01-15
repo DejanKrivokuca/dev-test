@@ -228,11 +228,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
-        public async void ActiveTournamentsRowClicked(Guid? tournamentKey)
+        public async void ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
             listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
-            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey);
+            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
             if (groupTournaments.Count() != 1)
             {
                 throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
