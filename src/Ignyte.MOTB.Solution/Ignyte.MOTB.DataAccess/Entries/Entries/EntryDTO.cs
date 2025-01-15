@@ -36,6 +36,8 @@ namespace Ignyte.MOTB.DataAccess.Entries
         public int Rank { get; set; } = 0;
         public int Points { get; set; } = 0;
         public int PossiblePoints { get; set; } = 0;
+
+        public bool IsCompleted { get; set; } = false;
     }
 }
 

@@ -37,9 +37,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
         private string Type => string.IsNullOrEmpty(_typeFilter) ? "Type" : "Type (F)";
-        private string Username => string.IsNullOrEmpty(_typeFilter) ? "Username" : "Username (F)";
-        private string TournamentName => string.IsNullOrEmpty(_typeFilter) ? "Tournament name" : "Tournament name (F)";
-        private string GroupName => string.IsNullOrEmpty(_typeFilter) ? "Group name" : "Group name (F)";
+        private string Username => string.IsNullOrEmpty(_userNameFilter) ? "Username" : "Username (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? "Tournament name" : "Tournament name (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "Group name" : "Group name (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
 
@@ -322,7 +322,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                             ToDateTimeEntered = _toDateTimeEntered,
                             FromDateTimeUpdated = _fromDateTimeUpdated,
                             ToDateTimeUpdated = _toDateTimeUpdated,
-                            UserIdSearchTerm =Guid.Empty
+                            UserIdSearchTerm = Guid.Empty,
+                            NameOrUsername = "",
+                            UseNameOrUsername = false
                         };
 
                         string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);

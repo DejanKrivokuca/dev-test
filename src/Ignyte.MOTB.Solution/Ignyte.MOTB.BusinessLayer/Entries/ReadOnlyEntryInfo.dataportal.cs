@@ -26,5 +26,6 @@ public partial class ReadOnlyEntryInfo
         Rank = data.Rank;
         Points = data.Points;
         PossiblePoints = data.PossiblePoints;
+        IsCompleted = data.IsCompleted;
     }
 }

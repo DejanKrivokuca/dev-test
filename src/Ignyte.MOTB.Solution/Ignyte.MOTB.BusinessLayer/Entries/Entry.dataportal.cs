@@ -34,6 +34,7 @@ public partial class Entry
         Rank = data.Rank;
         Points = data.Points;
         PossiblePoints = data.PossiblePoints;
+        IsCompleted = data.IsCompleted;
     }
 
     [Fetch]

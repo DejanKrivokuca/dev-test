@@ -32,7 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.7" />
+    <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.8" />
     <PackageReference Include="Ignyte.AddressDataTree" Version="5.1.2" />
     <PackageReference Include="Ignyte.TournamentBracket" Version="5.1.2" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="5.1.2" />

@@ -107,12 +107,12 @@ else
                                     <div>@entry.GroupName</div>
                                 }
                             </TemplateColumn>
-                            <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" />
                             <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
+                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"  />
+                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width"  />
                             <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</div> 
                             </TemplateColumn> 

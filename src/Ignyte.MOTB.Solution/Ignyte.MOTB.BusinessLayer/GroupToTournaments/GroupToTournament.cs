@@ -57,7 +57,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(TMessageBoardProperty, value);
         }
 
-        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name, friendlyName:"Group name");
         [Required]
         public string Name
         {

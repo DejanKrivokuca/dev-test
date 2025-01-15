@@ -1,14 +1,15 @@
 ﻿@page "/customer/grouptournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
-@using Ignyte.MOTB.BusinessLayer.Groups
+@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
+
+@using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
-@using Telerik.Blazor.Components
-@using Telerik.Blazor
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Game
+@using Ignyte.MOTB.BusinessLayer.Users
 
-@attribute [StreamRendering]
+@* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
 
@@ -17,6 +18,13 @@
 @inject IDataPortal<GameType> gameTypePortal
 @inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<GroupToTournament> groupToTournamentViewModel
+
+@inject IDataPortal<EntryList> entryListPortal
+@inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
+@inject IDataPortal<User> userPortal
+
+@inject ViewModel<EntryList> vmEntryList
+
 @inject ILogger<GroupTournamentEdit> Logger
 
 
@@ -45,21 +53,7 @@
 else
 {
     <MainContainer>
-
-        @*            <div class="notification-parent">
-    <TelerikNotification @ref="NotificationComponent"
-    Class="demo-notification"
-    HorizontalPosition="@NotificationHorizontalPosition.Center"
-    VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-    </div> *@
-
-        @* <TelerikButton OnClick="@AddNotification">Add a basic notification</TelerikButton> *@
-
         <TelerikNotification @ref="@NotificationReference" Class="MyTelerikNotification"></TelerikNotification>
-
-        @*          <TelerikButton ThemeColor="@ThemeConstants.Button.ThemeColor.Primary" OnClick="@SayHelloHandler">Say Hello</TelerikButton>
-    <p>@HelloString</p> *@
-
         <section class="individual-group-table-section">
             <div class="container">
 
@@ -67,7 +61,7 @@ else
                     <div class="col-md-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4>@groupToTournamentViewModel.Model.Name @tournamentName<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
+                                <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
                             </div>
                             <div class="group-dashboard-home-desktop-top-icon">
                                 <a href="#"><i class="fa-solid fa-rocket"></i></a>
@@ -128,7 +122,7 @@ else
                                                     </thead>
                                                     <tbody>
                                                         <tr style="vertical-align: middle;">
-                                                            <td>@tournamentName</td>
+                                                            <td>@groupToTournamentViewModel.Model.TournamentName</td>
                                                             <td>Fantasy</td>
                                                             <td>
                                                                 <div class="bracket-name">
@@ -536,437 +530,64 @@ else
                     </TabStripTab>
 
                     <TabStripTab Title="Entries" Class="">
-                        <div class="individual-group-table-total-section group-dashboard-stats-desktop-section group-dashboard-home-desktop-table-leader-board-chat-section for-desktop">
-                             
-                            <div class="container px-0">
-                                <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
-                                    <div class="row align-items-center">
-                                        <div class="col-md-8 col-lg-9 mb-3">
-
-                                            <div class="group-dashboard-setting-filed-input">
-                                                <div class="individual-group-select-section text-start">
-                                                    <div class="individual-group-radio-input-section">
-                                                        <input checked type="radio" id="individual2" name="entry">
-                                                        <label for="individual2">My Entries Only</label>
-                                                        <input type="radio" id="group2" name="entry">
-                                                        <label for="group2" class="select-group-label">All</label>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="col-md-4 col-lg-3 mb-3">
-                                            <div class="official-tournament-dashboard-search-field-section">
-                                                <div class="search-icon">
-                                                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
-                                                </div>
-                                                <input type="text" placeholder="Search">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="group-dashboard-home-desktop-table-total-section">
-                                            <div class="active-tournaments-table-section">
-                                                <table class="table table-bordered individual-group-table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th scope="col">Player</th>
-                                                            <th scope="col">Name</th>
-                                                            <th scope="col">Best Finish</th>
-                                                            <th scope="col">Favorite Team</th>
-                                                            <th scope="col">Most Picked Team</th>
-                                                            <th scope="col">Date Joined</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr style="vertical-align: middle;">
-                                                            <td>Mackpoone</td>
-                                                            <td>2Mark O.</td>
-                                                            <td>Lorem ipsum dolor</td>
-                                                            <td>Net Rippers</td>
-                                                            <td>Ball Hogz</td>
-                                                            <td>1/14/24</td>
-                                                        </tr>
-                                                        <tr style="vertical-align: middle;">
-                                                            <td>Strongboi</td>
-                                                            <td>Peter K.</td>
-                                                            <td>Lorem ipsum dolor</td>
-                                                            <td>Jazz Me Up</td>
-                                                            <td>Net Positive</td>
-                                                            <td>1/12/24</td>
-                                                        </tr>
-                                                        <tr style="vertical-align: middle;">
-                                                            <td>Riggleman</td>
-                                                            <td>Andrew P.</td>
-                                                            <td>Lorem ipsum dolor</td>
-                                                            <td>Travelers</td>
-                                                            <td>Pointing Guards</td>
-                                                            <td>1/10/24</td>
-                                                        </tr>
-                                                        <tr style="vertical-align: middle;">
-                                                            <td>Mackpoone</td>
-                                                            <td>Kavin W.</td>
-                                                            <td>Lorem ipsum dolor</td>
-                                                            <td>The Ball Boyz</td>
-                                                            <td>Unpowered Forwards</td>
-                                                            <td>1/09/24</td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-         
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="for-mobile">
-                            <div class="select-team-faq">
-                                <div class="container">
+                    <section class="individual-group-table-section group-create-section">
+                        <div class="container">
+                                <div class="container-fluid mt-3">
                                     <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
-                                        <div class="row align-items-center">
-                                            <div class="col-md-8 mb-3">
-
+                                        <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
+                                            <div class="col-md-4 col-lg-4">
                                                 <div class="group-dashboard-setting-filed-input">
                                                     <div class="individual-group-select-section text-start">
                                                         <div class="individual-group-radio-input-section">
-                                                            <input checked type="radio" id="individual3" name="select">
-                                                            <label for="individual3">My Entries Only</label>
-                                                            <input type="radio" id="group3" name="select">
-                                                            <label for="group3" class="select-group-label">All</label>
+                                                            <input type="radio" id="myEntries" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
+                                                            <label for="myEntries">My Entries Only</label>
+                                                            <input type="radio" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
+                                                            <label for="allEntries" class="select-group-label">All</label>
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </div>
-                                            <div class="col-md-4 mb-3">
+
+                                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+
+                                            <div class="col-md-2"></div>
+
+                                            <div class="col-md-4 col-lg-3">
                                                 <div class="official-tournament-dashboard-search-field-section">
                                                     <div class="search-icon">
                                                         <button><i class="fa-solid fa-magnifying-glass"></i></button>
                                                     </div>
-                                                    <input type="text" placeholder="Search">
+                                                    <input type="search"
+                                                           placeholder="Search"
+                                                           class="form-control"
+                                                           aria-describedby="nameOrUsernameFilterInput2"
+                                                           @oninput="NameOrUsernameClicked"
+                                                    @oninput:preventDefault>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="faq-blocks">
-                                                <ul class="faq-tab my-entries-mobile-faq-tab">
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>1. Mackpoone</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Player:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Mackpoone</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Name:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Mark O.</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Best Finish:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Lorem ipsum dolor</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Favorite Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Net Rippers</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Most Picked Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Ball Hogz</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Date Joined:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>1/14/24</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>1. Strongboi</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Player:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Strongboi</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Name:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Peter K.</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Best Finish:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Lorem ipsum dolor</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Favorite Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Jazz Me Up</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Most Picked Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Net Positive</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Date Joined:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>1/12/24</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>1. Riggleman</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Player:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Riggleman</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Name:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Andrew P.</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Best Finish:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Lorem ipsum dolor</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Favorite Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Travelers</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Most Picked Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Pointing Guards</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Date Joined:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>1/10/24</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <a href="javascript:void(0);">
-                                                            <div class="team-name-pts-number-section">
-                                                                <div class="team-name">
-                                                                    <h5>1. Mackpoone</h5>
-                                                                </div>
-                                                            </div>
-                                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                                        </a>
-                                                        <div class="faq-content">
-                                                            <div class="team-details-section">
-                                                                <div class="team-details-inner-list-section">
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Player:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Mackpoone</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Name:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Kavin W.</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Best Finish:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Lorem ipsum dolor</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Favorite Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>The Ball Boyz</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="team-details-inner-list-title">
-                                                                            <h5>Most Picked Team:</h5>
-                                                                        </div>
-                                                                        <div class="bracket-name-image-section">
-                                                                            <div class="bracket-name">
-                                                                                <h5>Unpowered Forwards</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="team-details-inner-list-total-section">
-                                                                        <div class="points-gametype-section">
-                                                                            <div class="points-text">
-                                                                                <h5>Date Joined:</h5>
-                                                                            </div>
-                                                                            <div class="points-number">
-                                                                                <h5>1/09/24</h5>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
+                                </div>
+                            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                                <div class="individual-group-table-total-section">
+                                    <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                                        <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
+                                        <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                                        <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
+                                        <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
+                                         <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
+                                        <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                            <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</div>
+                                        </TemplateColumn>
+                                    </QuickGrid>
+                                    <Paginator State="@_pagination"/>
                                 </div>
                             </div>
                         </div>
+                    </section>
                     </TabStripTab>
 
                     <TabStripTab Title="Stats" Class="">
@@ -1662,8 +1283,6 @@ else
                             </div>
                         </div>
                     </TabStripTab>
-
-
                     <TabStripTab Title="Social">
                         <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-dashboard-home-mobile-section">
 
@@ -2002,70 +1621,6 @@ else
         height: 320px;
     }
 </style>
-
-@* @code {
-    TelerikNotification NotificationComponent { get; set; }
-
-    void ShowNotifications()
-    {
-        NotificationComponent.Show(new NotificationModel
-            {
-                Text = "The password isn't right. Can we help you recover your password?",
-                ThemeColor = "error",
-                CloseAfter = 0
-            });
-        NotificationComponent.Show(new NotificationModel
-            {
-                Text = "Looks like you've exceeded your limit. Need an upgrade?",
-                ThemeColor = "warning",
-                CloseAfter = 0
-            });
-        NotificationComponent.Show(new NotificationModel
-            {
-                Text = "Items added to card. Yay!",
-                ThemeColor = "success",
-                CloseAfter = 0
-            });
-        NotificationComponent.Show(new NotificationModel
-            {
-                Text = "We've updated a few things. Check the patch notes!",
-                ThemeColor = "info",
-                CloseAfter = 0
-            });
-    }
-
-    protected override void OnAfterRender(bool firstRender)
-    {
-        ShowNotifications();
-        base.OnAfterRender(firstRender);
-    }
-}
- *@
-
-@* @code {
-    private MarkupString HelloString { get; set; }
-
-    private void SayHelloHandler()
-    {
-        string msg = $"Hello from <strong>Telerik UI for Blazor</strong> at {DateTime.Now.ToString("HH:mm:ss")}!" +
-            "<br /> Now you can use C# to write front-end!";
-
-        HelloString = new MarkupString(msg);
-    }
-} *@
-
-@* @code {
-     public TelerikNotification? NotificationReference { get; set; }
-
-     public void AddNotification()
-     {
-         NotificationReference?.Show(new NotificationModel()
-             {
-                 Text = "Auto Closable Notification",
-                 ThemeColor = ThemeConstants.Notification.ThemeColor.Primary
-             });
-     }
- } *@
 
 <style>
     .MyTelerikNotification .k-notification-container .k-notification {

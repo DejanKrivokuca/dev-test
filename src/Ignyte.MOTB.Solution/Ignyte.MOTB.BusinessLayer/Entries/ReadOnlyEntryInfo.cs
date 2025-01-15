@@ -137,8 +137,12 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             private set => LoadProperty(PossiblePointsProperty, value);
         }
 
-
-
+        public static readonly PropertyInfo<bool> IsCompletedProperty = RegisterProperty<bool>(c => c.IsCompleted);
+        public bool IsCompleted
+        {
+            get => GetProperty(IsCompletedProperty);
+            private set => LoadProperty(IsCompletedProperty, value);
+        }
     }
 }
 

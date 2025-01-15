@@ -88,7 +88,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
@@ -100,13 +100,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
 
                     if (localRenderMode is RenderModes.ServerInteractive)
                     {
-                        StateHasChanged();
-                        _entryListGrid.RefreshDataAsync();
+                        await InvokeAsync(async () =>
+                        {
+                            StateHasChanged();
+                            await _entryListGrid.RefreshDataAsync();
+                        });
                     }
                 }
             }
-
-            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -184,6 +185,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
         private Task EditEntry(Guid entryKey, string entryType)
         {
 
@@ -203,6 +210,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
             return Task.CompletedTask;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
         private async Task EntryTypeFilterChanged(ChangeEventArgs e)
         {
             if (e.Value != null)
@@ -218,15 +230,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                     default:
                         _typeFilter = string.Empty;
                         break;
-
                 }
-                await(_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
             }
             else
             {
                 _typeFilter = string.Empty;
-                await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
             }
+
+            await InvokeAsync(async () =>
+            {
+                await _entryListGrid.RefreshDataAsync();
+            });
         }
     }
 }

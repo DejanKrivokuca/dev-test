@@ -13,9 +13,9 @@
     <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
     <PackageReference Include="Azure.Identity" Version="1.11.4" />
-    <PackageReference Include="Csla" Version="8.2.7" />
-    <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
-    <PackageReference Include="Csla.Blazor" Version="8.2.7" />
+    <PackageReference Include="Csla" Version="8.2.8" />
+    <PackageReference Include="Csla.AspNetCore" Version="8.2.8" />
+    <PackageReference Include="Csla.Blazor" Version="8.2.8" />
     <PackageReference Include="Ignyte.AddressDataTree" Version="5.1.2" />
     <PackageReference Include="Ignyte.TournamentBracket" Version="5.1.2" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="5.1.2" />
