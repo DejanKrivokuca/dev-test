@@ -12,14 +12,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
     public partial class Dashboard : CustomComponentBase
     {
-        public List<Group> listGroups = new List<Group>();
-        public List<Group> listGroupsMemberCount = new List<Group>();
-        public int publicGroupCount = 0;
-        public int privateGroupCount = 0;
         private AuthenticationState authState = null!;
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         public TelerikNotification? NotificationReference { get; set; }
@@ -36,7 +31,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             }
             catch (Exception ex)
             {
-                _errorMessage = ex.Message;
+                NotificationReference?.ShowError($"{ex.Message}");
             }
 
             return claimContent;
@@ -93,11 +88,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             _renderMode = localRenderMode.ToString();
 
             var currentUserId = await GetUserId();
-            listGroups = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+            await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+                NotificationReference?.ShowSuccess("Successfully saved group");
             }
         }
     }
