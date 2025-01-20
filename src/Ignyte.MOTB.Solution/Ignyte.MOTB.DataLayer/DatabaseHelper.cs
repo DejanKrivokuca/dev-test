@@ -1,7 +1,7 @@
 //
 // Class	:	DatabaseHelper.cs
-// Author	:  	Ignyte Software ©  2011 (DLG 5.0.12.0)
-// Date		:	12/11/2024 16:07:37
+// Author	:  	Ignyte.Software ©  2011 (DLG 5.0.14.3)
+// Date		:	1/13/2025 5:03:49 PM
 //
 using Microsoft.Data.SqlClient;
 using Microsoft.Data.Sqlite;
@@ -87,16 +87,14 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>        
         /// Author				Date			                Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
         /// </remarks>
         public DatabaseHelper(SupportedDatabases databaseToUse, string connectionString )
         {
-    	    
-            
-            Initialize(GetFactory(GetFactoryProviderName(databaseToUse)), connectionString);
+    	    Initialize(GetFactory(GetFactoryProviderName(databaseToUse)), connectionString);
         }
     
         /// <summary>
@@ -115,16 +113,14 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>        
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37              Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM              Created function
         /// 
         /// </RevisionHistory>
         /// 
         /// </remarks>
         public DatabaseHelper(SupportedDatabases databaseToUse, string connectionString, SupportedDatabases backupDatabaseToUse, string backupConnectionString )
         {
-    	    
-            
-            Initialize(GetFactory(GetFactoryProviderName(databaseToUse)), connectionString, GetFactory(GetFactoryProviderName(backupDatabaseToUse)), backupConnectionString);
+    	    Initialize(GetFactory(GetFactoryProviderName(databaseToUse)), connectionString, GetFactory(GetFactoryProviderName(backupDatabaseToUse)), backupConnectionString);
         }
     
         /// <summary>
@@ -140,7 +136,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -180,7 +176,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37			Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM			Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -366,7 +362,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -426,7 +422,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -497,7 +493,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -546,7 +542,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -593,7 +589,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -638,7 +634,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -658,7 +654,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -752,7 +748,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -800,7 +796,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -848,7 +844,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -896,7 +892,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -953,7 +949,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -975,7 +971,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -1009,7 +1005,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -1048,7 +1044,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author					        Date		    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -1088,7 +1084,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -1129,7 +1125,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author					        Date		    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -1217,13 +1213,14 @@ namespace Ignyte.MOTB.DataLayer
                     CurrentConnection.Open();
                 }
     
-                var stopwatch = new StopWatch();
+                var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (TransactionHelper.IsInTransactionMode)
                     executionResult.Result = TransactionHelper.ExecuteNonQuery((DatabaseHelper)this.MemberwiseClone());
                 else
     				executionResult.Result = CurrentCommand.ExecuteNonQuery();
     
-                LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+
+                LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
                 LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1280,13 +1277,14 @@ namespace Ignyte.MOTB.DataLayer
     				await CurrentConnection.OpenAsync();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = await TransactionHelper.ExecuteNonQueryAsync((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = await CurrentCommand.ExecuteNonQueryAsync();
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1347,13 +1345,14 @@ namespace Ignyte.MOTB.DataLayer
     				CurrentBackupConnection.Open();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = TransactionHelper.ExecuteNonQueryOnBackupServer((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = CurrentBackupCommand.ExecuteNonQuery();
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1409,13 +1408,14 @@ namespace Ignyte.MOTB.DataLayer
     				await CurrentBackupConnection.OpenAsync();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = await TransactionHelper.ExecuteNonQueryOnBackupServerAsync((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = await CurrentBackupCommand.ExecuteNonQueryAsync();
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1479,13 +1479,14 @@ namespace Ignyte.MOTB.DataLayer
                     CurrentConnection.Open();
                 }
     
-                var stopwatch = new StopWatch();
+                var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (TransactionHelper.IsInTransactionMode)
                     executionResult.Result = TransactionHelper.ExecuteScalar((DatabaseHelper)this.MemberwiseClone());
                 else
     				executionResult.Result = CurrentCommand.ExecuteScalar();
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1503,7 +1504,7 @@ namespace Ignyte.MOTB.DataLayer
     
                 CurrentCommand.Parameters.Clear();
     
-                if (connectionState is ConnectionState.CloseOnExit)
+                if (connectionState is ConnectionState.CloseOnExit && CurrentCommand.Transaction is null)
                 {
                     CurrentConnection.Close();
                 }
@@ -1543,13 +1544,14 @@ namespace Ignyte.MOTB.DataLayer
     				await CurrentConnection.OpenAsync();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = await TransactionHelper.ExecuteScalarAsync((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = await CurrentCommand.ExecuteScalarAsync();
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1567,7 +1569,7 @@ namespace Ignyte.MOTB.DataLayer
     
     			CurrentCommand.Parameters.Clear();
     
-    			if (connectionState is ConnectionState.CloseOnExit)
+    			if (connectionState is ConnectionState.CloseOnExit && CurrentCommand.Transaction is null)
     			{
     				await CurrentConnection.CloseAsync();
     			}
@@ -1611,13 +1613,14 @@ namespace Ignyte.MOTB.DataLayer
     				CurrentBackupConnection.Open();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = TransactionHelper.ExecuteScalarOnBackupServer((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = CurrentBackupCommand.ExecuteScalar();
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1635,7 +1638,7 @@ namespace Ignyte.MOTB.DataLayer
     
     			CurrentBackupCommand.Parameters.Clear();
     
-    			if (connectionState is ConnectionState.CloseOnExit)
+    			if (connectionState is ConnectionState.CloseOnExit && CurrentBackupCommand.Transaction is null)
     			{
     				CurrentBackupConnection.Close();
     			}
@@ -1675,13 +1678,14 @@ namespace Ignyte.MOTB.DataLayer
     				await CurrentBackupConnection.OpenAsync();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = await TransactionHelper.ExecuteScalarOnBackupServerAsync((DatabaseHelper)this.MemberwiseClone());
     			else
     				executionResult.Result = await CurrentBackupCommand.ExecuteScalarAsync();
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1699,7 +1703,7 @@ namespace Ignyte.MOTB.DataLayer
     
     			CurrentBackupCommand.Parameters.Clear();
     
-    			if (connectionState is ConnectionState.CloseOnExit)
+    			if (connectionState is ConnectionState.CloseOnExit && CurrentBackupCommand.Transaction is null)
     			{
     				await CurrentBackupConnection.CloseAsync();
     			}
@@ -1747,7 +1751,7 @@ namespace Ignyte.MOTB.DataLayer
                     CurrentConnection.Open();
                 }
     
-                var stopwatch = new StopWatch();
+                var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (connectionState is ConnectionState.CloseOnExit)
                 {
                     if (TransactionHelper.IsInTransactionMode)
@@ -1763,7 +1767,8 @@ namespace Ignyte.MOTB.DataLayer
                         CurrentDataReader = CurrentCommand.ExecuteReader();
                 }
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1817,7 +1822,7 @@ namespace Ignyte.MOTB.DataLayer
                     await CurrentConnection.OpenAsync();
                 }
     
-                var stopwatch = new StopWatch();
+                var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (connectionState is ConnectionState.CloseOnExit)
                 {
                     if (TransactionHelper.IsInTransactionMode)
@@ -1833,7 +1838,8 @@ namespace Ignyte.MOTB.DataLayer
                         CurrentDataReader = await CurrentCommand.ExecuteReaderAsync();
                 }
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1890,7 +1896,7 @@ namespace Ignyte.MOTB.DataLayer
     				CurrentBackupConnection.Open();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (connectionState is ConnectionState.CloseOnExit)
     			{
     				if (TransactionHelper.IsInTransactionMode)
@@ -1906,7 +1912,8 @@ namespace Ignyte.MOTB.DataLayer
     					CurrentBackupDataReader = CurrentBackupCommand.ExecuteReader();
     			}
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -1960,7 +1967,7 @@ namespace Ignyte.MOTB.DataLayer
     				await CurrentBackupConnection.OpenAsync();
     			}
     
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (connectionState is ConnectionState.CloseOnExit)
     			{
     				if (TransactionHelper.IsInTransactionMode)
@@ -1976,7 +1983,8 @@ namespace Ignyte.MOTB.DataLayer
     					CurrentBackupDataReader = await CurrentBackupCommand.ExecuteReaderAsync();
     			}
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -2041,13 +2049,14 @@ namespace Ignyte.MOTB.DataLayer
     
             try
             {
-                var stopwatch = new StopWatch();
+                var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (TransactionHelper.IsInTransactionMode)
                     executionResult.Result = TransactionHelper.ExecuteDataSet(this, adapter);
                 else
                     adapter.Fill(executionResult.Result!);
     
-    			LastExecutedSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
     
     			executionResult.WasSuccessful = true;
@@ -2115,13 +2124,14 @@ namespace Ignyte.MOTB.DataLayer
     
     		try
     		{
-    			var stopwatch = new StopWatch();
+    			var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
     			if (TransactionHelper.IsInTransactionMode)
     				executionResult.Result = TransactionHelper.ExecuteDataSetOnBackupServer(this, adapter);
     			else
     				adapter.Fill(executionResult.Result!);
     
-    			LastExecutedBackupSQLTime = stopwatch.Stop();// return the amount of time it took to execute
+    			
+				LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime); // return the amount of time it took to execute
     			LastExecutedBackupSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentBackupCommand);
     
     			executionResult.WasSuccessful = true;
@@ -2169,7 +2179,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2202,7 +2212,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2231,7 +2241,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2270,7 +2280,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2303,7 +2313,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2328,7 +2338,7 @@ namespace Ignyte.MOTB.DataLayer
     	///	
     	/// <RevisionHistory>
     	/// Author				Date			                    Description
-    	/// DLGenerator			12/11/2024 16:07:37				Created function
+    	/// DLGenerator			1/13/2025 5:03:49 PM				Created function
     	/// 
     	/// </RevisionHistory>
     	/// 
@@ -2385,6 +2395,642 @@ namespace Ignyte.MOTB.DataLayer
         }
     
     	#endregion
+		
+		#region Tables Methods
+		
+		public ExecutionResult<List<TableColumnMetadata>> GetTablesAndColumnsMetadata()
+		{
+		    return GetTablesAndColumnsMetadata(ConnectionState.CloseOnExit);
+		}
+		public ExecutionResult<List<TableColumnMetadata>> GetTablesAndColumnsMetadata(ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var executionResult = new ExecutionResult<List<TableColumnMetadata>>();
+		    var metadataList = new List<TableColumnMetadata>();
+		
+		    try
+		    {
+		        var tableNames = GetTables(connectionState);
+		
+		        foreach (var tableName in tableNames)
+		        {
+		            metadataList.AddRange(GetColumns(tableName, connectionState));
+		        }
+		        executionResult.WasSuccessful = true;
+		        executionResult.Result = metadataList;
+		
+		    }
+		    catch (Exception ex)
+		    {
+		        executionResult.WasSuccessful = false;
+		        ProcessException(ex);
+		    }
+		    finally
+		    {
+		        LogSQLStatementsIfNecessary(CurrentCommand);
+		        
+		        CurrentCommand.Parameters.Clear();
+		        
+		    }
+		    return executionResult;
+		}
+		
+		private List<string> GetTables(ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var tableNames = new List<string>();
+		
+		    Type connectionType = CurrentConnection.GetType();
+		    string? _providerName = connectionType.Namespace;
+		    //.var configurationInfo = ConfigurationHelper.GetInfo();
+		    //.string _providerName = configurationInfo.ProviderName;
+		
+		    if (!TransactionHelper.IsInTransactionMode && CurrentConnection.State is System.Data.ConnectionState.Closed)
+		    {
+		        CurrentConnection.Open();
+		    }
+		    try
+		    {
+		        var schemaTables = CurrentConnection.GetSchema("Tables");
+		        foreach (DataRow row in schemaTables.Rows)
+		        {
+		            string tableName = row["TABLE_NAME"].ToString();
+		            tableNames.Add(tableName);
+		        }
+		    }
+		    catch
+		    {
+		        string query = _providerName switch
+		        {
+		            PROVIDER_SQL_SERVER_CLIENT => "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE='BASE TABLE';",
+		            PROVIDER_POSTGRES_CLIENT => "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public';",
+		            PROVIDER_ORACLE_CLIENT => "SELECT table_name FROM user_tables;",
+		            PROVIDER_SQLITE_CLIENT => "SELECT name FROM sqlite_master WHERE type='table';",
+		            "Microsoft.Data.Sqlite" => "SELECT name FROM sqlite_master WHERE type='table';",
+		            PROVIDER_ODBC_CLIENT => "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES;",
+		            PROVIDER_OLEDB_CLIENT => "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_TYPE='TABLE';",
+		            _ => throw new NotSupportedException("The provider is not supported.")
+		        };
+		
+		        CurrentCommand.CommandText = query;
+		
+		        var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
+		        if (connectionState is ConnectionState.CloseOnExit)
+		        {
+		            if (TransactionHelper.IsInTransactionMode)
+		                CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		            else
+		                CurrentDataReader = CurrentCommand.ExecuteReader(CommandBehavior.CloseConnection);
+		        }
+		        else
+		        {
+		            if (TransactionHelper.IsInTransactionMode)
+		                CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		            else
+		                CurrentDataReader = CurrentCommand.ExecuteReader();
+		        }
+		
+		        LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime);// return the amount of time it took to execute
+		        LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
+		
+		        using (var reader = CurrentDataReader)
+		        {
+		            while (reader.Read())
+		            {
+		                tableNames.Add(reader.GetString(0));
+		            }
+		        }
+		    }
+		    return tableNames;
+		}
+		
+		private List<TableColumnMetadata> GetColumns(string tableName, ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var columns = new List<TableColumnMetadata>();
+		
+		    if (!TransactionHelper.IsInTransactionMode && CurrentConnection.State is System.Data.ConnectionState.Closed)
+		    {
+		        CurrentConnection.Open();
+		    }
+		    try
+		    {
+		        DataTable columnsSchema = CurrentConnection.GetSchema("Columns", new string[] { null, null, tableName });
+		        foreach (DataRow row in columnsSchema.Rows)
+		        {
+		            var columnMetadata = new TableColumnMetadata
+		            {
+		                TableName = tableName,
+		                ColumnName = row["COLUMN_NAME"].ToString(),
+		                DataType = row["DATA_TYPE"].ToString(),
+		                CharacterMaximumLength = row["CHARACTER_MAXIMUM_LENGTH"] != DBNull.Value ? Convert.ToInt32(row["CHARACTER_MAXIMUM_LENGTH"]) : (int?)null,
+		                ColumnDefault = row["COLUMN_DEFAULT"] != DBNull.Value ? row["COLUMN_DEFAULT"].ToString() : null
+		            };
+		            columns.Add(columnMetadata);
+		        }
+		    }
+		    catch
+		    {
+		        string query = GetColumnsQuery(tableName);
+		        CurrentCommand.CommandText = query;
+		        var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
+		        if (connectionState is ConnectionState.CloseOnExit)
+		        {
+		            if (TransactionHelper.IsInTransactionMode)
+		                CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		            else
+		                CurrentDataReader = CurrentCommand.ExecuteReader(CommandBehavior.CloseConnection);
+		        }
+		        else
+		        {
+		            if (TransactionHelper.IsInTransactionMode)
+		                CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		            else
+		                CurrentDataReader = CurrentCommand.ExecuteReader();
+		        }
+		        
+		
+		        LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime);// return the amount of time it took to execute
+		        LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
+		
+		        using (var reader = CurrentDataReader)
+		        {
+		            while (reader.Read())
+		            {
+		                var columnMetadata = new TableColumnMetadata
+		                {
+		                    TableName = tableName,
+		                    ColumnName = reader.GetString(0),
+		                    DataType = reader.GetString(1),
+		                    CharacterMaximumLength = reader.IsDBNull(2) ? null : (int?)reader.GetInt32(2),
+		                    ColumnDefault = reader.IsDBNull(3) ? null : reader.GetString(3)
+		                };
+		                columns.Add(columnMetadata);
+		            }
+		        }
+		    }
+		    return columns;
+		}
+		private string GetColumnsQuery(string tableName)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		    Type connectionType = CurrentConnection.GetType();
+		    string? _providerName = connectionType.Namespace;
+		    //.var configurationInfo = ConfigurationHelper.GetInfo();
+		    //.string _providerName = configurationInfo.ProviderName;
+		
+		    return _providerName switch
+		    {
+		        PROVIDER_SQL_SERVER_CLIENT => $"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '{tableName}';",
+		        PROVIDER_POSTGRES_CLIENT => $"SELECT column_name, data_type, character_maximum_length, column_default FROM information_schema.columns WHERE table_name = '{tableName}';",
+		        PROVIDER_ORACLE_CLIENT => $"SELECT column_name, data_type, data_length AS CHARACTER_MAXIMUM_LENGTH, data_default AS COLUMN_DEFAULT FROM user_tab_columns WHERE table_name = '{tableName.ToUpper()}';",
+		        PROVIDER_SQLITE_CLIENT => $"PRAGMA table_info({tableName});",
+		        "Microsoft.Data.Sqlite" => $"PRAGMA table_info({tableName});",
+		        PROVIDER_ODBC_CLIENT => $"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '{tableName}';",
+		        PROVIDER_OLEDB_CLIENT => $"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, COLUMN_DEFAULT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '{tableName}';",
+		        _ => throw new NotSupportedException("The provider is not supported.")
+		    };
+		}
+		
+		#endregion
+		
+		#region Views Methods
+
+		public ExecutionResult<List<ViewMetadata>> GetViews()
+		{
+		    return GetViews(ConnectionState.CloseOnExit);
+		}
+		public ExecutionResult<List<ViewMetadata>> GetViews(ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var executionResult = new ExecutionResult<List<ViewMetadata>>();
+		    var metadataList = new List<ViewMetadata>();
+		
+		    Type connectionType = CurrentConnection.GetType();
+		    string? _providerName = connectionType.Namespace;
+		    //.var configurationInfo = ConfigurationHelper.GetInfo();
+		    //.string _providerName = configurationInfo.ProviderName;
+		
+		    
+		    if (!TransactionHelper.IsInTransactionMode && CurrentConnection.State is System.Data.ConnectionState.Closed)
+		    {
+		        CurrentConnection.Open();
+		    }
+		
+		    try
+		    {
+		        DataTable viewsSchema = GetViewsSchema(_providerName);
+		        foreach (DataRow row in viewsSchema.Rows)
+		        {
+		            string viewName = row["TABLE_NAME"].ToString();
+		            metadataList.Add(new ViewMetadata { ViewName = viewName });
+		        }
+		        executionResult.WasSuccessful = true;
+		        executionResult.Result = metadataList;
+		    }
+		    catch
+		    {
+		        string query = GetViewsQuery(_providerName);
+		
+		        CurrentCommand.CommandText = query;
+		        //.CurrentCommand.CommandType = CommandType.Text;
+		        //.CurrentCommand.CommandTimeout = CommandTimeOut;
+		        
+		        try
+		        {
+		            var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
+		            if (connectionState is ConnectionState.CloseOnExit)
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader(CommandBehavior.CloseConnection);
+		            }
+		            else
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader();
+		            }
+		            
+		            LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime);// return the amount of time it took to execute
+		            LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
+		
+		            while (CurrentDataReader.Read())
+		            {
+		                var viewMetadata = new ViewMetadata
+		                {
+		                    ViewName = CurrentDataReader.GetString(0),
+		
+		                };
+		                metadataList.Add(viewMetadata);
+		            }
+		            executionResult.WasSuccessful = true;
+		            executionResult.Result = metadataList;
+		
+		            
+		        }
+		        catch (Exception ex)
+		        {
+		            executionResult.WasSuccessful = false;
+		            ProcessException(ex);
+		        }
+		        
+		    }
+		    finally
+		    {
+		        LogSQLStatementsIfNecessary(CurrentCommand);
+		
+		        CurrentCommand.Parameters.Clear();
+		    }
+		
+		
+		
+		    return executionResult;
+		}
+		private DataTable GetViewsSchema(string providerName)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (providerName == PROVIDER_SQL_SERVER_CLIENT || providerName == PROVIDER_ODBC_CLIENT || providerName == PROVIDER_OLEDB_CLIENT)
+		    {
+		        return CurrentConnection.GetSchema("Views");
+		    }
+		    else if (providerName == PROVIDER_POSTGRES_CLIENT)
+		    {
+		        return CurrentConnection.GetSchema("Tables", new string[] { null, "public", null, "VIEW" });
+		    }
+		    else if (providerName == PROVIDER_ORACLE_CLIENT)
+		    {
+		        return CurrentConnection.GetSchema("Views");
+		    }
+		    else
+		    {
+		        throw new NotSupportedException("The provider is not supported for GetSchema views.");
+		    }
+		}
+		private string GetViewsQuery(string _providerName)
+		{
+		    return _providerName switch
+		    {
+		        PROVIDER_SQL_SERVER_CLIENT =>
+		            "SELECT TABLE_NAME, VIEW_DEFINITION FROM INFORMATION_SCHEMA.VIEWS;",
+		        PROVIDER_POSTGRES_CLIENT =>
+		            "SELECT table_name, view_definition FROM information_schema.views WHERE table_schema = 'public';",
+		        PROVIDER_ORACLE_CLIENT =>
+		            "SELECT view_name, text FROM user_views;",
+		        PROVIDER_SQLITE_CLIENT =>
+		            "SELECT name AS view_name, sql AS view_definition FROM sqlite_master WHERE type='view';",
+		        "Microsoft.Data.Sqlite" =>
+		            "SELECT name AS view_name, sql AS view_definition FROM sqlite_master WHERE type='view';",
+		        PROVIDER_ODBC_CLIENT =>
+		            "SELECT TABLE_NAME, VIEW_DEFINITION FROM INFORMATION_SCHEMA.VIEWS;",
+		        PROVIDER_OLEDB_CLIENT =>
+		            "SELECT TABLE_NAME, VIEW_DEFINITION FROM INFORMATION_SCHEMA.VIEWS;",
+		        _ => throw new NotSupportedException("The provider is not supported.")
+		    };
+		}
+		#endregion
+		
+		#region Triggers Methods
+
+		public ExecutionResult<List<TriggerMetadata>> GetTriggersMetadata()
+		{
+		    return GetTriggersMetadata(ConnectionState.CloseOnExit);
+		}
+		public ExecutionResult<List<TriggerMetadata>> GetTriggersMetadata(ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var executionResult = new ExecutionResult<List<TriggerMetadata>>();
+		    var metadataList = new List<TriggerMetadata>();
+		
+		    if (!TransactionHelper.IsInTransactionMode && CurrentConnection.State is System.Data.ConnectionState.Closed)
+		    {
+		        CurrentConnection.Open();
+		    }
+		
+		    try
+		    {
+		        DataTable? triggersSchema = null;
+		        // Providers such as SQL Server may not directly support fetching trigger metadata using GetSchema.
+		        triggersSchema = CurrentConnection.GetSchema("Triggers");
+		
+		        if (triggersSchema != null)
+		        {
+		            foreach (DataRow row in triggersSchema.Rows)
+		            {
+		                metadataList.Add(new TriggerMetadata
+		                {
+		                    TriggerName = row["TRIGGER_NAME"].ToString(),
+		                    TriggerType = row["ACTION_TIMING"]?.ToString()
+		                });
+		            }
+		        }
+		        else
+		        {
+		            // with query
+		        }
+		        executionResult.WasSuccessful = true;
+		        executionResult.Result = metadataList;
+		    }
+		    catch
+		    {
+		        string query = GetTriggersQuery();
+		
+		        CurrentCommand.CommandText = query;
+		        CurrentCommand.CommandType = CommandType.Text;
+		        CurrentCommand.CommandTimeout = CommandTimeOut;
+		
+		        try
+		        {
+		            if (connectionState is ConnectionState.CloseOnExit)
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader(CommandBehavior.CloseConnection);
+		            }
+		            else
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader();
+		            }
+		
+		            LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
+		
+		            while (CurrentDataReader.Read())
+		            {
+		                var triggerMetadata = new TriggerMetadata
+		                {
+		                    TriggerName = CurrentDataReader.GetString(0),
+		                    TriggerType = CurrentDataReader.IsDBNull(1) ? null : CurrentDataReader.GetString(1),
+		                };
+		                metadataList.Add(triggerMetadata);
+		            }
+		            executionResult.WasSuccessful = true;
+		            executionResult.Result = metadataList;
+		        }
+		        catch (Exception ex)
+		        {
+		            executionResult.WasSuccessful = false;
+		            ProcessException(ex);
+		        }
+		
+		    }
+		
+		    finally
+		    {
+		        LogSQLStatementsIfNecessary(CurrentCommand);
+		
+		        CurrentCommand.Parameters.Clear();
+		    }
+		
+		    return executionResult;
+		}
+		
+		private string GetTriggersQuery()
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    Type connectionType = CurrentConnection.GetType();
+		    string? _providerName = connectionType.Namespace;
+		    //.var configurationInfo = ConfigurationHelper.GetInfo();
+		    //.string _providerName = configurationInfo.ProviderName;
+		
+		    return _providerName switch
+		    {
+		        PROVIDER_SQL_SERVER_CLIENT =>
+		            "SELECT t.name AS TriggerName, s.name AS SchemaName, p.name AS TableName, m.definition AS TriggerDefinition " +
+		            "FROM sys.triggers t " +
+		            "JOIN sys.objects p ON t.parent_id = p.object_id " +
+		            "JOIN sys.schemas s ON p.schema_id = s.schema_id " +
+		            "JOIN sys.sql_modules m ON t.object_id = m.object_id;",
+		        PROVIDER_POSTGRES_CLIENT =>
+		            "SELECT tgname, (CASE WHEN tgtype & 2 <> 0 THEN 'BEFORE' ELSE 'AFTER' END) AS event_time, pg_catalog.pg_get_triggerdef(t.oid) FROM pg_trigger t JOIN pg_class c ON t.tgrelid = c.oid WHERE NOT tgisinternal;",
+		        PROVIDER_ORACLE_CLIENT =>
+		            "SELECT trigger_name, triggering_event, trigger_type, trigger_body FROM user_triggers;",
+		        PROVIDER_SQLITE_CLIENT =>
+		            "SELECT name, type, sql FROM sqlite_master WHERE type = 'trigger';",
+		        "Microsoft.Data.Sqlite" =>
+		            "SELECT name, type, sql FROM sqlite_master WHERE type = 'trigger';",
+		        PROVIDER_ODBC_CLIENT =>
+		            // Generic query if applicable: adjust if connecting to specific database types.
+		            "SELECT TRIGGER_NAME, EVENT_OBJECT_TABLE, ACTION_STATEMENT FROM INFORMATION_SCHEMA.TRIGGERS;",
+		        PROVIDER_OLEDB_CLIENT =>
+		            // Similar to ODBC: may require specific adjustments depending on the connected system.
+		            "SELECT TRIGGER_NAME, EVENT_OBJECT_TABLE, ACTION_STATEMENT FROM INFORMATION_SCHEMA.TRIGGERS;",
+		        _ => throw new NotSupportedException("The provider is not supported.")
+		    };
+		}
+		#endregion
+		
+		#region StoredProcedure Methods
+		public ExecutionResult<List<StoredProcedureMetadata>> GetStoredProceduresMetadata()
+		{
+		    return GetStoredProceduresMetadata(ConnectionState.CloseOnExit);
+		}
+		public ExecutionResult<List<StoredProcedureMetadata>> GetStoredProceduresMetadata(ConnectionState connectionState)
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    if (CurrentCommand is null)
+		        throw new NullReferenceException(nameof(CurrentCommand));
+		
+		    var executionResult = new ExecutionResult<List<StoredProcedureMetadata>>();
+		    var metadataList = new List<StoredProcedureMetadata>();
+		
+		    // SQLite doesn't support stored procedures, but you can retrieve user-defined functions if any
+		
+		    if (!TransactionHelper.IsInTransactionMode && CurrentConnection.State is System.Data.ConnectionState.Closed)
+		    {
+		        CurrentConnection.Open();
+		    }
+		    try
+		    {
+		        DataTable? proceduresSchema = null;
+		        proceduresSchema = CurrentConnection.GetSchema("Procedures");
+		
+		        if (proceduresSchema != null)
+		        {
+		            foreach (DataRow row in proceduresSchema.Rows)
+		            {
+		                metadataList.Add(new StoredProcedureMetadata
+		                {
+		                    ProcedureName = row["ROUTINE_NAME"].ToString(),
+		                });
+		            }
+		            executionResult.WasSuccessful = true;
+		            executionResult.Result = metadataList;
+		        }
+		        else
+		        { 
+		            // with query
+		        }
+		    }
+		    catch
+		    {
+		        try
+		        {
+		            string query = GetStoredProcedureQuery();
+		
+		            CurrentCommand.CommandText = query;
+		            CurrentCommand.CommandType = CommandType.Text;
+		            CurrentCommand.CommandTimeout = CommandTimeOut;
+		
+		            var startTime = System.Diagnostics.Stopwatch.GetTimestamp();
+		            if (connectionState is ConnectionState.CloseOnExit)
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader(CommandBehavior.CloseConnection);
+		            }
+		            else
+		            {
+		                if (TransactionHelper.IsInTransactionMode)
+		                    CurrentDataReader = TransactionHelper.ExecuteReader((DatabaseHelper)this.MemberwiseClone());
+		                else
+		                    CurrentDataReader = CurrentCommand.ExecuteReader();
+		            }
+		
+		            LastExecutedSQLTime = System.Diagnostics.Stopwatch.GetElapsedTime(startTime);// return the amount of time it took to execute
+		            LastExecutedSQL = SQLLoggingHelper.DatabaseCommandAsTSQL(CurrentCommand);
+		
+		            while (CurrentDataReader.Read())
+		            {
+		                var procedureMetadata = new StoredProcedureMetadata
+		                {
+		                    ProcedureName = CurrentDataReader.GetString(0),
+		                };
+		                metadataList.Add(procedureMetadata);
+		            }
+		            executionResult.WasSuccessful = true;
+		            executionResult.Result = metadataList;
+		        }
+		        catch (Exception ex)
+		        {
+		            executionResult.WasSuccessful = false;
+		            ProcessException(ex);
+		        }
+		    }        
+		
+		    finally
+		    {
+		        LogSQLStatementsIfNecessary(CurrentCommand);
+		
+		        CurrentCommand.Parameters.Clear();
+		    }
+		
+		    return executionResult;
+		}
+		
+		private string GetStoredProcedureQuery()
+		{
+		    if (CurrentConnection is null)
+		        throw new NullReferenceException(nameof(CurrentConnection));
+		
+		    Type connectionType = CurrentConnection.GetType();
+		    string? _providerName = connectionType.Namespace;
+		    //.var configurationInfo = ConfigurationHelper.GetInfo();
+		    //.string _providerName = configurationInfo.ProviderName;
+		
+		    return _providerName switch
+		    {
+		        PROVIDER_SQL_SERVER_CLIENT =>
+		            "SELECT SPECIFIC_NAME, ROUTINE_DEFINITION FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_TYPE='PROCEDURE';",
+		        PROVIDER_POSTGRES_CLIENT =>
+		            "SELECT proname, prosrc FROM pg_proc p JOIN pg_namespace n ON p.pronamespace = n.oid WHERE n.nspname = 'public';",
+		        PROVIDER_ORACLE_CLIENT =>
+		            "SELECT OBJECT_NAME, OBJECT_TYPE FROM USER_OBJECTS WHERE OBJECT_TYPE = 'PROCEDURE';",
+		        PROVIDER_SQLITE_CLIENT =>
+		            // SQLite doesn't support stored procedures, but you can retrieve user-defined functions if any
+		            "SELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_functions';",
+		        "Microsoft.Data.Sqlite" =>
+		            // SQLite doesn't support stored procedures, but you can retrieve user-defined functions if any
+		            "SELECT name FROM sqlite_master WHERE type='table' AND name='sqlite_functions';",
+		        PROVIDER_ODBC_CLIENT =>
+		            // Assuming ODBC can connect to a system with stored procedure support; use INFORMATION_SCHEMA
+		            "SELECT SPECIFIC_NAME, ROUTINE_DEFINITION FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_TYPE='PROCEDURE';",
+		        PROVIDER_OLEDB_CLIENT =>
+		            // Similar approach as for ODBC since it depends on the connected database
+		            "SELECT SPECIFIC_NAME, ROUTINE_DEFINITION FROM INFORMATION_SCHEMA.ROUTINES WHERE ROUTINE_TYPE='PROCEDURE';",
+		        _ => throw new NotSupportedException("The provider is not supported.")
+		    };
+		}
+		#endregion
+
     }
     
     #region Internal Classes
@@ -2420,7 +3066,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author			      	  	Date		            Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -2485,7 +3131,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author			      	  	Date		            Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -2740,9 +3386,9 @@ namespace Ignyte.MOTB.DataLayer
                                 // in the bin directory of the application's base directory.  If it is
                                 // not there, we will look in the root directory.
                                 if (File.Exists(configFileAndPath) == false)
-                                    configFileAndPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "bin", "Ignyte.MOTB.DataLayer.config");
+                                    configFileAndPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "bin", "DLG.DataLayer.config");
                                 if (File.Exists(configFileAndPath) == false)
-                                    configFileAndPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Ignyte.MOTB.DataLayer.config");
+                                    configFileAndPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DLG.DataLayer.config");
                             }
                         }
                     }
@@ -3080,28 +3726,6 @@ namespace Ignyte.MOTB.DataLayer
     
     }
     
-    internal class StopWatch()
-    {
-        DateTime startTime = DateTime.Now;
-        DateTime endTime = DateTime.Now;
-    
-        public TimeSpan ElapsedTime
-        {
-            get { return endTime - startTime; }
-        }
-    
-        public TimeSpan Stop()
-        {
-            endTime = DateTime.Now;
-            return endTime - startTime;
-        }
-    
-        public void Start()
-        {
-            startTime = DateTime.Now;
-        }
-    }
-    
     #region Transaction Helper Class
     
     public static class TransactionHelper
@@ -3154,7 +3778,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -3174,7 +3798,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -3198,7 +3822,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -3220,7 +3844,7 @@ namespace Ignyte.MOTB.DataLayer
         ///	
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// DLGenerator			12/11/2024 16:07:37				Created function
+        /// DLGenerator			1/13/2025 5:03:49 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -3452,6 +4076,36 @@ namespace Ignyte.MOTB.DataLayer
     
     #endregion
     
+	#region TableColumnMetadata class
+	public class TableColumnMetadata
+	{
+	    public string? TableName { get; set; }
+	    public string? ColumnName { get; set; }
+	    public string? DataType { get; set; }
+	    public int? CharacterMaximumLength { get; set; }
+	    public string? ColumnDefault { get; set; }
+	}
+	#endregion
+	#region ViewMetadata class
+	public class ViewMetadata
+	{
+	    public string? ViewName { get; set; }
+	}
+	#endregion
+	#region TriggerMetadata class
+	public class TriggerMetadata
+	{
+	    public string? TriggerName { get; set; }
+	    public string? TriggerType { get; set; }
+	 }
+	#endregion
+	#region StoredProcedureMetadata class
+	public class StoredProcedureMetadata
+	{
+	    public string? ProcedureName { get; set; }
+	 }
+	#endregion
+	
 	#region Query builder
 	
 	/// <summary>

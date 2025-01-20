@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Csla;
 using Csla.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Brackets;
 
 namespace Ignyte.MOTB.BusinessLayer.Brackets
@@ -60,8 +61,10 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
                 {
                     Key = Key,
                     DateTimeCreated = DateTimeCreated,
-                    DateTimeUpdated = DateTimeUpdated,
-                    IsCompleted = IsCompleted
+                    DateTimeUpdated = DateTime.Now,
+                    IsCompleted = IsCompleted,
+                    CreatedBy = CreatedBy,
+                    LastUpdatedBy = UserService.CurrentUserName(ApplicationContext)
                 };
                 dal.UpdateAsync(data);
             }

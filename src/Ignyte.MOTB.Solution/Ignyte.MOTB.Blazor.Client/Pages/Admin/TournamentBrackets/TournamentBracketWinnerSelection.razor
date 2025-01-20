@@ -3,11 +3,18 @@
 
 @rendermode InteractiveWebAssembly
 
+@using Ignyte.MOTB.BusinessLayer.Brackets
 @using Ignyte.TournamentBracket.Blazor
 @using Ignyte.TournamentBracket.Blazor.Prefabs
 @using Ignyte.MOTB.BusinessLayer.Teams
+@inject IDataPortal<Bracket> bracketPortal
+@inject ViewModel<Bracket> bracketViewModel
 
 <PageTitle>Tournament - Edit winner teams</PageTitle>
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
 
 <MainContainer>
     @if (notFirstRender && gamesListVM.Model != null)

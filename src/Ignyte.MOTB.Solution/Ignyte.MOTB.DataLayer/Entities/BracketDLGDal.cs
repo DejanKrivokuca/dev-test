@@ -5,11 +5,14 @@ using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.Brackets.Models;
 using Ignyte.MOTB.DataAccess.Brackets.Query;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class BracketDLGDal : IBracketDal
     {
+        private ILogger<BracketDLGDal> _logger;
+
         /// <summary>
         /// Async fetch of all elements
         /// </summary>
@@ -18,7 +21,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbBrackets = await TBracket.SelectAllAsync();
             var result = from dbBracket in dbBrackets
-                select CreateDTOForFetch(dbBracket);
+                         select CreateDTOForFetch(dbBracket);
             return result.ToList();
         }
 
@@ -30,7 +33,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbBrackets = TBracket.SelectAll();
             var result = from dbBracket in dbBrackets
-                select CreateDTOForFetch(dbBracket);
+                         select CreateDTOForFetch(dbBracket);
             return result.ToList();
         }
 
@@ -43,7 +46,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbBrackets = await TBracket.SelectByFieldAsync("Name", nameFilter);
             var result = from dbBracket in dbBrackets
-                select CreateDTOForFetch(dbBracket);
+                         select CreateDTOForFetch(dbBracket);
             return result.ToList();
         }
 
@@ -56,7 +59,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbBrackets = TBracket.SelectByField("Name", nameFilter);
             var result = from dbBracket in dbBrackets
-                select CreateDTOForFetch(dbBracket);
+                         select CreateDTOForFetch(dbBracket);
             return result.ToList();
         }
 
@@ -105,7 +108,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 if (bracketListQueryPageObject.Take <= 0) return new BracketListWithTotalCountModel();
 
-                var predict = CreatePredict(bracketListQueryPageObject);;
+                var predict = CreatePredict(bracketListQueryPageObject);
 
                 var dbBracketTotalCount = await GetCountOverPredictAsync(predict);
 
@@ -128,7 +131,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbBracketDTOList = await CreateListOverPredictAsync(predict, goToPage, pageSize, sortByWithDirection);
 
                 return new BracketListWithTotalCountModel()
-                    { TotalCount = dbBracketTotalCount, BracketList = dbBracketDTOList };
+                { TotalCount = dbBracketTotalCount, BracketList = dbBracketDTOList };
             }
 
             throw new Exception(
@@ -152,7 +155,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbBracketTotalCount = GetCountOverPredict(predict);
 
                 // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
-                var sortByWithDirection =  GetSortByWithDirection(bracketListQueryPageObject);
+                var sortByWithDirection = GetSortByWithDirection(bracketListQueryPageObject);
 
                 // Calculate total pages
                 var totalPages =
@@ -169,7 +172,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var dbBracketDTOList = CreateListOverPredict(predict, goToPage, pageSize, sortByWithDirection);
                 return new BracketListWithTotalCountModel()
-                    { TotalCount = dbBracketTotalCount, BracketList = dbBracketDTOList };
+                { TotalCount = dbBracketTotalCount, BracketList = dbBracketDTOList };
             }
 
             throw new Exception(
@@ -225,6 +228,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbBracket =
                 new TBracket()
                 {
+                    CreatedBy = bracket.CreatedBy,
+                    LastUpdatedBy = bracket.LastUpdatedBy,
                     DateTimeCreated = bracket.DateTimeCreated,
                     DateTimeUpdated = bracket.DateTimeUpdated,
                     IsCompleted = bracket.IsCompleted
@@ -243,18 +248,51 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<BracketDTO> UpdateAsync(BracketDTO bracket)
         {
-            if (await TBracket.ExistsAsync(new TBracketPrimaryKey(bracket.Key)))
-            {
-                var dbBracket = await TBracket.SelectOneAsync(new TBracketPrimaryKey(bracket.Key));
-                if (dbBracket != null)
-                {
-                    dbBracket.DateTimeCreated = bracket.DateTimeCreated;
-                    dbBracket.DateTimeUpdated = bracket.DateTimeUpdated;
-                    dbBracket.IsCompleted = bracket.IsCompleted;
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
 
-                    await dbBracket.UpdateAsync();
+            try
+            {
+                if (await TBracket.ExistsAsync(new TBracketPrimaryKey(bracket.Key)))
+                {
+                    var dbBracket = await TBracket.SelectOneAsync(new TBracketPrimaryKey(bracket.Key));
+                    if (dbBracket != null)
+                    {
+                        dbBracket.CreatedBy = bracket.CreatedBy;
+                        dbBracket.DateTimeCreated = bracket.DateTimeCreated;
+                        dbBracket.DateTimeUpdated = bracket.DateTimeUpdated;
+                        dbBracket.LastUpdatedBy = bracket.LastUpdatedBy;
+                        dbBracket.IsCompleted = bracket.IsCompleted;
+
+                        await dbBracket.UpdateAsync();
+                    }
                 }
+
+                // Validate if bracket is master bracket
+                var tournaments = TTournament.SelectAllByForeignKeyMasterTBracketKey(new TBracketPrimaryKey(bracket.Key));
+                if (tournaments.Count() == 1)
+                {
+                    // Recalculate points
+                    var calculationResult = await TBracket.RecalculatePoints(bracket.Key ?? Guid.Empty);
+                    if (calculationResult > 0)
+                    {
+                        throw new Exception($"Master bracket point calculation failed. Error code {calculationResult}");
+                    }
+                }
+                else
+                {
+                    throw new Exception($"Master bracket point calculation failed. For master bracket key '{bracket.Key}' tournament count is {tournaments.Count()}");
+                }
+
+
+                TransactionHelper.CommitTransaction();
             }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Bracket {bracket.Key} update failed with {ex.Message}");
+            }
+
 
             return await Task.FromResult(bracket);
         }
@@ -335,6 +373,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return new BracketDTO()
             {
                 Key = bracket.Key,
+                CreatedBy = bracket.CreatedBy,
+                LastUpdatedBy = bracket.LastUpdatedBy,
                 DateTimeCreated = bracket.DateTimeCreated,
                 DateTimeUpdated = bracket.DateTimeUpdated,
                 IsCompleted = bracket.IsCompleted

@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TLeaderboardRecord_DeleteAllByForeignKeyTTraditionalEntryKey
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:23 PM
+AUTHOR	:	Ignyte.Software © 2011 (DLG 5.0.14.3)
+DATE	:	1/13/2025 5:03:49 PM
 
 INPUTS	: 
 		@Key uniqueidentifier 

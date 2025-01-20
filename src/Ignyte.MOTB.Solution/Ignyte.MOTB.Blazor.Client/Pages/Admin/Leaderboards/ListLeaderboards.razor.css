@@ -1,0 +1,14 @@
+﻿::deep .name-width {
+    max-width: 300px;
+    min-width: 300px;
+}
+
+::deep .code-width {
+    max-width: 150px;
+    min-width: 150px;
+}
+
+::deep .phonecode-width {
+    max-width: 200px;
+    min-width: 200px;
+}

@@ -1,7 +1,12 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Telerik.Blazor.Components;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 {
     public partial class TournamentBracketWinnerSelection : TournamentBracketPageWithDropdownListBase
     {
+        public TelerikNotification? NotificationReference { get; set; }
+
         string massage { get; set; } = "";
 
         string[] dropdownListItems =
@@ -31,7 +36,19 @@
         async Task SaveBracket()
         {
             await SaveTournamentInDb();
-            massage = "Winners saved";
+            // Update master bracket
+            var bracketKey = tournamentVM.Model.MasterTBracketKey;
+            await bracketViewModel.RefreshAsync(() => bracketPortal.FetchAsync(bracketKey));
+            await bracketViewModel.SaveAsync();
+
+            if (bracketViewModel.Exception == null)
+            {
+                NotificationReference.ShowSuccess("Winners are saved");
+            }
+            else
+            {
+                NotificationReference?.ShowError("Mastrer bracket calculate points failed");
+            }
         }
 
         int GetScoreValueByTeamBoxAddress()

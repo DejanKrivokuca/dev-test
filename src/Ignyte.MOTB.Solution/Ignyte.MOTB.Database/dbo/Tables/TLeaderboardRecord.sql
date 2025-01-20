@@ -15,7 +15,8 @@
     [CreatedBy]                        VARCHAR (50)     CONSTRAINT [DF_TLeaderboardRecord_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy]                    VARCHAR (50)     NULL,
     [Source]                           VARCHAR (50)     CONSTRAINT [DF_TLeaderboardRecord_Source] DEFAULT (app_name()) NOT NULL,
-    CONSTRAINT [PK_TLeaderboardRecord] PRIMARY KEY CLUSTERED ([Key] ASC),
+    [PossiblePoints]                   INT              DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK_TLeaderboardRecord] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TLeaderboardRecord_TFantasyEntry] FOREIGN KEY ([TFantasyEntryKey]) REFERENCES [dbo].[TFantasyEntry] ([Key]),
     CONSTRAINT [FK_TLeaderboardRecord_TIdentityUser] FOREIGN KEY ([TIdentityUserId]) REFERENCES [dbo].[TIdentityUser] ([Id]),
     CONSTRAINT [FK_TLeaderboardRecord_TOfficialTournamentToGameType] FOREIGN KEY ([TOfficialTournamentToGameTypeKey]) REFERENCES [dbo].[TOfficialTournamentToGameType] ([Key]),
@@ -23,4 +24,22 @@
 );
 
 
+GO
+CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TTraditionalEntryKey]
+    ON [dbo].[TLeaderboardRecord]([TTraditionalEntryKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TOfficialTournamentToGameTypeKey]
+    ON [dbo].[TLeaderboardRecord]([TOfficialTournamentToGameTypeKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TIdentityUserId]
+    ON [dbo].[TLeaderboardRecord]([TIdentityUserId] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TFantasyEntryKey]
+    ON [dbo].[TLeaderboardRecord]([TFantasyEntryKey] ASC);
 

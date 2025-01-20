@@ -403,8 +403,54 @@ namespace Ignyte.MOTB.DataLayer
             }
 			
 		}
-		#endregion
-		
+
+        /// <summary>
+        /// This method will recalculate Leaderboard points for selected master bracket
+        /// </summary>
+        /// <param name="masterBracketKey" type="Guid">Master bracket key</param>
+        /// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+        /// 
+        /// <returns>count records</returns>
+        /// 
+        /// <remarks>
+        /// 
+        /// <RevisionHistory>
+        /// Author				Date			                    Description
+        /// Igor Jecmenic		01-15-2024 01:10:00 PM				Created function
+        /// 
+        /// </RevisionHistory>
+        /// 
+        /// </remarks>
+        /// 
+        public static async Task<int> RecalculatePoints(Guid masterBracketKey,DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+            bool wasExecutionSuccessful = false;
+
+            // Pass the specified field and its value to the stored procedure.
+            dh.AddParameter("@masterBracketKey", masterBracketKey);
+
+            // The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var executionResult = await dh.ExecuteScalarAsync("usp_TBracket_LeaderboardCalculationByMasterBracketKey");
+            var obj = executionResult.Result;
+            wasExecutionSuccessful = executionResult.WasSuccessful;
+            dh.Dispose();
+
+            try
+            {
+                return Convert.ToInt32(obj);
+            }
+            catch
+            {
+                return 0;
+            }
+
+        }
+        #endregion
+
 
         #region Methods (Private)
 

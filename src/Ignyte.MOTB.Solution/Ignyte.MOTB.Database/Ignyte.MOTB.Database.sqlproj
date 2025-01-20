@@ -937,6 +937,16 @@
     <Build Include="dbo\Stored Procedures\usp_VEntry_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_VEntry_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_VEntry_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecord_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecord_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecord_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecord_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculationByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePossiblePointsByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePositionByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePointsByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculateAndCreateMissingEntriesByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePotentialGameWinners.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

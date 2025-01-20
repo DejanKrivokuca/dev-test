@@ -3,13 +3,15 @@ using Ignyte.Development.AddressDataTree;
 using Ignyte.TournamentBracket;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.BusinessLayer.Games;
+using Telerik.Blazor.Components;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 {
     public partial class TournamentBracketTeamSelection : TournamentBracketPageWithDropdownListBase
     {
         List<Team> teams { get; set; } = new List<Team>();
-        
+        public TelerikNotification? NotificationReference { get; set; }
         string massage { get; set; } = "";
 
         public TournamentBracketTeamSelection()
@@ -168,10 +170,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             if (isEmptyCell)
             {
                 massage = "Unable to save. Please do not leave missing team cells.";
+                NotificationReference?.ShowError($"Unable to save. Please do not leave missing team cells.");
             }
             else
             {
                 await SaveTournamentInDb();
+                NotificationReference?.ShowSuccess($"Initial position of teams is saved.");
                 massage = "Initial position of teams saved";
             }
         }

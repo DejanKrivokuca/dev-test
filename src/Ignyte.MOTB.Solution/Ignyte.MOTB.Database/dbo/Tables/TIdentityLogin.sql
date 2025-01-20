@@ -15,4 +15,7 @@
 );
 
 
+GO
+CREATE NONCLUSTERED INDEX [IDX_TIdentityLogin_UserId]
+    ON [dbo].[TIdentityLogin]([UserId] ASC);
 
