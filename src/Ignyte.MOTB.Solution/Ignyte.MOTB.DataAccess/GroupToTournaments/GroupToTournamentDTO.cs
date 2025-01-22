@@ -22,7 +22,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public Guid TMessageBoard { get; set; }
         public int MaxEntriesPerPlayer { get; set; } = 1;
 
-        public bool IncludesPrizePool { get; set; } = false; 
+        public bool IncludesPrizePool { get; set; } = false;
 
         public string EntryPaymentMethod { get; set; } = string.Empty;
 
@@ -40,5 +40,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public Guid GroupLeaderId { get; set; }
 
         public static string[] PropertyIgnoreList = new[] { "GroupLeaderId" };
-}
+
+        public bool IsOfficial { get; set; } = false;
+    }
 }

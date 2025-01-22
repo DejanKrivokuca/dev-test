@@ -15,7 +15,8 @@
     [CreatedBy]                 VARCHAR (50)     CONSTRAINT [DF_TGroup_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy]             VARCHAR (50)     NULL,
     [Source]                    VARCHAR (50)     CONSTRAINT [DF_TGroup_Source] DEFAULT (app_name()) NOT NULL,
-    CONSTRAINT [PK_TGroup] PRIMARY KEY CLUSTERED ([Key] ASC),
+    [IsOfficial]                BIT              DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK_TGroup] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TGroup_TIdentityUser] FOREIGN KEY ([LeaderTIdentityUserId]) REFERENCES [dbo].[TIdentityUser] ([Id]),
     CONSTRAINT [FK_TGroup_TMessageBoard] FOREIGN KEY ([TMessageBoardKey]) REFERENCES [dbo].[TMessageBoard] ([Key]),
     CONSTRAINT [FK_TGroup_TStripePlan] FOREIGN KEY ([SubscrptionTStripePlanKey]) REFERENCES [dbo].[TStripePlan] ([Key]),
@@ -24,4 +25,17 @@
 );
 
 
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGroup_TMessageBoardKey]
+    ON [dbo].[TGroup]([TMessageBoardKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGroup_SubscrptionTStripePlanKey]
+    ON [dbo].[TGroup]([SubscrptionTStripePlanKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGroup_LeaderTIdentityUserId]
+    ON [dbo].[TGroup]([LeaderTIdentityUserId] ASC);
 

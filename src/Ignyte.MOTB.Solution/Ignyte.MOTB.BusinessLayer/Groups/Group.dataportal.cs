@@ -32,6 +32,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             NumberOfMembers = data.NumberOfMembers;
             NumberOfTournaments = data.NumberOfTournaments;
             TournamentName = data.TournamentName;
+            IsOfficial = data.IsOfficial;
         }
 
         [Fetch]
@@ -53,6 +54,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Name = Name,
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
+                    IsOfficial = IsOfficial,
                     CreatedBy = CreatedBy,
                     LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext)
                 };
@@ -72,7 +74,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Name = Name,
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
-                    LastUpdatedBy = LastUpdatedBy
+                    LastUpdatedBy = LastUpdatedBy,
+                    IsOfficial = IsOfficial
                 };
                 dal.UpdateAsync(data);
             }
@@ -110,6 +113,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     Name = Name,
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
+                    IsOfficial = IsOfficial,
                     LastUpdatedBy = LastUpdatedBy
                     //GroupPricing = this.GroupPricing
                 };

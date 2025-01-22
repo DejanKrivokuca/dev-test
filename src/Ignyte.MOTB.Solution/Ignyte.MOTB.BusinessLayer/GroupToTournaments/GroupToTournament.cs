@@ -57,7 +57,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(TMessageBoardProperty, value);
         }
 
-        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name, friendlyName:"Group name");
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name, friendlyName: "Group name");
         [Required]
         public string Name
         {
@@ -151,6 +151,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         {
             get => GetProperty(SourceProperty);
             set => SetProperty(SourceProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsOfficialProperty = RegisterProperty<bool>(c => c.IsOfficial);
+        public bool? IsOfficial
+        {
+            get => GetProperty(IsOfficialProperty);
+            set => SetProperty(IsOfficialProperty, value);
         }
     }
 }

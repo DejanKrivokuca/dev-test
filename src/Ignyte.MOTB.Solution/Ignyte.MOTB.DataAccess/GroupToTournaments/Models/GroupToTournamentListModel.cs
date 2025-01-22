@@ -41,4 +41,6 @@ public partial class GroupToTournamentListModel : IModel
     public string? LastUpdatedBy { get; set; }
 
     public string Source { get; set; } = AppDomain.CurrentDomain.FriendlyName;
+
+    public bool IsOfficial { get; set; } = false;
 }

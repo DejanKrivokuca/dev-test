@@ -1,0 +1,136 @@
+﻿using Ignyte.MOTB.BusinessLayer.Game;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Telerik.Blazor.Components;
+using Telerik.Blazor;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
+{
+    public partial class JoinGroupToTournament : ComponentBase
+    {
+        public List<Group> listGroups = new List<Group>();
+        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GameType> listGameTypes = new List<GameType>();
+        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
+        public string WarningMessage { get; set; } = "";
+
+        private Guid? SelectedTournamentKey { get; set; }
+        private Guid? SelectedGameTypeKey { get; set; }
+        private Guid? GroupKey => vm.Model?.Key;
+
+        [Parameter]
+        public Guid? Key { get; set; }
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
+        public bool IsInteractive { get; set; }
+        private string _renderMode = "unknown";
+
+        public TelerikNotification? NotificationReference { get; set; }
+
+        private async Task DeleteGroup(Guid? key)
+        {
+            if (key == null) return;
+            vm.Model.Delete();
+            await vm.SaveAsync();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        StateHasChanged();
+                    }
+                }
+            }
+
+            return Task.CompletedTask;
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            listGroups = (await groupListPortal.FetchAsync()).ToList();
+            listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
+            groupToTournament = (await groupToTournamentListPortal.FetchAsync()).ToList();
+            listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+
+            await vm.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
+
+        }
+
+        protected override async Task OnParametersSetAsync()
+        {
+            if (Key.HasValue)
+            {
+                vm.Model.TGroupKey = Key.Value;
+
+                var matchingGroup = listGroups?.FirstOrDefault(group => group.Key == Key);
+                if (matchingGroup != null)
+                {
+                    vm.Model.Name = matchingGroup.Name;
+                }
+            }
+            await base.OnParametersSetAsync();
+        }
+
+
+        public async Task ClickJoin()
+        {
+            if (groupToTournament.Any(group =>
+                                      group.TGroupKey == vm.Model.TGroupKey &&
+                                      group.TTournamentKey == vm.Model.TTournamentKey &&
+                                      group.TGameTypeKey == vm.Model.TGameTypeKey)
+                )
+            {
+                WarningMessage = $"The Tournament already exists.";
+                NotificationReference?.Show(new NotificationModel()
+                {
+                    Text = WarningMessage,
+                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
+                });
+                return;
+            }
+
+            try
+            {
+                WarningMessage = string.Empty;
+                await vm.SaveAsync();
+                var groupToTournamentKey = vm.Model.Key;
+                Logger.LogInformation("GroupToTournament saved successfully.");
+
+                NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{Key}?joinedTournament=true");
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error saving Group or GroupToTournament.");
+                WarningMessage = "An error occurred while saving. Please try again.";
+                NotificationReference?.Show(new NotificationModel()
+                {
+                    Text = WarningMessage,
+                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
+                });
+            }
+        }
+    }
+}

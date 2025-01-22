@@ -42,9 +42,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
-                    ShortName = r.ShortName
-                    //GroupPricing = r.GroupPricing
-                };
+                    ShortName = r.ShortName,
+                    IsOfficial = r.IsOfficial ?? false
+            //GroupPricing = r.GroupPricing
+        };
             return result.ToList();
         }
 
@@ -62,7 +63,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
-                    ShortName = r.ShortName
+                    ShortName = r.ShortName,
+                    IsOfficial = r.IsOfficial ?? false
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -83,7 +85,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
-                    ShortName = r.ShortName
+                    ShortName = r.ShortName,
+                    IsOfficial = r.IsOfficial ?? false
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -104,7 +107,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = r.TMessageBoardKey,
                     Name = r.Name,
                     IsPublic = r.IsPublic,
-                    ShortName = r.ShortName
+                    ShortName = r.ShortName,
+                    IsOfficial = r.IsOfficial ?? false
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -158,6 +162,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                Name = g.Name,
                                IsPublic = g.IsPublic,
                                ShortName = g.ShortName,
+                               IsOfficial = g.IsOfficial ?? false,
                                NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
                                NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
                                TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
@@ -271,7 +276,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         MessageBoardKey = element.TMessageBoardKey,
                         Name = element.Name,
                         IsPublic = element.IsPublic,
-                        ShortName = element.ShortName
+                        ShortName = element.ShortName,
+                        IsOfficial = element.IsOfficial ?? false
                     }).ToList();
                 return new GroupListWithTotalCountModel()
                 { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
@@ -339,7 +345,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         MessageBoardKey = element.TMessageBoardKey,
                         Name = element.Name,
                         IsPublic = element.IsPublic,
-                        ShortName = element.ShortName
+                        ShortName = element.ShortName,
+                        IsOfficial = element.IsOfficial ?? false
                     }).ToList();
                 return new GroupListWithTotalCountModel()
                 { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
@@ -367,7 +374,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = dbGroup.TMessageBoardKey,
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
-                    ShortName = dbGroup.ShortName
+                    ShortName = dbGroup.ShortName,
+                    IsOfficial = dbGroup.IsOfficial ?? false
                     //GroupPricing = dbGroup.GroupPricing
                 };
 
@@ -392,7 +400,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     MessageBoardKey = dbGroup.TMessageBoardKey,
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
-                    ShortName = dbGroup.ShortName
+                    ShortName = dbGroup.ShortName,
+                    IsOfficial = dbGroup.IsOfficial ?? false
                     //GroupPricing = dbGroup.GroupPricing
                 };
 
@@ -423,7 +432,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
-                    CreatedBy = group.CreatedBy
+                    CreatedBy = group.CreatedBy,
+                    IsOfficial = group.IsOfficial
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -491,6 +501,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
+                    IsOfficial = group.IsOfficial,
                     CreatedBy = group.CreatedBy
                 };
 
@@ -541,6 +552,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.IsPublic = group.IsPublic;
                         dbGroup.ShortName = group.ShortName;
                         dbGroup.LastUpdatedBy = group.LastUpdatedBy;
+                        dbGroup.IsOfficial = group.IsOfficial;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
                     }

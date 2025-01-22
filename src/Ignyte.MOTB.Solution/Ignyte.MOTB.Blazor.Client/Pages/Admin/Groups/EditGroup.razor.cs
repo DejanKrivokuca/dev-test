@@ -1,5 +1,7 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
@@ -9,15 +11,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class EditGroup : CustomComponentBase
     {
+        public List<Group> listGroupsAll = new List<Group>();
+        public List<Group> listGroupsForCurrentUser = new List<Group>();
+        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
+        public string WarningMessage { get; set; } = "";
+        private string? originalShortName;
+        public int numberOfMembers = 0;
+
         [Parameter]
         public Guid? Key { get; set; }
 
-        public List<Group> listGroups = new List<Group>();
+        public bool IsInteractive { get; set; }
+        private string _renderMode = "unknown";
 
         public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
-        public bool IsInteractive { get; set; }
-        private string _renderMode = "unknown";
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool joinedTournament { get; set; } = false;
+
+        public Group? CurrentGroup { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -59,28 +82,61 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             _renderMode = localRenderMode.ToString();
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            listGroups = (await groupListPortal.FetchAsync()).ToList();
+            listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
+            listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
 
-            if (Key is null)
+            var currentUserId = await GetUserId();
+            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+            ShowNotifications();
+
+            var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+
+
+            if (targetGroup != null)
             {
-                await vm.RefreshAsync(() => groupEditPortal.CreateAsync());
-                _currentOperation = PageOperation.Add;
+                numberOfMembers = targetGroup.NumberOfMembers;
+                CurrentGroup = targetGroup;
             }
-            else
+
+
+            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+            originalShortName = vm.Model.ShortName;
+        }
+
+        private void ShowNotifications()
+        {
+            if (successSave)
             {
-                await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-                _currentOperation = PageOperation.Edit;
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined group"));
+            }
+
+            if (success == "true")
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
+            }
+            else if (success == "alreadyjoined")
+            {
+                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Group is already joined"));
+            }
+
+            if (joinedTournament)
+            {
+                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Tournament is joined"));
             }
         }
 
-        public async Task ClickSave()
+        public async Task clickSave()
         {
-            if (listGroups.Any(group => group.ShortName == vm.Model.ShortName))
+            if (listGroupsAll.Any(group => (group.ShortName == vm.Model.ShortName) && (group.Key != vm.Model.Key)))
             {
-                NotificationReference?.ShowError($"The ShortName '{vm.Model.ShortName}' already exists.");
+                WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
+                NotificationReference?.ShowError($"Group edit failed: {WarningMessage}");
+                return;
             }
             else
             {
+                WarningMessage = string.Empty;
+
                 try
                 {
                     switch (_currentOperation)
@@ -110,7 +166,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     }
                     else
                     {
-                        NotificationReference?.ShowError($"Group save failed: {vm.ViewModelErrorText}");
+                        NotificationReference?.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
                     }
                 }
                 catch
@@ -118,6 +174,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     NotificationReference?.ShowError($"Group save failed: {vm.ViewModelErrorText}");
                 }
             }
+
+        }
+
+        public async void ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
+        {
+            // Validate
+            listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
+            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
+            if (groupTournaments.Count() != 1)
+            {
+                throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+            }
+            var groupTournamentKey = groupTournaments.First().Key;
+
+            // Navigate
+            NavigationManagerInstance.NavigateTo($"/administrator/grouptournamentedit/{groupTournamentKey}");
         }
     }
 }

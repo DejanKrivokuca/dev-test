@@ -129,7 +129,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     ShortName = groupToTournament.ShortName,
                     LeaderTIdentityUserId = groupToTournament.GroupLeaderId,
                     TMessageBoardKey = (Guid)dbMessageBoard.Key,
-                    CreatedBy = groupToTournament.CreatedBy
+                    CreatedBy = groupToTournament.CreatedBy,
+                    IsOfficial = groupToTournament.IsOfficial
                 };
 
                 await dbGroup.InsertAsync(true);

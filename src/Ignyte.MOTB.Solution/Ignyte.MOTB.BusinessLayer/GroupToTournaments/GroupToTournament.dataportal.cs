@@ -57,19 +57,20 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         {
             using (BypassPropertyChecks)
             {
-                    var data = new GroupToTournamentDTO()
-                    {
-                        TTournamentKey = TTournamentKey,
-                        TGameTypeKey = TGameTypeKey,
-                        Name = Name,
-                        IsPublic = IsPublic,
-                        ShortName = ShortName ?? string.Empty,
-                        CreatedBy = CreatedBy,
-                        GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext)
-                    };
+                var data = new GroupToTournamentDTO()
+                {
+                    TTournamentKey = TTournamentKey,
+                    TGameTypeKey = TGameTypeKey,
+                    Name = Name,
+                    IsPublic = IsPublic,
+                    ShortName = ShortName ?? string.Empty,
+                    CreatedBy = CreatedBy,
+                    GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext),
+                    IsOfficial = IsOfficial ?? false
+                };
 
-                    var result = await dal.InsertAsync(data);
-                    Key = result.Key;
+                var result = await dal.InsertAsync(data);
+                Key = result.Key;
             }
         }
     }
