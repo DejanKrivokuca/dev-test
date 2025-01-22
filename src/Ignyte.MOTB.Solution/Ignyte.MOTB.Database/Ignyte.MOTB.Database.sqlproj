@@ -947,6 +947,36 @@
     <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePointsByMasterBracketKey.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculateAndCreateMissingEntriesByMasterBracketKey.sql" />
     <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardCalculatePotentialGameWinners.sql" />
+    <Build Include="dbo\Tables\TGroupUserInvite.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_Upsert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_Update.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectByFieldPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllCountByForeignKeyTIdentityUserId.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllCountByForeignKeyTGroupKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllCount.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllByForeignKeyTIdentityUserIdPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllByForeignKeyTIdentityUserId.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllByForeignKeyTGroupKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAllByForeignKeyTGroupKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_SelectAll.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_Insert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_ExistsByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_ExistsByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_DeleteByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_DeleteAllByForeignKeyTIdentityUserId.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_DeleteAllByForeignKeyTGroupKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroupUserInvite_Delete.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByField_WithGrouping.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByPredict_WithGrouping.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredict_WithGrouping.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredictPaged_WithGrouping.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />
