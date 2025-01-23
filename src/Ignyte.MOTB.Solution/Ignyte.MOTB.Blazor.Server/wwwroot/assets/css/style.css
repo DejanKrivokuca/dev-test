@@ -1149,7 +1149,7 @@ textarea {
 
 
 .input-label-button-group .view-bracket-button-section .create-btn {
-    width:100%;
+    width: 100%;
 }
 
 .btn-orange-blue-hover {
@@ -2414,12 +2414,12 @@ textarea {
     margin-bottom: 3rem;
 }
 
-.user-form-title h5 {
-    color: #0E0E0E;
-    font-weight: 600;
-    font-size: 20px;
-    text-align: center;
-}
+    .user-form-title h5 {
+        color: #0E0E0E;
+        font-weight: 600;
+        font-size: 20px;
+        text-align: center;
+    }
 
 .btn-user-form {
     width: 100%;
@@ -2464,17 +2464,17 @@ textarea {
 }
 
     .password-show-hide-eye-icon .fa-eye {
-       padding-right: 1px;
+        padding-right: 1px;
     }
 
     .password-show-hide-eye-icon .fa-eye-slash:hover {
         color: #008cd6;
     }
 
-        .password-show-hide-eye-icon .fa-eye,
-        .password-show-hide-eye-icon .fa-eye:hover {
-            color: #008cd6;
-        }
+    .password-show-hide-eye-icon .fa-eye,
+    .password-show-hide-eye-icon .fa-eye:hover {
+        color: #008cd6;
+    }
 
     .password-show-hide-eye-icon span {
         color: #939AC9;
@@ -3017,7 +3017,7 @@ textarea {
 }
 
     .official-tournament-dashboard-search-field-section > label .red-color {
-        padding-left:0.25rem;
+        padding-left: 0.25rem;
     }
 
 .official-tournament-dashboard-search-field-section input {
@@ -3648,7 +3648,7 @@ h6.group-subtitle {
 .group-create-entry-list-row {
     align-items: center;
     padding: 5px 0;
-    margin-bottom:5px;
+    margin-bottom: 5px;
 }
 
 .group-create-entry-list, .create-entry-selected {
@@ -4799,7 +4799,7 @@ h6.group-subtitle {
 
 .quickgrid[theme="default"] > tbody > tr > td,
 .table-default tbody tr td {
-    padding: 22px 11px;
+    padding: 22px 11px !important;
     font-size: 16px;
     color: #3A4178;
     font-weight: 500;
@@ -4819,11 +4819,17 @@ h6.group-subtitle {
     min-height: 63px;
 }
 
-    .quickgrid[theme="default"] .col-title:hover,
-    .table-default .col-title:hover {
-        background-color: rgba(0,36,237,0.05) !important;
-        transition: all 0.3s ease;
-    }
+.quickgrid[theme="default"] .col-title-text {
+    display: flex;
+    align-items: center;
+    white-space: normal;
+}
+
+.quickgrid[theme="default"] .col-title:hover,
+.table-default .col-title:hover {
+    background-color: rgba(0,36,237,0.05) !important;
+    transition: all 0.3s ease;
+}
 
 .paginator {
     border-top: 0 !important;
@@ -4882,11 +4888,17 @@ h6.group-subtitle {
         position: absolute;
         top: 0;
         font-size: 11px;
-        padding-left: 10px;
+        padding-left: 7.5px;
         padding-right: 5px;
         color: #8d92b3;
         max-width: 100%;
     }
+
+.form-input-force-mt-2 .form-select-compact,
+.form-input-force-mt-2 .col-md > .my-3 {
+    margin-top: 0.5rem !important;
+}
+
 /* forms end */
 
 /* dashboard start */
@@ -5123,22 +5135,42 @@ h6.group-subtitle {
     width: 100% !important;
     height: 100% !important;
 }
+
 .ls-01 {
     letter-spacing: 0.01em;
 }
+
 .ls-02 {
     letter-spacing: 0.02em;
 }
+
 .ls-03 {
     letter-spacing: 0.03em;
 }
+
 .ls-04 {
     letter-spacing: 0.04em;
 }
+
 .ls-05 {
     letter-spacing: 0.05em;
 }
 
+.overflow-x-hidden {
+    overflow-x: hidden;
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .col-md-6-768-992 {
+        flex: 0 0 auto;
+        width: 50%;
+    }
+
+    .col-md-4-768-992 {
+        flex: 0 0 auto;
+        width: 33.33333333%;
+    }
+}
 /* global and helpers end */
 
 /* bootstrap mod start */
@@ -5212,7 +5244,7 @@ h6.group-subtitle {
 .modal-create-new-entry .close {
     color: #717695;
     padding: 2px 10px;
-    background-color:#fff;
+    background-color: #fff;
     transition: all 0.2s ease-in-out;
 }
 
@@ -5223,18 +5255,18 @@ h6.group-subtitle {
 
 .modal-create-new-entry .modal-title h4 {
     font-size: 1rem;
-
 }
+
 .modal-create-new-entry .modal-title h4 {
     color: #0E0E0E;
     font-family: 'Tw Cen MT', sans-serif;
     font-weight: 600;
-    font-size:1.75rem;
+    font-size: 1.75rem;
 }
 
 .modal-header-blue {
     background-color: #008cd6;
-    color:#fff;
+    color: #fff;
 }
 
     .modal-header-blue .modal-title h4 {
@@ -5251,13 +5283,13 @@ h6.group-subtitle {
     }
 
 .modal-create-new-entry .modal-body {
-    padding:0;
+    padding: 0;
 }
 
-.modal-create-new-entry .modal-body .group-create-entry-list {
-    padding: 30px;
-    border:0;
-}
+    .modal-create-new-entry .modal-body .group-create-entry-list {
+        padding: 30px;
+        border: 0;
+    }
 
 /* bootstrap mod end */
 

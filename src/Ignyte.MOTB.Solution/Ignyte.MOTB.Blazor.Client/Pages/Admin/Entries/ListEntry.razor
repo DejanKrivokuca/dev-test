@@ -54,114 +54,124 @@ else
         <section class="individual-group-table-section group-create-section">
             <div class="container">
 
-                <div class="row align-items-center">
+                <div class="row align-items-center mb-5">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
                             <h4 class="wow fadeInUp" data-wow-duration="500ms">Entries</h4>
                         </div>
                     </div>
                 </div>
-                
-                <div class="container-fluid mt-3">
-                    <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                        
-                        <div class="row">
-                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
 
+                <div class="container-fluid mt-4 form-input-force-mt-2 px-0 wow fadeInLeft" data-wow-delay="500ms">
+
+                    <div class="row align-items-center">
+                        <div class="col-md col-md-4-768-992">
+                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                        </div>
+                        <div class="col-md col-md-4-768-992">
                             <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        </div>
+                        <div class="col-md col-md-4-768-992">
                             <FilterInput FilterName="Username" ComponentId="userNameFilterInput" OnChanged="UsernameClicked"></FilterInput>
+                        </div>
+                        <div class="col-md col-md-6-768-992">
                             <FilterInput FilterName="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                        </div>
+                        <div class="col-md col-md-6-768-992">
                             <FilterInput FilterName="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
-                            <div class="col-md">
-                                <div class="form-select-compact my-3">
-                                    <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
-                                    <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
-                                        <option value="All">All</option>
-                                        <option value="TraditionalEntry">Traditional</option>
-                                        <option value="FantasyEntry">Fantasy</option>
-                                        <option value="RandomPickEntry">Random pick</option>
-                                    </select>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center">
+                        <div class="col-md col-md-4-768-992">
+                            <div class="form-select-compact my-3">
+                                <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
+                                <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
+                                    <option value="All">All</option>
+                                    <option value="TraditionalEntry">Traditional</option>
+                                    <option value="FantasyEntry">Fantasy</option>
+                                    <option value="RandomPickEntry">Random pick</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-2">
-                                <div class="form-select-compact my-3">
-                                    <label for="fromDateTimeEntered" class="form-select-label text-truncate">From date entered</label>
-                                    <InputDate 
-                                        class="form-control"
-                                        id="fromDateTimeEntered"
-                                        @bind-Value="FromDateTimeEntered">
-                                    </InputDate>
-                                </div>
+                        <div class="col-md col-md-4-768-992">
+                            <div class="form-select-compact my-3">
+                                <label for="fromDateTimeEntered" class="form-select-label text-truncate">From date entered</label>
+                                <InputDate class="form-control"
+                                           id="fromDateTimeEntered"
+                                           @bind-Value="FromDateTimeEntered">
+                                </InputDate>
                             </div>
-                            <div class="col-2">
-                                <div class="form-select-compact my-3">
-                                    <label for="toDateTimeEntered" class="form-select-label text-truncate">To date entered</label>
-                                    <InputDate 
-                                        class="form-control"
-                                        id="toDateTimeEntered"
-                                        @bind-Value="ToDateTimeEntered">
-                                    </InputDate>
-                                </div>
+                        </div>
+                        <div class="col-md col-md-4-768-992">
+                            <div class="form-select-compact my-3">
+                                <label for="toDateTimeEntered" class="form-select-label text-truncate">To date entered</label>
+                                <InputDate class="form-control"
+                                           id="toDateTimeEntered"
+                                           @bind-Value="ToDateTimeEntered">
+                                </InputDate>
                             </div>
-                            <div class="col-2">
-                                <div class="form-select-compact my-3">
-                                    <label for="fromDateTimeUpdated" class="form-select-label text-truncate">From date Updated</label>
-                                    <InputDate class="form-control"
-                                               id="fromDateTimeUpdated"
-                                               @bind-Value="FromDateTimeUpdated">
-                                    </InputDate>
-                                </div>
+                        </div>
+                        <div class="col-md col-md-6-768-992">
+                            <div class="form-select-compact my-3">
+                                <label for="fromDateTimeUpdated" class="form-select-label text-truncate">From date Updated</label>
+                                <InputDate class="form-control"
+                                           id="fromDateTimeUpdated"
+                                           @bind-Value="FromDateTimeUpdated">
+                                </InputDate>
                             </div>
-                            <div class="col-2">
-                                <div class="form-select-compact my-3">
-                                    <label for="toDateTimeUpdated" class="form-select-label text-truncate">To date Updated</label>
-                                    <InputDate class="form-control"
-                                               id="toDateTimeUpdated"
-                                               @bind-Value="ToDateTimeUpdated">
-                                    </InputDate>
-                                </div>
+                        </div>
+                        <div class="col-md col-md-6-768-992">
+                            <div class="form-select-compact my-3">
+                                <label for="toDateTimeUpdated" class="form-select-label text-truncate">To date Updated</label>
+                                <InputDate class="form-control"
+                                           id="toDateTimeUpdated"
+                                           @bind-Value="ToDateTimeUpdated">
+                                </InputDate>
                             </div>
                         </div>
                     </div>
-                </div>
+                    </div>
 
-                <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                    <div class="individual-group-table-total-section">
-                        <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                            <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="@GroupName">
-                                @if (entry.IsGroupPublic != null && entry.TGroupToTournamentKey != null)
-                                {
-                                    @if (entry.IsGroupPublic.Value)
+                    <div class="container-fluid overflow-x-hidden px-0">
+                    <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                        <div class="individual-group-table-total-section table-responsive mt-5">
+                            <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="@GroupName">
+                                    @if (entry.IsGroupPublic != null && entry.TGroupToTournamentKey != null)
                                     {
-                                        <div>@entry.GroupName (public)</div>
+                                        @if (entry.IsGroupPublic.Value)
+                                        {
+                                            <div>@entry.GroupName (public)</div>
+                                        }
+                                        else
+                                        {
+                                            <div>@entry.GroupName (private)</div>
+                                        }
+
                                     }
                                     else
                                     {
-                                        <div>@entry.GroupName (private)</div>
+                                        <div>@entry.GroupName</div>
                                     }
-
-                                }
-                                else
-                                {
-                                    <div>@entry.GroupName</div>
-                                }
-                            </TemplateColumn>
-                            <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
-                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"  />
-                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"  />
-                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.DateTimeEntered)" Title="Date entered" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.DateTimeUpdated)" Title="Date updated" class="align-middle text-start name-width" Sortable="true" />
-                        </QuickGrid>
-                        <Paginator State="@_pagination"/>
+                                </TemplateColumn>
+                                <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.DateTimeEntered)" Title="Date entered" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.DateTimeUpdated)" Title="Date updated" class="align-middle text-start name-width" Sortable="true" />
+                            </QuickGrid>
+                            <Paginator State="@_pagination" />
+                        </div>
                     </div>
+
                 </div>
+
+
             </div>
         </section>
     </MainContainer>
