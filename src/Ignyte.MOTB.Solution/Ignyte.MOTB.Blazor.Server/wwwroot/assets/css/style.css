@@ -4817,6 +4817,8 @@ h6.group-subtitle {
     color: #181E47;
     font-weight: 500;
     min-height: 63px;
+    display: flex;
+    align-items: center;
 }
 
 .quickgrid[theme="default"] .col-title-text {
