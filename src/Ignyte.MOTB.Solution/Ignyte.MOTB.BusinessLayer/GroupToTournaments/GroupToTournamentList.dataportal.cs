@@ -57,7 +57,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             using (LoadListMode)
             {
                 if (criteria.GroupToTournamentListQueryPageObject == null) return;
-                var GroupToTournamentListWithTotalCountModel = await dal.FetchPaged(criteria.GroupToTournamentListQueryPageObject);
+                var GroupToTournamentListWithTotalCountModel = await dal.FetchPagedPublic(criteria.GroupToTournamentListQueryPageObject);
                 TotalCount = GroupToTournamentListWithTotalCountModel.TotalCount;
 
                 foreach (var item in GroupToTournamentListWithTotalCountModel.GroupToTournamentList)
@@ -66,7 +66,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         }
 
         [Fetch]
-        private async Task Fetch(string jsonData, string emptyElement, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        private async Task Fetch(string jsonData, string fetchStrategy, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
         {
 
             using (LoadListMode)
@@ -75,10 +75,21 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                 // Deserialize the JSON data
                 var myData = JsonSerializer.Deserialize<GroupToTournamentListQueryPageObject>(jsonData);
                 if (myData == null) return;
-                var GroupToTournamentListWithTotalCountModel = await dal.FetchPaged(myData);
+                GroupToTournamentListWithTotalCountModel groupToTournamentListWithTotalCountModel;
+                switch (fetchStrategy)
+                {
+                    case "groupspublic":
+                        groupToTournamentListWithTotalCountModel = await dal.FetchPagedPublic(myData);
+                        break;
+                    default:
+                        groupToTournamentListWithTotalCountModel = await dal.FetchPaged(myData);
+                        break;
+                }
 
-                foreach (var item in GroupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                foreach (var item in groupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                {
                     Add(portal.FetchChild(item));
+                }
             }
         }
 

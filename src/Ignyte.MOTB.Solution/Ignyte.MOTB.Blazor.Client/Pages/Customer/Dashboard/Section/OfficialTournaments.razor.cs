@@ -1,0 +1,117 @@
+﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Microsoft.AspNetCore.Components;
+using Newtonsoft.Json;
+using Telerik.Blazor.Components;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
+{
+    public partial class OfficialTournaments : ComponentBase
+    {
+        public List<GroupToTournament> groupToTournamentList = new List<GroupToTournament>();
+        public TelerikNotification? NotificationReference { get; set; }
+
+        public OfficialTournaments()
+        {
+        }
+
+        private string _errorMessage = string.Empty;
+        public bool IsInteractive { get; set; }
+
+        private string _renderMode = "unknown";
+
+        #region Razor Events
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+            await LoadGroupToTournamentData(string.Empty);
+        }
+
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                }
+            }
+            return Task.CompletedTask;
+        }
+
+        private const int TimerValue = 300;
+        private Timer? timerTournamentSearchByName;
+
+        private void TournamentSearchByNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            timerTournamentSearchByName?.Dispose();
+            timerTournamentSearchByName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    await LoadGroupToTournamentData((string)e.Value);
+                    StateHasChanged();
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+        #endregion
+
+        #region Official Tournaments data
+        private async Task LoadGroupToTournamentData(string tournamentNameSearcTerm)
+        {
+            var mainCriteria = new GroupToTournamentListQueryPageObject() { GroupIsOfficial = true, SortBy = String.Empty, Take = Int32.MaxValue, Skip = 0, TournamentNameSearchTerm = tournamentNameSearcTerm };
+            string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
+            await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));
+
+            groupToTournamentList = (await groupToTournamentListPortal.FetchAsync(mainJsonData, "")).ToList();
+        }
+
+        public List<OfficialTournament> getOfficialTournaments()
+        {
+            var result = new List<OfficialTournament>();
+            // groupToTournament list
+            foreach (var groupToTournament in groupToTournamentList)
+            {
+                if (!result.Any(ot => ot.TournamentKey == groupToTournament.TTournamentKey))
+                {
+                    result.Add(new OfficialTournament()
+                    {
+                        TournamentKey = groupToTournament.TTournamentKey,
+                        TournamentName = groupToTournament.TournamentName
+                    });
+
+                }
+
+                result.First(ot => ot.TournamentKey == groupToTournament.TTournamentKey).GroupToTournamentList.Add(groupToTournament);
+            }
+
+            //order by tournaments
+            result = result.OrderBy(gt => gt.TournamentName).ToList();
+
+            //order group to tournaments
+            foreach (var officialTournament in result)
+            {
+                officialTournament.GroupToTournamentList = officialTournament.GroupToTournamentList.OrderByDescending(gt => gt.GameTypeName).ToList();
+            }
+
+            return result;
+        }
+        #endregion
+    }
+
+    public class OfficialTournament
+    {
+        public Guid TournamentKey { get; set; }
+        public string TournamentName { get; set; } = String.Empty;
+        public List<GroupToTournament> GroupToTournamentList = new List<GroupToTournament>();
+    }
+}

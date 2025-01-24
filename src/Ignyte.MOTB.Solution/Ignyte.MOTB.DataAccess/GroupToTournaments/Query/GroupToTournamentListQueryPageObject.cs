@@ -15,6 +15,8 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments.Query
 
         public Guid GameTypeSearchTerm { get; set; } = Guid.Empty;
 
+        public bool? GroupIsOfficial { get; set; } = null;
+
 
     }
 }

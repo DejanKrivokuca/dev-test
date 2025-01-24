@@ -282,7 +282,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="GroupToTournamentListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<GroupToTournamentListWithTotalCountModel> FetchPaged(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
+        public async Task<GroupToTournamentListWithTotalCountModel> FetchPagedPublic(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
         {
             if (GroupToTournamentListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
@@ -411,6 +411,171 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             throw new Exception($"Invalid pagination parameters. Take: {GroupToTournamentListQueryPageObject.Take}, Skip: {GroupToTournamentListQueryPageObject.Skip}");
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupToTournamentListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<GroupToTournamentListWithTotalCountModel> FetchPaged(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
+        {
+            if (GroupToTournamentListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (GroupToTournamentListQueryPageObject.Take <= 0) return new GroupToTournamentListWithTotalCountModel();
+
+                var predict = CreatePredict(GroupToTournamentListQueryPageObject);
+
+                // Get total count of GroupToTournament records based on the prediction filter
+                //var dbGroupToTournamentTotalCount =
+                //    TGroupToTournament.SelectAllCountByPredict(predict);
+                var dbGroupToTournamentTotalCount = 0;
+
+                if (predict.IsNullOrEmpty())
+                {
+                    dbGroupToTournamentTotalCount = await TGroupToTournament.SelectAllCountAsync();
+                }
+                else
+                {
+                    dbGroupToTournamentTotalCount = await TGroupToTournament.SelectAllCountByPredictAsync(predict);
+                }
+
+                // Handle sorting logic
+                var sortByWithDirection = "";
+                if (!string.IsNullOrEmpty(GroupToTournamentListQueryPageObject.SortBy))
+                {
+                    sortByWithDirection = $"[{GroupToTournamentListQueryPageObject.SortBy}]";
+                    switch (GroupToTournamentListQueryPageObject.SortDirection)
+                    {
+                        case SortDirection.Descending:
+                            sortByWithDirection += " DESC";
+                            break;
+                        case SortDirection.Ascending:
+                            sortByWithDirection += " ASC";
+                            break;
+                        case SortDirection.Auto:
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+                }
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupToTournamentTotalCount / (int)GroupToTournamentListQueryPageObject.Take);
+
+                var pageSize = GroupToTournamentListQueryPageObject.Take;
+                var goToPage = (GroupToTournamentListQueryPageObject.Take + GroupToTournamentListQueryPageObject.Skip) /
+                               GroupToTournamentListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                // STEP 1 Get Group to Tournament page
+                var dbGroupToTournamentList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                var dbGroupToTournamentDTOList = dbGroupToTournamentList.Select(gt =>
+                {
+                    return new GroupToTournamentDTO
+                    {
+                        Key = gt.Key,
+                        TGroupKey = gt.TGroupKey,
+                        TTournamentKey = gt.TTournamentKey,
+                        TGameTypeKey = gt.TGameTypeKey,
+                        MaxEntriesPerPlayer = gt.MaxEntriesPerPlayer ?? 0,
+                        IncludesPrizePool = gt.IncludesPrizePool ?? false,
+                        EntryPaymentMethod = gt.EntryPaymentMethod,
+                        EntryPrice = gt.EntryPrice,
+                        TStamp = gt.TStamp ?? DateTime.MinValue,
+                        DateCreated = gt.DateCreated ?? DateTime.MinValue,
+                        CreatedBy = gt.CreatedBy,
+                        LastUpdatedBy = gt.LastUpdatedBy,
+                        Source = gt.Source,
+                        Name = string.Empty,
+                        TournamentName = string.Empty,
+                        GameTypeName = string.Empty,
+                        Players = 0
+                    };
+                }).ToList();
+
+
+
+                // STEP 2 Fill group to tournament page with reference tables data
+                // Group name
+                var allGroupsFromPage = TGroup.SelectAll(queryBuilderFunc: builder =>
+                {
+                    ILogicalOperatorStage conditionStage;
+                    if (dbGroupToTournamentDTOList.Count > 0)
+                    {
+                        conditionStage = builder.Where(TGroupFields.Key, Operator.Equal, dbGroupToTournamentDTOList[0].TGroupKey);
+                        for (int i = 1; i < dbGroupToTournamentDTOList.Count; i++)
+                        {
+                            conditionStage = conditionStage.Or(TGroupFields.Key, Operator.Equal, dbGroupToTournamentDTOList[i].TGroupKey);
+                        }
+                    }
+                    builder.OrderBy(TGroupFields.DateCreated, Direction.Asc);
+                    return builder;
+                });
+
+                foreach (var item in dbGroupToTournamentDTOList)
+                {
+                    item.Name = allGroupsFromPage.FirstOrDefault(g => g.Key == item.TGroupKey).Name;
+                }
+
+                // Tournament name
+                var allTournamentsFromPage = TTournament.SelectAll(queryBuilderFunc: builder =>
+                {
+                    ILogicalOperatorStage conditionStage;
+                    if (dbGroupToTournamentDTOList.Count > 0)
+                    {
+                        conditionStage = builder.Where(TTournamentFields.Key, Operator.Equal, dbGroupToTournamentDTOList[0].TTournamentKey);
+                        for (int i = 1; i < dbGroupToTournamentDTOList.Count; i++)
+                        {
+                            conditionStage = conditionStage.Or(TTournamentFields.Key, Operator.Equal, dbGroupToTournamentDTOList[i].TTournamentKey);
+                        }
+                    }
+                    builder.OrderBy(TTournamentFields.DateCreated, Direction.Asc);
+                    return builder;
+                });
+                foreach (var item in dbGroupToTournamentDTOList)
+                {
+                    item.TournamentName = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).Name;
+                }
+
+                // Game type name
+                var allGameTypes = TGameType.SelectAll();
+                foreach (var item in dbGroupToTournamentDTOList)
+                {
+                    item.GameTypeName = allGameTypes.FirstOrDefault(gt => gt.Key == item.TGameTypeKey).Name;
+                }
+
+                // Playes count
+                foreach (var item in dbGroupToTournamentDTOList)
+                {
+                    var entriesPredict = CreatePredictForEntries(item.Key ?? Guid.Empty);
+                    item.Players = VEntry.SelectAllCountByPredict(entriesPredict);
+                }
+
+                return new GroupToTournamentListWithTotalCountModel
+                {
+                    TotalCount = dbGroupToTournamentTotalCount,
+                    GroupToTournamentList = dbGroupToTournamentDTOList
+                };
+            }
+
+            throw new Exception($"Invalid pagination parameters. Take: {GroupToTournamentListQueryPageObject.Take}, Skip: {GroupToTournamentListQueryPageObject.Skip}");
+        }
+
+        public string CreatePredictForEntries(Guid groupToTornamentKey)
+        {
+            var predict = $"[TGroupToTournamentKey] = '{groupToTornamentKey}'";
+
+            return predict;
         }
 
         /// <summary>
@@ -542,6 +707,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
             else if (predict != String.Empty && GroupToTournamentListQueryPageObject.GameTypeSearchTerm != Guid.Empty)
             {
                 predict = predict + " AND " + predictGameType;
+            }
+
+            var predictGroupIsOfficial = $"[TGroupKey] IN (SELECT [Key] FROM TGroup WHERE [IsOfficial] = '{GroupToTournamentListQueryPageObject.GroupIsOfficial}')";
+
+            if (predict == String.Empty && GroupToTournamentListQueryPageObject.GroupIsOfficial != null)
+            {
+                predict = predictGroupIsOfficial;
+            }
+            else if (predict != String.Empty && GroupToTournamentListQueryPageObject.GroupIsOfficial != null)
+            {
+                predict = predict + " AND " + predictGroupIsOfficial;
             }
 
             return predict;

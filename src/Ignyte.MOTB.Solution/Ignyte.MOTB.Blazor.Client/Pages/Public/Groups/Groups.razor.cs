@@ -125,8 +125,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new GroupToTournamentListQueryPageObjectCriteria(new GroupToTournamentListQueryPageObject());
-            await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainCriteria));
+            var mainCriteria = new GroupToTournamentListQueryPageObject() { SortBy = String.Empty };
+            string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
+            await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, "groupspublic"));
 
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
             var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
@@ -190,7 +191,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 };
 
                 string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
-                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(jsonData, ""));
+                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(jsonData, "groupspublic"));
                 _totalCount = (await readOnlyGroupToTournamentListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
                 StateHasChanged();
