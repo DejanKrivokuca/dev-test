@@ -59,6 +59,7 @@ else
                                     <button class="btn-base btn-sky-blue" @onclick="PickForMe" title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</button>
                                     @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
                                     <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
+                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</button>
                                 </div>
                             </div>
 
@@ -95,7 +96,7 @@ else
                                 <div class="group-dashboard-chatbox-contact-user-btn">
                                     @foreach (var team in tournamentToTeams)
                                     {
-                                        <div class="row group-create-entry-list-row">
+                                        <div class="row group-create-entry-list-row pe-2 pe-md-0">
                                             <div class="col-8">
                                                 <div class="row">
                                                     @*                                                     <div class="col-4 col-md-3 d-flex-items-v-center">
@@ -169,9 +170,6 @@ else
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="mt-5">
-                    <div type="button" class="btn btn-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</div> 
                 </div>
             </div>
         </section>

@@ -1582,6 +1582,9 @@ textarea {
             align-items: center !important;
             padding: 8px 14px;
             line-height: 1.1;
+            flex-grow: 1;
+            text-align: center;
+            justify-content: center;
         }
 
     .input-label-button-group .view-bracket-button-section .create-btn {
@@ -2218,6 +2221,15 @@ textarea {
 
     .back-btn:hover, .edit-btn:hover {
         background: #2c5f80;
+    }
+
+
+.btn-turquoise {
+    background: #2c5f80;
+}
+
+    .btn-turquoise:hover {
+        background: #3881a6;
     }
 
 .create-btn {
@@ -3688,7 +3700,8 @@ h6.group-subtitle {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    align-items: start;
+    align-items: center;
+    font-size:1.4rem;
 }
 
 .entry-selected-label {
@@ -3702,7 +3715,7 @@ h6.group-subtitle {
     }
 
     .entry-selected-label .team-title h3 {
-        font-size: 19px;
+        font-size: 1.1rem;
     }
 
 .btn-circle-sm {
@@ -3824,7 +3837,7 @@ h6.group-subtitle {
     }
 
         .entry-selected-label .team-title h3 {
-            font-size: 18px;
+            font-size: 1.05rem;
         }
 }
 
@@ -3869,7 +3882,7 @@ h6.group-subtitle {
     }
 
         .entry-selected-label .team-title h3 {
-            font-size: 16px;
+            font-size: 1rem;
         }
 }
 
