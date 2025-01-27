@@ -32,6 +32,14 @@ namespace Ignyte.MOTB.BusinessLayer.Leaderboards
             set => SetProperty(TournamentNameProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid> TournamentKeyProperty = RegisterProperty<Guid>(c => c.TournamentKey);
+
+        public Guid? TournamentKey
+        {
+            get => GetProperty(TournamentKeyProperty);
+            set => SetProperty(TournamentKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<string> YearProperty = RegisterProperty<string>(c => c.Year);
         public string Year
         {

@@ -20,6 +20,7 @@ public partial class Leaderboard
         Key = data.Key;
         EntryName = data.EntryName;
         TournamentName = data.TournamentName;
+        TournamentKey = data.TournamentKey;
         Year = data.Year;
         Username = data.Username;
         Points = data.Points;

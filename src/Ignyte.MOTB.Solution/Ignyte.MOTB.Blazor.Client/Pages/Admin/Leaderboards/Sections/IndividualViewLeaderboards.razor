@@ -108,12 +108,21 @@ else
                             </div>
                         </div>
 
-                        <div class="col-md-3 view-bracket-button-section">
-                            <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator"))">View bracket</button>
-                        </div>
+                @if (areAllTournamentsSame)
+                {
+                    <div class="col-md-3 view-bracket-button-section">
+                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{vm.Model[0].TournamentKey}"))">View bracket</button>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-3 view-bracket-button-section">
+                        <button class="w-100 btn btn-secondary" disabled>View bracket</button>
+                    </div>
+                }
+                        
                     </div>
                 </div>
-
 
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section table-responsive">
@@ -133,3 +142,7 @@ else
                 </div>
     </MainContainer>
 }
+
+
+
+

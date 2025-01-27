@@ -5,6 +5,7 @@
         public Guid? Key { get; set; }
         public string EntryName { get; set; } = "";
         public string TournamentName { get; set; } = "";
+        public Guid? TournamentKey { get; set; }
         public string Year { get; set; } = "";
         public string Username { get; set; } = "";
         public int Points { get; set; }

@@ -34,6 +34,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         private List<LeaderboardTournamentYear> _tournamentYearList = new List<LeaderboardTournamentYear>();
         private string _renderMode = "unknown";
         private int _totalCount = 0;
+        private bool areAllTournamentsSame = true;
 
         private string EntryName => string.IsNullOrEmpty(_entryNameDebounce.Filter) ? "Entry name" : "Entry name (F)";
         private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounce.Filter) ? "TournamentName" : "Tournament name (F)";
@@ -202,12 +203,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _leaderboardListGrid.RefreshDataAsync();
-                    }
                 }
             }
 
@@ -229,8 +224,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainCriteria = new LeaderboardListQueryPageObjectCriteria(new LeaderboardListQueryPageObject());
-                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainCriteria));
+                var mainPageObject = new LeaderboardListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
+                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
 
                 _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
                 _sportList = (await sportListPortal.FetchAsync()).ToList();
@@ -258,14 +254,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                         await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                        // var criteria = leaderboardListQueryPageObject != null ? new LeaderboardListQueryPageObjectCriteria(leaderboardListQueryPageObject) : new LeaderboardListQueryPageObjectCriteria(new LeaderboardListQueryPageObject());
-                        // await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(criteria));
-                        // _totalCount = (await leaderboardListTotalCountPortal.FetchAsync(criteria)).TotalCount;
+                        StateHasChanged();
+
+                        string firstTournamentName = vm.Model[0].TournamentName;
+                        areAllTournamentsSame = true;
+
+                        foreach (var item in vm.Model.ToList())
+                        {
+                            if (item.TournamentName != firstTournamentName)
+                            {
+                                areAllTournamentsSame = false;
+                                break; 
+                            }
+                        }
 
                         StateHasChanged();
 
                         if (vm.Model != null)
                         {
+
                             return GridItemsProviderResult.From(
                                 items: vm.Model.ToList(),
                                 totalItemCount: _totalCount);
