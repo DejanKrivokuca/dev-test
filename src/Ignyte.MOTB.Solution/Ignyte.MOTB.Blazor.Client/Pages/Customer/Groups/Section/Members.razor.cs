@@ -1,44 +1,65 @@
-﻿using Ignyte.MOTB.BusinessLayer.Users;
+﻿using System.Net.Http.Json;
+using Ignyte.MOTB.BusinessLayer.Users;
 using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
+using System.Text;
+using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
 using Ignyte.MOTB.BusinessLayer.GroupUserInvites;
 using Ignyte.MOTB.DataAccess.GroupUserInvites.Query;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.Components.Web;
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class Members : ComponentBase
+    public partial class Members : CustomComponentBase
     {
         public List<User> listUsersByGroupId = new List<User>();
-        //public List<GroupUserInvite> pendingInvites = new List<GroupUserInvite>();
+
+        public Group? currentGroup;
         private AuthenticationState authState = null!;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<GroupUserInvite> _groupUserInviteListGrid = new();
+        private QuickGrid<GroupUserInvite> _groupUserInviteListGrid = new();
+        private GridItemsProvider<GroupUserInvite>? _groupUserInviteListProvider;
 
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
 
-
+        private bool _isButtonEnabled = false;
+        private bool _isLoading = false;
+        private bool _isModalLoading = true;
         private int _totalCount = 0;
+        private bool _isLeader = false;
+
+        public bool IsInteractive { get; set; }
+        public HttpClient Http { get; set; }
+
 
         [Parameter]
         public Guid? GroupKey { get; set; }
 
-        GridItemsProvider<GroupUserInvite>? _groupUserInviteListProvider;
 
+        [Parameter]
         public TelerikNotification? NotificationReference { get; set; }
+
+        public Members()
+        {
+            this.Http = new HttpClient();
+        }
+
 
         private IEnumerable<string> GetRoles()
         {
             return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
         }
+
 
         /// <summary>
         ///
@@ -75,12 +96,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 _renderMode = localRenderMode.ToString();
 
                 var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject();
+                mainGroupUserInviteListQueryPageObject.SortBy = "InvitationDate";
+                mainGroupUserInviteListQueryPageObject.SortDirection = SortDirection.Descending;
                 var mainJsonData = JsonConvert.SerializeObject(mainGroupUserInviteListQueryPageObject);
                 await vmGroupUserInviteList.RefreshAsync(() => groupUserInviteListPortal.FetchAsync(mainJsonData, ""));
 
                 listUsersByGroupId = (await userListPortal.FetchAsync(GroupKey)).ToList();
+                currentGroup = await groupPortal.FetchAsync(GroupKey);
 
-                DefineListProviderLambda();
+                if (currentGroup.LeaderTIdentityUserId.Equals(await GetUserId()))
+                {
+                    _isLeader = true;
+                }
+
+                DefineItemsProviderLambda();
             }
             catch (Exception ex)
             {
@@ -93,7 +122,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <summary>
         /// 
         /// </summary>
-        private void DefineListProviderLambda()
+        private void DefineItemsProviderLambda()
         {
             _groupUserInviteListProvider = async req =>
             {
@@ -103,8 +132,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     {
                         Skip = req.StartIndex,
                         Take = req.Count,
-                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName ?? "InvitationDate",
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().PropertyName == null ? SortDirection.Descending : req.GetSortByProperties().FirstOrDefault().Direction,
+                        GroupSearchTerm = GroupKey ?? Guid.Empty
                     };
 
                     var jsonData = JsonConvert.SerializeObject(groupUserInviteListQueryPageObject);
@@ -137,5 +167,187 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 }
             };
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        private async Task PrepareMember(MouseEventArgs arg)
+        {
+            _isModalLoading = true;
+            await vmGroupUserInvite.RefreshAsync(() => groupUserInvitePortal.CreateAsync());
+            vmGroupUserInvite.Model.TGroupKey = GroupKey ?? Guid.Empty;
+            if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
+            {
+                NotificationReference.ShowError("Group does not exist");
+                return;
+            }
+            _isModalLoading = false;
+            await InvokeAsync(() => StateHasChanged());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task SendInvite()
+        {
+            _isLoading = true;
+            try
+            {
+                await vmGroupUserInvite.SaveAsync();
+
+
+                if(vmGroupUserInvite.Exception == null)
+                {
+                    Logger.LogInformation("GroupToTournament saved successfully.");
+
+
+                    await InvokeAsync(async () =>
+                    {
+                        // Generate email confirmation token
+                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}";
+                        var groupName = currentGroup != null ? currentGroup.Name : string.Empty;
+
+                        var request = new
+                        {
+                            Email = vmGroupUserInvite.Model.Email,
+                            Subject = $"MOTB - Join Group {groupName}",
+                            EmailData = new EmailData()
+                            {
+                                ReturnURL = callbackUrl,
+                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/images/logo.png",
+                            }
+                        };
+
+                        // Send email
+                        var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
+                        if (response.IsSuccessStatusCode)
+                        {
+                            NotificationReference.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            await _groupUserInviteListGrid.RefreshDataAsync();
+                            StateHasChanged();
+                        }
+                        else
+                        {
+                            // Handle failure (e.g., show an error message)
+                            var error = await response.Content.ReadAsStringAsync();
+                            throw new ApplicationException($"Error sending invite: {error}");
+                        }
+
+                    });
+                }
+                else
+                {
+                    NotificationReference.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
+                await InvokeAsync( () =>
+                {
+                    NotificationReference.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                });
+            }
+            finally
+            {
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryEmail"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private async Task ReSendInvite(string entryEmail)
+        {
+            _isLoading = true;
+            try
+            {
+                await vmGroupUserInvite.RefreshAsync(() => groupUserInvitePortal.CreateAsync());
+                vmGroupUserInvite.Model.TGroupKey = GroupKey ?? Guid.Empty;
+                if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
+                {
+                    NotificationReference.ShowError("Group does not exist");
+                    return;
+                }
+                vmGroupUserInvite.Model.Email = entryEmail;
+
+                await vmGroupUserInvite.SaveAsync();
+
+
+                if (vmGroupUserInvite.Exception == null)
+                {
+                    Logger.LogInformation("GroupUserInvite saved successfully.");
+
+
+                    await InvokeAsync(async () =>
+                    {
+                        // Generate email confirmation token
+                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}";
+                        var groupName = currentGroup != null ? currentGroup.Name : string.Empty;
+
+                        var request = new
+                        {
+                            Email = vmGroupUserInvite.Model.Email,
+                            Subject = $"MOTB - Join Group {groupName}",
+                            EmailData = new EmailData()
+                            {
+                                ReturnURL = callbackUrl,
+                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/images/logo.png",
+                            }
+                        };
+
+                        // Send email
+                        var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
+                        if (response.IsSuccessStatusCode)
+                        {
+                            NotificationReference.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            await _groupUserInviteListGrid.RefreshDataAsync();
+                            StateHasChanged();
+                        }
+                        else
+                        {
+                            // Handle failure (e.g., show an error message)
+                            var error = await response.Content.ReadAsStringAsync();
+                            throw new ApplicationException($"Error sending invite: {error}");
+                        }
+
+                    });
+                }
+                else
+                {
+                    NotificationReference.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
+                await InvokeAsync(() =>
+                {
+                    NotificationReference.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                });
+            }
+            finally
+            {
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void CheckIfButtonEnabled()
+        {
+            _isButtonEnabled = string.IsNullOrEmpty(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).ErrorText);
+        }
+
+
     }
 }

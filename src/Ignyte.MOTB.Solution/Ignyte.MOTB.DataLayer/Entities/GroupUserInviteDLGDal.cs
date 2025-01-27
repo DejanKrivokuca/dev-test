@@ -6,6 +6,7 @@ using Ignyte.MOTB.DataAccess.GroupUserInvites.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Logging;
+using Ignyte.MOTB.DataAccess.Leaderboards.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -23,17 +24,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// 
         /// </summary>
         /// <returns></returns>
-        public async Task<List<GroupUserInviteDTO>> FetchAsync()
-        {
-            var dbGroupUserInvites = await TGroupUserInvite.SelectAllAsync();
-            var result = dbGroupUserInvites.Select(r => CreateDTO(r));
-            return result.ToList();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         public List<GroupUserInviteDTO> Fetch()
         {
             var dbGroupUserInvites = TGroupUserInvite.SelectAll();
@@ -44,11 +34,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="nameFilter"></param>
         /// <returns></returns>
-        public async Task<List<GroupUserInviteDTO>> FetchAsync(string nameFilter)
+        public async Task<List<GroupUserInviteDTO>> FetchAsync()
         {
-            var dbGroupUserInvites = await TGroupUserInvite.SelectByFieldAsync("Name", nameFilter);
+            var dbGroupUserInvites = await TGroupUserInvite.SelectAllAsync();
             var result = dbGroupUserInvites.Select(r => CreateDTO(r));
             return result.ToList();
         }
@@ -68,43 +57,53 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="groupUserInviteListQueryPageObject"></param>
+        /// <param name="nameFilter"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<GroupUserInviteListWithTotalCountModel> FetchAsyncPaged(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject)
+        public async Task<List<GroupUserInviteDTO>> FetchAsync(string nameFilter)
         {
-            if (groupUserInviteListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            var dbGroupUserInvites = await TGroupUserInvite.SelectByFieldAsync("Name", nameFilter);
+            var result = dbGroupUserInvites.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public GroupUserInviteDTO Fetch(Guid key)
+        {
+            var dbGroupUserInvite = TGroupUserInvite.SelectOne(new TGroupUserInvitePrimaryKey(key));
+            if (dbGroupUserInvite == null)
             {
-                if (groupUserInviteListQueryPageObject.Take <= 0) return new GroupUserInviteListWithTotalCountModel();
-
-                var predict = CreatePredict(groupUserInviteListQueryPageObject);
-
-                var dbGroupUserInviteTotalCount = await GetCountOverPredictAsync(predict);
-
-                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                var sortByWithDirection = GetSortByWithDirection(groupUserInviteListQueryPageObject);
-
-                // Calculate total pages
-                var totalPages =
-                    (int)Math.Ceiling((double)dbGroupUserInviteTotalCount / (int)groupUserInviteListQueryPageObject.Take);
-
-                var pageSize = groupUserInviteListQueryPageObject.Take;
-                var goToPage = (groupUserInviteListQueryPageObject.Take + groupUserInviteListQueryPageObject.Skip) /
-                               groupUserInviteListQueryPageObject.Take;
-
-                if (goToPage > totalPages || goToPage <= 0)
-                {
-                    goToPage = 1;
-                }
-
-                var dbGroupUserInviteDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
-
-                return new GroupUserInviteListWithTotalCountModel()
-                { TotalCount = dbGroupUserInviteTotalCount, GroupUserInviteList = dbGroupUserInviteDTOList };
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "GroupUserInvite not found");
+                throw new DataNotFoundException("GroupUserInvite not found");
             }
 
-            throw new Exception(
-                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
+            var result = CreateDTO(dbGroupUserInvite);
+
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<GroupUserInviteDTO> FetchAsync(Guid key)
+        {
+            var dbGroupUserInvite = await TGroupUserInvite.SelectOneAsync(new TGroupUserInvitePrimaryKey(key));
+            if (dbGroupUserInvite == null)
+            {
+                _logger.LogError("FetchAsync(Guid key) failed with {ExceptionObject}", "GroupUserInvite not found");
+                throw new DataNotFoundException("GroupUserInvite not found");
+            }
+
+            var result = CreateDTO(dbGroupUserInvite);
+
+            return result;
         }
 
         /// <summary>
@@ -142,9 +141,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
 
                 return new GroupUserInviteListWithTotalCountModel()
-                { TotalCount = dbGroupUserInviteTotalCount, GroupUserInviteList = dbGroupUserInviteDTOList };
+                    { TotalCount = dbGroupUserInviteTotalCount, GroupUserInviteList = dbGroupUserInviteDTOList };
             }
 
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
         }
@@ -155,17 +155,39 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="groupUserInviteListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<int> FetchAsyncPagedTotalCount(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject)
+        public async Task<GroupUserInviteListWithTotalCountModel> FetchPagedAsync(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject)
         {
             if (groupUserInviteListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
-                if (groupUserInviteListQueryPageObject.Take <= 0) return 0;
+                if (groupUserInviteListQueryPageObject.Take <= 0) return new GroupUserInviteListWithTotalCountModel();
 
                 var predict = CreatePredict(groupUserInviteListQueryPageObject);
 
-                return await GetCountOverPredictAsync(predict);
+                var dbGroupUserInviteTotalCount = await GetCountOverPredictAsync(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(groupUserInviteListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupUserInviteTotalCount / (int)groupUserInviteListQueryPageObject.Take);
+
+                var pageSize = groupUserInviteListQueryPageObject.Take;
+                var goToPage = (groupUserInviteListQueryPageObject.Take + groupUserInviteListQueryPageObject.Skip) /
+                               groupUserInviteListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbGroupUserInviteDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new GroupUserInviteListWithTotalCountModel()
+                { TotalCount = dbGroupUserInviteTotalCount, GroupUserInviteList = dbGroupUserInviteDTOList };
             }
 
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
         }
@@ -186,6 +208,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return GetCountOverPredict(predict);
             }
 
+            _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
         }
@@ -193,33 +216,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
+        /// <param name="groupUserInviteListQueryPageObject"></param>
         /// <returns></returns>
-        /// <exception cref="DataNotFoundException"></exception>
-        public async Task<GroupUserInviteDTO> FetchAsync(Guid key)
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchPagedTotalCountAsync(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject)
         {
-            var dbGroupUserInvite = await TGroupUserInvite.SelectOneAsync(new TGroupUserInvitePrimaryKey(key));
-            if (dbGroupUserInvite == null)
-                throw new DataNotFoundException("Project");
-            var result = CreateDTO(dbGroupUserInvite);
+            if (groupUserInviteListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupUserInviteListQueryPageObject.Take <= 0) return 0;
 
-            return result;
-        }
+                var predict = CreatePredict(groupUserInviteListQueryPageObject);
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        /// <exception cref="DataNotFoundException"></exception>
-        public GroupUserInviteDTO Fetch(Guid key)
-        {
-            var dbGroupUserInvite = TGroupUserInvite.SelectOne(new TGroupUserInvitePrimaryKey(key));
-            if (dbGroupUserInvite == null)
-                throw new DataNotFoundException("Project");
-            var result = CreateDTO(dbGroupUserInvite);
+                return await GetCountOverPredictAsync(predict);
+            }
 
-            return result;
+            _logger.LogError("FetchPagedTotalCountAsync failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupUserInviteListQueryPageObject.Take}, pageCountParameter: {groupUserInviteListQueryPageObject.Skip}");
         }
 
         /// <summary>
@@ -233,21 +246,58 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             try
             {
-                var dbGroupUserInvite =
-                    new TGroupUserInvite()
-                    {
-                        DateAccepted = groupUserInvite.DateAccepted,
-                        Email = groupUserInvite.Email,
-                        InvitationDate = groupUserInvite.InvitationDate,
-                        IsAccepted = groupUserInvite.IsAccepted,
-                        TGroupKey = groupUserInvite.TGroupKey,
-                        TIdentityUserId = groupUserInvite.TIdentityUserId,
-                        CreatedBy = groupUserInvite.CreatedBy
-                    };
+                var queryBuilder = new QueryBuilder();
+                var queryComponents = queryBuilder.Where(TIdentityUserFields.Email, Operator.Equal, groupUserInvite.Email);
+                var dbIdentityUsers = await TIdentityUser.SelectByPredictAsync($"{TIdentityUserFields.Email} = '{groupUserInvite.Email}'");
 
-                await dbGroupUserInvite.InsertAsync(true);
-                groupUserInvite.Key = (Guid)dbGroupUserInvite.Key!;
-                
+                switch (dbIdentityUsers.Count)
+                {
+                    case 0:
+                    {
+                        var dbGroupUserInvite =
+                            new TGroupUserInvite()
+                            {
+                                Email = groupUserInvite.Email,
+                                TGroupKey = groupUserInvite.TGroupKey,
+                                CreatedBy = groupUserInvite.CreatedBy,
+                            };
+
+                        await dbGroupUserInvite.InsertAsync(true);
+                        groupUserInvite.Key = (Guid)dbGroupUserInvite.Key!;
+                        break;
+                    }
+                    case 1:
+                    {
+                        queryBuilder = new QueryBuilder();
+                        queryComponents = queryBuilder.Where(TGroupToUserFields.TGroupKey, Operator.Equal,groupUserInvite.TGroupKey);
+                        queryComponents.And(TGroupToUserFields.TIdentityUserId, Operator.Equal, dbIdentityUsers[0].Id!);
+
+                        var dbGroupToUsers = await TGroupToUser.SelectByPredictAsync($"{TGroupToUserFields.TGroupKey} = '{groupUserInvite.TGroupKey}' AND {TGroupToUserFields.TIdentityUserId} = '{dbIdentityUsers[0].Id!}'");
+
+                        if (dbGroupToUsers.Count > 0)
+                        {
+                            TransactionHelper.RollbackTransaction();
+                            _logger.LogError("Insert GroupUserInvite failed with {ExceptionObject}", "User already exists in the group");
+                            throw new Exception("User already exists in the group");
+                        }
+                        var dbGroupUserInvite =
+                            new TGroupUserInvite()
+                            {
+                                Email = groupUserInvite.Email,
+                                TGroupKey = groupUserInvite.TGroupKey,
+                                CreatedBy = groupUserInvite.CreatedBy,
+                                TIdentityUserId = dbIdentityUsers[0].Id
+                            };
+                        await dbGroupUserInvite.InsertAsync(true);
+                        groupUserInvite.Key = (Guid)dbGroupUserInvite.Key!;
+                        break;
+                    }
+                    default:
+                        TransactionHelper.RollbackTransaction();
+                        _logger.LogError("Insert GroupUserInvite failed with {ExceptionObject}", "Multiple users found with the same email address");
+                        throw new Exception("Multiple users found with the same email address");
+                }
+
                 TransactionHelper.CommitTransaction();
             }
             catch (Exception ex)
@@ -288,7 +338,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update GroupUserInvite failed with {ex}");
+                _logger.LogError("Update GroupUserInvite failed with {ExceptionObject}", ex);
                 throw;
             }
             return await Task.FromResult(groupUserInvite);
@@ -315,7 +365,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Delete GroupUserInvite failed with {ex}");
+                _logger.LogError("Delete GroupUserInvite failed with {ExceptionObject}", ex);
                 throw;
             }
 
@@ -418,11 +468,28 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="groupUserInviteListQueryPageObject"></param>
         /// <returns></returns>
         private static string CreatePredict(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject)
         {
             var predict = string.Empty;
+            if (!groupUserInviteListQueryPageObject.GroupSearchTerm.Equals(Guid.Empty) && groupUserInviteListQueryPageObject.GroupSearchTerm != null)
+            {
+                var dbWhere =
+                    $"{TGroupUserInviteFields.TGroupKey} = '{groupUserInviteListQueryPageObject.GroupSearchTerm}'";
+                predict = AppendCondition(predict, dbWhere);
+            }
             return predict;
         }
     }

@@ -62,6 +62,29 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             try
             {
+                var dbIdentitiUser =
+                    await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(groupToUser.TIdentityUserId));
+
+                if (dbIdentitiUser != null)
+                {
+                    var dbGroupUserInvitations =
+                        await TGroupUserInvite.SelectAllAsync(builder => builder.Where(TGroupUserInviteFields.Email, Operator.Equal,
+                            dbIdentitiUser.Email));
+
+                    if (dbGroupUserInvitations.Any())
+                    {
+                        var dateAccepted = DateTime.Now;
+                        foreach (var dbGroupUserInvitation in dbGroupUserInvitations)
+                        {
+                            dbGroupUserInvitation.DateAccepted = dateAccepted;
+                            dbGroupUserInvitation.IsAccepted = true;
+                            dbGroupUserInvitation.TStamp = dateAccepted;
+                            dbGroupUserInvitation.LastUpdatedBy = dbIdentitiUser.Username;
+                            await dbGroupUserInvitation.UpdateAsync();
+                        }
+                    }
+                }
+
                 var dbGroupToUser = new TGroupToUser()
                 {
                     TGroupKey = groupToUser.TGroupKey,

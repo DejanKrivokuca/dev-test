@@ -3,7 +3,7 @@
 OBJECT NAME : usp_TGroupUserInvite_SelectByPredictPaged_WithGrouping
 						
 AUTHOR	:	Dejan Krivokuca
-DATE	:	2025-01-21 11:35:00
+DATE	:	2025-01-24 18:10:00
 
 INPUTS	: 
 		@Predict varchar(2000)		
@@ -93,6 +93,7 @@ BEGIN
 				ROW_NUMBER() OVER(PARTITION BY GUI.Email ORDER BY GUI.InvitationDate DESC) AS rn,
 				COUNT(*) OVER(PARTITION BY GUI.Email) AS TotalNumber
 			FROM [MOTB].[dbo].[TGroupUserInvite] AS GUI
+            WHERE GUI.IsAccepted = 0
 		)
 		SELECT 
 			LI.[Key],

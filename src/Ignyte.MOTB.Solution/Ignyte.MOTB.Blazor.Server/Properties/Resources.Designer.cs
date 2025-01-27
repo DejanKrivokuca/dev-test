@@ -75,11 +75,34 @@ namespace Ignyte.MOTB.Blazor.Server.Properties {
         ///    &lt;/style&gt;
         ///    &lt;![endif]--&gt;
         ///&lt;/head&gt;
-        ///&lt;body style=&quot;background-color: #F1F2F [rest of string was truncated]&quot;;.
+        ///&lt;body style=&quot;background [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ConfirmationEmail {
             get {
                 return ResourceManager.GetString("ConfirmationEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &lt;!doctype html&gt;
+        ///&lt;html lang=&quot;en&quot;&gt;
+        ///&lt;head&gt;
+        ///    &lt;meta charset=&quot;UTF-8&quot;&gt;
+        ///    &lt;title&gt;Join MOTB Group&lt;/title&gt;
+        ///    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+        ///    &lt;!--[if mso]&gt;
+        ///    &lt;style type=&quot;text/css&quot;&gt;
+        ///      table {border-collapse: collapse;}
+        ///      .main {border: 1px solid #eaebed; border-radius: 16px;}
+        ///      .btn-primary a {background-color: #F38A29 !important; border-color: #F38A29 !important;}
+        ///    &lt;/style&gt;
+        ///    &lt;![endif]--&gt;
+        ///&lt;/head&gt;
+        ///&lt;body style=&quot;background-color: #F1F2F9; [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string JoinGroupEmail {
+            get {
+                return ResourceManager.GetString("JoinGroupEmail", resourceCulture);
             }
         }
         
@@ -98,7 +121,7 @@ namespace Ignyte.MOTB.Blazor.Server.Properties {
         ///    &lt;/style&gt;
         ///    &lt;![endif]--&gt;
         ///&lt;/head&gt;
-        ///&lt;body style=&quot;background-color: #F1F2F9; mar [rest of string was truncated]&quot;;.
+        ///&lt;body style=&quot;background-color [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ResetPasswordEmail {
             get {

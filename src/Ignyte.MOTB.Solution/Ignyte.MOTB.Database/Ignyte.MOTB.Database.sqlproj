@@ -977,6 +977,10 @@
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByPredict_WithGrouping.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredict_WithGrouping.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredictPaged_WithGrouping.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroup_Leadearboard_Statistic.sql" />
   </ItemGroup>
   <ItemGroup>

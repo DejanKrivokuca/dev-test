@@ -11,10 +11,10 @@ namespace Ignyte.MOTB.DataAccess.GroupUserInvites
         Task<List<GroupUserInviteDTO>> FetchAsync(string nameFilter);
         List<GroupUserInviteDTO> Fetch(string nameFilter);
 
-        Task<GroupUserInviteListWithTotalCountModel> FetchAsyncPaged(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
+        Task<GroupUserInviteListWithTotalCountModel> FetchPagedAsync(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
         GroupUserInviteListWithTotalCountModel FetchPaged(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
 
-        Task<int> FetchAsyncPagedTotalCount(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
+        Task<int> FetchPagedTotalCountAsync(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
         int FetchPagedTotalCount(GroupUserInviteListQueryPageObject groupUserInviteListQueryPageObject);
 
         Task<GroupUserInviteDTO> FetchAsync(Guid key);

@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+using Ignyte.MOTB.Blazor.Server.Services;
+using Azure.Core;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Server.Controllers
 {
@@ -8,35 +11,26 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
     [Route("api/[controller]")]
     public class AccountController : ControllerBase
     {
-        private readonly UserManager<IdentityUser> _userManager;
+        private readonly IEmailSender _emailSender;
 
-        public AccountController(UserManager<IdentityUser> userManager)
+        public AccountController(IEmailSender emailSender)
         {
-            _userManager = userManager;
+            _emailSender = emailSender;
         }
 
-        [HttpGet("confirmemail")]
-        public async Task<IActionResult> ConfirmEmail(string userId, string code)
+        [HttpPost("invite")]
+        public async Task<ActionResult> InviteEmail([FromBody] EmailRequest request)
         {
-            if (userId == null || code == null)
-            {
-                return BadRequest("Invalid confirmation link.");
-            }
 
-            var user = await _userManager.FindByIdAsync(userId);
-            if (user == null)
+            try
             {
-                return NotFound($"User with ID '{userId}' does not exist.");
+                await _emailSender.SendJoinGroupEmailWithTemplateAsync(request.Email, request.Subject, request.EmailData);
+                return Ok(new { Message = "Invite sent successfully." });
             }
-
-            var result = await _userManager.ConfirmEmailAsync(user, code);
-            if (result.Succeeded)
+            catch (Exception ex)
             {
-                return Ok("Email successfully confirmed.");
-            }
-            else
-            {
-                return BadRequest("Error confirming your email.");
+                // Log the exception
+                return StatusCode(500, new { Error = ex.Message });
             }
         }
     }

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
-namespace Ignyte.MOTB.Blazor.Client.Services
+namespace Ignyte.MOTB.Blazor.Server.Services
 {
     public class ServerHostEnvironment(IWebHostEnvironment env, NavigationManager nav) : 
         IWebAssemblyHostEnvironment

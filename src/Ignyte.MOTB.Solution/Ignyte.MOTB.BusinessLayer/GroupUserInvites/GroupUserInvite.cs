@@ -14,7 +14,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupUserInvites
         }
 
         public static readonly PropertyInfo<string> EmailProperty = RegisterProperty<string>(c => c.Email);
-        [Required]
         public string Email
         {
             get => GetProperty(EmailProperty);

@@ -43,9 +43,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false
-            //GroupPricing = r.GroupPricing
-        };
+                    IsOfficial = r.IsOfficial ?? false,
+                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
+                    //GroupPricing = r.GroupPricing
+                };
             return result.ToList();
         }
 
@@ -64,7 +65,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false
+                    IsOfficial = r.IsOfficial ?? false,
+                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -86,7 +88,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false
+                    IsOfficial = r.IsOfficial ?? false,
+                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -108,7 +111,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = r.Name,
                     IsPublic = r.IsPublic,
                     ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false
+                    IsOfficial = r.IsOfficial ?? false,
+                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
                     //GroupPricing = r.GroupPricing
                 };
             return result.ToList();
@@ -163,6 +167,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                IsPublic = g.IsPublic,
                                ShortName = g.ShortName,
                                IsOfficial = g.IsOfficial ?? false,
+                               LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                                NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
                                NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
                                TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
@@ -277,7 +282,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Name = element.Name,
                         IsPublic = element.IsPublic,
                         ShortName = element.ShortName,
-                        IsOfficial = element.IsOfficial ?? false
+                        IsOfficial = element.IsOfficial ?? false,
+                        LeaderTIdentityUserId = element.LeaderTIdentityUserId
                     }).ToList();
                 return new GroupListWithTotalCountModel()
                 { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
@@ -346,7 +352,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Name = element.Name,
                         IsPublic = element.IsPublic,
                         ShortName = element.ShortName,
-                        IsOfficial = element.IsOfficial ?? false
+                        IsOfficial = element.IsOfficial ?? false,
+                        LeaderTIdentityUserId = element.LeaderTIdentityUserId
                     }).ToList();
                 return new GroupListWithTotalCountModel()
                 { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
@@ -375,7 +382,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
                     ShortName = dbGroup.ShortName,
-                    IsOfficial = dbGroup.IsOfficial ?? false
+                    IsOfficial = dbGroup.IsOfficial ?? false,
+                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId
                     //GroupPricing = dbGroup.GroupPricing
                 };
 
@@ -401,7 +409,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Name = dbGroup.Name,
                     IsPublic = dbGroup.IsPublic,
                     ShortName = dbGroup.ShortName,
-                    IsOfficial = dbGroup.IsOfficial ?? false
+                    IsOfficial = dbGroup.IsOfficial ?? false,
+                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId
                     //GroupPricing = dbGroup.GroupPricing
                 };
 

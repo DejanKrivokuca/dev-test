@@ -29,6 +29,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
+        private bool _isLeader = false;
+
         public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
@@ -98,9 +100,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 CurrentGroup = targetGroup;
             }
 
-
             await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
             originalShortName = vm.Model.ShortName;
+
+
+            if (vm.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vm.Model != null)
+            {
+                _isLeader = true;
+            }
         }
 
         private void ShowNotifications()

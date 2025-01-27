@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Server.EmailTemplates;
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
 using SendGrid;
 using SendGrid.Helpers.Mail;
 
@@ -14,6 +14,11 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         }
 
         public Task SendResetEmailWithTemplateAsync(string email, string subject, EmailData emailData)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task SendJoinGroupEmailWithTemplateAsync(string email, string subject, EmailData emailData)
         {
             throw new NotImplementedException();
         }

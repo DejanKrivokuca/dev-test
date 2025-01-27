@@ -1,4 +1,4 @@
-﻿namespace Ignyte.MOTB.Blazor.Server.EmailTemplates;
+﻿namespace Ignyte.MOTB.RazorComponents.SharedClasses;
 
 public class EmailData
 {

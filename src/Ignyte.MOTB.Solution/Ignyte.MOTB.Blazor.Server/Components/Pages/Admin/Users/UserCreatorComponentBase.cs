@@ -1,5 +1,4 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.Blazor.Server.EmailTemplates;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.BusinessLayer.UserRoles;
 using Ignyte.MOTB.BusinessLayer.Users;
@@ -118,7 +117,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                             IconURL = $"{NavigationManager.BaseUri}assets/images/logo.png",
                         });
 
-                    Logger?.LogInformation($"Email not sent to {user.Email}");
+                    Logger?.LogInformation($"Email sent to {user.Email}");
 
                     // Navigate to the specified URL
                     NavigationManager.NavigateTo(getRedirectUrl(user));

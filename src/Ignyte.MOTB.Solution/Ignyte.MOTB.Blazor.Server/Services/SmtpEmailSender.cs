@@ -2,7 +2,9 @@
 using System.Net;
 using System.Net.Mail;
 using System.Resources;
-using Ignyte.MOTB.Blazor.Server.EmailTemplates;
+
+using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Server.Services
 {
@@ -13,6 +15,33 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         public SmtpEmailSender(IConfiguration configuration)
         {
             _configuration = configuration;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="email"></param>
+        /// <param name="subject"></param>
+        /// <param name="emailData"></param>
+        /// <returns></returns>
+        public async Task SendJoinGroupEmailWithTemplateAsync(string email, string subject, EmailData emailData)
+        {
+            var smtpClient = new SmtpClient(_configuration["Smtp:Server"])
+            {
+                Port = int.Parse(_configuration["Smtp:Port"] ?? string.Empty),
+                Credentials = new NetworkCredential(_configuration["Smtp:UserName"], _configuration["Smtp:Password"]),
+                EnableSsl = Convert.ToBoolean(_configuration["Smtp:UseSsl"]),
+            };
+
+            var mailMessage = new MailMessage
+            {
+                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                Subject = subject,
+                Body = GetMailBodyFromTemplate(emailData, Properties.Resources.JoinGroupEmail),
+                IsBodyHtml = true,
+            };
+            mailMessage.To.Add(email);
+            await smtpClient.SendMailAsync(mailMessage);
         }
 
         /// <summary>

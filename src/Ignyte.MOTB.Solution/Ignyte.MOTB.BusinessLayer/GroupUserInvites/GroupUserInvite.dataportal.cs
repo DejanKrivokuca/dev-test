@@ -1,5 +1,7 @@
 using Csla;
+using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.GroupUserInvites;
 
 namespace Ignyte.MOTB.BusinessLayer.GroupUserInvites;
@@ -10,6 +12,8 @@ public partial class GroupUserInvite
     protected override void AddBusinessRules()
     {
         base.AddBusinessRules();
+        BusinessRules.AddRule(new Required(EmailProperty) { MessageText = $"{EmailProperty.FriendlyName} is required" });
+        BusinessRules.AddRule(new UserEmailRule(EmailProperty) { Priority = 1 });
     }
 
     [FetchChild]
@@ -43,10 +47,8 @@ public partial class GroupUserInvite
             var data = new GroupUserInviteDTO()
             {
                 Email = Email,
-                TIdentityUserId = TIdentityUserId,
-                InvitationDate = InvitationDate,
-                CreatedBy = CreatedBy,
-                LastUpdatedBy = LastUpdatedBy
+                TGroupKey = TGroupKey,
+                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;

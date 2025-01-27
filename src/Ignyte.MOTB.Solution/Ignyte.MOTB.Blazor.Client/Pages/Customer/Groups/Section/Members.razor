@@ -1,26 +1,32 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GroupUserInvites
+﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupUserInvites
 @using Ignyte.MOTB.BusinessLayer.Users
+
+@inherits CustomComponentBase
 
 @inject IJSRuntime JS
 @inject IDataPortal<UserList> userListPortal
 @inject ViewModel<UserList> vmUserList
+
+@inject IDataPortal<Group> groupPortal
+
 @inject IDataPortal<GroupUserInviteList> groupUserInviteListPortal
+@inject IDataPortal<GroupUserInvite> groupUserInvitePortal
+@inject ViewModel<GroupUserInvite> vmGroupUserInvite
+
 @inject IDataPortal<ReadOnlyGroupUserInviteListTotalCount> readOnlyGroupUserInviteListTotalCount
 @inject ViewModel<GroupUserInviteList> vmGroupUserInviteList
 @inject ILogger<Social> Logger
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
-
-<p class="alert-danger">@vmUserList.ViewModelErrorText</p>
-@if (vmUserList.Exception is not null)
+<!-- Global Loader Overlay -->
+@if (_isLoading)
 {
-    <p class="alert-danger">@vmUserList.Exception.ToString()</p>
-}
-
-<p class="alert-danger">@vmGroupUserInviteList.ViewModelErrorText</p>
-@if (vmGroupUserInviteList.Exception is not null)
-{
-    <p class="alert-danger">@vmGroupUserInviteList.Exception.ToString()</p>
+    <div class="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
 }
 
 @if (!string.IsNullOrEmpty(_errorMessage))
@@ -75,32 +81,91 @@ else
                                 </tbody>
                             </table>
                         </div>
-                        <div class="group-dashboard-member-invite-btn">
-                            <div class="view-bracket-button-section">
-                                <a href="#">Invite Members</a>
+                        @if (_isLeader)
+                        {
+                            <div class="group-dashboard-member-invite-btn">
+                                <div class="view-bracket-button-section">
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
+                                </div>
                             </div>
-                        </div>
-                        <div class="active-tournaments-table-section">
-                            <div class="group-dashboard-home-table-title">
-                                <h5>Pending</h5>
+
+                            <div class="active-tournaments-table-section">
+                                <div class="group-dashboard-home-table-title">
+                                    <h5>Pending</h5>
+                                </div>
+                                <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
+                                    <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true" />
+                                    <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                        <div class="join-group-table-btn">
+                                            <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
+                                        </div>
+                                    </TemplateColumn>
+                                </QuickGrid>
+                                <Paginator State="@_pagination"/>
                             </div>
-                            <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
-                                <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true" />
-                                <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                    <div class="join-group-table-btn">
-                                        <a href="#">Re Invite</a>
-                                    </div>
-                                </TemplateColumn>
-                            </QuickGrid>
-                            <Paginator State="@_pagination"/>
-                        </div>
+                        }
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    @if (_isLeader)
+    {
+        <!-- Modal -->
+        <div class="modal modal-create-new-entry fade" id="callMemberWithEmailModal" tabindex="-1" role="dialog" aria-labelledby="callMemberWithEmailModallLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-blue">
+                        <div class="modal-title" id="callMemberWithEmailModalLabel">
+                            <h5>Send invitation for group</h5>
+                            <h4>@currentGroup?.Name</h4>
+                        </div>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">
+                                <i class="fa fa-times fa-2x"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="group-create-entry-list">
+                            <div class="group-dashboard-chatbox-contact-user-btn" style="background-color: lightgray">
+                                @if (_isModalLoading)
+                                {
+                                    <p>Loading...</p>
+                                }
+                                else
+                                {
+                                    <div class="col-md">
+                                        <div class="group-name-short-name-field-input-label">
+                                            <label for="">Email<span class="red-color">*</span></label>
+                                            <input @bind="vmGroupUserInvite.Model.Email"
+                                                   @bind:event="oninput"
+                                                   @bind:after="CheckIfButtonEnabled"
+                                                   disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite)"
+                                                   type="email"
+                                                   label="Member email"/>
+                                        </div>
+                                        <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        @if (!_isModalLoading)
+                        {
+                            <button type="button" class="btn btn-primary btn-sm" @onclick="() => SendInvite()" data-bs-dismiss="modal" title="Invite member" disabled="@(!_isButtonEnabled)">
+                                Invite
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }
