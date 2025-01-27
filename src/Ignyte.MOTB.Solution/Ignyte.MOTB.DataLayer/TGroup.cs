@@ -4,6 +4,8 @@
 // Date		:	10/10/2024 12:50:00 PM
 //
 
+using Ignyte.MOTB.DataAccess.GroupLeaderboards;
+
 namespace Ignyte.MOTB.DataLayer
 {
 
@@ -401,6 +403,43 @@ namespace Ignyte.MOTB.DataLayer
                 return 0;
             }
 
+        }
+
+        public static GroupLeaderboardDTO? GroupLeaderbordStatistic(Guid groupKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+            bool wasExecutionSuccessful = false;
+
+            // Pass the specified field and its value to the stored procedure.
+            dh.AddParameter("@groupKey", groupKey);
+
+            // The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var executionResult = dh.ExecuteReader("usp_TGroup_Leadearboard_Statistic");
+            var dr = executionResult.Result!;
+            wasExecutionSuccessful = executionResult.WasSuccessful;
+            if (dr.Read())
+            {
+                GroupLeaderboardDTO obj = new GroupLeaderboardDTO();
+                var totalPoints = dr.GetInt32(dr.GetOrdinal("TotalPoints"));
+                var players = dr.GetInt32(dr.GetOrdinal("Players"));
+
+                obj.Key = groupKey;
+                obj.AvgPoints = players > 0 ? ((decimal)totalPoints) / players : 0;
+                obj.Players = players;
+                
+                dr.Close();
+                dh.Dispose();
+                return obj;
+            }
+            else
+            {
+                dr.Close();
+                dh.Dispose();
+                return null;
+            }
         }
 
         #endregion

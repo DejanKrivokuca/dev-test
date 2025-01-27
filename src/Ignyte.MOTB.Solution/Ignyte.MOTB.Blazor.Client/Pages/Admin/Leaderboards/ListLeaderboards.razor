@@ -1,10 +1,6 @@
 ﻿@page "/administrator/leaderboards"
 @attribute [Authorize(Roles = "Administrator")]
 
-@using Ignyte.MOTB.BusinessLayer.Game
-@using Ignyte.MOTB.BusinessLayer.Leaderboards
-@using Ignyte.MOTB.BusinessLayer.Sports
-
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -12,44 +8,12 @@
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 
-@inject IDataPortal<LeaderboardList> leaderboardListPortal
-@inject IDataPortal<GameTypeList> gameTypeListPortal
-@inject IDataPortal<SportList> sportListPortal
-@inject IDataPortal<LeaderboardTournamentYearList> leaderboardTournamentYearListPortal
-@inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
-@inject ViewModel<LeaderboardList> vm
 @inject ILogger<ListLeaderboards> Logger
 
+@using Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
 
-<PageTitle>Leaderboards</PageTitle>
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
-
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
-
-@if (!IsInteractive || vm.Model == null)
-{
-    <StaticText>
-        <h4>
-            <p>Loading Leaderboards...</p>
-        </h4>
-    </StaticText>
-}
-else
-{
-    <MainContainer>
-        <section class="individual-group-table-section group-create-section">
+<section class="individual-group-table-section group-create-section">
             <div class="container">
 
                 <div class="row align-items-center mb-5">
@@ -59,89 +23,27 @@ else
                         </div>
                     </div>
                 </div>
-
-                <div class="container-fluid mt-4 px-0">
-                    <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-
-                        <div class="col-md-9 form-input-force-mt-2">
-                            <div class="row">
-                                <div class="col-md">
-                                    <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
-                                </div>
-                                <div class="col-md">
-                                    <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterNamePlaceholder="Entry name"></FilterInput>
-                                </div>
-                                <div class="col-md">
-                                    <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterNamePlaceholder="Tournament name"></FilterInput>
-                                </div>
-                                <div class="col-md">
-                                    <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterNamePlaceholder="Player"></FilterInput>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md">
-                                    <div class="form-select-compact my-3">
-                                        <label class="form-select-label text-truncate" for="gameTypeFilter">Game type</label>
-                                        <select @onchange="GameTypeFilterChanged" id="gameTypeFilter" class="form-select" aria-label=".form-select-sm">
-                                            <option selected value="@(Guid.Empty)">All</option>
-                                            @foreach (var gameType in _gameTypeList)
-                                            {
-                                                <option value="@gameType.Key">@gameType.Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md">
-                                    <div class="form-select-compact my-3">
-                                        <label class="form-select-label text-truncate" for="sportFilter">Sport</label>
-                                        <select @onchange="SportFilterChanged" id="sportFilter" class="form-select" aria-label=".form-select-sm">
-                                            <option selected value="@(Guid.Empty)">All</option>
-                                            @foreach (var sport in _sportList)
-                                            {
-                                                <option value="@sport.Key">@sport.Name</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-md">
-                                    <div class="form-select-compact my-3">
-                                        <label class="form-select-label text-truncate" for="tournamentYearFilter">Tournament year</label>
-                                        <select @onchange="TournamentYearFilterChanged" id="tournamentYearFilter" class="form-select" aria-label=".form-select-sm">
-                                            <option selected value=null>All</option>
-                                            @foreach (var tournamentYear in _tournamentYearList)
-                                            {
-                                                <option value="@tournamentYear.TournamentYear">@tournamentYear.TournamentYear</option>
-                                            }
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-3 view-bracket-button-section">
-                            <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator"))">View bracket</button>
-                        </div>
-                    </div>
+                <div class="view-toggle">
+                    <label class="form-check-label me-3">
+                        <input type="radio" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
+                        <span>Individual</span>
+                    </label>
+                    <label class="form-check-label">
+                        <input type="radio" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
+                        <span>Group</span>
+                    </label>
                 </div>
 
+                @if (_isIndividualView)
+                {
+                    <IndividualViewLeaderboards />
+                }
+                else
+                {
+                    <GroupViewLeaderboards />
+                }
+    </div>
+</section>
 
-                <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                    <div class="individual-group-table-total-section table-responsive">
-                        <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
-                            <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Year)" Title="Year" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                            <PropertyColumn Property="@(p => p.Position)" Title="Position" class="align-middle text-start phonecode-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
-                        </QuickGrid>
-                        <Paginator State="@_pagination" />
-                    </div>
-                </div>
-            </div>
-        </section>
-    </MainContainer>
-}
+
+

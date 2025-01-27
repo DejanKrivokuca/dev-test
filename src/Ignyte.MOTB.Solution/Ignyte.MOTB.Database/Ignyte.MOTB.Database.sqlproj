@@ -977,6 +977,7 @@
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectAllCountByPredict_WithGrouping.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredict_WithGrouping.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroupUserInvite_SelectByPredictPaged_WithGrouping.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_Leadearboard_Statistic.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

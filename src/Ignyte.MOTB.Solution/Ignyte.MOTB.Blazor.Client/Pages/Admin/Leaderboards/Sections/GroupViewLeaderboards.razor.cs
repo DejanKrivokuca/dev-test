@@ -1,0 +1,170 @@
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.GroupLeaderboards;
+using Ignyte.MOTB.DataAccess.GroupLeaderboards.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Newtonsoft.Json;
+using Telerik.Blazor.Components;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
+{
+    public partial class GroupViewLeaderboards
+        : ComponentBase
+    {
+        private const int TimerValue = 300;
+        private Timer? _timerName;
+        private int _totalCount;
+        public GroupViewLeaderboards()
+        {
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void NameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_nameFilter == (string)e.Value) return;
+            _timerName?.Dispose();
+            _timerName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _nameFilter = (string)e.Value;
+                    await _groupListGrid.RefreshDataAsync().ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+
+        string onlyOngoing = "All";
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        QuickGrid<GroupLeaderboard> _groupListGrid = new();
+
+        private string _errorMessage = string.Empty;
+        public bool IsInteractive { get; set; }
+
+        string _nameFilter = string.Empty;
+        string _shortNameFilter = string.Empty;
+
+        private string _renderMode = "unknown";
+
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
+        private string Players => "Players";
+        private string AvgPoints => "Avg. Points";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
+
+        GridItemsProvider<GroupLeaderboard>? _groupListProvider;
+
+        public TelerikNotification? NotificationReference { get; set; }
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
+        private async Task DeleteGroup(Guid? key)
+        {
+            if (key == null) return;
+            vm.Model.Remove(vm.Model.First(p => p.Key == key));
+            await vm.Model.SaveAndMergeAsync();
+            StateHasChanged();
+            await _groupListGrid.RefreshDataAsync();
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        StateHasChanged();
+                        _groupListGrid.RefreshDataAsync();
+                    }
+                }
+            }
+            return Task.CompletedTask;
+        }
+
+
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
+            var mainCriteria = new GroupListLeaderboardsQueryPageObjectCriteria(new GroupListLeaderboardQueryPageObject());
+            await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(mainCriteria));
+
+            if (successSave)
+            {
+                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+            }
+
+            GroupListProviderInit();
+        }
+
+        private void GroupListProviderInit()
+        {
+            _groupListProvider = async req =>
+            {
+                var groupListQueryPageObject = new GroupListLeaderboardQueryPageObject()
+                {
+                    Skip = req.StartIndex,
+                    Take = req.Count,
+                    SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                    SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                    NameSearchTerm = _nameFilter.Trim(),
+                    IsPublicSearchTerm = onlyOngoing
+                };
+
+                string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+                await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(jsonData, ""));
+                _totalCount = (await readOnlyGroupListLeaderboardsTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+
+                //var criteria = new GroupListQueryPageObjectCriteria(groupListQueryPageObject);
+                //await vm.RefreshAsync(() => grouptListPortal.FetchAsync(criteria));
+                StateHasChanged();
+                if (vm.Model != null)
+                {
+                    return GridItemsProviderResult.From(
+                        items: vm.Model.ToList(),
+                        totalItemCount: _totalCount);
+                }
+                else
+                {
+                    return GridItemsProviderResult.From<GroupLeaderboard>(
+                        items: [],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+        private async Task PublicFilterChanged(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                onlyOngoing = e.Value?.ToString() ?? string.Empty;
+            }
+            else
+            {
+                onlyOngoing = string.Empty;
+            }
+
+            await _groupListGrid.RefreshDataAsync();
+        }
+    }
+}

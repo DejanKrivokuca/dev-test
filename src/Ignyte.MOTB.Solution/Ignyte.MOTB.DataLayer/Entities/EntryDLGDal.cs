@@ -134,6 +134,32 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var dbEntryDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
+                foreach (var dbEntryDTO in dbEntryDTOList)
+                {
+                    switch (dbEntryDTO.Type)
+                    {
+                        case "Traditional":
+                            var leaderboardForTraditionalEntry = TLeaderboardRecord.SelectAllByForeignKeyTTraditionalEntryKey(new TTraditionalEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
+                            if (leaderboardForTraditionalEntry != null)
+                            {
+                                dbEntryDTO.Points = leaderboardForTraditionalEntry.Points;
+                                dbEntryDTO.PossiblePoints = leaderboardForTraditionalEntry.PossiblePoints ?? 0;
+                                dbEntryDTO.Rank = leaderboardForTraditionalEntry.Position;
+                            }
+                            break;
+                        case "Fantasy":
+                            var leaderboardForFantasyEntry = TLeaderboardRecord.SelectAllByForeignKeyTFantasyEntryKey(new TFantasyEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
+                            if (leaderboardForFantasyEntry != null)
+                            {
+                                dbEntryDTO.Points = leaderboardForFantasyEntry.Points;
+                                dbEntryDTO.PossiblePoints = leaderboardForFantasyEntry.PossiblePoints ?? 0;
+                                dbEntryDTO.Rank = leaderboardForFantasyEntry.Position;
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
 
                 return new EntryListWithTotalCountModel()
                 { TotalCount = dbEntryTotalCount, EntryList = dbEntryDTOList };
@@ -240,7 +266,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return await VEntry.SelectAllCountAsync();
             }
             else
-            { 
+            {
                 return await VEntry.SelectAllCountByPredictAsync(predict);
             }
         }
@@ -320,7 +346,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private static EntryDTO CreateDTO(VEntry item)
         {
             var dbUser = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(item.TIdentityUserId));
-            
+
             var tournamentName = string.Empty;
             var groupName = string.Empty;
             var teamName = string.Empty;
