@@ -59,6 +59,8 @@ else
                                     <button class="btn-base btn-sky-blue" @onclick="PickForMe">Pick For Me</button>
                                     @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
                                     <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
+                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</button>
+
                                 </div>
                             </div>
 
@@ -86,9 +88,6 @@ else
                     <div class="col">
                         <BracketWinnerSelection @ref="bracketWinnerSelection" Games="@GetBracketInitialGames()" BracketKey="@GetBracketKey()" BracketSize="@GetBracketSize()"/>
                     </div>
-                </div>
-                <div class="mt-5">
-                    <div type="button" class="btn btn-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</div>
                 </div>
             </div>
         </section>
