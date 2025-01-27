@@ -65,8 +65,8 @@ else
                     </div>
                 </div>
                 
-                <div class="container-fluid mt-3">
-                    <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <div class="container-fluid mt-3 px-0">
+                    <div class="row wow fadeInLeft mt-3 align-items-center form-input-force-mt-2" data-wow-delay="500ms">
 
                         <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
 
@@ -85,8 +85,9 @@ else
                     </div>
                 </div>
 
+                <div class="container-fluid px-0 overflow-x-hidden">
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                    <div class="individual-group-table-total-section">
+                    <div class="individual-group-table-total-section table-responsive">
                         <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
                             <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="Group">
@@ -119,6 +120,7 @@ else
                         </QuickGrid>
                         <Paginator State="@_pagination"/>
                     </div>
+                </div>
                 </div>
             </div>
         </section>
