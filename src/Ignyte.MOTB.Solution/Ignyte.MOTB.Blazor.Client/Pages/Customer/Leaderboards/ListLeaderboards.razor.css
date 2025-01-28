@@ -1,0 +1,41 @@
+﻿::deep .name-width {
+    max-width: 300px;
+    min-width: 300px;
+}
+
+::deep .code-width {
+    max-width: 150px;
+    min-width: 150px;
+}
+
+::deep .phonecode-width {
+    max-width: 200px;
+    min-width: 200px;
+}
+
+/* Container for radio buttons next to title */
+.view-toggle {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+/* Make radio buttons larger */
+.view-toggle .form-check-input {
+    transform: scale(1.5);
+    margin-right: 0.5rem;
+}
+
+.view-toggle span {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Align the radio buttons to the right */
+.d-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+

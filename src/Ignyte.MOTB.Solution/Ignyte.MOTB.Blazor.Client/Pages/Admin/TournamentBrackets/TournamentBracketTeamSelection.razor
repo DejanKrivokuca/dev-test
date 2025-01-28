@@ -1,4 +1,5 @@
 ﻿@page "/administrator/tournamentbracket/teamselection/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
 @inherits TournamentBracketPageWithDropdownListBase
 
 @rendermode InteractiveWebAssembly
