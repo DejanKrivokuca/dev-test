@@ -1,10 +1,16 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.QuickGrid;
+
+using Newtonsoft.Json;
+
 using Telerik.Blazor;
 using Telerik.Blazor.Components;
 
@@ -12,24 +18,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class EditGroup : CustomComponentBase
     {
-        public List<Group> listGroupsAll = new List<Group>();
-        public List<Group> listGroupsForCurrentUser = new List<Group>();
-        public List<Tournament> listTournaments = new List<Tournament>();
-        public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
-        public string WarningMessage { get; set; } = "";
-        private string? originalShortName;
-        public int numberOfMembers = 0;
-
         [Parameter]
         public Guid? Key { get; set; }
-
-        public bool IsInteractive { get; set; }
-        private string _renderMode = "unknown";
-
-        private bool _isLeader = false;
-
-        public TelerikNotification? NotificationReference { get; set; }
-        private PageOperation _currentOperation = PageOperation.Edit;
 
         [Parameter]
         [SupplyParameterFromQuery]
@@ -39,7 +29,54 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
+        private const int TimerValue = 300;
+
+        public List<Group> listGroupsAll = new List<Group>();
+        public List<Group> listGroupsForCurrentUser = new List<Group>();
+        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
+        public int numberOfMembers = 0;
+        private string? originalShortName;
+
+        private string _errorMessage = string.Empty;
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        QuickGrid<Entry> _entryListGrid = new();
+        GridItemsProvider<Entry>? _entryListProvider;
+        private int _totalCount = 0;
+
+        private readonly DebounceFilter _nameOrTournamentNameDebounce = new DebounceFilter();
+
+        private string _renderMode = "unknown";
+
+        private bool _isLeader = false;
+
+        private PageOperation _currentOperation = PageOperation.Edit;
+        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Bracket name" : "Bracket name (F)";
+
+        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Tournament name" : "Tournament name (F)";
+        public string WarningMessage { get; set; } = "";
+
+        public bool IsInteractive { get; set; }
+        public TelerikNotification? NotificationReference { get; set; }
+
         public Group? CurrentGroup { get; set; }
+
+
+        private void NameOrTournamentClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_nameOrTournamentNameDebounce.Filter == (string)e.Value) return;
+
+            _nameOrTournamentNameDebounce.Timer?.Dispose();
+            _nameOrTournamentNameDebounce.Timer = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _nameOrTournamentNameDebounce.Filter = (string)e.Value;
+                    await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -62,10 +99,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
                 }
             }
 
@@ -74,37 +107,113 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-            listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
-
-            var currentUserId = await GetUserId();
-            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-            ShowNotifications();
-
-            var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
-
-            if (targetGroup != null)
+            try
             {
-                numberOfMembers = targetGroup.NumberOfMembers;
-                CurrentGroup = targetGroup;
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                {
+                    UserIdSearchTerm = await GetUserId(),
+                    GroupKeySearchTerm = Key,
+                    NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                    UseNameOrTournamentName = true
+                };
+                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+
+                vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
+                listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
+
+                var currentUserId = await GetUserId();
+                listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                ShowNotifications();
+
+                var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+
+
+                if (targetGroup != null)
+                {
+                    numberOfMembers = targetGroup.NumberOfMembers;
+                    CurrentGroup = targetGroup;
+                }
+
+                await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                originalShortName = vm.Model.ShortName;
+
+
+                if (vm.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vm.Model != null)
+                {
+                    _isLeader = true;
+                }
+
+                DefineItemsProviderLambda();
             }
-
-            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-            originalShortName = vm.Model.ShortName;
-
-
-            if (vm.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vm.Model != null)
+            catch (Exception ex)
             {
-                _isLeader = true;
+                NotificationReference?.ShowError($"Failed to load group: {ex.Message}");
+                Logger.LogError(ex, "Initialization failed.");
+                _errorMessage = $"Initialization failed: {ex.Message}";
+                // Optionally log the error
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _entryListProvider = async req =>
+            {
+                try
+                {
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        GroupKeySearchTerm = Key,
+                        UserIdSearchTerm = await GetUserId(),
+                        NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                        UseNameOrTournamentName = true
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    NotificationReference?.ShowError($"Data fetch failed: {ex.Message}");
+                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
 
         private void ShowNotifications()

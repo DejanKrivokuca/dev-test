@@ -6,6 +6,7 @@
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.Entries
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -17,6 +18,11 @@
 @inject IDataPortal<TournamentListForGroup> tournamentListForGroupPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
 @inject ViewModel<Group> vm
+
+@inject IDataPortal<EntryList> entryListPortal
+@inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
+@inject ViewModel<EntryList> vmEntryList
+
 @inject ILogger<EditGroup> Logger
 
 @inherits CustomComponentBase
@@ -33,7 +39,7 @@
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@if (vm.Model == null || !IsInteractive)
+@if (vm.Model == null || vmEntryList.Model == null || !IsInteractive)
 {
         <MainContainer>
         <div class="row">
@@ -147,76 +153,38 @@ else
                                     <div class="group-dashboard-home-table-title">
                                         <h5>My Entries</h5>
                                     </div>
-                                    <table class="table table-bordered individual-group-table">
-                                        <thead>
-                                        <tr>
-                                            <th scope="col">Tournament</th>
-                                            <th scope="col">Game Type</th>
-                                            <th scope="col">Bracket Name</th>
-                                            <th scope="col">Rank</th>
-                                            <th scope="col">Points</th>
-                                            <th scope="col">Possible Points</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        <tr style="vertical-align: middle;">
-                                            <td>2024 NCAA Men's Basketball</td>
-                                            <td>Fantasy</td>
-                                            <td>
-                                                <div class="bracket-name">
-                                                    <h5>
-                                                        Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                    </h5>
+                                    <div class="container-fluid mt-3 px-0">
+                                        <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
+                                            <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
+                                                <div class="col-lg-6">
                                                 </div>
-                                            </td>
-                                            <td>1st</td>
-                                            <td>8</td>
-                                            <td>162</td>
-                                        </tr>
-                                        <tr style="vertical-align: middle;">
-                                            <td>2024 NCAA Men's Basketball</td>
-                                            <td>Traditional</td>
-                                            <td>
-                                                <div class="bracket-name">
-                                                    <h5>
-                                                        Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                    </h5>
+                                                <div class="col-lg">
                                                 </div>
-                                            </td>
-                                            <td>3rd</td>
-                                            <td>4</td>
-                                            <td>154</td>
-                                        </tr>
-                                        <tr style="vertical-align: middle;">
-                                            <td>2024 NCAA Men's Basketball</td>
-                                            <td>Fantasy</td>
-                                            <td>
-                                                <div class="bracket-name">
-                                                    <h5>
-                                                        Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                    </h5>
+                                                <div class="col-lg">
+                                                    <div class="official-tournament-dashboard-search-field-section">
+                                                        <div class="search-icon">
+                                                            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                                        </div>
+                                                        <input type="search"
+                                                               placeholder="Search"
+                                                               class="form-control"
+                                                               aria-describedby="nameOrUsernameFilterInput2"
+                                                               @oninput="NameOrTournamentClicked"
+                                                               @oninput:preventDefault>
+                                                    </div>
                                                 </div>
-                                            </td>
-                                            <td>1st</td>
-                                            <td>8</td>
-                                            <td>162</td>
-                                        </tr>
-                                        <tr style="vertical-align: middle;">
-                                            <td>2024 NCAA Men's Basketball</td>
-                                            <td>Traditional</td>
-                                            <td>
-                                                <div class="bracket-name">
-                                                    <h5>
-                                                        Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                    </h5>
-                                                </div>
-                                            </td>
-                                            <td>3rd</td>
-                                            <td>4</td>
-                                            <td>154</td>
-                                        </tr>
-                                        </tbody>
-                                    </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                                        <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.Type)" Title="Game type" class="align-middle text-start name-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.Name)" Title="@BracketName" class="align-middle text-start name-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                                    </QuickGrid>
+                                    <Paginator State="@_pagination" />
                                 </div>
                             </div>
                         </div>
@@ -350,323 +318,41 @@ else
                 </ul>
             </div>
             <div class="faq-blocks my-entries-faq-section">
-            <div class="group-dashboard-home-table-title">
-                <h5>My Entries</h5>
-            </div>
-            <ul class="faq-tab my-entries-mobile-faq-tab">
-            <li>
-                <a href="javascript:void(0);">
-                    <div class="team-name-pts-number-section">
-                        <div class="team-name">
-                            <h5>1. 2024 NCAA Men's Basketball</h5>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-plus plus-minus-icon"></i>
-                </a>
-                <div class="faq-content">
-                    <div class="team-details-section">
-                        <div class="team-details-inner-list-section">
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Tournament:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>2024 NCAA Men's Basketball</h5>
-                                    </div>
-                                </div>
+                <div class="group-dashboard-home-table-title">
+                    <h5>My Entries</h5>
+                </div>
+                <div class="container-fluid mt-3 px-0">
+                    <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
+                        <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
+                            <div class="col-lg-6">
                             </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Game Type:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>Fantasy</h5>
-                                    </div>
-                                </div>
+                            <div class="col-lg">
                             </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Bracket Name</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>
-                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                        </h5>
+                            <div class="col-lg">
+                                <div class="official-tournament-dashboard-search-field-section">
+                                    <div class="search-icon">
+                                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Rank</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>1st</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>8</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Possible Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>162</h5>
-                                    </div>
+                                    <input type="search"
+                                           placeholder="Search"
+                                           class="form-control"
+                                           aria-describedby="nameOrUsernameFilterInput2"
+                                           @oninput="NameOrTournamentClicked"
+                                           @oninput:preventDefault>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </li>
-            <li>
-                <a href="javascript:void(0);">
-                    <div class="team-name-pts-number-section">
-                        <div class="team-name">
-                            <h5>2. 2024 NCAA Men's Basketball</h5>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-plus plus-minus-icon"></i>
-                </a>
-                <div class="faq-content">
-                    <div class="team-details-section">
-                        <div class="team-details-inner-list-section">
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Tournament:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>2024 NCAA Men's Basketball</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Game Type:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>Traditional</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Bracket Name</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>
-                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Rank</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>3rd</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>4</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Possible Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>154</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li>
-                <a href="javascript:void(0);">
-                    <div class="team-name-pts-number-section">
-                        <div class="team-name">
-                            <h5>3. 2024 NCAA Men's Basketball</h5>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-plus plus-minus-icon"></i>
-                </a>
-                <div class="faq-content">
-                    <div class="team-details-section">
-                        <div class="team-details-inner-list-section">
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Tournament:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>2024 NCAA Men's Basketball</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Game Type:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>Fantasy</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Bracket Name</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>
-                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Rank</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>1st</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>8</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Possible Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>162</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li>
-                <a href="javascript:void(0);">
-                    <div class="team-name-pts-number-section">
-                        <div class="team-name">
-                            <h5>4. 2024 NCAA Men's Basketball</h5>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-plus plus-minus-icon"></i>
-                </a>
-                <div class="faq-content">
-                    <div class="team-details-section">
-                        <div class="team-details-inner-list-section">
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Tournament:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>2024 NCAA Men's Basketball</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Game Type:</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>Traditional</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="team-details-inner-list-title">
-                                    <h5>Bracket Name</h5>
-                                </div>
-                                <div class="bracket-name-image-section">
-                                    <div class="bracket-name">
-                                        <h5>
-                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                        </h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Rank</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>3rd</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>4</h5>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="team-details-inner-list-total-section">
-                                <div class="points-gametype-section">
-                                    <div class="points-text">
-                                        <h5>Possible Points</h5>
-                                    </div>
-                                    <div class="points-number">
-                                        <h5>154</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            </ul>
+                <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                    <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
+                    <PropertyColumn Property="@(p => p.Type)" Title="Game type" class="align-middle text-start name-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.Name)" Title="@BracketName" class="align-middle text-start name-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                    <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                </QuickGrid>
+                <Paginator State="@_pagination" />
             </div>
             </div>
             </div>

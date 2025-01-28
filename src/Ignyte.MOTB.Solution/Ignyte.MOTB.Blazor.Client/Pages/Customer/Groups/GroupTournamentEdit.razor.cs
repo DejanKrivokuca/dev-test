@@ -79,7 +79,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender) {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
@@ -87,16 +87,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        await InvokeAsync(async () =>
-                        {
-                            StateHasChanged();
-                            await _entryListGrid.RefreshDataAsync();
-                        });
-                    }
                 }
             }
+
+            return Task.CompletedTask;
         }
 
         protected override async Task OnInitializedAsync()
@@ -108,6 +102,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
+                var mainEntryListQueryPageObject = new EntryListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
                 var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                 tournamentKey = groupToTournament.TTournamentKey;
