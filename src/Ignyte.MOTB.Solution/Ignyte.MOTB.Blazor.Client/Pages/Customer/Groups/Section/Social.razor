@@ -19,11 +19,12 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-@* <StaticText>
+<StaticText>
     <div class="alert-info">@_renderMode</div>
-</StaticText> *@
+</StaticText>
 
-@if (messageListViewModel.Model == null || !IsInteractive)
+@if (messageListViewModel.Model == null || messageViewModel.Model == null)
+
 {
     <StaticText>
         <p>Loading Group Messages...</p>

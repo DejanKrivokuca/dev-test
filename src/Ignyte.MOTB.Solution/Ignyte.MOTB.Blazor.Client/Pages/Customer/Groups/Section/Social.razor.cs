@@ -2,7 +2,6 @@
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -14,7 +13,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class Social : CustomComponentBase
     {
-        public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
         GridItemsProvider<Message>? _messageListProvider;
         private int _totalCount;
@@ -45,31 +43,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        try
-                        {
-                            StateHasChanged();
-                        }
-                        catch (Exception)
-                        {
-                            
-                        }
-                        
-                        // _messageListGrid.RefreshDataAsync();
-                    }
-                }
 
                 module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Customer/Groups/Section/Social.razor.js");
                 await module.InvokeVoidAsync("setScrollPosition");
             }
-
-            // return Task.CompletedTask;
         }
-
 
         protected override async Task OnInitializedAsync()
         {
@@ -79,38 +57,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new MessageListQueryPageObjectCriteria(new MessageListQueryPageObject());
-            await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(mainCriteria));
+            await LoadMessages(0, 10);
+
             await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
 
             CurrentGroupId = CurrentGroup!.Key ?? Guid.Empty;
             CurrentUserId = await GetUserId();
 
-
             _messageListProvider = async req =>
             {
-                //Logger.LogInformation($"Mesage data provider StartIndex: {req.StartIndex} Count: {req.Count}\"");
-
-                var messageListQueryPageObject = new MessageListQueryPageObject()
-                {
-                    Skip = req.StartIndex,
-                    Take = req.Count > 0 ? req.Count : 10,
-                    SortBy = "DateTimeSent",
-                    SortDirection = SortDirection.Ascending,
-                    MessageSearchTerm = _messageFilter.Trim(),
-                    GroupNameSearchTerm = _groupNameFilter.Trim(),
-                    MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty,
-                    OnePageOnlyWithOffset = true
-                };
-
-                string jsonData = JsonConvert.SerializeObject(messageListQueryPageObject);
-                await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(jsonData, ""));
+                string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
-
-                //Logger.LogInformation($"Messages from database: {messageListViewModel.Model.Count} TotalCount: {_totalCount}\"");
-                //Logger.LogInformation($"Message First: {messageListViewModel.Model.ToList()[0].MessageText}\"");
-                //var lastMessageIndex = messageListViewModel.Model.ToList().Count - 1;
-                //Logger.LogInformation($"Messages Last: {messageListViewModel.Model.ToList()[lastMessageIndex].MessageText}\"");
 
                 StateHasChanged();
                 if (messageListViewModel.Model != null)
@@ -126,6 +83,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         totalItemCount: 0);
                 }
             };
+        }
+
+        private async Task<string> LoadMessages(int startIndex, int? count)
+        {
+            var messageListQueryPageObject = new MessageListQueryPageObject()
+            {
+                Skip = startIndex,
+                Take = count,
+                SortBy = "DateTimeSent",
+                SortDirection = SortDirection.Ascending,
+                MessageSearchTerm = _messageFilter.Trim(),
+                GroupNameSearchTerm = _groupNameFilter.Trim(),
+                MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty,
+                OnePageOnlyWithOffset = true
+            };
+
+            string jsonData = JsonConvert.SerializeObject(messageListQueryPageObject);
+            await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(jsonData, ""));
+            return jsonData;
         }
 
         public async Task clickSaveAsync()
@@ -144,14 +120,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     // refresh message grid
                     await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
                 }
-                else {
+                else
+                {
                     NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Error! Message is not added"));
                 }
             }
             catch (Exception ex)
             {
                 NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Message add error{ex.Message}"));
-                
+
             }
         }
 
