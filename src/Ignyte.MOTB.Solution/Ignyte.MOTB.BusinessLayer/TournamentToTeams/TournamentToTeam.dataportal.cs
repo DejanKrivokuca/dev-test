@@ -150,40 +150,37 @@ public partial class TournamentToTeam
     {
         using (BypassPropertyChecks)
         {
-            foreach (var tournamentToTeam in parent.TournamentToTeamItems)
-            {
                 var tournamentToTeamDTO = new TournamentToTeamDTO()
                 {
                     // fill in all elements of DTO with values from tournamentToTeam
                     TTournamentKey = parent.Key!.Value,
-                    TTeamKey = tournamentToTeam.TTeamKey,
-                    TeamName = tournamentToTeam.TeamName,
-                    TeamShortName = tournamentToTeam.TeamShortName,
-                    Conference = tournamentToTeam.Conference,
-                    OverallRecord = tournamentToTeam.OverallRecord,
-                    ConferenceRecord = tournamentToTeam.ConferenceRecord,
-                    Seed = tournamentToTeam.Seed,
-                    FantasyValue = tournamentToTeam.FantasyValue,
+                    TTeamKey = this.TTeamKey,
+                    TeamName = this.TeamName,
+                    TeamShortName = this.TeamShortName,
+                    Conference = this.Conference,
+                    OverallRecord = this.OverallRecord,
+                    ConferenceRecord = this.ConferenceRecord,
+                    Seed = this.Seed,
+                    FantasyValue = this.FantasyValue,
                     CreatedBy = parent.CreatedBy
                 };
 
-                Debug.WriteLine($"tournamentToTeam {tournamentToTeam.Key}, IsSavable: {tournamentToTeam.IsSavable}, IsNew: {tournamentToTeam.IsNew}");
-
-
-                if (tournamentToTeam.IsSavable)
+                if (this.IsSavable)
                 {
-                    if (tournamentToTeam.IsNew)
+                    if (this.IsNew)
                     {
                         var result = await dal.InsertWithTeamAsync(tournamentToTeamDTO);
                         Key = result.Key;
                     }
                     else
                     {
-                        tournamentToTeamDTO.Key = tournamentToTeam.Key;
+                        tournamentToTeamDTO.Key = this.Key;
                         await dal.UpdateWithTeamAsync(tournamentToTeamDTO);
                     }
                 }
-            }
+
+                Debug.WriteLine($"tournamentToTeam - Key: {this.Key}, IsSavable: {this.IsSavable}, IsNew: {this.IsNew}, TeamName: {this.TeamName}");
+            
         }
     }
 
