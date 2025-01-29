@@ -3,6 +3,7 @@
 
 @inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -149,6 +150,9 @@ else
                         </div>
                     </div>
                 </section>
+            </div>
+            <div>
+                <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
             </div>
         </section>
     </MainContainer>

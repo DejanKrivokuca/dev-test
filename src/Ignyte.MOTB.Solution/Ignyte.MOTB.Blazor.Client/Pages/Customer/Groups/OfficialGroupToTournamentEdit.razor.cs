@@ -1,15 +1,15 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.Users;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Ignyte.MOTB.DataAccess.Entries.Query;
 using Newtonsoft.Json;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -30,6 +30,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string _nameOrUsernameFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
+
+        public GroupToTournament? CurrentGroupToTournament { get; set; }
 
         private string Name => string.IsNullOrEmpty(_nameOrUsernameFilter) ? "Name" : "Name (F)";
         private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
@@ -79,24 +81,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender) {
+            if (firstRender)
+            {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        await InvokeAsync(async () =>
-                        {
-                            StateHasChanged();
-                            await _entryListGrid.RefreshDataAsync();
-                        });
-                    }
                 }
             }
+
+            return Task.CompletedTask;
         }
 
         protected override async Task OnInitializedAsync()
@@ -110,8 +107,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 _renderMode = localRenderMode.ToString();
 
                 var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
-                tournamentKey = groupToTournament.TTournamentKey;
-                gameTypeKey = groupToTournament.TGameTypeKey;
+                if (groupToTournament != null)
+                {
+                    CurrentGroupToTournament = groupToTournament;
+                }
+
+                tournamentKey = groupToTournament?.TTournamentKey;
+                gameTypeKey = groupToTournament?.TGameTypeKey;
 
                 var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
                 gameTypeName = gameTypeItem.Name;
@@ -128,58 +130,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 UserOnly = false;
 
+                await LoadEntries(0, 10, "Name", SortDirection.Ascending);
+                OnGridEntriesChanged();
+
                 await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
-                _entryListProvider = async req =>
-                {
-                    try
-                    {
-                        var entryListQueryPageObject = new EntryListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = "",
-                            TypeSearchTerm = _typeFilter.Trim(),
-                            TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
-                            UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
-                            NameOrUsername = _nameOrUsernameFilter,
-                            UseNameOrUsername = true
-                        };
 
-                        string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
-                        await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        // var criteria = entryListQueryPageObject != null ? new EntryListQueryPageObjectCriteria(entryListQueryPageObject) : new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                        // await vm.RefreshAsync(() => entryListPortal.FetchAsync(criteria));
-                        // _totalCount = (await entryListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vmEntryList.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vmEntryList.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Entry>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Entry>(
-                            items: (List<Entry>) [],
-                            totalItemCount: 0);
-                    }
-                };
             }
             catch (Exception ex)
             {
@@ -187,6 +142,64 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
+        }
+
+        private void OnGridEntriesChanged()
+        {
+            _entryListProvider = async req =>
+            {
+                try
+                {
+                    string jsonData = await LoadEntries(req.StartIndex, req.Count, req.GetSortByProperties().FirstOrDefault().PropertyName, req.GetSortByProperties().FirstOrDefault().Direction);
+
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>)[],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+        private async Task<string> LoadEntries(int startIndex, int? count, string sortBy, SortDirection sortDirection)
+        {
+            var entryListQueryPageObject = new EntryListQueryPageObject()
+            {
+                Skip = startIndex,
+                Take = count,
+                SortBy = sortBy,
+                SortDirection = sortDirection,
+                NameSearchTerm = "",
+                TypeSearchTerm = _typeFilter.Trim(),
+                TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
+                UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
+                NameOrUsername = _nameOrUsernameFilter,
+                UseNameOrUsername = true
+            };
+
+            string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+            return jsonData;
         }
 
         /// <summary>
@@ -245,14 +258,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 await _entryListGrid.RefreshDataAsync();
                 StateHasChanged();
             });
-
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        private async Task  AllEntriesChecked()
+        private async Task AllEntriesChecked()
         {
             UserOnly = false;
             await InvokeAsync(async () =>
