@@ -356,106 +356,28 @@ else
                             </div>
                             <div class="all-time-leaderboard-card-section">
                                 <div class="leader-board-pts-section">
-                                    <div class="draft-teams-name-price-total-section">
-                                        <div class="draft-teams-name">
-                                            <h5>Mackpoone</h5>
-                                        </div>
-                                        <div class="draft-teams-name-price">
-                                            <h5>1035 pts</h5>
-                                        </div>
-                                    </div>
-                                    <div class="draft-teams-name-price-total-section">
-                                        <div class="draft-teams-name">
-                                            <h5>Strongboi</h5>
-                                        </div>
-                                        <div class="draft-teams-name-price">
-                                            <h5>957 pts</h5>
-                                        </div>
-                                    </div>
-                                    <div class="draft-teams-name-price-total-section">
-                                        <div class="draft-teams-name">
-                                            <h5>Riggleman </h5>
-                                        </div>
-                                        <div class="draft-teams-name-price">
-                                            <h5>923 pts</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="group-dashboard-home-mobile-chat-section">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="group-dashboard-home-table-title">
-                                <h5>Chat</h5>
-                            </div>
-                            <div class="roup-dashboard-home-desktop-table-chat-section">
-                                <div class="chat-user-name-image-section">
-                                    <div class="chat-left-arrow-btn">
-                                        <button>
-                                            <i class="fa-solid fa-arrow-left-long"></i>
-                                        </button>
-                                    </div>
-                                    <div class="chat-user-image">
-                                        <img src="assets/images/chat-user-image.png" alt="">
-                                    </div>
-                                    <div class="chat-user-name-text">
-                                        <h5>Lisa Wilson</h5>
-                                    </div>
-                                </div>
-                                <div class="chat-text-section">
-                                    <div class="chat-text-left">
-                                        <div class="chat-text">
-                                            <p>Lorem ipsum dolor sit amet, <br> consectetur adipiscing elit, <br> sedo eiusmod tem por.</p>
-                                            <h6>13:00</h6>
-                                        </div>
-                                    </div>
-                                    <div class="chat-text-right">
-                                        <div class="chat-text">
-                                            <p>Lorem ipsum dolor sit amet, <br> consectetur adipiscing elit</p>
-                                            <h6>13:03</h6>
-                                        </div>
-                                    </div>
-                                    <div class="chat-box-images-section">
-                                        <div class="chat-box-images">
-                                            <img src="assets/images/chat-box-image1.png" alt="">
-                                            <img src="assets/images/chat-box-image2.png" alt="">
-                                            <img src="assets/images/chat-box-image3.png" alt="">
-                                        </div>
-                                    </div>
-                                    <div class="chat-text-right">
-                                        <div class="chat-text">
-                                            <p>Lorem ipsum dolor sit amet,</p>
-                                            <h6>13:03</h6>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chat-type-section">
-                                    <div class="chat-type-section-input">
-                                        <div class="chat-type-emoji-icon">
-                                            <a href="#">
-                                                <i class="fa-regular fa-face-laugh"></i>
-                                            </a>
-                                        </div>
-                                        <div class="chat-type-send-icon">
-                                            <a href="#">
-                                                <i class="fa-sharp fa-solid fa-paper-plane-top"></i>
-                                            </a>
-                                        </div>
-                                        <input type="text" placeholder="Type Here">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
+                                    @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
 
+                                    {
+                                        <div class="draft-teams-name-price-total-section">
+                                            <div class="draft-teams-name">
+                                                <h5>@groupLeadeboardUser.Username</h5>
+                                            </div>
+                                            <div class="draft-teams-name-price">
+                                                <h5>@groupLeadeboardUser.TotalPoints pts</h5>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="roup-dashboard-home-desktop-table-chat-section">
+                <Social CurrentGroup="CurrentGroup"></Social>
+            </div>
         </TabStripTab>
 
         <TabStripTab Title="Stats" Class="">
