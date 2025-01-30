@@ -5,6 +5,9 @@
 //
 
 using Ignyte.MOTB.DataAccess.GroupLeaderboards;
+using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
+using System.Collections.Generic;
+using System.Runtime.Intrinsics.Arm;
 
 namespace Ignyte.MOTB.DataLayer
 {
@@ -429,7 +432,7 @@ namespace Ignyte.MOTB.DataLayer
                 obj.Key = groupKey;
                 obj.AvgPoints = players > 0 ? ((decimal)totalPoints) / players : 0;
                 obj.Players = players;
-                
+
                 dr.Close();
                 dh.Dispose();
                 return obj;
@@ -440,6 +443,43 @@ namespace Ignyte.MOTB.DataLayer
                 dh.Dispose();
                 return null;
             }
+        }
+
+        public static List<GroupLeaderboardUserDTO> GroupLeaderbordUserStatistic(Guid groupKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+            bool wasExecutionSuccessful = false;
+
+            // Pass the specified field and its value to the stored procedure.
+            dh.AddParameter("@groupKey", groupKey);
+
+            // The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var executionResult = dh.ExecuteReader("usp_TGroup_Leadearboard");
+            var dr = executionResult.Result!;
+            wasExecutionSuccessful = executionResult.WasSuccessful;
+            List<GroupLeaderboardUserDTO> result = new List<GroupLeaderboardUserDTO>();
+            while (dr.Read())
+            {
+                GroupLeaderboardUserDTO obj = new GroupLeaderboardUserDTO();
+                var totalPoints = dr.GetInt32(dr.GetOrdinal("TotalPoints"));
+                var username = dr.GetString(dr.GetOrdinal("Username"));
+                var tIdentityUserId = dr.GetGuid(dr.GetOrdinal("TIdentityUserId"));
+                var groupId = dr.GetGuid(dr.GetOrdinal("GroupKey"));
+
+                obj.TIdentityUserId = tIdentityUserId;
+                obj.Username = username;
+                obj.TotalPoints = totalPoints;
+                obj.GroupKey = groupId;
+
+                result.Add(obj);
+            }
+
+            dr.Close();
+            dh.Dispose();
+            return result;
         }
 
         #endregion

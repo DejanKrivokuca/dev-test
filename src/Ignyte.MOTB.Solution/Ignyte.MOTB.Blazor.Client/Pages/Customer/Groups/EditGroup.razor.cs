@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
@@ -29,12 +30,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
+        int LeaderboardUsersNumber = 5;
         private const int TimerValue = 300;
 
         public List<Group> listGroupsAll = new List<Group>();
         public List<Group> listGroupsForCurrentUser = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
+        public List<GroupLeaderboardUser> listGroupLeadeboardUser = new List<GroupLeaderboardUser>();
         public int numberOfMembers = 0;
         private string? originalShortName;
 
@@ -135,7 +138,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 ShowNotifications();
 
                 var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
+                var groupLeaderboardUsersAll = (await groupLeaderboardUserListPortal.FetchAsync(Key)).ToList();
+                listGroupLeadeboardUser = groupLeaderboardUsersAll.Take(LeaderboardUsersNumber).ToList();
 
                 if (targetGroup != null)
                 {

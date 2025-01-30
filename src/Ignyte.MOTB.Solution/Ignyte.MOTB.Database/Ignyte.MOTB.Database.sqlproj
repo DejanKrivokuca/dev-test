@@ -982,6 +982,7 @@
     <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroupToUser_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGroup_Leadearboard_Statistic.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TGroup_Leadearboard.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

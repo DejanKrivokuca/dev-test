@@ -24,6 +24,7 @@ using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.GroupUserInvites;
 using Ignyte.MOTB.DataAccess.Leaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboards;
+using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -63,6 +64,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<ILeaderboardDal, LeaderboardDLGDal>();
             services.AddTransient<IGroupUserInviteDal, GroupUserInviteDLGDal>();
             services.AddTransient<IGroupLeaderboardDal, GroupLeaderboardDLGDal>();
+            services.AddTransient<IGroupLeaderboardUserDal, GroupLeaderboardUserDLGDal>();
         }
     }
 }

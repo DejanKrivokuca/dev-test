@@ -7,6 +7,7 @@
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 @using Ignyte.MOTB.BusinessLayer.Entries
+@using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -17,6 +18,7 @@
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListForGroupPortal
 @inject IDataPortal<TournamentListForGroup> tournamentListForGroupPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
+@inject IDataPortal<GroupLeaderboardUserList>  groupLeaderboardUserListPortal
 @inject ViewModel<Group> vm
 
 @inject IDataPortal<EntryList> entryListPortal
@@ -195,30 +197,17 @@ else
                                         <h5>All-Time Leaderboard</h5>
                                     </div>
                                     <div class="leader-board-pts-section">
-                                        <div class="draft-teams-name-price-total-section">
-                                            <div class="draft-teams-name">
-                                                <h5>Mackpoone</h5>
+                                        @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
+                                        {
+                                            <div class="draft-teams-name-price-total-section">
+                                                <div class="draft-teams-name">
+                                                                <h5>@groupLeadeboardUser.Username</h5>
+                                                </div>
+                                                <div class="draft-teams-name-price">
+                                                    <h5>@groupLeadeboardUser.TotalPoints pts</h5>
+                                                </div>
                                             </div>
-                                            <div class="draft-teams-name-price">
-                                                <h5>1035 pts</h5>
-                                            </div>
-                                        </div>
-                                        <div class="draft-teams-name-price-total-section">
-                                            <div class="draft-teams-name">
-                                                <h5>Strongboi</h5>
-                                            </div>
-                                            <div class="draft-teams-name-price">
-                                                <h5>957 pts</h5>
-                                            </div>
-                                        </div>
-                                        <div class="draft-teams-name-price-total-section">
-                                            <div class="draft-teams-name">
-                                                <h5>Riggleman </h5>
-                                            </div>
-                                            <div class="draft-teams-name-price">
-                                                <h5>923 pts</h5>
-                                            </div>
-                                        </div>
+                                        }
                                     </div>
                                 </div>
                                 <div class="roup-dashboard-home-desktop-table-chat-section">
