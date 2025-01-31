@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
@@ -559,8 +560,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 dbBracketSizesWhere = $" AND [TBracketSizeKey] IN ({dbBracketSizesList})";
             }
 
+            var dbActiveTournamentsWhere = String.Empty;
+            if(tournamentListQueryPageObject.IsActive != null)
+            {
+                var sqlDatePattern = "yyyy-MM-dd HH:mm:ss.fff";
+                dbActiveTournamentsWhere = $" AND {TTournamentFields.DateTimeStart} < '{DateTime.Now.ToString(sqlDatePattern)}' AND  ({TTournamentFields.DateTimeEnd} > '{DateTime.Now.ToString(sqlDatePattern)}' OR  {TTournamentFields.DateTimeEnd} IS NULL)";
+            }
+
             //return $"[Name] LIKE '%{settingListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{settingListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{settingListQueryPageObject.DescriptionSearchTerm}%'";
-            return $"[Name] LIKE '%{tournamentListQueryPageObject.NameSearchTerm}%'{dbSportsWhere}{dbBracketSizesWhere}";
+            return $"[Name] LIKE '%{tournamentListQueryPageObject.NameSearchTerm}%'{dbSportsWhere}{dbBracketSizesWhere}{dbActiveTournamentsWhere}";
         }
     }
 }

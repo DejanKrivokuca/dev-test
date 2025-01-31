@@ -4,34 +4,34 @@
 // Date		:	11/15/2024 1:58:19 PM
 //
 
-using System;
+using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
 namespace Ignyte.MOTB.DataLayer
 {
-	
-	/// <summary>
-	/// Data access class for the "TTournament" table.
-	/// </summary>
-	[Serializable]
-	public class TTournament : TTournamentBase
-	{
-	
-		#region Class Level Variables
 
-		#endregion
-		
-		#region Constants
-		
-		#endregion
+    /// <summary>
+    /// Data access class for the "TTournament" table.
+    /// </summary>
+    [Serializable]
+    public class TTournament : TTournamentBase
+    {
 
-		#region Constructors / Destructors 
-		
-		public TTournament() : base()
-		{
-		}
-    
-    public TTournament(DatabaseHelper? databaseHelper) : base(databaseHelper)
-		{
-		}
+        #region Class Level Variables
+
+        #endregion
+
+        #region Constants
+
+        #endregion
+
+        #region Constructors / Destructors 
+
+        public TTournament() : base()
+        {
+        }
+
+        public TTournament(DatabaseHelper? databaseHelper) : base(databaseHelper)
+        {
+        }
 
         #endregion
 
@@ -403,6 +403,44 @@ namespace Ignyte.MOTB.DataLayer
             }
 
         }
+
+        public static List<TournamentLeaderboardUserDTO> TournamentLeaderbordUserStatistic(Guid tournamentKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+            bool wasExecutionSuccessful = false;
+
+            // Pass the specified field and its value to the stored procedure.
+            dh.AddParameter("@tournamentKey", tournamentKey);
+
+            // The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var executionResult = dh.ExecuteReader("usp_TTournament_Leadearboard");
+            var dr = executionResult.Result!;
+            wasExecutionSuccessful = executionResult.WasSuccessful;
+            List<TournamentLeaderboardUserDTO> result = new List<TournamentLeaderboardUserDTO>();
+            while (dr.Read())
+            {
+                TournamentLeaderboardUserDTO obj = new TournamentLeaderboardUserDTO();
+                var totalPoints = dr.GetInt32(dr.GetOrdinal("TotalPoints"));
+                var username = dr.GetString(dr.GetOrdinal("Username"));
+                var tIdentityUserId = dr.GetGuid(dr.GetOrdinal("TIdentityUserId"));
+                var tournamentId = dr.GetGuid(dr.GetOrdinal("tournamentKey"));
+
+                obj.TIdentityUserId = tIdentityUserId;
+                obj.Username = username;
+                obj.TotalPoints = totalPoints;
+                obj.TournamentKey = tournamentId;
+
+                result.Add(obj);
+            }
+
+            dr.Close();
+            dh.Dispose();
+            return result;
+        }
+
         #endregion
 
         #region Methods (Private)
