@@ -6,6 +6,7 @@
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.Sports
+@using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 
@@ -19,6 +20,7 @@
 @inject IDataPortal<BracketSizeList> bracketSizeListPortal
 @inject IChildDataPortal<TournamentToTeam> tournamentToTeamChildPortal
 @inject ViewModel<Tournament> vm
+
 @inject ILogger<EditTournament> Logger
 
 @inherits CustomComponentBase
@@ -70,11 +72,7 @@ else
                                     <option value="@sport.Key">@sport.Name</option>
                                 }
                             </select>
-                            <div>
-                                <span class="text-danger">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).ErrorText)</span>
-                                <span class="text-warning">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).WarningText)</span>
-                                <span class="text-info">@(vm.GetPropertyInfo(() => vm.Model.TSportKey).InformationText)</span>
-                            </div>
+                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TSportKey))"></CSLAMessages>
                         </div>
                     </div>
 
@@ -88,11 +86,7 @@ else
                                     <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
                                 }
                             </select>
-                            <div>
-                                <span class="text-danger">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).ErrorText)</span>
-                                <span class="text-warning">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).WarningText)</span>
-                                <span class="text-info">@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey).InformationText)</span>
-                            </div>
+                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey))"></CSLAMessages>
                         </div>
                     </div>
 
@@ -115,8 +109,8 @@ else
                                     <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true" />
 
                                     <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam.Key))">Edit</div>
-                                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam.Key))">Delete</div>
+                                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
+                                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
                                     </TemplateColumn>
                                 </QuickGrid>
                                 <Paginator State="@_pagination" />
@@ -129,11 +123,10 @@ else
 
                             @if (_showEditTournamentToTeam)
                             {
-                                <EditTournamentToTeam Key="_keyForEdit" OnSaveClick="EditTournamentToTeamList" OnCancelClick="() => _showEditTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
+                                <EditTournamentToTeam TournamentToTeamForEdit="@_tournamentToTeamForEdit" OnSaveClick="EditTournamentToTeamList" OnCancelClick="() => _showEditTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
                             }
                         </div>
                     </div>
-
 
                     <div class="col-md-12">
                         <div class="row mt-5">
@@ -155,21 +148,20 @@ else
                                         <label for="traditional-checkbox">Fantasy</label>
                                         <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
                                         <div class="group-name-short-name-field-input-label group-label-small mb-3">
-                                        <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
+                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
                                         </div>
                                         <div class="group-name-short-name-field-input-label group-label-small">
-                                        <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentSalaryCup))"></DecimalInputRow>
+                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentSalaryCup))"></DecimalInputRow>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <label for="traditional-checkbox">Random Pick</label>
                                         <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
                                         <div class="group-name-short-name-field-input-label group-label-small">
-                                        <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
+                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
                                         </div>
                                     </div>
                                 </div>
-
 
                                 <div class="row mb-4">
                                     <h6 class="group-subtitle mb-4">Groups</h6>
@@ -193,19 +185,19 @@ else
                                 <h5 class="group-subtitle mb-3">Scoring</h5>
                                 <table class="table-default table individual-group-table-sm">
                                     <thead>
-                                        <tr>
-                                            <th><div class="col-title">Round</div></th>
-                                            <th><div class="col-title">Points</div></th>
-                                        </tr>
+                                    <tr>
+                                        <th><div class="col-title">Round</div></th>
+                                        <th><div class="col-title">Points</div></th>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (var round in _scoringTable)
-                                        {
-                                            <tr>
-                                                <td>@round.RoundName</td>
-                                                <td>@round.Points</td>
-                                            </tr>
-                                        }
+                                    @foreach (var round in _scoringTable)
+                                    {
+                                        <tr>
+                                            <td>@round.RoundName</td>
+                                            <td>@round.Points</td>
+                                        </tr>
+                                    }
                                     </tbody>
                                 </table>
                             </div>

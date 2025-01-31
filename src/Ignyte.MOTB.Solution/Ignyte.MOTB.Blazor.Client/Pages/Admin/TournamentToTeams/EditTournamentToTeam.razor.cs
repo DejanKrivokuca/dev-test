@@ -1,4 +1,6 @@
 using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Teams;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -15,6 +17,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
 
+        [Parameter] public TournamentToTeam? TournamentToTeamForEdit {get; set; }
+
         [Parameter] public bool AsComponent { get; set; } = false;
         [Parameter] public EventCallback<MouseEventArgs> OnCancelClick { get; set; }
         [Parameter] public EventCallback<TournamentToTeamDTO> OnSaveClick { get; set; }
@@ -22,6 +26,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         private string _renderMode = "unknown";
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
+        
+        private bool _showSelectTeam = false;
+
+        private string TeamNameValue
+        {
+            get => (string)vm.GetPropertyInfo(() => vm.Model.TeamName).Value;
+            set => vm.GetPropertyInfo(() => vm.Model.TeamName).Value = value;
+        }
+
+        private string ShortTeamNameValue
+        {
+            get => (string)vm.GetPropertyInfo(() => vm.Model.TeamShortName).Value;
+            set => vm.GetPropertyInfo(() => vm.Model.TeamShortName).Value = value;
+        }
 
         public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
@@ -76,16 +94,45 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            if (Key is null)
+            if (AsComponent)
             {
-                await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
-                _currentOperation = PageOperation.Add;
+                if (TournamentToTeamForEdit is null)
+                {
+                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                    _currentOperation = PageOperation.Add;
+                }
+                else
+                {
+                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                    vm.Model.Key = TournamentToTeamForEdit.Key;
+                    vm.Model.Conference = TournamentToTeamForEdit.Conference;
+                    vm.Model.ConferenceRecord = TournamentToTeamForEdit.ConferenceRecord;
+                    vm.Model.OverallRecord = TournamentToTeamForEdit.OverallRecord;
+                    vm.Model.Seed = TournamentToTeamForEdit.Seed;
+                    vm.Model.FantasyValue = TournamentToTeamForEdit.FantasyValue;
+                    vm.Model.TeamName = TournamentToTeamForEdit.TeamName;
+                    vm.Model.TeamShortName = TournamentToTeamForEdit.TeamShortName;
+                    vm.Model.TTeamKey = TournamentToTeamForEdit.TTeamKey;
+                    _currentOperation = PageOperation.Edit;
+                }
             }
             else
             {
-                await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
-                _currentOperation = PageOperation.Edit;
+                if (Key is null)
+                {
+                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                    _currentOperation = PageOperation.Add;
+                }
+                else
+                {
+                    await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
+                    _currentOperation = PageOperation.Edit;
+                }
             }
+
+            await vmTeam.RefreshAsync(() => teamPortal.CreateAsync());
+            await vmTeamList.RefreshAsync(() => teamListPortal.FetchAsync());
+
         }
 
         /// <summary>
@@ -105,6 +152,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 Key = vm.Model.Key,
                 TeamName = vm.Model.TeamName,
                 TeamShortName = vm.Model.TeamShortName,
+                TTeamKey = vm.Model.TTeamKey,
                 Conference = vm.Model.Conference,
                 ConferenceRecord = vm.Model.ConferenceRecord,
                 OverallRecord = vm.Model.OverallRecord,
@@ -141,6 +189,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public async Task ClickSave()
         {
             try
@@ -179,6 +231,46 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             {
                 NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private Task TeamSelected()
+        {
+            var selectedTeam = vmTeamList.Model.FirstOrDefault(item => item.Key.Equals(vmTeam.Model.Key));
+
+            if (selectedTeam != null)
+            {
+                Console.WriteLine($"TeamName: {selectedTeam.Name}, ShortTeamName: {selectedTeam.ShortName}, Key: {selectedTeam.Key}");
+
+                vm.Model.TeamName = selectedTeam.Name;
+                vm.Model.TeamShortName = selectedTeam.ShortName;
+                vm.Model.TTeamKey = selectedTeam.Key!.Value;
+            }
+            else
+            {
+                NotificationReference?.ShowError($"Team does not exist");
+            }
+
+            return Task.CompletedTask;
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        private void NewTeamChecked()
+        {
+            _showSelectTeam = false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void SelectTeamChecked()
+        {
+            _showSelectTeam = true;
         }
     }
 }

@@ -1,12 +1,15 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
+using Ignyte.MOTB.BusinessLayer.Teams;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.Components.Web;
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
@@ -60,7 +63,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 
         private bool _showAddTournamentToTeam = false;
         private bool _showEditTournamentToTeam = false;
-        private Guid _keyForEdit = Guid.Empty;
+        private TournamentToTeam? _tournamentToTeamForEdit;
 
         private async Task DeleteTournament(Guid? key)
         {
@@ -192,28 +195,49 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 tournamentToTeamDTO.TTournamentKey = Key.Value;
             }
 
-            vm.Model.TournamentToTeamItems.Add(tournamentToTeamChildPortal.CreateChild(tournamentToTeamDTO));
+            try
+            {
+                bool isNewTeam = tournamentToTeamDTO.TTeamKey.Equals(Guid.Empty);
+                bool isDuplicate = vm.Model.TournamentToTeamItems.Any(item => item.TTeamKey.Equals(tournamentToTeamDTO.TTeamKey));
 
-            _showAddTournamentToTeam = false;
+                if (isNewTeam || !isDuplicate)
+                {
+                    vm.Model.TournamentToTeamItems.Add(tournamentToTeamChildPortal.CreateChild(tournamentToTeamDTO));
+                    NotificationReference?.ShowInfo("Team is added. Please click on Save button at the bottom of the page.");
+                }
+                else
+                {
+                    NotificationReference?.ShowError($"Team {tournamentToTeamDTO.TeamName} already added.");
+                }
 
-            NotificationReference?.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
+                _showAddTournamentToTeam = false;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Team add failed.");
+                NotificationReference?.ShowError("Team add failed.");
+                _errorMessage = $"Delete failed: {ex.Message}";
+                // Optionally log the error
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
+        /// <param name="tournamentToTeam"></param>
         /// <returns></returns>
-        private Task DeleteSelectedTournamentToTeam(Guid? key)
+        private Task DeleteSelectedTournamentToTeam(TournamentToTeam tournamentToTeam)
         {
             try
             {
-                if (key == null) return Task.CompletedTask;
-                vm.Model.TournamentToTeamItems.Remove(vm.Model.TournamentToTeamItems.First(p => p.Key == key));
+                if (tournamentToTeam is null or { Key: null }) return Task.CompletedTask;
+                vm.Model.TournamentToTeamItems.Remove(tournamentToTeam);
+                NotificationReference?.ShowInfo("Team is deleted. Please click on Save button at the bottom of the page.");
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Delete failed.");
+                Logger.LogError(ex, "Team delete failed.");
+                NotificationReference?.ShowError("Team delete failed.");
                 _errorMessage = $"Delete failed: {ex.Message}";
                 // Optionally log the error
             }
@@ -224,10 +248,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
-        private void EditSelectedTournamentToTeam(Guid? key)
+        /// <param name="tournamentToTeam"></param>
+        private void EditSelectedTournamentToTeam(TournamentToTeam tournamentToTeam)
         {
-            _keyForEdit = key!.Value;
+            if (tournamentToTeam is null or { Key: null }) return;
+            _tournamentToTeamForEdit = tournamentToTeam;
             _showEditTournamentToTeam = true;
         }
 
@@ -238,23 +263,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// <returns></returns>
         private async Task EditTournamentToTeamList(TournamentToTeamDTO tournamentToTeamDTO)
         {
-            var tournamentToTeam = vm.Model.TournamentToTeamItems.FirstOrDefault(p => p.Key == _keyForEdit);
-            if (tournamentToTeam != null)
+            try
             {
-                tournamentToTeam.TeamName = tournamentToTeamDTO.TeamName;
-                tournamentToTeam.TeamShortName = tournamentToTeamDTO.TeamShortName;
-                tournamentToTeam.Conference = tournamentToTeamDTO.Conference;
-                tournamentToTeam.ConferenceRecord = tournamentToTeamDTO.ConferenceRecord;
-                tournamentToTeam.OverallRecord = tournamentToTeamDTO.OverallRecord;
-                tournamentToTeam.Seed = tournamentToTeamDTO.Seed;
-                tournamentToTeam.FantasyValue = tournamentToTeamDTO.FantasyValue;
-                tournamentToTeam.LastUpdatedBy = tournamentToTeamDTO.LastUpdatedBy;
+                if (_tournamentToTeamForEdit != null)
+                {
+                    _tournamentToTeamForEdit.TeamName = tournamentToTeamDTO.TeamName;
+                    _tournamentToTeamForEdit.TeamShortName = tournamentToTeamDTO.TeamShortName;
+                    _tournamentToTeamForEdit.Conference = tournamentToTeamDTO.Conference;
+                    _tournamentToTeamForEdit.ConferenceRecord = tournamentToTeamDTO.ConferenceRecord;
+                    _tournamentToTeamForEdit.OverallRecord = tournamentToTeamDTO.OverallRecord;
+                    _tournamentToTeamForEdit.Seed = tournamentToTeamDTO.Seed;
+                    _tournamentToTeamForEdit.FantasyValue = tournamentToTeamDTO.FantasyValue;
+                    _tournamentToTeamForEdit.LastUpdatedBy = tournamentToTeamDTO.LastUpdatedBy;
+                }
+
+                _showEditTournamentToTeam = false;
+                await InvokeAsync(StateHasChanged);
+
+                NotificationReference?.ShowInfo($"Team is updated. Please click on Save button on the bottom of the page.");
             }
-
-            _showEditTournamentToTeam = false;
-            await InvokeAsync(StateHasChanged);
-
-            NotificationReference?.ShowInfo($"Team is updated. Please click on Save button on the bottom of the page.");
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Team update failed.");
+                NotificationReference?.ShowError("Team update failed.");
+                _errorMessage = $"Delete failed: {ex.Message}";
+                // Optionally log the error
+            }
         }
 
         /// <summary>

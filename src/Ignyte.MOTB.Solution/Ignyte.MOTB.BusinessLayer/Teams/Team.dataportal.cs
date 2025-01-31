@@ -1,5 +1,6 @@
 using Csla;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Teams;
 
 namespace Ignyte.MOTB.BusinessLayer.Teams;
@@ -43,7 +44,7 @@ public partial class Team
             {
                 Name = Name,
                 ShortName = ShortName,
-                CreatedBy = CreatedBy
+                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -60,7 +61,7 @@ public partial class Team
                 Key = Key,
                 Name = Name,
                 ShortName = ShortName,
-                LastUpdatedBy = LastUpdatedBy
+                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             dal.UpdateAsync(data);
         }
@@ -97,7 +98,7 @@ public partial class Team
                 Key = Key,
                 Name = Name,
                 ShortName = ShortName,
-                LastUpdatedBy = LastUpdatedBy
+                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

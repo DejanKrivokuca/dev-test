@@ -2,6 +2,7 @@
 using Csla.Data;
 using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Tournaments;
@@ -104,7 +105,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
                     OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
-                    CreatedBy = CreatedBy
+                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
 
                 var result = await dal.InsertAsync(data);
@@ -164,7 +165,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
                     OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
-                    LastUpdatedBy = LastUpdatedBy
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
                 dal.UpdateAsync(data);
 
@@ -215,7 +216,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
-                    LastUpdatedBy = LastUpdatedBy
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
                     //TournamentToTeamList = TournamentToTeamList
                 };
                 await dal.UpdateAsync(item);

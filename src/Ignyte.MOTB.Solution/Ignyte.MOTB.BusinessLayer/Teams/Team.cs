@@ -14,7 +14,7 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             set => SetProperty(KeyProperty, value);
         }
 
-        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
+        public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name, friendlyName:"Team name");
 
         [Required]
         public string Name
@@ -30,7 +30,7 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             set => SetProperty(NameLengthProperty, value);
         }
 
-        public static readonly PropertyInfo<string> ShortNameProperty = RegisterProperty<string>(c => c.ShortName, friendlyName: "Short name");
+        public static readonly PropertyInfo<string> ShortNameProperty = RegisterProperty<string>(c => c.ShortName, friendlyName: "Short team name");
 
         [Required]
         public string ShortName

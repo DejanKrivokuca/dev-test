@@ -2,10 +2,17 @@
 @page "/administrator/edittournamentToTeam/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
 @inject ViewModel<TournamentToTeam> vm
+
+@inject IDataPortal<TeamList> teamListPortal
+@inject IDataPortal<ReadOnlyTeamListTotalCount> readOnlyTeamListTotalCount
+@inject ViewModel<TeamList> vmTeamList
+@inject ViewModel<Team> vmTeam
+@inject IDataPortal<Team> teamPortal
 
 @inherits CustomComponentBase
 
@@ -42,7 +49,7 @@ else
     </StaticText>
 }
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive || vm.Model == null || vmTeamList.Model == null || vmTeam.Model == null)
 {
     <StaticText>
         <p>Loading TournamentToTeam ...</p>
@@ -52,8 +59,78 @@ else
 {
     if (AsComponent)
     {
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
+        @if (_currentOperation.Equals(PageOperation.Add))
+        {
+            <div class="group-dashboard-chatbox-contact-user-btn">
+                @if (vmTeamList.Model == null || vmTeam.Model == null)
+                {
+                    <p>Loading...</p>
+                }
+                else if (vmTeamList.Model != null && vmTeamList.Model.Any())
+                {
+
+                    <div class="col-md-12 mb-4">
+                        <div class="individual-group-select-section">
+                            <div class="individual-group-radio-input-section">
+                                <input type="radio" id="newTem" name="IsNewTeam" value="true" @onchange="NewTeamChecked" checked/>
+                                <label for="newTem">New team</label>
+                                <input type="radio" id="selectTeam" name="IsNewTeam" value="false" @onchange="SelectTeamChecked"/>
+                                <label for="selectTeam" class="select-group-label">Select team</label>
+                            </div>
+                        </div>
+
+                    </div>
+                    @if (_showSelectTeam)
+                    {
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
+                                <label for="selectedTeam">@(vm.GetPropertyInfo(() => vmTeam.Model.Name).FriendlyName)<span class="red-color">*</span></label>
+                                <select id="selectedTeam" @bind="vmTeam.Model.Key" @bind:after="TeamSelected" class="form-select">
+                                    <option selected value="@(Guid.Empty)">-- Select Team --</option>
+                                    @foreach (var team in vmTeamList.Model)
+                                    {
+                                        <option value="@team.Key">@team.Name</option>
+                                    }
+                                </select>
+                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vmTeam.Model.Key))"></CSLAMessages>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>No items available</p>
+                }
+            </div>
+            @if (_showSelectTeam)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="group-name-short-name-field-input-label">
+                        <label for="">@(vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName)</label>
+                        <input @bind-value="@TeamNameValue" disabled />
+                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></CSLAMessages>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="group-name-short-name-field-input-label">
+                        <label for="">@(vm.GetPropertyInfo(() => vm.Model.TeamShortName).FriendlyName)</label>
+                        <input @bind-value="@ShortTeamNameValue" disabled />
+                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></CSLAMessages>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
+                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
+            }
+        }
+        else
+        {
+            <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
+            <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
+        }
+
         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>
         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ConferenceRecord))"></TextInputRow>
         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.OverallRecord))"></TextInputRow>

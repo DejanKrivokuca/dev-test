@@ -6,6 +6,7 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Teams;
 using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Groups;
 
 namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams;
@@ -69,7 +70,7 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
-                CreatedBy = CreatedBy
+                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -101,7 +102,7 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
-                LastUpdatedBy = LastUpdatedBy
+                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             dal.UpdateAsync(data);
         }
@@ -162,7 +163,7 @@ public partial class TournamentToTeam
                     ConferenceRecord = this.ConferenceRecord,
                     Seed = this.Seed,
                     FantasyValue = this.FantasyValue,
-                    CreatedBy = parent.CreatedBy
+                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
 
                 if (this.IsSavable)
@@ -210,7 +211,7 @@ public partial class TournamentToTeam
                 FantasyValue = FantasyValue,
                 TeamName = TeamName,
                 TeamShortName = TeamShortName,
-                LastUpdatedBy = LastUpdatedBy
+                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             await dal.UpdateWithTeamAsync(item);
             Key = item.Key;
