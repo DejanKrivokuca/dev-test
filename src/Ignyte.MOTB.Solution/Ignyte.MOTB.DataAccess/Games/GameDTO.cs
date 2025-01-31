@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Ignyte.MOTB.DataAccess.SharedModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Ignyte.MOTB.DataAccess.Games
 {
-    public class GameDTO
+    public class GameDTO : BaseDTO
     {
         public Guid? Key { get; set; }
 
@@ -27,6 +28,7 @@ namespace Ignyte.MOTB.DataAccess.Games
         public int? Team2Score { set; get; }
 
         public DateTime DateTimeStart { get; set; }
+        public DateTime DateLastUpdated { get; set; }
 
         public int RoundNumber { get; set; }
 

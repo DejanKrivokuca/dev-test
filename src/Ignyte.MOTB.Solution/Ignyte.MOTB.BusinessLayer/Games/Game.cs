@@ -1,4 +1,5 @@
 ﻿using Csla;
+using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.BusinessLayer.Games
 {
@@ -101,6 +102,28 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         {
             get => GetProperty(Team2NameProperty);
             set => SetProperty(Team2NameProperty, value);
+        }
+
+        public static readonly PropertyInfo<DateTime> DateLastUpdatedProperty = RegisterProperty<DateTime>(c => c.DateLastUpdated);
+        public DateTime DateLastUpdated
+        {
+            get => GetProperty(DateLastUpdatedProperty);
+            set => SetProperty(DateLastUpdatedProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy);
+        public string CreatedBy
+        {
+            get => GetProperty(CreatedByProperty);
+            set => SetProperty(CreatedByProperty, value);
+        }
+
+        public static readonly PropertyInfo<string?> LastUpdatedByProperty = RegisterProperty<string?>(c => c.LastUpdatedBy);
+        
+        public string? LastUpdatedBy
+        {
+            get => GetProperty(LastUpdatedByProperty);
+            set => SetProperty(LastUpdatedByProperty, value);
         }
 
     }

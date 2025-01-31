@@ -1,4 +1,15 @@
-﻿<section class="latest-scores-section">
+﻿@using Ignyte.MOTB.BusinessLayer.TournamentGameScores
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+
+@inject IDataPortal<TournamentGameScoreList> tournamentGameScoreListPortal
+@inject IDataPortal<TournamentList> tournamentListPortal
+@inject ILogger<PlayerScores> Logger
+
+<div class="custom-notification-parent">
+    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
+</div>
+
+<section class="latest-scores-section">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
@@ -9,7 +20,8 @@
         </div>
         <div class="latest-scores-inner-section">
             <div class="row">
-                @foreach (var sport in LatestScoresList)
+                @foreach (var sport in PlayerScoresList)
+
                 {
                 <div class="col-lg-4 col-md-6 wow fadeInLeft" data-wow-delay="@sport.Delay">
                     <div class="latest-scores-inner-card-section">
@@ -56,75 +68,3 @@
         </div>
     </div>
 </section>
-
-
-@code {
-    private List<SportScores> LatestScoresList = new List<SportScores>
-    {
-        new SportScores
-        {
-            SportName = "Men's Basketball",
-            Delay = ".4s",
-            FinalText = "Final",
-            Scores = new List<MatchScore>
-            {
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" }
-        }
-        },
-        new SportScores
-        {
-            SportName = "Men's Lacrosse",
-            Delay = ".4s",
-            FinalText = "Final",
-            Scores = new List<MatchScore>
-            {
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Harvard", Score1 = "5", Team2 = "Duke", Score2 = "3" }
-            }
-        },
-        new SportScores
-        {
-            SportName = "NBA Playoffs",
-            Delay = ".4s",
-            FinalText = "Final",
-            Scores = new List<MatchScore>
-            {
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" },
-                new MatchScore { Team1 = "Kentucky", Score1 = "84", Team2 = "Iowa", Score2 = "81" }
-            }
-        }
-    };
-
-    public class SportScores
-    {
-        public required string SportName { get; set; }
-        public required string Delay { get; set; }
-        public required string FinalText { get; set; }
-        public required List<MatchScore> Scores { get; set; }
-    }
-
-    public class MatchScore
-    {
-        public required string Team1 { get; set; }
-        public required string Score1 { get; set; }
-        public required string Team2 { get; set; }
-        public required string Score2 { get; set; }
-    }
-}

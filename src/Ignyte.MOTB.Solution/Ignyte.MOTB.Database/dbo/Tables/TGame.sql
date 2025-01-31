@@ -16,7 +16,8 @@
     [CreatedBy]             VARCHAR (50)     CONSTRAINT [DF_TGame_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy]         VARCHAR (50)     NULL,
     [Source]                VARCHAR (50)     CONSTRAINT [DF_TGame_Source] DEFAULT (app_name()) NOT NULL,
-    CONSTRAINT [PK_TGame] PRIMARY KEY CLUSTERED ([Key] ASC),
+    [DateLastUpdated]       DATETIME         DEFAULT (getdate()) NULL,
+    CONSTRAINT [PK_TGame] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TGame_TBracket] FOREIGN KEY ([TBracketKey]) REFERENCES [dbo].[TBracket] ([Key]),
     CONSTRAINT [FK_TGame_TGame] FOREIGN KEY ([Team1PreviousTGameKey]) REFERENCES [dbo].[TGame] ([Key]),
     CONSTRAINT [FK_TGame_TGame1] FOREIGN KEY ([Team2PreviousTGameKey]) REFERENCES [dbo].[TGame] ([Key]),
@@ -25,4 +26,29 @@
     CONSTRAINT [FK_TGame_TTeam2] FOREIGN KEY ([WinnerTTeamKey]) REFERENCES [dbo].[TTeam] ([Key]),
     CONSTRAINT [UQ_TGame_RoundNumberGameNumber] UNIQUE NONCLUSTERED ([TBracketKey] ASC, [RoundNumber] ASC, [GameNumber] ASC)
 );
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGame_WinnerTTeamKey]
+    ON [dbo].[TGame]([WinnerTTeamKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGame_Team2TTeamKey]
+    ON [dbo].[TGame]([Team2TTeamKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGame_Team2PreviousTGameKey]
+    ON [dbo].[TGame]([Team2PreviousTGameKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGame_Team1TTeamKey]
+    ON [dbo].[TGame]([Team1TTeamKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TGame_Team1PreviousTGameKey]
+    ON [dbo].[TGame]([Team1PreviousTGameKey] ASC);
 

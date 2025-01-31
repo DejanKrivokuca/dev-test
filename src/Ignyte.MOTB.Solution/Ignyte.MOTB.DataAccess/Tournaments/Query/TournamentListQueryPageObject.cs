@@ -12,6 +12,6 @@ namespace Ignyte.MOTB.DataAccess.Tournaments.Query
         public string NameSearchTerm { get; set; } = "";
         public string SportSearchTerm { get; set; } = "";
         public int BracketSizeSearchTerm { get; set; }
-        public bool? IsActive { get; set; }  = null;
+        public bool? IsActive { get; set; } = null;
     }
 }

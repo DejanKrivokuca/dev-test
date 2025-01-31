@@ -4,6 +4,7 @@
 // Date		:	11/15/2024 1:58:19 PM
 //
 
+using Ignyte.MOTB.DataAccess.TournamentGameScores;
 using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
 namespace Ignyte.MOTB.DataLayer
 {
@@ -432,6 +433,51 @@ namespace Ignyte.MOTB.DataLayer
                 obj.Username = username;
                 obj.TotalPoints = totalPoints;
                 obj.TournamentKey = tournamentId;
+
+                result.Add(obj);
+            }
+
+            dr.Close();
+            dh.Dispose();
+            return result;
+        }
+
+        public static List<TournamentGameScoreDTO> TournamentGameScoreStatistic(Guid tournamentKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+            bool wasExecutionSuccessful = false;
+
+            // Pass the specified field and its value to the stored procedure.
+            dh.AddParameter("@tournamentKey", tournamentKey);
+
+            // The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var executionResult = dh.ExecuteReader("usp_TTournament_GameScores");
+            var dr = executionResult.Result!;
+            wasExecutionSuccessful = executionResult.WasSuccessful;
+            List<TournamentGameScoreDTO> result = new List<TournamentGameScoreDTO>();
+            while (dr.Read())
+            {
+                TournamentGameScoreDTO obj = new TournamentGameScoreDTO();
+                var key = dr.GetGuid(dr.GetOrdinal("Key"));
+                var team1Name = dr.GetString(dr.GetOrdinal("Team1Name"));
+                var team2Name = dr.GetString(dr.GetOrdinal("Team2Name"));
+                var team1Score = dr.GetInt32(dr.GetOrdinal("Team1Score"));
+                var team2Score = dr.GetInt32(dr.GetOrdinal("Team2Score"));
+                var tournamentId = dr.GetGuid(dr.GetOrdinal("tournamentKey"));
+                var tournamentName = dr.GetString(dr.GetOrdinal("TournamentName"));
+                var dateLastUpdated = dr.GetDateTime(dr.GetOrdinal("DateLastUpdated"));
+
+                obj.Key = key;
+                obj.Team1Name = team1Name;
+                obj.Team2Name = team2Name;
+                obj.Team1Score = team1Score;
+                obj.Team2Score = team2Score;
+                obj.TournamentKey = tournamentId;
+                obj.TournamentName = tournamentName;
+                obj.DateLastUpdated = dateLastUpdated;
 
                 result.Add(obj);
             }

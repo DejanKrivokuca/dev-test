@@ -2,12 +2,13 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGame_DeleteByUQ_TGame_RoundNumberGameNumber
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:24 PM
+AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
+DATE	:	30/01/2025 14:57:41
 
 INPUTS	: 
 		@GameNumber int 
 		@RoundNumber int 
+		@TBracketKey uniqueidentifier 
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -18,6 +19,7 @@ DESCRIPTION : This stored procedure will select row(s) from the table 'TGame'
 CREATE PROCEDURE [dbo].[gsp_TGame_DeleteByUQ_TGame_RoundNumberGameNumber]
 @GameNumber int ,
 @RoundNumber int ,
+@TBracketKey uniqueidentifier ,
 @dlgErrorCode int OUTPUT
 AS
 
@@ -29,6 +31,7 @@ FROM	[dbo].[TGame]
 WHERE
 	[GameNumber] = @GameNumber
  AND [RoundNumber] = @RoundNumber
+ AND [TBracketKey] = @TBracketKey
 
 -- Get the Error Code for the statment just executed
 SET @dlgErrorCode = @@ERROR

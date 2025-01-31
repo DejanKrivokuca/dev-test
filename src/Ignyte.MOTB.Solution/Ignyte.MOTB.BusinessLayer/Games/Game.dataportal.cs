@@ -1,4 +1,5 @@
 ﻿using Csla;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.DataAccess.Groups;
 using System.Security.Cryptography.X509Certificates;
@@ -32,7 +33,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         [Update]
         private async Task UpdateAsync([Inject] IGameDal gameDal)
         {
-            GameDTO gameDTO = new GameDTO()
+             GameDTO gameDTO = new GameDTO()
             {
                 Key = this.Key,
                 TBracketKey = this.TBracketKey,
@@ -45,7 +46,9 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                 Team2Score = this.Team2Score,
                 DateTimeStart = this.DateTimeStart,
                 RoundNumber = this.RoundNumber,
-                GameNumber = this.GameNumber
+                GameNumber = this.GameNumber,
+                DateLastUpdated = DateTime.Now,
+                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
 
             await gameDal.UpdateAsync(gameDTO);
@@ -67,7 +70,8 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                 Team2Score = this.Team2Score,
                 DateTimeStart = this.DateTimeStart,
                 RoundNumber = this.RoundNumber,
-                GameNumber = this.GameNumber
+                GameNumber = this.GameNumber,
+                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
 
             await gameDal.InsertAsync(gameDTO);
@@ -103,6 +107,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
             GameNumber = gameDTO.GameNumber;
             Team1Name = gameDTO.Team1Name;
             Team2Name = gameDTO.Team2Name;
+            DateLastUpdated = gameDTO.DateLastUpdated;
         }
 
         [UpdateChild]
@@ -123,7 +128,9 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                     Team2Score = this.Team2Score,
                     DateTimeStart = this.DateTimeStart,
                     RoundNumber = this.RoundNumber,
-                    GameNumber = this.GameNumber
+                    GameNumber = this.GameNumber,
+                    DateLastUpdated = DateTime.Now,
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
                 await gameDal.UpdateAsync(item);
                 Key = item.Key;

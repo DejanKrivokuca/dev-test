@@ -25,6 +25,7 @@ using Ignyte.MOTB.DataAccess.GroupUserInvites;
 using Ignyte.MOTB.DataAccess.Leaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
+using Ignyte.MOTB.DataAccess.TournamentGameScores;
 using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
@@ -66,6 +67,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IGroupUserInviteDal, GroupUserInviteDLGDal>();
             services.AddTransient<IGroupLeaderboardDal, GroupLeaderboardDLGDal>();
             services.AddTransient<IGroupLeaderboardUserDal, GroupLeaderboardUserDLGDal>();
+            services.AddTransient<ITournamentGameScoreDal, TournamentGameScoreDLGDal>();
             services.AddTransient<ITournamentLeaderboardUserDal, TournamentLeaderboardUserDLGDal>();
         }
     }

@@ -1,12 +1,9 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGame_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:24 PM
+AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
+DATE	:	30/01/2025 14:57:41
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -26,6 +23,7 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
+		@DateLastUpdated datetime = null  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -52,6 +50,7 @@ CREATE PROCEDURE [dbo].[gsp_TGame_Insert]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
+@DateLastUpdated datetime = null , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -68,7 +67,8 @@ IF (@Key IS NULL OR
 @TStamp IS NULL OR
 @DateCreated IS NULL OR
 @CreatedBy IS NULL OR
-@Source IS NULL)
+@Source IS NULL OR
+@DateLastUpdated IS NULL)
 	SET @ShouldReturnValues = 1
 
 
@@ -80,20 +80,21 @@ SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
 SET @Source = ISNULL(@Source, (app_name()));
+SET @DateLastUpdated = ISNULL(@DateLastUpdated, (getdate()));
 
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateLastUpdated] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateLastUpdated] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated )
 ELSE
-	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TGame]( [Key],[TBracketKey],[Team1TTeamKey],[Team1PreviousTGameKey],[Team2TTeamKey],[Team2PreviousTGameKey],[WinnerTTeamKey],[Team1Score],[Team2Score],[DateTimeStart],[RoundNumber],[GameNumber],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateLastUpdated] )
+	VALUES ( @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated )
 
 
 -- Get the Error Code for the statment just executed
