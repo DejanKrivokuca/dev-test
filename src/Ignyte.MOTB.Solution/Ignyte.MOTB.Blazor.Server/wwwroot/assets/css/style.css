@@ -5175,6 +5175,17 @@ h6.group-subtitle {
     overflow-x: hidden;
 }
 
+.body-page-color {
+    background-color: #F1F2F9 !important;
+}
+
+@media (min-width: 768px) {
+    .mt-n-70px-md-up {
+        margin-top: -70px !important;
+    }
+}
+
+
 @media (min-width: 768px) and (max-width: 991.98px) {
     .col-md-6-768-992 {
         flex: 0 0 auto;
@@ -5202,6 +5213,13 @@ h6.group-subtitle {
     .btn-primary:focus {
         background: #0074b3;
         border-color: #0074b3;
+    }
+
+    .btn-primary:disabled {
+        background: #008cd6;
+        border-color: #008cd6;
+        opacity: 0.4;
+        pointer-events: none;
     }
 
 

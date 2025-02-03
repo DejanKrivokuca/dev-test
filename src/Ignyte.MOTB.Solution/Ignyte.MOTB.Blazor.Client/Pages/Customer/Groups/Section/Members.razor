@@ -131,9 +131,9 @@ else
                             </span>
                         </button>
                     </div>
-                    <div class="modal-body">
+                    <div class="modal-body body-page-color">
                         <div class="group-create-entry-list">
-                            <div class="group-dashboard-chatbox-contact-user-btn" style="background-color: lightgray">
+                            <div class="group-dashboard-chatbox-contact-user-btn">
                                 @if (_isModalLoading)
                                 {
                                     <p>Loading...</p>
@@ -156,10 +156,10 @@ else
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer body-page-color">
                         @if (!_isModalLoading)
                         {
-                            <button type="button" class="btn btn-primary btn-sm" @onclick="() => SendInvite()" data-bs-dismiss="modal" title="Invite member" disabled="@(!_isButtonEnabled)">
+                            <button type="button" class="btn btn-primary btn-lg" @onclick="() => SendInvite()" data-bs-dismiss="modal" title="Invite member" disabled="@(!_isButtonEnabled)">
                                 Invite
                             </button>
                         }
