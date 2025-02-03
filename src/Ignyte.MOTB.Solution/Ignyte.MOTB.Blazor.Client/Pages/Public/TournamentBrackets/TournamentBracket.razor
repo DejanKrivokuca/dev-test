@@ -1,0 +1,45 @@
+﻿@page "/tournamentbracket/view/{Key:guid}"
+@inherits TournamentBracketPageBase
+
+@* @rendermode InteractiveWebAssembly *@
+@rendermode InteractiveAuto
+@inject IDataPortal<GroupJoinOfficial> groupJoinOfficialPortal
+@inject ViewModel<GroupJoinOfficial> vm
+
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.TournamentBracket.Blazor.Prefabs
+
+<MainContainer>
+    @if (vm.Model != null)
+    {
+        <div class="row align-items-center mb-5">
+            <div class="col-md-8">
+                <h4>@vm.Model.TournamentName</h4>
+            </div>
+            <div class="col-md-4">
+                <div class="view-bracket-button-section">
+                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
+                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards"))">View Leaderboard</button>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <h2>Loading groupJoinOfficial...</h2>
+    }
+
+    @if (gamesListVM.Model != null && notFirstRender)
+        {
+        <TournamentBracketView 
+            @rendermode="InteractiveAuto"
+            Tournament="@tournamentCell"
+            ComponentMode=Ignyte.TournamentBracket.Blazor.BracketComponentMode.WinnerSelection
+            OnTeamBoxClicked=@OnTeamBoxClicked
+        />
+    }
+    else
+    {
+        <h2>Loading bracket...</h2>
+    }
+</MainContainer>

@@ -726,6 +726,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = predict + " AND " + predictGroupIsOfficial;
             }
 
+            var predictTournamentKey = $"[TTournamentKey] = '{GroupToTournamentListQueryPageObject.TournamentKey}'";
+
+            if (predict == String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
+            {
+                predict = predictTournamentName;
+            }
+            else if (predict != String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
+            {
+                predict = predict + " AND " + predictTournamentName;
+            }
+
             return predict;
         }
 

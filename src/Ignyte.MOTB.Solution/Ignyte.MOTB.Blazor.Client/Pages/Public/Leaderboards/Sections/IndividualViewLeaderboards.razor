@@ -108,7 +108,7 @@ else
                 @if (areAllTournamentsSame)
                 {
                     <div class="col-md-3 view-bracket-button-section">
-                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{vm.Model[0].TournamentKey}"))">View bracket</button>
+                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{vm.Model[0].TournamentKey}"))">View bracket</button>
                     </div>
                 }
                 else
