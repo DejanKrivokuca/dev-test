@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Newtonsoft.Json;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -25,6 +26,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
         public bool UserOnly { get; set; }
+
+        public GroupToTournament? CurrentGroupToTournament { get; set; }
 
         private string _typeFilter = string.Empty;
         private string _nameOrUsernameFilter = string.Empty;
@@ -110,6 +113,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                 tournamentKey = groupToTournament.TTournamentKey;
                 gameTypeKey = groupToTournament.TGameTypeKey;
+
+                if (groupToTournament != null)
+                {
+                    CurrentGroupToTournament = groupToTournament;
+                }
 
                 var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
                 gameTypeName = gameTypeItem.Name;
