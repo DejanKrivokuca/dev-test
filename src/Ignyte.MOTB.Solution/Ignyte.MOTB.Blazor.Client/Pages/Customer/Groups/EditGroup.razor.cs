@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams;
 using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
@@ -359,5 +360,40 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             // Navigate
             NavigationManagerInstance.NavigateTo($"/customer/grouptournamentedit/{groupTournamentKey}");
         }
+
+        public async void NewEntryButtonClicked(Guid? tournamentKey, string gameType)
+        {
+            // Validate
+            listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
+            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
+            if (groupTournaments.Count() != 1)
+            {
+                throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+            }
+            var groupTournamentKey = groupTournaments.First().Key;
+
+            // Navigate
+            switch (gameType)
+            {
+                case GameTypes.Traditional:
+                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry?groupToTournamentId={groupTournamentKey}");
+                    break;
+                case GameTypes.Fantasy:
+                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry?groupToTournamentId={groupTournamentKey}");
+                    break;
+                case GameTypes.RandomPick:
+                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry?groupToTournamentId={groupTournamentKey}");
+                    break;
+                default:
+                    throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} not allowed game type {gameType}");
+            }
+        }
+
+        private struct GameTypes 
+        {
+            public const string Traditional = "Traditional";
+            public const string Fantasy = "Fantasy";
+            public const string RandomPick = "Random pick";
+        };
     }
 }

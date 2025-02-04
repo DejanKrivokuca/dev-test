@@ -142,9 +142,11 @@ else
                                                 <td>@tournament.TotalEntryCount</td>
                                                 <td>@tournament.DistinctUserCount</td>
                                                 <td>
-                                                    <a href="/customer/entries" class="btn btn-primary">
-                                                        New Entry
-                                                    </a>
+                                                    <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
+                                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                            New Entry
+                                                        </a>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         }
@@ -242,7 +244,7 @@ else
                             <div class="faq-content">
                                 <div class="team-details-section">
                                     <div class="team-details-inner-list-section">
-                                        <div class="team-details-inner-list-total-section">
+                                        <div class="team-details-inner-list-total-section" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
                                             <div class="team-details-inner-list-title">
                                                 <h5>Tournament:</h5>
                                             </div>
@@ -294,7 +296,7 @@ else
                                         </div>
                                         <div class="team-details-inner-list-total-section">
                                             <div class="points-gametype-section">
-                                                <a href="/customer/entries" class="btn btn-primary">
+                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
                                                     New Entry
                                                 </a>
                                             </div>
