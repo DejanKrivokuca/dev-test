@@ -15,7 +15,7 @@
 @inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupList> vm
 @inject AuthenticationStateProvider AuthenticationStateProvider
-
+@inject ILogger<Dashboard> Logger
 
 <PageTitle>Dashboard</PageTitle>
 
@@ -50,7 +50,7 @@ else
                 <div class="col-md-7">
                     <div class="individual-group-section-title">
                         <h4>Dashboard</h4>
-                        <font color="red" size="3">(UserID: @GetClaim("UserID"))</font>
+                        <font color="red" size="3">(UserID: @GetClaim(ClaimTypes.NameIdentifier))</font>
                         <font color="red" size="3">(User roles: @("{" + string.Join(", ", GetRoles().Select(r => $"\"{r}\"")) + "}"))</font>
                     </div>
                 </div>

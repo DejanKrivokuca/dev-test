@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using System.Security.Claims;
 
 namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
@@ -26,7 +27,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         {
             var user = (await AuthenticationStateTask!).User;
             var userid = Guid.Empty;
-            Guid.TryParse(user.FindFirst(u => u.Type.Contains("UserID"))?.Value, out userid);
+            Guid.TryParse(user.FindFirst(u => u.Type.Contains(ClaimTypes.NameIdentifier))?.Value, out userid);
             return userid;
         }
     }

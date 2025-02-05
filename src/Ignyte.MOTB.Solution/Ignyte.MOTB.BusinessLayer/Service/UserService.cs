@@ -13,7 +13,7 @@ namespace Ignyte.MOTB.BusinessLayer.Service
         public static Guid CurrentUserId(ApplicationContext applicationContext)
         {
             Guid userId = Guid.Empty;
-            Guid.TryParse(applicationContext.Principal.Claims?.FirstOrDefault(x => x.Type == "UserID")?.Value ?? string.Empty, out userId);
+            Guid.TryParse(applicationContext.Principal.Claims?.FirstOrDefault(x => x.Type == ClaimTypes.NameIdentifier)?.Value ?? string.Empty, out userId);
             return userId;
         }
 

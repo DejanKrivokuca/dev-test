@@ -88,6 +88,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             _renderMode = localRenderMode.ToString();
 
             var currentUserId = await GetUserId();
+            Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
             await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
 
             if (successSave)

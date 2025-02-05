@@ -103,6 +103,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         /// <param name="fromDate"></param>
         private async Task FromDateTimeEnteredChanged(DateOnly? fromDate)
         {
+            Logger.LogInformation($"FromDateTimeEnteredChanged fromDate: {fromDate}");
             await InvokeAsync(async () =>
             {
                 if (_toDateTimeEntered < _fromDateTimeEntered)
@@ -120,6 +121,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         /// <param name="upToDate"></param>
         private async Task ToDateTimeEnteredChanged(DateOnly? upToDate)
         {
+            Logger.LogInformation($"ToDateTimeEnteredChanged upToDate: {upToDate}");
             await InvokeAsync(async () =>
             {
                 if (_toDateTimeEntered < _fromDateTimeEntered)

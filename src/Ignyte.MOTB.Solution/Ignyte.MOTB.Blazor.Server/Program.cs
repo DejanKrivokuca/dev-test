@@ -19,6 +19,10 @@ using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.TournamentBracket.Blazor;
+using Serilog.Sinks.MSSqlServer;
+using Serilog;
+using System.Collections.ObjectModel;
+using System.Data;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -130,12 +134,32 @@ builder.Services.Configure<PasswordHasherOptions>(options =>
 });
 
 // Logging
-builder.Logging.ClearProviders();
-builder.Logging.AddConsole();
-builder.Logging.AddEventLog(options =>
+// Configure Serilog to log to the database
+var logConnectionString = builder.Configuration.GetConnectionString("LogConnection");
+
+var columnOptions = new ColumnOptions
 {
-    options.SourceName = "MOTB"; // Customize source name
-});
+    AdditionalColumns = new Collection<SqlColumn>
+    {
+        new SqlColumn { ColumnName = UserConstantsClass.UserId, DataType = SqlDbType.NVarChar, DataLength = 50 }
+    }
+};
+
+Log.Logger = new LoggerConfiguration()
+    .Enrich.FromLogContext()
+    .Enrich.With(new UserIdEnricher(new HttpContextAccessor())) // Add UserId enricher
+    .WriteTo.Console()
+    .WriteTo.MSSqlServer(
+        logConnectionString,
+        sinkOptions: new MSSqlServerSinkOptions { TableName = "Logs", AutoCreateSqlTable = true },
+        columnOptions: columnOptions
+    )
+    .CreateLogger();
+
+
+builder.Logging.ClearProviders();
+builder.Logging.AddSerilog();
+builder.Logging.AddConsole();
 builder.Logging.SetMinimumLevel(LogLevel.Debug);
 Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "true";
 

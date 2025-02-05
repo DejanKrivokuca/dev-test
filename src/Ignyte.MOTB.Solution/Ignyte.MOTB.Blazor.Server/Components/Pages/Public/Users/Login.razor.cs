@@ -45,7 +45,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                         new Claim(ClaimTypes.GivenName, userValidation.FirstName, ClaimValueTypes.String),
                         new Claim(ClaimTypes.Surname, userValidation.LastName, ClaimValueTypes.String),
                         new Claim("ActiveRole", userValidation.ActiveRole, ClaimValueTypes.String),
-                        new Claim("UserID", userValidation.Id.ToString(), ClaimValueTypes.String)
+                        new Claim(ClaimTypes.NameIdentifier, userValidation.Id.ToString(), ClaimValueTypes.String),
                     };
 
                 foreach (var item in userValidation.Roles)
