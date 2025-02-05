@@ -65,13 +65,31 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     Name = Name,
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
-                    CreatedBy = CreatedBy,
+                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
                     GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext),
                     IsOfficial = IsOfficial ?? false
                 };
 
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;
+            }
+        }
+
+        [Update]
+        private void Update([Inject] IGroupToTournamentDal dal)
+        {
+            using (BypassPropertyChecks)
+            {
+                var data = new GroupToTournamentDTO()
+                {
+                    Key = Key,
+                    MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    IncludesPrizePool = IncludesPrizePool,
+                    EntryPrice = EntryPrice,
+                    EntryPaymentMethod = EntryPaymentMethod,
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                };
+                dal.UpdateAsync(data);
             }
         }
     }

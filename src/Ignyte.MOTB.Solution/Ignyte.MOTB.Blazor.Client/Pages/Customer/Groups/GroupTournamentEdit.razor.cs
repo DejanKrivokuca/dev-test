@@ -19,9 +19,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private const int TimerValue = 300;
         private Timer? _timerNameOrUsername;
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private string groupToTournamentTitle = String.Empty;
+   
+    // Paging
+    readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
         private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
@@ -84,7 +85,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         protected override Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender) {
+            if (firstRender)
+            {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
@@ -117,13 +119,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (groupToTournament != null)
                 {
                     CurrentGroupToTournament = groupToTournament;
+                    groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
                 }
 
                 var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
                 gameTypeName = gameTypeItem.Name;
 
-                groupToTournamentViewModel.Saved +=
-                    () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
                 groupToTournamentViewModel.ModelPropertyChanged +=
                     async (s, e) => await InvokeAsync(() => StateHasChanged());
 
@@ -157,10 +158,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                        // var criteria = entryListQueryPageObject != null ? new EntryListQueryPageObjectCriteria(entryListQueryPageObject) : new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                        // await vm.RefreshAsync(() => entryListPortal.FetchAsync(criteria));
-                        // _totalCount = (await entryListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
                         StateHasChanged();
 
                         if (vmEntryList.Model != null)
@@ -172,7 +169,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         else
                         {
                             return GridItemsProviderResult.From(
-                                items: (List<Entry>) [],
+                                items: (List<Entry>)[],
                                 totalItemCount: 0);
                         }
                     }
@@ -182,7 +179,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         _errorMessage = $"Data fetch failed: {ex.Message}";
                         // Optionally log the error
                         return GridItemsProviderResult.From<Entry>(
-                            items: (List<Entry>) [],
+                            items: (List<Entry>)[],
                             totalItemCount: 0);
                     }
                 };
@@ -218,6 +215,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             }
             return Task.CompletedTask;
+        }
+
+        public async Task clickSave()
+        {
+            try
+            {
+                await groupToTournamentViewModel.SaveAsync();
+
+                if (groupToTournamentViewModel.Exception == null)
+                {
+                    NotificationReference?.ShowSuccess($"{groupToTournamentTitle} successfully saved");
+                }
+                else
+                {
+                    NotificationReference?.ShowError($"GroupToTournament edit failed: {groupToTournamentViewModel.ViewModelErrorText}");
+                }
+            }
+            catch
+            {
+                NotificationReference?.ShowError($"GroupToTournament save failed: {groupToTournamentViewModel.ViewModelErrorText}");
+            }
         }
 
         /// <summary>
@@ -258,7 +276,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// 
         /// </summary>
         /// <returns></returns>
-        private async Task  AllEntriesChecked()
+        private async Task AllEntriesChecked()
         {
             UserOnly = false;
             await InvokeAsync(async () =>

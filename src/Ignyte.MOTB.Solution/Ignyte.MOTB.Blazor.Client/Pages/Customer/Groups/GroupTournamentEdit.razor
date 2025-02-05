@@ -62,7 +62,7 @@ else
                     <div class="col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section flex-column align-items-start flex-md-row align-items-md-center">
                             <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
-                                <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
+                                <h4>@groupToTournamentTitle<span class="group-dashboard-home-desktop-sub-text"> est. 2024</span></h4>
                             </div>
                             <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
                                 <a href="#"><i class="fa-solid fa-rocket"></i></a>
@@ -1298,35 +1298,49 @@ else
                                             <div class="row">
                                                 <div class="col-lg-6 col-md-12">
                                                     <div class="group-name-short-name-field-input-label">
-                                                        <label for="">Max Entries per Player:</label>
-                                                        <input type="text" placeholder="3">
+                                                    <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                                                    <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
+                                                           @bind-value:event="oninput"
+                                                           type="number"
+                                                           step="1"
+                                                           label="Max Entries Per Player" />
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-md-12">
                                                     <div class="group-name-short-name-field-input-label">
-                                                        <label for="">Enter Your Payment Description:</label>
-                                                        <input type="text" placeholder="Venmo me 123youknowme">
+                                                    <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                                    <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
+                                                           @bind-value:event="oninput"
+                                                           type="text"
+                                                           label="Enter Your Payment Description" />
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-md-12">
-                                                    <div class="prize-pool-checkbox">
-                                                        <input type="checkbox" id="Modern-look">
-                                                        <label for="Modern-look">Include Prize Pool Management?:</label>
-                                                    </div>
-                                                    <div class="prize-pool-checkbox-bottom-text">
-                                                        <p>Note:  Master of the Bracket will not collect any money for private groups. Prize Pool Management will help you manage entries for your tournament.</p>
-                                                    </div>
+                                                <div class="form-check">
+                                                    <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                                    <label class="form-check-label" for="includesPrizePool">
+                                                        Include Prize Pool Management?:
+                                                    </label>
+                                                </div>
+                                                <label>
+                                                    Note: Master of the Bracket will not collect any money for the private groups.
+                                                    Price Pool Management will help you manage entries for your tournament.
+                                                </label>
                                                 </div>
                                                 <div class="col-lg-6 col-md-12">
                                                     <div class="group-name-short-name-field-input-label">
-                                                        <label for="">Price per Entry:</label>
-                                                        <input type="text" placeholder="$5">
+                                                        <label for="">Price per Entry<span class="red-color">*</span></label>
+                                                        <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
+                                                                @bind-value:event="oninput"
+                                                                type="number"
+                                                                step="0.01"
+                                                                label="Entry Price" />
                                                     </div>
                                                 </div>
                                                 <div class="col-md-12">
                                                     <div class="group-create-cancel-create-btn">
                                                         <a class="cancel-btn" href="#">Cancel</a>
-                                                        <a class="create-btn" href="#">Create</a>
+                                                    <button class="create-btn" @onclick="clickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1401,7 +1415,7 @@ else
 
 }
 
-<style>
+@* <style>
     .demo-notification {
         position: absolute;
     }
@@ -1432,4 +1446,4 @@ else
         text-align: center;
         align-items: center;
     }
-</style>
+</style> *@

@@ -61,7 +61,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     IncludesPrizePool = IncludesPrizePool,
                     EntryPrice = EntryPrice,
                     EntryPaymentMethod = EntryPaymentMethod,
-                    GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext)
+                    GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext),
+                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
                 var result = await dal.InsertGroupToTournamentAsync(data);
                 Key = result.Key;

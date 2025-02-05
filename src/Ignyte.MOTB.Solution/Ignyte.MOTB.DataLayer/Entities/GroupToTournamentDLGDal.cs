@@ -184,6 +184,45 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupToTournament"></param>
+        /// <returns></returns>
+        public async Task<GroupToTournamentDTO> UpdateAsync(GroupToTournamentDTO groupToTournament)
+        {
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                if (await TGroupToTournament.ExistsAsync(new TGroupToTournamentPrimaryKey(groupToTournament.Key)))
+                {
+                    var dbGroupToTournament = await TGroupToTournament.SelectOneAsync(new TGroupToTournamentPrimaryKey(groupToTournament.Key));
+                    if (dbGroupToTournament != null)
+                    {
+                        dbGroupToTournament.MaxEntriesPerPlayer = groupToTournament.MaxEntriesPerPlayer;
+                        dbGroupToTournament.IncludesPrizePool = groupToTournament.IncludesPrizePool;
+                        dbGroupToTournament.EntryPaymentMethod = groupToTournament.EntryPaymentMethod;
+                        dbGroupToTournament.EntryPrice = groupToTournament.EntryPrice;
+                        dbGroupToTournament.LastUpdatedBy = groupToTournament.LastUpdatedBy;
+
+                        await dbGroupToTournament.UpdateAsync();
+                    }
+                }
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update Group To Tournament failed with {ex}");
+                throw;
+            }
+
+            return await Task.FromResult(groupToTournament);
+        }
+
+        /// <summary>
         /// Async insert
         /// </summary>
         /// <param name="groupToTournament"></param>

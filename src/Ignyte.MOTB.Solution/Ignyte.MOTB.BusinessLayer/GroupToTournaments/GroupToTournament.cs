@@ -80,7 +80,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         }
 
         public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName, friendlyName: "Short Name");
-        [Required]
         public string? ShortName
         {
             get => GetProperty(ShortNameProperty);
