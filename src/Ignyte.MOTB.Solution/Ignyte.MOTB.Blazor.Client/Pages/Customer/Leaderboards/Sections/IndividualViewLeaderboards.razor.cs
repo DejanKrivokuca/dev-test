@@ -254,19 +254,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                         await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                        StateHasChanged();
-
-                        string firstTournamentName = vm.Model[0].TournamentName;
-                        areAllTournamentsSame = true;
-
-                        foreach (var item in vm.Model.ToList())
-                        {
-                            if (item.TournamentName != firstTournamentName)
-                            {
-                                areAllTournamentsSame = false;
-                                break; 
-                            }
-                        }
+                        areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
 
                         StateHasChanged();
 

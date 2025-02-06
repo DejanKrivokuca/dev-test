@@ -1,12 +1,10 @@
 ﻿using Ignyte.MOTB.DataAccess;
-using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.DataAccess.Leaderboards;
 using Ignyte.MOTB.DataAccess.Leaderboards.Model;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -167,7 +165,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbOfficialTournamentToGameType = TOfficialTournamentToGameType.SelectOne(
                     new TOfficialTournamentToGameTypePrimaryKey(dbLeaderboard.TOfficialTournamentToGameTypeKey));
-                    
+
                 TTournament? dbTournament = null;
 
                 if (dbOfficialTournamentToGameType != null)
@@ -269,7 +267,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     goToPage = 1;
                 }
-                
+
                 var dbLeaderboardDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new LeaderboardListWithTotalCountModel()
@@ -279,7 +277,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {leaderboardListQueryPageObject.Take}, pageCountParameter: {leaderboardListQueryPageObject.Skip}");
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -402,7 +400,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             return result;
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -453,7 +451,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             SortDirection.Auto => string.Empty,
             _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
         };
-        
+
         /// <summary>
         /// Async get count of elements filtered by predict if exist otherwise get count of all elements
         /// </summary>
@@ -623,7 +621,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             Year = tournament != null ? tournament.Year.ToString() : string.Empty,
                             Username = user != null ? user.Username : string.Empty,
                             Points = element.Points,
-                            Position = element.Position, 
+                            Position = element.Position,
                             PossiblePoints = element.PossiblePoints ?? 0,
                             GameType = gameType != null ? gameType.Name : string.Empty,
                             Sport = sport != null ? sport.Name : string.Empty,
@@ -729,6 +727,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbWhere =
                     $"[TOfficialTournamentToGameTypeKey] IN (select ottgt.[Key] from TOfficialTournamentToGameType ottgt where ottgt.TTournamentKey in (select t.[Key] from TTournament t where t.[Year] in ('{leaderboardListQueryPageObject.TournamentYearSearchTerm}')))";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (leaderboardListQueryPageObject.GroupToTournamentKey != null)
+            {
+                var dbWhere =
+                    $"({TLeaderboardRecordFields.TTraditionalEntryKey} IN (" +
+                    $"select [{TTraditionalEntryFields.Key}] from [{TTraditionalEntry.TableName}] where {TTraditionalEntryFields.TGroupToTournamentKey} = '{leaderboardListQueryPageObject.GroupToTournamentKey}') " +
+                    $"OR " +
+                    $"{TLeaderboardRecordFields.TFantasyEntryKey} IN (" +
+                    $"select [{TFantasyEntryFields.Key}] from [{TFantasyEntry.TableName}] where {TFantasyEntryFields.TGroupToTournamentKey} = '{leaderboardListQueryPageObject.GroupToTournamentKey}'))";
                 predict = AppendCondition(predict, dbWhere);
             }
 

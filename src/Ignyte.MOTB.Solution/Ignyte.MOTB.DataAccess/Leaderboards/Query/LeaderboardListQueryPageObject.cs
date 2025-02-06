@@ -17,5 +17,7 @@ namespace Ignyte.MOTB.DataAccess.Leaderboards.Query
         public Guid? SportSearchTerm { get; set; } = Guid.Empty;
 
         public int? TournamentYearSearchTerm { get; set; }
+
+        public Guid? GroupToTournamentKey{ get; set; } = null;
     }
 }
