@@ -33,18 +33,18 @@
 else
 {
     <section class="individual-group-table-section group-create-section">
-        <div class="container">
+
+        <div class="container social-tab-body">
 
             <div class="row align-items-center">
                 <div class="col-md-12">
-                    <div class="group-dashboard-home-table-title">
+                    <div class="group-dashboard-home-table-title mb-4 mt-2">
                         <h5>Messages</h5>
                     </div>
                 </div>
             </div>
-
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                <div id="groupMessagesDiv" class="individual-group-table-total-section motb-message-grid-container" style="height:500px;overflow-y:scroll">
+                <div id="groupMessagesDiv" class="individual-group-table-total-section motb-message-grid-container" style="height:500px;overflow-y:auto;">
                     <div id="innerMessageDiv">
                         <QuickGrid ItemsProvider="@_messageListProvider"
                                    class="table individual-group-table motb-message-grid"
@@ -67,31 +67,20 @@ else
                     </div>
                 </div>
             </div>
-           
 
-            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                <div class="col-md">
-                    <div class="form-select-compact my-3">
-                        New message
-                    </div>
-                </div>
-                <div class="col-md">
-                    <div class=" my-3">
-                        <div class="input-group-prepend d-none">
-                            <span class="input-group-text" id="messageFilterInput">Message</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4 test">
-                    <div class="group-name-short-name-field-input-label">
-                        <TextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></TextInputRow>
-                    </div>
-                </div>
 
-                <div class="col-md view-bracket-button-section">
-                    <button class="create-btn text-nowrap" @onclick="clickSaveAsync">Save message</button>
+            <div class="row chat-type-section px-0">
+                <div class="chat-type-section-input  px-0">
+                    <div class="chat-type-emoji-icon">
+                        <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
+                    </div>
+                    <div class="chat-type-send-icon">
+                        @* <a href="#"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></a> *@
+                        <button @onclick="clickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                    </div>
+                    @* <input type="text" placeholder="Type Here"> *@
+                    <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
                 </div>
-
             </div>
 
         </div>

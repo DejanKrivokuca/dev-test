@@ -1917,7 +1917,7 @@
             border-bottom: none;
         }
 
-    .roup-dashboard-home-desktop-table-chat-section {
+    .group-dashboard-home-desktop-table-chat-section {
         background: #fff;
         border-radius: 9px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
@@ -2185,7 +2185,7 @@
 
 
     /* group-dashboard-chatbox-mobile css start */
-    .group-dashboard-chatbox-section .roup-dashboard-home-desktop-table-chat-section {
+    .group-dashboard-chatbox-section .group-dashboard-home-desktop-table-chat-section {
         margin-top: 0px;
     }
 
@@ -2350,7 +2350,7 @@
         margin: 12px 0px;
     }
 
-        .group-chatbox-mobile-total-section .roup-dashboard-home-desktop-table-chat-section {
+        .group-chatbox-mobile-total-section .group-dashboard-home-desktop-table-chat-section {
             margin-top: 0px;
         }
     /* group-dashboard-chatbox-mobile css end*/
@@ -2705,7 +2705,7 @@
         margin: 25px 19px 0px 19px;
     }
 
-    .view-entries-section .roup-dashboard-home-desktop-table-chat-section {
+    .view-entries-section .group-dashboard-home-desktop-table-chat-section {
         margin-top: 18px !important;
     }
 

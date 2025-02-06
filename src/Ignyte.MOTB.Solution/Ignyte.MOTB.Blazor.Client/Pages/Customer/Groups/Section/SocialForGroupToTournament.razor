@@ -32,7 +32,7 @@
 }
 else
 {
-    <section class="individual-group-table-section group-create-section">
+    <section class="individual-group-table-section group-create-section mb-0">
         <div class="container">
 
             <div class="row align-items-center">
@@ -67,31 +67,17 @@ else
                     </div>
                 </div>
             </div>
-           
 
-            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                <div class="col-md">
-                    <div class="form-select-compact my-3">
-                        New message
+            <div class="row chat-type-section px-0">
+                <div class="chat-type-section-input  px-0">
+                    <div class="chat-type-emoji-icon">
+                        <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
                     </div>
-                </div>
-                <div class="col-md">
-                    <div class=" my-3">
-                        <div class="input-group-prepend d-none">
-                            <span class="input-group-text" id="messageFilterInput">Message</span>
-                        </div>
+                    <div class="chat-type-send-icon">
+                        <button @onclick="clickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
                     </div>
+                    <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
                 </div>
-                <div class="col-md-6 mb-4 test">
-                    <div class="group-name-short-name-field-input-label">
-                        <TextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></TextInputRow>
-                    </div>
-                </div>
-
-                <div class="col-md view-bracket-button-section">
-                    <button class="create-btn text-nowrap" @onclick="clickSaveAsync">Save message</button>
-                </div>
-
             </div>
 
         </div>

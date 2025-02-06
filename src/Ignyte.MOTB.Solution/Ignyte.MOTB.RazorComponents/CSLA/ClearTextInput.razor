@@ -1,0 +1,16 @@
+﻿
+    <input @bind-value="TextValue" @bind-value:event="oninput"
+           disabled="@(!Property.CanWrite)" />
+<CSLAMessages Property="@Property"></CSLAMessages>
+
+@code {
+#nullable disable
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    private string TextValue
+    {
+        get => (string)Property.Value;
+        set => Property.Value = value;
+    }
+}

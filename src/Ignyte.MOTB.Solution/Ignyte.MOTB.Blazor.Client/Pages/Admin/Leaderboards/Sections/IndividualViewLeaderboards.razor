@@ -48,9 +48,24 @@ else
     <MainContainer>
 
                 <div class="container-fluid mt-4 px-0">
+                    <div class="row">
+                        @if (areAllTournamentsSame)
+                        {
+                            <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
+                                <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{vm.Model[0].TournamentKey}"))">View bracket</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
+                                <button class="w-100 btn btn-secondary" disabled>View bracket</button>
+                            </div>
+                        }
+                    </div>
+
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
-                        <div class="col-md-9 form-input-force-mt-2">
+                        <div class="col-md-12 form-input-force-mt-2">
                             <div class="row">
                                 <div class="col-md">
                                     <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
@@ -104,19 +119,6 @@ else
                                 </div>
                             </div>
                         </div>
-
-                @if (areAllTournamentsSame)
-                {
-                    <div class="col-md-3 view-bracket-button-section">
-                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{vm.Model[0].TournamentKey}"))">View bracket</button>
-                    </div>
-                }
-                else
-                {
-                    <div class="col-md-3 view-bracket-button-section">
-                        <button class="w-100 btn btn-secondary" disabled>View bracket</button>
-                    </div>
-                }
                         
                     </div>
                 </div>

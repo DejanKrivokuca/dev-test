@@ -130,29 +130,33 @@ else
 
 
                     <div class="container-fluid px-0 overflow-x-hidden">
-                        <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                            <div class="individual-group-table-total-section table-responsive">
-                                <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
-                                    <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
-                                    <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
-                                    <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                                    <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-                                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-                                    <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
-                                    <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</div>
-                                    </TemplateColumn>
-                                </QuickGrid>
-                                <Paginator State="@_pagination"/>
+                            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                                <div class="col-lg-9">
+                                    <div class="individual-group-table-total-section table-responsive">
+                                        <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                                            <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                                            <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
+                                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
+                                            <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</div>
+                                            </TemplateColumn>
+                                        </QuickGrid>
+                                        <Paginator State="@_pagination" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 ps-lg-4">
+                                    <div class="group-dashboard-home-desktop-table-chat-section tabstrip-chat">
+                                        <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
                     </div>
                 </section>
-            </div>
-            <div>
-                <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
             </div>
         </section>
     </MainContainer>
