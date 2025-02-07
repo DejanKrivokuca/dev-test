@@ -531,7 +531,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (!entryListQueryPageObject.NameOrUsername.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrUsername)
             {
-                var dbNameOrUsername = $"({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrUsername}%' OR [Name] IS NULL) OR ({VEntryFields.TIdentityUserId} IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.NameOrUsername}%'))";
+                var dbNameOrUsername = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrUsername}%' OR [Name] IS NULL) OR ({VEntryFields.TIdentityUserId} IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.NameOrUsername}%')))";
                 predict = AppendCondition(predict, dbNameOrUsername);
             }
 
