@@ -19,7 +19,6 @@
     [StreetAddress2]       NVARCHAR (150)   CONSTRAINT [DF_TIdentityUser_StreetAddress2] DEFAULT ('') NOT NULL,
     [City]                 NVARCHAR (64)    NOT NULL,
     [ZipPostalCode]        NVARCHAR (16)    NOT NULL,
-    [FakeUser]             BIT              CONSTRAINT [DF_TIdentityUser_FakeUser] DEFAULT ((0)) NOT NULL,
     [DateLastAccessed]     DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_DateLastAccessed] DEFAULT (getdate()) NOT NULL,
     [DateJoined]           DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_DateJoined] DEFAULT (getdate()) NOT NULL,
     [TStamp]               DATETIME2 (7)    CONSTRAINT [DF_TIdentityUser_TStamp] DEFAULT (getdate()) NOT NULL,

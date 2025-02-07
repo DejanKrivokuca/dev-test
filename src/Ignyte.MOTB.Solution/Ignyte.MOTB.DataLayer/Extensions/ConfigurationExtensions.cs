@@ -20,7 +20,6 @@ using Ignyte.MOTB.DataAccess.GroupToUsers;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
-using Ignyte.MOTB.DataAccess.FakeUsers;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.GroupUserInvites;
 using Ignyte.MOTB.DataAccess.Leaderboards;
@@ -70,7 +69,6 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IGroupLeaderboardUserDal, GroupLeaderboardUserDLGDal>();
             services.AddTransient<ITournamentGameScoreDal, TournamentGameScoreDLGDal>();
             services.AddTransient<ITournamentLeaderboardUserDal, TournamentLeaderboardUserDLGDal>();
-            services.AddTransient<IFakeUserDal, FakeUserDLGDal>();
         }
     }
 }
