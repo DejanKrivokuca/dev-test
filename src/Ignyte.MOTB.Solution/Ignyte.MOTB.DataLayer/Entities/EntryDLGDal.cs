@@ -537,8 +537,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (!entryListQueryPageObject.NameOrTournamentName.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrTournamentName)
             {
-                var dbNameOrTournamenName = $"({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrTournamentName}%' OR {VEntryFields.Name} IS NULL) OR ({VEntryFields.TOfficialTournamentToGameTypeKey} IN (select ot.[Key] from TOfficialTournamentToGameType ot where ot.TTournamentKey in (select t.[Key] from TTournament t where t.[Name] LIKE '%{entryListQueryPageObject.NameOrTournamentName}%')))";
-                predict = AppendCondition(predict, dbNameOrTournamenName);
+                var dbNameOrTournamentName = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrTournamentName}%' OR {VEntryFields.Name} IS NULL) OR ({VEntryFields.TOfficialTournamentToGameTypeKey} IN (select ot.[Key] from TOfficialTournamentToGameType ot where ot.TTournamentKey in (select t.[Key] from TTournament t where t.[Name] LIKE '%{entryListQueryPageObject.NameOrTournamentName}%'))))";
+                predict = AppendCondition(predict, dbNameOrTournamentName);
             }
 
             return predict;

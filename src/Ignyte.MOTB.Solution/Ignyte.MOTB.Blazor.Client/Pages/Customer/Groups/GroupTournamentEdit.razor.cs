@@ -18,7 +18,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
 
         private const int TimerValue = 300;
-        private Timer? _timerNameOrUsername;
         private string groupToTournamentTitle = String.Empty;
    
     // Paging
@@ -31,13 +30,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public GroupToTournament? CurrentGroupToTournament { get; set; }
 
         private string _typeFilter = string.Empty;
-        private string _nameOrUsernameFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameOrUsernameFilter) ? "Name" : "Name (F)";
+        private readonly DebounceFilter _nameOrUsernameDebounce = new DebounceFilter();
+
+        private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounce.Filter) ? "Name" : "Name (F)";
         private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
-        private string Username => string.IsNullOrEmpty(_nameOrUsernameFilter) ? "Username" : "Username (F)";
+        private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounce.Filter) ? "Username" : "Username (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
 
@@ -65,14 +65,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private void NameOrUsernameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_nameOrUsernameFilter == (string)e.Value) return;
+            if (_nameOrUsernameDebounce.Filter == (string)e.Value) return;
 
-            _timerNameOrUsername?.Dispose();
-            _timerNameOrUsername = new Timer(async _ =>
+            _nameOrUsernameDebounce.Timer?.Dispose();
+            _nameOrUsernameDebounce.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _nameOrUsernameFilter = (string)e.Value;
+                    _nameOrUsernameDebounce.Filter = (string)e.Value;
                     await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -136,53 +136,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 UserOnly = false;
 
                 await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
-                _entryListProvider = async req =>
-                {
-                    try
-                    {
-                        var entryListQueryPageObject = new EntryListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = "",
-                            TypeSearchTerm = _typeFilter.Trim(),
-                            TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
-                            UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
-                            NameOrUsername = _nameOrUsernameFilter,
-                            UseNameOrUsername = true
-                        };
 
-                        string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
-                        await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+                DefineItemsProviderLambda();
 
-                        StateHasChanged();
-
-                        if (vmEntryList.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vmEntryList.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Entry>)[],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Entry>(
-                            items: (List<Entry>)[],
-                            totalItemCount: 0);
-                    }
-                };
             }
             catch (Exception ex)
             {
@@ -190,6 +146,60 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _entryListProvider = async req =>
+            {
+                try
+                {
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = "",
+                        TypeSearchTerm = _typeFilter.Trim(),
+                        TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
+                        UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
+                        NameOrUsername = _nameOrUsernameDebounce.Filter,
+                        UseNameOrUsername = true
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>) [],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>) [],
+                        totalItemCount: 0);
+                }
+            };
         }
 
         /// <summary>
