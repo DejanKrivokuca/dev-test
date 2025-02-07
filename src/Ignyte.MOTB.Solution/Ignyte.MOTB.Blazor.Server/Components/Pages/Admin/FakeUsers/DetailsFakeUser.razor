@@ -1,0 +1,50 @@
+@page "/administrator/detailsFakeUser/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
+@using Ignyte.MOTB.BusinessLayer.FakeUsers
+
+@inject IDataPortal<FakeUser> fakeUserPortal
+@inject ViewModel<FakeUser> vm
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive && vm.Model == null)
+{
+    <StaticText>
+        <p>Loading FakeUser ...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <FadeInUpTitle>Details of FakeUser</FadeInUpTitle>
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col-md-12">
+                    <table class="table table-bordered individual-group-table mt-5 bg-white">
+                        <tbody>
+                        <tr>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.Username).FriendlyName</td>
+                            <td>@vm.Model.Username</td>
+                        </tr>
+                        <tr>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.Email).FriendlyName</td>
+                            <td>@vm.Model.Email</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12">
+                    <div class="group-create-cancel-create-btn">
+                        <a class="back-btn" href="/administrator/fakeUsers">Back to FakeUsers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
