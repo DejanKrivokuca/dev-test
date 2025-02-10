@@ -769,11 +769,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (predict == String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
             {
-                predict = predictTournamentName;
+                predict = predictTournamentKey;
             }
             else if (predict != String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
             {
-                predict = predict + " AND " + predictTournamentName;
+                predict = predict + " AND " + predictTournamentKey;
             }
 
             return predict;

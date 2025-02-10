@@ -10,6 +10,7 @@
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.TournamentBracket.Blazor.Prefabs
+@using Ignyte.MOTB.Blazor.Client.Services
 
 <MainContainer>
     @if (vm.Model != null)
@@ -20,8 +21,8 @@
             </div>
             <div class="col-md-4">
                 <div class="view-bracket-button-section">
-                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/leaderboards"))">View Leaderboard</button>
+                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate,vm.Model.GroupKey)))">Join Now</button>
+                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">View Leaderboard</button>
                 </div>
             </div>
         </div>

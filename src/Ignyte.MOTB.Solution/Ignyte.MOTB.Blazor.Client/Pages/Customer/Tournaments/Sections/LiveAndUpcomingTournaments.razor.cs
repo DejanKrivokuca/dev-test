@@ -7,13 +7,14 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 {
     public partial class LiveAndUpcomingTournaments() : ComponentBase
     {
         [Parameter]
-        public string tournamentRedirectionRoute { get; set; } = "/customer/tournaments/tournamentbracket/{0}";
+        public string tournamentRedirectionRoute { get; set; } = UrlService.Customer.BracketViewTemplate;
 
         private const int TimerValue = 300;
 

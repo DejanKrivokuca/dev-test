@@ -1,8 +1,9 @@
 ﻿@page "/tournaments"
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
+@using Ignyte.MOTB.Blazor.Client.Services
 
 <PageTitle>Tournaments</PageTitle>
 
-<LiveAndUpcomingTournaments tournamentRedirectionRoute="/public/tournaments/tournamentbracket/{0}" />
-<PastTournaments tournamentRedirectionRoute="/public/tournaments/tournamentbracket/{0}" />
+<LiveAndUpcomingTournaments tournamentRedirectionRoute="@UrlService.Public.BracketViewTemplate" />
+<PastTournaments tournamentRedirectionRoute="@UrlService.Public.BracketViewTemplate" />
