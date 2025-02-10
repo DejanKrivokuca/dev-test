@@ -1730,15 +1730,15 @@
         margin-bottom: 15px;
     }
 
-        .official-tournament-dashboard-search-field-section input::placeholder {
-            color: #3A4178;
-        }
+    .official-tournament-dashboard-search-field-section input::placeholder {
+        color: #3A4178;
+    }
 
     .official-tournament-dashboard-search-field-section {
         position: relative;
     }
 
-/*    .search-icon {
+    /*    .search-icon {
         position: absolute;
         right: 20px;
         top: 13px;
@@ -1958,7 +1958,7 @@
 
     .chat-text-section {
         border-top: 1px solid #E8E8E8;
-        padding: 16px 16px;
+        /*padding: 16px 16px;*/
         border-bottom: 1px solid #E8E8E8;
     }
 

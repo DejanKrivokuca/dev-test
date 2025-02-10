@@ -25,7 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
-        public TelerikNotification? NotificationReference { get; set; }
+        //public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         [Parameter]
@@ -107,21 +107,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         {
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined group"));
+                TNS.ShowSuccess("Successfully joined group");
             }
 
             if (success == "true")
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
+                TNS.ShowSuccess("Successfully joined the group");
             }
             else if (success == "alreadyjoined")
             {
-                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Group is already joined"));
+                TNS.ShowInfo("Group is already joined");
             }
 
             if (joinedTournament)
             {
-                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Tournament is joined"));
+                TNS.ShowInfo("Tournament is joined");
             }
         }
 
@@ -130,7 +130,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             if (listGroupsAll.Any(group => (group.ShortName == vm.Model.ShortName) && (group.Key != vm.Model.Key)))
             {
                 WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
-                NotificationReference?.ShowError($"Group edit failed: {WarningMessage}");
+                TNS.ShowError($"Group edit failed: {WarningMessage}");
                 return;
             }
             else
@@ -166,12 +166,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     }
                     else
                     {
-                        NotificationReference?.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
+                        TNS.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
                     }
                 }
                 catch
                 {
-                    NotificationReference?.ShowError($"Group save failed: {vm.ViewModelErrorText}");
+                    TNS.ShowError($"Group save failed: {vm.ViewModelErrorText}");
                 }
             }
 

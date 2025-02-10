@@ -4,16 +4,13 @@ using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.DataLayer.Authentication.Extensions;
-using Ignyte.MOTB.DataLayer.Authentication.Services;
 using Ignyte.Testplanr.Blazor;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Ignyte.MOTB.Blazor.Server.Components;
-using Csla;
 using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -23,6 +20,7 @@ using Serilog.Sinks.MSSqlServer;
 using Serilog;
 using System.Collections.ObjectModel;
 using System.Data;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -44,6 +42,7 @@ builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
 builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
+builder.Services.AddSingleton<TelerikNotificationService>();
 
 builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment>();
 

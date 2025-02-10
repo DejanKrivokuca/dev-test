@@ -5,6 +5,19 @@ namespace Ignyte.MOTB.Blazor.Client.Services
 {
     public static class TelerikNotificationExtensions
     {
+        private static void ShowNotification(this TelerikNotification? notificationReference, string message, string themeColor)
+        {
+            if (notificationReference == null) return;
+
+            var model = new NotificationModel()
+            {
+                Text = message,
+                ThemeColor = themeColor
+            };
+
+            notificationReference.Show(model);
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -12,15 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <param name="message"></param>
         public static void ShowSuccess(this TelerikNotification? notificationReference, string message)
         {
-            if (notificationReference == null) return;
-
-            var model = new NotificationModel()
-            {
-                Text = message,
-                ThemeColor = ThemeConstants.Notification.ThemeColor.Success
-            };
-
-            notificationReference.Show(model);
+            notificationReference.ShowNotification(message, ThemeConstants.Notification.ThemeColor.Success);
         }
 
         /// <summary>
@@ -30,15 +35,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <param name="message"></param>
         public static void ShowError(this TelerikNotification? notificationReference, string message)
         {
-            if (notificationReference == null) return;
-
-            var model = new NotificationModel()
-            {
-                Text = message,
-                ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-            };
-
-            notificationReference.Show(model);
+            notificationReference.ShowNotification(message, ThemeConstants.Notification.ThemeColor.Error);
         }
 
         /// <summary>
@@ -48,15 +45,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <param name="message"></param>
         public static void ShowInfo(this TelerikNotification? notificationReference, string message)
         {
-            if (notificationReference == null) return;
-
-            var model = new NotificationModel()
-            {
-                Text = message,
-                ThemeColor = ThemeConstants.Notification.ThemeColor.Info
-            };
-
-            notificationReference.Show(model);
+            notificationReference.ShowNotification(message, ThemeConstants.Notification.ThemeColor.Info);
         }
 
         /// <summary>
@@ -66,15 +55,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <param name="message"></param>
         public static void ShowWarning(this TelerikNotification? notificationReference, string message)
         {
-            if (notificationReference == null) return;
-
-            var model = new NotificationModel()
-            {
-                Text = message,
-                ThemeColor = ThemeConstants.Notification.ThemeColor.Warning
-            };
-
-            notificationReference.Show(model);
+            notificationReference.ShowNotification(message, ThemeConstants.Notification.ThemeColor.Warning);
         }
     }
 }

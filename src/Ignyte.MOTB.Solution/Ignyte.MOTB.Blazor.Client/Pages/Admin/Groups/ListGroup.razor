@@ -15,9 +15,9 @@
 
 <PageTitle>Group list</PageTitle>
 
-<div class="custom-notification-parent">
+@* <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
+</div> *@
 
 
 <div class="container">
@@ -44,75 +44,73 @@
 }
 else
 {
-    <section class="individual-group-table-section group-create-section">
-    <div class="container">
-        <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-            <div class="col-md">
-                <div class="form-select-compact my-3">
-                    <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                    <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
-                        <option>5</option>
-                        <option selected>10</option>
-                        <option>20</option>
-                        <option>50</option>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md">
-                <div class=" my-3">
-                    <div class="input-group-prepend d-none">
-                        <span class="input-group-text" id="nameFilterInput">Name</span>
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                    <div class="col-md">
+                        <div class="form-select-compact my-3">
+                            <label for="selectPageSize" class="form-select-label">Items per page:</label>
+                            <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
+                                <option>5</option>
+                                <option selected>10</option>
+                                <option>20</option>
+                                <option>50</option>
+                            </select>
+                        </div>
                     </div>
-                    <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
-                </div>
-            </div>
-            <div class="col-md">
-                <div class="my-3">
-                    <div class="input-group-prepend d-none">
-                        <span class="input-group-text" id="shortNameFilterInput">Short name</span>
+                    <div class="col-md">
+                        <div class=" my-3">
+                            <div class="input-group-prepend d-none">
+                                <span class="input-group-text" id="nameFilterInput">Name</span>
+                            </div>
+                            <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
+                        </div>
                     </div>
-                    <input type="search" @oninput="ShortNameClicked" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
-                </div>
-            </div>
-            <div class="col-md">
-                <div class="my-3">
-                    <div class="input-group-prepend d-none">
-                        <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
+                    <div class="col-md">
+                        <div class="my-3">
+                            <div class="input-group-prepend d-none">
+                                <span class="input-group-text" id="shortNameFilterInput">Short name</span>
+                            </div>
+                            <input type="search" @oninput="ShortNameClicked" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
+                        </div>
                     </div>
-                    <select @onchange="PublicFilterChanged" class="form-select">
-                        <option value="All">All</option>
-                        <option value="Public">Public</option>
-                        <option value="Private">Private</option>
-                    </select>
+                    <div class="col-md">
+                        <div class="my-3">
+                            <div class="input-group-prepend d-none">
+                                <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
+                            </div>
+                            <select @onchange="PublicFilterChanged" class="form-select">
+                                <option value="All">All</option>
+                                <option value="Public">Public</option>
+                                <option value="Private">Private</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md view-bracket-button-section">
+                        <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/creategroup"))">Add group</button>
+                    </div>
                 </div>
+
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="individual-group-table-total-section">
+                        <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start">
+                            </PropertyColumn>
+                            <TemplateColumn Context="group" class="text-center multi-button-rounded">
+                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
+                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
+                            </TemplateColumn>
+                        </QuickGrid>
+                        <Paginator State="@_pagination" />
+                    </div>
+                </div>
+
             </div>
-            <div class="col-md view-bracket-button-section">
-                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/creategroup"))">Add group</button>
-            </div>
-        </div>
-
-        <div class="row wow fadeInLeft" data-wow-delay="500ms">
-            <div class="individual-group-table-total-section">
-                <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                    <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start">
-                    </PropertyColumn>
-                    <TemplateColumn Context="group" class="text-center multi-button-rounded">
-                            <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
-                            <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
-                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
-                    </TemplateColumn>
-                </QuickGrid>
-                <Paginator State="@_pagination" />
-            </div>
-        </div>
-
-    </div>
-    </section>
-
-
-
-
+        </section>
+    </TelerikRootComponent>
 
 }

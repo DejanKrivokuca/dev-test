@@ -22,7 +22,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         public string WarningMessage { get; set; } = "";
 
-        public TelerikNotification? NotificationReference { get; set; }
+        //public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteGroup(Guid? key)
@@ -48,12 +48,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             vmGroupToTournament.Model.IsPublic = true;
             if (Groups.Any(group => group.ShortName == vmGroupToTournament.Model.ShortName))
             {
-                WarningMessage = $"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                TNS.ShowError($"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.");
                 return;
             }
 
@@ -88,7 +83,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
+                    TNS.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
                 }
 
                 Logger.LogInformation("Group and GroupToTournament saved successfully.");
@@ -96,8 +91,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
-                WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.ShowError(WarningMessage);
+                TNS.ShowError("An error occurred while saving. Please try again.");
             }
         }
     }

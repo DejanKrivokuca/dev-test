@@ -9,7 +9,6 @@
 @using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
-
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
 @* @rendermode  InteractiveWebAssembly *@
@@ -25,18 +24,8 @@
 
 @inherits CustomComponentBase
 
+
 <PageTitle>Edit tournament</PageTitle>
-
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
-@* @if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-} *@
 
 <StaticText>
     <ReadEnvironment>@_renderMode</ReadEnvironment>
@@ -50,170 +39,172 @@
 }
 else
 {
-    <MainContainer>
-        <section class="individual-group-table-section group-create-section">
-            <div class="container">
-                <FadeInUpTitle>@_currentOperation Tournament</FadeInUpTitle>
-                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+    <TelerikRootComponent>
+        <MainContainer>
+            <section class="individual-group-table-section group-create-section">
+                <div class="container">
+                    <FadeInUpTitle>@_currentOperation Tournament</FadeInUpTitle>
+                    <div class="row wow fadeInLeft" data-wow-delay="500ms">
 
-                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-                    <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
-                    <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>
-                    <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeEnd))" IsRequiredField="false"></DateInputRow>
-                    <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></IntegerInputRow>
+                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
+                        <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>
+                        <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeEnd))" IsRequiredField="false"></DateInputRow>
+                        <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></IntegerInputRow>
 
-                    <div class="col-md-6 mb-4">
-                        <div class="group-name-short-name-field-input-label">
-                            <label for="selectedSport">@(vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName)<span class="red-color">*</span></label>
-                            <select id="selectedSport" @bind="vm.Model.TSportKey" class="form-select">
-                                <option selected value="@(Guid.Empty)">-- Select Sport --</option>
-                                @foreach (var sport in _sportList)
-                                {
-                                    <option value="@sport.Key">@sport.Name</option>
-                                }
-                            </select>
-                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TSportKey))"></CSLAMessages>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 mb-4">
-                        <div class="group-name-short-name-field-input-label">
-                            <label for="bracketSize">@(vm.GetPropertyInfo(() => vm.Model.BracketSize).FriendlyName)<span class="red-color">*</span></label>
-                            <select id="bracketSize" @bind="BracketSizeKeyParameter" class="form-select">
-                                <option selected value="@(Guid.Empty)">-- Select Bracket size --</option>
-                                @foreach (var bracketSize in _bracketSizeList.OrderBy(bracketSize => bracketSize.Size))
-                                {
-                                    <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
-                                }
-                            </select>
-                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey))"></CSLAMessages>
-                        </div>
-                    </div>
-
-                    <div class="mb-5">
-                        <BackDeleteSaveGroup>
-                            <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add team</button>
-                        </BackDeleteSaveGroup>
-                    </div>
-
-                    <div class="panel-motb-highlighted">
-                        <div class="row">
-                            <div class="col">
-                                <QuickGrid Items="@vm.Model.TournamentToTeamItems.AsQueryable()" class="table table-bordered individual-group-table mb-0" Pagination="@_pagination">
-                                    <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true" />
-
-                                    <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                                        <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
-                                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
-                                    </TemplateColumn>
-                                </QuickGrid>
-                                <Paginator State="@_pagination" />
-                            </div>
-
-                            @if (_showAddTournamentToTeam)
-                            {
-                                <EditTournamentToTeam OnSaveClick="AddTournamentToTeamList" OnCancelClick="() => _showAddTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
-                            }
-
-                            @if (_showEditTournamentToTeam)
-                            {
-                                <EditTournamentToTeam TournamentToTeamForEdit="@_tournamentToTeamForEdit" OnSaveClick="EditTournamentToTeamList" OnCancelClick="() => _showEditTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
-                            }
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="row mt-5">
-                            <!-- Left Column: Game Types Selection -->
-                            <div class="col-md-7">
-                                <h5 class="group-subtitle mb-4">Select Playable Game Types</h5>
-
-                                <div class="row mb-4">
-                                    <h6 class="group-subtitle mb-4">Official Tournaments</h6>
-                                    <div class="col-md-4">
-                                        <label for="traditional-checkbox">Traditional</label>
-                                        <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
-                                        <div class="group-name-short-name-field-input-label group-label-small">
-                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialTraditionalTournamentPrizepool))"></DecimalInputRow>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label for="traditional-checkbox">Fantasy</label>
-                                        <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
-                                        <div class="group-name-short-name-field-input-label group-label-small mb-3">
-                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
-                                        </div>
-                                        <div class="group-name-short-name-field-input-label group-label-small">
-                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentSalaryCup))"></DecimalInputRow>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="traditional-checkbox">Random Pick</label>
-                                        <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
-                                        <div class="group-name-short-name-field-input-label group-label-small">
-                                            <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mb-4">
-                                    <h6 class="group-subtitle mb-4">Groups</h6>
-                                    <div class="col-md-4 mb-3">
-                                        <label for="traditional-checkbox">Group Traditional</label>
-                                        <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
-                                    </div>
-                                    <div class="col-md-4 mb-3">
-                                        <label for="traditional-checkbox">Group Fantasy</label>
-                                        <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupFantasyTournament">
-                                    </div>
-                                    <div class="col-md-4 mb-3">
-                                        <label for="traditional-checkbox">Group Random Pick</label>
-                                        <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupRandomPickTournament">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Right Column: Scoring Table -->
-                            <div class="col-md-4 offset-md-1">
-                                <h5 class="group-subtitle mb-3">Scoring</h5>
-                                <table class="table-default table individual-group-table-sm">
-                                    <thead>
-                                    <tr>
-                                        <th><div class="col-title">Round</div></th>
-                                        <th><div class="col-title">Points</div></th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach (var round in _scoringTable)
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
+                                <label for="selectedSport">@(vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName)<span class="red-color">*</span></label>
+                                <select id="selectedSport" @bind="vm.Model.TSportKey" class="form-select">
+                                    <option selected value="@(Guid.Empty)">-- Select Sport --</option>
+                                    @foreach (var sport in _sportList)
                                     {
-                                        <tr>
-                                            <td>@round.RoundName</td>
-                                            <td>@round.Points</td>
-                                        </tr>
+                                        <option value="@sport.Key">@sport.Name</option>
                                     }
-                                    </tbody>
-                                </table>
+                                </select>
+                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TSportKey))"></CSLAMessages>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="group-create-cancel-create-btn mb-5">
-                        <BackDeleteSaveGroup>
-                            <a class="back-btn" href="/administrator/tournaments">Back to Tournaments</a>
-                            <a class="back-btn" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go to Bracket</a>
-                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
-                            <button class="create-btn" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
-                        </BackDeleteSaveGroup>
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
+                                <label for="bracketSize">@(vm.GetPropertyInfo(() => vm.Model.BracketSize).FriendlyName)<span class="red-color">*</span></label>
+                                <select id="bracketSize" @bind="BracketSizeKeyParameter" class="form-select">
+                                    <option selected value="@(Guid.Empty)">-- Select Bracket size --</option>
+                                    @foreach (var bracketSize in _bracketSizeList.OrderBy(bracketSize => bracketSize.Size))
+                                    {
+                                        <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
+                                    }
+                                </select>
+                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey))"></CSLAMessages>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <BackDeleteSaveGroup>
+                                <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add team</button>
+                            </BackDeleteSaveGroup>
+                        </div>
+
+                        <div class="panel-motb-highlighted">
+                            <div class="row">
+                                <div class="col">
+                                    <QuickGrid Items="@vm.Model.TournamentToTeamItems.AsQueryable()" class="table table-bordered individual-group-table mb-0" Pagination="@_pagination">
+                                        <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true" />
+                                        <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true" />
+
+                                        <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
+                                            <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
+                                            <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
+                                        </TemplateColumn>
+                                    </QuickGrid>
+                                    <Paginator State="@_pagination" />
+                                </div>
+
+                                @if (_showAddTournamentToTeam)
+                                {
+                                    <EditTournamentToTeam OnSaveClick="AddTournamentToTeamList" OnCancelClick="() => _showAddTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
+                                }
+
+                                @if (_showEditTournamentToTeam)
+                                {
+                                    <EditTournamentToTeam TournamentToTeamForEdit="@_tournamentToTeamForEdit" OnSaveClick="EditTournamentToTeamList" OnCancelClick="() => _showEditTournamentToTeam = false" AsComponent="true"></EditTournamentToTeam>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="row mt-5">
+                                <!-- Left Column: Game Types Selection -->
+                                <div class="col-md-7">
+                                    <h5 class="group-subtitle mb-4">Select Playable Game Types</h5>
+
+                                    <div class="row mb-4">
+                                        <h6 class="group-subtitle mb-4">Official Tournaments</h6>
+                                        <div class="col-md-4">
+                                            <label for="traditional-checkbox">Traditional</label>
+                                            <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
+                                            <div class="group-name-short-name-field-input-label group-label-small">
+                                                <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialTraditionalTournamentPrizepool))"></DecimalInputRow>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label for="traditional-checkbox">Fantasy</label>
+                                            <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
+                                            <div class="group-name-short-name-field-input-label group-label-small mb-3">
+                                                <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
+                                            </div>
+                                            <div class="group-name-short-name-field-input-label group-label-small">
+                                                <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentSalaryCup))"></DecimalInputRow>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="traditional-checkbox">Random Pick</label>
+                                            <input type="checkbox" class="mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
+                                            <div class="group-name-short-name-field-input-label group-label-small">
+                                                <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-4">
+                                        <h6 class="group-subtitle mb-4">Groups</h6>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="traditional-checkbox">Group Traditional</label>
+                                            <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="traditional-checkbox">Group Fantasy</label>
+                                            <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupFantasyTournament">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="traditional-checkbox">Group Random Pick</label>
+                                            <input type="checkbox" id="traditional-checkbox" @bind="@vm.Model.GroupRandomPickTournament">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Scoring Table -->
+                                <div class="col-md-4 offset-md-1">
+                                    <h5 class="group-subtitle mb-3">Scoring</h5>
+                                    <table class="table-default table individual-group-table-sm">
+                                        <thead>
+                                        <tr>
+                                            <th><div class="col-title">Round</div></th>
+                                            <th><div class="col-title">Points</div></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach (var round in _scoringTable)
+                                        {
+                                            <tr>
+                                                <td>@round.RoundName</td>
+                                                <td>@round.Points</td>
+                                            </tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="group-create-cancel-create-btn mb-5">
+                            <BackDeleteSaveGroup>
+                                <a class="back-btn" href="/administrator/tournaments">Back to Tournaments</a>
+                                <a class="back-btn" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go to Bracket</a>
+                                <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
+                                <button class="create-btn" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            </BackDeleteSaveGroup>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-    </MainContainer>
+            </section>
+        </MainContainer>
+    </TelerikRootComponent>
 }

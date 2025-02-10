@@ -40,9 +40,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <returns></returns>
         public static NotificationModel? GetSuccessNotificationModel(string message)
         {
-            NotificationModel? model;
-
-            model = new NotificationModel()
+            var model = new NotificationModel()
             {
                 Text = message,
                 ThemeColor = ThemeConstants.Notification.ThemeColor.Success
@@ -58,9 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <returns></returns>
         public static NotificationModel? GetErrorNotificationModel(string message)
         {
-            NotificationModel? model;
-
-            model = new NotificationModel()
+            var model = new NotificationModel()
             {
                 Text = message,
                 ThemeColor = ThemeConstants.Notification.ThemeColor.Error
@@ -76,9 +72,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <returns></returns>
         public static NotificationModel? GetInfoNotificationModel(string message)
         {
-            NotificationModel? model;
-
-            model = new NotificationModel()
+            var model = new NotificationModel()
             {
                 Text = message,
                 ThemeColor = ThemeConstants.Notification.ThemeColor.Info
@@ -94,9 +88,7 @@ namespace Ignyte.MOTB.Blazor.Client.Services
         /// <returns></returns>
         public static NotificationModel? GetWarningNotificationModel(string message)
         {
-            NotificationModel? model;
-
-            model = new NotificationModel()
+            var model = new NotificationModel()
             {
                 Text = message,
                 ThemeColor = ThemeConstants.Notification.ThemeColor.Warning

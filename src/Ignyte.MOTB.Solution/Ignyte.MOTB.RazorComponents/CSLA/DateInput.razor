@@ -1,8 +1,14 @@
 ﻿
 ﻿<div>
-    <input @bind="TextValue"
-           disabled="@(!Property.CanWrite)"
-           format-value="MM/dd/yyyy" />
+    <TelerikDateTimePicker
+        Format="MM/dd/yyyy hh:mm tt"
+        ShowWeekNumbers="true"
+        Rounded="lg"
+        Size="lg"
+        Class="large-datetimepicker"
+        @bind-Value="@TelerikDateValue"
+        Enabled="@(Property.CanWrite)">
+    </TelerikDateTimePicker>
 </div>
  <div>
      <span class="text-danger">@Property.ErrorText</span>
@@ -10,7 +16,7 @@
      <span class="text-info">@Property.InformationText</span>
  </div>
 
-@code {
+ @code {
   #nullable disable
     [Parameter]
     public IPropertyInfo Property { get; set; }
@@ -19,28 +25,28 @@
     [Parameter]
     public string FormatString { get; set; } = "MM/dd/yyyy";
 
-    private SmartDate DateValue;
+    private SmartDate _dateValue;
 
-    private string TextValue
+    private DateTime TelerikDateValue
     {
         get
         {
-            DateValue = new SmartDate((DateTime?)Property.Value, EmptyIsMin);
-            DateValue.FormatString = FormatString;
-            return DateValue.Text;
+            _dateValue = new SmartDate((DateTime?)Property.Value, EmptyIsMin);
+            _dateValue.FormatString = FormatString;
+            return _dateValue;
         }
         set
         {
             try
             {
-                DateValue.Text = value;
+                _dateValue.Date = value;
             }
             catch (ArgumentException)
             { /* invalid text entry, don't update value */ }
-            if (DateValue.IsEmpty)
+            if (_dateValue.IsEmpty)
                 Property.Value = null;
             else
-                Property.Value = DateValue.Date;
+                Property.Value = _dateValue.Date;
         }
     }
-}
+ }

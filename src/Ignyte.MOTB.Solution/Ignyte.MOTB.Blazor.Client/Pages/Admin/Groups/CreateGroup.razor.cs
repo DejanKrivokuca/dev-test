@@ -24,8 +24,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+        //public TelerikNotification? NotificationReference { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {

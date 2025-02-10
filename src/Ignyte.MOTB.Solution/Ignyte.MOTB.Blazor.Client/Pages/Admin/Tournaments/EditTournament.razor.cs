@@ -1,16 +1,13 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.BracketSizes;
+﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
-using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.AspNetCore.Components.Web;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
@@ -53,12 +50,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         IEnumerable<ScoringRound> _scoringTable = new List<ScoringRound>();
         int _selectedBracketSize = 0;
 
-        //private string _currentOperation = "Edit";
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         private bool _showAddTournamentToTeam = false;
@@ -174,12 +168,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
+                    TNS.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch
             {
-                NotificationReference?.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
+                TNS.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
             }
             await vm.SaveAsync();
         }
@@ -203,11 +197,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 if (isNewTeam || !isDuplicate)
                 {
                     vm.Model.TournamentToTeamItems.Add(tournamentToTeamChildPortal.CreateChild(tournamentToTeamDTO));
-                    NotificationReference?.ShowInfo("Team is added. Please click on Save button at the bottom of the page.");
+                    TNS.ShowInfo("Team is added. Please click on Save button at the bottom of the page.");
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Team {tournamentToTeamDTO.TeamName} already added.");
+                    TNS.ShowError($"Team {tournamentToTeamDTO.TeamName} already added.");
                 }
 
                 _showAddTournamentToTeam = false;
@@ -215,9 +209,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Team add failed.");
-                NotificationReference?.ShowError("Team add failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
-                // Optionally log the error
+                TNS.ShowError("Team add failed.");
             }
         }
 
@@ -232,14 +224,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             {
                 if (tournamentToTeam is null or { Key: null }) return Task.CompletedTask;
                 vm.Model.TournamentToTeamItems.Remove(tournamentToTeam);
-                NotificationReference?.ShowInfo("Team is deleted. Please click on Save button at the bottom of the page.");
+                TNS.ShowInfo("Team is deleted. Please click on Save button at the bottom of the page.");
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Team delete failed.");
-                NotificationReference?.ShowError("Team delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
-                // Optionally log the error
+                TNS.ShowError("Team delete failed.");
             }
 
             return Task.CompletedTask;
@@ -280,14 +270,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 _showEditTournamentToTeam = false;
                 await InvokeAsync(StateHasChanged);
 
-                NotificationReference?.ShowInfo($"Team is updated. Please click on Save button on the bottom of the page.");
+                TNS.ShowInfo($"Team is updated. Please click on Save button on the bottom of the page.");
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Team update failed.");
-                NotificationReference?.ShowError("Team update failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
-                // Optionally log the error
+                TNS.ShowError("Team update failed.");
             }
         }
 

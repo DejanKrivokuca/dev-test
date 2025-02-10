@@ -64,6 +64,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         QuickGrid<Group> _groupListGrid = new();
 
         private string _errorMessage = string.Empty;
+        //public TelerikNotification? NotificationReference { get; set; }
         public bool IsInteractive { get; set; }
 
         string _nameFilter = string.Empty;
@@ -76,7 +77,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         GridItemsProvider<Group>? _groupListProvider;
 
-        public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
@@ -110,6 +110,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                         _groupListGrid.RefreshDataAsync();
                     }
                 }
+
+                if (successSave)
+                {
+                    TNS.ShowSuccess("Successfully saved group");
+                }
             }
             return Task.CompletedTask;
         }
@@ -128,7 +133,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+                //TNS.ShowSuccess("Successfully saved group");
             }
 
             GroupListProviderInit();

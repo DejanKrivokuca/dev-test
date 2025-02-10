@@ -1,9 +1,9 @@
 using Csla.Configuration;
 using Ignyte.MOTB.Blazor.Client;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 using Ignyte.TournamentBracket.Blazor;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
@@ -12,6 +12,8 @@ builder.Services.AddCascadingAuthenticationState();
 
 builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
+
+builder.Services.AddSingleton<TelerikNotificationService>();
 
 builder.Services.AddMemoryCache();
 

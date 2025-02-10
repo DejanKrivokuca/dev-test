@@ -1,12 +1,9 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
+﻿using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
@@ -20,10 +17,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<Tournament> _tournamentListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
         string _nameFilter = string.Empty;
         string _sportFilter = string.Empty;
         int _bracketSizeFilter = -1;
@@ -31,7 +26,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private int _totalCount = 0;
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Sport=> string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
+        private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
         private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
         public string? Year => "Year";
         public string? DateTimeStart => "DateTime start";
@@ -39,7 +34,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 
         public string? MaxEntriesPerPlayer => "Max entries per player";
 
-        public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
@@ -144,8 +138,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
-                // Optionally log the error
+                TNS.ShowError("Delete failed");
             }
         }
 
@@ -168,6 +161,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                     {
                         StateHasChanged();
                     }
+                }
+
+                if (successSave)
+                {
+                    TNS.ShowSuccess("Successfully saved tournament");
                 }
             }
 
@@ -192,11 +190,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
                 string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
                 await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
-
-                if (successSave)
-                {
-                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved tournament"));
-                }
 
 
                 _tournamentListProvider = async req =>
@@ -227,17 +220,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                         else
                         {
                             return GridItemsProviderResult.From(
-                                items: (List<Tournament>) [],
+                                items: (List<Tournament>)[],
                                 totalItemCount: 0);
                         }
                     }
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
-                        // Optionally log the error
+                        TNS.ShowError("Data fetch failed");
                         return GridItemsProviderResult.From<Tournament>(
-                            items: (List<Tournament>) [],
+                            items: (List<Tournament>)[],
                             totalItemCount: 0);
                     }
                 };
@@ -245,8 +237,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
-                // Optionally log the error
+                TNS.ShowError("Initialization failed.");
             }
         }
     }
