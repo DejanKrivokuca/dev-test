@@ -90,6 +90,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <returns></returns>
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
+            await base.OnAfterRenderAsync(firstRender);
+
             if (firstRender)
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
@@ -97,15 +99,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        await InvokeAsync(async () =>
-                        {
-                            StateHasChanged();
-                            await _entryListGrid.RefreshDataAsync();
-                        });
-                    }
                 }
             }
         }
@@ -116,6 +109,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             try
             {
                 // Every page _must_ initialize the state manager
@@ -125,8 +119,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainCriteria = new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainCriteria));
+                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                {
+                    UserIdSearchTerm = await GetUserId()
+                };
+
+                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
                 _entryListProvider = async req =>
                 {
@@ -146,10 +145,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                         string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
                         await vm.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        // var criteria = entryListQueryPageObject != null ? new EntryListQueryPageObjectCriteria(entryListQueryPageObject) : new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                        // await vm.RefreshAsync(() => entryListPortal.FetchAsync(criteria));
-                        // _totalCount = (await entryListTotalCountPortal.FetchAsync(criteria)).TotalCount;
 
                         StateHasChanged();
 

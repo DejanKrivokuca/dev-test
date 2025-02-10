@@ -1,17 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 
-@* <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/" />
-    <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="app.css" />
-    <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <HeadOutlet />
-</head> *@
-
 <head>
 
     <meta charset="utf-8">
@@ -34,35 +23,22 @@
     <link type="text/css" rel="stylesheet" href="/assets/css/fixing.css?v=1">
     <link type="image/ico" rel="icon" href="/assets/img/fabicon.png">
 
+    @* Telerik start*@
+    @* Info for Telerik kendo themes: https://www.telerik.com/design-system/docs/themes/kendo-themes/material/swatches/*@
+    <link rel="stylesheet" href="https://blazor.cdn.telerik.com/blazor/7.1.0/kendo-theme-material/all.css" />
+    <script src="https://blazor.cdn.telerik.com/blazor/7.1.0/telerik-blazor.min.js" defer></script>
+    @* Telerik end*@
+
+
     <link type="text/css" rel="stylesheet" href="/assets/css/style.css?v=1">
     <link type="text/css" rel="stylesheet" href="assets/css/responsive.css?v=1">
 
     <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
 
-    @* <HeadOutlet @rendermode="new InteractiveServerRenderMode()" /> *@
     <HeadOutlet />
-    @**@
-    @* <script src="_content/Telerik.UI.for.Blazor/js/telerik-blazor.js"></script> *@
-    @**@
-
-    @* <script src="_content/Telerik.UI.for.Blazor.Trial/js/telerik-blazor.js"></script> *@
-
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor/css/kendo-theme-default/all.css" /> *@
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor.Trial/css/kendo-theme-default/all.css" /> *@
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor.Trial/css/kendo-theme-bootstrap/all.css" /> *@
-
-    @**@
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor/css/kendo-theme-material/all.css" /> *@
-    @**@
-
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor.Trial/css/kendo-theme-material/all.css" /> *@
-    @* <link rel="stylesheet" href="_content/Telerik.UI.for.Blazor.Trial/css/kendo-theme-fluent/all.css" /> *@
-    <link rel="stylesheet" href="https://blazor.cdn.telerik.com/blazor/7.1.0/kendo-theme-default/swatches/default-ocean-blue.css" />
-    <script src="https://blazor.cdn.telerik.com/blazor/7.1.0/telerik-blazor.min.js" defer></script>
 </head>
 
 <body>
-    @* <Routes @rendermode="new InteractiveServerRenderMode()"/> *@
     <Routes />
     <script src="_framework/blazor.web.js"></script>
     <script type="text/javascript" src="/assets/js/jquery-3.4.1.min.js"></script>

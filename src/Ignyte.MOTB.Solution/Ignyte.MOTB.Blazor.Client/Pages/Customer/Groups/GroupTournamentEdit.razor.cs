@@ -11,6 +11,7 @@ using Ignyte.MOTB.DataAccess.Entries.Query;
 using Newtonsoft.Json;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using System.Net;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -23,7 +24,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     // Paging
     readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
         public bool UserOnly { get; set; }
 
@@ -41,12 +41,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         GridItemsProvider<Entry>? _entryListProvider;
 
-        public TelerikNotification? NotificationReference { get; set; }
         public List<Group> listGroups = new List<Group>();
 
         public Guid? gameTypeKey { get; set; }
         public string? gameTypeName { get; set; }
         public Guid? tournamentKey { get; set; }
+
+        private readonly Dictionary<string, bool> _entryEditStates = new();
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -73,7 +74,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 await InvokeAsync(async () =>
                 {
                     _nameOrUsernameDebounce.Filter = (string)e.Value;
-                    await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                    await _entryListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
@@ -130,7 +131,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 if (success == "true")
                 {
-                    NotificationReference?.ShowSuccess("Successfully added Group to Tournament");
+                    TNS.ShowSuccess("Successfully added Group to Tournament");
                 }
 
                 UserOnly = false;
@@ -143,9 +144,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private async Task<bool> ShouldEnableEditForEntry(Entry entry)
+        {
+            return entry.TIdentityUserId == await GetUserId();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task PrecomputeEditStates()
+        {
+            // Iterate over your entries and precompute edit states
+            foreach (var entry in vmEntryList.Model) // Assuming you have a list of entries
+            {
+                _entryEditStates[entry.Key.ToString()] = await ShouldEnableEditForEntry(entry);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private bool IsEditDisabled(Entry entry)
+        {
+            // Return true if the entry should be disabled, false otherwise
+            var retVal = !_entryEditStates.TryGetValue(entry.Key.ToString(), out var isEnabled) || !isEnabled;
+            return retVal;
         }
 
         /// <summary>
@@ -176,6 +211,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
 
                     StateHasChanged();
+                    await PrecomputeEditStates();
 
                     if (vmEntryList.Model != null)
                     {
@@ -193,7 +229,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError("Data fetch failed.");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>) [],
@@ -227,7 +263,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             return Task.CompletedTask;
         }
 
-        public async Task clickSave()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task ClickSave()
         {
             try
             {
@@ -235,65 +275,44 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 if (groupToTournamentViewModel.Exception == null)
                 {
-                    NotificationReference?.ShowSuccess($"{groupToTournamentTitle} successfully saved");
+                    TNS.ShowSuccess($"{groupToTournamentTitle} successfully saved");
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"GroupToTournament edit failed: {groupToTournamentViewModel.ViewModelErrorText}");
+                    Logger.LogError("GroupToTournament edit failed: {ErrorObject}", groupToTournamentViewModel.ViewModelErrorText);
+                    TNS.ShowError("GroupToTournament edit failed");
                 }
             }
             catch
             {
-                NotificationReference?.ShowError($"GroupToTournament save failed: {groupToTournamentViewModel.ViewModelErrorText}");
+                Logger.LogError("GroupToTournament save failed: {ErrorObject}", groupToTournamentViewModel.ViewModelErrorText);
+                TNS.ShowError("GroupToTournament save failed");
             }
         }
 
         /// <summary>
-        /// 
+        /// Handles toggling entries view (user-only or all entries) and refreshes the data grid.
         /// </summary>
-        /// <param name="state"></param>
-        public void AddNotification(string state)
+        /// <param name="userOnly">If true, show user-only entries; otherwise, show all entries.</param>
+        /// <returns></returns>
+        private async Task ToggleEntriesView(bool userOnly)
         {
-            switch (state)
+            UserOnly = userOnly;
+
+            try
             {
-                case "error":
-                    NotificationReference?.ShowError("Failed to save group");
-                    break;
-                case "success":
-                    NotificationReference?.ShowSuccess("Successfully saved group");
-                    break;
-                default:
-                    break;
+                await _entryListGrid.RefreshDataAsync();
+            }
+            catch (Exception ex)
+            {
+                // Optional: Log or handle exceptions here
+                Logger.LogError("GroupToTournament error refreshing data: {ErrorObject}", ex);
+                TNS.ShowError("GroupToTournament error refreshing data");
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private async Task MyEntriesChecked()
-        {
-            UserOnly = true;
-            await InvokeAsync(async () =>
-            {
-                await _entryListGrid.RefreshDataAsync();
-                StateHasChanged();
-            });
+        private async Task MyEntriesChecked() => await ToggleEntriesView(true);
 
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private async Task AllEntriesChecked()
-        {
-            UserOnly = false;
-            await InvokeAsync(async () =>
-            {
-                await _entryListGrid.RefreshDataAsync();
-                StateHasChanged();
-            });
-        }
+        private async Task AllEntriesChecked() => await ToggleEntriesView(false);
     }
 }

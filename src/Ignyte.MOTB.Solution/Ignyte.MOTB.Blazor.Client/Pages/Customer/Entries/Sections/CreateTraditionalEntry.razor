@@ -37,7 +37,7 @@
 
 @* <h3>Traditional Entry</h3> *@
 
-@if (!IsInteractive || traditionalEntryViewModel.Model == null)
+@if (!IsInteractive || traditionalEntryViewModel.Model == null || tournament == null)
 {
 
     <StaticText>
