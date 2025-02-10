@@ -1,20 +1,10 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams;
-using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
+﻿using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.QuickGrid;
-
-using Newtonsoft.Json;
-
-using Telerik.Blazor;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -41,10 +31,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public int numberOfMembers = 0;
         private string? originalShortName;
 
-        private string _errorMessage = string.Empty;
-
-
-
         private string _renderMode = "unknown";
 
         private bool _isLeader = false;
@@ -54,7 +40,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public string WarningMessage { get; set; } = "";
 
         public bool IsInteractive { get; set; }
-        public TelerikNotification? NotificationReference { get; set; }
 
         public Group? CurrentGroup { get; set; }
 
@@ -125,30 +110,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
             catch (Exception ex)
             {
-                NotificationReference?.ShowError($"Failed to load group: {ex.Message}");
+                TNS.ShowError($"Failed to load group: {ex.Message}");
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         private void ShowNotifications()
         {
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined group"));
+                TNS.ShowSuccess("Successfully joined group");
             }
             if (success == "true")
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully joined the group"));
+                TNS.ShowSuccess("Successfully joined the group");
             }
             else if (success == "alreadyjoined")
             {
-                NotificationReference?.Show(NotificationService.GetInfoNotificationModel("Group is already joined"));
+                TNS.ShowInfo("Group is already joined");
             }
         }
 
-        public async Task clickSave()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task ClickSave()
         {
 
             if (originalShortName != vm.Model.ShortName)
@@ -192,12 +183,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         }
                         else
                         {
-                            NotificationReference?.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
+                            Logger.LogError(vm.Exception, "Group save failed.");
+                            TNS.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
                         }
                     }
                     catch
                     {
-                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        Logger.LogError(vm.Exception, "Group save failed.");
+                        TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                     }
                 }
             }
@@ -223,40 +216,44 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                     if (vm.Exception != null)
                     {
-                        NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        Logger.LogError(vm.Exception, "Group save failed.");
+                        TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                     }
                 }
                 catch
                 {
-                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError(vm.Exception, "Group save failed.");
+                    TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                 }
-
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="state"></param>
         public void AddNotification(string state)
         {
             switch (state)
             {
                 case "error":
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Text = "Failed to save group",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                    });
+                    Logger.LogError("Failed to save group");
+                    TNS.ShowError("Failed to save group");
                     break;
                 case "success":
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Text = "Successfully saved group",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
-                    });
+                    TNS.ShowSuccess("Successfully saved group");
                     break;
                 default:
                     break;
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentKey"></param>
+        /// <param name="gameType"></param>
+        /// <exception cref="Exception"></exception>
         public async void ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
@@ -264,6 +261,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
             if (groupTournaments.Count() != 1)
             {
+                Logger.LogError($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
                 throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
             }
             var groupTournamentKey = groupTournaments.First().Key;
@@ -272,6 +270,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             NavigationManagerInstance.NavigateTo($"/customer/grouptournamentedit/{groupTournamentKey}");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentKey"></param>
+        /// <param name="gameType"></param>
+        /// <exception cref="Exception"></exception>
         public async void NewEntryButtonClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
@@ -279,6 +283,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
             if (groupTournaments.Count() != 1)
             {
+                Logger.LogError($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
                 throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
             }
             var groupTournamentKey = groupTournaments.First().Key;
@@ -300,6 +305,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         private struct GameTypes 
         {
             public const string Traditional = "Traditional";

@@ -16,7 +16,7 @@
 
 @inject IDataPortal<ReadOnlyGroupUserInviteListTotalCount> readOnlyGroupUserInviteListTotalCount
 @inject ViewModel<GroupUserInviteList> vmGroupUserInviteList
-@inject ILogger<Social> Logger
+@inject ILogger<Members> Logger
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
 <!-- Global Loader Overlay -->
@@ -27,11 +27,6 @@
             <span class="visually-hidden">Loading...</span>
         </div>
     </div>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
 }
 
 <StaticText>

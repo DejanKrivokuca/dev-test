@@ -30,7 +30,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private GridItemsProvider<GroupUserInvite>? _groupUserInviteListProvider;
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
 
         private bool _isButtonEnabled = false;
         private bool _isLoading = false;
@@ -45,15 +44,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         [Parameter]
         public Guid? GroupKey { get; set; }
 
-
-        [Parameter]
-        public TelerikNotification? NotificationReference { get; set; }
-
         public Members()
         {
             this.Http = new HttpClient();
         }
-
 
         private IEnumerable<string> GetRoles()
         {
@@ -95,9 +89,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject();
-                mainGroupUserInviteListQueryPageObject.SortBy = "InvitationDate";
-                mainGroupUserInviteListQueryPageObject.SortDirection = SortDirection.Descending;
+                var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject
+                {
+                    SortBy = "InvitationDate",
+                    SortDirection = SortDirection.Descending
+                };
                 var mainJsonData = JsonConvert.SerializeObject(mainGroupUserInviteListQueryPageObject);
                 await vmGroupUserInviteList.RefreshAsync(() => groupUserInviteListPortal.FetchAsync(mainJsonData, ""));
 
@@ -114,7 +110,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
         }
@@ -159,7 +154,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError("Data fetch failed.");
                     // Optionally log the error
                     return GridItemsProviderResult.From<GroupUserInvite>(
                         items: (List<GroupUserInvite>)[],
@@ -180,7 +175,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             vmGroupUserInvite.Model.TGroupKey = GroupKey ?? Guid.Empty;
             if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
             {
-                NotificationReference.ShowError("Group does not exist");
+                Logger.LogError("Group does not exist");
+                TNS.ShowError("Group does not exist");
                 return;
             }
             _isModalLoading = false;
@@ -225,7 +221,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
                         if (response.IsSuccessStatusCode)
                         {
-                            NotificationReference.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
                             await _groupUserInviteListGrid.RefreshDataAsync();
                             StateHasChanged();
                         }
@@ -240,7 +236,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 }
                 else
                 {
-                    NotificationReference.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
+                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
@@ -248,7 +245,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
                 await InvokeAsync( () =>
                 {
-                    NotificationReference.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
                 });
             }
             finally
@@ -273,7 +270,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 vmGroupUserInvite.Model.TGroupKey = GroupKey ?? Guid.Empty;
                 if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
                 {
-                    NotificationReference.ShowError("Group does not exist");
+                    Logger.LogError("Group does not exist");
+                    TNS.ShowError("Group does not exist");
                     return;
                 }
                 vmGroupUserInvite.Model.Email = entryEmail;
@@ -307,7 +305,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
                         if (response.IsSuccessStatusCode)
                         {
-                            NotificationReference.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
                             await _groupUserInviteListGrid.RefreshDataAsync();
                             StateHasChanged();
                         }
@@ -322,7 +320,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 }
                 else
                 {
-                    NotificationReference.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
+                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
@@ -330,7 +329,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
                 await InvokeAsync(() =>
                 {
-                    NotificationReference.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
                 });
             }
             finally
