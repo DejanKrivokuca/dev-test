@@ -1989,7 +1989,6 @@ textarea {
     font-size: 16px;
     transition: all 0.3s ease-in-out;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
-    height:57px;
 }
 
     .group-name-short-name-field-input-label input:focus,
@@ -2280,7 +2279,7 @@ textarea {
     padding: 15px 25px;
     border-radius: 9px;
     border: 0;
-    height: 57px;
+    min-height: 57px;
 }
 
 .new-tournament-section .group-name-short-name-field-input-label {
@@ -5177,473 +5176,449 @@ h6.group-subtitle {
     }
 }
 
-.chat-type-section .chat-type-emoji-icon,
-.chat-type-section .chat-type-send-icon {
-    top: calc(50% - 7.5px);
-    transform: translateY(-50%);
-}
-
-.chat-type-section .csla-messages {
-    min-height: 15px;
-    display: block;
-}
-
-/* motb message end */
-
-
-/* table responsive start */
-/* Fix height and enable scrolling */
-.grid-responsive-v-h {
-    max-height: 25rem;
-    overflow-y: auto;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    margin-bottom: 1rem;
-}
-
-.grid-shadow {
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-}
-
-    .grid-shadow table, .table-responsive table {
-        box-shadow: none;
+    .chat-type-section .chat-type-emoji-icon,
+    .chat-type-section .chat-type-send-icon {
+        top: calc(50% - 7.5px);
+        transform: translateY(-50%);
     }
 
-.grid-responsive-v-h table {
-    min-width: 100%;
-    box-shadow: none;
-    margin: 0;
-}
+    .chat-type-section .csla-messages {
+        min-height: 15px;
+        display: block;
+    }
 
-.table-responsive {
-    margin-bottom: 1rem;
-    scrollbar-width: thin;
-}
+    /* motb message end */
 
-    .table-responsive table {
+
+    /* table responsive start */
+    /* Fix height and enable scrolling */
+    .grid-responsive-v-h {
+        max-height: 25rem;
+        overflow-y: auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        margin-bottom: 1rem;
+    }
+
+    .grid-shadow {
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    }
+
+        .grid-shadow table, .table-responsive table {
+            box-shadow: none;
+        }
+
+    .grid-responsive-v-h table {
+        min-width: 100%;
+        box-shadow: none;
         margin: 0;
     }
 
-
-/* Sticky header while scrolling */
-.grid-responsive-v-h table thead {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-/* table responsive end */
-
-/* global and helpers start */
-.element-highlighted {
-    border: 2px solid #00BAF2 !important;
-    background: #f2fcff !important;
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;
-}
-
-.panel-motb, .panel-motb-highlighted {
-    position: relative;
-    padding: 40px 35px;
-    border-radius: 6px;
-    background: rgba(255,255,255,0.4);
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-}
-
-.panel-motb-highlighted {
-    border: 2px solid #00BAF2;
-}
-
-.multi-button-rounded .btn {
-    border-radius: 7px !important;
-}
-
-.mb-child-remove .mb-4 {
-    margin-bottom: 0 !important;
-}
-
-.c-sky-blue {
-    color: #008cd6 !important;
-}
-
-.bg-sky-blue {
-    background-color: #008cd6 !important;
-}
-
-.d-flex-items-vh-center {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-}
-
-.d-flex-items-h-center {
-    display: flex !important;
-    justify-content: center !important;
-}
-
-.d-flex-items-v-center {
-    display: flex !important;
-    align-items: center !important;
-}
-
-.img-h-100-w-auto {
-    height: 100% !important;
-    width: auto !important;
-}
-
-.img-w-h-100 {
-    width: 100% !important;
-    height: 100% !important;
-}
-
-.ls-01 {
-    letter-spacing: 0.01em;
-}
-
-.ls-02 {
-    letter-spacing: 0.02em;
-}
-
-.ls-03 {
-    letter-spacing: 0.03em;
-}
-
-.ls-04 {
-    letter-spacing: 0.04em;
-}
-
-.ls-05 {
-    letter-spacing: 0.05em;
-}
-
-.overflow-x-hidden {
-    overflow-x: hidden;
-}
-
-.body-page-color {
-    background-color: #F1F2F9 !important;
-}
-
-@media (min-width: 768px) {
-    .mt-n-70px-md-up {
-        margin-top: -70px !important;
-    }
-}
-
-
-@media (min-width: 768px) and (max-width: 991.98px) {
-    .col-md-6-768-992 {
-        flex: 0 0 auto;
-        width: 50%;
-    }
-
-    .col-md-4-768-992 {
-        flex: 0 0 auto;
-        width: 33.33333333%;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .px-4-down-md {
-        padding-right: 1.5rem !important;
-        padding-left: 1.5rem !important;
-    }
-}
-
-@media (max-width: 991.98px) {
-    .px-4-down-lg {
-        padding-right: 1.5rem !important;
-        padding-left: 1.5rem !important;
-    }
-}
-
-@media (max-width: 1199.98px) {
-    .px-4-down-xl {
-        padding-right: 1.5rem !important;
-        padding-left: 1.5rem !important;
-    }
-}
-
-/* global and helpers end */
-
-/* bootstrap mod start */
-.btn-primary {
-    background: #008cd6;
-    border-color: #008cd6;
-}
-
-    .btn-primary:active, .btn-primary:hover {
-        background: #2c5f80;
-        border-color: #2c5f80;
-    }
-
-    .btn-primary:focus {
-        background: #0074b3;
-        border-color: #0074b3;
-    }
-
-    .btn-primary:disabled {
-        background: #008cd6;
-        border-color: #008cd6;
-        opacity: 0.4;
-        pointer-events: none;
-    }
-
-
-.btn-outline-primary {
-    border-color: #008cd6;
-    color: #008cd6;
-}
-
-    .btn-outline-primary:active, .btn-outline-primary:hover {
-        background: #008cd6;
-        border-color: #008cd6;
-    }
-
-.form-control, .form-select {
-    height: 48px;
-    border-radius: 9px;
-    font-weight: 400;
-    color: #3A4178;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
-    border: 0;
-}
-
-    .form-control:focus, .form-select:focus {
-        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
-    }
-
-.form-select {
-    cursor: pointer;
-}
-
-/* Modals */
-.modal-backdrop {
-    z-index: 10005;
-}
-
-.modal {
-    z-index: 10010;
-}
-
-.modal-content {
-    background-color: #F1F2F9;
-    border-radius: 0.75rem;
-}
-
-.modal-header {
-    border-top-left-radius: calc(0.75rem - 2px);
-    border-top-right-radius: calc(0.75rem - 2px);
-}
-
-.modal-create-new-entry .modal-content {
-    background-color: #fff;
-}
-
-.modal-create-new-entry .close {
-    color: #717695;
-    padding: 2px 10px;
-    background-color: #fff;
-    transition: all 0.2s ease-in-out;
-}
-
-    .modal-create-new-entry .close:hover {
-        color: #e52e2e;
-        transform: rotate(90deg);
-    }
-
-.modal-create-new-entry .modal-title h4 {
-    font-size: 1rem;
-}
-
-.modal-create-new-entry .modal-title h4 {
-    color: #0E0E0E;
-    font-family: 'Tw Cen MT', sans-serif;
-    font-weight: 600;
-    font-size: 1.75rem;
-}
-
-.modal-header-blue {
-    background-color: #008cd6;
-    color: #fff;
-}
-
-    .modal-header-blue .modal-title h4 {
-        color: #fff;
-    }
-
-    .modal-header-blue .modal-title h5 {
-        color: rgba(255,255,255,0.75);
-    }
-
-    .modal-header-blue .close {
-        background-color: transparent;
-        color: #fff;
-    }
-
-.modal-create-new-entry .modal-body {
-    padding: 0;
-}
-
-    .modal-create-new-entry .modal-body .group-create-entry-list {
-        padding: 30px;
-        border: 0;
-    }
-
-/* bootstrap mod end */
-
-
-
-/* telerik notification start */
-.custom-notification-parent {
-    position: absolute; /* lets the notifications use this parent for positioning */
-    left: 50%;
-    top: 160px !important;
-    transform: translateX(-50%);
-    z-index: 9876; /* depends on other z-indexes on the page */
-}
-
-.custom-positioned-notifications {
-    position: relative; /* force the individual notifications respect the position of their parent */
-    flex-wrap: nowrap !important; /* display the individual notifications in a single column */
-}
-
-.custom-notification-parent .k-notification-container .k-notification {
-    min-width: 300px;
-    width: auto;
-    max-width: 600px;
-    height: 42px !important;
-    font-size: 1rem;
-    text-align: center;
-    align-items: center;
-}
-/* telerik notification end */
-
-/* telerik mod start ------------------------------- */
-/* telerik tab strip start */
-
-.group-name-short-name-field-input-label .k-datetimepicker {
-    border-radius:9px !important;
-}
-    .group-name-short-name-field-input-label .k-datetimepicker .k-input-inner {
-        padding-left: 25px;
-    }
-.group-name-short-name-field-input-label .k-datetimepicker .k-button {
-    width: 50px;
-    background-color: #008cd6;
-    transition: all 0.2s ease-in-out;
-}
-
-        .group-name-short-name-field-input-label .k-datetimepicker .k-button:hover {
-            background: #2c5f80;
-        }
-
-    .group-name-short-name-field-input-label .k-datetimepicker .k-button .k-button-icon,
-    .group-name-short-name-field-input-label .k-datetimepicker .k-button .k-svg-icon svg {
-        height: 30px !important;
-        width: 30px !important;
-        fill: #fff;
-    }
-
-.motb-tab-strip .k-tabstrip-content {
-    padding: 0;
-    overflow: visible;
-    outline: 0 !important;
-}
-
-.motb-tab-strip.k-tabstrip-top {
-    font-family: 'Poppins', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1;
-}
-
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item {
-        color: #9095B5;
-        font-size: 16px;
-        font-weight: 500;
-        padding: 0 20px 20px;
-    }
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover {
-            background: none;
-        }
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
-            right: 20px;
-            left: 20px;
-            transition: all 0.2s ease-in-out;
-            display: block;
-            visibility: hidden;
-        }
-
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:active,
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active {
-            color: #181E47;
-        }
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
-            border-bottom-width: 5px;
-            border-color: transparent;
-        }
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active::after {
-            color: #181E47;
-            border-color: #008CD6;
-            visibility: visible;
-        }
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
-            border-color: #008CD6;
-            visibility: visible;
-        }
-
-
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item > .k-link {
-            padding-left: 0;
-            padding-right: 0;
-        }
-
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-tabstrip-items {
-        text-transform: none;
-    }
-
-@media (min-width: 576px) {
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child {
-        padding-left: 0;
-    }
-
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child {
-        padding-right: 0;
-    }
-
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child::after {
-        left: 0;
-    }
-
-    .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child::after {
-        right: 0;
-    }
-}
-
-@media (max-width: 1198.98px) {
-    .motb-tab-strip .k-tabstrip-items-wrapper {
-        display: block;
-        white-space: nowrap;
-        overflow: hidden;
-        overflow-x: visible;
+    .table-responsive {
+        margin-bottom: 1rem;
         scrollbar-width: thin;
     }
 
-        .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items {
-            display: block;
+        .table-responsive table {
+            margin: 0;
         }
 
-            .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items .k-item {
-                display: inline-block;
-            }
-}
 
-/* telerik tab strip end */
-/* telerik mod end ------------------------------- */
+    /* Sticky header while scrolling */
+    .grid-responsive-v-h table thead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+    /* table responsive end */
+
+    /* global and helpers start */
+    .element-highlighted {
+        border: 2px solid #00BAF2 !important;
+        background: #f2fcff !important;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;
+    }
+
+    .panel-motb, .panel-motb-highlighted {
+        position: relative;
+        padding: 40px 35px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.4);
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    }
+
+    .panel-motb-highlighted {
+        border: 2px solid #00BAF2;
+    }
+
+    .multi-button-rounded .btn {
+        border-radius: 7px !important;
+    }
+
+    .mb-child-remove .mb-4 {
+        margin-bottom: 0 !important;
+    }
+
+    .c-sky-blue {
+        color: #008cd6 !important;
+    }
+
+    .bg-sky-blue {
+        background-color: #008cd6 !important;
+    }
+
+    .d-flex-items-vh-center {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .d-flex-items-h-center {
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .d-flex-items-v-center {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .img-h-100-w-auto {
+        height: 100% !important;
+        width: auto !important;
+    }
+
+    .img-w-h-100 {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .ls-01 {
+        letter-spacing: 0.01em;
+    }
+
+    .ls-02 {
+        letter-spacing: 0.02em;
+    }
+
+    .ls-03 {
+        letter-spacing: 0.03em;
+    }
+
+    .ls-04 {
+        letter-spacing: 0.04em;
+    }
+
+    .ls-05 {
+        letter-spacing: 0.05em;
+    }
+
+    .overflow-x-hidden {
+        overflow-x: hidden;
+    }
+
+    .body-page-color {
+        background-color: #F1F2F9 !important;
+    }
+
+    @media (min-width: 768px) {
+        .mt-n-70px-md-up {
+            margin-top: -70px !important;
+        }
+    }
+
+
+    @media (min-width: 768px) and (max-width: 991.98px) {
+        .col-md-6-768-992 {
+            flex: 0 0 auto;
+            width: 50%;
+        }
+
+        .col-md-4-768-992 {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .px-4-down-md {
+            padding-right: 1.5rem !important;
+            padding-left: 1.5rem !important;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .px-4-down-lg {
+            padding-right: 1.5rem !important;
+            padding-left: 1.5rem !important;
+        }
+    }
+
+    @media (max-width: 1199.98px) {
+        .px-4-down-xl {
+            padding-right: 1.5rem !important;
+            padding-left: 1.5rem !important;
+        }
+    }
+
+    /* global and helpers end */
+
+    /* bootstrap mod start */
+    .btn-primary {
+        background: #008cd6;
+        border-color: #008cd6;
+    }
+
+        .btn-primary:active, .btn-primary:hover {
+            background: #2c5f80;
+            border-color: #2c5f80;
+        }
+
+        .btn-primary:focus {
+            background: #0074b3;
+            border-color: #0074b3;
+        }
+
+        .btn-primary:disabled {
+            background: #008cd6;
+            border-color: #008cd6;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+
+    .btn-outline-primary {
+        border-color: #008cd6;
+        color: #008cd6;
+    }
+
+        .btn-outline-primary:active, .btn-outline-primary:hover {
+            background: #008cd6;
+            border-color: #008cd6;
+        }
+
+    .form-control, .form-select {
+        height: 48px;
+        border-radius: 9px;
+        font-weight: 400;
+        color: #3A4178;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
+        border: 0;
+    }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+    .form-select {
+        cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+        z-index: 10005;
+    }
+
+    .modal {
+        z-index: 10010;
+    }
+
+    .modal-content {
+        background-color: #F1F2F9;
+        border-radius: 0.75rem;
+    }
+
+    .modal-header {
+        border-top-left-radius: calc(0.75rem - 2px);
+        border-top-right-radius: calc(0.75rem - 2px);
+    }
+
+    .modal-create-new-entry .modal-content {
+        background-color: #fff;
+    }
+
+    .modal-create-new-entry .close {
+        color: #717695;
+        padding: 2px 10px;
+        background-color: #fff;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .modal-create-new-entry .close:hover {
+            color: #e52e2e;
+            transform: rotate(90deg);
+        }
+
+    .modal-create-new-entry .modal-title h4 {
+        font-size: 1rem;
+    }
+
+    .modal-create-new-entry .modal-title h4 {
+        color: #0E0E0E;
+        font-family: 'Tw Cen MT', sans-serif;
+        font-weight: 600;
+        font-size: 1.75rem;
+    }
+
+    .modal-header-blue {
+        background-color: #008cd6;
+        color: #fff;
+    }
+
+        .modal-header-blue .modal-title h4 {
+            color: #fff;
+        }
+
+        .modal-header-blue .modal-title h5 {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .modal-header-blue .close {
+            background-color: transparent;
+            color: #fff;
+        }
+
+    .modal-create-new-entry .modal-body {
+        padding: 0;
+    }
+
+        .modal-create-new-entry .modal-body .group-create-entry-list {
+            padding: 30px;
+            border: 0;
+        }
+
+    /* bootstrap mod end */
+
+
+
+    /* telerik notification start */
+    .custom-notification-parent {
+        position: absolute; /* lets the notifications use this parent for positioning */
+        left: 50%;
+        top: 160px !important;
+        transform: translateX(-50%);
+        z-index: 9876; /* depends on other z-indexes on the page */
+    }
+
+    .custom-positioned-notifications {
+        position: relative; /* force the individual notifications respect the position of their parent */
+        flex-wrap: nowrap !important; /* display the individual notifications in a single column */
+    }
+
+    .custom-notification-parent .k-notification-container .k-notification {
+        min-width: 300px;
+        width: auto;
+        max-width: 600px;
+        height: 42px !important;
+        font-size: 1rem;
+        text-align: center;
+        align-items: center;
+    }
+    /* telerik notification end */
+
+    /* telerik mod start ------------------------------- */
+    /* telerik tab strip start */
+    .motb-tab-strip .k-tabstrip-content {
+        padding: 0;
+        overflow: visible;
+        outline: 0 !important;
+    }
+
+    .motb-tab-strip.k-tabstrip-top {
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+    }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item {
+            color: #9095B5;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 0 20px 20px;
+        }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover {
+                background: none;
+            }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
+                right: 20px;
+                left: 20px;
+                transition: all 0.2s ease-in-out;
+                display: block;
+                visibility: hidden;
+            }
+
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:active,
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active {
+                color: #181E47;
+            }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
+                border-bottom-width: 5px;
+                border-color: transparent;
+            }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active::after {
+                color: #181E47;
+                border-color: #008CD6;
+                visibility: visible;
+            }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
+                border-color: #008CD6;
+                visibility: visible;
+            }
+
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item > .k-link {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-tabstrip-items {
+            text-transform: none;
+        }
+
+    @media (min-width: 576px) {
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child {
+            padding-left: 0;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child {
+            padding-right: 0;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:first-child::after {
+            left: 0;
+        }
+
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:last-child::after {
+            right: 0;
+        }
+    }
+
+    @media (max-width: 1198.98px) {
+        .motb-tab-strip .k-tabstrip-items-wrapper {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            overflow-x: visible;
+            scrollbar-width: thin;
+        }
+
+            .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items {
+                display: block;
+            }
+
+                .motb-tab-strip .k-tabstrip-items-wrapper .k-tabstrip-items .k-item {
+                    display: inline-block;
+                }
+    }
+
+    /* telerik tab strip end */
+    /* telerik mod end ------------------------------- */

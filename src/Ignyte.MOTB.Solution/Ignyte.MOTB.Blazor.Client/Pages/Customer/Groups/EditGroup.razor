@@ -97,204 +97,209 @@ else
     </div>
 
     <TelerikTabStrip Class="motb-tab-strip">
-    <TabStripTab Title="Home" Class="">
-        <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section for-desktop">
-            <div class="container px-0">
-                <div class="row">
-                    <div class="col-md-9">
-                        <div class="group-dashboard-home-desktop-table-total-section">
-                            <div class="active-tournaments-table-section">
-                                <div class="group-dashboard-home-table-title">
-                                    <h5>Active Tournaments</h5>
-                                </div>
-                                <table class="table table-bordered individual-group-table">
-                                    <thead>
-                                    <tr>
-                                        <th scope="col">Tournament</th>
-                                        <th scope="col">Game Type</th>
-                                        <th scope="col">Max. Entries</th>
-                                        <th scope="col">Total Entries</th>
-                                        <th scope="col">Total Players</th>
-                                        <th scope="col">New Entry</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach (var tournament in listTournaments)
-                                    {
-                                        <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
-                                            <td>@tournament.Name</td>
-                                            <td>@tournament.GameType</td>
-                                            <td>@tournament.MaxEntriesPerPlayer/Player</td>
-                                            <td>@tournament.TotalEntryCount</td>
-                                            <td>@tournament.DistinctUserCount</td>
-                                            <td>
-                                                <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
-                                                    <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
-                                                        New Entry
-                                                    </a>
-                                                </div>
-                                            </td>
+
+        <TabStripTab Title="Home" Class="">
+
+            <div class="d-flex flex-column">
+
+            <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section order-2">
+                <div class="container px-0">
+                    <div class="row">
+                                    <div class="col-md-9 for-desktop">
+                            <div class="group-dashboard-home-desktop-table-total-section">
+                                <div class="active-tournaments-table-section">
+                                    <div class="group-dashboard-home-table-title">
+                                        <h5>Active Tournaments</h5>
+                                    </div>
+                                    <table class="table table-bordered individual-group-table">
+                                        <thead>
+                                        <tr>
+                                            <th scope="col">Tournament</th>
+                                            <th scope="col">Game Type</th>
+                                            <th scope="col">Max. Entries</th>
+                                            <th scope="col">Total Entries</th>
+                                            <th scope="col">Total Players</th>
+                                            <th scope="col">New Entry</th>
                                         </tr>
-                                    }
-                                    </tbody>
-                                </table>
+                                        </thead>
+                                        <tbody>
+                                        @foreach (var tournament in listTournaments)
+                                        {
+                                            <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
+                                                <td>@tournament.Name</td>
+                                                <td>@tournament.GameType</td>
+                                                <td>@tournament.MaxEntriesPerPlayer/Player</td>
+                                                <td>@tournament.TotalEntryCount</td>
+                                                <td>@tournament.DistinctUserCount</td>
+                                                <td>
+                                                    <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
+                                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                            New Entry
+                                                        </a>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <EditGroupEntries GroupKey="Key"></EditGroupEntries>
+                                
                             </div>
-                            <EditGroupEntries GroupKey="Key"></EditGroupEntries>
+                        </div>
+                           <div class="col-md px-4-down-xl">
+                            <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
+                                            <div class="all-time-leaderboard-card-section for-desktop">
+                                    <div class="all-time-leaderboard-card-section-title">
+                                        <h5>All-Time Leaderboard</h5>
+                                    </div>
+                                    <div class="leader-board-pts-section">
+                                        @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
+                                        {
+                                            <div class="draft-teams-name-price-total-section">
+                                                <div class="draft-teams-name">
+                                             <h5>@groupLeadeboardUser.Username</h5>
+                                                </div>
+                                                <div class="draft-teams-name-price">
+                                                    <h5>@groupLeadeboardUser.TotalPoints pts</h5>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="tabstrip-chat-sm-up-xl">
+                                    <Social CurrentGroup="CurrentGroup"></Social>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
-                            <div class="all-time-leaderboard-card-section">
-                                <div class="all-time-leaderboard-card-section-title">
+                </div>
+            </div>
+
+            <div class="for-mobile order-1">
+                <div class="select-team-faq">
+                    <div class="container">
+                    <div class="row">
+                    <div class="col-12">
+                    <div class="faq-blocks">
+                        <div class="group-dashboard-home-table-title">
+                            <h5>Active Tournaments</h5>
+                        </div>
+                        <ul class="faq-tab my-entries-mobile-faq-tab">
+                            @foreach (var tournament in listTournaments)
+                            {
+                                <li>
+                                    <a href="javascript:void(0);">
+                                        <div class="team-name-pts-number-section">
+                                            <div class="team-name">
+                                                <h5>@tournament.Name</h5>
+                                            </div>
+                                        </div>
+                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
+                                    </a>
+                                    <div class="faq-content">
+                                        <div class="team-details-section">
+                                            <div class="team-details-inner-list-section">
+                                                <div class="team-details-inner-list-total-section" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
+                                                    <div class="team-details-inner-list-title">
+                                                        <h5>Tournament:</h5>
+                                                    </div>
+                                                    <div class="bracket-name-image-section">
+                                                        <div class="bracket-name">
+                                                            <h5>@tournament.Name</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="team-details-inner-list-total-section">
+                                                    <div class="team-details-inner-list-title">
+                                                        <h5>Game Type:</h5>
+                                                    </div>
+                                                    <div class="bracket-name-image-section">
+                                                        <div class="bracket-name">
+                                                            <h5>@tournament.GameType</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="team-details-inner-list-total-section">
+                                                    <div class="points-gametype-section">
+                                                        <div class="points-text">
+                                                            <h5>Max. Entries:</h5>
+                                                        </div>
+                                                        <div class="points-number">
+                                                            <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="team-details-inner-list-total-section">
+                                                    <div class="points-gametype-section">
+                                                        <div class="points-text">
+                                                            <h5>Total Entries:</h5>
+                                                        </div>
+                                                        <div class="points-number">
+                                                            <h5>@tournament.TotalEntryCount</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="team-details-inner-list-total-section">
+                                                    <div class="points-gametype-section">
+                                                        <div class="points-text">
+                                                            <h5>Total Players:</h5>
+                                                        </div>
+                                                        <div class="points-number">
+                                                            <h5>@tournament.DistinctUserCount</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="team-details-inner-list-total-section">
+                                                    <div class="points-gametype-section">
+                                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                            New Entry
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <EditGroupEntries GroupKey="Key"></EditGroupEntries>
+                    
+                    </div>
+                    </div>
+                    </div>
+                </div>
+                <div class="group-dashboard-home-mobile-leaderboard-section">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="group-dashboard-home-table-title">
                                     <h5>All-Time Leaderboard</h5>
                                 </div>
-                                <div class="leader-board-pts-section">
-                                    @foreach (var groupLeaderboardUser in listGroupLeadeboardUser)
-                                    {
-                                        <div class="draft-teams-name-price-total-section">
-                                            <div class="draft-teams-name">
-                                                <h5>@groupLeaderboardUser.Username</h5>
-                                            </div>
-                                            <div class="draft-teams-name-price">
-                                                <h5>@groupLeaderboardUser.TotalPoints pts</h5>
-                                            </div>
-                                        </div>
-                                    }
-                                </div>
-                            </div>
-                            <div class="group-dashboard-home-desktop-table-chat-section tabstrip-chat tabstrip-chat-sm">
-                                <Social CurrentGroup="CurrentGroup"></Social>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="for-mobile">
-            <div class="select-team-faq">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="faq-blocks">
-                                <div class="group-dashboard-home-table-title">
-                                    <h5>Active Tournaments</h5>
-                                </div>
-                                <ul class="faq-tab my-entries-mobile-faq-tab">
-                                    @foreach (var tournament in listTournaments)
-                                    {
-                                        <li>
-                                            <a href="javascript:void(0);">
-                                                <div class="team-name-pts-number-section">
-                                                    <div class="team-name">
-                                                        <h5>@tournament.Name</h5>
-                                                    </div>
+                                <div class="all-time-leaderboard-card-section">
+                                    <div class="leader-board-pts-section">
+                                        @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
+
+                                        {
+                                            <div class="draft-teams-name-price-total-section">
+                                                <div class="draft-teams-name">
+                                                    <h5>@groupLeadeboardUser.Username</h5>
                                                 </div>
-                                                <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                            </a>
-                                            <div class="faq-content">
-                                                <div class="team-details-section">
-                                                    <div class="team-details-inner-list-section">
-                                                        <div class="team-details-inner-list-total-section" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
-                                                            <div class="team-details-inner-list-title">
-                                                                <h5>Tournament:</h5>
-                                                            </div>
-                                                            <div class="bracket-name-image-section">
-                                                                <div class="bracket-name">
-                                                                    <h5>@tournament.Name</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="team-details-inner-list-total-section">
-                                                            <div class="team-details-inner-list-title">
-                                                                <h5>Game Type:</h5>
-                                                            </div>
-                                                            <div class="bracket-name-image-section">
-                                                                <div class="bracket-name">
-                                                                    <h5>@tournament.GameType</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="team-details-inner-list-total-section">
-                                                            <div class="points-gametype-section">
-                                                                <div class="points-text">
-                                                                    <h5>Max. Entries:</h5>
-                                                                </div>
-                                                                <div class="points-number">
-                                                                    <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="team-details-inner-list-total-section">
-                                                            <div class="points-gametype-section">
-                                                                <div class="points-text">
-                                                                    <h5>Total Entries:</h5>
-                                                                </div>
-                                                                <div class="points-number">
-                                                                    <h5>@tournament.TotalEntryCount</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="team-details-inner-list-total-section">
-                                                            <div class="points-gametype-section">
-                                                                <div class="points-text">
-                                                                    <h5>Total Players:</h5>
-                                                                </div>
-                                                                <div class="points-number">
-                                                                    <h5>@tournament.DistinctUserCount</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="team-details-inner-list-total-section">
-                                                            <div class="points-gametype-section">
-                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
-                                                                    New Entry
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <div class="draft-teams-name-price">
+                                                    <h5>@groupLeadeboardUser.TotalPoints pts</h5>
                                                 </div>
                                             </div>
-                                        </li>
-                                    }
-                                </ul>
-                            </div>
-                            <EditGroupEntries GroupKey="Key"></EditGroupEntries>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="group-dashboard-home-mobile-leaderboard-section">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="group-dashboard-home-table-title">
-                                <h5>All-Time Leaderboard</h5>
-                            </div>
-                            <div class="all-time-leaderboard-card-section">
-                                <div class="leader-board-pts-section">
-                                    @foreach (var groupLeaderboardUser in listGroupLeadeboardUser)
-         
-                                    {
-                                        <div class="draft-teams-name-price-total-section">
-                                            <div class="draft-teams-name">
-                                                <h5>@groupLeaderboardUser.Username</h5>
-                                            </div>
-                                            <div class="draft-teams-name-price">
-                                                <h5>@groupLeaderboardUser.TotalPoints pts</h5>
-                                            </div>
-                                        </div>
-                                    }
+                                        }
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="group-dashboard-home-desktop-table-chat-section tabstrip-chat for-mobile px-3">
-            <Social CurrentGroup="CurrentGroup"></Social>
-        </div>
-    </TabStripTab>
+         </div>
+        </TabStripTab>
 
     <TabStripTab Title="Stats" Class="">
         <StatsForGroup></StatsForGroup>
@@ -305,9 +310,7 @@ else
     </TabStripTab>
 
     <TabStripTab Title="Social">
-        <div class="social-tab tabstrip-chat">
-            <Social CurrentGroup="CurrentGroup"></Social>
-        </div>
+        <Social CurrentGroup="CurrentGroup"></Social>
     </TabStripTab>
 
     <TabStripTab Title="Settings">
