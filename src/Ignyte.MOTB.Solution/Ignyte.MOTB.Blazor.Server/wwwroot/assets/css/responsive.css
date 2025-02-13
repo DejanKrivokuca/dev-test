@@ -953,7 +953,7 @@
     }
 
     .group-name-short-name-field-input-label {
-        margin-bottom: 22px;
+        /*margin-bottom: 22px;*/
     }
 
     .select-pricing-total-section {
@@ -1726,7 +1726,7 @@
     }
 
     .select-view-bracket-section {
-        margin-top: 25px !important;
+        /*margin-top: 25px !important;*/
         margin-bottom: 15px;
     }
 

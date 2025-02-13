@@ -131,7 +131,7 @@ else
                                                 <td>@tournament.MaxEntriesPerPlayer/Player</td>
                                                 <td>@tournament.TotalEntryCount</td>
                                                 <td>@tournament.DistinctUserCount</td>
-                                                <td>
+                                                <td class="text-center">
                                                     <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
                                                         <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
                                                             New Entry

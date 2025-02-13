@@ -5445,6 +5445,9 @@ h6.group-subtitle {
     cursor: pointer;
 }
 
+.dropdown-section .form-select, .tournament-names-section .form-select {
+    height: 57px;
+}
 /* Modals */
 .modal-backdrop {
     z-index: 10005;
@@ -5585,6 +5588,8 @@ h6.group-subtitle {
     padding: 0;
     overflow: visible;
     outline: 0 !important;
+    border:0;
+    background: none;
 }
 
 .motb-tab-strip.k-tabstrip-top {
@@ -5599,6 +5604,9 @@ h6.group-subtitle {
         font-size: 16px;
         font-weight: 500;
         padding: 0 20px 20px;
+        position: relative;
+        background: none;
+        border:0;
     }
 
         .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover {
@@ -5606,10 +5614,13 @@ h6.group-subtitle {
         }
 
         .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
+            display: block;
+            content:"";
+            position: absolute;
+            bottom: 0;
             right: 20px;
             left: 20px;
             transition: all 0.2s ease-in-out;
-            display: block;
             visibility: hidden;
         }
 
@@ -5620,7 +5631,7 @@ h6.group-subtitle {
         }
 
         .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
-            border-bottom-width: 5px;
+            border-bottom: solid 5px transparent;
             border-color: transparent;
         }
 
@@ -5630,7 +5641,14 @@ h6.group-subtitle {
             visibility: visible;
         }
 
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item,
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active:focus,
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active:active,
+        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item.k-active:active:focus {
+            box-shadow: none !important;
+        }
+
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
             border-color: #008CD6;
             visibility: visible;
         }
