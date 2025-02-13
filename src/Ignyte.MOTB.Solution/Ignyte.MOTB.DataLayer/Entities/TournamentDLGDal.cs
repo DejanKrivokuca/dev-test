@@ -11,6 +11,7 @@ using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -445,7 +446,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbTournamentToTeams = TTournamentToTeam.SelectByField("TTournamentKey", tournament.Key);
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", tournament.Key);
 
-            return new TournamentDTO()
+            var retVal =  new TournamentDTO()
             {
                 Key = tournament.Key,
                 Name = tournament.Name,
@@ -458,6 +459,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TBracketSizeKey = tournament.TBracketSizeKey,
                 BracketSize = dbBracketSize?.Size ?? 0,
                 MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer ?? 1,
+                IsStarted = tournament.IsStarted,
+                IsFinished = tournament.IsFinished,
                 OfficialTournamentToGameTypeDTOList = dbOfficialTournamentToGameTypes.Select(a => new OfficialTournamentToGameTypeDTO()
                 {
                     Key = a.Key,
@@ -468,6 +471,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     FantasySalaryCup = a.FantasySalaryCup
                 }).ToList()
             };
+
+            Console.WriteLine(JsonConvert.SerializeObject(retVal));
+
+            return retVal;
         }
 
         /// <summary>

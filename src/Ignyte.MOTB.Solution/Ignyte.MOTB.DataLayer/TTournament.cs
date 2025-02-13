@@ -4,11 +4,11 @@
 // Date		:	11/15/2024 1:58:19 PM
 //
 
+using System.Text.Json.Serialization;
 using Ignyte.MOTB.DataAccess.TournamentGameScores;
 using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
 namespace Ignyte.MOTB.DataLayer
 {
-
     /// <summary>
     /// Data access class for the "TTournament" table.
     /// </summary>
@@ -37,6 +37,12 @@ namespace Ignyte.MOTB.DataLayer
         #endregion
 
         #region Properties
+
+        [JsonIgnore]
+        public bool IsStarted => DateTime.Now > DateTimeStart && (DateTimeEnd == null || DateTimeEnd > DateTime.Now);
+
+        [JsonIgnore]
+        public bool IsFinished => DateTimeEnd != null && DateTime.Now > DateTimeEnd;
 
         #endregion
 

@@ -35,6 +35,7 @@ public partial class Entry
         Points = data.Points;
         PossiblePoints = data.PossiblePoints;
         IsCompleted = data.IsCompleted;
+        IsEntryValidForEdit = data.IsEntryValidForEdit;
     }
 
     [Fetch]

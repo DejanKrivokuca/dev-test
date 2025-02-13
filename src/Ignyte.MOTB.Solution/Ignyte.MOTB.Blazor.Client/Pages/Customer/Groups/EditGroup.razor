@@ -132,11 +132,20 @@ else
                                                 <td>@tournament.TotalEntryCount</td>
                                                 <td>@tournament.DistinctUserCount</td>
                                                 <td class="text-center">
-                                                    <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
-                                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
-                                                            New Entry
-                                                        </a>
-                                                    </div>
+                                                    @if (EnabledForNewEntry(tournament))
+                                                    {
+                                                        <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
+                                                            <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                                New Entry
+                                                            </a>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <div class="official-tournament-card-team-icon">
+                                                            <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                        </div>
+                                                    }
                                                 </td>
                                             </tr>
                                         }

@@ -68,10 +68,10 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                         Team1PreviousTGameKey = g.Team1PreviousTGameKey,
                         Team2PreviousTGameKey = g.Team2PreviousTGameKey,
                         WinnerTTeamKey = g.WinnerTTeamKey,
-                        Team1Score = g.Team1Score, 
+                        Team1Score = g.Team1Score,
                         Team2Score = g.Team2Score,
                         DateTimeStart = DateTime.Now,
-                        RoundNumber =  g.RoundNumber,
+                        RoundNumber = g.RoundNumber,
                         GameNumber = g.GameNumber
                     }).ToList()
 
@@ -82,7 +82,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
         }
 
         [Update]
-        private void Update([Inject] ITraditionalEntryDal dal)
+        private async Task Update([Inject] ITraditionalEntryDal dal)
         {
             using (BypassPropertyChecks)
             {
@@ -98,20 +98,21 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                     DateTimeUpdated = DateTimeUpdated,
                     GameList = GetGameList()
                 };
-                dal.UpdateAsync(data);
+
+                await dal.UpdateAsync(data);
             }
         }
 
         [DeleteSelf]
-        private void DeleteSelf([Inject] ITraditionalEntryDal dal)
+        private async Task DeleteSelfAsync([Inject] ITraditionalEntryDal dal)
         {
-            Delete(ReadProperty(KeyProperty), dal);
+            await DeleteAsync(ReadProperty(KeyProperty), dal);
         }
 
         [Delete]
-        private void Delete(Guid key, [Inject] ITraditionalEntryDal dal)
+        private async Task DeleteAsync(Guid key, [Inject] ITraditionalEntryDal dal)
         {
-            dal.DeleteAsync(key);
+            await dal.DeleteAsync(key);
         }
 
         [DeleteSelfChild]

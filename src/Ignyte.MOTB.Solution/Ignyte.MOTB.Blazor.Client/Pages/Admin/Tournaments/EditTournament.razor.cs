@@ -168,12 +168,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 }
                 else
                 {
+                    Logger.LogError("Tournament save failed {ErrorObject}", vm.ViewModelErrorText);
                     TNS.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                TNS.ShowError($"Tournament save failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Tournament save failed {ErrorObject}", ex);
+                TNS.ShowError($"Tournament save failed: {ex.Message}");
             }
             await vm.SaveAsync();
         }
@@ -201,6 +203,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 }
                 else
                 {
+                    Logger.LogError("Team {TeamName} already added.", tournamentToTeamDTO.TeamName);
                     TNS.ShowError($"Team {tournamentToTeamDTO.TeamName} already added.");
                 }
 

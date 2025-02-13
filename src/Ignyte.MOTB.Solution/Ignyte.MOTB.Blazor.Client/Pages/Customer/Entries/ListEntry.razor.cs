@@ -1,12 +1,9 @@
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
@@ -22,7 +19,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
@@ -35,8 +31,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
+        private readonly Dictionary<string, bool> _entryEditStates = new();
 
-        public TelerikNotification? NotificationReference { get; set; }
 
         public ListEntry()
         {
@@ -125,59 +121,113 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 };
 
                 string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                _entryListProvider = async req =>
-                {
-                    try
-                    {
-                        var entryListQueryPageObject = new EntryListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = _nameFilter.Trim(),
-                            TypeSearchTerm = _typeFilter.Trim(),
-                            UserIdSearchTerm = await GetUserId()
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
-                        await vm.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Entry>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Entry>(
-                            items: (List<Entry>) [],
-                            totalItemCount: 0);
-                    }
-                };
+                DefineItemsProviderLambda();
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _entryListProvider = async req =>
+            {
+                try
+                {
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameFilter.Trim(),
+                        TypeSearchTerm = _typeFilter.Trim(),
+                        UserIdSearchTerm = await GetUserId()
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+                    await PrecomputeEditStates();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>) [],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>) [],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private async Task<bool> ShouldEnableEditForEntry(Entry entry)
+        {
+            return (entry.TIdentityUserId == await GetUserId());
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task PrecomputeEditStates()
+        {
+            // Iterate over your entries and precompute edit states
+            foreach (var entry in vmEntryList.Model) // Assuming you have a list of entries
+            {
+                _entryEditStates[entry.Key.ToString()] = await ShouldEnableEditForEntry(entry);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private bool IsEditDisabled(Entry entry)
+        {
+            // Return true if the entry should be disabled, false otherwise
+            var retVal = !_entryEditStates.TryGetValue(entry.Key.ToString(), out var isEnabled) || !isEnabled;
+            return retVal;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="checkedTournament"></param>
+        /// <returns></returns>
+        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        {
+            return checkedTournament is { IsStarted: false, IsFinished: false };
         }
 
         /// <summary>
@@ -188,7 +238,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <returns></returns>
         private Task EditEntry(Guid entryKey, string entryType)
         {
+            return CommonEntry(entryKey, entryType);
+        }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
+        private Task DetailsEntry(Guid entryKey, string entryType)
+        {
+
+            return CommonEntry(entryKey, entryType);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
+        private Task CommonEntry(Guid entryKey, string entryType)
+        {
             switch (entryType)
             {
                 case "Traditional":
@@ -202,6 +274,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                     break;
 
             }
+
             return Task.CompletedTask;
         }
 

@@ -19,6 +19,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             TBracketSizeKey = data.TBracketSizeKey;
             MasterTBracketKey = data.MasterTBracketKey;
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+            IsStarted = data.IsStarted;
+            IsFinished = data.IsFinished;
         }
     }
 }

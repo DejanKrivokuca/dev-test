@@ -23,6 +23,7 @@ namespace Ignyte.MOTB.DataAccess.Entries
         public string GroupName { get; set; } = string.Empty;
 
         public bool? IsGroupPublic { get; set; }
+        public bool? IsEntryValidForEdit { get; set; }
 
         public Guid? TBracketKey { get; set; }
 

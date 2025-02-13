@@ -1,16 +1,15 @@
 ﻿using Csla;
 using Csla.Data;
 using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams;
-using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
 {
     public partial class FantasyEntry
     {
-
         [Create, RunLocal]
         private void Create()
         {
@@ -62,19 +61,21 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                     DateTimeEntered = DateTime.Now,
                     DateTimeUpdated = DateTime.Now,
                     CreatedBy = CreatedBy,
-                    FantasyDraftedTeamList = FantasyDraftedTeamList.Select(fdt => new DataAccess.FantasyDraftedTeams.FantasyDraftedTeamDTO()
-                    {
-                        TeamKey = fdt.TeamKey,
-                        CreatedBy = UserService.CurrentUserName(ApplicationContext),
-                    }).ToList()
+                    FantasyDraftedTeamList = FantasyDraftedTeamList.Select(fdt =>
+                        new DataAccess.FantasyDraftedTeams.FantasyDraftedTeamDTO()
+                        {
+                            TeamKey = fdt.TeamKey,
+                            CreatedBy = UserService.CurrentUserName(ApplicationContext),
+                        }).ToList()
                 };
+
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;
             }
         }
 
         [Update]
-        private void Update([Inject] IFantasyEntryDal dal)
+        private async Task Update([Inject] IFantasyEntryDal dal)
         {
             using (BypassPropertyChecks)
             {
@@ -90,20 +91,21 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                     LastUpdatedBy = LastUpdatedBy,
                     FantasyDraftedTeamList = GetFantasyDraftedTeamList()
                 };
-                dal.UpdateAsync(data);
+
+                await dal.UpdateAsync(data);
             }
         }
 
         [DeleteSelf]
-        private void DeleteSelf([Inject] IFantasyEntryDal dal)
+        private async Task DeleteSelfAsync([Inject] IFantasyEntryDal dal)
         {
-            Delete(ReadProperty(KeyProperty), dal);
+            await DeleteAsync(ReadProperty(KeyProperty), dal);
         }
 
         [Delete]
-        private void Delete(Guid key, [Inject] IFantasyEntryDal dal)
+        private async Task DeleteAsync(Guid key, [Inject] IFantasyEntryDal dal)
         {
-            dal.DeleteAsync(key);
+            await dal.DeleteAsync(key);
         }
 
         [DeleteSelfChild]

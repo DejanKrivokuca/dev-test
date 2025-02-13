@@ -25,215 +25,246 @@
 @inject ILogger<FantasyEntry> Logger
 @inherits CustomComponentBase
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <StaticText>
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@* <h3>Fantasy Entry</h3> *@
 
 @if (!IsInteractive || vm.Model == null)
 {
-
     <StaticText>
         <p>Loading Fantasy Entry ...</p>
     </StaticText>
-
 }
 else
 {
-    <MainContainer>
-        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
-            <div class="container">
-                <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
-                    <div class="col-lg-7 col-xl-8">
-                        <div class="group-dashboard-home-desktop-top-title-icon-section">
-                            <div class="individual-group-section-title">
-                                <h4 class="mb-3">@tournament?.Name Fantasy Tournament Entry</h4>
-                                <div class="below-title-btn-container btn-group-responsive-max-768">
-                                    <button class="btn-base btn-sky-blue" @onclick="PickForMe" title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</button>
-                                    @*<a class="btn-base btn-default" href="#">Link Existing Entry</a>*@
-                                    <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
-                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</button>
+    <TelerikRootComponent>
+        <MainContainer>
+            <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+                <div class="container">
+                    <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+                        <div class="col-lg-7 col-xl-8">
+                            <div class="group-dashboard-home-desktop-top-title-icon-section">
+                                <div class="individual-group-section-title">
+                                    <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
+                                    <div class="below-title-btn-container btn-group-responsive-max-768">
+                                        @if (EnabledForNewEntry(CurrentTournament))
+                                        {
+                                            <button class="btn-base btn-sky-blue" @onclick="PickForMe" title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</button>
+                                            <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn-base btn-secondary" disabled>Pick For Me</button>
+                                            <button type="button" class="btn-base btn-secondary" disabled>Copy Existing Entry</button>
+                                        }
+                                        <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To my entries</button>
+                                    </div>
                                 </div>
-                            </div>
 
-                        </div>
-                    </div>
-                    <div class="col-lg-5 col-xl-4">
-                        <div class="row input-label-button-group">
-                            <div class="col-8 col-sm-9 col-lg-8">
-                                <div class="official-tournament-dashboard-search-field-section">
-                                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))" UseInternalCss="false"></TextInputRow>
-                                </div>
-                            </div>
-                            <div class="col-4 col-sm-3 col-lg-4 ps-0">
-                                <div class="view-bracket-button-section">
-                                    <span class="d-block">&nbsp;</span>
-                                    <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
-                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-8 mb-4">
-                        <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
-                            <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
-                                <div class="group-create-entry-left-side-title">
-                                    <h4>Draft Your Teams</h4>
+                        <div class="col-lg-5 col-xl-4">
+                            <div class="row input-label-button-group">
+                                <div class="col-8 col-sm-9 col-lg-8">
+                                    <div class="official-tournament-dashboard-search-field-section">
+                                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))" UseInternalCss="false"></TextInputRow>
+                                    </div>
                                 </div>
-                                <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                                    <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                <div class="col-4 col-sm-3 col-lg-4 ps-0">
+                                    <div class="view-bracket-button-section">
+                                        <span class="d-block">&nbsp;</span>
+                                        @if (EnabledForNewEntry(CurrentTournament))
+                                        {
+                                            <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn-base btn-secondary" disabled>Save</button>
+                                        }
+                                    </div>
                                 </div>
                             </div>
-                            <div class="group-create-entry-list">
-                                <div class="group-dashboard-chatbox-contact-user-btn">
-                                    @foreach (var team in tournamentToTeams)
-                                    {
-                                        <div class="row group-create-entry-list-row pe-2 pe-md-0">
-                                            <div class="col-8">
-                                                <div class="row">
-                                                    @*                                                     <div class="col-4 col-md-3 d-flex-items-v-center">
-                                                        <div class="group-create-entry-team-image">
-                                                            <img src="assets/images/uk.png" alt="">
-                                                        </div>
-                                                    </div> *@
-                                                    <div class="col-12 col-md-12">
-                                                        <div class="row h-100">
-                                                            <div class="col-md-8 d-flex-items-v-center team-title"><h3><span class="seed">@team.Seed</span> @team.TeamName</h3></div>
-                                                            <div class="col-md-4 d-flex-items-vh-center text-center entry-info">
-                                                                <span class="d-inline-block mx-1">Overall @team.OverallRecord</span>
-                                                                <span class="d-inline-block mx-1">SEC @team.ConferenceRecord</span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
+                                <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                    <div class="group-create-entry-left-side-title">
+                                        <h4>Draft Your Teams</h4>
+                                    </div>
+                                    <div class="group-dashboard-chatbox-left-side-contact-search-btn">
+                                        <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                    </div>
+                                </div>
+                                <div class="group-create-entry-list">
+                                    <div class="group-dashboard-chatbox-contact-user-btn">
+                                        @foreach (var team in tournamentToTeams)
+                                        {
+                                            <div class="row group-create-entry-list-row pe-2 pe-md-0">
+                                                <div class="col-8">
+                                                    <div class="row">
+                                                        <div class="col-12 col-md-12">
+                                                            <div class="row h-100">
+                                                                <div class="col-md-8 d-flex-items-v-center team-title"><h3><span class="seed">@team.Seed</span> @team.TeamName</h3></div>
+                                                                <div class="col-md-4 d-flex-items-vh-center text-center entry-info">
+                                                                    <span class="d-inline-block mx-1">Overall @team.OverallRecord</span>
+                                                                    <span class="d-inline-block mx-1">SEC @team.ConferenceRecord</span>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
+
+                                                </div>
+
+                                                <div class="col-4">
+                                                    <div class="row h-100">
+                                                        <div class="col-8 d-flex-items-vh-center">
+
+                                                            <h4>$@team.FantasyValue</h4>
+
+                                                        </div>
+
+                                                        <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
+                                                            @if (EnabledForNewEntry(CurrentTournament))
+                                                            {
+                                                                <button type="button" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
+                                                                    <i class=@IsTeamSelectedIClass(team)></i>
+                                                                </button>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="official-tournament-card-team-icon">
+                                                                    <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    
+                                                    </div>
                                                 </div>
 
                                             </div>
-
-                                            <div class="col-4">
-                                                <div class="row h-100">
-                                                    <div class="col-8 d-flex-items-vh-center">
-
-                                                        <h4>$@team.FantasyValue</h4>
-
-                                                    </div>
-                                                    <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
-                                                        <button type="button" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
-                                                            <i class=@IsTeamSelectedIClass(team)></i>
-                                                        </button>
-                                                    </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="group-create-entry-right-section">
+                                <div class="create-entry-title-section">
+                                    <div class="row entry-selected-label">
+                                        <div class="col-10 entry-total">
+                                            <h4>$@TotalFantasyValue/ @fantasyTournamentSalaryCap </h4>
+                                        </div>
+                                        <div class="col-2">
+                                            @if (EnabledForNewEntry(CurrentTournament))
+                                            {
+                                                <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="Remove all teams">
+                                                    <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <div class="official-tournament-card-team-icon">
+                                                    <i class="fa-solid fa-lock-keyhole fa-2x"></i>
                                                 </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="create-entry-selected">
+                                    @foreach (var team in selectedTeams)
+                                    {
+                                        <div class="row entry-selected-label">
+                                            <div class="col-8 d-flex-items-v-center team-title">
+                                                <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
                                             </div>
-
+                                            <div class="col-2 px-0">$@team.FantasyValue</div>
+                                            <div class="col-2">
+                                                @if (EnabledForNewEntry(CurrentTournament))
+                                                {
+                                                    <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
+                                                        <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <div class="official-tournament-card-team-icon">
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                    </div>
+                                                }
+                                            </div>
                                         </div>
                                     }
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="group-create-entry-right-section">
-                            <div class="create-entry-title-section">
-                                <div class="row entry-selected-label">
-                                    <div class="col-10 entry-total">
-                                        <h4>$@TotalFantasyValue/ @fantasyTournamentSalaryCap </h4>
-                                    </div>
-                                    <div class="col-2">
-                                        <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="Remove all teams">
-                                            <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="create-entry-selected">
-                                @foreach (var team in selectedTeams)
-                                {
-                                    <div class="row entry-selected-label">
-                                        <div class="col-8 d-flex-items-v-center team-title">
-                                            <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
-                                        </div>
-                                        <div class="col-2 px-0">$@team.FantasyValue</div>
-                                        <div class="col-2">
-                                            <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
-                                                <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </section>
-    </MainContainer>
+            </section>
+        </MainContainer>
 
-    <!-- Modal -->
-    <div class="modal modal-create-new-entry fade" id="existingFanatasyEntriesModal" tabindex="-1" role="dialog" aria-labelledby="existingFanatasyEntriesModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
-            <div class="modal-content">
-                <div class="modal-header modal-header-blue">
-                    <div class="modal-title" id="existingFanatasyEntriesModalLabel">
-                        <h5>Fantasy entries for tournament</h5>
-                        <h4>@tournament?.Name</h4>
+        <!-- Modal -->
+        <div class="modal modal-create-new-entry fade" id="existingFanatasyEntriesModal" tabindex="-1" role="dialog" aria-labelledby="existingFanatasyEntriesModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-blue">
+                        <div class="modal-title" id="existingFanatasyEntriesModalLabel">
+                            <h5>Fantasy entries for tournament</h5>
+                            <h4>@CurrentTournament?.Name</h4>
+                        </div>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">
+                                <i class="fa fa-times fa-2x"></i>
+                            </span>
+                        </button>
                     </div>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">
-                            <i class="fa fa-times fa-2x"></i>
-                        </span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="group-create-entry-list">
-                        <div class="group-dashboard-chatbox-contact-user-btn">
-                            @if (IsModalLoading)
-                            {
-                                <p>Loading...</p>
-                            }
-                            else if (fantasyEntries != null && fantasyEntries.Any())
-                            {
-                                <table class="table table-striped table-hover table-bordered align-middle individual-group-table-sm">
-                                    <thead class="table-primary">
+                    <div class="modal-body">
+                        <div class="group-create-entry-list">
+                            <div class="group-dashboard-chatbox-contact-user-btn">
+                                @if (IsModalLoading)
+                                {
+                                    <p>Loading...</p>
+                                }
+                                else if (fantasyEntries != null && fantasyEntries.Any())
+                                {
+                                    <table class="table table-striped table-hover table-bordered align-middle individual-group-table-sm">
+                                        <thead class="table-primary">
                                         <tr>
                                             <th scope="col" class="col-title">Name</th>
                                             <th scope="col" class="text-center col-title">Action</th>
                                         </tr>
-                                    </thead>
-                                    <tbody>
+                                        </thead>
+                                        <tbody>
                                         @foreach (var fantasyEntry in fantasyEntries)
                                         {
                                             var teamsCount = TeamsCountAndValues(fantasyEntry, out var teamText, out var teamsValue);
 
                                             <tr >
-                                            <td >
-                                                @fantasyEntry.Name (@teamsCount @teamText, value: @teamsValue)
-                                            </td >
-                                            <td class="text-center">
-                                                <button type="button" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
-                                                    <i class="fa-sharp fa-solid fa-plus"></i >
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    }
-                                    </tbody>
-                                </table>
-                            }
-                            else
-                            {
-                                <p>No items available</p>
-                            }
+                                                <td >
+                                                    @fantasyEntry.Name (@teamsCount @teamText, value: @teamsValue)
+                                                </td >
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
+                                                        <i class="fa-sharp fa-solid fa-plus"></i >
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        }
+                                        </tbody>
+                                    </table>
+                                }
+                                else
+                                {
+                                    <p>No items available</p>
+                                }
+                            </div>
                         </div>
                     </div>
+                    <div class="modal-footer"></div>
                 </div>
-                <div class="modal-footer"></div>
             </div>
         </div>
-    </div>
+    </TelerikRootComponent>
 }

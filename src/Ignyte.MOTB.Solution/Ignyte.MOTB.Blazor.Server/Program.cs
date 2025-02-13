@@ -42,7 +42,7 @@ builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
 builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
-builder.Services.AddSingleton<TelerikNotificationService>();
+builder.Services.AddScoped<TelerikNotificationService>();
 
 builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment>();
 

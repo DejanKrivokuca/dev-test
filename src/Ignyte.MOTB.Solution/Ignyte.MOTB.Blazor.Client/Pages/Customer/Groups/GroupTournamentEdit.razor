@@ -32,7 +32,7 @@
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@if (groupToTournamentViewModel.Model == null || !IsInteractive)
+@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || !IsInteractive)
 {
     <MainContainer>
         <div class="row">
@@ -66,17 +66,28 @@ else
         </div>
         <div class="col-xl">
             <div class="view-bracket-button-section">
-                @if(gameTypeName == "Traditional")
+                @if (EnabledForNewEntry(CurrentTournament))
                 {
-                    <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-1">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
-                }
-                else if(gameTypeName == "Fantasy")
-                {
-                    <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-1">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    @if (gameTypeName == "Traditional")
+                    {
+                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    }
+                    else if (gameTypeName == "Fantasy")
+                    {
+                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    }
+                    else
+                    {
+                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    }
                 }
                 else
                 {
-                    <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-1">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
+                    <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
                 }
             </div>
         </div>
@@ -199,7 +210,14 @@ else
                                 }
                                 else
                                 {
-                                    <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                    @if (EnabledForNewEntry(CurrentTournament))
+                                    {
+                                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                    }
                                 }
                             </TemplateColumn>
                         </QuickGrid>

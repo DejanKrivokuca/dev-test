@@ -145,6 +145,14 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             set => SetProperty(IsCompletedProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsEntryValidForEditProperty = RegisterProperty<bool>(c => c.IsEntryValidForEdit);
+        public bool? IsEntryValidForEdit
+        {
+            get => GetProperty(IsEntryValidForEditProperty);
+            set => SetProperty(IsEntryValidForEditProperty, value);
+        }
+
+
     }
 }
 

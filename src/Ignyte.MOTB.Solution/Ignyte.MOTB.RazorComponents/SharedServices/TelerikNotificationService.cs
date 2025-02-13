@@ -10,7 +10,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedServices
 
         private void ShowNotification(string text, string theme = "primary")
         {
-            Console.WriteLine("Dosli u notification servis");
             var notification = new NotificationModel
             {
                 Text = text,

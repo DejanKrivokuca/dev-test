@@ -276,14 +276,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="TraditionalEntry"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
         public async Task<TraditionalEntryDTO> InsertAsync(TraditionalEntryDTO entry)
         {
             TransactionHelper.BeginTransaction();
-
             try
             {
+                await CheckIfTournamentStartedOrFinished(entry);
+
                 // Create bracket
                 var dbBracket = new TBracket()
                 {
@@ -347,7 +348,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="TraditionalEntry"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
         public async Task<TraditionalEntryDTO> UpdateAsync(TraditionalEntryDTO entry)
         {
@@ -355,6 +356,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             TransactionHelper.BeginTransaction();
             try
             {
+                await CheckIfTournamentStartedOrFinished(entry);
 
                 if (await TTraditionalEntry.ExistsAsync(new TTraditionalEntryPrimaryKey(entry.Key)))
                 {
@@ -389,6 +391,36 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return await Task.FromResult(entry);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        private static async Task CheckIfTournamentStartedOrFinished(TraditionalEntryDTO entry)
+        {
+            var dbGroupToTournament = await TGroupToTournament.SelectOneAsync(new TGroupToTournamentPrimaryKey(entry.TGroupToTournamentKey));
+            if (dbGroupToTournament != null)
+            {
+                var dbTournament =
+                    await TTournament.SelectOneAsync(new TTournamentPrimaryKey(dbGroupToTournament.TTournamentKey));
+                if (dbTournament != null)
+                {
+                    if (dbTournament is { IsStarted: true, IsFinished: false }) throw new Exception("Tournament started!!");
+                    if (dbTournament is { IsStarted: false, IsFinished: true }) throw new Exception("Tournament finished!!");
+
+                }
+                else
+                {
+                    throw new Exception("Tournament does not exist!!");
+                }
+            }
+            else
+            {
+                throw new Exception("GroupToTournament does not exist!!");
+            }
         }
 
         /// <summary>

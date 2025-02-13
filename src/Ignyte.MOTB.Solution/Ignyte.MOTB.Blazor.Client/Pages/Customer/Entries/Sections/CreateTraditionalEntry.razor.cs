@@ -40,11 +40,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
-        private Tournament? tournament = null;
+        private Tournament? CurrentTournament { get; set; }
         private List<Game> tournamentGames = new List<Game>();
         BracketWinnerSelection? bracketWinnerSelection;
 
@@ -87,7 +86,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved entry"));
+                TNS.ShowSuccess("Successfully saved entry");
             }
         }
 
@@ -149,12 +148,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 if (traditionalEntryViewModel.Exception != null)
                 {
-                    NotificationReference?.ShowError($"Traditional entry save failed: {traditionalEntryViewModel.Exception.Message}");
+                    Logger.LogError("Traditional entry save failed: {ErrorObject}", traditionalEntryViewModel.Exception);
+                    TNS.ShowError($"Traditional entry save failed: {traditionalEntryViewModel.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-                NotificationReference?.ShowError($"Traditional entry save failed: {ex.Message}");
+                Logger.LogError("Traditional entry save failed: {ErrorObject}", ex.Message);
+                TNS.ShowError($"Traditional entry save failed: {ex.Message}");
             }
         }
 
@@ -192,7 +193,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     }
                     else
                     {
-                        NotificationReference?.ShowError($"Games are not properly setup, game (round,number ) =({game.RoundNumber},{game.GameNumber})");
+                        Logger.LogError("Games are not properly setup, game (round,number ) =({RoundNumber}, {GameNumber})", game.RoundNumber, game.GameNumber);
+                        TNS.ShowError($"Games are not properly setup, game (round,number ) =({game.RoundNumber},{game.GameNumber})");
                     }
                 }
             }
@@ -216,7 +218,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     break;
                 case PageOperation.Edit:
                     await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
-                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "Traditional entry is saved."));
+                    TNS.ShowSuccess("Traditional entry is saved.");
                     StateHasChanged();
                     break;
                 default:
@@ -258,7 +260,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             bracketWinnerSelection?.ReloadGames(currentGames);
 
-            NotificationReference.ShowInfo("Existing Traditional Entry loaded");
+            TNS.ShowInfo("Existing Traditional Entry loaded");
         }
         #endregion
 
@@ -283,7 +285,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         private int GetBracketSize()
         {
-            return tournament?.BracketSize ?? 0;
+            return CurrentTournament?.BracketSize ?? 0;
         }
 
         private List<Game> GetBracketInitialGames()
@@ -299,12 +301,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
 
-            var games = (await gameListPortal.FetchAsync(tournament.MasterTBracketKey)).ToList();
+            var games = (await gameListPortal.FetchAsync(CurrentTournament.MasterTBracketKey)).ToList();
             BrockeConnectionWithOldBracketAndGames(games);
             if (games != null)
             {
@@ -314,15 +316,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         private async Task DataLoadForEditOperation(TraditionalEntry traditionalEntry)
         {
-            var groupToTournament = await groupToTournamentPortal.FetchAsync(traditionalEntry.TGroupToTournamentKey);
-            var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
-            officialTournamentToGameTypeKey = traditionalEntry.TOfficialTournamentToGameTypeKey;
-
-            var games = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();
-            if (games != null)
+            if (traditionalEntry != null)
             {
-                tournamentGames.AddRange(games);
+                var groupToTournament =
+                    await groupToTournamentPortal.FetchAsync(traditionalEntry.TGroupToTournamentKey);
+                var tournamentKey = groupToTournament.TTournamentKey;
+                CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                officialTournamentToGameTypeKey = traditionalEntry.TOfficialTournamentToGameTypeKey;
+
+                var games = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();
+                if (games != null)
+                {
+                    tournamentGames.AddRange(games);
+                }
             }
         }
 
@@ -368,6 +374,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     game.Team2PreviousTGameKey = gameNewIds[currentGameTeam2PreviousTGameKey];
                 }
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="checkedTournament"></param>
+        /// /// <returns></returns>
+        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        {
+            return checkedTournament is { IsStarted: false, IsFinished: false };
         }
     }
 }

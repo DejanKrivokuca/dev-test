@@ -13,7 +13,7 @@ builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
 
-builder.Services.AddSingleton<TelerikNotificationService>();
+builder.Services.AddScoped<TelerikNotificationService>();
 
 builder.Services.AddMemoryCache();
 

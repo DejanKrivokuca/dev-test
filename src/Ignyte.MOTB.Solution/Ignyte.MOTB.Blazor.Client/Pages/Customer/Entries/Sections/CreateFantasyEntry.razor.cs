@@ -28,7 +28,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public Guid? officialTournamentToGameTypeKey { get; set; }
 
-        private Tournament? tournament = null;
+        private Tournament? CurrentTournament { get; set; }
         public List<TournamentToTeam> tournamentToTeams { get; set; } = new List<TournamentToTeam>();
         public List<TournamentToTeam> selectedTeams = new List<TournamentToTeam>();
         public int TotalFantasyValue => selectedTeams.Sum(team => team.FantasyValue);
@@ -39,7 +39,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -80,12 +79,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(Key));
                 _currentOperation = PageOperation.Edit;
                 await DataLoadForEditOperation(vm.Model);
-
             }
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved entry"));
+                TNS.ShowSuccess("Successfully saved entry");
             }
         }
 
@@ -172,13 +170,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 if (vm.Exception != null)
                 {
-                    NotificationReference?.ShowError($"Fantasy entry save failed: {vm.Exception.Message}");
+                    Logger.LogError("Fantasy entry save failed: {ErrorObject}", vm.Exception);
+                    TNS.ShowError($"Fantasy entry save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-
-                NotificationReference?.ShowError($"Fantasy entry save failed: {ex.Message}");
+                Logger.LogError("Fantasy entry save failed: {ErrorObject}", ex);
+                TNS.ShowError($"Fantasy entry save failed: {ex.Message}");
             }
         }
 
@@ -202,7 +201,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     break;
                 case PageOperation.Edit:
                     await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(vm.Model.Key));
-                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "Fantasy entry is saved."));
+                    TNS.ShowSuccess("Fantasy entry is saved.");
                     StateHasChanged();
                     break;
                 default:
@@ -238,7 +237,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             selectedTeams = AddRandomElementsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap);
 
-            NotificationReference?.ShowInfo("Pick For Me selected");
+            TNS.ShowInfo("Pick For Me selected");
             return Task.CompletedTask;
         }
 
@@ -383,7 +382,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
 
@@ -391,7 +390,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
 
             fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
-
         }
 
         /// <summary>
@@ -401,19 +399,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <returns></returns>
         private async Task DataLoadForEditOperation(FantasyEntry fantasyEntry)
         {
-            officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
-            var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
-            var tournamentKey = groupToTournament.TTournamentKey;
-            tournament = await tournamentPortal.FetchAsync(tournamentKey);
+            if(vm.Model != null){
+                officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
+                var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
+                var tournamentKey = groupToTournament.TTournamentKey;
+                CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
-            // Get all teams
-            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
-            var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
+                // Get all teams
+                tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+                var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
 
-            // Get currently selected teams
-            selectedTeams = tournamentToTeams.Where(x => currentlySelectedTeamKeys.Contains(x.TTeamKey)).ToList();
+                // Get currently selected teams
+                selectedTeams = tournamentToTeams.Where(x => currentlySelectedTeamKeys.Contains(x.TTeamKey)).ToList();
 
-            fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
+                fantasyTournamentSalaryCap =
+                    (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey))
+                    .FantasySalaryCup ?? -1;
+            }
 
         }
 
@@ -429,14 +431,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 if (currentTotalFantasyValue + tournamentToTeam.FantasyValue > fantasyTournamentSalaryCap)
                 {
-                    NotificationReference?.ShowError("Fantasy value limit exceeded");
+                    Logger.LogError("Fantasy value limit exceeded");
+                    TNS.ShowError("Fantasy value limit exceeded");
                     return;
                 }
 
                 selectedTeams.Add(tournamentToTeam);
             }
         }
-
 
         /// <summary>
         /// 
@@ -491,6 +493,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="checkedTournament"></param>
+        /// <returns></returns>
+        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        {
+            return checkedTournament is { IsStarted: false, IsFinished: false };
+        }
     }
 }

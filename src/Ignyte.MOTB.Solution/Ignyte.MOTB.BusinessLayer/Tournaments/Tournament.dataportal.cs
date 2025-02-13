@@ -45,6 +45,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             GameType = data.GameType;
             TotalEntryCount = data.TotalEntryCount;
             DistinctUserCount = data.DistinctUserCount;
+            IsStarted = data.IsStarted;
+            IsFinished = data.IsFinished;
         }
 
         [Fetch]

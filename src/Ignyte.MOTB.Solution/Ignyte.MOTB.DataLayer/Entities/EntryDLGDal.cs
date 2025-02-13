@@ -352,6 +352,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var teamName = string.Empty;
             var isCompleted = false;
             var isGroupPublic = false;
+            var isEntryValidForEdit = true;
 
             if (item.TOfficialTournamentToGameTypeKey != null)
             {
@@ -366,6 +367,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     if (dbTournament != null)
                     {
                         tournamentName = dbTournament.Name;
+                        isEntryValidForEdit = dbTournament is { IsStarted: false, IsFinished: false };
                     }
                 }
             }
@@ -428,7 +430,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Rank = 0,
                 Points = 0,
                 PossiblePoints = 0,
-                IsCompleted = isCompleted
+                IsCompleted = isCompleted,
+                IsEntryValidForEdit = isEntryValidForEdit
             };
         }
 

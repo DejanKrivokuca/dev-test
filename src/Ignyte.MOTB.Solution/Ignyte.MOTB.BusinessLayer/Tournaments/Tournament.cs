@@ -92,6 +92,20 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(DateTimeEndProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsStartedProperty = RegisterProperty<bool>(c => c.IsStarted);
+        public bool IsStarted
+        {
+            get => GetProperty(IsStartedProperty);
+            set => LoadProperty(IsStartedProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsFinishedProperty = RegisterProperty<bool>(c => c.IsFinished);
+        public bool IsFinished
+        {
+            get => GetProperty(IsFinishedProperty);
+            set => LoadProperty(IsFinishedProperty, value);
+        }
+
         public static readonly PropertyInfo<int> MaxEntriesPerPlayerProperty = RegisterProperty<int>(c => c.MaxEntriesPerPlayer, friendlyName:"Max entries per player");
         public int MaxEntriesPerPlayer
         {

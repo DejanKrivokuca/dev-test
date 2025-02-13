@@ -10,16 +10,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class EditGroup : CustomComponentBase
     {
-        [Parameter]
-        public Guid? Key { get; set; }
+        [Parameter] public Guid? Key { get; set; }
 
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
+        [Parameter] [SupplyParameterFromQuery] public string? success { get; set; }
 
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
+        [Parameter] [SupplyParameterFromQuery] public bool successSave { get; set; } = false;
 
         int LeaderboardUsersNumber = 5;
 
@@ -125,6 +120,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 TNS.ShowSuccess("Successfully joined group");
             }
+
             if (success == "true")
             {
                 TNS.ShowSuccess("Successfully joined the group");
@@ -173,13 +169,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         if (vm.Exception == null)
                         {
                             NavigationManagerInstance
-                            .NavigateTo(
-                                NavigationManagerInstance
-                                    .GetUriWithQueryParameters($"/customer/dashboard",
-                                        new Dictionary<string, object?>
-                                        {
-                                            ["successSave"] = true
-                                        }));
+                                .NavigateTo(
+                                    NavigationManagerInstance
+                                        .GetUriWithQueryParameters($"/customer/dashboard",
+                                            new Dictionary<string, object?>
+                                            {
+                                                ["successSave"] = true
+                                            }));
                         }
                         else
                         {
@@ -258,12 +254,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             // Validate
             listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
-            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
+            var groupTournaments = listGroupToTournament
+                .Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
             if (groupTournaments.Count() != 1)
             {
-                Logger.LogError($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
-                throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                Logger.LogError(
+                    $"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                throw new Exception(
+                    $"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
             }
+
             var groupTournamentKey = groupTournaments.First().Key;
 
             // Navigate
@@ -280,39 +280,57 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             // Validate
             listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(Key)).ToList();
-            var groupTournaments = listGroupToTournament.Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
+            var groupTournaments = listGroupToTournament
+                .Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
             if (groupTournaments.Count() != 1)
             {
-                Logger.LogError($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
-                throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                Logger.LogError(
+                    $"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                throw new Exception(
+                    $"Group id:{Key} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
             }
+
             var groupTournamentKey = groupTournaments.First().Key;
 
             // Navigate
             switch (gameType)
             {
                 case GameTypes.Traditional:
-                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry?groupToTournamentId={groupTournamentKey}");
+                    NavigationManagerInstance.NavigateTo(
+                        $"/customer/traditionalEntry?groupToTournamentId={groupTournamentKey}");
                     break;
                 case GameTypes.Fantasy:
-                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry?groupToTournamentId={groupTournamentKey}");
+                    NavigationManagerInstance.NavigateTo(
+                        $"/customer/fantasyEntry?groupToTournamentId={groupTournamentKey}");
                     break;
                 case GameTypes.RandomPick:
-                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry?groupToTournamentId={groupTournamentKey}");
+                    NavigationManagerInstance.NavigateTo(
+                        $"/customer/randomPickEntry?groupToTournamentId={groupTournamentKey}");
                     break;
                 default:
-                    throw new Exception($"Group id:{Key} and tournament id: {tournamentKey} not allowed game type {gameType}");
+                    throw new Exception(
+                        $"Group id:{Key} and tournament id: {tournamentKey} not allowed game type {gameType}");
             }
         }
 
         /// <summary>
         /// 
         /// </summary>
-        private struct GameTypes 
+        private struct GameTypes
         {
             public const string Traditional = "Traditional";
             public const string Fantasy = "Fantasy";
             public const string RandomPick = "Random pick";
         };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="checkedTournament"></param>
+        /// <returns></returns>
+        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        {
+            return checkedTournament is { IsStarted: false, IsFinished: false };
+        }
     }
 }

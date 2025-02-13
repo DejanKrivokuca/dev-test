@@ -1,17 +1,14 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Telerik.Blazor.Components;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.Users;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Newtonsoft.Json;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using System.Net;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -28,6 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public bool UserOnly { get; set; }
 
         public GroupToTournament? CurrentGroupToTournament { get; set; }
+        private Tournament? CurrentTournament { get; set; }
 
         private string _typeFilter = string.Empty;
         private string _renderMode = "unknown";
@@ -120,6 +118,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (groupToTournament != null)
                 {
                     CurrentGroupToTournament = groupToTournament;
+                    CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                     groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
                 }
 
@@ -155,7 +154,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private async Task<bool> ShouldEnableEditForEntry(Entry entry)
         {
-            return entry.TIdentityUserId == await GetUserId();
+            //return (entry.TIdentityUserId == await GetUserId()) && EnabledForNewEntry(CurrentTournament);
+            return (entry.TIdentityUserId == await GetUserId());
         }
 
         /// <summary>
@@ -246,7 +246,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private Task EditEntry(Guid entryKey, string entryType)
         {
+            return CommonEntry(entryKey, entryType);
+        }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
+        private Task DetailsEntry(Guid entryKey, string entryType)
+        {
+
+            return CommonEntry(entryKey, entryType);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
+        private Task CommonEntry(Guid entryKey, string entryType)
+        {
             switch (entryType)
             {
                 case "Traditional":
@@ -260,6 +282,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     break;
 
             }
+
             return Task.CompletedTask;
         }
 
@@ -288,6 +311,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 Logger.LogError("GroupToTournament save failed: {ErrorObject}", groupToTournamentViewModel.ViewModelErrorText);
                 TNS.ShowError("GroupToTournament save failed");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="checkedTournament"></param>
+        /// <returns></returns>
+        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        {
+            return checkedTournament is { IsStarted: false, IsFinished: false };
         }
 
         /// <summary>

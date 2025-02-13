@@ -198,6 +198,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Name = t.Name,
                              MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
                              GameType = gt.Name,
+                             IsStarted = t.IsStarted,
+                             IsFinished = t.IsFinished,
                              TotalEntryCount =
                                 // Count the number of entries in both TraditionalEntry and FantasyEntry
                                 (traditionalEntries.Count(te => te.TGroupToTournamentKey == gtt.Key) +

@@ -24,7 +24,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public EventCallback<TournamentToTeamDTO> OnSaveClick { get; set; }
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
         
         private bool _showSelectTeam = false;
@@ -41,7 +40,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             set => vm.GetPropertyInfo(() => vm.Model.TeamShortName).Value = value;
         }
 
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         /// <summary>
@@ -180,12 +178,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
                 if (vm.Exception != null)
                 {
-                    NotificationReference?.ShowInfo($"TournamentToTeam is added.");
+                    TNS.ShowInfo($"TournamentToTeam is added.");
+                }
+                else
+                {
+                    Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
+                Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
+                TNS.ShowError($"TournamentToTeam save failed: {ex.Message}");
             }
         }
 
@@ -224,12 +228,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
+                    Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
+                Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
+                TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
             }
         }
 
@@ -243,15 +249,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
             if (selectedTeam != null)
             {
-                Console.WriteLine($"TeamName: {selectedTeam.Name}, ShortTeamName: {selectedTeam.ShortName}, Key: {selectedTeam.Key}");
-
                 vm.Model.TeamName = selectedTeam.Name;
                 vm.Model.TeamShortName = selectedTeam.ShortName;
                 vm.Model.TTeamKey = selectedTeam.Key!.Value;
             }
             else
             {
-                NotificationReference?.ShowError($"Team does not exist");
+                Logger?.LogError("Team does not exist");
+                TNS.ShowError($"Team does not exist");
             }
 
             return Task.CompletedTask;

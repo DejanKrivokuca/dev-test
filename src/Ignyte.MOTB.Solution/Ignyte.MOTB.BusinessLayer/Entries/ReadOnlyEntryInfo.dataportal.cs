@@ -27,5 +27,6 @@ public partial class ReadOnlyEntryInfo
         Points = data.Points;
         PossiblePoints = data.PossiblePoints;
         IsCompleted = data.IsCompleted;
+        IsEntryValidForEdit = data.IsEntryValidForEdit;
     }
 }
