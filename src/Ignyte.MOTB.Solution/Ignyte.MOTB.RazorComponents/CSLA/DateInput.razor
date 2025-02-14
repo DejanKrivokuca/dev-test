@@ -1,14 +1,16 @@
 ﻿
 ﻿<div>
-    <TelerikDateTimePicker
-        Format="MM/dd/yyyy hh:mm tt"
-        ShowWeekNumbers="true"
-        Rounded="lg"
-        Size="lg"
-        Class="large-datetimepicker"
-        @bind-Value="@TelerikDateValue"
-        Enabled="@(Property.CanWrite)">
-    </TelerikDateTimePicker>
+     <TelerikDateTimePicker
+         Format="MM/dd/yyyy hh:mm tt"
+         Placeholder="MM/dd/yyyy hh:mm tt"
+         ShowWeekNumbers="true"
+         Rounded="lg"
+         Size="lg"
+         ShowClearButton="true"
+         Class="large-datetimepicker"
+         @bind-Value="@TelerikDateValue"
+         Enabled="@(Property.CanWrite)">
+     </TelerikDateTimePicker>
 </div>
  <div>
      <span class="text-danger">@Property.ErrorText</span>
@@ -23,30 +25,35 @@
     [Parameter]
     public bool EmptyIsMin { get; set; } = true;
     [Parameter]
-    public string FormatString { get; set; } = "MM/dd/yyyy";
+    public string FormatString { get; set; } = "MM/dd/yyyy hh:mm tt";
 
     private SmartDate _dateValue;
 
-    private DateTime TelerikDateValue
+    private DateTime? TelerikDateValue
     {
         get
         {
-            _dateValue = new SmartDate((DateTime?)Property.Value, EmptyIsMin);
-            _dateValue.FormatString = FormatString;
-            return _dateValue;
+            _dateValue = new SmartDate((DateTime?)Property.Value, EmptyIsMin)
+            {
+                FormatString = FormatString
+            };
+            return _dateValue.IsEmpty ? null : _dateValue.Date;
         }
         set
         {
             try
             {
-                _dateValue.Date = value;
+                if (value.HasValue)
+                {
+                    _dateValue = new SmartDate(value.Value, EmptyIsMin);
+                }
+                else
+                {
+                    _dateValue = new SmartDate((DateTime?)null, EmptyIsMin);
+                }
             }
-            catch (ArgumentException)
-            { /* invalid text entry, don't update value */ }
-            if (_dateValue.IsEmpty)
-                Property.Value = null;
-            else
-                Property.Value = _dateValue.Date;
+            catch (ArgumentException) { }
+            Property.Value = _dateValue.IsEmpty ? null : _dateValue.Date;
         }
     }
  }
