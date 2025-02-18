@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -7,11 +6,10 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class Social : CustomComponentBase
+    public partial class Social() : CustomComponentBase
     {
         private string _renderMode = "unknown";
         GridItemsProvider<Message>? _messageListProvider;
@@ -30,7 +28,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
 
-        public TelerikNotification? NotificationReference { get; set; }
+        private readonly ILogger<Social>? _logger;
+
+        public Social(LoggerFactory logger) : this()
+        {
+            _logger = new Logger<Social>(logger);
+        }
 
         /// <summary>
         ///
@@ -63,7 +66,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             CurrentGroupId = CurrentGroup!.Key ?? Guid.Empty;
             CurrentUserId = await GetUserId();
+            _username = await GetUserName();
 
+            await Chat();
+
+            DefineItemsProviderLambda();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        { 
             _messageListProvider = async req =>
             {
                 string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
@@ -85,6 +99,84 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             };
         }
 
+        #region Chat
+
+        // flag to indicate chat status
+        private bool _chatting = false;
+
+        private SocialGroupChatClient? _client = null;
+
+        // name of the user who will be chatting
+        private string _username = "Anonymous";
+
+        /// <summary>
+        /// Start chat client
+        /// </summary>
+        private async Task Chat()
+        {
+            try
+            {
+                // Create the chat client
+                string baseUrl = NavigationManagerInstance.BaseUri;
+                _client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                // add an event handler for incoming messages
+                _client.MessageReceived += MessageReceived;
+                // start the client
+                _logger?.LogInformation("Index: chart starting...");
+                await _client.StartAsync();
+                _logger?.LogInformation("Index: chart started?");
+
+                _chatting = true;
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogError("Error {ExceptionObject}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Inbound message
+        /// </summary>
+        private void MessageReceived()
+        {
+            // Inform blazor the UI needs updating
+            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task DisconnectAsync()
+        {
+            if (_chatting)
+            {
+                if (_client != null) await _client.StopAsync();
+                _client = null;
+                _chatting = false;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task SendAsync()
+        {
+            if (_chatting)
+            {
+                // send message to hub
+                if (_client != null) await _client.SendAsync();
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="startIndex"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
         private async Task<string> LoadMessages(int startIndex, int? count)
         {
             var messageListQueryPageObject = new MessageListQueryPageObject()
@@ -104,7 +196,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             return jsonData;
         }
 
-        public async Task clickSaveAsync()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task ClickSaveAsync()
         {
             try
             {
@@ -119,26 +215,38 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     var keyEmpty = messageViewModel.Model?.Key?.ToString();
                     // refresh message grid
                     await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
+                    await SendAsync();
                 }
                 else
                 {
-                    NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Error! Message is not added"));
+                    TNS.ShowError($"Error! Message is not added");
                 }
             }
             catch (Exception ex)
             {
-                NotificationReference?.Show(NotificationService.GetErrorNotificationModel($"Message add error{ex.Message}"));
-
+                TNS.ShowError($"Message add error{ex.Message}");
             }
         }
 
-        private string getMessageCSSClass(Guid messageCreatorId, Guid currentUserId)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="messageCreatorId"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        private string GetMessageCssClass(Guid messageCreatorId, Guid currentUserId)
         {
             return messageCreatorId == currentUserId ? "motb-message  motb-message-actual-user" : "motb-message";
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         async ValueTask IAsyncDisposable.DisposeAsync()
         {
+            await DisconnectAsync();
+
             if (module is not null)
             {
                 try

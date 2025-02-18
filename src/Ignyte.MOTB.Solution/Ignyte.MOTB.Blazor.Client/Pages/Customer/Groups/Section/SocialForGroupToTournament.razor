@@ -1,5 +1,4 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Messages
-@using Ignyte.MOTB.RazorComponents
 @inherits CustomComponentBase
 @implements IAsyncDisposable
 @inject IJSRuntime JS
@@ -8,16 +7,8 @@
 @inject ViewModel<MessageList> messageListViewModel
 @inject IDataPortal<Message> messageEditPortal
 @inject ViewModel<Message> messageViewModel
-@inject ILogger<Social> Logger
+@inject ILoggerFactory Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
-
-@* <h3>Social</h3> *@
-
-<p class="alert-danger">@messageListViewModel.ViewModelErrorText</p>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
 
 <StaticText>
     <div class="alert-info">@_renderMode</div>
@@ -53,7 +44,7 @@ else
                                Virtualize="true"
                                @ref="_messageListGrid">
                         <TemplateColumn Context="message" class="align-middle text-start name-width">
-                            <div class="@getMessageCSSClass(@message.TIdentityUserId,@CurrentUserId)">
+                            <div class="@GetMessageCssClass(@message.TIdentityUserId,@CurrentUserId)">
                                 <span class="avatar">
                                     <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
                                 </span>
@@ -75,7 +66,7 @@ else
                     <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
                 </div>
                 <div class="chat-type-send-icon">
-                    <button @onclick="clickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                    <button @onclick="ClickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
                 </div>
                 <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
             </div>

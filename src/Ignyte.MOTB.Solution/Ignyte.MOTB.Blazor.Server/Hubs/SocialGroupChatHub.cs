@@ -1,0 +1,91 @@
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.SignalR;
+using Telerik.Blazor.Resources;
+
+namespace Ignyte.MOTB.Blazor.Server.Hubs
+{
+    /// <summary>
+    /// The SignalR hub 
+    /// </summary>
+    public class SocialGroupChatHub : Hub
+    {
+        private readonly ILogger<SocialGroupChatHub> _logger;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="logger"></param>
+        public SocialGroupChatHub(ILogger<SocialGroupChatHub> logger)
+        {
+            _logger = logger;
+        }
+
+        /// <summary>
+        /// connectionId-to-username lookup
+        /// </summary>
+        /// <remarks>
+        /// Needs to be static as the chat is created dynamically a lot
+        /// </remarks>
+        private static readonly Dictionary<string, string> userLookup = new Dictionary<string, string>();
+
+        /// <summary>
+        /// Send a message to all clients
+        /// </summary>
+        /// <returns></returns>
+        public async Task SendMessage()
+        {
+            await Clients.All.SendAsync(ChatMessages.RECEIVE);
+        }
+
+        /// <summary>
+        /// Register username
+        /// </summary>
+        /// <param name="username"></param>
+        /// <returns></returns>
+        public async Task Register(string username)
+        {
+            var currentId = Context.ConnectionId;
+            if (userLookup.TryAdd(currentId, username))
+            {
+                _logger.LogInformation("Registered {Username}", username);
+                // maintain a lookup of connectionId-to-username
+                // re-use existing message for now
+                await Clients.AllExcept(currentId).SendAsync(
+                    ChatMessages.RECEIVE,
+                    username, $"{username} joined the chat");
+            }
+        }
+
+        /// <summary>
+        /// Log connection
+        /// </summary>
+        /// <returns></returns>
+        public override Task OnConnectedAsync()
+        {
+            _logger.LogInformation("Connected");
+            return base.OnConnectedAsync();
+        }
+
+        /// <summary>
+        /// Log disconnection
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        public override async Task OnDisconnectedAsync(Exception? ex)
+        {
+            _logger.LogInformation("Disconnected {ExceptionObject} {ContextConnectionId}", ex, Context.ConnectionId);
+            // try to get connection
+            string id = Context.ConnectionId;
+            if (!userLookup.TryGetValue(id, out string? username))
+                username = "[unknown]";
+
+            userLookup.Remove(id);
+            await Clients.AllExcept(Context.ConnectionId).SendAsync(
+                ChatMessages.RECEIVE,
+                username, $"{username} has left the chat");
+            await base.OnDisconnectedAsync(ex);
+        }
+
+
+    }
+}

@@ -20,7 +20,10 @@ using Serilog.Sinks.MSSqlServer;
 using Serilog;
 using System.Collections.ObjectModel;
 using System.Data;
+using Ignyte.MOTB.Blazor.Server.Hubs;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.SharedServices;
+using Microsoft.AspNetCore.Builder;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -167,6 +170,10 @@ builder.Services.AddTelerikBlazor();
 
 builder.Services.AddScoped<TournamentBracketService>();
 
+
+// Add necessary services forSignalR
+builder.Services.AddSignalR();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -199,5 +206,8 @@ app.MapRazorComponents<App>()
 
 //  Adding and verification user roles to database
 Ignyte.MOTB.DataLayer.Scripts.DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
+
+app.MapHub<SocialGroupChatHub>(SocialGroupChatClient.HubURL);
+app.MapHub<SocialGroupToTournamentChatHub>(SocialGroupToTournamentChatClient.HubURL);
 
 app.Run();
