@@ -1,0 +1,28 @@
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+
+@inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.GameBox<GameCell, BracketGameData>
+
+@if (typeof(GameCell).IsAssignableFrom(GameCell.GetType()))
+{
+    <div class="game-box">
+        @for (int i = 0; i < GameCell.ChildCells.Count; i++)
+        {
+            <TeamBox 
+                TeamCell=@(GameCell.ChildCells[i]) 
+                EventCallbacks=@EventCallbacks 
+                Extensions=@Extensions
+                Score=@((GameCell as GameCell)!.Data!.Score[i]) 
+                IsWinner=@IsWinnerTeamByIndex(i)
+            />
+        }
+    </div>
+}
+else if (GameCell.IsHierarchyCellNullable())
+{ }
+else
+{
+    throw new Exception("Unsupported GameCell type for rendering");
+}
+
+

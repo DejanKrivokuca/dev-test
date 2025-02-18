@@ -1,13 +1,14 @@
 ﻿using Microsoft.AspNetCore.Components;
 
 using Ignyte.TournamentBracket;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
 using Ignyte.TournamentBracket.Blazor;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.BusinessLayer.Teams;
-using Ignyte.MOTB.BusinessLayer.BracketSizes;
-using Ignyte.Development.AddressDataTree;
+using Ignyte.AddressDataTree;
+
 using System;
+using Telerik.SvgIcons;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
@@ -40,6 +41,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
         [Parameter]
         public int BracketSize { get; set; }
 
+        [Parameter]
+        public Dictionary<Enum, EventCallback<object?>> EventsCallbacks { get; set; } = new Dictionary<Enum, EventCallback<object?>>();
+
         protected TournamentCell? tournamentCell;
 
         protected bool notFirstRender = false;
@@ -51,8 +55,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManager.InitializeAsync();
             await GamesInitialSetup();
         }
 
@@ -130,24 +132,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
                             if (game.WinnerTTeamKey == null)
                             {
-                                roundCell.GetGame(gc).GameData.Winner = -1;
+                                roundCell.GetGame(gc).Data!.WinnerIndex = -1;
                             }
-                            else if (!roundCell.GetGame(gc).ChildCells[0].IsHierarchyCellEmpty() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(0).TeamData.DatabaseId)
+                            else if (!roundCell.GetGame(gc).ChildCells[0].IsHierarchyCellNullable() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(0).Data!.DatabaseId)
                             {
-                                roundCell.GetGame(gc).GameData.Winner = 0;
+                                roundCell.GetGame(gc).Data!.WinnerIndex = 0;
                             }
-                            else if (!roundCell.GetGame(gc).ChildCells[1].IsHierarchyCellEmpty() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(1).TeamData.DatabaseId)
+                            else if (!roundCell.GetGame(gc).ChildCells[1].IsHierarchyCellNullable() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(1).Data!.DatabaseId)
                             {
-                                roundCell.GetGame(gc).GameData.Winner = 1;
+                                roundCell.GetGame(gc).Data!.WinnerIndex = 1;
                             }
 
                             // Setting winner to next round
-                            if (roundCell.GetGame(gc).GameData.Winner == 0)
+                            if (roundCell.GetGame(gc).Data!.WinnerIndex == 0)
                             {
                                 Address address = roundCell.GetGame(gc).GetTeam(0).RequestMyAddress();
                                 tournamentCell!.SetWinnerOnBracketLine(address);
                             }
-                            else if (roundCell.GetGame(gc).GameData.Winner == 1)
+                            else if (roundCell.GetGame(gc).Data!.WinnerIndex == 1)
                             {
                                 Address address = roundCell.GetGame(gc).GetTeam(1).RequestMyAddress();
                                 tournamentCell!.SetWinnerOnBracketLine(address);
@@ -155,7 +157,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
                         }
 
                         // Filling games data
-                        FillGameData(roundCell.GetGame(gc).GameData, game);
+                        FillGameData(roundCell.GetGame(gc).Data!, game);
 
                         // Up gameIndex
                         g++;
@@ -189,7 +191,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
             void SetTeamToTeamCellFromDb(int gameCellIndex, int teamCellIndex, Guid? TeamTKey, String? teamName)
             {
-                if (roundCell.GetGame(gameCellIndex).ChildCells[teamCellIndex].IsHierarchyCellEmpty())
+                if (roundCell.GetGame(gameCellIndex).ChildCells[teamCellIndex].IsHierarchyCellNullable())
                 {
                     // Team name
 
@@ -200,7 +202,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
                 }
             }
 
-            void FillGameData(GameData data, Game game)
+            void FillGameData(BracketGameData data, Game game)
             {
                 // Key
                 data.DatabaseId = (Guid)game.Key!;
@@ -224,10 +226,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
                         {
                             if (game.GameNumber == g + 1)
                             {
-                                if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[0].IsHierarchyCellEmpty())
+                                if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[0].IsHierarchyCellNullable())
                                 {
-                                    game.Team1TTeamKey = tournamentCell.GetRound(r).GetGame(g).GetTeam(0).TeamData.DatabaseId;
-                                    game.Team1Score = tournamentCell.GetRound(r).GetGame(g).GameData.Score[0];
+                                    game.Team1TTeamKey = tournamentCell.GetRound(r).GetGame(g).GetTeam(0).Data!.DatabaseId;
+                                    game.Team1Score = tournamentCell.GetRound(r).GetGame(g).Data!.Score[0];
                                 }
                                 else
                                 {
@@ -235,10 +237,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
                                     game.Team1Score = 0;
                                 }
 
-                                if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[1].IsHierarchyCellEmpty())
+                                if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[1].IsHierarchyCellNullable())
                                 {
-                                    game.Team2TTeamKey = tournamentCell.GetRound(r).GetGame(g).GetTeam(1).TeamData.DatabaseId;
-                                    game.Team2Score = tournamentCell.GetRound(r).GetGame(g).GameData.Score[1];
+                                    game.Team2TTeamKey = tournamentCell.GetRound(r).GetGame(g).GetTeam(1).Data!.DatabaseId;
+                                    game.Team2Score = tournamentCell.GetRound(r).GetGame(g).Data!.Score[1];
                                 }
                                 else
                                 {
@@ -260,23 +262,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
             Guid? GetWinnerId(GameCell gameCell)
             {
-                if (gameCell.GameData.Winner == -1)
+                if (gameCell.Data!.WinnerIndex == -1)
                 {
                     return null;
                 }
                 else
                 {
-                    return gameCell.GetTeam(gameCell.GameData.Winner).TeamData.DatabaseId;
+                    return gameCell.GetTeam(gameCell.Data.WinnerIndex).Data!.DatabaseId;
                 }
             }
         }
 
         protected TeamCell DbTeamToTeamCell(Guid? teamKey, String? teamName)
         {
-            TeamData teamData = new TeamData()
+            BracketTeamData teamData = new BracketTeamData()
             {
                 DatabaseId = (Guid)teamKey!,
-                Name = teamName ?? string.Empty
+                TeamName = teamName ?? string.Empty
             };
 
             return new TeamCell(teamData);
@@ -321,7 +323,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
                 for (int g = 0; g < tournamentCell.GetRound(r).ChildCells.Count; g++)
                 {
                     // Setting current game model
-                    Guid currentKey = tournamentCell.GetRound(r).GetGame(g).GameData.DatabaseId;
+                    Guid currentKey = tournamentCell.GetRound(r).GetGame(g).Data!.DatabaseId;
                     var game = Games.First(x => x.Key == currentKey);
 
                     if (game != null && tournamentCell.GetRound(r).ChildCells[g] is not NullableHierarchyCell)
@@ -333,7 +335,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
                         if (tournamentCell.GetRound(previousAddress[0]).ChildCells[previousAddress[1]] is not NullableHierarchyCell)
                         {
-                            game.Team1PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).GameData.DatabaseId;
+                            game.Team1PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).Data!.DatabaseId;
                         }
 
 
@@ -342,7 +344,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 
                         if (tournamentCell.GetRound(previousAddress[0]).ChildCells[previousAddress[1]] is not NullableHierarchyCell)
                         {
-                            game.Team2PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).GameData.DatabaseId;
+                            game.Team2PreviousTGameKey = tournamentCell.GetRound(previousAddress[0]).GetGame(previousAddress[1]).Data!.DatabaseId;
                         }
 
                     }

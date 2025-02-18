@@ -1,7 +1,9 @@
-﻿@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
-@using Ignyte.TournamentBracket.Blazor
-@using Ignyte.TournamentBracket.Blazor.Prefabs
+﻿@using Ignyte.TournamentBracket.Blazor
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.BusinessLayer.Teams
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
+
 @inherits BracketWinnerPageWithDropdownListBase
 
 @* <h3>BracketWinnerSelection</h3> *@
@@ -11,10 +13,7 @@
     <section>
         <div class="container">
             @* <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle> *@
-            <TournamentBracketView Tournament="@tournamentCell"
-                                   OnTeamBoxClicked="@OnTeamBoxClicked"
-                                   ViewMode=@TournamentBracketView.TournamentBracketViewMode.HorizontalLeftToRight
-                                   ComponentMode=@BracketComponentMode.WinnerSelection />
+            <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
 
             <h4>@massage</h4>
 
@@ -36,5 +35,13 @@ else
               PositionX="@DropdownListPositionX"
               PositionY="@DropdownListPositionY"
               IsOpen="@isDropdownOpen">
-    <TeamScoreSelector Value=@GetScoreValueByTeamBoxAddress() OnValueSave=@SetScoreValueByTeamBoxAddress />
+              @if (GetScoreValueByTeamBoxAddress != null)
+              {
+                <TeamScoreSelector Value=@((int)GetScoreValueByTeamBoxAddress()!) OnValueSave=@SetScoreValueByTeamBoxAddress />
+              }
+              else
+              {
+                <TeamScoreSelector Value=0 OnValueSave=@SetScoreValueByTeamBoxAddress />
+              }
+    
 </DropdownList>

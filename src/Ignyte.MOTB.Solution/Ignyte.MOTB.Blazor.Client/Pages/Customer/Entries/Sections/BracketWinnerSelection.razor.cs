@@ -1,5 +1,10 @@
-﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets;
-using Ignyte.MOTB.BusinessLayer.Games;
+﻿using Ignyte.MOTB.BusinessLayer.Games;
+using Microsoft.AspNetCore.Components;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
+using Ignyte.MOTB.BusinessLayer.BracketSizes;
+using Ignyte.TournamentBracket.Blazor;
+using Ignyte.MOTB.RazorComponents.TournamentBracket;
+using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
@@ -31,20 +36,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             isDropdownOpen = false;
         }
 
-        public List<Game>  GetBracketGames()
+        public List<Game> GetBracketGames()
         {
             var games = GetAllGames();
             return games;
         }
 
-        int GetScoreValueByTeamBoxAddress()
+        int? GetScoreValueByTeamBoxAddress()
         {
-            return tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]];
+            return tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).Data!.Score[selectedAddress![2]];
         }
 
         void SetScoreValueByTeamBoxAddress(int value)
         {
-            tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).GameData.Score[selectedAddress![2]] = value;
+            tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress![1]).Data!.Score[selectedAddress![2]] = value;
             isDropdownOpen = false;
         }
 

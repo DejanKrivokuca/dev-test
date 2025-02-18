@@ -13,6 +13,7 @@ using Ignyte.MOTB.BusinessLayer.TraditionalEntries;
 using Microsoft.JSInterop;
 using Telerik.SvgIcons;
 using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType;
+using Ignyte.TournamentBracket.Blazor;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
@@ -23,6 +24,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         protected Csla.Blazor.ViewModel<Game> gameViewModel { get; set; } = default!;
         [Inject]
         protected Csla.IDataPortal<Game> gamePortal { get; set; } = default!;
+
+        [Inject]
+        protected TournamentBracketService tournamentBracketService { get; set; } = default!;
 
         [Parameter]
         public Guid? Key { get; set; }
@@ -95,10 +99,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
+                await tournamentBracketService.EnsureJsLoadedAsync();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
@@ -110,7 +116,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     }
                 }
             }
-            return Task.CompletedTask;
         }
 
         #endregion

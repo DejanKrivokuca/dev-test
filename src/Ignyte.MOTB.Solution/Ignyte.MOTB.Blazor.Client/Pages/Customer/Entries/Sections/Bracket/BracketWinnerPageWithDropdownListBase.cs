@@ -1,4 +1,4 @@
-﻿using Ignyte.Development.AddressDataTree;
+﻿using Ignyte.AddressDataTree;
 using Microsoft.AspNetCore.Components.Web;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
@@ -17,8 +17,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
             selectedAddress = value.address;
             isDropdownOpen = true;
 
-            DropdownListPositionX = (int)value.mouseEventArgs.ClientX;
-            DropdownListPositionY = (int)value.mouseEventArgs.ClientY;
+            DropdownListPositionX = (int)value.mouseEventArgs.PageX;
+            DropdownListPositionY = (int)value.mouseEventArgs.PageY;
         }
     }
 }

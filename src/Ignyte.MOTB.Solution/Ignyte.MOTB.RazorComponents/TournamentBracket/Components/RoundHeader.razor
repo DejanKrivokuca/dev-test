@@ -1,0 +1,9 @@
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase
+
+@inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.RoundHeader<RoundCell, BracketRoundData>
+
+<div class="round-header" style="position:absolute; top:0px; left:@(Left + "px"); height:@(Height + "px"); width:@(Width + "px")">
+    @RoundCell.Data!.RoundName
+</div>

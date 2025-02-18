@@ -1,13 +1,15 @@
-﻿@page "/administrator/tournamentbracket/winnerselection/{Key:guid}"
-@attribute [Authorize(Roles = "Administrator")]
-@inherits TournamentBracketPageWithDropdownListBase
-
-@rendermode InteractiveWebAssembly
-
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.BusinessLayer.Brackets
 @using Ignyte.TournamentBracket.Blazor
-@using Ignyte.TournamentBracket.Blazor.Prefabs
 @using Ignyte.MOTB.BusinessLayer.Teams
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
+﻿
+@page "/administrator/tournamentbracket/winnerselection/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@inherits TournamentBracketPageBase
+
+@rendermode InteractiveAuto
+
 @inject IDataPortal<Bracket> bracketPortal
 @inject ViewModel<Bracket> bracketViewModel
 
@@ -23,14 +25,11 @@
         <section>
             <div class="container">
                 <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
-                <TournamentBracketView Tournament="@tournamentCell"
-                                       OnTeamBoxClicked="@OnTeamBoxClicked"
-                                       ViewMode=@TournamentBracketView.TournamentBracketViewMode.HorizontalLeftToRight
-                                       ComponentMode=@BracketComponentMode.WinnerSelection />
+                <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" />
 
 
                 <div class="group-create-cancel-create-btn mb-5">
-                    <button class="back-btn" @onclick=@GoToTournamet>Back to Tournament</button>
+                    <button class="back-btn" @onclick=@GoToTournament>Back to Tournament</button>
                     <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
                     <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
                 </div>
@@ -42,17 +41,5 @@
     {
         <h2>Loading bracket...</h2>
     }
-
-    <DropdownList 
-        TItem="@string"
-        Items="@dropdownListItems"
-        ItemTemplate="@(item => item)"
-        OnItemSelected="@SelectInDropdown"
-        PositionX="@DropdownListPositionX"
-        PositionY="@DropdownListPositionY"
-        IsOpen="@isDropdownOpen"
-    >
-        <TeamScoreSelector Value=@GetScoreValueByTeamBoxAddress() OnValueSave=@SetScoreValueByTeamBoxAddress />
-    </DropdownList>
 
 </MainContainer>

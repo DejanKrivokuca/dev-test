@@ -1,7 +1,8 @@
-﻿using Ignyte.Development.AddressDataTree;
+﻿using Ignyte.AddressDataTree;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
 {

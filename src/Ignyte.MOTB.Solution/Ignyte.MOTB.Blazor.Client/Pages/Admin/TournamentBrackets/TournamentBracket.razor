@@ -1,20 +1,19 @@
 ﻿@page "/administrator/tournamentbracket/view/{Key:guid}"
+
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
+@using Ignyte.MOTB.RazorComponents.TournamentBracket;
+
 @attribute [Authorize(Roles = "Administrator")]
 @inherits TournamentBracketPageBase
 
-@rendermode InteractiveWebAssembly
-
-@using Ignyte.TournamentBracket.Blazor.Prefabs
+@rendermode InteractiveAuto
 
 <MainContainer>
     <h1>Tournament bracket view</h1>
 
     @if (notFirstRender && gamesListVM.Model != null)
     {
-        <TournamentBracketView 
-            Tournament="@tournamentCell"
-            ComponentMode=Ignyte.TournamentBracket.Blazor.BracketComponentMode.WinnerSelection
-            OnTeamBoxClicked=@OnTeamBoxClicked
+        <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks
         />
     }
     else

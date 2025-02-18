@@ -1,0 +1,23 @@
+.game-box {
+    height: var(--bracket-game-wrap-height);
+    width: 100%;
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+    padding: 5px 0 5px 5px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.game-box-message {
+    padding: 0 5px;
+    margin: 3px 0;
+    height: 25px;
+    font-family: 'Istok Web', sans-serif;
+    font-size: 12px;
+    text-align: center;
+}
+
+.game-box-empty {
+}

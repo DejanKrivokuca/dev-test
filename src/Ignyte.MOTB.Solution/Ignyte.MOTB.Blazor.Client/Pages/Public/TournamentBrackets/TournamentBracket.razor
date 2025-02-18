@@ -7,10 +7,11 @@
 @inject ViewModel<GroupJoinOfficial> vm
 
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.TournamentBracket.Blazor.Prefabs
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
 
 <MainContainer>
-    @if (vm.Model != null)
+        @if (vm.Model != null)
     {
         <div class="row align-items-center mb-5">
             <div class="col-md-8">
@@ -29,14 +30,9 @@
         <h2>Loading groupJoinOfficial...</h2>
     }
 
-    @if (gamesListVM.Model != null && notFirstRender)
-        {
-        <TournamentBracketView 
-            @rendermode="InteractiveAuto"
-            Tournament="@tournamentCell"
-            ComponentMode=Ignyte.TournamentBracket.Blazor.BracketComponentMode.WinnerSelection
-            OnTeamBoxClicked=@OnTeamBoxClicked
-        />
+    @if (notFirstRender && gamesListVM.Model != null)
+    {
+        <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks/>
     }
     else
     {

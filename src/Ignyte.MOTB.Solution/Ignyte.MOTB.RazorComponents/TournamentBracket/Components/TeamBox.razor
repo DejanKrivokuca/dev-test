@@ -1,0 +1,69 @@
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase
+
+@inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.TeamBox<TeamCell, BracketTeamData>
+
+@if (typeof(TeamCell).IsAssignableFrom(TeamCell.GetType()))
+{
+	if (IsWinner)
+	{
+		TeamBoxCssClass = "team-box winner";
+	}
+	else
+	{
+		TeamBoxCssClass = "team-box";
+	}
+
+	<div class="@TeamBoxCssClass"  @onclick=@OnClick>
+		<div class="team-box-logo">
+			<img src=@((TeamCell as TeamCell)!.Data!.TeamIconUrl)>
+		</div>
+		<div class="team-box-seed">
+			@if (InputSettings!.IsSeedChangeble)
+			{
+				<input type="number" @bind=@((TeamCell as TeamCell)!.Data!.Seed) @oninput=OnSeedInput @onclick:stopPropagation />
+			}
+			else
+			{
+				@((TeamCell as TeamCell)!.Data!.Seed)
+			}
+		</div>
+		<div class="team-box-name">
+			@((TeamCell as TeamCell)!.Data!.TeamName)
+		</div>
+		<div class="team-box-logo">
+			@if (IsWinner)
+			{
+				<img src=@WinnerIcon>
+			}
+		</div>
+		<div class="team-box-score">
+			@if(InputSettings!.IsScoreChangeble)
+			{
+				<input type="number" value=@Score @oninput=OnScoreInput @onclick:stopPropagation />
+			}
+			else
+			{
+				@Score
+			}
+		</div>
+	</div>
+	
+	
+}
+else if (TeamCell.IsHierarchyCellNullable())
+{
+	<div class="team-box">
+		<div class="team-box-logo">
+			<img src=@IconUrlDefault>
+		</div>
+		<div class="team-box-empty-container">
+			<div class="team-box-empty" />
+		</div>
+	</div>
+}
+else
+{
+	throw new Exception("Unsupported TeamCell type for rendering");
+}

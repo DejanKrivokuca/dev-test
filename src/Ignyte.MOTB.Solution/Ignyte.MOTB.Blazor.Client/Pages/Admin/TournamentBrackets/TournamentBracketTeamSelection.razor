@@ -1,11 +1,12 @@
-﻿@page "/administrator/tournamentbracket/teamselection/{Key:guid}"
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
+@using Ignyte.MOTB.RazorComponents.TournamentBracket;
+@using Ignyte.MOTB.BusinessLayer.Teams
+
+@page "/administrator/tournamentbracket/teamselection/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits TournamentBracketPageWithDropdownListBase
 
-@rendermode InteractiveWebAssembly
-
-@using Ignyte.TournamentBracket.Blazor.Prefabs
-@using Ignyte.MOTB.BusinessLayer.Teams
+@rendermode InteractiveAuto
 
 <PageTitle>Tournament - Bracket first edit</PageTitle>
 
@@ -23,7 +24,7 @@
             <div class="container">
                 <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Bracket first edit</FadeInUpTitle>
 
-                <TournamentBracketView Tournament="@tournamentCell" OnTeamBoxClicked="@OnTeamBoxClicked" />
+                <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
 
                 <div class="group-create-cancel-create-btn mb-5">
                     <button class="back-btn" @onclick=@GoToTournamet>Back to Tournament</button>
@@ -42,13 +43,15 @@
 
     @if (teams != null)
     {
-        <DropdownList TItem="@Team"
-                      Items="@teams"
-                      ItemTemplate="@(item => item.Name)"
-                      OnItemSelected="@SelectTeamInDropdown"
-                      PositionX="@DropdownListPositionX"
-                      PositionY="@DropdownListPositionY"
-                      IsOpen="@isDropdownOpen" />
+        <DropdownList 
+            TItem="@Team"
+            Items="@teams"
+            ItemTemplate="@(item => item.Name)"
+            OnItemSelected="@SelectTeamInDropdown"
+            PositionX="@DropdownListPositionX"
+            PositionY="@DropdownListPositionY"
+            IsOpen="@isDropdownOpen" 
+            />
     }
 
 </MainContainer>
