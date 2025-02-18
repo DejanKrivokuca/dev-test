@@ -14,36 +14,41 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-<MainContainer>
-
-    @* <h1>Tournament bracket first edit </h1> *@
+<section class="individual-group-table-section individual-bracket-section">
 
     @if (notFirstRender && gamesListVM.Model != null && teams != null)
     {
-        <section>
-            <div class="container">
+
+        <div class="container-fluid container-lg">
                 <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Bracket first edit</FadeInUpTitle>
 
-                <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
+                <div class="my-5">
+                  <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
+                </div> 
 
-                <div class="group-create-cancel-create-btn mb-5">
-                    <button class="back-btn" @onclick=@GoToTournamet>Back to Tournament</button>
-                    <button class="back-btn" @onclick=@GoToPickWinners>Go to Pick winners</button>
-                    <button class="create-btn" @onclick=@SaveInitialBracketPosition>Save initial teams position</button>
+                <div class="group-create-cancel-create-btn mb-4">
+                    <button class="back-btn my-1" @onclick=@GoToTournamet>Back to Tournament</button>
+                    <button class="back-btn my-1" @onclick=@GoToPickWinners>Go to Pick winners</button>
+                    <button class="create-btn my-1" @onclick=@SaveInitialBracketPosition>Save initial teams position</button>
                 </div>
 
                 <h4>@massage</h4>
-            </div>
-        </section>
+        </div>
     }
     else
     {
-        <h2>Loading bracket...</h2>
+        <div class="container-fluid container-lg">
+            <div class="row">
+                <h2>Loading bracket...</h2>
+            </div>
+        </div>
     }
 
     @if (teams != null)
     {
-        <DropdownList 
+        <div class="container-fluid container-lg">
+            <div class="row">
+            <DropdownList 
             TItem="@Team"
             Items="@teams"
             ItemTemplate="@(item => item.Name)"
@@ -52,6 +57,9 @@
             PositionY="@DropdownListPositionY"
             IsOpen="@isDropdownOpen" 
             />
+            </div>
+        </div>
+
     }
 
-</MainContainer>
+</section>

@@ -10,32 +10,48 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 
-<MainContainer>
-        @if (vm.Model != null)
+<section class="individual-group-table-section individual-bracket-section">
+
+    @if (vm.Model != null)
     {
-        <div class="row align-items-center mb-5">
-            <div class="col-md-8">
-                <h4>@vm.Model.TournamentName</h4>
-            </div>
-            <div class="col-md-4">
-                <div class="view-bracket-button-section">
-                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                    <button class="w-auto" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards"))">View Leaderboard</button>
+        <div class="container-fluid container-lg">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-7">
+                    <div class="individual-group-section-title">
+                        <h4>@vm.Model.TournamentName</h4>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                   <div class="view-bracket-button-section">
+                        <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
+                    <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards"))">View Leaderboard</button>
+                   </div>
                 </div>
             </div>
         </div>
     }
     else
     {
-        <h2>Loading groupJoinOfficial...</h2>
+        <div class="container-fluid container-lg">
+            <div class="row">
+                <h2>Loading groupJoinOfficial...</h2>
+            </div>
+        </div>
     }
 
     @if (notFirstRender && gamesListVM.Model != null)
     {
-        <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks/>
+        <div class="container-fluid container-lg">
+            <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks/>
+        </div>
     }
     else
     {
-        <h2>Loading bracket...</h2>
+           <div class="container-fluid container-lg">
+            <div class="row">
+               <h2>Loading bracket...</h2>
+            </div>
+        </div>
     }
-</MainContainer>
+ 
+</section>

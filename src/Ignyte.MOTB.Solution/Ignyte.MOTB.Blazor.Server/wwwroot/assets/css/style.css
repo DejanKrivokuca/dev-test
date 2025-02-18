@@ -1638,7 +1638,7 @@ textarea {
 
 .mobile-menu .header-login-btn,
 .mobile-menu .header-login-btn:hover {
-    background: none;
+    background: none !important;
 }
 
 .header-sign-up-btn:hover {
@@ -5334,6 +5334,10 @@ h6.group-subtitle {
 
 .body-page-color {
     background-color: #F1F2F9 !important;
+}
+
+.view-toggle .form-check-label > input {
+    vertical-align: baseline;
 }
 
 @media (min-width: 768px) {
