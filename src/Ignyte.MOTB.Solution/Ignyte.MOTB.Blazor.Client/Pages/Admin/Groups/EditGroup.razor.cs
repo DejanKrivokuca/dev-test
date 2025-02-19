@@ -13,7 +13,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
     {
         public List<Group> listGroupsAll = new List<Group>();
         public List<Group> listGroupsForCurrentUser = new List<Group>();
-        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<TournamentForGroup> listTournaments = new List<TournamentForGroup>();
         public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
         public string WarningMessage { get; set; } = "";
         private string? originalShortName;

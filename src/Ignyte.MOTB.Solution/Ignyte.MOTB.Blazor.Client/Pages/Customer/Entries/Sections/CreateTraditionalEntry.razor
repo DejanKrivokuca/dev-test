@@ -8,6 +8,7 @@
 @using Ignyte.MOTB.BusinessLayer.Games
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
+@using Ignyte.MOTB.BusinessLayer.Entries
 @* @using Ignyte.MOTB.BusinessLayer.BracketSizes *@
 
 @* @attribute [StreamRendering] *@
@@ -21,6 +22,7 @@
 @inject IDataPortal<TraditionalEntryList> traditionalEntryListPortal
 @inject IDataPortal<GameList> gameListPortal
 @inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
+@inject IDataPortal<EntryAction> entryActionPortal
 @inject ViewModel<TraditionalEntry> traditionalEntryViewModel
 @inject ILogger<TraditionalEntry> Logger
 @inherits CustomComponentBase
@@ -29,7 +31,7 @@
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@if (!IsInteractive || traditionalEntryViewModel.Model == null || CurrentTournament == null)
+@if (!IsInteractive || traditionalEntryViewModel.Model == null || CurrentTournament == null || isCreateActionAllowed == null)
 {
     <StaticText>
         <p>Loading Traditional Entry ...</p>
@@ -47,7 +49,7 @@ else
                                 <div class="individual-group-section-title">
                                     <h4 class="mb-3">2024 NCAA Men's Basketball Traditional Tournament Entry</h4>
                                     <div class="below-title-btn-container btn-group-responsive-max-768">
-                                        @if (EnabledForNewEntry(CurrentTournament))
+                                        @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                         {
                                             <button class="btn-base btn-sky-blue" @onclick="PickForMe">Pick For Me</button>
                                             <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
@@ -75,7 +77,7 @@ else
                                 <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                     <div class="view-bracket-button-section">
                                         <span class="d-block">&nbsp;</span>
-                                        @if (EnabledForNewEntry(CurrentTournament))
+                                        @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                         {
                                             <button class="create-btn" @onclick="SaveEntry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
                                         }

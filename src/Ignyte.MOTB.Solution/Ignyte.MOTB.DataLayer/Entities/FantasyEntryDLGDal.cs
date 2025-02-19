@@ -268,6 +268,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             try
             {
+                // Validate
+                if (!this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty))
+                {
+                    throw new Exception("Maximum number of entries is already created");
+                }
+
                 await CheckIfTournamentStartedOrFinished(entry);
 
                 var dbEntry = new TFantasyEntry()
@@ -579,6 +585,22 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             //return $"[Name] LIKE '%{fantasyEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{fantasyEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{fantasyEntryListQueryPageObject.DescriptionSearchTerm}%'";
             return string.Empty;
+        }
+
+        public bool InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey)
+        {
+            var isInsertAllowed = false;
+            // Validate
+            // Current number of entries for user can not be bigger than it is set within group to tournament.
+            var dbGroupToTournament = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(groupToTournamentKey));
+            var predict = $"[{TFantasyEntryFields.TIdentityUserId}]='{userId}' " +
+                $"AND [{TFantasyEntryFields.TGroupToTournamentKey}]='{groupToTournamentKey}' " +
+                $"AND [{TFantasyEntryFields.TOfficialTournamentToGameTypeKey}]='{officialTournamentToGameTypeKey}'";
+            var totalEntries = VEntry.SelectAllCountByPredict(predict);
+
+            isInsertAllowed = totalEntries < dbGroupToTournament?.MaxEntriesPerPlayer;
+
+            return isInsertAllowed;
         }
     }
 }

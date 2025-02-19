@@ -1,14 +1,16 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.Service;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.SharedConstants;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.BusinessLayer.Entries;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Ignyte.MOTB.DataAccess.Entries.Query;
 using Newtonsoft.Json;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -17,9 +19,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
-   
-    // Paging
-    readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
         public bool IsInteractive { get; set; }
         public bool UserOnly { get; set; }
@@ -57,6 +59,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery]
         public string? success { get; set; }
 
+        private bool? isNewEntryCreateActionAllowed { get; set; }
+
         /// <summary>
         /// 
         /// </summary>
@@ -93,7 +97,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     IsInteractive = true;
                 }
             }
-
             return Task.CompletedTask;
         }
 
@@ -120,6 +123,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     CurrentGroupToTournament = groupToTournament;
                     CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                     groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+
+                    await IsCreateActionAllowed(groupToTournament);
                 }
 
                 var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
@@ -145,6 +150,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 Logger.LogError(ex, "Initialization failed.");
                 // Optionally log the error
             }
+        }
+
+        private async Task IsCreateActionAllowed(GroupToTournament groupToTournament)
+        {
+            var gameTypeKey = groupToTournament.TGameTypeKey;
+            var tournamentKey = groupToTournament.TTournamentKey;
+            var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
+
+            // Validate if create acttion is allowed            
+            var ea = await entryActionPortal.CreateAsync();
+            ea.TIdentityUserId = await GetUserId();
+            ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+            ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
+
+            if (gameTypeKey == EntityConstants.GameTypes.Traditional)
+            {
+                ea.ActionName = ActionService.Customer.TraditionalEntry.CreateAction;
+            }
+            else if (gameTypeKey == EntityConstants.GameTypes.Fantasy)
+            {
+                ea.ActionName = ActionService.Customer.FantasyEntry.CreateAction;
+            }
+            else
+            {
+                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+            }
+
+            var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
+            this.isNewEntryCreateActionAllowed = traditionalEntryAction.IsAllowed;
         }
 
         /// <summary>
@@ -222,7 +256,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     else
                     {
                         return GridItemsProviderResult.From(
-                            items: (List<Entry>) [],
+                            items: (List<Entry>)[],
                             totalItemCount: 0);
                     }
                 }
@@ -232,7 +266,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     TNS.ShowError("Data fetch failed.");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Entry>(
-                        items: (List<Entry>) [],
+                        items: (List<Entry>)[],
                         totalItemCount: 0);
                 }
             };
@@ -299,6 +333,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (groupToTournamentViewModel.Exception == null)
                 {
                     TNS.ShowSuccess($"{groupToTournamentTitle} successfully saved");
+
+                    await IsCreateActionAllowed(groupToTournamentViewModel.Model);
+                    StateHasChanged();
                 }
                 else
                 {
@@ -317,10 +354,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// 
         /// </summary>
         /// <param name="checkedTournament"></param>
+        /// <param name="isAllowed"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
         {
-            return checkedTournament is { IsStarted: false, IsFinished: false };
+            return checkedTournament is { IsStarted: false, IsFinished: false } && (isAllowed ?? false);
         }
 
         /// <summary>

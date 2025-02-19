@@ -283,6 +283,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
             TransactionHelper.BeginTransaction();
             try
             {
+                // Validate
+                if (!this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty))
+                {
+                    throw new Exception("Maximum number of entries is already created");
+                }
+
                 await CheckIfTournamentStartedOrFinished(entry);
 
                 // Create bracket
@@ -379,7 +385,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     await _gameDal.UpdateAsync(game);
                 }
-                
+
                 TransactionHelper.CommitTransaction();
             }
             catch (Exception ex)
@@ -571,8 +577,24 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string CreatePredict(TraditionalEntryListQueryPageObject traditionalEntryListQueryPageObject)
         {
-           //return $"[Name] LIKE '%{traditionalEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{traditionalEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{traditionalEntryListQueryPageObject.DescriptionSearchTerm}%'";
-           return string.Empty;
+            //return $"[Name] LIKE '%{traditionalEntryListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{traditionalEntryListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{traditionalEntryListQueryPageObject.DescriptionSearchTerm}%'";
+            return string.Empty;
+        }
+
+        public bool InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey)
+        {
+            var isInsertAllowed = false;
+            // Validate
+            // Current number of entries for user can not be bigger than it is set within group to tournament.
+            var dbGroupToTournament = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(groupToTournamentKey));
+            var predict = $"[{TTraditionalEntryFields.TIdentityUserId}]='{userId}' " +
+                $"AND [{TTraditionalEntryFields.TGroupToTournamentKey}]='{groupToTournamentKey}' " +
+                $"AND [{TTraditionalEntryFields.TOfficialTournamentToGameTypeKey}]='{officialTournamentToGameTypeKey}'";
+            var totalEntries = VEntry.SelectAllCountByPredict(predict);
+
+            isInsertAllowed = totalEntries < dbGroupToTournament?.MaxEntriesPerPlayer;
+
+            return isInsertAllowed;
         }
     }
 }

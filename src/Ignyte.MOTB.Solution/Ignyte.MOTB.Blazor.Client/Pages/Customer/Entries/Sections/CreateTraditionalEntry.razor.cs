@@ -14,6 +14,7 @@ using Microsoft.JSInterop;
 using Telerik.SvgIcons;
 using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType;
 using Ignyte.TournamentBracket.Blazor;
+using Ignyte.MOTB.BusinessLayer.Service;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
@@ -55,6 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private List<TraditionalEntry> traditionalEntries = new List<TraditionalEntry>();
         private bool IsModalLoading;
         private Guid _userId;
+        private bool? isCreateActionAllowed { get; set; }
 
         #region Component Events
 
@@ -78,6 +80,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 if (groupToTournamentId != null)
                 {
                     await DataLoadForAddOperation(groupToTournamentId);
+                    if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                    {
+                        TNS.ShowError("Maximum number of entries is already created");
+                    }
                 }
             }
             else
@@ -86,11 +92,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 _currentOperation = PageOperation.Edit;
                 await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(Key));
                 await DataLoadForEditOperation(traditionalEntryViewModel.Model);
-            }
-
-            if (successSave)
-            {
-                TNS.ShowSuccess("Successfully saved entry");
+                isCreateActionAllowed = true;
             }
         }
 
@@ -114,6 +116,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     {
                         StateHasChanged();
                     }
+                }
+
+                if (successSave)
+                {
+                    TNS.ShowSuccess("Successfully saved entry");
                 }
             }
         }
@@ -241,7 +248,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private async Task CopyExistingEntry(MouseEventArgs arg)
         {
             IsModalLoading = true;
-            traditionalEntries = (await traditionalEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).OrderBy(entry=> entry.Name).ToList();
+            traditionalEntries = (await traditionalEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).OrderBy(entry => entry.Name).ToList();
             IsModalLoading = false;
             await InvokeAsync(() => StateHasChanged());
         }
@@ -317,6 +324,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             {
                 tournamentGames.AddRange(games);
             }
+
+            // Validate if create acttion is allowed            
+            var ea = await entryActionPortal.CreateAsync();
+            ea.TIdentityUserId = await GetUserId();
+            ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+            ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
+            ea.ActionName = ActionService.Customer.TraditionalEntry.CreateAction;
+            var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
+            this.isCreateActionAllowed = traditionalEntryAction.IsAllowed;
         }
 
         private async Task DataLoadForEditOperation(TraditionalEntry traditionalEntry)
@@ -386,9 +402,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="checkedTournament"></param>
         /// /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
         {
-            return checkedTournament is { IsStarted: false, IsFinished: false };
+            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
         }
     }
 }

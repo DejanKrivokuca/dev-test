@@ -30,6 +30,6 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
         int FetchPagedTotalCount(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject);
 
         Task<FantasyEntryDTO> FetchAsync(Guid key);
-
+        bool InsertIsAllowed(Guid identityUserId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
     }
 }

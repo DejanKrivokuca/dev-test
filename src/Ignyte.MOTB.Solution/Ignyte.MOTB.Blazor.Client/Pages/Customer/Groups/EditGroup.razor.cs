@@ -12,15 +12,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
         [Parameter] public Guid? Key { get; set; }
 
-        [Parameter] [SupplyParameterFromQuery] public string? success { get; set; }
+        [Parameter][SupplyParameterFromQuery] public string? success { get; set; }
 
-        [Parameter] [SupplyParameterFromQuery] public bool successSave { get; set; } = false;
+        [Parameter][SupplyParameterFromQuery] public bool successSave { get; set; } = false;
 
         int LeaderboardUsersNumber = 5;
 
         public List<Group> listGroupsAll = new List<Group>();
         public List<Group> listGroupsForCurrentUser = new List<Group>();
-        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<TournamentForGroup> listTournaments = new List<TournamentForGroup>();
         public List<GroupToTournament> listGroupToTournament = new List<GroupToTournament>();
         public List<GroupLeaderboardUser> listGroupLeadeboardUser = new List<GroupLeaderboardUser>();
         public int numberOfMembers = 0;
@@ -328,7 +328,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         /// <param name="checkedTournament"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        private bool EnabledForNewEntry(TournamentForGroup? checkedTournament)
         {
             return checkedTournament is { IsStarted: false, IsFinished: false };
         }

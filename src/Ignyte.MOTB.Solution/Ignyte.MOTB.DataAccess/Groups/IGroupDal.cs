@@ -13,7 +13,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
         List<GroupDTO> Fetch(string nameFilter);
 
         List<GroupDTO> FetchByUserId(Guid userIdFilter);
-        List<TournamentDTO> FetchTournamentsByGroupId(Guid groupId);
+        List<TournamentForGroupDTO> FetchTournamentsByGroupId(Guid groupId);
 
         Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject GroupListQueryPageObject);
         GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject GroupListQueryPageObject);

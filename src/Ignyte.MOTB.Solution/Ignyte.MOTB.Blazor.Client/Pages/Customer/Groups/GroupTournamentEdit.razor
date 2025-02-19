@@ -9,6 +9,9 @@
 @using Ignyte.MOTB.BusinessLayer.Game
 @using Ignyte.MOTB.BusinessLayer.Users
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.TraditionalEntries
+@using Ignyte.MOTB.BusinessLayer.FantasyEntries
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -23,6 +26,8 @@
 @inject IDataPortal<EntryList> entryListPortal
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject IDataPortal<User> userPortal
+@inject IDataPortal<EntryAction> entryActionPortal
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
 
 @inject ViewModel<EntryList> vmEntryList
 
@@ -32,7 +37,7 @@
     <div class="alert-info">@_renderMode</div>
 </StaticText>
 
-@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || !IsInteractive)
+@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || !IsInteractive)
 {
     <MainContainer>
         <div class="row">
@@ -66,7 +71,7 @@ else
         </div>
         <div class="col-xl">
             <div class="view-bracket-button-section">
-                @if (EnabledForNewEntry(CurrentTournament))
+                @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
                 {
                     @if (gameTypeName == "Traditional")
                     {
@@ -210,7 +215,7 @@ else
                                 }
                                 else
                                 {
-                                    @if (EnabledForNewEntry(CurrentTournament))
+                                    @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
                                     {
                                         <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
                                     }

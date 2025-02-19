@@ -36,17 +36,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             var dbGroups = await TGroup.SelectAllAsync();
             var result = from r in dbGroups
-                select new GroupDTO()
-                {
-                    Key = r.Key,
-                    MessageBoardKey = r.TMessageBoardKey,
-                    Name = r.Name,
-                    IsPublic = r.IsPublic,
-                    ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false,
-                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                    //GroupPricing = r.GroupPricing
-                };
+                         select new GroupDTO()
+                         {
+                             Key = r.Key,
+                             MessageBoardKey = r.TMessageBoardKey,
+                             Name = r.Name,
+                             IsPublic = r.IsPublic,
+                             ShortName = r.ShortName,
+                             IsOfficial = r.IsOfficial ?? false,
+                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
+                             //GroupPricing = r.GroupPricing
+                         };
             return result.ToList();
         }
 
@@ -58,17 +58,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbGroups = TGroup.SelectAll();
             var result = from r in dbGroups
-                select new GroupDTO()
-                {
-                    Key = r.Key,
-                    MessageBoardKey = r.TMessageBoardKey,
-                    Name = r.Name,
-                    IsPublic = r.IsPublic,
-                    ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false,
-                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                    //GroupPricing = r.GroupPricing
-                };
+                         select new GroupDTO()
+                         {
+                             Key = r.Key,
+                             MessageBoardKey = r.TMessageBoardKey,
+                             Name = r.Name,
+                             IsPublic = r.IsPublic,
+                             ShortName = r.ShortName,
+                             IsOfficial = r.IsOfficial ?? false,
+                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
+                             //GroupPricing = r.GroupPricing
+                         };
             return result.ToList();
         }
 
@@ -81,17 +81,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbGroups = await TGroup.SelectByFieldAsync("Name", nameFilter);
             var result = from r in dbGroups
-                select new GroupDTO
-                {
-                    Key = r.Key,
-                    MessageBoardKey = r.TMessageBoardKey,
-                    Name = r.Name,
-                    IsPublic = r.IsPublic,
-                    ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false,
-                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                    //GroupPricing = r.GroupPricing
-                };
+                         select new GroupDTO
+                         {
+                             Key = r.Key,
+                             MessageBoardKey = r.TMessageBoardKey,
+                             Name = r.Name,
+                             IsPublic = r.IsPublic,
+                             ShortName = r.ShortName,
+                             IsOfficial = r.IsOfficial ?? false,
+                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
+                             //GroupPricing = r.GroupPricing
+                         };
             return result.ToList();
         }
 
@@ -104,17 +104,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbGroups = TGroup.SelectByField("Name", nameFilter);
             var result = from r in dbGroups
-                select new GroupDTO
-                {
-                    Key = r.Key,
-                    MessageBoardKey = r.TMessageBoardKey,
-                    Name = r.Name,
-                    IsPublic = r.IsPublic,
-                    ShortName = r.ShortName,
-                    IsOfficial = r.IsOfficial ?? false,
-                    LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                    //GroupPricing = r.GroupPricing
-                };
+                         select new GroupDTO
+                         {
+                             Key = r.Key,
+                             MessageBoardKey = r.TMessageBoardKey,
+                             Name = r.Name,
+                             IsPublic = r.IsPublic,
+                             ShortName = r.ShortName,
+                             IsOfficial = r.IsOfficial ?? false,
+                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
+                             //GroupPricing = r.GroupPricing
+                         };
             return result.ToList();
         }
 
@@ -178,7 +178,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return dbGroups.ToList();
         }
 
-        public List<TournamentDTO> FetchTournamentsByGroupId(Guid groupId)
+        public List<TournamentForGroupDTO> FetchTournamentsByGroupId(Guid groupId)
         {
             // Fetch all relevant data
             var groupToTournaments = TGroupToTournament.SelectAll();
@@ -192,12 +192,14 @@ namespace Ignyte.MOTB.DataLayer.Entities
                          join t in tournaments on gtt.TTournamentKey equals t.Key
                          join gt in gameTypes on gtt.TGameTypeKey equals gt.Key
                          where gtt.TGroupKey == groupId
-                         select new TournamentDTO
+                         select new TournamentForGroupDTO
                          {
                              Key = t.Key,
                              Name = t.Name,
                              MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
                              GameType = gt.Name,
+                             GameTypeKey = gt.Key ?? Guid.Empty,
+                             GroupToTournamentKey = gtt.Key ?? Guid.Empty,
                              IsStarted = t.IsStarted,
                              IsFinished = t.IsFinished,
                              TotalEntryCount =
@@ -376,7 +378,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(key));
             if (dbGroup == null)
                 throw new DataNotFoundException("Project");
-            var result = 
+            var result =
                 new GroupDTO
                 {
                     Key = dbGroup.Key,
@@ -403,7 +405,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(key));
             if (dbGroup == null)
                 throw new DataNotFoundException("Project");
-            var result = 
+            var result =
                 new GroupDTO
                 {
                     Key = dbGroup.Key,
@@ -451,7 +453,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 group.Key = dbGroup.Key;
                 TransactionHelper.CommitTransaction();
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 TransactionHelper.RollbackTransaction();
                 throw ex;
             }
@@ -527,7 +530,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = group.CreatedBy,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
-                
+
                 await dbGroupToUser.InsertAsync(true);
 
                 group.Key = dbGroup.Key;
@@ -596,12 +599,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
                 {
                     var groupKeyQuery = from gt in TGroupToTournament.SelectAll()
-                        where gt.TGroupKey == key
-                        select gt.Key;
+                                        where gt.TGroupKey == key
+                                        select gt.Key;
 
                     var groupToUserKeyQuery = from gu in TGroupToUser.SelectAll()
-                        where gu.TGroupKey == key
-                        select gu.Key;
+                                              where gu.TGroupKey == key
+                                              select gu.Key;
 
                     var groupToTournamentKey = groupKeyQuery.FirstOrDefault();
                     var groupToUserKey = groupToUserKeyQuery.FirstOrDefault();
