@@ -9,7 +9,6 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
 {
     public partial class EntryAction
     {
-
         [Create, RunLocal]
         private void Create()
         {
@@ -65,7 +64,7 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             }
             else
             {
-                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+                actionName = string.Empty;
             }
 
             return actionName;
