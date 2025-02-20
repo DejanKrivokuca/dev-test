@@ -3,7 +3,7 @@ using Ignyte.MOTB.DataAccess.SharedModels;
 
 namespace Ignyte.MOTB.DataAccess.Groups
 {
-    public class GroupDTO: BaseDTO
+    public class GroupDTO : BaseDTO
     {
         public Guid? Key { get; set; }
         public Guid LeaderTIdentityUserId { get; set; }
@@ -15,5 +15,6 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public int NumberOfTournaments { get; set; }
         public string TournamentName { get; set; } = "";
         public bool IsOfficial { get; set; } = false;
+        public DateTime DateCreated { get; set; }
     }
 }

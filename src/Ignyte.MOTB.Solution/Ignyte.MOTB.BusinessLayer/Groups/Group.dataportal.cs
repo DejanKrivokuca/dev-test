@@ -33,6 +33,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             NumberOfTournaments = data.NumberOfTournaments;
             TournamentName = data.TournamentName;
             IsOfficial = data.IsOfficial;
+            DateCreated = data.DateCreated;
         }
 
         [Fetch]

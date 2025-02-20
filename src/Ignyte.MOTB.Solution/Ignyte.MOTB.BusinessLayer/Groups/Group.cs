@@ -111,5 +111,12 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             get => GetProperty(IsOfficialProperty);
             set => SetProperty(IsOfficialProperty, value);
         }
+
+        public static readonly PropertyInfo<DateTime> DateCreatedProperty = RegisterProperty<DateTime>(c => c.DateCreated);
+        public DateTime DateCreated
+        {
+            get => GetProperty(DateCreatedProperty);
+            set => SetProperty(DateCreatedProperty, value);
+        }
     }
 }

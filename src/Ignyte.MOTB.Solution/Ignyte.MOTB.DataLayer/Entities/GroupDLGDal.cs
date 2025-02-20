@@ -414,7 +414,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = dbGroup.IsPublic,
                     ShortName = dbGroup.ShortName,
                     IsOfficial = dbGroup.IsOfficial ?? false,
-                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId
+                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
+                    DateCreated = dbGroup.DateCreated ?? DateTime.MinValue
                     //GroupPricing = dbGroup.GroupPricing
                 };
 
