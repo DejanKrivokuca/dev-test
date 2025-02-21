@@ -75,15 +75,15 @@ else
                         <div class="view-bracket-button-section">
                             @if(gameTypeName == "Traditional")
                             {
-                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back to Dashboard</a>
                             }
                             else if(gameTypeName == "Fantasy")
                             {
-                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back to Dashboard</a>
                             }
                             else
                             {
-                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back to Dashboard</a>
                             }
                         </div>
                     </div>

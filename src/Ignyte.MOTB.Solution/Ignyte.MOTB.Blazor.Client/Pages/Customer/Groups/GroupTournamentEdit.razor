@@ -76,23 +76,23 @@ else
                     @if (gameTypeName == "Traditional")
                     {
                         <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back to Group</a>
                     }
                     else if (gameTypeName == "Fantasy")
                     {
                         <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back to Group</a>
                     }
                     else
                     {
                         <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back to Group</a>
                     }
                 }
                 else
                 {
                     <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
-                    <a class="btn-base btn-sky-blue" href="#">Back to Group</a>
+                    <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back to Group</a>
                 }
             </div>
         </div>

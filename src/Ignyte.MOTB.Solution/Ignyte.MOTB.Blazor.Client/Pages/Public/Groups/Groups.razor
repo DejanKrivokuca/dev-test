@@ -88,18 +88,18 @@ else
                     </div>
                 </div>
                 <div class="col-md view-bracket-button-section">
-                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/editgroup"))">Add group</button>
+                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/creategroup"))">Add group</button>
                 </div>
             </div>
 
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="individual-group-table-total-section">
                     <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                        <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="true" />
-                        <TemplateColumn Title="Join Group" Context="group" class="text-center multi-button-rounded">
+                        <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="false" />
+                        <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="false" />
+                        <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="false" />
+                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="false" />
+                        <TemplateColumn Title="Join Group" Align="Align.Center" Context="group" class="text-center multi-button-rounded">
                             <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(group.TGroupKey))">Join Group</div>
                         </TemplateColumn>
                     </QuickGrid>
