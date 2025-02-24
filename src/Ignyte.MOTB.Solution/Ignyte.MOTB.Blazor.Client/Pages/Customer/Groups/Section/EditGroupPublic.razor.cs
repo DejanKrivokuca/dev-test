@@ -3,26 +3,21 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Telerik.Blazor.Components;
-using Telerik.Blazor;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class EditGroupPublic : CustomComponentBase
     {
-        public List<Tournament> listTournaments = new List<Tournament>();
-        public List<GameType> listGameTypes = new List<GameType>();
-        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-
-
         [Parameter]
         public List<Group> Groups { get; set; } = new List<Group>();
 
         public string WarningMessage { get; set; } = "";
 
-        public TelerikNotification? NotificationReference { get; set; }
+        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GameType> listGameTypes = new List<GameType>();
+        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
+
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteGroup(Guid? key)
@@ -40,6 +35,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
 
             await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+
+            //This is only for create new group
+            vmGroupToTournament.Model.EntryPaymentMethod = string.Empty;
+            vmGroupToTournament.Model.EntryPrice = 0.00m;
+            vmGroupToTournament.Model.MaxEntriesPerPlayer = 1;
+            vmGroupToTournament.Model.IncludesPrizePool = false;
+            //
+            
             _currentOperation = PageOperation.Add;
         }
 
@@ -48,12 +51,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             vmGroupToTournament.Model.IsPublic = true;
             if (Groups.Any(group => group.ShortName == vmGroupToTournament.Model.ShortName))
             {
-                WarningMessage = $"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                WarningMessage = $"The '{vmGroupToTournament.Model.ShortName}' already exists.";
+                TNS.ShowError(WarningMessage);
+                Logger.LogError("The '{GroupShortName}' already exists.", vmGroupToTournament.Model.ShortName);
                 return;
             }
 
@@ -88,7 +88,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
+                    TNS.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
+                    Logger.LogError("Public Group save failed: {ViewModelErrorText}", vmGroupToTournament.ViewModelErrorText);
                 }
 
                 Logger.LogInformation("Group and GroupToTournament saved successfully.");
@@ -97,7 +98,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.ShowError(WarningMessage);
+                TNS.ShowError(WarningMessage);
             }
         }
     }

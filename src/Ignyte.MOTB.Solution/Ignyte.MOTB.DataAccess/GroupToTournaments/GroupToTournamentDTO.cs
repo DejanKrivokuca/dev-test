@@ -26,7 +26,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 
         public string EntryPaymentMethod { get; set; } = string.Empty;
 
-        public decimal EntryPrice { get; set; }
+        public decimal EntryPrice { get; set; } = 0.00m;
 
         public DateTime TStamp { get; set; } = DateTime.UtcNow;
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
