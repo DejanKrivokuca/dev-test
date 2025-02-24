@@ -118,11 +118,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             try
             {
-                var dbMessageBoard = new TMessageBoard()
+                var dbGroupMessageBoard = new TMessageBoard()
                 {
                     CreatedBy = groupToTournament.CreatedBy
                 };
-                await dbMessageBoard.InsertAsync(true);
+                await dbGroupMessageBoard.InsertAsync(true);
 
                 var dbGroup = new TGroup()
                 {
@@ -130,20 +130,26 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = groupToTournament.IsPublic,
                     ShortName = groupToTournament.ShortName,
                     LeaderTIdentityUserId = groupToTournament.GroupLeaderId,
-                    TMessageBoardKey = (Guid)dbMessageBoard.Key,
+                    TMessageBoardKey = dbGroupMessageBoard.Key!.Value,
                     CreatedBy = groupToTournament.CreatedBy,
                     IsOfficial = groupToTournament.IsOfficial
                 };
 
                 await dbGroup.InsertAsync(true);
-                groupToTournament.Key = dbGroup.Key;
+
+                var dbGroupToTournamentMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = groupToTournament.CreatedBy
+                };
+                await dbGroupToTournamentMessageBoard.InsertAsync(true);
+                groupToTournament.TMessageBoard = dbGroupToTournamentMessageBoard.Key!.Value;
 
                 var dbGroupToTournament = new TGroupToTournament()
                 {
                     TGroupKey = dbGroup.Key!.Value,
                     TTournamentKey = groupToTournament.TTournamentKey,
                     TGameTypeKey = groupToTournament.TGameTypeKey,
-                    TMessageBoard = dbMessageBoard.Key!.Value,
+                    TMessageBoard = dbGroupToTournamentMessageBoard.Key!.Value,
                     MaxEntriesPerPlayer = 1,
                     IncludesPrizePool = false,
                     EntryPaymentMethod = string.Empty,
@@ -154,6 +160,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     LastUpdatedBy = null,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
+                await dbGroupToTournament.InsertAsync(true);
 
                 // Insert new row into TGroupToUser table
                 var dbGroupToUser = new TGroupToUser()
@@ -165,11 +172,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = groupToTournament.CreatedBy,
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
-
-
                 await dbGroupToUser.InsertAsync(true);
-                await dbGroupToTournament.InsertAsync(true);
-
+                
                 groupToTournament.Key = dbGroupToTournament.Key;
 
                 TransactionHelper.CommitTransaction();
