@@ -8,7 +8,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 {
     public partial class TournamentBracketLeftToRightWinnerEdit : TournamentBracketLeftToRight
     {
-        TeamBoxInputSettings teamBoxInputSettings = new TeamBoxInputSettings()
+        [Parameter]
+        public TeamBoxInputSettings TeamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
         {
             IsScoreChangeble = true,
             IsSeedChangeble = true
@@ -16,7 +17,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 
         protected override async Task OnInitializedAsync()
         {
-            Extensions.Add(TeamBoxExtensionsEnum.InputSettings, teamBoxInputSettings);
+            Extensions.Add(TeamBoxExtensionsEnum.InputSettings, TeamBoxInputSettings);
 
             EventsCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object?>(this, (object? arg) => OnTeamBoxClicked((BoxClickArgs)arg!)));
             EventsCallbacks.Add(TeamBoxCallbacksEnum.OnScoreInput, EventCallback.Factory.Create<object?>(this, (object? arg) => OnScoreInput((ScoreInputArgs)arg!)));

@@ -5,11 +5,18 @@ using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.TournamentBracket.Blazor;
 using Ignyte.MOTB.RazorComponents.TournamentBracket;
 using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
     public partial class BracketWinnerSelection : BracketWinnerPageWithDropdownListBase
     {
+        TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
+        {
+            IsScoreChangeble = false,
+            IsSeedChangeble = false
+        };
+
         string massage { get; set; } = "";
 
         string[] dropdownListItems =

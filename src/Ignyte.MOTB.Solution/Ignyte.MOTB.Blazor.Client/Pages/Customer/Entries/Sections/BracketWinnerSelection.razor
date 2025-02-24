@@ -13,7 +13,7 @@
     <section>
         <div class="container">
             @* <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle> *@
-            <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
+            <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks TeamBoxInputSettings="@teamBoxInputSettings" />
 
             <h4>@massage</h4>
 
