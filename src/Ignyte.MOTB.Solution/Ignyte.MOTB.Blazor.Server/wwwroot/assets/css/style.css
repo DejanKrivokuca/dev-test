@@ -5345,6 +5345,21 @@ h6.group-subtitle {
     margin-right: -0.25rem !important;
 }
 
+.cursor-pointer {
+    cursor: pointer !important;
+}
+
+.cursor-pointer-blue-line {
+    cursor: pointer !important;
+    border: 2px solid transparent !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.cursor-pointer-blue-line:hover {
+    border-color: #00BAF2 !important;
+    box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px !important;
+}
+
 @media (min-width: 768px) {
     .mt-n-70px-md-up {
         margin-top: -70px !important;
