@@ -59,27 +59,28 @@ else
                     </h4>
                 </div>
                 <div class="group-dashboard-home-desktop-top-icon">
-                    <a href="#">
-                        <i class="fa-solid fa-rocket"></i>
-                    </a>
-                    @* <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a> *@
+                    @if(_isLeader == true){
+                        <a href="javascript:void(0);" title="Leader">
+                            <i class="fa-solid fa-rocket"></i>
+                        </a>
+                    }
                     @if (vm.Model.IsPublic == true)
 
                     {
-                        <a href="#">
+                        <a href="javascript:void(0);" title="Public Group">
                             <i class="fa-solid fa-lock-open"></i>
                         </a>
                     }
                     else
                     {
-                        <a href="#">
+                        <a href="javascript:void(0);" title="Private Group">
                             <i class="fa-solid fa-lock-keyhole"></i>
                         </a>
                     }
-                    <a href="#">
+                    <a href="javascript:void(0);" title="Number of members">
                         <i class="fa-solid fa-user"></i>
                     </a>
-                    <a class="pool-eight-icon" href="#">@numberOfMembers</a>
+                    <a class="pool-eight-icon" href="javascript:void(0);" title="@numberOfMembers members">@numberOfMembers</a>
                 </div>
             </div>
         </div>
