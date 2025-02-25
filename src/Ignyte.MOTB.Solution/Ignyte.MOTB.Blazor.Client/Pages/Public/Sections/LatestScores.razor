@@ -5,66 +5,69 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject ILogger<PlayerScores> Logger
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
-<section class="latest-scores-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">Latest Scores</h4>
-                </div>
-            </div>
-        </div>
-        <div class="latest-scores-inner-section">
-            <div class="row">
-                @foreach (var sport in PlayerScoresList)
-
-                {
-                <div class="col-lg-4 col-md-6 mb-4 wow fadeInLeft" data-wow-delay="@sport.Delay">
-                    <div class="latest-scores-inner-card-section">
-                        <div class="score-title-text">
-                                <h5>@sport.SportName</h5>
-                                <h5>(@sport.Scores.Count scores)</h5>
+@if (sportScoresList.Count() > 0)
+{
+    <TelerikRootComponent>
+        <MainContainer>
+            <section class="latest-scores-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="section-title-text">
+                                <h4 class="wow fadeInUp" data-wow-duration="1500ms">Latest Scores</h4>
+                            </div>
                         </div>
-                        <div class="total-score">
-                            @foreach (var score in sport.Scores)
+                    </div>
+                    <div class="latest-scores-inner-section">
+                        <div class="row">
+                            @foreach (var sport in sportScoresList)
+
                             {
-                                <div class="top-score-latest-score">
-                                    <div class="top-score-low-score-section">
-                                        <div class="top-score-number">
-                                            <div class="latest-scores-name">
-                                                <h5>@score.Team1</h5>
-                                            </div>
-                                            <div class="latest-scores-number">
-                                                <div class="latest-scores-number-text">
-                                                    <h5>@score.Score1</h5>
-                                                </div>
-                                            </div>
+                                <div class="col-lg-4 col-md-6 mb-4 wow fadeInLeft" data-wow-delay="@sport.Delay">
+                                    <div class="latest-scores-inner-card-section">
+                                        <div class="score-title-text">
+                                            <h5>@sport.SportName</h5>
+                                            <h5>(@sport.Scores.Count scores)</h5>
                                         </div>
-                                        <div class="low-score-number">
-                                            <div class="latest-scores-name">
-                                                <h5>@score.Team2</h5>
-                                            </div>
-                                            <div class="latest-scores-number">
-                                                <div class="latest-scores-number-text">
-                                                    <h5>@score.Score2</h5>
+                                        <div class="total-score">
+                                            @foreach (var score in sport.Scores)
+                                            {
+                                                <div class="top-score-latest-score">
+                                                    <div class="top-score-low-score-section">
+                                                        <div class="top-score-number">
+                                                            <div class="latest-scores-name">
+                                                                <h5>@score.Team1</h5>
+                                                            </div>
+                                                            <div class="latest-scores-number">
+                                                                <div class="latest-scores-number-text">
+                                                                    <h5>@score.Score1</h5>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="low-score-number">
+                                                            <div class="latest-scores-name">
+                                                                <h5>@score.Team2</h5>
+                                                            </div>
+                                                            <div class="latest-scores-number">
+                                                                <div class="latest-scores-number-text">
+                                                                    <h5>@score.Score2</h5>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="latest-scores-final-text">
+                                                        <h5>@sport.FinalText</h5>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            }
                                         </div>
-                                    </div>
-                                    <div class="latest-scores-final-text">
-                                        <h5>@sport.FinalText</h5>
                                     </div>
                                 </div>
                             }
                         </div>
                     </div>
                 </div>
-                }
-            </div>
-        </div>
-    </div>
-</section>
+            </section>
+        </MainContainer>
+    </TelerikRootComponent>
+}

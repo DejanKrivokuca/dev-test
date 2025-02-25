@@ -16,10 +16,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
         public List<TournamentGameScore> listTournamentGameScore = new List<TournamentGameScore>();
         public List<Tournament> tournamentList = new List<Tournament>();
-
-        private List<SportScores> PlayerScoresList = new List<SportScores>();
-
-        public TelerikNotification? NotificationReference { get; set; }
+        private List<SportScores> sportScoresList = new List<SportScores>();
 
         protected override async Task OnInitializedAsync()
         {
@@ -54,15 +51,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                         }).ToList()
                     };
 
-                    PlayerScoresList.Add(teamScores);
+                    sportScoresList.Add(teamScores);
 
                     delay += 2;
                 }
             }
             catch (Exception ex)
             {
-                NotificationReference?.ShowError($"Failed to load tournament scores: {ex.Message}");
                 Logger.LogError(ex, "Failed to load tournament scores.");
+                TNS.ShowError($"Failed to load tournament scores: {ex.Message}");
             }
         }
 

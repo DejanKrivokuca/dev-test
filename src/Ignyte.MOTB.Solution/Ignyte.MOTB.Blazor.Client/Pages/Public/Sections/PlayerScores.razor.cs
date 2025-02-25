@@ -2,23 +2,21 @@
 using Ignyte.MOTB.BusinessLayer.TournamentLeaderboardUsers;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 {
-    public partial class PlayerScores
+    public partial class PlayerScores : CustomComponentBase
     {
         readonly int LeaderboardUsersNumber = 5;
 
         private string _renderMode = "unknown";
 
-        public List<TournamentLeaderboardUser> listTournamentLeadeboardUser = new List<TournamentLeaderboardUser>();
-        public List<Tournament> tournamentList = new List<Tournament>();
-
-        private List<TeamScores> PlayerScoresList = new List<TeamScores>();
-
-        public TelerikNotification? NotificationReference { get; set; }
+        private List<TournamentLeaderboardUser> listTournamentLeadeboardUser = new List<TournamentLeaderboardUser>();
+        private List<Tournament> tournamentList = new List<Tournament>();
+        private List<TeamScores> playerScoresList = new List<TeamScores>();
 
         protected override async Task OnInitializedAsync()
         {
@@ -51,15 +49,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                         }).ToList()
                     };
 
-                    PlayerScoresList.Add(teamScores);
+                    playerScoresList.Add(teamScores);
 
                     delay += 2;
                 }
             }
             catch (Exception ex)
             {
-                NotificationReference?.ShowError($"Failed to load tournament scores: {ex.Message}");
                 Logger.LogError(ex, "Failed to load tournament scores.");
+                TNS.ShowError($"Failed to load tournament scores: {ex.Message}");
             }
         }
 

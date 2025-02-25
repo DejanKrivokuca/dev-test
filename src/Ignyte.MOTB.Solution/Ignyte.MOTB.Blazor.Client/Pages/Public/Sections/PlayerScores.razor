@@ -5,55 +5,60 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject ILogger<PlayerScores> Logger
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
+@inherits CustomComponentBase
 
-<section class="player-score-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">Player Scores</h4>
-                </div>
-            </div>
-        </div>
-        <div class="basketball-team-pts-section">
-            <div class="row justify-content-center">
-                @foreach (var team in PlayerScoresList)
-
-                {
-                    <div class="col-lg-4 col-md-6 wow mb-4 fadeInLeft" data-wow-delay="@team.Delay">
-                        <div class="basketball-team-pts-card-section">
-                            <div class="basketball-team-pts-team-name">
-                                <h5>@team.TeamName</h5>
-                                <h5>(@team.Players.Count players)</h5>
-                            </div>
-                            <div class="basketball-team-pts-list">
-                                <ul>
-                                    @foreach (var player in team.Players)
-
-                                    {
-                                        <li>
-                                            <div class="basketball-team-pts-list-name-section">
-                                                <div class="basketball-team-pts-player-name-first-later">
-                                                    <h5>@player.Initial</h5>
-                                                </div>
-                                                <div class="basketball-team-pts-player-name">
-                                                    <h5>@player.Name</h5>
-                                                </div>
-                                            </div>
-                                            <div class="basketball-team-pts-number">
-                                                <h5>@player.Points</h5>
-                                            </div>
-                                        </li>
-                                    }
-                                </ul>
+@if (playerScoresList.Count() > 0)
+{
+    <TelerikRootComponent>
+        <MainContainer>
+            <section class="player-score-section">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="section-title-text">
+                                <h4 class="wow fadeInUp" data-wow-duration="1500ms">Player Scores</h4>
                             </div>
                         </div>
                     </div>
-                }
-            </div>
-        </div>
-    </div>
-</section>
+                    <div class="basketball-team-pts-section">
+                        <div class="row justify-content-center">
+                            @foreach (var team in playerScoresList)
+
+                            {
+                                <div class="col-lg-4 col-md-6 wow mb-4 fadeInLeft" data-wow-delay="@team.Delay">
+                                    <div class="basketball-team-pts-card-section">
+                                        <div class="basketball-team-pts-team-name">
+                                            <h5>@team.TeamName</h5>
+                                            <h5>(@team.Players.Count players)</h5>
+                                        </div>
+                                        <div class="basketball-team-pts-list">
+                                            <ul>
+                                                @foreach (var player in team.Players)
+
+                                                {
+                                                    <li>
+                                                        <div class="basketball-team-pts-list-name-section">
+                                                            <div class="basketball-team-pts-player-name-first-later">
+                                                                <h5>@player.Initial</h5>
+                                                            </div>
+                                                            <div class="basketball-team-pts-player-name">
+                                                                <h5>@player.Name</h5>
+                                                            </div>
+                                                        </div>
+                                                        <div class="basketball-team-pts-number">
+                                                            <h5>@player.Points</h5>
+                                                        </div>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </MainContainer>
+    </TelerikRootComponent>
+}
