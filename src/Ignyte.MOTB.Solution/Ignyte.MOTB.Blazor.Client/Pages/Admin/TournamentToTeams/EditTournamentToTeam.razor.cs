@@ -17,7 +17,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        [Parameter] public TournamentToTeam? TournamentToTeamForEdit {get; set; }
+        [Parameter] public TournamentToTeam? TournamentToTeamForEdit { get; set; }
 
         [Parameter] public bool AsComponent { get; set; } = false;
         [Parameter] public EventCallback<MouseEventArgs> OnCancelClick { get; set; }
@@ -25,7 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
-        
+
         private bool _showSelectTeam = false;
 
         private string TeamNameValue
@@ -178,15 +178,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
                 if (vm.Exception != null)
                 {
-                    TNS.ShowInfo($"TournamentToTeam is added.");
-                }
-                else
-                {
                     Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
                     TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
                 TNS.ShowError($"TournamentToTeam save failed: {ex.Message}");
@@ -232,7 +228,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                     TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
                 TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
@@ -261,7 +257,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
             return Task.CompletedTask;
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
