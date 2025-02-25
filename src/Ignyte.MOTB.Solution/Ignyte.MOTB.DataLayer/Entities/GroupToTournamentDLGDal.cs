@@ -53,7 +53,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Source = gtt.Source,
                              Name = g.Name,
                              TournamentName = t.Name,
-                             GameTypeName = gt.Name
+                             GameTypeName = gt.Name,
+                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                             IsPublic = g.IsPublic ?? false
                          };
 
             return result.ToList();
@@ -100,7 +102,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Source = gtt.Source,
                              Name = g.Name,
                              TournamentName = t.Name,
-                             GameTypeName = gt.Name
+                             GameTypeName = gt.Name,
+                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                             IsPublic = g.IsPublic ?? false
                          };
 
             return result.ToList();
@@ -316,7 +320,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Source = gtt.Source,
                              Name = g.Name,
                              TournamentName = t.Name,
-                             GameTypeName = gt.Name
+                             GameTypeName = gt.Name,
+                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                             IsPublic = g.IsPublic ?? false
                          };
 
             return result.ToList();
@@ -413,7 +419,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         GroupToTournament = temp.groupToTournament,
                         Group = temp.group,
                         Tournament = temp.tournament,
-                        GameTypeName = temp.gameType.Name
+                        GameTypeName = temp.gameType.Name,
+                        LeaderTIdentityUserId = temp.group.LeaderTIdentityUserId,
+                        IsPublic = temp.group.IsPublic
                     })
                     .GroupBy(x => new { x.GroupToTournament.TGroupKey, x.GroupToTournament.TTournamentKey })
                     .Select(group =>
@@ -445,7 +453,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             Name = group.First().Group.Name,
                             TournamentName = group.First().Tournament.Name,
                             GameTypeName = combinedGameTypeNames,
-                            Players = uniqueCreatedBy
+                            Players = uniqueCreatedBy,
+                            LeaderTIdentityUserId = group.First().Group.LeaderTIdentityUserId,
+                            IsPublic = group.First().Group.IsPublic ?? false
                         };
                     })
                     .ToList();
@@ -673,7 +683,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Source = dbGroupToTournament.Source,
                 Name = dbGroup.Name,
                 TournamentName = dbTournament.Name,
-                GameTypeName = dbGameType.Name
+                GameTypeName = dbGameType.Name,
+                LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
+                IsPublic = dbGroup.IsPublic ?? false
             };
 
             return result;
@@ -817,7 +829,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Source = gtt.Source,
                              Name = g.Name,
                              TournamentName = t.Name,
-                             GameTypeName = gt.Name
+                             GameTypeName = gt.Name,
+                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                             IsPublic = g.IsPublic ?? false
                          };
 
             return result.ToList();

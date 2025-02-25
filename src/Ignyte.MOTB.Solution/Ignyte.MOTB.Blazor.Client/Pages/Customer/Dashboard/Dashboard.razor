@@ -87,9 +87,12 @@ else
                                                 <div class="official-tournament-dashboard-group-card-title">
                                                     <h4>@group.Name</h4>
                                                 </div>
-                                                <div class="official-tournament-dashboard-group-card-rocket-icon">
-                                                    <i class="fa-solid fa-rocket"></i>
-                                                </div>
+                                                @if (group.LeaderTIdentityUserId.Equals(currentUserId))
+                                                {
+                                                    <div class="official-tournament-dashboard-group-card-rocket-icon">
+                                                        <i class="fa-solid fa-rocket"></i>
+                                                    </div>
+                                                }
                                             </div>
                                         </div>
                                         <div class="official-tournament-dashboard-icon-number-section">
@@ -114,16 +117,21 @@ else
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="official-tournament-dashboard-icon-number">
-                                                        <div class="official-tournament-dashboard-icon">
-                                                            <img src="assets/images/dolar-icon-image.png" alt="">
-                                                        </div>
-                                                        <div class="official-tournament-dashboard-number">
-                                                            <h5>$100</h5>
+                                                @if(group.IsPublic.HasValue && !group.IsPublic.Value)
+                                                {
+
+                                                    <div class="col-6">
+                                                        <div class="official-tournament-dashboard-icon-number">
+                                                            <div class="official-tournament-dashboard-icon">
+                                                                <img src="assets/images/dolar-icon-image.png" alt="">
+                                                            </div>
+                                                            <div class="official-tournament-dashboard-number">
+                                                                <h5>$100</h5>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
+
+                                                }
                                                 <div class="col-6">
                                                     @* <div class="official-tournament-dashboard-icon-number">
                                             <div class="official-tournament-dashboard-icon">

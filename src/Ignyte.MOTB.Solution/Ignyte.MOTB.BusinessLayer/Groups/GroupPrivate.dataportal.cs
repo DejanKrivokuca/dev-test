@@ -36,7 +36,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                 var data = new GroupDTO()
                 {
                     Name = Name,
-                    IsPublic = IsPublic,
+                    IsPublic = IsPublic ?? false,
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = CreatedBy,
                     LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext)

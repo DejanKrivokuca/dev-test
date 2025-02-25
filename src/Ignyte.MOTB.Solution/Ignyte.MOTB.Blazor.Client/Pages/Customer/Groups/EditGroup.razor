@@ -60,7 +60,7 @@ else
                 </div>
                 <div class="group-dashboard-home-desktop-top-icon">
                     @if(_isLeader == true){
-                        <a href="javascript:void(0);" title="Leader">
+                        <a href="javascript:void(0);" title="Group Leader">
                             <i class="fa-solid fa-rocket"></i>
                         </a>
                     }
@@ -77,10 +77,10 @@ else
                             <i class="fa-solid fa-lock-keyhole"></i>
                         </a>
                     }
-                    <a href="javascript:void(0);" title="Number of members">
+                    <a href="javascript:void(0);" title="@numberOfMembers members">
                         <i class="fa-solid fa-user"></i>
                     </a>
-                    <a class="pool-eight-icon" href="javascript:void(0);" title="@numberOfMembers members">@numberOfMembers</a>
+                    <a class="pool-eight-icon" href="javascript:void(0);">@numberOfMembers</a>
                 </div>
             </div>
         </div>
@@ -135,59 +135,61 @@ else
     <TabStripTab Title="Social">
         <Social CurrentGroup="CurrentGroup"></Social>
     </TabStripTab>
+    @if(_isLeader)
+    {
+        <TabStripTab Title="Settings">
+            <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
 
-    <TabStripTab Title="Settings">
-        <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
-
-            <div class="group-dashboard-setting-form-field-section">
-                <div class="group-name-short-name-pricing-field-section">
-                    <div class="container px-0">
-                        <div class="row align-items-center">
-                            <div class="col-md-6">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">
-                                        @(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span>
-                                    </label>
-                                    <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
+                <div class="group-dashboard-setting-form-field-section">
+                    <div class="group-name-short-name-pricing-field-section">
+                        <div class="container px-0">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <label for="">
+                                            @(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span>
+                                        </label>
+                                        <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">
-                                        @(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span>
-                                    </label>
-                                    <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
+                                <div class="col-md-6">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <label for="">
+                                            @(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span>
+                                        </label>
+                                        <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="group-dashboard-setting-the-gun-text">
-                                    <p>URL: www.masterofthebracket.com/@vm.Model.ShortName</p>
+                                <div class="col-md-12">
+                                    <div class="group-dashboard-setting-the-gun-text">
+                                        <p>URL: www.masterofthebracket.com/@vm.Model.ShortName</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="group-dashboard-setting-filed-input">
-                                    <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
-                                    <div class="individual-group-select-section">
-                                        <div class="individual-group-radio-input-section">
-                                            <input checked type="radio" id="individual" name="select">
-                                            <label for="individual">Delete</label>
-                                            <input type="radio" id="group" name="select">
-                                            <label for="group" class="select-group-label">Randomly Complete</label>
+                                <div class="col-md-6">
+                                    <div class="group-dashboard-setting-filed-input">
+                                        <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
+                                        <div class="individual-group-select-section">
+                                            <div class="individual-group-radio-input-section">
+                                                <input checked type="radio" id="individual" name="select">
+                                                <label for="individual">Delete</label>
+                                                <input type="radio" id="group" name="select">
+                                                <label for="group" class="select-group-label">Randomly Complete</label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="group-create-cancel-create-btn">
-                                    <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
+                                <div class="col-md-6">
+                                    <div class="group-create-cancel-create-btn">
+                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save group</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </TabStripTab>
+        </TabStripTab>
+    }
     </TelerikTabStrip>
     </div>
     </section>

@@ -63,9 +63,15 @@ else
                                     <h4>@groupToTournamentTitle<span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span></h4>
                 </div>
                 <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
-                    <a href="#"><i class="fa-solid fa-rocket"></i></a>
-                    <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
-                    <span class="per-entry-notice"><span class="per-entry-value">$150/$5</span> <label>per Entry</label></span>
+                    @if (_isLeader)
+                    {
+                        <a href="javascript:void(0);"><i class="fa-solid fa-rocket"></i></a>
+                    }
+                    @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                    {
+                        <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                        <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
+                    }
                 </div>
             </div>
         </div>
@@ -243,123 +249,130 @@ else
             <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
         </div>
     </TabStripTab>
-    <TabStripTab Title="Settings">
-        <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
+    @if (_isLeader)
+    {
+        <TabStripTab Title="Settings">
+            <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
 
-            <div class="group-dashboard-setting-form-field-section">
-                             
-                <div class="group-name-short-name-pricing-field-section">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-lg-6 col-md-12">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">Max Entries per Player<span class="red-color">*</span></label>
-                                    <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
-                                           @bind-value:event="oninput"
-                                           type="number"
-                                           step="1"
-                                           label="Max Entries Per Player" />
+                <div class="group-dashboard-setting-form-field-section">
+
+                    <div class="group-name-short-name-pricing-field-section">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-12">
+                                    <div class="group-name-short-name-field-input-label">
+                                        <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                                        <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
+                                        @bind-value:event="oninput"
+                                        type="number"
+                                        step="1"
+                                        label="Max Entries Per Player" />
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-6 col-md-12">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
-                                    <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
-                                           @bind-value:event="oninput"
-                                           type="text"
-                                           label="Enter Your Payment Description" />
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-md-12">
-                                <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
-                                    <label class="form-check-label" for="includesPrizePool">
-                                        Include Prize Pool Management?:
-                                    </label>
-                                </div>
-                                <label>
-                                    Note: Master of the Bracket will not collect any money for the private groups.
-                                    Price Pool Management will help you manage entries for your tournament.
-                                </label>
-                            </div>
-                            <div class="col-lg-6 col-md-12">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">Price per Entry<span class="red-color">*</span></label>
-                                    <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
-                                           @bind-value:event="oninput"
-                                           type="number"
-                                           step="0.01"
-                                           label="Entry Price" />
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="group-create-cancel-create-btn">
-                                    <a class="cancel-btn" href="#">Cancel</a>
-                                    <button class="create-btn" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="group-dashboard-home-desktop-table-total-section mt-4">
-                                    <div class="active-tournaments-table-section">
-                                        <div class="group-dashboard-home-table-title mb-3">
-                                            <h5>Scoring</h5>
+                                @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                                {
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="group-name-short-name-field-input-label">
+                                            <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
+                                            @bind-value:event="oninput"
+                                            type="text"
+                                            label="Enter Your Payment Description" />
                                         </div>
-                                        <table class="table table-bordered bg-white individual-group-table individual-group-table-sm">
-                                            <thead>
-                                            <tr>
-                                                <th scope="col">Tournament</th>
-                                                <th scope="col">Game Type</th>
-                                                <th scope="col">Bracket Name</th>
-                                                <th scope="col">Rank</th>
-                                                <th scope="col">Points</th>
-                                                <th scope="col">Possible Points</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <tr style="vertical-align: middle;">
-                                                <td>2024 NCAA Men's Basketball</td>
-                                                <td>Fantasy</td>
-                                                <td>
-                                                    <div class="bracket-name">
-                                                        <h5>
-                                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                        </h5>
-                                                    </div>
-                                                </td>
-                                                <td>1st</td>
-                                                <td>8</td>
-                                                <td>162</td>
-                                            </tr>
-                                            <tr style="vertical-align: middle;">
-                                                <td>2024 NCAA Men's Basketball</td>
-                                                <td>Traditional</td>
-                                                <td>
-                                                    <div class="bracket-name">
-                                                        <h5>
-                                                            Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                        </h5>
-                                                    </div>
-                                                </td>
-                                                <td>3rd</td>
-                                                <td>4</td>
-                                                <td>154</td>
-                                            </tr>
-                                                              
-                                            </tbody>
-                                        </table>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                            <label class="form-check-label" for="includesPrizePool">
+                                                Include Prize Pool Management?:
+                                            </label>
+                                        </div>
+                                        <label>
+                                            Note: Master of the Bracket will not collect any money for the private groups.
+                                            Price Pool Management will help you manage entries for your tournament.
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6 col-md-12">
+                                        <div class="group-name-short-name-field-input-label">
+                                            <label for="">Price per Entry<span class="red-color">*</span></label>
+                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
+                                            @bind-value:event="oninput"
+                                            type="number"
+                                            step="0.01"
+                                            label="Entry Price" />
+                                        </div>
+                                    </div>
+                                }
+                                <div class="col-md-12">
+                                    <div class="group-create-cancel-create-btn">
+                                        <a class="cancel-btn" href="#">Cancel</a>
+                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="group-dashboard-home-desktop-table-total-section mt-4">
+                                        <div class="active-tournaments-table-section">
+                                            <div class="group-dashboard-home-table-title mb-3">
+                                                <h5>Scoring</h5>
+                                            </div>
+                                            <table class="table table-bordered bg-white individual-group-table individual-group-table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">Tournament</th>
+                                                        <th scope="col">Game Type</th>
+                                                        <th scope="col">Bracket Name</th>
+                                                        <th scope="col">Rank</th>
+                                                        <th scope="col">Points</th>
+                                                        <th scope="col">Possible Points</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr style="vertical-align: middle;">
+                                                        <td>2024 NCAA Men's Basketball</td>
+                                                        <td>Fantasy</td>
+                                                        <td>
+                                                            <div class="bracket-name">
+                                                                <h5>
+                                                                    Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
+                                                                </h5>
+                                                            </div>
+                                                        </td>
+                                                        <td>1st</td>
+                                                        <td>8</td>
+                                                        <td>162</td>
+                                                    </tr>
+                                                    <tr style="vertical-align: middle;">
+                                                        <td>2024 NCAA Men's Basketball</td>
+                                                        <td>Traditional</td>
+                                                        <td>
+                                                            <div class="bracket-name">
+                                                                <h5>
+                                                                    Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
+                                                                </h5>
+                                                            </div>
+                                                        </td>
+                                                        <td>3rd</td>
+                                                        <td>4</td>
+                                                        <td>154</td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
                 </div>
 
             </div>
-
-        </div>
-    </TabStripTab>
+        </TabStripTab>
+    }
     </TelerikTabStrip>
     </div>
     </section>

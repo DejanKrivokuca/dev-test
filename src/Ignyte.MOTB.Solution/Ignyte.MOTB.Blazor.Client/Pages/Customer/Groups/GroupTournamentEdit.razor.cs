@@ -31,6 +31,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private string _typeFilter = string.Empty;
         private string _renderMode = "unknown";
+        private bool _isLeader = false;
         private int _totalCount = 0;
 
         private readonly DebounceFilter _nameOrUsernameDebounce = new DebounceFilter();
@@ -141,6 +142,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 UserOnly = false;
 
                 await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
+
+                if (groupToTournamentViewModel.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && groupToTournamentViewModel.Model != null)
+                {
+                    _isLeader = true;
+                }
 
                 DefineItemsProviderLambda();
 
@@ -380,6 +386,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 Logger.LogError("GroupToTournament error refreshing data: {ErrorObject}", ex);
                 TNS.ShowError("GroupToTournament error refreshing data");
             }
+        }
+
+        public string GetPrice()
+        {
+            var price = groupToTournamentViewModel.Model.EntryPrice * groupToTournamentViewModel.Model.MaxEntriesPerPlayer;
+
+            var result = $"${price.ToString("N0")}/${groupToTournamentViewModel.Model.EntryPrice.ToString("N0")}";
+
+            return result;
         }
 
         private async Task MyEntriesChecked() => await ToggleEntriesView(true);

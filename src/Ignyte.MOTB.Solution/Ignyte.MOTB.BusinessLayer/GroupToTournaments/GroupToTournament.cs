@@ -158,5 +158,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             get => GetProperty(IsOfficialProperty);
             set => SetProperty(IsOfficialProperty, value);
         }
+
+        public static readonly PropertyInfo<Guid> LeaderTIdentityUserIdProperty = RegisterProperty<Guid>(c => c.LeaderTIdentityUserId);
+
+        public Guid? LeaderTIdentityUserId
+        {
+            get => GetProperty(LeaderTIdentityUserIdProperty);
+            set => SetProperty(LeaderTIdentityUserIdProperty, value);
+        }
     }
 }

@@ -150,5 +150,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 }
             };
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryKey"></param>
+        /// <param name="entryType"></param>
+        /// <returns></returns>
+        private Task DetailsEntry(Guid entryKey, string entryType)
+        {
+            switch (entryType)
+            {
+                case "Traditional":
+                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry/{entryKey}");
+                    break;
+                case "Fantasy":
+                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entryKey}");
+                    break;
+                case "RandomPick":
+                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry");
+                    break;
+
+            }
+
+            return Task.CompletedTask;
+        }
     }
 }

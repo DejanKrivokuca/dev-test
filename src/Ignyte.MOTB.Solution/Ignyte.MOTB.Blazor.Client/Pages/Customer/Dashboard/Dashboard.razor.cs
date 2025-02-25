@@ -15,6 +15,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         private AuthenticationState authState = null!;
 
         private string _renderMode = "unknown";
+        private Guid currentUserId = Guid.Empty;
         public bool IsInteractive { get; set; }
 
         public TelerikNotification? NotificationReference { get; set; }
@@ -87,7 +88,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var currentUserId = await GetUserId();
+            currentUserId = await GetUserId();
+
             Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
             await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
 

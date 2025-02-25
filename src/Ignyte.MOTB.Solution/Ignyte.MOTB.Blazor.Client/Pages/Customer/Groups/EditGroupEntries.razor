@@ -56,16 +56,26 @@ else
             </div>
         </div>
         <div class="table-responsive mb-5 pb-2">
-        <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
-            <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
-            <PropertyColumn Property="@(p => p.Type)" Title="Game type" class="align-middle text-start name-width" Sortable="true" />
-            <PropertyColumn Property="@(p => p.Name)" Title="@BracketName" class="align-middle text-start name-width" Sortable="true" />
-            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-        </QuickGrid>
-        <Paginator State="@_pagination" />
-            </div>
+                <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
+                <PropertyColumn Property="@(p => p.Type)" Title="Game type" class="align-middle text-start name-width" Sortable="true" />
+                <PropertyColumn Property="@(p => p.Name)" Title="@BracketName" class="align-middle text-start name-width" Sortable="true" />
+                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
+                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
+                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                    @if (entry.IsEntryValidForEdit.HasValue && entry.IsEntryValidForEdit.Value)
+                    {
+                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                    }
+                </TemplateColumn>
+            </QuickGrid>
+            <Paginator State="@_pagination" />
+        </div>
     </div>
 
     </MainContainer>

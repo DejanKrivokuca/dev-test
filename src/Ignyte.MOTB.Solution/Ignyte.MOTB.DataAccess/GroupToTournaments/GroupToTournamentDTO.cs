@@ -42,5 +42,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public static string[] PropertyIgnoreList = new[] { "GroupLeaderId" };
 
         public bool IsOfficial { get; set; } = false;
+        public Guid LeaderTIdentityUserId { get; set; }
     }
 }
