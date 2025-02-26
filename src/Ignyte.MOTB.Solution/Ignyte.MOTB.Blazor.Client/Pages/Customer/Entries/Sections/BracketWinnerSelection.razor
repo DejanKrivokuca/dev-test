@@ -6,28 +6,24 @@
 
 @inherits BracketWinnerPageWithDropdownListBase
 
-@* <h3>BracketWinnerSelection</h3> *@
-
-@if (notFirstRender && Games.Count() > 0)
-{
-    <section>
+<section class="individual-group-table-section individual-bracket-section">
+    @if (notFirstRender && Games.Count() > 0)
+    {
+            <div class="container">
+                <div class="tournamentbracket-bracket-scrollable-down-lg">
+                    <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks TeamBoxInputSettings="@teamBoxInputSettings" />
+                <h4>@massage</h4>
+                </div>
+            </div>
+    
+    }
+    else
+    {
         <div class="container">
-            @* <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle> *@
-            <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks TeamBoxInputSettings="@teamBoxInputSettings" />
-
-            <h4>@massage</h4>
-
-            @* <div class="group-create-cancel-create-btn mb-5">
-        <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
-        </div> *@
+            <h2>Loading bracket...</h2>
         </div>
-    </section>
-}
-else
-{
-    <h2>Loading bracket...</h2>
-}
-
+    }
+</section>
 <DropdownList TItem="@string"
               Items="@dropdownListItems"
               ItemTemplate="@(item => item)"

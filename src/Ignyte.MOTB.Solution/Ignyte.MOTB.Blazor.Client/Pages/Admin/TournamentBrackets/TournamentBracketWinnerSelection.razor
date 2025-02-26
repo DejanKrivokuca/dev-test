@@ -19,13 +19,16 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-<MainContainer>
+<section class="individual-group-table-section individual-bracket-section">
     @if (notFirstRender && gamesListVM.Model != null)
     {
-        <section>
+
             <div class="container">
                 <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
-                <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" />
+
+                <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
+                   <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" TeamBoxInputSettings="@teamBoxInputSettings" />
+                </div>
 
 
                 <div class="group-create-cancel-create-btn mb-5">
@@ -35,11 +38,14 @@
                 </div>
                 <h4>@massage</h4>
             </div>
-        </section>
     }
     else
     {
-        <h2>Loading bracket...</h2>
+        <div class="container">
+          <div class="row">
+            <h2>Loading bracket...</h2>
+          </div>
+        </div>
     }
 
-</MainContainer>
+</section>

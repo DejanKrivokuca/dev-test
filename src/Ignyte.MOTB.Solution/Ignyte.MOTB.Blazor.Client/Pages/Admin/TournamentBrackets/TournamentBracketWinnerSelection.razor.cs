@@ -6,11 +6,18 @@ using Microsoft.AspNetCore.Components;
 using Ignyte.TournamentBracket.Blazor;
 using Ignyte.AddressDataTree;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 {
     public partial class TournamentBracketWinnerSelection : TournamentBracketPageBase
     {
+        TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
+        {
+            IsScoreChangeble = true,
+            IsSeedChangeble = false
+        };
+
         public TelerikNotification? NotificationReference { get; set; }
 
         string massage { get; set; } = "";

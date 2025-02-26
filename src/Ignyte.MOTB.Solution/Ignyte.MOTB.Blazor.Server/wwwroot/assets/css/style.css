@@ -5405,6 +5405,12 @@ h6.group-subtitle {
         margin-left: -0.25rem !important;
         margin-right: -0.25rem !important;
     }
+    .w-900px-down-lg {
+        width: 990px !important;
+    }
+    .overflow-x-auto-down-lg {
+        overflow-x: auto !important;
+    }
 }
 
 @media (max-width: 1199.98px) {
@@ -5415,6 +5421,19 @@ h6.group-subtitle {
 }
 
 /* global and helpers end */
+
+/* bracket control start */
+
+@media (max-width: 991.98px) {
+    .tournamentbracket-bracket-scrollable-down-lg {
+        overflow-x: auto;
+    }
+    .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
+        width: 990px;
+    }
+}
+
+/* bracket control end */
 
 /* bootstrap mod start */
 .btn-primary {
