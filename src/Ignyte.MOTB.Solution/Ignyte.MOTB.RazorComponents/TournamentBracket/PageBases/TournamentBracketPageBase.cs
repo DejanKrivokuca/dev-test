@@ -88,8 +88,6 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
             await tournamentToTeamListVM.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(Key));
 
             await FillTournamentFormDb();
-
-            await CheckAndFillTeamPreviousGameKeysInDB();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)

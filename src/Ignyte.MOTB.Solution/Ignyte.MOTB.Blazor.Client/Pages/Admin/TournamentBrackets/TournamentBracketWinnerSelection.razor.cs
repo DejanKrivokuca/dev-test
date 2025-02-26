@@ -22,6 +22,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 
         string massage { get; set; } = "";
 
+        protected override async Task OnInitializedAsync()
+        {
+            await base.OnInitializedAsync();
+
+            await CheckAndFillTeamPreviousGameKeysInDB();
+        }
+
+
         async Task SaveBracket()
         {
             await SaveTournamentInDb();
