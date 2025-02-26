@@ -88,7 +88,7 @@ else
                             <label class="input-group-text" for="groupVisibilityFilter">Game types</label>
                         </div>
                         <select @onchange="GameTypeFilterChanged" class="form-select">
-                            @foreach(var gameType in listGameTypes) 
+                            @foreach (var gameType in listGameTypes.OrderBy(gt => gt.Name))
                             {
                                 <option value="@gameType.Key">@gameType.Name</option>
                             }

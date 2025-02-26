@@ -86,7 +86,7 @@ else
                                         <label class="form-select-label text-truncate" for="gameTypeFilter">Game type</label>
                                         <select @onchange="GameTypeFilterChanged" id="gameTypeFilter" class="form-select" aria-label=".form-select-sm">
                                             <option selected value="@(Guid.Empty)">All</option>
-                                            @foreach (var gameType in _gameTypeList)
+                                            @foreach (var gameType in _gameTypeList.OrderBy(gt => gt.Name))
                                             {
                                                 <option value="@gameType.Key">@gameType.Name</option>
                                             }
@@ -98,7 +98,7 @@ else
                                         <label class="form-select-label text-truncate" for="sportFilter">Sport</label>
                                         <select @onchange="SportFilterChanged" id="sportFilter" class="form-select" aria-label=".form-select-sm">
                                             <option selected value="@(Guid.Empty)">All</option>
-                                            @foreach (var sport in _sportList)
+                                            @foreach (var sport in _sportList.OrderBy(s => s.Name))
                                             {
                                                 <option value="@sport.Key">@sport.Name</option>
                                             }
@@ -110,7 +110,7 @@ else
                                         <label class="form-select-label text-truncate" for="tournamentYearFilter">Tournament year</label>
                                         <select @onchange="TournamentYearFilterChanged" id="tournamentYearFilter" class="form-select" aria-label=".form-select-sm">
                                             <option selected value=null>All</option>
-                                            @foreach (var tournamentYear in _tournamentYearList)
+                                            @foreach (var tournamentYear in _tournamentYearList.DistinctBy(ty => ty.TournamentYear).OrderByDescending(ty => ty.TournamentYear))
                                             {
                                                 <option value="@tournamentYear.TournamentYear">@tournamentYear.TournamentYear</option>
                                             }

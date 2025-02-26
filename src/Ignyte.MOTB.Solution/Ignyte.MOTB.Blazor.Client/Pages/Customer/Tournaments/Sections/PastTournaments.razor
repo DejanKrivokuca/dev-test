@@ -67,7 +67,7 @@ else
                                     <div class="col-md-3">
                                         <select name="year" id="sources" @onchange="YearFilterChanged" class="form-select" placeholder="Select a Year">
                                             <option value="-1">All years</option>
-                                            @foreach (var year in GetDistinctYears())
+                                            @foreach (var year in GetDistinctYears().OrderByDescending(y => y))
                                             {
                                                 <option value="@year">@year</option>
                                             }
@@ -77,7 +77,8 @@ else
                                     <div class="col-md-3">
                                         <select name="sport" id="sources" @onchange="SportFilterChanged" class="form-select" placeholder="Select a Sport">
                                             <option value="-1">All sports</option>
-                                            @foreach (var sport in _sportList)
+                                            @foreach (var sport in _sportList.OrderBy(s => s.Name))
+
                                             {
                                                 <option value="@sport.Name">@sport.Name</option>
                                             }
@@ -87,7 +88,8 @@ else
                                     <div class="col-md-3">
                                         <select name="bracketSize" id="sources" @onchange="BracketSizeFilterChanged" class="form-select" placeholder="Select a Bracket Size">
                                             <option value="-1">All bracket sizes</option>
-                                            @foreach (var bracketSize in _bracketSizeList)
+                                            @foreach (var bracketSize in _bracketSizeList.OrderBy(bs => bs.Size))
+
                                             {
                                                 <option value="@bracketSize.Size">@bracketSize.Size</option>
                                             }
