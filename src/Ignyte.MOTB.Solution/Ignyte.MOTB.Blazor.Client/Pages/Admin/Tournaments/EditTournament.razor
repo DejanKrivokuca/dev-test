@@ -25,7 +25,7 @@
 @inherits CustomComponentBase
 
 
-<PageTitle>Edit tournament</PageTitle>
+<PageTitle>Edit Tournament</PageTitle>
 
 <StaticText>
     <ReadEnvironment>@_renderMode</ReadEnvironment>
@@ -83,7 +83,7 @@ else
 
                         <div class="mb-5">
                             <BackDeleteSaveGroup>
-                                <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add team</button>
+                                <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add Team</button>
                             </BackDeleteSaveGroup>
                         </div>
 
@@ -199,8 +199,8 @@ else
 
                         <div class="group-create-cancel-create-btn mb-3">
                             <BackDeleteSaveGroup>
-                                <a class="back-btn mb-3" href="/administrator/tournaments">Back to Tournaments</a>
-                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go to Bracket</a>
+                                <a class="back-btn mb-3" href="/administrator/tournaments">Back To Tournaments</a>
+                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go To Bracket</a>
                                 <a class="cancel-btn mb-3" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
                                 <button class="create-btn mb-3" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                             </BackDeleteSaveGroup>
