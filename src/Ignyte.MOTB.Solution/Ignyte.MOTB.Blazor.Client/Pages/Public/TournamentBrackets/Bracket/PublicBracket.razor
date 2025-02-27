@@ -1,0 +1,20 @@
+﻿@using Ignyte.TournamentBracket.Blazor
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
+@using Ignyte.MOTB.BusinessLayer.Teams
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
+
+@inherits PublicBracketBase
+
+@if (!firstRender)
+{
+    <section>
+        <div class="container">
+            <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
+        </div>
+    </section>
+}
+else
+{
+    <h2>Loading bracket...</h2>
+}

@@ -1,5 +1,5 @@
 ﻿@page "/tournamentbracket/view/{Key:guid}"
-@inherits TournamentBracketPageBase
+@inherits CustomComponentBase
 
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
@@ -9,6 +9,7 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
+@using Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets.Bracket
 
 <section class="individual-group-table-section individual-bracket-section">
 
@@ -22,10 +23,10 @@
                     </div>
                 </div>
                 <div class="col-md-5">
-                   <div class="view-bracket-button-section">
+                    <div class="view-bracket-button-section">
                         <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                    <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards"))">View Leaderboard</button>
-                   </div>
+                        <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards"))">View Leaderboard</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -34,22 +35,22 @@
     {
         <div class="container-fluid container-lg">
             <div class="row">
-                <h2>Loading groupJoinOfficial...</h2>
+                <h2>Loading Group...</h2>
             </div>
         </div>
     }
 
-    @if (notFirstRender && gamesListVM.Model != null)
+    @if (CurrentBracketData != null)
     {
         <div class="container-fluid container-lg tournamentbracket-bracket-scrollable-down-lg">
-            <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks/>
+            <PublicBracket BracketData="@CurrentBracketData" />
         </div>
     }
     else
     {
            <div class="container-fluid container-lg">
             <div class="row">
-               <h2>Loading bracket...</h2>
+               <h2>Loading Bracket...</h2>
             </div>
         </div>
     }
