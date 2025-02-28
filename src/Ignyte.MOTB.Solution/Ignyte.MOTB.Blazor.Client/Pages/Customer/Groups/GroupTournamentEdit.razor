@@ -69,8 +69,11 @@ else
                     }
                     @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
                     {
-                        <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
-                        <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
+                        @if (groupToTournamentViewModel.Model.IncludesPrizePool)
+                        {
+                            <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                            <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
+                        }
                     }
                 </div>
             </div>
@@ -253,54 +256,62 @@ else
     {
         <TabStripTab Title="Settings">
             <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
-
                 <div class="group-dashboard-setting-form-field-section">
-
                     <div class="group-name-short-name-pricing-field-section">
                         <div class="container">
                             <div class="row">
                                 <div class="col-lg-6 col-md-12">
-                                    <div class="group-name-short-name-field-input-label">
-                                        <label for="">Max Entries per Player<span class="red-color">*</span></label>
-                                        <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
-                                        @bind-value:event="oninput"
-                                        type="number"
-                                        step="1"
-                                        label="Max Entries Per Player" />
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="group-name-short-name-field-input-label">
+                                                <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                                                <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
+                                                @bind-value:event="oninput"
+                                                type="number"
+                                                step="1"
+                                                label="Max Entries Per Player" />
+                                            </div>
+                                        </div>
+                                        <div class="col-12 mb-4">
+                                            <div class="form-check mb-2">
+                                                <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                                <label class="form-check-label align-text-bottom" for="includesPrizePool">
+                                                    Include Prize Pool Management?:
+                                                </label>
+                                            </div>
+                                            <label>
+                                                Note: Master of the Bracket will not collect any money for the private groups.
+                                                Price Pool Management will help you manage entries for your tournament.
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                                 @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
                                 {
                                     <div class="col-lg-6 col-md-12">
-                                        <div class="group-name-short-name-field-input-label">
-                                            <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
-                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
-                                            @bind-value:event="oninput"
-                                            type="text"
-                                            label="Enter Your Payment Description" />
-                                        </div>
-                                    </div>
-
-                                    <div class="col-lg-6 col-md-12">
-                                        <div class="form-check">
-                                            <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
-                                            <label class="form-check-label" for="includesPrizePool">
-                                                Include Prize Pool Management?:
-                                            </label>
-                                        </div>
-                                        <label>
-                                            Note: Master of the Bracket will not collect any money for the private groups.
-                                            Price Pool Management will help you manage entries for your tournament.
-                                        </label>
-                                    </div>
-                                    <div class="col-lg-6 col-md-12">
-                                        <div class="group-name-short-name-field-input-label">
-                                            <label for="">Price per Entry<span class="red-color">*</span></label>
-                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
-                                            @bind-value:event="oninput"
-                                            type="number"
-                                            step="0.01"
-                                            label="Entry Price" />
+                                        <div class="row">
+                                            @if (groupToTournamentViewModel.Model.IncludesPrizePool)
+                                            {
+                                                <div class="col-12">
+                                                    <div class="group-name-short-name-field-input-label">
+                                                        <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                                        <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
+                                                        @bind-value:event="oninput"
+                                                        type="text"
+                                                        label="Enter Your Payment Description" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <div class="group-name-short-name-field-input-label">
+                                                        <label for="">Price per Entry<span class="red-color">*</span></label>
+                                                        <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
+                                                        @bind-value:event="oninput"
+                                                        type="number"
+                                                        step="0.01"
+                                                        label="Entry Price" />
+                                                    </div>
+                                                </div>
+                                           }
                                         </div>
                                     </div>
                                 }
