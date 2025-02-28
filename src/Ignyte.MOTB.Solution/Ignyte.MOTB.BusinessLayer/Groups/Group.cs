@@ -88,6 +88,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(TournamentNameProperty, value);
         }
 
+        public static readonly PropertyInfo<decimal> TournamentEntryPriceProperty = RegisterProperty<decimal>(c => c.TournamentEntryPrice);
+        public decimal TournamentEntryPrice
+        {
+            get => GetProperty(TournamentEntryPriceProperty);
+            set => SetProperty(TournamentEntryPriceProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy

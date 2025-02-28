@@ -119,18 +119,19 @@ else
                                                 </div>
                                                 @if(group.IsPublic.HasValue && !group.IsPublic.Value)
                                                 {
-
-                                                    <div class="col-6">
-                                                        <div class="official-tournament-dashboard-icon-number">
-                                                            <div class="official-tournament-dashboard-icon">
-                                                                <img src="assets/images/dolar-icon-image.png" alt="">
-                                                            </div>
-                                                            <div class="official-tournament-dashboard-number">
-                                                                <h5>$100</h5>
+                                                    @if (group.NumberOfTournaments == 1)
+                                                    {
+                                                        <div class="col-6">
+                                                            <div class="official-tournament-dashboard-icon-number">
+                                                                <div class="official-tournament-dashboard-icon">
+                                                                    <img src="assets/images/dolar-icon-image.png" alt="">
+                                                                </div>
+                                                                <div class="official-tournament-dashboard-number">
+                                                                    <h5>@group.TournamentEntryPrice</h5>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-
+                                                    }
                                                 }
                                                 <div class="col-6">
                                                     @* <div class="official-tournament-dashboard-icon-number">

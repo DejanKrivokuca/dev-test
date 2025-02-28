@@ -148,12 +148,14 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     NumberOfTournaments = group.Select(gt => gt.TTournamentKey).Distinct().Count(),
                     TournamentName = group.Select(gt => gt.TTournamentKey).Distinct().Count() == 1
                         ? dbTournaments.FirstOrDefault(t => t.Key == group.Select(gt => gt.TTournamentKey).FirstOrDefault())?.Name
-                        : null
+                        : null,
+                    TournamentEntryPrice = group.Select(gt => gt.EntryPrice).FirstOrDefault()
                 })
                 .ToDictionary(x => x.TGroupKey, x => new
                 {
                     x.NumberOfTournaments,
                     x.TournamentName,
+                    x.TournamentEntryPrice
                 });
 
             var dbGroups = from gu in dbGroupsToUser
@@ -172,7 +174,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
                                TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
                                    ? groupTournamentData[(Guid)g.Key].TournamentName
-                                   : null
+                                   : null,
+                               TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m
                            };
 
             return dbGroups.ToList();

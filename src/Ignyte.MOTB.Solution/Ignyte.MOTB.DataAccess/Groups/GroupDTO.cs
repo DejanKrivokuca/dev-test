@@ -14,6 +14,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public int NumberOfMembers { get; set; }
         public int NumberOfTournaments { get; set; }
         public string TournamentName { get; set; } = "";
+        public decimal TournamentEntryPrice { get; set; } = 0;
         public bool IsOfficial { get; set; } = false;
         public DateTime DateCreated { get; set; }
     }

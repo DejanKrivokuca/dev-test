@@ -32,6 +32,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             NumberOfMembers = data.NumberOfMembers;
             NumberOfTournaments = data.NumberOfTournaments;
             TournamentName = data.TournamentName;
+            TournamentEntryPrice = data.TournamentEntryPrice;
             IsOfficial = data.IsOfficial;
             DateCreated = data.DateCreated;
         }
