@@ -49,86 +49,101 @@ else
             </div>
         </div>
     </div>
-    @foreach (var tournament in getOfficialTournaments())
+    @if (getOfficialTournaments()?.Any() == true)
+    {
+        @foreach (var tournament in getOfficialTournaments())
+        {
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="official-tournament-dashboard-inner-title-section">
+                            <p>@tournament.TournamentName</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="official-tournament-dashboard-group-card-total-section">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        @foreach (var groupToTournament in tournament.GroupToTournamentList)
+                        {
+                            <div class="col-lg-4 col-md-6">
+                                <div class="official-tournament-dashboard-group-card-section-two element-highlighted-danger">
+                                    <div class="official-tournament-dashboard-group-card-title-section">
+                                        <div class="official-tournament-dashboard-group-card-title-rocket-icon">
+                                            <div class="official-tournament-dashboard-group-card-title">
+                                                <h4>@groupToTournament.GameTypeName</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="official-tournament-dashboard-icon-number-section">
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon">
+                                                        <i class="fa-solid fa-user"></i>
+                                                    </div>
+                                                    <div class="official-tournament-dashboard-number">
+                                                        <h5>@groupToTournament.Players</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                    </div>
+                                                    <div class="official-tournament-dashboard-number">
+                                                        <h5>1 Day</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon">
+                                                        <img src="assets/images/dolar-icon-image.png" alt="">
+                                                    </div>
+                                                    <div class="official-tournament-dashboard-number">
+                                                        <h5>$1000</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon">
+                                                        <img src="assets/images/star-icon-image.png" alt="">
+                                                    </div>
+                                                    <div class="official-tournament-dashboard-number">
+                                                        <h5>2 / 3</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-auto">
+                                            <div class="col-md-12">
+                                                <div class="official-tournament-card-bottom-btn">
+                                                    <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key">View Entries</a>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
     {
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-12">
                     <div class="official-tournament-dashboard-inner-title-section">
-                        <p>@tournament.TournamentName</p>
+                        <p>Currently, there are no official tournaments.</p>
                     </div>
-                </div>
-            </div>
-        </div>
-        <div class="official-tournament-dashboard-group-card-total-section">
-            <div class="container">
-                <div class="row justify-content-center">
-                    @foreach (var groupToTournament in tournament.GroupToTournamentList)
-                    {
-                        <div class="col-lg-4 col-md-6">
-                            <div class="official-tournament-dashboard-group-card-section-two element-highlighted-danger">
-                                <div class="official-tournament-dashboard-group-card-title-section">
-                                    <div class="official-tournament-dashboard-group-card-title-rocket-icon">
-                                        <div class="official-tournament-dashboard-group-card-title">
-                                            <h4>@groupToTournament.GameTypeName</h4>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="official-tournament-dashboard-icon-number-section">
-                                    <div class="row g-2">
-                                        <div class="col-6">
-                                            <div class="official-tournament-dashboard-icon-number">
-                                                <div class="official-tournament-dashboard-icon">
-                                                    <i class="fa-solid fa-user"></i>
-                                                </div>
-                                                <div class="official-tournament-dashboard-number">
-                                                    <h5>@groupToTournament.Players</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="official-tournament-dashboard-icon-number">
-                                                <div class="official-tournament-dashboard-icon">
-                                                    <i class="fa-regular fa-clock"></i>
-                                                </div>
-                                                <div class="official-tournament-dashboard-number">
-                                                    <h5>1 Day</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="official-tournament-dashboard-icon-number">
-                                                <div class="official-tournament-dashboard-icon">
-                                                    <img src="assets/images/dolar-icon-image.png" alt="">
-                                                </div>
-                                                <div class="official-tournament-dashboard-number">
-                                                    <h5>$1000</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-6">
-                                            <div class="official-tournament-dashboard-icon-number">
-                                                <div class="official-tournament-dashboard-icon">
-                                                    <img src="assets/images/star-icon-image.png" alt="">
-                                                </div>
-                                                <div class="official-tournament-dashboard-number">
-                                                    <h5>2 / 3</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-auto">
-                                        <div class="col-md-12">
-                                            <div class="official-tournament-card-bottom-btn">
-                                                <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key">View Entries</a>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    }
                 </div>
             </div>
         </div>
