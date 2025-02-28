@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.VersionTwo;
 using Microsoft.AspNetCore.Components;
 using VersionTwo = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.VersionTwo;
 
@@ -59,9 +60,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
                     Key = tt.TTeamKey,
                     Name = tt.TeamName,
                     ShortName = tt.TeamShortName,
-                    Seed = tt.Seed
+                    Seed = tt.Seed,
+                    OverallRecord = tt.OverallRecord,
+                    ConferenceRecord = tt.ConferenceRecord
                 }).ToList()
             };
+        }
+
+        string getCssUpdate(BracketData bracketData)
+        {
+            var result = string.Empty;
+            switch (bracketData.BracketSize)
+            {
+                case 64:
+                    result = "tournamentbracket-bracket-scrollable-64";
+                    break;
+                default:
+                    result = "tournamentbracket-bracket-scrollable-down-lg";
+                    break;
+            }
+            return result;
         }
     }
 }

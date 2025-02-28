@@ -42,7 +42,7 @@
 
     @if (CurrentBracketData != null)
     {
-        <div class="container-fluid container-lg tournamentbracket-bracket-scrollable-down-lg">
+        <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
             <PublicBracket BracketData="@CurrentBracketData" />
         </div>
     }

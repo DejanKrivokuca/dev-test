@@ -5433,8 +5433,26 @@ h6.group-subtitle {
     }
 }
 
-/* bracket control end */
+.tournamentbracket-bracket-scrollable-64 {
+    overflow-x: auto;
+    width: 100%;
+    max-width: initial;
+}
 
+.tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
+        width: 1840px;
+        max-width: initial;
+        margin: auto auto;
+}
+
+
+
+.tournamentbracket-bracket-scrollable-64 .container {
+    width: 100%;
+    max-width: initial;
+}
+
+/* bracket control end */
 /* bootstrap mod start */
 .btn-primary {
     background: #008cd6;
