@@ -251,13 +251,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets.Bracket
 
 		protected TeamCell DbTeamToTeamCell(Team team)
 		{
-			var shortName = team.ShortName != string.Empty ? team.ShortName : "N/A";
+			var fullName = team.Name != string.Empty ? team.Name : "N/A";
+            var shortName = team.ShortName != string.Empty ? team.ShortName : "N/A";
 			var overallRecord = team.OverallRecord != string.Empty ? team.OverallRecord : "N/A";
+			var conferenceRecord = team.ConferenceRecord != string.Empty ? team.ConferenceRecord : "N/A";
+			
 			BracketTeamData teamData = new BracketTeamData()
 			{
 				DatabaseId = team.Key!,
 				TeamName = $"{shortName} ({overallRecord})",
-				Seed = team.Seed
+                TeamFullName = fullName,
+                TeamShortName = shortName,
+				Seed = team.Seed,
+				OverallRecord = overallRecord,
+				ConferenceRecord = conferenceRecord,
 			};
 
 			return new TeamCell(teamData);

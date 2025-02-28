@@ -6,7 +6,15 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
     {
         public string TeamName { get; set; } = string.Empty;
 
+        public string TeamFullName { get; set; } = string.Empty;
+        
+        public string TeamShortName { get; set; } = string.Empty;
+
         public int Seed { get; set; }
+
+        public string OverallRecord { get; set; } = string.Empty;
+
+        public string ConferenceRecord { get; set; } = string.Empty;
 
         public string TeamIconUrl { get; set; } = "_content/Ignyte.MOTB.RazorComponents/Icons/shield-crossed-out.png";
 
@@ -15,11 +23,6 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
         public BracketTeamData()
         {
 
-        }
-
-        public BracketTeamData(string teamName)
-        {
-            TeamName = teamName;
         }
     }
 }
