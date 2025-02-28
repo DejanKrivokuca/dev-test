@@ -45,7 +45,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
@@ -55,10 +55,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     IsInteractive = true;
                 }
+
+                var uri = NavigationManagerInstance.Uri;
+                if (uri.Contains("successSave=True"))
+                {
+                    ShowNotifications();
+
+                    var uriWithoutQuery = uri.Split('?')[0];
+                    NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
+                }
             }
 
-            return Task.CompletedTask;
+            await base.OnAfterRenderAsync(firstRender);
         }
+
 
         protected override async Task OnInitializedAsync()
         {
@@ -75,7 +85,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 var currentUserId = await GetUserId();
                 listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-                ShowNotifications();
+
+                var uri = NavigationManagerInstance.Uri;
+                if (uri.Contains("successSave=True"))
+                {
+                    ShowNotifications();
+                }
 
                 var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
 
