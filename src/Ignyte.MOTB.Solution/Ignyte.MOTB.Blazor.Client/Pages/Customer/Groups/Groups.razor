@@ -1,10 +1,10 @@
 ﻿@page "/customer/groups"
 @attribute [Authorize(Roles = "Customer")]
 
+@using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.Game
 
 @inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 @* @attribute [StreamRendering] *@

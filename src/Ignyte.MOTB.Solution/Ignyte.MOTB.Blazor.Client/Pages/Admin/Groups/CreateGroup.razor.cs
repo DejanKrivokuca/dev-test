@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.BusinessLayer.Game;
+﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
@@ -22,7 +22,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         [Parameter]
         public Guid? Key { get; set; }
 
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
         //public TelerikNotification? NotificationReference { get; set; }
 
@@ -45,7 +45,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         public enum GroupState { Public, Private }
 
-        public GroupState CurrentGroupState { get; set; }
+        private GroupState CurrentGroupState { get; set; }
         /// <summary>
         /// 
         /// </summary>
@@ -88,13 +88,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
         }
 
-        public void PublicChecked()
+        private void PublicChecked()
         {
             vmGroupToTournament.Model.IsPublic = true;
             vmGroup.Model.IsPublic = false;
             CurrentGroupState = GroupState.Public;
         }
-        public void PrivateChecked()
+
+        private void PrivateChecked()
         {
             vmGroupToTournament.Model.IsPublic = false;
             vmGroup.Model.IsPublic = true;

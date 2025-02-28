@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
+using Microsoft.AspNetCore.Components;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -65,6 +65,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 {
                     case PageOperation.Add:
                         vmGroupToTournament.Model.CreatedBy = await GetUserName();
+                        vmGroupToTournament.Model.EntryPaymentMethod = string.Empty;
+                        vmGroupToTournament.Model.EntryPrice = 0.00m;
+                        vmGroupToTournament.Model.MaxEntriesPerPlayer = 1;
                         await vmGroupToTournament.SaveAsync();
                         break;
                     case PageOperation.Edit:

@@ -344,8 +344,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
             catch (Exception ex)
             {
+                _logger.LogError("Insert Traditional Entry failed with {ExceptionObject}", ex);
                 TransactionHelper.RollbackTransaction();
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(entry);
@@ -392,7 +393,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update Traditional Entry failed with {ex}");
+                _logger.LogError("Update Traditional Entry failed with {ExceptionObject}", ex);
                 throw;
             }
 

@@ -39,7 +39,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic ?? false,
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = CreatedBy,
-                    LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext)
+                    LeaderTIdentityUserId = LeaderTIdentityUserId.Equals(Guid.Empty) ? 
+                        UserService.CurrentUserId(this.ApplicationContext) : LeaderTIdentityUserId
                 };
                 var result = await dal.InsertPrivateGroupAsync(data);
                 Key = result.Key;

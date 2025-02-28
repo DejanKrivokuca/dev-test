@@ -517,7 +517,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <returns></returns>
         private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
         {
-            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false); ;
+            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
         }
     }
 }

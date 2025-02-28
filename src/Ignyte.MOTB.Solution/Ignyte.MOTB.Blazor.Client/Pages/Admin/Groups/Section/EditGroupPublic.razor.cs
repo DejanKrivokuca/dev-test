@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Telerik.Blazor.Components;
 using Telerik.Blazor;
 using Ignyte.MOTB.RazorComponents.SharedClasses;

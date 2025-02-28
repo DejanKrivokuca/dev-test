@@ -33,6 +33,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             IncludesPrizePool = data.IncludesPrizePool;
             EntryPaymentMethod = data.EntryPaymentMethod;
             EntryPrice = data.EntryPrice;
+            IncludesPrizePool = data.IncludesPrizePool;
             Name = data.Name;
             TournamentName = data.TournamentName;
             GameTypeName = data.GameTypeName;

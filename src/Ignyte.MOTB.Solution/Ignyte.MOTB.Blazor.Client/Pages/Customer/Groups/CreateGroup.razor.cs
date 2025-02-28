@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.BusinessLayer.Game;
+﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;

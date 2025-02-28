@@ -1,10 +1,12 @@
-﻿using Ignyte.MOTB.DataAccess.Groups;
+﻿using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Settings.Query;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Model;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -12,13 +14,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private ILogger<UserDLGDal> _logger;
 
         public UserDLGDal(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager)
+            SignInManager<ApplicationUser> signInManager,
+            ILogger<UserDLGDal> logger)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _logger = logger;
         }
 
         /// <summary>
@@ -101,6 +106,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
             catch (Exception ex)
             { 
+                _logger.LogError("Error on Fetch Async for {Username} and {Password}, with {ExceptionObject}", username, password, ex);
                 return await Task.FromResult<ApplicationUser>(null);
             }
 
@@ -118,6 +124,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (dbUsers.Count > 1)
             {
+                _logger.LogError("More than 1 user found in the database");
                 throw new Exception($"More than 1 user found in the database");
             }
 
@@ -136,6 +143,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (dbUsers.Count > 1)
             {
+                _logger.LogError("More than 1 user found in the database");
                 throw new Exception($"More than 1 user found in the database");
             }
 
@@ -154,6 +162,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (dbUsers.Count > 1)
             {
+                _logger.LogError("More than 1 user found in the database");
                 throw new Exception($"More than 1 user found in the database");
             }
 
@@ -172,6 +181,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (dbUsers.Count > 1)
             {
+                _logger.LogError("More than 1 user found in the database");
                 throw new Exception($"More than 1 user found in the database");
             }
 
@@ -248,57 +258,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="userListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<UserListWithTotalCountModel> FetchPagedAsync(UserListQueryPageObject userListQueryPageObject)
-        {
-            if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {
-                if (userListQueryPageObject.Take <= 0)
-                {
-                    return new UserListWithTotalCountModel();
-                }
-                else
-                {
-                    var predict = CreatePredict(userListQueryPageObject);
-
-                    var dbUserTotalCount = await TIdentityUser.SelectAllCountByPredictAsync(predict);
-
-                    // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                    var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
-
-                    var defaultTake = 10;
-                    if (userListQueryPageObject.Take != null)
-                    {
-                        defaultTake = userListQueryPageObject.Take.Value;
-                    }
-
-                    // Calculate total pages
-                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / defaultTake);
-
-                    var pageSize = defaultTake;
-                    var goToPage = (defaultTake + userListQueryPageObject.Skip) / defaultTake;
-
-                    if (goToPage > totalPages || goToPage <= 0)
-                    {
-                        goToPage = 1;
-                    }
-
-                    var dbUserDTOList = (await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(CreateDTOForFetch).ToList();
-
-                    return new UserListWithTotalCountModel() { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
-                }
-            }
-            else
-            {
-                throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="userListQueryPageObject"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
         public UserListWithTotalCountModel FetchPaged(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
@@ -311,10 +270,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     var predict = CreatePredict(userListQueryPageObject);
 
-                    var dbUserTotalCount = TIdentityUser.SelectAllCountByPredict(predict);
+                    var dbUserTotalCount = GetCountOverPredict(predict);
 
                     // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                    var sortByWithDirection = string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy) ? string.Empty : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
+                    var sortByWithDirection = GetSortByWithDirection(userListQueryPageObject);
 
                     var defaultTake = 10;
                     if (userListQueryPageObject.Take != null)
@@ -333,13 +292,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         goToPage = 1;
                     }
 
-                    var dbUserDTOList = (TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)).Select(CreateDTOForFetch).ToList();
+                    var dbUserDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                     return new UserListWithTotalCountModel() { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
                 }
             }
             else
             {
+                _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter.Take: {Take}, Skip: {Skip}", userListQueryPageObject.Take, userListQueryPageObject.Skip);
+
                 throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
             }
         }
@@ -350,21 +311,49 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="userListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<int> FetchPagedTotalCountAsync(UserListQueryPageObject userListQueryPageObject)
+        public async Task<UserListWithTotalCountModel> FetchPagedAsync(UserListQueryPageObject userListQueryPageObject)
         {
             if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
                 if (userListQueryPageObject.Take <= 0)
                 {
-                    return 0;
+                    return new UserListWithTotalCountModel();
                 }
+                else
+                {
+                    var predict = CreatePredict(userListQueryPageObject);
 
-                var predict = CreatePredict(userListQueryPageObject);
+                    var dbUserTotalCount = await GetCountOverPredictAsync(predict);
 
-                return await TIdentityUser.SelectAllCountByPredictAsync(predict);
+                    // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                    var sortByWithDirection = GetSortByWithDirection(userListQueryPageObject);
+
+                    var defaultTake = 10;
+                    if (userListQueryPageObject.Take != null)
+                    {
+                        defaultTake = userListQueryPageObject.Take.Value;
+                    }
+
+                    // Calculate total pages
+                    var totalPages = (int)Math.Ceiling((double)dbUserTotalCount / defaultTake);
+
+                    var pageSize = defaultTake;
+                    var goToPage = (defaultTake + userListQueryPageObject.Skip) / defaultTake;
+
+                    if (goToPage > totalPages || goToPage <= 0)
+                    {
+                        goToPage = 1;
+                    }
+
+                    var dbUserDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                    return new UserListWithTotalCountModel() { TotalCount = dbUserTotalCount, UserList = dbUserDTOList };
+                }
             }
             else
             {
+                _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter.Take: {Take}, Skip: {Skip}", userListQueryPageObject.Take, userListQueryPageObject.Skip);
+
                 throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
             }
         }
@@ -386,10 +375,39 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var predict = CreatePredict(userListQueryPageObject);
 
-                return TIdentityUser.SelectAllCountByPredict(predict);
+                return GetCountOverPredict(predict);
             }
             else
             {
+                _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter.Take: {Take}, Skip: {Skip}", userListQueryPageObject.Take, userListQueryPageObject.Skip);
+
+                throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchPagedTotalCountAsync(UserListQueryPageObject userListQueryPageObject)
+        {
+            if (userListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (userListQueryPageObject.Take <= 0)
+                {
+                    return 0;
+                }
+
+                var predict = CreatePredict(userListQueryPageObject);
+
+                return await GetCountOverPredictAsync(predict);
+            }
+            else
+            {
+                _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter.Take: {Take}, Skip: {Skip}", userListQueryPageObject.Take, userListQueryPageObject.Skip);
+
                 throw new Exception($"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {userListQueryPageObject.Take}, pageCountParameter: {userListQueryPageObject.Skip}");
             }
         }
@@ -437,35 +455,96 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
             else
             {
+                _logger.LogError("User not found in database");
                 throw new Exception("User not found in database");
             }
         }
 
-        // Support methods
         /// <summary>
-        /// 
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
         /// </summary>
-        /// <param name="sortDirection"></param>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        /// <exception cref="ArgumentOutOfRangeException"></exception>
-        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        private List<UserDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
         {
-            SortDirection.Ascending => " ASC",
-            SortDirection.Descending => " DESC",
-            SortDirection.Auto => string.Empty,
-            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
-        };
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="userListQueryPageObject"></param>
-        /// <returns></returns>
-        private static string CreatePredict(UserListQueryPageObject userListQueryPageObject)
-        {
-            return $"[Username] LIKE '%{userListQueryPageObject.UsernameSearchTerm}%' AND [Email] LIKE '%{userListQueryPageObject.EmailSearchTerm}%' AND [FirstName] LIKE '%{userListQueryPageObject.FirstNameSearchTerm}%' AND [LastName] LIKE '%{userListQueryPageObject.LastNameSearchTerm}%'";
+            if (string.IsNullOrEmpty(predict))
+            {
+                return TIdentityUser.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTOForFetch(element))
+                    .ToList();
+            }
+            else
+            {
+                return TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTOForFetch(element))
+                    .ToList();
+            }
         }
 
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private async Task<List<UserDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (string.IsNullOrEmpty(predict))
+            {
+                return (await TIdentityUser.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTOForFetch(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTOForFetch(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (string.IsNullOrEmpty(predict))
+            {
+                return TIdentityUser.SelectAllCount();
+            }
+            else
+            {
+                return TIdentityUser.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (string.IsNullOrEmpty(predict))
+            {
+                return await TIdentityUser.SelectAllCountAsync();
+            }
+            else
+            {
+                return await TIdentityUser.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        // Support methods
         /// <summary>
         /// 
         /// </summary>
@@ -506,6 +585,98 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 DateLastAccessed = dbUser.DateLastAccessed,
                 DateJoined = dbUser.DateJoined
             };
+        }
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="entryListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(UserListQueryPageObject userListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(userListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{userListQueryPageObject.SortBy}]{GetSortDirection(userListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sortDirection"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userListQueryPageObject"></param>
+        /// <returns></returns>
+        private static string CreatePredict(UserListQueryPageObject userListQueryPageObject)
+        {
+            var predict = string.Empty;
+
+            if (!string.IsNullOrEmpty(userListQueryPageObject.UsernameSearchTerm))
+            {
+                var dbName = $"({TIdentityUserFields.Username} LIKE '%{userListQueryPageObject.UsernameSearchTerm}%')";
+                predict = AppendCondition(predict, dbName);
+            }
+
+            if (!string.IsNullOrEmpty(userListQueryPageObject.EmailSearchTerm))
+            {
+                var dbName = $"({TIdentityUserFields.Email} LIKE '%{userListQueryPageObject.EmailSearchTerm}%')";
+                predict = AppendCondition(predict, dbName);
+            }
+
+            if (!string.IsNullOrEmpty(userListQueryPageObject.FirstNameSearchTerm))
+            {
+                var dbName = $"({TIdentityUserFields.FirstName} LIKE '%{userListQueryPageObject.FirstNameSearchTerm}%')";
+                predict = AppendCondition(predict, dbName);
+            }
+
+            if (!string.IsNullOrEmpty(userListQueryPageObject.LastNameSearchTerm))
+            {
+                var dbName = $"({TIdentityUserFields.LastName} LIKE '%{userListQueryPageObject.LastNameSearchTerm}%')";
+                predict = AppendCondition(predict, dbName);
+            }
+
+            if (!string.IsNullOrEmpty(userListQueryPageObject.FakeUserSearchTerm))
+            {
+                switch (userListQueryPageObject.FakeUserSearchTerm)
+                {
+                    case "1":
+                    {
+                        var dbName = $"({TIdentityUserFields.FakeUser} = 1)";
+                        predict = AppendCondition(predict, dbName);
+                        break;
+                    }
+                    case "0":
+                    {
+                        var dbName = $"({TIdentityUserFields.FakeUser} = 0)";
+                        predict = AppendCondition(predict, dbName);
+                        break;
+                    }
+                }
+            }
+
+            return predict;
         }
     }
 }

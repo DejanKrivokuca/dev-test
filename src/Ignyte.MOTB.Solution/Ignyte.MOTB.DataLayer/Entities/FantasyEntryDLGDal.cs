@@ -264,6 +264,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<FantasyEntryDTO> InsertAsync(FantasyEntryDTO entry)
         {
+            _logger.LogInformation("Insert Fantasy Entry started");
+
             TransactionHelper.BeginTransaction();
 
             try
@@ -424,7 +426,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     if (dbTournament is { IsStarted: true, IsFinished: false }) throw new Exception("Tournament started!!");
                     if (dbTournament is { IsStarted: false, IsFinished: true }) throw new Exception("Tournament finished!!");
-
                 }
                 else
                 {

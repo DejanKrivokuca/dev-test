@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Telerik.Blazor.Components;
-using Ignyte.MOTB.BusinessLayer.Game;
 using System.Linq;
 using Microsoft.AspNetCore.Components.Authorization;
 using Ignyte.MOTB.RazorComponents.SharedClasses;

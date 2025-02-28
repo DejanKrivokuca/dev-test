@@ -15,6 +15,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using System.Diagnostics.Metrics;
 using Ignyte.MOTB.DataAccess.GroupToUsers;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -43,6 +44,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
         public List<GroupToUserDTO> FetchByUserId(Guid userId)
         {
             var dbGroupsToUser = TGroupToUser.SelectAll();
@@ -56,20 +62,25 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return groupUsers.ToList();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupToUser"></param>
+        /// <returns></returns>
         public async Task<GroupToUserDTO> InsertAsync(GroupToUserDTO groupToUser)
         {
             TransactionHelper.BeginTransaction();
 
             try
             {
-                var dbIdentitiUser =
+                var dbIdentityUser =
                     await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(groupToUser.TIdentityUserId));
 
-                if (dbIdentitiUser != null)
+                if (dbIdentityUser != null)
                 {
                     var dbGroupUserInvitations =
                         await TGroupUserInvite.SelectAllAsync(builder => builder.Where(TGroupUserInviteFields.Email, Operator.Equal,
-                            dbIdentitiUser.Email));
+                            dbIdentityUser.Email));
 
                     if (dbGroupUserInvitations.Any())
                     {
@@ -79,7 +90,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             dbGroupUserInvitation.DateAccepted = dateAccepted;
                             dbGroupUserInvitation.IsAccepted = true;
                             dbGroupUserInvitation.TStamp = dateAccepted;
-                            dbGroupUserInvitation.LastUpdatedBy = dbIdentitiUser.Username;
+                            dbGroupUserInvitation.LastUpdatedBy = dbIdentityUser.Username;
                             await dbGroupUserInvitation.UpdateAsync();
                         }
                     }
@@ -102,6 +113,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Async failed for {GroupToUserDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(groupToUser), ex);
                 throw ex;
             }
 

@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TIdentityUser_SelectByUQ_TIdentityUser_Username
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-02-20 13:35:26
 
 INPUTS	: 
 		@Username varchar (256) 
@@ -22,7 +22,7 @@ AS
 SET NOCOUNT ON
 
 -- SELECT a row from the table
-SELECT	[Id],[TStateProvinceKey],[TCountryKey],[Username],[Email],[EmailConfirmed],[FirstName],[LastName],[PasswordHash],[SecurityStamp],[PhoneNumber],[PhoneNumberConfirmed],[TwoFactorEnabled],[LockoutEnd],[LockoutEnabled],[AccessFailedCount],[StreetAddress1],[StreetAddress2],[City],[ZipPostalCode],[DateLastAccessed],[DateJoined],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source]
+SELECT	[Id],[TStateProvinceKey],[TCountryKey],[Username],[Email],[EmailConfirmed],[FirstName],[LastName],[PasswordHash],[SecurityStamp],[PhoneNumber],[PhoneNumberConfirmed],[TwoFactorEnabled],[LockoutEnd],[LockoutEnabled],[AccessFailedCount],[StreetAddress1],[StreetAddress2],[City],[ZipPostalCode],[FakeUser],[DateLastAccessed],[DateJoined],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source]
 FROM	[dbo].[TIdentityUser]
 WHERE
 	[Username] = @Username

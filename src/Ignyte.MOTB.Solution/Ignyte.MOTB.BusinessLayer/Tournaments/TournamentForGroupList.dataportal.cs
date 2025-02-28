@@ -13,7 +13,6 @@ using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.BusinessLayer.BracketSizes;
-using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using System.Globalization;

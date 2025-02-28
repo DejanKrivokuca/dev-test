@@ -328,7 +328,7 @@ public class DlgRoleStore<TRole, TUser, TRoleClaim>(ILogger<DlgRoleStore<TRole, 
 
     private async Task PopulateRoleCollectionsAsync(TRole role)
     {
-        role.Users = await GetUsersAsync(role.Id!.Value);
+        //role.Users = await GetUsersAsync(role.Id!.Value);
         role.Claims = await GetClaimsAsync(role.Id!.Value);
     }
     #endregion

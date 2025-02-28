@@ -4,14 +4,11 @@
 
 @inject IHttpContextAccessor httpContextAccessor
 @inject IDataPortal<UserValidation> portal
+@inject ILogger<Login> Logger
 
 <PageTitle>Sign up</PageTitle>
 
 <PageScript Src="./Components/Pages/Public/Users/Login.razor.js" />
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Left" VerticalPosition="@NotificationVerticalPosition.Bottom"></TelerikNotification>
-</div>
 
 <StaticText UseMainWrapper="false">
     <ReadEnvironment>@_renderMode</ReadEnvironment>

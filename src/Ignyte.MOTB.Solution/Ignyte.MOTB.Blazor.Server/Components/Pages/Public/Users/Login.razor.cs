@@ -19,9 +19,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         private bool isPasswordVisible = false;
 
         [SupplyParameterFromForm]
-
         private LoginModel loginModel { get; set; } = new();        
-        public TelerikNotification? NotificationReference { get; set; }
+
         [Parameter]
         [SupplyParameterFromQuery]
         public string? success{ get; set; }
@@ -33,7 +32,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             MessageData.Message = "";
             MessageData.AlertType = StatusMessage.AlertType.Information;
 
+            var startDate = DateTime.Now;
             var userValidation = await portal.ExecuteAsync(loginModel.Username, loginModel.Password);
+            Logger.LogInformation("LOG05: Time to validate user: {TimeSpent}ms", (DateTime.Now - startDate).TotalMilliseconds);
+
             if (userValidation.IsValid)
             {
                 // Create authenticated principal
@@ -102,9 +104,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             }
             else
             {
-                MessageData.Message = "Invalid credentials";
-                MessageData.AlertType = StatusMessage.AlertType.Error;
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error,MessageData.Message));
+                TNS.ShowError("Invalid credentials");
             }
         }
 
@@ -146,10 +146,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
             if (success == "true")
             {
-                MessageData.Message = "User created";
-                MessageData.AlertType = StatusMessage.AlertType.Success;
-                NotificationReference?.Show(
-                    NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "user"));
+                TNS.ShowSuccess("User created");
             }
 
             var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);

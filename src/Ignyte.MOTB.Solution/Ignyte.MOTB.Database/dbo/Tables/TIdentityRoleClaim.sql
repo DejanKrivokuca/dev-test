@@ -8,10 +8,8 @@
     [CreatedBy]     VARCHAR (50)     CONSTRAINT [DF_TIdentityRoleClaim_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy] VARCHAR (50)     NULL,
     [Source]        VARCHAR (50)     CONSTRAINT [DF_TIdentityRoleClaim_Source] DEFAULT (app_name()) NOT NULL,
-    CONSTRAINT [PK_IdentityRoleClaim] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [PK_IdentityRoleClaim] PRIMARY KEY CLUSTERED ([Id] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TIdentityRoleClaim_TIdentityRole] FOREIGN KEY ([RoleId]) REFERENCES [dbo].[TIdentityRole] ([Id]) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT [UQ_TIdentityRoleClaim_RoleIdClaimTypeClaimValue] UNIQUE NONCLUSTERED ([RoleId] ASC, [ClaimType] ASC, [ClaimValue] ASC)
 );
-
-
 

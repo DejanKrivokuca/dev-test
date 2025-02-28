@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -119,6 +120,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<GroupToTournamentDTO> InsertAsync(GroupToTournamentDTO groupToTournament)
         {
             TransactionHelper.BeginTransaction();
+            _logger.LogInformation("groupToTournament: {GroupToTournamentDTO}", JsonConvert.SerializeObject(groupToTournament));
 
             try
             {
@@ -138,7 +140,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = groupToTournament.CreatedBy,
                     IsOfficial = groupToTournament.IsOfficial
                 };
-
                 await dbGroup.InsertAsync(true);
 
                 var dbGroupToTournamentMessageBoard = new TMessageBoard()
@@ -185,7 +186,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
-                throw ex;
+                _logger.LogError("Insert Async failed for {GroupToTournamentDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(groupToTournament), ex);
+                throw;
             }
 
             return await Task.FromResult(groupToTournament);
@@ -223,7 +225,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update Group To Tournament failed with {ex}");
+                _logger.LogError("Update Group To Tournament failed with {ExceptionObject}", ex);
                 throw;
             }
 
@@ -246,6 +248,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = groupToTournament.CreatedBy
                 };
                 await dbMessageBoard.InsertAsync(true);
+                groupToTournament.TMessageBoard = dbMessageBoard.Key!.Value;
 
                 var dbGroupToTournament = new TGroupToTournament()
                 {
@@ -273,7 +276,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
-                throw ex;
+                _logger.LogError("Insert Async failed for {GroupToTournamentDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(groupToTournament), ex);
+                throw;
             }
 
             return await Task.FromResult(groupToTournament);
@@ -467,6 +471,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 };
             }
 
+            _logger.LogError("Invalid pagination parameters.Take: {Take}, Skip: {Skip}", GroupToTournamentListQueryPageObject.Take, GroupToTournamentListQueryPageObject.Skip);
+
             throw new Exception($"Invalid pagination parameters. Take: {GroupToTournamentListQueryPageObject.Take}, Skip: {GroupToTournamentListQueryPageObject.Skip}");
         }
 
@@ -626,6 +632,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 };
             }
 
+            _logger.LogError("Invalid pagination parameters.Take: {Take}, Skip: {Skip}", GroupToTournamentListQueryPageObject.Take, GroupToTournamentListQueryPageObject.Skip);
+
+
             throw new Exception($"Invalid pagination parameters. Take: {GroupToTournamentListQueryPageObject.Take}, Skip: {GroupToTournamentListQueryPageObject.Skip}");
         }
 
@@ -708,6 +717,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             }
 
+            _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {Take}, pageCountParameter: {Skip}", GroupToTournamentListQueryPageObject.Take, GroupToTournamentListQueryPageObject.Skip);
+
+
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {GroupToTournamentListQueryPageObject.Take}, pageCountParameter: {GroupToTournamentListQueryPageObject.Skip}");
         }
@@ -728,9 +740,101 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return GetCountOverPredict(predict);
             }
 
+            _logger.LogError("pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {Take}, pageCountParameter: {Skip}", GroupToTournamentListQueryPageObject.Take, GroupToTournamentListQueryPageObject.Skip);
+
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {GroupToTournamentListQueryPageObject.Take}, pageCountParameter: {GroupToTournamentListQueryPageObject.Skip}");
         }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static TGroupToTournaments CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TGroupToTournament.SelectAllPaged(goToPage, pageSize, sortByWithDirection);
+            }
+            else
+            {
+                return TGroupToTournament.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+            }
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TGroupToTournament.SelectAllCount();
+            }
+            else
+            {
+                return TGroupToTournament.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
+        public List<GroupToTournamentDTO> FetchByGroupId(Guid groupId)
+        {
+
+            // Fetch all required tables synchronously
+            var dbGroupToTournaments = TGroupToTournament.SelectAll();
+            var dbGroups = TGroup.SelectAll();
+            var dbTournaments = TTournament.SelectAll();
+            var dbGameTypes = TGameType.SelectAll();
+
+            // Join GroupToTournament with Group, Tournament, and GameType tables
+            var result = from gtt in dbGroupToTournaments
+                         join g in dbGroups on gtt.TGroupKey equals g.Key
+                         join t in dbTournaments on gtt.TTournamentKey equals t.Key
+                         join gt in dbGameTypes on gtt.TGameTypeKey equals gt.Key
+                         where g.Key == groupId
+                         select new GroupToTournamentDTO()
+                         {
+                             Key = gtt.Key,
+                             TGroupKey = gtt.TGroupKey,
+                             TTournamentKey = gtt.TTournamentKey,
+                             TGameTypeKey = gtt.TGameTypeKey,
+                             TMessageBoard = gtt.TMessageBoard,
+                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
+                             IncludesPrizePool = (bool)gtt.IncludesPrizePool,
+                             EntryPaymentMethod = gtt.EntryPaymentMethod,
+                             EntryPrice = gtt.EntryPrice,
+                             TStamp = (DateTime)gtt.TStamp,
+                             DateCreated = (DateTime)gtt.DateCreated,
+                             CreatedBy = gtt.CreatedBy,
+                             LastUpdatedBy = gtt.LastUpdatedBy,
+                             Source = gtt.Source,
+                             Name = g.Name,
+                             TournamentName = t.Name,
+                             GameTypeName = gt.Name,
+                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                             IsPublic = g.IsPublic ?? false
+                         };
+
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupToTournamentListQueryPageObject"></param>
+        /// <returns></returns>
 
         public string CreatePredict(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
         {
@@ -793,86 +897,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return predict;
-        }
-
-
-        public List<GroupToTournamentDTO> FetchByGroupId(Guid groupId)
-        {
-
-            // Fetch all required tables synchronously
-            var dbGroupToTournaments = TGroupToTournament.SelectAll();
-            var dbGroups = TGroup.SelectAll();
-            var dbTournaments = TTournament.SelectAll();
-            var dbGameTypes = TGameType.SelectAll();
-
-            // Join GroupToTournament with Group, Tournament, and GameType tables
-            var result = from gtt in dbGroupToTournaments
-                         join g in dbGroups on gtt.TGroupKey equals g.Key
-                         join t in dbTournaments on gtt.TTournamentKey equals t.Key
-                         join gt in dbGameTypes on gtt.TGameTypeKey equals gt.Key
-                         where g.Key == groupId
-                         select new GroupToTournamentDTO()
-                         {
-                             Key = gtt.Key,
-                             TGroupKey = gtt.TGroupKey,
-                             TTournamentKey = gtt.TTournamentKey,
-                             TGameTypeKey = gtt.TGameTypeKey,
-                             TMessageBoard = gtt.TMessageBoard,
-                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
-                             IncludesPrizePool = (bool)gtt.IncludesPrizePool,
-                             EntryPaymentMethod = gtt.EntryPaymentMethod,
-                             EntryPrice = gtt.EntryPrice,
-                             TStamp = (DateTime)gtt.TStamp,
-                             DateCreated = (DateTime)gtt.DateCreated,
-                             CreatedBy = gtt.CreatedBy,
-                             LastUpdatedBy = gtt.LastUpdatedBy,
-                             Source = gtt.Source,
-                             Name = g.Name,
-                             TournamentName = t.Name,
-                             GameTypeName = gt.Name,
-                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                             IsPublic = g.IsPublic ?? false
-                         };
-
-            return result.ToList();
-        }
-
-        /// <summary>
-        /// Create list of elements filtered by predict if exist otherwise list of all elements
-        /// </summary>
-        /// <param name="predict"></param>
-        /// <param name="goToPage"></param>
-        /// <param name="pageSize"></param>
-        /// <param name="sortByWithDirection"></param>
-        /// <returns></returns>
-        private static TGroupToTournaments CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
-            string sortByWithDirection)
-        {
-            if (predict.IsNullOrEmpty())
-            {
-                return TGroupToTournament.SelectAllPaged(goToPage, pageSize, sortByWithDirection);
-            }
-            else
-            {
-                return TGroupToTournament.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
-            }
-        }
-
-        /// <summary>
-        /// Get count of elements filtered by predict if exist otherwise get count of all elements
-        /// </summary>
-        /// <param name="predict"></param>
-        /// <returns></returns>
-        private static int GetCountOverPredict(string predict)
-        {
-            if (predict.IsNullOrEmpty())
-            {
-                return TGroupToTournament.SelectAllCount();
-            }
-            else
-            {
-                return TGroupToTournament.SelectAllCountByPredict(predict);
-            }
         }
     }
 }

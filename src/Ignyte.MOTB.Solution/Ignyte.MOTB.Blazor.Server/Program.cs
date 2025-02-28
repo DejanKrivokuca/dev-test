@@ -151,6 +151,7 @@ Log.Logger = new LoggerConfiguration()
     .Enrich.FromLogContext()
     .Enrich.With(new UserIdEnricher(new HttpContextAccessor())) // Add UserId enricher
     .WriteTo.Console()
+    //.WriteTo.Seq("<SEQ server address>")
     .WriteTo.MSSqlServer(
         logConnectionString,
         sinkOptions: new MSSqlServerSinkOptions { TableName = "Logs", AutoCreateSqlTable = true },

@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
         {
             using (BypassPropertyChecks)
             {
-                var data = new TraditionalEntryDTO()
+                var data = new TraditionalEntryDTO
                 {
                     TIdentityUserId = TIdentityUserId,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
@@ -60,21 +60,24 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                     DateTimeEntered = DateTime.Now,
                     DateTimeUpdated = DateTime.Now,
                     CreatedBy = CreatedBy,
-                    GameList = GameList.Select(g => new DataAccess.Games.GameDTO()
+                    GameList = GameList.Select(g =>
                     {
-                        Key = g.Key,
-                        Team1TTeamKey = g.Team1TTeamKey,
-                        Team2TTeamKey = g.Team2TTeamKey,
-                        Team1PreviousTGameKey = g.Team1PreviousTGameKey,
-                        Team2PreviousTGameKey = g.Team2PreviousTGameKey,
-                        WinnerTTeamKey = g.WinnerTTeamKey,
-                        Team1Score = g.Team1Score,
-                        Team2Score = g.Team2Score,
-                        DateTimeStart = DateTime.Now,
-                        RoundNumber = g.RoundNumber,
-                        GameNumber = g.GameNumber
+                        var dto = new DataAccess.Games.GameDTO
+                        {
+                            Key = g.Key,
+                            Team1TTeamKey = g.Team1TTeamKey,
+                            Team2TTeamKey = g.Team2TTeamKey,
+                            Team1PreviousTGameKey = g.Team1PreviousTGameKey,
+                            Team2PreviousTGameKey = g.Team2PreviousTGameKey,
+                            WinnerTTeamKey = g.WinnerTTeamKey,
+                            Team1Score = g.Team1Score,
+                            Team2Score = g.Team2Score,
+                            DateTimeStart = DateTime.Now,
+                            RoundNumber = g.RoundNumber,
+                            GameNumber = g.GameNumber
+                        };
+                        return dto;
                     }).ToList()
-
                 };
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;

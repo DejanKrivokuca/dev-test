@@ -14,6 +14,7 @@ using Microsoft.Extensions.Logging;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using System.Diagnostics.Metrics;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -460,6 +461,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Async failed for {GroupDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(group), ex);
                 throw ex;
             }
 
@@ -488,6 +490,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Group To User Async failed for {GroupId} and {UserId} with: {ExceptionObject}", groupId, userId, ex);
                 throw ex;
             }
 
@@ -543,6 +546,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Private Group Async failed for {GroupDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(group), ex);
                 throw ex;
             }
 
@@ -582,7 +586,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update Group failed with {ex}");
+                _logger.LogError("Update Group failed with {ExceptionObject}", ex);
                 throw;
             }
 
@@ -632,7 +636,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Delete Group failed with {ex}");
+                _logger.LogError("Delete Group failed with {ExceptionObject}", ex);
                 throw;
             }
 

@@ -1,12 +1,9 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TIdentityUserRole_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:20 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-02-20 13:35:27
 
 INPUTS	: 
 		@Id uniqueidentifier  

@@ -1,7 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Csla;
-
-using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards;
 

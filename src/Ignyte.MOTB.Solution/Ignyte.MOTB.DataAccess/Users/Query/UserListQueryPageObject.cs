@@ -13,5 +13,6 @@ namespace Ignyte.MOTB.DataAccess.Users.Query
         public string EmailSearchTerm { get; set; } = "";
         public string FirstNameSearchTerm { get; set; } = "";
         public string LastNameSearchTerm { get; set; } = "";
+        public string FakeUserSearchTerm { get; set; } = "All";
     }
 }

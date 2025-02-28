@@ -1,17 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-using Csla;
-using Ignyte.MOTB.DataAccess;
+﻿using Csla;
 using Ignyte.MOTB.DataAccess.Games;
-using Ignyte.MOTB.DataAccess.Games.Models;
 
-namespace Ignyte.MOTB.BusinessLayer.Game
+namespace Ignyte.MOTB.BusinessLayer.GameTypes
 {
     [Serializable]
     public class GameTypeList() : BusinessListBase<GameTypeList, GameType>

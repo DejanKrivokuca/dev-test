@@ -72,7 +72,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     IncludesPrizePool = IncludesPrizePool,
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
-                    GroupLeaderId = UserService.CurrentUserId(this.ApplicationContext),
+                    GroupLeaderId = GroupLeaderId.Equals(Guid.Empty) ? UserService.CurrentUserId(this.ApplicationContext) : GroupLeaderId,
                     IsOfficial = IsOfficial ?? false
                 };
 

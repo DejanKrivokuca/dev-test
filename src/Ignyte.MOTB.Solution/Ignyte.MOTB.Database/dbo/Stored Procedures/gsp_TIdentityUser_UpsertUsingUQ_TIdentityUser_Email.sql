@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TIdentityUser_UpsertUsingUQ_TIdentityUser_Email
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-02-20 13:35:26
 
 INPUTS	: 
 		@Id uniqueidentifier  
@@ -26,6 +26,7 @@ INPUTS	:
 		@StreetAddress2 nvarchar(150)  
 		@City nvarchar(64)  
 		@ZipPostalCode nvarchar(16)  
+		@FakeUser bit  
 		@DateLastAccessed datetime  
 		@DateJoined datetime  
 		@TStamp datetime  
@@ -62,6 +63,7 @@ CREATE PROCEDURE [dbo].[gsp_TIdentityUser_UpsertUsingUQ_TIdentityUser_Email]
 @StreetAddress2 nvarchar(150) , 
 @City nvarchar(64) , 
 @ZipPostalCode nvarchar(16) , 
+@FakeUser bit , 
 @DateLastAccessed datetime , 
 @DateJoined datetime , 
 @TStamp datetime , 
@@ -76,14 +78,26 @@ AS
 SET NOCOUNT ON
 
 
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @AccessFailedCount = ISNULL(@AccessFailedCount, ((0)));
+SET @StreetAddress2 = ISNULL(@StreetAddress2, (''));
+SET @FakeUser = ISNULL(@FakeUser, ((0)));
+SET @DateLastAccessed = ISNULL(@DateLastAccessed, (getdate()));
+SET @DateJoined = ISNULL(@DateJoined, (getdate()));
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
+
 --Check Primary Key First for Speed
 IF (@Id IS NULL)
-	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TIdentityUser WHERE [Email] = @Email)
-	EXEC gsp_TIdentityUser_Update @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Update @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

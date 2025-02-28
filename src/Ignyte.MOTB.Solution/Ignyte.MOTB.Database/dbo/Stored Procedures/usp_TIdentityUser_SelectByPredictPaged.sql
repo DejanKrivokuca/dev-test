@@ -1,12 +1,12 @@
-﻿/*
+/*
 ---------------------------------------------------------------------------------------------------
-OBJECT NAME : gsp_TIdentityUser_SelectByPredictPaged
+OBJECT NAME : usp_TIdentityUser_SelectByPredictPaged
 						
-AUTHOR	:	Matvei Riabikov
-DATE	:	2024-10-21 12:15:00
+AUTHOR	:	Dejan Krivokuca
+DATE	:	2025-02-20 13:30:00
 
 INPUTS	: 
-		@Predict varchar(1000)		
+		@Predict varchar(2000)		
 		@PageSize int
 		@PageNumber int
 		@OrderByStatement varchar(100)
@@ -19,7 +19,7 @@ DESCRIPTION : This stored procedure will select the specified number of entries 
 ----------------------------------------------------------------------------------------------------
 */
 CREATE PROCEDURE [dbo].[usp_TIdentityUser_SelectByPredictPaged]
-@Predict varchar(1000),
+@Predict varchar(2000),
 @PageSize int,
 @PageNumber int,
 @OrderByStatement varchar(100),
@@ -33,7 +33,7 @@ DECLARE @Query nvarchar(max);
 
 
 IF (@PageSize IS NULL OR @PageSize = 0 OR @PageNumber IS NULL OR @PageNumber = 0)
-	EXEC gsp_TIdentityUser_SelectByPredict @Predict, @dlgErrorCode
+	EXEC usp_TIdentityUser_SelectByPredict @Predict, @dlgErrorCode
 ELSE IF (@OrderByStatement IS NULL OR @OrderByStatement = '')
 	BEGIN
 	SET @Query = '

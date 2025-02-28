@@ -6,9 +6,7 @@
     [CreatedBy]     VARCHAR (50)     CONSTRAINT [DF_TIdentityRole_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy] VARCHAR (50)     NULL,
     [Source]        VARCHAR (50)     CONSTRAINT [DF_TIdentityRole_Source] DEFAULT (app_name()) NOT NULL,
-    CONSTRAINT [PK_IdentityRole] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [PK_IdentityRole] PRIMARY KEY CLUSTERED ([Id] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [UQ_TIdentityRole_Name] UNIQUE NONCLUSTERED ([Name] ASC)
 );
-
-
 

@@ -1,5 +1,4 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Criteria;
-using Ignyte.MOTB.BusinessLayer.Game;
 using Ignyte.MOTB.BusinessLayer.Leaderboards;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;

@@ -114,6 +114,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(EntryPriceProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid> GroupLeaderIdProperty = RegisterProperty<Guid>(c => c.GroupLeaderId);
+        public Guid GroupLeaderId
+        {
+            get => GetProperty(GroupLeaderIdProperty);
+            set => SetProperty(GroupLeaderIdProperty, value);
+        }
+
         public static readonly PropertyInfo<DateTime> TStampProperty = RegisterProperty<DateTime>(c => c.TStamp);
         public DateTime TStamp
         {
