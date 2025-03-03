@@ -1,0 +1,57 @@
+﻿@inject TelerikNotificationService TNS
+
+@rendermode InteractiveServer
+
+<div>
+    <TelerikNotification
+        @ref="@NotificationRef"
+        Class="CustomTelerikNotification"
+        HorizontalPosition="@NotificationHorizontalPosition.Center"
+        VerticalPosition="@NotificationVerticalPosition.Top">
+    </TelerikNotification>
+</div>
+
+@code {
+    public required TelerikNotification? NotificationRef { get; set; }
+
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            TNS.OnNotificationForServer += HandleTelerikNotification;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void HandleTelerikNotification(NotificationModel notification)
+    {
+        InvokeAsync(() =>
+        {
+            NotificationRef?.Show(notification);
+        });
+    }
+
+    public void Dispose()
+    {
+        TNS.OnNotification -= HandleTelerikNotification;
+    }
+}
+
+<style>
+    .CustomTelerikNotification .k-notification-container .k-notification {
+        min-width: 300px;
+        width: auto;
+        max-width: 600px;
+        min-height: 42px !important;
+        top: 150px;
+        font-size: 1rem;
+        text-align: center;
+        align-items: center;
+    }
+
+   .k-notification-group{
+        z-index: 20000;
+    }
+</style>

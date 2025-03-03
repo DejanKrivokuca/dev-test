@@ -204,7 +204,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             {
                 if (_numberOfFakeUsersToAdd <= 0 )
                 {
-                    TNS.ShowError("Please enter a number of fake users to create.");
+                    TNS.ShowErrorForServer("Please enter a number of fake users to create.");
                     return;
                 }
 
@@ -213,7 +213,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                      _fakeUsersTournamentKey == null ||
                      _fakeUsersTournamentKey.Equals(Guid.Empty))
                 {
-                    TNS.ShowError("Please select tournament");
+                    TNS.ShowErrorForServer("Please select tournament");
                     return;
                 }
 
@@ -280,7 +280,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error creating fake users");
-                TNS.ShowError($"Error creating fake users {ex.Message}");
+                TNS.ShowErrorForServer($"Error creating fake users {ex.Message}");
                 throw;
             }
             finally

@@ -1,12 +1,11 @@
-﻿@using Ignyte.MOTB.RazorComponents.SharedServices
-@inject TelerikNotificationService TNS
+﻿@inject TelerikNotificationService TNS
 
 @rendermode InteractiveAuto
 
 <div>
     <TelerikNotification
         @ref="@NotificationRef"
-        Class="MyTelerikNotification"
+        Class="CustomTelerikNotification"
         HorizontalPosition="@NotificationHorizontalPosition.Center"
         VerticalPosition="@NotificationVerticalPosition.Top">
     </TelerikNotification>
@@ -15,9 +14,15 @@
 @code {
     public required TelerikNotification? NotificationRef { get; set; }
 
-    protected override void OnInitialized()
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
     {
-        TNS.OnNotification += HandleTelerikNotification;
+        if (firstRender)
+        {
+            TNS.OnNotification += HandleTelerikNotification;
+        }
+
+        return Task.CompletedTask;
     }
 
     private void HandleTelerikNotification(NotificationModel notification)
@@ -35,12 +40,12 @@
 }
 
 <style>
-    .MyTelerikNotification .k-notification-container .k-notification {
+    .CustomTelerikNotification .k-notification-container .k-notification {
         min-width: 300px;
         width: auto;
         max-width: 600px;
         min-height: 42px !important;
-        top: 90px;
+        top: 150px;
         font-size: 1rem;
         text-align: center;
         align-items: center;
