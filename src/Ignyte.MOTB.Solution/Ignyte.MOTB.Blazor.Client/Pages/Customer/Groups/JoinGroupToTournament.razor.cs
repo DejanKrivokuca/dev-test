@@ -13,6 +13,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     public partial class JoinGroupToTournament : ComponentBase
     {
         public List<Group> listGroups = new List<Group>();
+        public Group? matchingGroup;
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GameType> listGameTypes = new List<GameType>();
         public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
@@ -85,12 +86,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 vm.Model.TGroupKey = Key.Value;
 
-                var matchingGroup = listGroups?.FirstOrDefault(group => group.Key == Key);
+                matchingGroup = listGroups?.FirstOrDefault(group => group.Key == Key);
                 if (matchingGroup != null)
                 {
+                    vm.Model.EntryPaymentMethod = "None";
+                    vm.Model.EntryPrice = 0;
+                    vm.Model.IncludesPrizePool = false;
                     vm.Model.Name = matchingGroup.Name;
                 }
             }
+
             await base.OnParametersSetAsync();
         }
 
