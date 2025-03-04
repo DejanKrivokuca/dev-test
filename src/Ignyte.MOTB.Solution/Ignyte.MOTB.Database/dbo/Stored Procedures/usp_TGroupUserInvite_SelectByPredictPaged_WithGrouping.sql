@@ -92,7 +92,7 @@ BEGIN
 				GUI.Source,
 				ROW_NUMBER() OVER(PARTITION BY GUI.Email ORDER BY GUI.InvitationDate DESC) AS rn,
 				COUNT(*) OVER(PARTITION BY GUI.Email) AS TotalNumber
-			FROM [MOTB].[dbo].[TGroupUserInvite] AS GUI
+			FROM [TGroupUserInvite] AS GUI
             WHERE GUI.IsAccepted = 0
 		)
 		SELECT 

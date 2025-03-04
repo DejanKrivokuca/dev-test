@@ -25,16 +25,16 @@ begin
 	declare @tournamentName varchar(100)
 
 	-- entries for master bracket
-	set @tournamentKey =  (select top 1 [Key]  FROM [MOTB].[dbo].[TTournament] as T
+	set @tournamentKey =  (select top 1 [Key]  FROM [TTournament] as T
 	where T.MasterTBracketKey = @masterBracketKey)
-	set @tournamentName =  (select top 1 [Name]  FROM [MOTB].[dbo].[TTournament] as T
+	set @tournamentName =  (select top 1 [Name]  FROM [TTournament] as T
 	where T.MasterTBracketKey = @masterBracketKey)
 
 	----- ********** Traditional entry points
 	DECLARE TraditionalEntry_Cursor CURSOR
 	FOR
-	SELECT TE.[Key] FROM [MOTB].[dbo].[TTraditionalEntry] as TE
-	where TE.TGroupToTournamentKey in  (SELECT GT.[Key]  FROM [MOTB].[dbo].[TGroupToTournament]  as GT where GT.TTournamentKey = @tournamentKey)
+	SELECT TE.[Key] FROM [TTraditionalEntry] as TE
+	where TE.TGroupToTournamentKey in  (SELECT GT.[Key]  FROM [TGroupToTournament]  as GT where GT.TTournamentKey = @tournamentKey)
 
 	declare @traditionalEntryKey uniqueidentifier
 	declare @traditionalEntryExists integer
@@ -50,7 +50,7 @@ begin
 		set @traditionalEntryExists = (select count(*) from [TLeaderboardRecord] where [TTraditionalEntryKey] = @traditionalEntryKey)
 		if( @traditionalEntryExists = 0 )
 		begin
-			INSERT INTO [MOTB].[dbo].[TLeaderboardRecord]
+			INSERT INTO [TLeaderboardRecord]
 					   ([Key]
 					   ,[TOfficialTournamentToGameTypeKey]
 					   ,[TTraditionalEntryKey]
@@ -85,8 +85,8 @@ begin
 					'admin',
 					'SQL script',
 					0
-			FROM [MOTB].[dbo].[TTraditionalEntry] as TE
-			INNER JOIN [MOTB].[dbo].[TIdentityUser] as IU on TE.TIdentityUserId =  IU.Id
+			FROM [TTraditionalEntry] as TE
+			INNER JOIN [TIdentityUser] as IU on TE.TIdentityUserId =  IU.Id
 			where TE.[Key] = @traditionalEntryKey
 		end 
 
@@ -105,8 +105,8 @@ begin
 
 	DECLARE FantasyEntry_Cursor CURSOR
 	FOR
-	SELECT FE.[Key] FROM [MOTB].[dbo].[TFantasyEntry] as FE
-	where FE.TGroupToTournamentKey in  (SELECT GT.[Key]  FROM [MOTB].[dbo].[TGroupToTournament]  as GT where GT.TTournamentKey = @tournamentKey)
+	SELECT FE.[Key] FROM [TFantasyEntry] as FE
+	where FE.TGroupToTournamentKey in  (SELECT GT.[Key]  FROM [TGroupToTournament]  as GT where GT.TTournamentKey = @tournamentKey)
 
 	OPEN FantasyEntry_Cursor;
 
@@ -120,7 +120,7 @@ begin
 		set @fantasyEntryExists = (select count(*) from [TLeaderboardRecord] where [TFantasyEntryKey] = @fantasyEntryKey)
 		if( @fantasyEntryExists = 0 )
 		begin
-			INSERT INTO [MOTB].[dbo].[TLeaderboardRecord]
+			INSERT INTO [TLeaderboardRecord]
 					   ([Key]
 					   ,[TOfficialTournamentToGameTypeKey]
 					   ,[TTraditionalEntryKey]
@@ -155,8 +155,8 @@ begin
 					'admin',
 					'SQL script',
 					0
-			FROM [MOTB].[dbo].TFantasyEntry as FE
-			INNER JOIN [MOTB].[dbo].[TIdentityUser] as IU on FE.TIdentityUserId =  IU.Id
+			FROM TFantasyEntry as FE
+			INNER JOIN [TIdentityUser] as IU on FE.TIdentityUserId =  IU.Id
 			where FE.[Key] = @fantasyEntryKey
 		end
 
