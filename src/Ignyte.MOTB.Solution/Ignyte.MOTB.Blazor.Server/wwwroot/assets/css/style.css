@@ -84,9 +84,9 @@ body {
     flex-direction: column;
 }
 
-body .footer {
-    margin-top: auto;
-}
+    body .footer {
+        margin-top: auto;
+    }
 
 p {
     font-size: 15px;
@@ -573,6 +573,11 @@ textarea {
     left: 12%;
     transform: translate(-50%, -50%);
 }
+
+    .bracket-left-image-text-card-section .bracket-image img {
+        object-fit: cover;
+        object-position: center;
+    }
 
 .bracket-right-image-text-card-section {
     background: #f5fbff;
@@ -5386,9 +5391,77 @@ ul.blue-dot li::marker {
     transition: all 0.2s ease-in-out;
 }
 
-.cursor-pointer-blue-line:hover {
-    border-color: #00BAF2 !important;
-    box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px !important;
+    .cursor-pointer-blue-line:hover {
+        border-color: #00BAF2 !important;
+        box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px !important;
+    }
+
+.fade-in {
+    -webkit-animation: fadeIn 2s;
+    animation: fadeIn 2s;
+    opacity:0;
+}
+
+@-webkit-keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.fade-in-05 {
+    -webkit-animation: fadeIn05 2s;
+    animation: fadeIn05 2s;
+    opacity:0;
+}
+
+@-webkit-keyframes fadeIn05 {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes fadeIn05 {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
 }
 
 .fs-30px {
@@ -5430,13 +5503,16 @@ ul.blue-dot li::marker {
         padding-right: 1.5rem !important;
         padding-left: 1.5rem !important;
     }
+
     .mx-n1-down-lg {
         margin-left: -0.25rem !important;
         margin-right: -0.25rem !important;
     }
+
     .w-900px-down-lg {
         width: 990px !important;
     }
+
     .overflow-x-auto-down-lg {
         overflow-x: auto !important;
     }
@@ -5457,9 +5533,10 @@ ul.blue-dot li::marker {
     .tournamentbracket-bracket-scrollable-down-lg {
         overflow-x: auto;
     }
-    .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
-        width: 990px;
-    }
+
+        .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
+            width: 990px;
+        }
 }
 
 .tournamentbracket-bracket-scrollable-64 {
@@ -5468,18 +5545,18 @@ ul.blue-dot li::marker {
     max-width: initial;
 }
 
-.tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
+    .tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
         width: 1840px;
         max-width: initial;
         margin: auto auto;
-}
+    }
 
 
 
-.tournamentbracket-bracket-scrollable-64 .container {
-    width: 100%;
-    max-width: initial;
-}
+    .tournamentbracket-bracket-scrollable-64 .container {
+        width: 100%;
+        max-width: initial;
+    }
 
 /* bracket control end */
 /* bootstrap mod start */
@@ -5630,10 +5707,54 @@ ul.blue-dot li::marker {
         border: 0;
     }
 
+.modal-popup-image {
+    padding-right: 0 !important;
+}
+
+    .modal-popup-image .btn-close {
+        height: 18px;
+        width: 18px;
+        background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+        transition: all 0.2s ease-in-out;
+        background-size: 100%;
+        position: fixed;
+        top:17px;
+        z-index:1050;
+        left:50%;
+        transform: translateX(-50%);
+        opacity:0.5;
+    }
+
+        .modal-popup-image .btn-close:hover {
+            opacity: 1;
+        }
+
+    .modal-popup-image .modal-dialog {
+        max-width: 1600px;
+    }
+
+    .modal-popup-image, .modal-popup-image .modal-dialog, .modal-popup-image .modal-content, .modal-popup-image .modal-header, .modal-popup-image .modal-body, .modal-popup-image .modal-footer {
+        background: none;
+        border: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+.bracket-image img + .icon-hover {
+    position: absolute;
+    right:15px;
+    top:15px;
+    font-size: 3em;
+    color: #fff;
+    opacity:0;
+    transition: all 0.2s ease-in-out;
+    z-index: 5;
+}
+
+.bracket-image:hover img + .icon-hover {
+    opacity: 0.5;
+}
 /* bootstrap mod end */
-
-
-
 /* telerik notification start */
 .custom-notification-parent {
     position: absolute; /* lets the notifications use this parent for positioning */
@@ -5697,7 +5818,7 @@ ul.blue-dot li::marker {
     padding: 0;
     overflow: visible;
     outline: 0 !important;
-    border:0;
+    border: 0;
     background: none;
 }
 
@@ -5715,7 +5836,7 @@ ul.blue-dot li::marker {
         padding: 0 20px 20px;
         position: relative;
         background: none;
-        border:0;
+        border: 0;
     }
 
         .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover {
@@ -5724,7 +5845,7 @@ ul.blue-dot li::marker {
 
         .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item::after {
             display: block;
-            content:"";
+            content: "";
             position: absolute;
             bottom: 0;
             right: 20px;
@@ -5758,15 +5879,15 @@ ul.blue-dot li::marker {
         }
 
             .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item:hover::after {
-            border-color: #008CD6;
-            visibility: visible;
-        }
+                border-color: #008CD6;
+                visibility: visible;
+            }
 
 
-        .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item > .k-link {
-            padding-left: 0;
-            padding-right: 0;
-        }
+            .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-item > .k-link {
+                padding-left: 0;
+                padding-right: 0;
+            }
 
     .motb-tab-strip.k-tabstrip-top > .k-tabstrip-items-wrapper .k-tabstrip-items {
         text-transform: none;

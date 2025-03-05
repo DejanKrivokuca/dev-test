@@ -3109,6 +3109,7 @@
 
     .bracket-right-image-text-card-section .bracket-image {
         right: -27%;
+        margin-right: initial;
     }
 
     .bracket-left-image-text-card-total-section {
@@ -3323,6 +3324,7 @@
 
         .bracket-right-image-text-card-section .bracket-image {
             right: -29%;
+            margin-right: initial;
         }
 
     .latest-scores-inner-card-section {
@@ -3615,6 +3617,19 @@
         padding: 14px;
         margin: 0px !important;
     }
+
+        .bracket-left-image-text-card-section .bracket-image,
+        .bracket-right-image-text-card-section .bracket-image {
+            padding-top: 72%;
+        }
+
+            .bracket-left-image-text-card-section .bracket-image img,
+            .bracket-right-image-text-card-section .bracket-image img {
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+            }
 
         .bracket-right-image-text-card-section .row {
             flex-direction: column-reverse;
