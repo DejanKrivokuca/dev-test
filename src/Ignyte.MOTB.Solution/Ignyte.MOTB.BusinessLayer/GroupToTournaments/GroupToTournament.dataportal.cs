@@ -31,6 +31,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             TGameTypeKey = data.TGameTypeKey;
             TMessageBoard = data.TMessageBoard;
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+            CreatedEntriesPerPlayer = data.CreatedEntriesPerPlayer;
             IncludesPrizePool = data.IncludesPrizePool;
             EntryPaymentMethod = data.EntryPaymentMethod;
             EntryPrice = data.EntryPrice;
@@ -40,6 +41,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             Source = data.Source;
             Name = data.Name;
             TournamentName = data.TournamentName;
+            TournamentDateTimeStart = data.TournamentDateTimeStart;
             GameTypeName = data.GameTypeName;
             Players = data.Players;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;

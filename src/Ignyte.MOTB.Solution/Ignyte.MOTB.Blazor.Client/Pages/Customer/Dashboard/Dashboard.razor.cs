@@ -98,5 +98,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
                 NotificationReference?.ShowSuccess("Successfully saved group");
             }
         }
+
+        public static string GetOrdinal(int number)
+        {
+            if(number == 0)
+            {
+                return "N/A";
+            }
+
+            if (number % 100 >= 11 && number % 100 <= 13)
+            {
+                return $"{number}th";
+            }
+                
+
+            return (number % 10) switch
+            {
+                
+                1 => $"{number}st",
+                2 => $"{number}nd",
+                3 => $"{number}rd",
+                _ => $"{number}th"
+            };
+        }
+
     }
 }

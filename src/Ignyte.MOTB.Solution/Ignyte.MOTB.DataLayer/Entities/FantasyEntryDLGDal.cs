@@ -6,10 +6,10 @@ using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Model;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Query;
 using Ignyte.MOTB.DataAccess.Games;
-
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
+using Ignyte.MOTB.DataAccess.Entries.Model;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -271,7 +271,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             try
             {
                 // Validate
-                if (!this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty))
+                var entryAction = this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty);
+                if (!entryAction.IsAllowed)
                 {
                     throw new Exception("Maximum number of entries is already created");
                 }
@@ -588,7 +589,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return string.Empty;
         }
 
-        public bool InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey)
+        public EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey)
         {
             var isInsertAllowed = false;
             // Validate
@@ -601,7 +602,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             isInsertAllowed = totalEntries < dbGroupToTournament?.MaxEntriesPerPlayer;
 
-            return isInsertAllowed;
+            return new EntryActionModel() { IsAllowed = isInsertAllowed, CreatedEntries = totalEntries, MaxEntries = dbGroupToTournament?.MaxEntriesPerPlayer ?? 0 };
         }
     }
 }

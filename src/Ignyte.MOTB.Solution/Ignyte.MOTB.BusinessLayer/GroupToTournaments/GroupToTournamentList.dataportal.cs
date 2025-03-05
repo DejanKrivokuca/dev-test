@@ -7,10 +7,14 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using Csla;
+using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.Tournaments;
 
 namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
@@ -66,7 +70,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         }
 
         [Fetch]
-        private async Task Fetch(string jsonData, string fetchStrategy, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        private async Task Fetch(string jsonData, string fetchStrategy, [Inject] IGroupToTournamentDal dal, [Inject] IOfficialTournamentToGameTypeDal officialTournamentToGameTypeDal, [Inject] IChildDataPortalFactory childPortalFactory, [Inject] IChildDataPortal<EntryAction> entryActionPortal)
         {
 
             using (LoadListMode)
@@ -83,6 +87,19 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                         break;
                     default:
                         groupToTournamentListWithTotalCountModel = await dal.FetchPaged(myData);
+                        foreach (var item in groupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                        {
+                            var officialTournamentToGameTypeKey = officialTournamentToGameTypeDal.Fetch(item.TGameTypeKey, item.TTournamentKey).Key ?? Guid.Empty;
+                            var tournamentForGroup = new TournamentForGroupDTO()
+                            {
+                                UserKey = myData.CurrentUserId ?? Guid.Empty,
+                                GroupToTournamentKey = item.Key ?? Guid.Empty,
+                                GameTypeKey = item.TGameTypeKey,
+                                OfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey
+                            };
+                            var entryAction = entryActionPortal.CreateChild(tournamentForGroup);
+                            item.CreatedEntriesPerPlayer = entryAction.CreatedEntriesForUser;
+                        }
                         break;
                 }
 

@@ -21,6 +21,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 
         public Guid TMessageBoard { get; set; }
         public int MaxEntriesPerPlayer { get; set; } = 1;
+        public int CreatedEntriesPerPlayer { get; set; } = 0;
 
         public bool IncludesPrizePool { get; set; } = false;
 
@@ -37,6 +38,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public bool? IsPublic { get; set; }
         public string ShortName { get; set; } = "";
         public string TournamentName { get; set; } = "";
+        public DateTime TournamentDateTimeStart { get; set; } = DateTime.UtcNow;
         public Guid GroupLeaderId { get; set; }
 
         public static string[] PropertyIgnoreList = new[] { "GroupLeaderId" };

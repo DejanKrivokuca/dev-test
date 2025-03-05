@@ -1,4 +1,6 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GameTypes
+﻿@inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
@@ -88,23 +90,33 @@ else
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-6">
-                                                <div class="official-tournament-dashboard-icon-number">
-                                                    <div class="official-tournament-dashboard-icon">
-                                                        <i class="fa-regular fa-clock"></i>
-                                                    </div>
-                                                    <div class="official-tournament-dashboard-number">
-                                                        <h5>1 Day</h5>
+                                            @if (@TimeLeft(groupToTournament.TournamentDateTimeStart) > 0) 
+                                            {
+                                                <div class="col-6">
+                                                    <div class="official-tournament-dashboard-icon-number">
+                                                        <div class="official-tournament-dashboard-icon">
+                                                            <i class="fa-regular fa-clock"></i>
+                                                        </div>
+                                                        <div class="official-tournament-dashboard-number">
+                                                            @if (@TimeLeft(groupToTournament.TournamentDateTimeStart) == 1)
+                                                            {
+                                                                <h5>@TimeLeft(groupToTournament.TournamentDateTimeStart) day</h5>
+                                                            }
+                                                            else
+                                                            {
+                                                                <h5>@TimeLeft(groupToTournament.TournamentDateTimeStart) days</h5>
+                                                            }
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            }
                                             <div class="col-6">
                                                 <div class="official-tournament-dashboard-icon-number">
                                                     <div class="official-tournament-dashboard-icon">
                                                         <img src="assets/images/dolar-icon-image.png" alt="">
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
-                                                        <h5>$1000</h5>
+                                                        <h5>$@groupToTournament.EntryPrice</h5>
                                                     </div>
                                                 </div>
                                             </div>
@@ -114,7 +126,7 @@ else
                                                         <img src="assets/images/star-icon-image.png" alt="">
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
-                                                        <h5>2 / 3</h5>
+                                                        <h5>@groupToTournament.CreatedEntriesPerPlayer / @groupToTournament.MaxEntriesPerPlayer</h5>
                                                     </div>
                                                 </div>
                                             </div>
@@ -122,7 +134,25 @@ else
                                         <div class="row mt-auto">
                                             <div class="col-md-12">
                                                 <div class="official-tournament-card-bottom-btn">
-                                                    <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key">View Entries</a>
+                                                    @if(groupToTournament.CreatedEntriesPerPlayer == 0)
+                                                    {
+                                                        @if (groupToTournament.GameTypeName == "Traditional")
+                                                        {
+                                                            <a class="view-entries-btn" href="/customer/traditionalEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
+                                                        }
+                                                        else if (groupToTournament.GameTypeName == "Fantasy")
+                                                        {
+                                                            <a class="view-entries-btn" href="/customer/fantasyEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key">View Entries</a>
+                                                    }
                                                 </div>
 
                                             </div>

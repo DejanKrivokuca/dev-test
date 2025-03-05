@@ -107,16 +107,19 @@ else
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <div class="official-tournament-dashboard-icon-number">
-                                                        <div class="official-tournament-dashboard-icon">
-                                                            <img src="assets/images/chart-column-icon-image.png" alt="">
-                                                        </div>
-                                                        <div class="official-tournament-dashboard-number">
-                                                            <h5>8th</h5>
+                                                @if(group.NumberOfTournaments > 0) 
+                                                {
+                                                    <div class="col-6">
+                                                        <div class="official-tournament-dashboard-icon-number">
+                                                            <div class="official-tournament-dashboard-icon">
+                                                                <img src="assets/images/chart-column-icon-image.png" alt="">
+                                                            </div>
+                                                            <div class="official-tournament-dashboard-number">
+                                                                <h5>@GetOrdinal(group.Place)</h5>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                }
                                                 @if(group.IsPublic.HasValue && !group.IsPublic.Value)
                                                 {
                                                     @if (group.NumberOfTournaments == 1)

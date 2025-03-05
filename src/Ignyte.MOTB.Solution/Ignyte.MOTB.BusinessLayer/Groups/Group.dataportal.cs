@@ -35,6 +35,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             TournamentEntryPrice = data.TournamentEntryPrice;
             IsOfficial = data.IsOfficial;
             DateCreated = data.DateCreated;
+            Place = data.Place;
         }
 
         [Fetch]

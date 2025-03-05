@@ -125,5 +125,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             get => GetProperty(DateCreatedProperty);
             set => SetProperty(DateCreatedProperty, value);
         }
+
+        public static readonly PropertyInfo<int> PlaceProperty = RegisterProperty<int>(c => c.Place);
+
+        public int Place
+        {
+            get => GetProperty(PlaceProperty);
+            set => SetProperty(PlaceProperty, value);
+        }
     }
 }

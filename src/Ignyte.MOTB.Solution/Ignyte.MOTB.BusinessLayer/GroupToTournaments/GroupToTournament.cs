@@ -72,6 +72,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(TournamentNameProperty, value);
         }
 
+        public static readonly PropertyInfo<DateTime> TournamentDateTimeStartProperty = RegisterProperty<DateTime>(c => c.TournamentDateTimeStart);
+        public DateTime TournamentDateTimeStart
+        {
+            get => GetProperty(TournamentDateTimeStartProperty);
+            set => SetProperty(TournamentDateTimeStartProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
         public bool? IsPublic
         {
@@ -91,6 +98,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         {
             get => GetProperty(MaxEntriesPerPlayerProperty);
             set => SetProperty(MaxEntriesPerPlayerProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> CreatedEntriesPerPlayerProperty = RegisterProperty<int>(c => c.CreatedEntriesPerPlayer);
+        public int CreatedEntriesPerPlayer
+        {
+            get => GetProperty(CreatedEntriesPerPlayerProperty);
+            set => SetProperty(CreatedEntriesPerPlayerProperty, value);
         }
 
         public static readonly PropertyInfo<bool> IncludesPrizePoolProperty = RegisterProperty<bool>(c => c.IncludesPrizePool);

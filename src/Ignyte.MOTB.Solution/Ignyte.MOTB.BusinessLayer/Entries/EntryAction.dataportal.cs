@@ -26,10 +26,14 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                 switch (ea.ActionName)
                 {
                     case ActionService.Customer.FantasyEntry.CreateAction:
-                        this.IsAllowed = fantasyEntryDal.InsertIsAllowed(ea.TIdentityUserId, ea.TGroupToTournamentKey, ea.TOfficialTournamentToGameTypeKey);
+                        var entryActionModelFE = fantasyEntryDal.InsertIsAllowed(ea.TIdentityUserId, ea.TGroupToTournamentKey, ea.TOfficialTournamentToGameTypeKey);
+                        this.IsAllowed = entryActionModelFE.IsAllowed;
+                        this.CreatedEntriesForUser = entryActionModelFE.CreatedEntries;
                         break;
                     case ActionService.Customer.TraditionalEntry.CreateAction:
-                        this.IsAllowed = traditionalEntryDal.InsertIsAllowed(ea.TIdentityUserId, ea.TGroupToTournamentKey, ea.TOfficialTournamentToGameTypeKey);
+                        var entryActionModelTE = traditionalEntryDal.InsertIsAllowed(ea.TIdentityUserId, ea.TGroupToTournamentKey, ea.TOfficialTournamentToGameTypeKey);
+                        this.IsAllowed = entryActionModelTE.IsAllowed;
+                        this.CreatedEntriesForUser = entryActionModelTE.CreatedEntries;
                         break;
                     default:
                         break;

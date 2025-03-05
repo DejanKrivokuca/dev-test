@@ -129,6 +129,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbGroupsToUser = TGroupToUser.SelectAll();
             var dbGroupToTournament = TGroupToTournament.SelectAll();
             var dbTournaments = TTournament.SelectAll();
+            var dbLeaderboardRecords = TLeaderboardRecord.SelectAll();
+            var dbOfficialTournaments = TOfficialTournamentToGameType.SelectAll();
 
             // Calculate member counts per group
             var groupMemberCounts = dbGroupsToUser
@@ -159,6 +161,26 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     x.TournamentEntryPrice
                 });
 
+            // Calculate ranga (Place)
+            var groupLeaderboardData = dbGroupToTournament
+                .Join(dbOfficialTournaments,
+                    gt => gt.TTournamentKey,
+                    ot => ot.TTournamentKey,
+                    (gt, ot) => new { gt.TGroupKey, ot.Key }) // ot.Key je TOfficialTournamentToGameTypeKey
+                .Join(dbLeaderboardRecords,
+                    temp => temp.Key,
+                    lr => lr.TOfficialTournamentToGameTypeKey,
+                    (temp, lr) => new { temp.TGroupKey, lr.Position })
+                .GroupBy(x => x.TGroupKey)
+                .Select(group => new
+                {
+                    TGroupKey = group.Key,
+                    Place = groupTournamentData.ContainsKey(group.Key) && groupTournamentData[group.Key].NumberOfTournaments == 1
+                        ? group.First().Position
+                        : (int)Math.Round(group.Average(g => g.Position))
+                })
+                .ToDictionary(x => x.TGroupKey, x => x.Place);
+
             var dbGroups = from gu in dbGroupsToUser
                            join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
                            where gu.TIdentityUserId == userIdFilter
@@ -176,7 +198,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
                                    ? groupTournamentData[(Guid)g.Key].TournamentName
                                    : null,
-                               TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m
+                               TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m,
+                               Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0
                            };
 
             return dbGroups.ToList();
@@ -197,7 +220,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                          join gt in gameTypes on gtt.TGameTypeKey equals gt.Key
                          where gtt.TGroupKey == groupId
                          select new TournamentForGroupDTO
-                         {
+                           {
                              Key = t.Key,
                              Name = t.Name,
                              MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
@@ -223,7 +246,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                     )
                                     .Distinct()
                                     .Count()
-                         };
+                           };
 
             var a = result;
             return result.ToList();

@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Model;
+﻿using Ignyte.MOTB.DataAccess.Entries.Model;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Model;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Query;
 
 namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
@@ -27,7 +28,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
         Task<TraditionalEntryDTO> UpdateAsync(TraditionalEntryDTO entry);
         Task<bool> DeleteAsync(Guid key);
 
-        bool InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
+        EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
 
     }
 }

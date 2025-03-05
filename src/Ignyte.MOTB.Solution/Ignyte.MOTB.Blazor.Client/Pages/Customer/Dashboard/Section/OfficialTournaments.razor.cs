@@ -1,13 +1,14 @@
 ﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 {
-    public partial class OfficialTournaments : ComponentBase
+    public partial class OfficialTournaments : CustomComponentBase
     {
         public List<GroupToTournament> groupToTournamentList = new List<GroupToTournament>();
         public TelerikNotification? NotificationReference { get; set; }
@@ -68,7 +69,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
         #region Official Tournaments data
         private async Task LoadGroupToTournamentData(string tournamentNameSearcTerm)
         {
-            var mainCriteria = new GroupToTournamentListQueryPageObject() { GroupIsOfficial = true, SortBy = String.Empty, Take = Int32.MaxValue, Skip = 0, TournamentNameSearchTerm = tournamentNameSearcTerm };
+            var currentUserId = await GetUserId();
+            var mainCriteria = new GroupToTournamentListQueryPageObject() { GroupIsOfficial = true, SortBy = String.Empty, Take = Int32.MaxValue, Skip = 0, TournamentNameSearchTerm = tournamentNameSearcTerm, CurrentUserId = currentUserId };
+
             string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
             await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));
 
@@ -106,6 +109,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
             return result;
         }
         #endregion
+
+        public int TimeLeft(DateTime tournamentStartDate)
+        {
+            TimeSpan timeLeft = tournamentStartDate - DateTime.Now;
+
+            return timeLeft.Days;
+        }
     }
 
     public class OfficialTournament

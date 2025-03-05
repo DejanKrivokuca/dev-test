@@ -18,7 +18,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments.Query
         public bool? GroupIsOfficial { get; set; } = null;
 
         public Guid? TournamentKey { get; set; } = null;
-
+        public Guid? CurrentUserId { get; set; } = null;
 
     }
 }
