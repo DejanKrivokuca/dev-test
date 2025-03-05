@@ -5245,6 +5245,23 @@ h6.group-subtitle {
 /* table responsive end */
 
 /* global and helpers start */
+
+.motb-rounded-btn {
+    border-radius: 9px !important;
+}
+
+ul.blue-dot {
+    list-style: disc;
+}
+
+ul.blue-dot li {
+    margin-bottom: 1rem;
+}
+
+ul.blue-dot li::marker {
+    color: #008cd6;
+}
+
 .element-highlighted {
     border: 2px solid #00BAF2 !important;
     background: #f2fcff !important;
@@ -5359,6 +5376,10 @@ h6.group-subtitle {
     cursor: pointer !important;
 }
 
+.c-motb-dark {
+    color: #0E0E0E !important;
+}
+
 .cursor-pointer-blue-line {
     cursor: pointer !important;
     border: 2px solid transparent !important;
@@ -5368,6 +5389,14 @@ h6.group-subtitle {
 .cursor-pointer-blue-line:hover {
     border-color: #00BAF2 !important;
     box-shadow: rgba(0, 186, 242, 0.2) 0px 7px 29px 0px !important;
+}
+
+.fs-30px {
+    font-size: 30px !important;
+}
+
+.fw-semi-bold {
+    font-weight: 600 !important
 }
 
 @media (min-width: 768px) {
@@ -5454,6 +5483,11 @@ h6.group-subtitle {
 
 /* bracket control end */
 /* bootstrap mod start */
+
+.border-primary {
+    border-color: #008cd6 !important
+}
+
 .btn-primary {
     background: #008cd6;
     border-color: #008cd6;

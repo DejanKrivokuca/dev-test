@@ -43,15 +43,19 @@ else
                     </div>
                 </div>
 
-                <div class="container-fluid mt-3">
+                <div class="container-fluid mt-3 px-0">
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-
-                        <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
-
-                        <FilterInput FilterName="Username" ComponentId="nameFilterInput" OnChanged="UsernameClicked"></FilterInput>
-                        <FilterInput FilterName="Email" ComponentId="valueFilterInput" OnChanged="EmailClicked"></FilterInput>
                         <div class="col-md-3">
-                            <div type="button" class="btn btn-primary shadow p-3 bg-body-tertiary rounded" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">Create MOTB Users From Fake Users</div>
+                        <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                        </div>
+                        <div class="col-md-3">
+                        <FilterInput FilterName="Username" ComponentId="nameFilterInput" OnChanged="UsernameClicked"></FilterInput>
+                        </div>
+                        <div class="col-md-3">
+                        <FilterInput FilterName="Email" ComponentId="valueFilterInput" OnChanged="EmailClicked"></FilterInput>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">Create MOTB Users From Fake Users</button>
                         </div>
                     </div>
                 </div>

@@ -74,20 +74,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets.Bracket
 
 			List<int?> roundPattern = pattern![roundNumber - 1];
 
-			if (dbGamesOfRound.Count == GetNotNullPatternCount(roundPattern))
-			{
-				// Filling games
-				for (int gc = 0, g = 0; gc < roundCell.ChildCells.Count; gc++)
-				{
-					// Setting team
-					if (roundPattern[gc] != null)
-					{
-						if (isSetNullTeamsByRoundPattern)
-						{
-							if (roundPattern[gc] == 0 || roundPattern[gc] == 2)
-							{
-								SetTeamToTeamCellFromDb(gc, 0, BracketData!.Teams.FirstOrDefault(t => t.Key == dbGamesOfRound[g].Team1TTeamKey));
-							}
+            if (dbGamesOfRound.Count == GetNotNullPatternCount(roundPattern))
+            {
+                // Filling games
+                for (int gc = 0, g = 0; gc < roundCell.ChildCells.Count; gc++)
+                {
+                    // Setting team
+                    if (roundPattern[gc] != null)
+                    {
+                        if (isSetNullTeamsByRoundPattern)
+                        {
+                            if (roundPattern[gc] == 0 || roundPattern[gc] == 2)
+                            {
+                                SetTeamToTeamCellFromDb(gc, 0, BracketData!.Teams.FirstOrDefault(t => t.Key == dbGamesOfRound[g].Team1TTeamKey));
+                            }
 
 							if (roundPattern[gc] == 1 || roundPattern[gc] == 2)
 							{
