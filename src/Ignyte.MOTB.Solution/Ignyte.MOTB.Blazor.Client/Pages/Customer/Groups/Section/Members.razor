@@ -89,11 +89,11 @@ else
                                     <h5>Pending</h5>
                                 </div>
                                 <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
-                                    <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true" />
-                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true"/>
                                     <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                         <div class="join-group-table-btn">
                                             <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
@@ -163,538 +163,175 @@ else
             </div>
         </div>
     }
+
     <div class="for-mobile">
-        <div class="select-team-faq">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="faq-blocks">
-                            <ul class="faq-tab my-entries-mobile-faq-tab">
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. Mackpoone</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Player:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Mackpoone</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Name:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Mark O.</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Best Finish:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Lorem ipsum dolor</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Favorite Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Net Rippers</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Most Picked Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Ball Hogz</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Date Joined:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/14/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. Strongboi</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Player:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Strongboi</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Name:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Peter K.</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Best Finish:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Lorem ipsum dolor</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Favorite Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Jazz Me Up</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Most Picked Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Net Positive</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Date Joined:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/12/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. Riggleman</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Player:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Riggleman</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Name:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Andrew P.</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Best Finish:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Lorem ipsum dolor</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Favorite Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Travelers</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Most Picked Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Pointing Guards</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Date Joined:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/10/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. Mackpoone</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Player:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Mackpoone</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Name:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Kavin W.</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Best Finish:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Lorem ipsum dolor</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Favorite Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>The Ball Boyz</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Most Picked Team:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>Unpowered Forwards</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Date Joined:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/09/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="group-dashboard-member-invite-btn">
-                            <div class="view-bracket-button-section">
-                                <a href="#">Invite Members</a>
+    <div class="select-team-faq">
+    <div class="container">
+    <div class="row">
+    <div class="col-12">
+    <div class="faq-blocks">
+        <ul class="faq-tab my-entries-mobile-faq-tab">
+            @foreach (var user in listUsersByGroupId)
+            {
+                <li>
+                    <a href="javascript:void(0);">
+                        <div class="team-name-pts-number-section">
+                            <div class="team-name">
+                                <h5>@user.Username</h5>
                             </div>
                         </div>
-                        <div class="faq-blocks">
-                            <div class="group-dashboard-home-table-title">
-                                <h5>Pending</h5>
+                        <i class="fa-solid fa-plus plus-minus-icon"></i>
+                    </a>
+                    <div class="faq-content">
+                        <div class="team-details-section">
+                            <div class="team-details-inner-list-section">
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Player:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>@user.Username</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Name:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>@user.FirstName @user.LastName</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Best Finish:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Favorite Team:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Most Picked Team:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="points-gametype-section">
+                                        <div class="points-text">
+                                            <h5>Date Joined:</h5>
+                                        </div>
+                                        <div class="points-number">
+                                            <h5>@user.DateJoined</h5>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <ul class="faq-tab my-entries-mobile-faq-tab">
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. nbsc_basketball@abcd.com</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Email Address</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>nbsc_basketball@abcd.com</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Last Invited</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/14/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Number of Invites</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="join-group-table-btn">
-                                                        <a href="#">Re Invite</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. ssc_basketball@abcd.com</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Email Address</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>ssc_basketball@abcd.com</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Last Invited</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/14/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Number of Invites</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="join-group-table-btn">
-                                                        <a href="#">Re Invite</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. trvb_basketball@abcd.com</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Email Address</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>trvb_basketball@abcd.com</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Last Invited</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/14/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Number of Invites</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="join-group-table-btn">
-                                                        <a href="#">Re Invite</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>1. abcd_basketball@abcd.com</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Email Address</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>abcd_basketball@abcd.com</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Last Invited</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1/14/24</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Number of Invites</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>1</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="join-group-table-btn">
-                                                        <a href="#">Re Invite</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
                         </div>
                     </div>
-                </div>
+                </li>
+            }
+        </ul>
+    </div>
+    @if (_isLeader)
+    {
+
+        <div class="group-dashboard-member-invite-btn">
+            <div class="view-bracket-button-section">
+                <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
             </div>
         </div>
+        <div class="faq-blocks">
+            <div class="group-dashboard-home-table-title">
+                <h5>Pending</h5>
+            </div>
+            <ul class="faq-tab my-entries-mobile-faq-tab">
+                @if (_groupUserInviteListResult is { Items: not null, TotalItemCount: > 0 })
+                {
+                    @foreach (var user in _groupUserInviteListResult.Items)
+                    {
+                        <li>
+                            <a href="javascript:void(0);">
+                                <div class="team-name-pts-number-section">
+                                    <div class="team-name">
+                                        <h5>@user.Email</h5>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-plus plus-minus-icon"></i>
+                            </a>
+                            <div class="faq-content">
+                                <div class="team-details-section">
+                                    <div class="team-details-inner-list-section">
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="team-details-inner-list-title">
+                                                <h5>Email Address</h5>
+                                            </div>
+                                            <div class="bracket-name-image-section">
+                                                <div class="bracket-name">
+                                                    <h5>@user.Email</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="points-gametype-section">
+                                                <div class="points-text">
+                                                    <h5>Last Invited</h5>
+                                                </div>
+                                                <div class="points-number">
+                                                    <h5>@user.InvitationDate</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="points-gametype-section">
+                                                <div class="points-text">
+                                                    <h5>Number of Invites</h5>
+                                                </div>
+                                                <div class="points-number">
+                                                    <h5>@user.TotalNumber</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="join-group-table-btn">
+                                                <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                }
+            </ul>
+            <Paginator State="@_pagination"/>
+        </div>
+    }
+    </div >
     </div>
+    </div>
+    </div>
+    </div>
+
 }
+
+    

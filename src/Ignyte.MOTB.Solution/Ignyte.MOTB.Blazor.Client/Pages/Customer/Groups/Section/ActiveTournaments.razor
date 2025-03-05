@@ -47,7 +47,7 @@
                                 }
                                 else
                                 {
-                                    <div class="official-tournament-card-team-icon">
+                                    <div class="official-tournament-card-team-icon icon-child-reset">
                                         <i class="fa-solid fa-lock-keyhole fa-2x"></i>
                                     </div>
                                 }
@@ -135,10 +135,21 @@
                                                     </div>
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
-                                                            New Entry
-                                                        </a>
+                                                    <div class="points-gametype-section justify-content-center">
+                                                        @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
+                                                        {
+                                                            <div @onclick:stopPropagation="true" @onclick:preventDefault="true" style="width: 100%">
+                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                                    New Entry
+                                                                </a>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="official-tournament-card-team-icon icon-child-reset">
+                                                                <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                            </div>
+                                                        }
                                                     </div>
                                                 </div>
                                             </div>

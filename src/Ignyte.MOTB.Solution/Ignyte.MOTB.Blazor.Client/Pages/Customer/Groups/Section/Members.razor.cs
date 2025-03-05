@@ -28,6 +28,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private QuickGrid<GroupUserInvite> _groupUserInviteListGrid = new();
         private GridItemsProvider<GroupUserInvite>? _groupUserInviteListProvider;
+        private GridItemsProviderResult<GroupUserInvite> _groupUserInviteListResult;
 
         private string _renderMode = "unknown";
 
@@ -136,29 +137,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     await vmGroupUserInviteList.RefreshAsync(() => groupUserInviteListPortal.FetchAsync(jsonData, ""));
                     _totalCount = (await readOnlyGroupUserInviteListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                    StateHasChanged();
-
                     if (vmGroupUserInviteList.Model != null)
                     {
-                        return GridItemsProviderResult.From(
+                        _groupUserInviteListResult = GridItemsProviderResult.From(
                             items: vmGroupUserInviteList.Model.ToList(),
                             totalItemCount: _totalCount);
                     }
                     else
                     {
-                        return GridItemsProviderResult.From(
-                            items: (List<GroupUserInvite>)[],
+                        _groupUserInviteListResult = GridItemsProviderResult.From(
+                            items: (List<GroupUserInvite>) [],
                             totalItemCount: 0);
                     }
+
+                    StateHasChanged();
+                    return _groupUserInviteListResult;
                 }
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
                     TNS.ShowError("Data fetch failed.");
                     // Optionally log the error
-                    return GridItemsProviderResult.From<GroupUserInvite>(
+
+                    _groupUserInviteListResult = GridItemsProviderResult.From<GroupUserInvite>(
                         items: (List<GroupUserInvite>)[],
                         totalItemCount: 0);
+                    StateHasChanged();
+
+                    return _groupUserInviteListResult;
                 }
             };
         }

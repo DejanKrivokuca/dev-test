@@ -5251,6 +5251,14 @@ h6.group-subtitle {
 
 /* global and helpers start */
 
+.icon-child-reset [class^="fa"] {
+    position: initial;
+    top: initial;
+    left: initial;
+    right: initial;
+    bottom: initial;
+}
+
 .motb-rounded-btn {
     border-radius: 9px !important;
 }

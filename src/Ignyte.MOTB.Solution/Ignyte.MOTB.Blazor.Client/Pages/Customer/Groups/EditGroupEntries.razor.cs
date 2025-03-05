@@ -24,8 +24,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Tournament name" : "Tournament name (F)";
 
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<Entry> _entryListGrid = new();
-        GridItemsProvider<Entry>? _entryListProvider;
+        private QuickGrid<Entry> _entryListGrid = new();
+        private GridItemsProvider<Entry>? _entryListProvider;
+        private GridItemsProviderResult<Entry> _entryListResult;
         private int _totalCount = 0;
         private string _renderMode = "unknown";
 
@@ -119,13 +120,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
                     _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                    StateHasChanged();
-
                     if (vmEntryList.Model != null)
                     {
                         Console.WriteLine($"Model not null, Number of elements: {vmEntryList.Model.Count}");
 
-                        return GridItemsProviderResult.From(
+                        _entryListResult = GridItemsProviderResult.From(
                             items: vmEntryList.Model.ToList(),
                             totalItemCount: _totalCount);
                     }
@@ -133,10 +132,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     {
                         Console.WriteLine($"Model IS NULL, Number of elements: 0");
 
-                        return GridItemsProviderResult.From(
+                        _entryListResult = GridItemsProviderResult.From(
                             items: (List<Entry>)[],
                             totalItemCount: 0);
                     }
+
+                    StateHasChanged();
+                    return _entryListResult;
                 }
                 catch (Exception ex)
                 {
@@ -144,9 +146,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                     Logger.LogError(ex, "Data fetch failed.");
                     // Optionally log the error
-                    return GridItemsProviderResult.From<Entry>(
+                    _entryListResult = GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>)[],
                         totalItemCount: 0);
+
+                    StateHasChanged();
+                    return _entryListResult;
                 }
             };
         }
