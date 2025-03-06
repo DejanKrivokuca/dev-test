@@ -369,25 +369,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
             }
         }
 
-        private Task EditEntry(Guid entryKey, string entryType)
-        {
-
-            switch (entryType)
-            {
-                case "Traditional":
-                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry/{entryKey}");
-                    break;
-                case "Fantasy":
-                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entryKey}");
-                    break;
-                case "RandomPick":
-                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry");
-                    break;
-
-            }
-            return Task.CompletedTask;
-        }
-
         private async Task EntryTypeFilterChanged(ChangeEventArgs e)
         {
             if (e.Value != null)

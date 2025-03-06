@@ -95,7 +95,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
             await vm.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
-
         }
 
         protected override async Task OnParametersSetAsync()

@@ -12,13 +12,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class FakeUserDLGDal : IFakeUserDal
     {
-		private readonly ILogger<FakeUserDLGDal> _logger;
+        private readonly ILogger<FakeUserDLGDal> _logger;
 
         public FakeUserDLGDal(ILogger<FakeUserDLGDal> logger)
         {
             _logger = logger;
         }
-		
+        
         /// <summary>
         /// 
         /// </summary>
@@ -29,7 +29,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var result = dbFakeUsers.Select(r => CreateDTO(r));
             return result.ToList();
         }
-		
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<FakeUserDTO>> FetchAsync()
+        {
+            var dbFakeUsers = await TFakeUser.SelectAllAsync();
+            var result = dbFakeUsers.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -41,18 +52,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var result = dbFakeUsers.Select(r => CreateDTO(r));
             return result.ToList();
         }
-		 		
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public async Task<List<FakeUserDTO>> FetchAsync()
-        {
-            var dbFakeUsers = await TFakeUser.SelectAllAsync();
-            var result = dbFakeUsers.Select(r => CreateDTO(r));
-            return result.ToList();
-        }
-		
+
         /// <summary>
         /// 
         /// </summary>
@@ -63,26 +63,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbFakeUsers = await TFakeUser.SelectByFieldAsync("Name", nameFilter);
             var result = dbFakeUsers.Select(r => CreateDTO(r));
             return result.ToList();
-        }
-		
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        /// <exception cref="DataNotFoundException"></exception>
-        public async Task<FakeUserDTO> FetchAsync(Guid key)
-        {
-            var dbFakeUser = await TFakeUser.SelectOneAsync(new TFakeUserPrimaryKey(key));
-            if (dbFakeUser == null)
-			{
-				_logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "FakeUser not found");
-                throw new DataNotFoundException("FakeUser not found");
-			}
-			
-            var result = CreateDTO(dbFakeUser);
-
-            return result;
         }
 
         /// <summary>
@@ -95,16 +75,36 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbFakeUser = TFakeUser.SelectOne(new TFakeUserPrimaryKey(key));
             if (dbFakeUser == null)
-			{
-				_logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "FakeUser not found");
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "FakeUser not found");
                 throw new DataNotFoundException("FakeUser not found");
-			}
-			
+            }
+            
             var result = CreateDTO(dbFakeUser);
 
             return result;
         }
-		
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<FakeUserDTO> FetchAsync(Guid key)
+        {
+            var dbFakeUser = await TFakeUser.SelectOneAsync(new TFakeUserPrimaryKey(key));
+            if (dbFakeUser == null)
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "FakeUser not found");
+                throw new DataNotFoundException("FakeUser not found");
+            }
+            
+            var result = CreateDTO(dbFakeUser);
+
+            return result;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -146,7 +146,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
         }
-		
+        
         /// <summary>
         /// 
         /// </summary>
@@ -184,12 +184,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 return new FakeUserListWithTotalCountModel()
                 { TotalCount = dbFakeUserTotalCount, FakeUserList = dbFakeUserDTOList };
             }
-			
+            
             _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
         }
-		
+        
         /// <summary>
         /// 
         /// </summary>
@@ -210,7 +210,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
         }
-		
+        
         /// <summary>
         /// 
         /// </summary>
@@ -227,7 +227,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 return await GetCountOverPredictAsync(predict);
             }
-			
+            
             _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {fakeUserListQueryPageObject.Take}, pageCountParameter: {fakeUserListQueryPageObject.Skip}");
@@ -240,13 +240,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<FakeUserDTO> InsertAsync(FakeUserDTO fakeUser)
         {
-			TransactionHelper.BeginTransaction();
+            TransactionHelper.BeginTransaction();
 
             try
             {
-				var dbFakeUser =
-					new TFakeUser()
-					{
+                var dbFakeUser =
+                    new TFakeUser()
+                    {
                         FirstName = fakeUser.FirstName,
                         LastName = fakeUser.LastName,
                         Email = fakeUser.Email,
@@ -256,11 +256,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         City = fakeUser.City,
                         ZipPostalCode = fakeUser.ZipPostalCode,
                         CreatedBy = fakeUser.CreatedBy
-					};
+                    };
 
-				await dbFakeUser.InsertAsync(true);
-				fakeUser.Key = dbFakeUser.Key!.Value;
-				
+                await dbFakeUser.InsertAsync(true);
+                fakeUser.Key = dbFakeUser.Key!.Value;
+                
                 TransactionHelper.CommitTransaction();
             }
             catch (Exception ex)
@@ -279,15 +279,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<FakeUserDTO> UpdateAsync(FakeUserDTO fakeUser)
         {
-			// Begin the transaction context
+            // Begin the transaction context
             TransactionHelper.BeginTransaction();
             try
             {
-				if (await TFakeUser.ExistsAsync(new TFakeUserPrimaryKey(fakeUser.Key)))
-				{
-					var dbFakeUser = await TFakeUser.SelectOneAsync(new TFakeUserPrimaryKey(fakeUser.Key));
-					if (dbFakeUser != null)
-					{
+                if (await TFakeUser.ExistsAsync(new TFakeUserPrimaryKey(fakeUser.Key)))
+                {
+                    var dbFakeUser = await TFakeUser.SelectOneAsync(new TFakeUserPrimaryKey(fakeUser.Key));
+                    if (dbFakeUser != null)
+                    {
                         dbFakeUser.FirstName = fakeUser.FirstName;
                         dbFakeUser.LastName = fakeUser.LastName;
                         dbFakeUser.Email = fakeUser.Email;
@@ -297,11 +297,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbFakeUser.City = fakeUser.City;
                         dbFakeUser.ZipPostalCode = fakeUser.ZipPostalCode;
                         dbFakeUser.LastUpdatedBy = fakeUser.LastUpdatedBy;
-						await dbFakeUser.UpdateAsync();
-					}
-				}
-				
-				TransactionHelper.CommitTransaction();
+                        await dbFakeUser.UpdateAsync();
+                    }
+                }
+                
+                TransactionHelper.CommitTransaction();
             }
             catch (Exception ex)
             {
@@ -320,15 +320,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-			// Begin the transaction context
+            // Begin the transaction context
             TransactionHelper.BeginTransaction();
             try
             {
-				if (await TFakeUser.ExistsAsync(new TFakeUserPrimaryKey(key)))
-				{
-					return await TFakeUser.DeleteAsync(new TFakeUserPrimaryKey(key));
-				}
-				TransactionHelper.CommitTransaction();
+                if (await TFakeUser.ExistsAsync(new TFakeUserPrimaryKey(key)))
+                {
+                    return await TFakeUser.DeleteAsync(new TFakeUserPrimaryKey(key));
+                }
+                TransactionHelper.CommitTransaction();
             }
             catch (Exception ex)
             {

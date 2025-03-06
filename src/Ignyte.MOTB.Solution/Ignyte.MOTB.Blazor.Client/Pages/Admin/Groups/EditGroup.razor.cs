@@ -75,32 +75,41 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-            listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
-
-            var currentUserId = await GetUserId();
-            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-            ShowNotifications();
-
-            var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
-
-            if (targetGroup != null)
+            try
             {
-                numberOfMembers = targetGroup.NumberOfMembers;
-                CurrentGroup = targetGroup;
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
+                listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
+
+                var currentUserId = await GetUserId();
+                listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                ShowNotifications();
+
+                var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+
+
+                if (targetGroup != null)
+                {
+                    numberOfMembers = targetGroup.NumberOfMembers;
+                    CurrentGroup = targetGroup;
+                }
+
+
+                await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                originalShortName = vm.Model.ShortName;
             }
-
-
-            await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-            originalShortName = vm.Model.ShortName;
+            catch (Exception ex)
+            {
+                TNS.ShowError($"Failed to load group: {ex.Message}");
+                Logger.LogError(ex, "Initialization failed.");
+                // Optionally log the error
+            }
         }
 
         private void ShowNotifications()

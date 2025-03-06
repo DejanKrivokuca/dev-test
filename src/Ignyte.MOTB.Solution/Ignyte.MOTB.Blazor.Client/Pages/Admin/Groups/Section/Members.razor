@@ -1,0 +1,337 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupUserInvites
+@using Ignyte.MOTB.BusinessLayer.Users
+
+@inherits CustomComponentBase
+
+@inject IJSRuntime JS
+@inject IDataPortal<UserList> userListPortal
+@inject ViewModel<UserList> vmUserList
+
+@inject IDataPortal<Group> groupPortal
+
+@inject IDataPortal<GroupUserInviteList> groupUserInviteListPortal
+@inject IDataPortal<GroupUserInvite> groupUserInvitePortal
+@inject ViewModel<GroupUserInvite> vmGroupUserInvite
+
+@inject IDataPortal<ReadOnlyGroupUserInviteListTotalCount> readOnlyGroupUserInviteListTotalCount
+@inject ViewModel<GroupUserInviteList> vmGroupUserInviteList
+@inject ILogger<Members> Logger
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<!-- Global Loader Overlay -->
+@if (_isLoading)
+{
+    <div class="loading-overlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+}
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+@if (!IsInteractive || vmGroupUserInviteList.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Members...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <div class="individual-group-table-total-section group-dashboard-stats-desktop-section group-dashboard-home-desktop-table-leader-board-chat-section for-desktop">
+        <div class="container px-0">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="group-dashboard-home-desktop-table-total-section">
+                        <div class="active-tournaments-table-section">
+                            <table class="table table-bordered individual-group-table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Player</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Best Finish</th>
+                                    <th scope="col">Favorite Team</th>
+                                    <th scope="col">Most Picked Team</th>
+                                    <th scope="col">Date Joined</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var user in listUsersByGroupId)
+                                {
+                                    <tr style="vertical-align: middle;">
+                                        <td>@user.Username</td>
+                                        <td>@user.FirstName @user.LastName</td>
+                                        <td>TODO</td>
+                                        <td>TODO</td>
+                                        <td>TODO</td>
+                                        <td>@(user.DateJoined?.ToString("MM/dd/yyyy") ?? "-")</td>
+
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                        @if (_isLeader)
+                        {
+                            <div class="group-dashboard-member-invite-btn">
+                                <div class="view-bracket-button-section">
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
+                                </div>
+                            </div>
+
+                            <div class="active-tournaments-table-section">
+                                <div class="group-dashboard-home-table-title">
+                                    <h5>Pending</h5>
+                                </div>
+                                <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
+                                    <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true"/>
+                                    <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                        <div class="join-group-table-btn">
+                                            <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
+                                        </div>
+                                    </TemplateColumn>
+                                </QuickGrid>
+                                <Paginator State="@_pagination"/>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (_isLeader)
+    {
+        <!-- Modal -->
+        <div class="modal modal-create-new-entry fade" id="callMemberWithEmailModal" tabindex="-1" role="dialog" aria-labelledby="callMemberWithEmailModallLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-blue">
+                        <div class="modal-title" id="callMemberWithEmailModalLabel">
+                            <h5>Send invitation for group</h5>
+                            <h4>@currentGroup?.Name</h4>
+                        </div>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">
+                                <i class="fa fa-times fa-2x"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="modal-body body-page-color">
+                        <div class="group-create-entry-list">
+                            <div class="group-dashboard-chatbox-contact-user-btn">
+                                @if (_isModalLoading)
+                                {
+                                    <p>Loading...</p>
+                                }
+                                else
+                                {
+                                    <div class="col-md">
+                                        <div class="group-name-short-name-field-input-label">
+                                            <label for="">Email<span class="red-color">*</span></label>
+                                            <input @bind="vmGroupUserInvite.Model.Email"
+                                                   @bind:event="oninput"
+                                                   @bind:after="CheckIfButtonEnabled"
+                                                   disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite)"
+                                                   type="email"
+                                                   label="Member email"/>
+                                        </div>
+                                        <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer body-page-color">
+                        @if (!_isModalLoading)
+                        {
+                            <button type="button" class="btn btn-primary btn-lg" @onclick="() => SendInvite()" data-bs-dismiss="modal" title="Invite member" disabled="@(!_isButtonEnabled)">
+                                Invite
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="for-mobile">
+    <div class="select-team-faq">
+    <div class="container">
+    <div class="row">
+    <div class="col-12">
+    <div class="faq-blocks">
+        <ul class="faq-tab my-entries-mobile-faq-tab">
+            @foreach (var user in listUsersByGroupId)
+            {
+                <li>
+                    <a href="javascript:void(0);">
+                        <div class="team-name-pts-number-section">
+                            <div class="team-name">
+                                <h5>@user.Username</h5>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-plus plus-minus-icon"></i>
+                    </a>
+                    <div class="faq-content">
+                        <div class="team-details-section">
+                            <div class="team-details-inner-list-section">
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Player:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>@user.Username</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Name:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>@user.FirstName @user.LastName</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Best Finish:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Favorite Team:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="team-details-inner-list-title">
+                                        <h5>Most Picked Team:</h5>
+                                    </div>
+                                    <div class="bracket-name-image-section">
+                                        <div class="bracket-name">
+                                            <h5>TODO</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="team-details-inner-list-total-section">
+                                    <div class="points-gametype-section">
+                                        <div class="points-text">
+                                            <h5>Date Joined:</h5>
+                                        </div>
+                                        <div class="points-number">
+                                            <h5>@user.DateJoined</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+    @if (_isLeader)
+    {
+
+        <div class="group-dashboard-member-invite-btn">
+            <div class="view-bracket-button-section">
+                <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
+            </div>
+        </div>
+        <div class="faq-blocks">
+            <div class="group-dashboard-home-table-title">
+                <h5>Pending</h5>
+            </div>
+            <ul class="faq-tab my-entries-mobile-faq-tab">
+                @if (_groupUserInviteListResult is { Items: not null, TotalItemCount: > 0 })
+                {
+                    @foreach (var user in _groupUserInviteListResult.Items)
+                    {
+                        <li>
+                            <a href="javascript:void(0);">
+                                <div class="team-name-pts-number-section">
+                                    <div class="team-name">
+                                        <h5>@user.Email</h5>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-plus plus-minus-icon"></i>
+                            </a>
+                            <div class="faq-content">
+                                <div class="team-details-section">
+                                    <div class="team-details-inner-list-section">
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="team-details-inner-list-title">
+                                                <h5>Email Address</h5>
+                                            </div>
+                                            <div class="bracket-name-image-section">
+                                                <div class="bracket-name">
+                                                    <h5>@user.Email</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="points-gametype-section">
+                                                <div class="points-text">
+                                                    <h5>Last Invited</h5>
+                                                </div>
+                                                <div class="points-number">
+                                                    <h5>@user.InvitationDate</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="points-gametype-section">
+                                                <div class="points-text">
+                                                    <h5>Number of Invites</h5>
+                                                </div>
+                                                <div class="points-number">
+                                                    <h5>@user.TotalNumber</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="team-details-inner-list-total-section">
+                                            <div class="join-group-table-btn">
+                                                <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                }
+            </ul>
+            <Paginator State="@_pagination"/>
+        </div>
+    }
+    </div >
+    </div>
+    </div>
+    </div>
+    </div>
+
+}
+
+    

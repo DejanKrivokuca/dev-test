@@ -15,11 +15,6 @@
 
 <PageTitle>Group list</PageTitle>
 
-@* <div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div> *@
-
-
 <div class="container">
     <div class="row mt-4">
         <div class="col-md-12">
@@ -64,7 +59,7 @@ else
                             <div class="input-group-prepend d-none">
                                 <span class="input-group-text" id="nameFilterInput">Name</span>
                             </div>
-                            <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
+                            <input type="search" @oninput="NameClicked" id="inputGroupName" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
                         </div>
                     </div>
                     <div class="col-md">
@@ -72,18 +67,26 @@ else
                             <div class="input-group-prepend d-none">
                                 <span class="input-group-text" id="shortNameFilterInput">Short name</span>
                             </div>
-                            <input type="search" @oninput="ShortNameClicked" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
+                            <input type="search" @oninput="ShortNameClicked" id="inputShortGroupName" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
                         </div>
                     </div>
                     <div class="col-md">
-                        <div class="my-3">
-                            <div class="input-group-prepend d-none">
-                                <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
-                            </div>
-                            <select @onchange="PublicFilterChanged" class="form-select">
-                                <option value="All">All</option>
+                        <div class="form-select-compact my-3">
+                            <label class="form-select-label" for="selectPublicPrivateAll">Public/Private</label>
+                            <select @onchange="PublicFilterChanged" id="selectPublicPrivateAll" class="form-select">
+                                <option selected value="All">All</option>
                                 <option value="Private">Private</option>
                                 <option value="Public">Public</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-select-compact my-3">
+                            <label class="form-select-label" for="selectIfOfficial">Official</label>
+                            <select @onchange="OfficialFilterChanged" id="selectIfOfficial" class="form-select">
+                                <option selected value="All">All</option>
+                                <option value="Official">Official</option>
+                                <option value="NonOfficial">Non Official</option>
                             </select>
                         </div>
                     </div>
@@ -97,8 +100,8 @@ else
                         <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start">
-                            </PropertyColumn>
+                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is Public" class="align-middle text-start" />
+                            <PropertyColumn Property="@(p => p.IsOfficial)" Title="Is Official" class="align-middle text-start" />
                             <TemplateColumn Context="group" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
                                 <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>

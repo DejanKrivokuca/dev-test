@@ -1,0 +1,157 @@
+﻿using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.Extensions.Logging;
+
+using Newtonsoft.Json;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
+{
+    public partial class EditGroupEntries : CustomComponentBase
+    {
+
+        [Parameter] public Guid? GroupKey { get; set; }
+        private const int TimerValue = 300;
+
+        private readonly DebounceFilter _nameOrTournamentNameDebounce = new DebounceFilter();
+
+        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Bracket name" : "Bracket name (F)";
+
+        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Tournament name" : "Tournament name (F)";
+
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<Entry> _entryListGrid = new();
+        private GridItemsProvider<Entry>? _entryListProvider;
+        private GridItemsProviderResult<Entry> _entryListResult;
+        private int _totalCount = 0;
+        private string _renderMode = "unknown";
+
+        private void NameOrTournamentClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_nameOrTournamentNameDebounce.Filter == (string)e.Value) return;
+
+            _nameOrTournamentNameDebounce.Timer?.Dispose();
+            _nameOrTournamentNameDebounce.Timer = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _nameOrTournamentNameDebounce.Filter = (string)e.Value;
+                    await _entryListGrid.RefreshDataAsync().ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+            }
+
+            return Task.CompletedTask;
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            try
+            {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                {
+                    GroupKeySearchTerm = GroupKey,
+                    NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                    UseNameOrTournamentName = true
+                };
+                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+
+                vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                DefineItemsProviderLambda();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                // Optionally log the error
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _entryListProvider = async req =>
+            {
+
+                Console.WriteLine("U DefineItemsProviderLambda za EditGroup");
+                try
+                {
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        GroupKeySearchTerm = GroupKey,
+                        NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                        UseNameOrTournamentName = true
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    if (vmEntryList.Model != null)
+                    {
+                        Console.WriteLine($"Model not null, Number of elements: {vmEntryList.Model.Count}");
+
+                        _entryListResult = GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Model IS NULL, Number of elements: 0");
+
+                        _entryListResult = GridItemsProviderResult.From(
+                            items: (List<Entry>)[],
+                            totalItemCount: 0);
+                    }
+
+                    StateHasChanged();
+                    return _entryListResult;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"EXCEPTION, Number of elements: 0");
+
+                    Logger.LogError(ex, "Data fetch failed.");
+                    // Optionally log the error
+                    _entryListResult = GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>)[],
+                        totalItemCount: 0);
+
+                    StateHasChanged();
+                    return _entryListResult;
+                }
+            };
+        }
+    }
+}

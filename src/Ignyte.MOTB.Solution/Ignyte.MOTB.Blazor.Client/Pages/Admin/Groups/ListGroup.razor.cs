@@ -57,6 +57,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         }
 
         string onlyOngoing = "All";
+        string onlyOfficial = "All";
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -104,11 +105,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _groupListGrid.RefreshDataAsync();
-                    }
                 }
 
                 if (successSave)
@@ -128,18 +124,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new GroupListQueryPageObjectCriteria(new GroupListQueryPageObject());
-            await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainCriteria));
+            var mainGroupListQueryPageObject = new GroupListQueryPageObject();
 
-            if (successSave)
-            {
-                //TNS.ShowSuccess("Successfully saved group");
-            }
+            string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
+            await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainJsonData, ""));
 
-            GroupListProviderInit();
+            DefineItemsProviderLambda();
         }
 
-        private void GroupListProviderInit()
+        private void DefineItemsProviderLambda()
         {
             _groupListProvider = async req =>
             {
@@ -151,15 +144,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                     NameSearchTerm = _nameFilter.Trim(),
                     ShortNameSearchTerm = _shortNameFilter.Trim(),
-                    IsPublicSearchTerm = onlyOngoing
+                    IsPublicSearchTerm = onlyOngoing,
+                    IsOfficialSearchTerm = onlyOfficial
                 };
 
                 string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
                 await vm.RefreshAsync(() => groupListPortal.FetchAsync(jsonData, ""));
                 _totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                //var criteria = new GroupListQueryPageObjectCriteria(groupListQueryPageObject);
-                //await vm.RefreshAsync(() => grouptListPortal.FetchAsync(criteria));
                 StateHasChanged();
                 if (vm.Model != null)
                 {
@@ -176,6 +168,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             };
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
         private async Task PublicFilterChanged(ChangeEventArgs e)
         {
             if (e.Value != null)
@@ -185,6 +182,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             else
             {
                 onlyOngoing = string.Empty;
+            }
+
+            await _groupListGrid.RefreshDataAsync();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        private async Task OfficialFilterChanged(ChangeEventArgs arg)
+        {
+            if (arg.Value != null)
+            {
+                onlyOfficial = arg.Value?.ToString() ?? string.Empty;
+            }
+            else
+            {
+                onlyOfficial = string.Empty;
             }
 
             await _groupListGrid.RefreshDataAsync();

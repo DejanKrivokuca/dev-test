@@ -1,0 +1,75 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Messages
+@inherits CustomComponentBase
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@inject IDataPortal<MessageList> messageListPortal
+@inject ViewModel<MessageList> messageListViewModel
+@inject IDataPortal<Message> messageEditPortal
+@inject ViewModel<Message> messageViewModel
+@inject ILoggerFactory Logger
+@inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
+
+<StaticText>
+    <div class="alert-info">@_renderMode</div>
+</StaticText>
+
+@if (messageListViewModel.Model == null || messageViewModel.Model == null)
+
+{
+    <StaticText>
+        <p>Loading Official Tournament Messages...</p>
+    </StaticText>
+}
+else
+{
+
+    <div class="group-dashboard-home-desktop-table-chat-section">
+        <div class="chat-user-name-image-section">
+            @* <div class="chat-left-arrow-btn">
+                <button><i class="fa-solid fa-arrow-left-long"></i></button>
+            </div>
+            <div class="chat-user-image">
+                <img src="assets/images/chat-user-image.png" alt="">
+            </div> *@
+            <div class="chat-user-name-text ms-0">
+                <h5>Messages</h5>
+            </div>
+        </div>
+        <div class="chat-text-section">
+            <div id="groupMessagesDiv" class="individual-group-table-total-section motb-message-grid-container m-0" style="height:400px; overflow-y:auto;">
+                <div id="innerMessageDiv">
+                    <QuickGrid ItemsProvider="@_messageListProvider"
+                               class="table individual-group-table motb-message-grid"
+                               Virtualize="true"
+                               @ref="_messageListGrid">
+                        <TemplateColumn Context="message" class="align-middle text-start name-width">
+                            <div class="@GetMessageCssClass(@message.TIdentityUserId,@CurrentUserId)">
+                                <span class="avatar">
+                                    <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                </span>
+
+                                <div class="motb-message-container">
+                                    <span class="motb-message-user-name">@message.UserFullName</span>
+                                    <span class="motb-message-body">@message.MessageText</span>
+                                    <span class="motb-message-date">@message.DateTimeSent.ToString("dddd, dd MMMM yyyy HH:mm:ss")</span>
+                                </div>
+                            </div>
+                        </TemplateColumn>
+                    </QuickGrid>
+                </div>
+            </div>
+        </div>
+        <div class="chat-type-section">
+            <div class="chat-type-section-input">
+                <div class="chat-type-emoji-icon">
+                    <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
+                </div>
+                <div class="chat-type-send-icon">
+                    <button @onclick="ClickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                </div>
+                <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
+            </div>
+        </div>
+    </div>
+}

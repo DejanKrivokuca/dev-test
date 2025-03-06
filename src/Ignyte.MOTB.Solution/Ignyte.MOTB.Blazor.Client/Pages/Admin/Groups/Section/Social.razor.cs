@@ -1,0 +1,260 @@
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.Messages;
+using Ignyte.MOTB.DataAccess.Messages.Query;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
+using Newtonsoft.Json;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
+{
+    public partial class Social() : CustomComponentBase
+    {
+        private string _renderMode = "unknown";
+        GridItemsProvider<Message>? _messageListProvider;
+        private int _totalCount;
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        QuickGrid<Message> _messageListGrid = new();
+        string _messageFilter = string.Empty;
+        string _groupNameFilter = string.Empty;
+
+        [Parameter]
+        public Guid? GroupKey { get; set; }
+
+        public Guid CurrentUserId { get; set; }
+        private IJSObjectReference? module;
+
+        private readonly ILogger<Social>? _logger;
+
+        public Social(LoggerFactory logger) : this()
+        {
+            _logger = new Logger<Social>(logger);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override async Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Admin/Groups/Section/Social.razor.js");
+                await module.InvokeVoidAsync("setScrollPosition");
+            }
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(GroupKey));
+            CurrentUserId = await GetUserId();
+            _username = await GetUserName();
+
+            await LoadMessages(0, 10);
+            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+
+            await Chat();
+
+            DefineItemsProviderLambda();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        { 
+            _messageListProvider = async req =>
+            {
+                string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
+                _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+
+                StateHasChanged();
+                if (messageListViewModel.Model != null)
+                {
+                    return GridItemsProviderResult.From(
+                        items: messageListViewModel.Model.ToList(),
+                        totalItemCount: _totalCount);
+                }
+                else
+                {
+                    return GridItemsProviderResult.From<Message>(
+                        items: [],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+        #region Chat
+
+        // flag to indicate chat status
+        private bool _chatting = false;
+
+        private SocialGroupChatClient? _client = null;
+
+        // name of the user who will be chatting
+        private string _username = "Anonymous";
+
+        /// <summary>
+        /// Start chat client
+        /// </summary>
+        private async Task Chat()
+        {
+            try
+            {
+                // Create the chat client
+                string baseUrl = NavigationManagerInstance.BaseUri;
+                _client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                // add an event handler for incoming messages
+                _client.MessageReceived += MessageReceived;
+                // start the client
+                _logger?.LogInformation("Index: chart starting...");
+                await _client.StartAsync();
+                _logger?.LogInformation("Index: chart started?");
+
+                _chatting = true;
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogError("Error {ExceptionObject}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Inbound message
+        /// </summary>
+        private void MessageReceived()
+        {
+            // Inform blazor the UI needs updating
+            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task DisconnectAsync()
+        {
+            if (_chatting)
+            {
+                if (_client != null) await _client.StopAsync();
+                _client = null;
+                _chatting = false;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task SendAsync()
+        {
+            if (_chatting)
+            {
+                // send message to hub
+                if (_client != null) await _client.SendAsync();
+            }
+        }
+        #endregion
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="startIndex"></param>
+        /// <param name="count"></param>
+        /// <returns></returns>
+        private async Task<string> LoadMessages(int startIndex, int? count)
+        {
+            var messageListQueryPageObject = new MessageListQueryPageObject()
+            {
+                Skip = startIndex,
+                Take = count,
+                SortBy = "DateTimeSent",
+                SortDirection = SortDirection.Ascending,
+                MessageSearchTerm = _messageFilter.Trim(),
+                GroupNameSearchTerm = _groupNameFilter.Trim(),
+                MessageBoardKey =  vmGroup.Model.MessageBoardKey ?? Guid.Empty,
+                OnePageOnlyWithOffset = true
+            };
+
+            string jsonData = JsonConvert.SerializeObject(messageListQueryPageObject);
+            await messageListViewModel.RefreshAsync(() => messageListPortal.FetchAsync(jsonData, ""));
+            return jsonData;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task ClickSaveAsync()
+        {
+            try
+            {
+                messageViewModel.Model.MessageBoardKey = vmGroup.Model.MessageBoardKey ?? Guid.Empty;
+                messageViewModel.Model.TIdentityUserId = CurrentUserId;
+                await messageViewModel.SaveAsync();
+                var key = messageViewModel.Model?.Key;
+                if (key != Guid.Empty)
+                {
+                    // reset message view model
+                    await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+                    var keyEmpty = messageViewModel.Model?.Key?.ToString();
+                    // refresh message grid
+                    await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
+                    await SendAsync();
+                }
+                else
+                {
+                    TNS.ShowError($"Error! Message is not added");
+                }
+            }
+            catch (Exception ex)
+            {
+                TNS.ShowError($"Message add error{ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="messageCreatorId"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        private string GetMessageCssClass(Guid messageCreatorId, Guid currentUserId)
+        {
+            return messageCreatorId == currentUserId ? "motb-message  motb-message-actual-user" : "motb-message";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        async ValueTask IAsyncDisposable.DisposeAsync()
+        {
+            await DisconnectAsync();
+
+            if (module is not null)
+            {
+                try
+                {
+                    await module.DisposeAsync();
+                }
+                catch (JSDisconnectedException)
+                {
+                }
+            }
+        }
+    }
+}

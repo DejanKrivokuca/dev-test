@@ -63,7 +63,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
 
-        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
         private BracketSize? _selectedBracketSize = null;
 
         /// <summary>

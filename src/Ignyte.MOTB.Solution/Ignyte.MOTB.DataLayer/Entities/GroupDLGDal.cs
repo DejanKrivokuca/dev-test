@@ -1,20 +1,14 @@
 ﻿using Ignyte.MOTB.DataAccess;
-using System.Data.Odbc;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
-using System.Xml.Linq;
-using static Azure.Core.HttpHeader;
-using System.Security.Cryptography.X509Certificates;
-using System;
-using System.Diagnostics;
 using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.DataAccess.Groups;
 using Microsoft.Extensions.Logging;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 using Ignyte.MOTB.DataAccess.Tournaments;
-using System.Diagnostics.Metrics;
 using Newtonsoft.Json;
+using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.FakeUsers.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -32,67 +26,22 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// 
         /// </summary>
         /// <returns></returns>
+        public List<GroupDTO> Fetch()
+        {
+            var dbGroups = TGroup.SelectAll();
+            var result = dbGroups.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public async Task<List<GroupDTO>> FetchAsync()
         {
 
             var dbGroups = await TGroup.SelectAllAsync();
-            var result = from r in dbGroups
-                         select new GroupDTO()
-                         {
-                             Key = r.Key,
-                             MessageBoardKey = r.TMessageBoardKey,
-                             Name = r.Name,
-                             IsPublic = r.IsPublic,
-                             ShortName = r.ShortName,
-                             IsOfficial = r.IsOfficial ?? false,
-                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                             //GroupPricing = r.GroupPricing
-                         };
-            return result.ToList();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public List<GroupDTO> Fetch()
-        {
-            var dbGroups = TGroup.SelectAll();
-            var result = from r in dbGroups
-                         select new GroupDTO()
-                         {
-                             Key = r.Key,
-                             MessageBoardKey = r.TMessageBoardKey,
-                             Name = r.Name,
-                             IsPublic = r.IsPublic,
-                             ShortName = r.ShortName,
-                             IsOfficial = r.IsOfficial ?? false,
-                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                             //GroupPricing = r.GroupPricing
-                         };
-            return result.ToList();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="nameFilter"></param>
-        /// <returns></returns>
-        public async Task<List<GroupDTO>> FetchAsync(string nameFilter)
-        {
-            var dbGroups = await TGroup.SelectByFieldAsync("Name", nameFilter);
-            var result = from r in dbGroups
-                         select new GroupDTO
-                         {
-                             Key = r.Key,
-                             MessageBoardKey = r.TMessageBoardKey,
-                             Name = r.Name,
-                             IsPublic = r.IsPublic,
-                             ShortName = r.ShortName,
-                             IsOfficial = r.IsOfficial ?? false,
-                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                             //GroupPricing = r.GroupPricing
-                         };
+            var result = dbGroups.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -104,19 +53,190 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<GroupDTO> Fetch(string nameFilter)
         {
             var dbGroups = TGroup.SelectByField("Name", nameFilter);
-            var result = from r in dbGroups
-                         select new GroupDTO
-                         {
-                             Key = r.Key,
-                             MessageBoardKey = r.TMessageBoardKey,
-                             Name = r.Name,
-                             IsPublic = r.IsPublic,
-                             ShortName = r.ShortName,
-                             IsOfficial = r.IsOfficial ?? false,
-                             LeaderTIdentityUserId = r.LeaderTIdentityUserId
-                             //GroupPricing = r.GroupPricing
-                         };
+            var result = dbGroups.Select(r => CreateDTO(r));
             return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<GroupDTO>> FetchAsync(string nameFilter)
+        {
+            var dbGroups = await TGroup.SelectByFieldAsync("Name", nameFilter);
+            var result = dbGroups.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public GroupDTO Fetch(Guid key)
+        {
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(key));
+            if (dbGroup == null)
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "Group not found");
+                throw new DataNotFoundException("Group not found");
+            }
+
+            var result =CreateDTO(dbGroup);
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<GroupDTO> FetchAsync(Guid key)
+        {
+            var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(key));
+            if (dbGroup == null)
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "Group not found");
+                throw new DataNotFoundException("Group not found");
+            }
+
+            var result = CreateDTO(dbGroup);
+            return result;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
+
+                var predict = CreatePredict(groupListQueryPageObject);
+
+                var dbGroupTotalCount =GetCountOverPredict(predict);
+
+                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
+                var sortByWithDirection = GetSortByWithDirection(groupListQueryPageObject);
+
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
+
+                var pageSize = groupListQueryPageObject.Take;
+                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
+                               groupListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbGroupDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new GroupListWithTotalCountModel()
+                    { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
+            }
+
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="GroupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
+
+                var predict = CreatePredict(groupListQueryPageObject);
+
+                var dbGroupTotalCount = await GetCountOverPredictAsync(predict);
+
+                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
+                var sortByWithDirection = GetSortByWithDirection(groupListQueryPageObject); ;
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
+
+                var pageSize = groupListQueryPageObject.Take;
+                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
+                               groupListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbGroupDTOList =
+                    await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+                return new GroupListWithTotalCountModel()
+                { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
+            }
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(groupListQueryPageObject);
+                return GetCountOverPredict(predict);
+
+            }
+            _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchAsyncPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        {
+            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (groupListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(groupListQueryPageObject);
+                return await GetCountOverPredictAsync(predict);
+            }
+
+            _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
         }
 
         /// <summary>
@@ -182,29 +302,34 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 .ToDictionary(x => x.TGroupKey, x => x.Place);
 
             var dbGroups = from gu in dbGroupsToUser
-                           join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
-                           where gu.TIdentityUserId == userIdFilter
-                           select new GroupDTO
-                           {
-                               Key = g.Key,
-                               MessageBoardKey = g.TMessageBoardKey,
-                               Name = g.Name,
-                               IsPublic = g.IsPublic,
-                               ShortName = g.ShortName,
-                               IsOfficial = g.IsOfficial ?? false,
-                               LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                               NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
-                               NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
-                               TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
-                                   ? groupTournamentData[(Guid)g.Key].TournamentName
-                                   : null,
-                               TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m,
-                               Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0
-                           };
+                join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
+                where gu.TIdentityUserId == userIdFilter
+                select new GroupDTO
+                {
+                    Key = g.Key,
+                    MessageBoardKey = g.TMessageBoardKey,
+                    Name = g.Name,
+                    IsPublic = g.IsPublic,
+                    ShortName = g.ShortName,
+                    IsOfficial = g.IsOfficial ?? false,
+                    LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                    NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
+                    NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
+                    TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
+                        ? groupTournamentData[(Guid)g.Key].TournamentName
+                        : null,
+                    TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m,
+                    Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0
+                };
 
             return dbGroups.ToList();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupId"></param>
+        /// <returns></returns>
         public List<TournamentForGroupDTO> FetchTournamentsByGroupId(Guid groupId)
         {
             // Fetch all relevant data
@@ -216,237 +341,40 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             // Join data to retrieve tournaments for the specified group ID
             var result = from gtt in groupToTournaments
-                         join t in tournaments on gtt.TTournamentKey equals t.Key
-                         join gt in gameTypes on gtt.TGameTypeKey equals gt.Key
-                         where gtt.TGroupKey == groupId
-                         select new TournamentForGroupDTO
-                           {
-                             Key = t.Key,
-                             Name = t.Name,
-                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
-                             GameType = gt.Name,
-                             GameTypeKey = gt.Key ?? Guid.Empty,
-                             GroupToTournamentKey = gtt.Key ?? Guid.Empty,
-                             IsStarted = t.IsStarted,
-                             IsFinished = t.IsFinished,
-                             TotalEntryCount =
-                                // Count the number of entries in both TraditionalEntry and FantasyEntry
-                                (traditionalEntries.Count(te => te.TGroupToTournamentKey == gtt.Key) +
-                                 fantasyEntries.Count(fe => fe.TGroupToTournamentKey == gtt.Key)),
-                             // Count distinct CreatedBy users across both entries tables (Traditional + Fantasy)
-                             DistinctUserCount =
-                                // Combine the CreatedBy users from both tables, remove duplicates and count
-                                traditionalEntries
-                                    .Where(te => te.TGroupToTournamentKey == gtt.Key)
-                                    .Select(te => te.CreatedBy)
-                                    .Concat(
-                                        fantasyEntries
-                                            .Where(fe => fe.TGroupToTournamentKey == gtt.Key)
-                                            .Select(fe => fe.CreatedBy)
-                                    )
-                                    .Distinct()
-                                    .Count()
-                           };
+                join t in tournaments on gtt.TTournamentKey equals t.Key
+                join gt in gameTypes on gtt.TGameTypeKey equals gt.Key
+                where gtt.TGroupKey == groupId
+                select new TournamentForGroupDTO
+                {
+                    Key = t.Key,
+                    Name = t.Name,
+                    MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
+                    GameType = gt.Name,
+                    GameTypeKey = gt.Key ?? Guid.Empty,
+                    GroupToTournamentKey = gtt.Key ?? Guid.Empty,
+                    IsStarted = t.IsStarted,
+                    IsFinished = t.IsFinished,
+                    TotalEntryCount =
+                        // Count the number of entries in both TraditionalEntry and FantasyEntry
+                        (traditionalEntries.Count(te => te.TGroupToTournamentKey == gtt.Key) +
+                         fantasyEntries.Count(fe => fe.TGroupToTournamentKey == gtt.Key)),
+                    // Count distinct CreatedBy users across both entries tables (Traditional + Fantasy)
+                    DistinctUserCount =
+                        // Combine the CreatedBy users from both tables, remove duplicates and count
+                        traditionalEntries
+                            .Where(te => te.TGroupToTournamentKey == gtt.Key)
+                            .Select(te => te.CreatedBy)
+                            .Concat(
+                                fantasyEntries
+                                    .Where(fe => fe.TGroupToTournamentKey == gtt.Key)
+                                    .Select(fe => fe.CreatedBy)
+                            )
+                            .Distinct()
+                            .Count()
+                };
 
             var a = result;
             return result.ToList();
-        }
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="GroupListQueryPageObject"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject groupListQueryPageObject)
-        {
-            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {
-                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
-
-                var predict = CreatePredict(groupListQueryPageObject);
-
-                var dbGroupTotalCount =
-                    await TGroup.SelectAllCountByPredictAsync(predict);
-
-                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
-                var sortByWithDirection = "";
-                if (!string.IsNullOrEmpty(groupListQueryPageObject.SortBy))
-                {
-                    sortByWithDirection = $"[{groupListQueryPageObject.SortBy}]";
-                    switch (groupListQueryPageObject.SortDirection)
-                    {
-                        case SortDirection.Descending:
-                            sortByWithDirection += " DESC";
-                            break;
-                        case SortDirection.Ascending:
-                            sortByWithDirection += " ASC";
-                            break;
-                        case SortDirection.Auto:
-                            break;
-                        default:
-                            throw new ArgumentOutOfRangeException();
-                    }
-                }
-
-                // Calculate total pages
-                var totalPages =
-                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
-
-                var pageSize = groupListQueryPageObject.Take;
-                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
-                               groupListQueryPageObject.Take;
-
-                if (goToPage > totalPages || goToPage <= 0)
-                {
-                    goToPage = 1;
-                }
-
-                var dbGroupDTOList = (await TGroup.SelectByPredictPagedAsync(predict,
-                        (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(element => new GroupDTO()
-                    {
-                        Key = element.Key,
-                        MessageBoardKey = element.TMessageBoardKey,
-                        Name = element.Name,
-                        IsPublic = element.IsPublic,
-                        ShortName = element.ShortName,
-                        IsOfficial = element.IsOfficial ?? false,
-                        LeaderTIdentityUserId = element.LeaderTIdentityUserId
-                    }).ToList();
-                return new GroupListWithTotalCountModel()
-                { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
-            }
-
-            throw new Exception(
-                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="GroupListQueryPageObject"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject groupListQueryPageObject)
-        {
-            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {
-                if (groupListQueryPageObject.Take <= 0) return new GroupListWithTotalCountModel();
-
-                var predict = CreatePredict(groupListQueryPageObject);
-
-                var dbGroupTotalCount =
-                    TGroup.SelectAllCountByPredict(predict);
-
-                // SortBy can be null and SortDirection has 1 for Ascending and 2 for Descending
-                var sortByWithDirection = "";
-                if (!string.IsNullOrEmpty(groupListQueryPageObject.SortBy))
-                {
-                    sortByWithDirection = $"[{groupListQueryPageObject.SortBy}]";
-                    switch (groupListQueryPageObject.SortDirection)
-                    {
-                        case SortDirection.Descending:
-                            sortByWithDirection += " DESC";
-                            break;
-                        case SortDirection.Ascending:
-                            sortByWithDirection += " ASC";
-                            break;
-                        case SortDirection.Auto:
-                            break;
-                        default:
-                            throw new ArgumentOutOfRangeException();
-                    }
-                }
-
-                // Calculate total pages
-                var totalPages =
-                    (int)Math.Ceiling((double)dbGroupTotalCount / (int)groupListQueryPageObject.Take);
-
-                var pageSize = groupListQueryPageObject.Take;
-                var goToPage = (groupListQueryPageObject.Take + groupListQueryPageObject.Skip) /
-                               groupListQueryPageObject.Take;
-
-                if (goToPage > totalPages || goToPage <= 0)
-                {
-                    goToPage = 1;
-                }
-
-                var dbGroupDTOList = TGroup.SelectByPredictPaged(predict,
-                        (int)goToPage, (int)pageSize, sortByWithDirection)
-                    .Select(element => new GroupDTO()
-                    {
-                        Key = element.Key,
-                        MessageBoardKey = element.TMessageBoardKey,
-                        Name = element.Name,
-                        IsPublic = element.IsPublic,
-                        ShortName = element.ShortName,
-                        IsOfficial = element.IsOfficial ?? false,
-                        LeaderTIdentityUserId = element.LeaderTIdentityUserId
-                    }).ToList();
-                return new GroupListWithTotalCountModel()
-                { TotalCount = dbGroupTotalCount, GroupList = dbGroupDTOList };
-            }
-
-            throw new Exception(
-                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        /// <exception cref="DataNotFoundException"></exception>
-        public async Task<GroupDTO> FetchAsync(Guid key)
-        {
-            var dbGroup = await TGroup.SelectOneAsync(new TGroupPrimaryKey(key));
-            if (dbGroup == null)
-                throw new DataNotFoundException("Project");
-            var result =
-                new GroupDTO
-                {
-                    Key = dbGroup.Key,
-                    MessageBoardKey = dbGroup.TMessageBoardKey,
-                    Name = dbGroup.Name,
-                    IsPublic = dbGroup.IsPublic,
-                    ShortName = dbGroup.ShortName,
-                    IsOfficial = dbGroup.IsOfficial ?? false,
-                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId
-                    //GroupPricing = dbGroup.GroupPricing
-                };
-
-            return result;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="key"></param>
-        /// <returns></returns>
-        /// <exception cref="DataNotFoundException"></exception>
-        public GroupDTO Fetch(Guid key)
-        {
-            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(key));
-            if (dbGroup == null)
-                throw new DataNotFoundException("Project");
-            var result =
-                new GroupDTO
-                {
-                    Key = dbGroup.Key,
-                    MessageBoardKey = dbGroup.TMessageBoardKey,
-                    Name = dbGroup.Name,
-                    IsPublic = dbGroup.IsPublic,
-                    ShortName = dbGroup.ShortName,
-                    IsOfficial = dbGroup.IsOfficial ?? false,
-                    LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
-                    DateCreated = dbGroup.DateCreated ?? DateTime.MinValue
-                    //GroupPricing = dbGroup.GroupPricing
-                };
-
-            return result;
         }
 
         /// <summary>
@@ -485,7 +413,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert Async failed for {GroupDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(group), ex);
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(group);
@@ -514,7 +442,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert Group To User Async failed for {GroupId} and {UserId} with: {ExceptionObject}", groupId, userId, ex);
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(groupId);
@@ -570,7 +498,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert Private Group Async failed for {GroupDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(group), ex);
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(group);
@@ -667,67 +595,192 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
-        /// 
+        /// Helper method to map SortDirection enum to SQL direction string
         /// </summary>
         /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<int> FetchAsyncPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        private string GetSortByWithDirection(GroupListQueryPageObject groupListQueryPageObject)
         {
-            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {
-                if (groupListQueryPageObject.Take <= 0) return 0;
-
-                var predict = CreatePredict(groupListQueryPageObject);
-                return await TGroup.SelectAllCountByPredictAsync(predict);
-
-            }
-
-            throw new Exception(
-                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
+            return string.IsNullOrWhiteSpace(groupListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{groupListQueryPageObject.SortBy}]{GetSortDirection(groupListQueryPageObject.SortDirection)}";
         }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TGroup.SelectAllCount();
+            }
+            else
+            {
+                return TGroup.SelectAllCountByPredict(predict);
+            }
+        }
+
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await TGroup.SelectAllCountAsync();
+            }
+            else
+            {
+                return await TGroup.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<GroupDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TGroup.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return TGroup.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<GroupDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await TGroup.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TGroup.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="element"></param>
+        /// <returns></returns>
+        private static GroupDTO CreateDTO(TGroup element)
+        {
+            return new GroupDTO
+            {
+                Key = element.Key,
+                MessageBoardKey = element.TMessageBoardKey,
+                Name = element.Name,
+                IsPublic = element.IsPublic,
+                ShortName = element.ShortName,
+                IsOfficial = element.IsOfficial ?? false,
+                LeaderTIdentityUserId = element.LeaderTIdentityUserId,
+                DateCreated = element.DateCreated ?? DateTime.MinValue
+                //GroupPricing = element.GroupPricing
+            };
+        }
+
+        // Helper method to map SortDirection enum to SQL direction string
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
+
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public int FetchPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
-        {
-            if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {
-                if (groupListQueryPageObject.Take <= 0) return 0;
-
-                var predict = CreatePredict(groupListQueryPageObject);
-                return TGroup.SelectAllCountByPredict(predict);
-
-            }
-
-            throw new Exception(
-                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
-        }
-
         public string CreatePredict(GroupListQueryPageObject groupListQueryPageObject)
         {
             var predict = "";
 
-            if (groupListQueryPageObject.IsPublicSearchTerm == "Public")
+            if (groupListQueryPageObject.NameSearchTerm.IsNullOrEmpty() is false)
             {
-
-                predict =
-                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 1";
+                var dbWhere = $"({TGroupFields.Name} LIKE '%{groupListQueryPageObject.NameSearchTerm}%')";
+                predict = AppendCondition(predict, dbWhere);
             }
-            else if (groupListQueryPageObject.IsPublicSearchTerm == "Private")
-            {
 
-                predict =
-                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%' AND [IsPublic] = 0";
-            }
-            else
+            if (groupListQueryPageObject.ShortNameSearchTerm.IsNullOrEmpty() is false)
             {
-                predict =
-                    $"[Name] LIKE '%{groupListQueryPageObject.NameSearchTerm}%' AND [ShortName] LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%'";
+                var dbWhere = $"({TGroupFields.ShortName} LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (groupListQueryPageObject.IsPublicSearchTerm.IsNullOrEmpty() is false)
+            {
+                if (groupListQueryPageObject.IsPublicSearchTerm == "Public")
+                {
+                    var dbWhere = $"({TGroupFields.IsPublic} = 1)";
+                    predict = AppendCondition(predict, dbWhere);
+                }
+                else if (groupListQueryPageObject.IsPublicSearchTerm == "Private")
+                {
+                    var dbWhere = $"({TGroupFields.IsPublic} = 0)";
+                    predict = AppendCondition(predict, dbWhere);
+
+                }
+            }
+
+            if (groupListQueryPageObject.IsOfficialSearchTerm.IsNullOrEmpty() is false)
+            {
+                if (groupListQueryPageObject.IsOfficialSearchTerm == "Official")
+                {
+                    var dbWhere = $"({TGroupFields.IsOfficial} = 1)";
+                    predict = AppendCondition(predict, dbWhere);
+                }
+                else if (groupListQueryPageObject.IsOfficialSearchTerm == "NonOfficial")
+                {
+                    var dbWhere = $"({TGroupFields.IsOfficial} = 0)";
+                    predict = AppendCondition(predict, dbWhere);
+
+                }
             }
 
             return predict;
