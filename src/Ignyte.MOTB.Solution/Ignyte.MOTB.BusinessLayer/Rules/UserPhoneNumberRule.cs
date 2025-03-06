@@ -13,6 +13,9 @@ public class UserPhoneNumberRule : BusinessRule
     {
         var value = (string)context.InputPropertyValues[PrimaryProperty];
 
+        if (string.IsNullOrEmpty(value))
+            return;
+
         if (!value.All(char.IsDigit))
         {
             context.AddErrorResult($"{PrimaryProperty.FriendlyName} must contain only numbers");
