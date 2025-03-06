@@ -3029,7 +3029,7 @@
     }
 
     .main-banner-image img {
-        height: 417px;
+        /*height: 417px;*/
     }
 
     .main-banner-text h1 {
@@ -3355,7 +3355,7 @@
     }
 
     .main-banner-image img {
-        height: 330px;
+        /*height: 330px;*/
     }
 
     .interior-section {
@@ -3388,7 +3388,7 @@
 /* Medium devices (tablets, less than 992px) */
 @media (max-width: 991.98px) {
     .main-banner-image img {
-        height: 330px;
+        /*height: 330px;*/
     }
 
     .banner-basketball-team-list {
@@ -3510,7 +3510,7 @@
     }
 
     .main-banner-image img {
-        height: 250px;
+        /*height: 250px;*/
     }
 
     .tournament-challenge-destination-section .bracket-image img {
@@ -3648,7 +3648,7 @@
     }
 
     .main-banner-image img {
-        height: 255px;
+        /*height: 255px;*/
     }
 
     .banner-basketball-team-list ul li {

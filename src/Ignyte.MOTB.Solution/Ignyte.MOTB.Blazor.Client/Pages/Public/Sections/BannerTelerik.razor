@@ -1,0 +1,42 @@
+﻿@inject IJSRuntime JS
+
+<section class="main-banner-slider-section">
+    <TelerikCarousel Data="@_banners" Height="@_bannerHeight" AutomaticPageChange="false" >
+        <Template>
+           @*  <div class="item"> *@
+                <div class="home-page-main-banner">
+                    <div class="main-banner-image">
+                        <img src="@context.ImageUrl" alt="Banner Image" />
+                    </div>
+                    <div class="home-page-banner-inner-section">
+                        <div class="container">
+                            <div class="row px-4">           
+                                    <div class="col-6 offset-1 offset-md-0">
+                                        <div class="main-banner-text">
+                                            <h1 class="wow fadeInUp" data-wow-duration="@context.FadeInUpDelay">@context.Title</h1>
+                                            <div class="banner-basketball-team-list wow fadeInUp" data-wow-duration="@context.BannerBasketballTeamListFadeInUpDelay">
+                                                <ul>
+                                                    @foreach (var item in context.TeamList)
+                                                    {
+                                                        <li>@item</li>
+                                                        @if (item != context.TeamList.Last())
+                                                        {
+                                                            <span>|</span>
+                                                        }
+                                                    }
+                                                </ul>
+                                            </div>
+                                            <div class="main-banner-btn wow fadeInUp" data-wow-duration="@context.MainBannerBtnFadeInUpDelay">
+                                                <a class="solid-btn" href="@context.ButtonLink">@context.ButtonText</a>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @* </div> *@
+        </Template>
+    </TelerikCarousel>
+</section>
+

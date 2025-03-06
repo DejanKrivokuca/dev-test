@@ -1,6 +1,13 @@
 // JavaScript Document
 
 
+// Fetch page dimensions for use in BannerTelerik.razor
+window.registerResizeCallback = (dotNetHelper) => {
+	window.addEventListener('resize', () => {
+		dotNetHelper.invokeMethodAsync('OnResize', window.innerWidth, window.innerHeight);
+	});
+};
+
 $(document).ready(function (e) {
 
 	//   nav js

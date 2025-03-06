@@ -1,11 +1,20 @@
-﻿<section class="main-banner-slider-section">
-    <div class="owl-carousel home-banner-slider owl-theme">
-        @foreach (var banner in Banners)
+﻿@inject IJSRuntime JSRuntime
+
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+
+<div><h1>OVO JE BANNER 001</h1></div>
+<section class="main-banner-slider-section">
+    <div><h1>OVO JE BANNER 002</h1></div>
+    <div class="owl-carousel home-banner-slider owl-theme" id="@carouselName">
+        <div><h1>OVO JE BANNER 003</h1></div>
+        @foreach (var banner in _banners)
         {
             <div class="item">
                 <div class="home-page-main-banner">
                     <div class="main-banner-image">
-                        <img src="@banner.ImageUrl" alt="Banner Image" />
+                        <img src="@banner.ImageUrl" alt="Banner Image"/>
                     </div>
                     <div class="home-page-banner-inner-section">
                         <div class="container">
@@ -39,32 +48,87 @@
     </div>
 </section>
 
+<style>
+    /* center the Carousel horizontally */
+    /* k-scrollview is the default component class */
+    .k-scrollview {
+        margin: 0 auto;
+    }
+
+    /* enable absolute positioning inside the Carousel template */
+    .image-with-text {
+        position: relative;
+    }
+
+        /* style the overlay text inside the Carousel */
+        .image-with-text > p {
+            position: absolute;
+            top: 1rem;
+            left: 1.6rem;
+            color: rgba(255, 255, 255, .8);
+            margin: 0;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, .8);
+        }
+</style>
+
 @code {
-    private List<BannerModel> Banners = new List<BannerModel>
-    {
+    const string carouselName = "carouselExampleIndicators"; // NOTE: the ID of the carousel
+
+    private List<BannerModel> _banners =
+    [
         new BannerModel
         {
             ImageUrl = "/assets/images/home-page-banner.jpg",
             Title = "Basketball Tournament 01",
-            TeamList = new List<string> { "Men’s Basketball", "NCAA 2024", "10/10 Team" },
+            TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
             ButtonText = "More Details",
             ButtonLink = "#",
             MainBannerBtnFadeInUpDelay = "1900ms",
             BannerBasketballTeamListFadeInUpDelay = "1700ms",
             FadeInUpDelay = "1500ms"
         },
+
         new BannerModel
         {
             ImageUrl = "/assets/images/home-page-banner.jpg",
             Title = "Basketball Tournament 02",
-            TeamList = new List<string> { "Men’s Basketball", "NCAA 2024", "10/10 Team" },
+            TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
             ButtonText = "More Details",
             ButtonLink = "#",
             MainBannerBtnFadeInUpDelay = "1900ms",
             BannerBasketballTeamListFadeInUpDelay = "1700ms",
             FadeInUpDelay = "1500ms"
         }
-    };
+    ];
+
+    private string _renderMode = "unknown";
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Every page _must_ initialize the state manager
+        await StateManagerInstance.InitializeAsync();
+
+        var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+        _renderMode = localRenderMode.ToString();
+        await base.OnInitializedAsync();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="firstRender"></param>
+    /// <returns></returns>
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+        }
+
+        return Task.CompletedTask;
+    }
 
     public class BannerModel
     {

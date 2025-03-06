@@ -235,14 +235,18 @@ textarea {
 /* home page css start */
 .main-banner-image {
     position: relative;
+    height: 100%;
 }
 
     .main-banner-image img {
         width: 100%;
         background-repeat: no-repeat;
         top: 0px;
-        height: 497px;
+        /*height: 497px;*/
         object-fit: cover;
+        object-position: center;
+        height: 100%;
+        width: 100%;
     }
 
 .main-banner-text h1 {
@@ -252,6 +256,7 @@ textarea {
     font-weight: 900;
     line-height: 61px;
     text-transform: uppercase;
+    white-space: normal;
 }
 
 .main-banner-text p {
@@ -281,6 +286,7 @@ textarea {
 .home-page-main-banner {
     position: relative;
     z-index: 9;
+    height: 100%;
 }
 
 .home-page-banner-inner-section {
@@ -309,6 +315,78 @@ textarea {
         margin: 0px 15px;
         font-weight: 600;
     }
+
+.main-banner-slider-section .k-scrollview.k-scrollview-light .k-scrollview-nav-wrap {
+    background-color: transparent;
+    background: none;
+}
+
+.main-banner-slider-section .k-scrollview-elements {
+    position: relative;
+    height: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    pointer-events: none;
+}
+
+    .main-banner-slider-section .k-scrollview-elements .k-scrollview-prev,
+    .main-banner-slider-section .k-scrollview-elements .k-scrollview-next {
+        pointer-events: all;
+    }
+
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-prev svg,
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-next svg {
+            background-color: rgba(0,140,214,0.4);
+            border-radius: 50%;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-prev:hover svg,
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-next:hover svg {
+            background-color: rgba(0,140,214,1);
+        }
+
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-prev svg {
+            padding: 2.5px 5px 2.5px 0;
+        }
+
+        .main-banner-slider-section .k-scrollview-elements .k-scrollview-next svg {
+            padding: 2.5px 0 2.5px 5px;
+        }
+
+/*@media (min-width:576px) {
+
+    .main-banner-slider-section .k-scrollview-elements {
+        max-width: 540px
+    }
+}*/
+@media (min-width:768px) {
+    .main-banner-slider-section .k-scrollview-elements {
+        max-width: 820px
+    }
+}
+
+@media (min-width:992px) {
+
+    .main-banner-slider-section .k-scrollview-elements {
+        max-width: 1060px
+    }
+}
+
+@media (min-width:1200px) {
+
+    .main-banner-slider-section .k-scrollview-elements {
+        max-width: 1240px
+    }
+}
+
+@media (min-width:1400px) {
+
+    .main-banner-slider-section .k-scrollview-elements {
+        max-width: 1420px
+    }
+}
+
 
 /* latest score owl slider css start */
 .home-banner-slider .owl-theme .owl-dots,

@@ -9,24 +9,61 @@
 <PageTitle>Home</PageTitle>
 <!doctype html>
 <html>
-    <body>
-        <div class="main-wrapper">
-            <!-- <-----------------Banner section Start -------------->
-            <Banner></Banner>
-            <!-- <-----------------Banner section End --------------->
+<body>
+<StaticText>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
+</StaticText>
+<div class="main-wrapper">
+    <!-- <-----------------Banner section Start -------------->
+    <BannerTelerik @rendermode="InteractiveServer"></BannerTelerik>
 
-            <!-- <----------------- Tournament Challenge section Start --------------->
-            <TournamentChallenge></TournamentChallenge>
-            <!-- <----------------- Tournament Challenge section End --------------->
-        
-            <!-- <----------------- Player Scores section Start --------------->
-            <PlayerScores></PlayerScores>
-            <!-- <----------------- Player Scores section End --------------->
+    <!-- <-----------------Banner section End --------------->
 
-            <!-- <----------------- Latest Scores section Start --------------->
-            <LatestScores></LatestScores>
-            <!-- <----------------- Latest Scores section End --------------->
-        </div>
-    </body>
+    <!-- <----------------- Tournament Challenge section Start --------------->
+    <TournamentChallenge></TournamentChallenge>
+    <!-- <----------------- Tournament Challenge section End --------------->
+
+    <!-- <----------------- Player Scores section Start --------------->
+    <PlayerScores></PlayerScores>
+    <!-- <----------------- Player Scores section End --------------->
+
+    <!-- <----------------- Latest Scores section Start --------------->
+    <LatestScores></LatestScores>
+    <!-- <----------------- Latest Scores section End --------------->
+</div>
+</body>
 </html>
+
+@code
+{
+    private string _renderMode = "unknown";
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    protected override async Task OnInitializedAsync()
+    {
+        // Every page _must_ initialize the state manager
+        await StateManagerInstance.InitializeAsync();
+
+        var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+        _renderMode = localRenderMode.ToString();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="firstRender"></param>
+    /// <returns></returns>
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+        }
+
+        return Task.CompletedTask;
+    }
+}
 
