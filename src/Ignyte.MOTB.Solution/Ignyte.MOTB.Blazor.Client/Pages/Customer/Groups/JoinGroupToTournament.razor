@@ -2,6 +2,7 @@
 @attribute [Authorize(Roles = "Customer")]
 
 @* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
+@using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -13,18 +14,16 @@
 
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupList> groupListPortal
+@inject IDataPortal<BracketSizeList> bracketSizeListPortal
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject IDataPortal<GroupJoinToTournament> groupJoinToTournamentPortal
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject ViewModel<GroupJoinToTournament> vm
-@inject ILogger<EditGroup> Logger
+@inject ILogger<JoinGroupToTournament> Logger
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
 
 <StaticText>
     <div class="alert-info">@_renderMode</div>
@@ -44,144 +43,112 @@
 }
 else
 {
-    <MainContainer>
-        <section class="individual-group-table-section group-create-section">
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <div class="individual-group-section-title">
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Join a Tournament for the @vm.Model.Name</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="group-name-short-name-pricing-field-section">
             <div class="container">
-                <div class="row align-items-center">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="tournament-names-section">
+                            <h5>Select Tournament: <span class="red-color">*</span></h5>
+                            @* <select class="form-select mt-3" aria-label="Select a tournament" @bind="vm.Model.TTournamentKey"> *@
+                            <select class="form-select mt-3" aria-label="Select a tournament" @bind="SelectedTournament">
+                                <option selected disabled>Select a tournament</option>
+                                @foreach (var tournament in listTournaments)
+                                {
+                                    <option value="@tournament.Key">@tournament.Name</option>
+                                }
+                            </select>
+                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TTournamentKey))"></CSLAMessages>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="dropdown-section">
+                            <h5>Select a Game Type: <span class="red-color">*</span></h5>
+                            <select class="form-select mt-3" aria-label="Select a game type" @bind="vm.Model.TGameTypeKey">
+                                <option selected disabled>Select a game type</option>
+                                @foreach (var gameType in listGameTypes)
+                                {
+                                    <option value="@gameType.Key">@gameType.Name</option>
+                                }
+                            </select>
+                            <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TGameTypeKey))"></CSLAMessages>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="group-name-short-name-field-input-label">
+                            <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                            <input @bind-value="vm.Model.MaxEntriesPerPlayer" 
+                                   @bind-value:event="oninput" 
+                                   disabled="@(!vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer).CanWrite)"
+                                   type="number" 
+                                   step="1"
+                                   label="Max Entries Per Player" />
+
+                        </div>
+                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></CSLAMessages>
+                    </div>
+                            
+                    @if (matchingGroup?.IsPublic != null && !matchingGroup.IsPublic.Value)
+                    {
+                        @if (vm.Model.IncludesPrizePool)
+                        {
+                            <div class="col-md-6 mb-4">
+                                <div class="group-name-short-name-field-input-label">
+                                    <label for="">Price per Entry<span class="red-color">*</span></label>
+                                    <input @bind-value="vm.Model.EntryPrice"
+                                           @bind-value:event="oninput"
+                                           disabled="@(!vm.GetPropertyInfo(() => vm.Model.EntryPrice).CanWrite)"
+                                           type="number"
+                                           step="0.01"
+                                           label="Entry Price"/>
+                                </div>
+                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.EntryPrice))"></CSLAMessages>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="group-name-short-name-field-input-label">
+                                    <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                    <input @bind-value="vm.Model.EntryPaymentMethod"
+                                           @bind-value:event="oninput"
+                                           disabled="@(!vm.GetPropertyInfo(() => vm.Model.EntryPaymentMethod).CanWrite)"
+                                           type="text"
+                                           label="Enter Your Payment Description"/>
+                                </div>
+                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.EntryPaymentMethod))"></CSLAMessages>
+                            </div>
+                        }
+
+                        <div class="col-md-12 mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" @bind="vm.Model.IncludesPrizePool" id="includesPrizePool">
+                                <label class="form-check-label" for="includesPrizePool">
+                                    Include Prize Pool Management?:
+                                </label>
+                            </div>
+                            <label>Note: Master of the Bracket will not collect any money for the private groups.
+                                Price Pool Management will help you manage entries for your tournament.
+                            </label>
+                        </div>
+                    }
+                    <ScoringTable SelectedBracketSize="_selectedBracketSize"></ScoringTable>
                     <div class="col-md-12">
-                        <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Join a Tournament for the @vm.Model.Name</h4>
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn" href="/customer/editgroup/@Key">Cancel</a>
+                            <button class="create-btn" @onclick="ClickJoin" disabled="@(!vm.Model.IsSavable)">Join</button>
                         </div>
                     </div>
                 </div>
             </div>
-                <div class="group-name-short-name-pricing-field-section">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-6 mb-4">
-                                <div class="tournament-names-section">
-                                    <h5>Select Tournament: <span class="red-color">*</span></h5>
-                                    <select class="form-select mt-3" aria-label="Select a tournament" @bind="vm.Model.TTournamentKey">
-                                        <option selected disabled>Select a tournament</option>
-                                        @foreach (var tournament in listTournaments)
-                                        {
-                                            <option value="@tournament.Key">@tournament.Name</option>
-                                        }
-                                    </select>
-                                    <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TTournamentKey))"></CSLAMessages>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6 mb-4">
-                                <div class="dropdown-section">
-                                    <h5>Select a Game Type: <span class="red-color">*</span></h5>
-                                    <select class="form-select mt-3" aria-label="Select a game type" @bind="vm.Model.TGameTypeKey">
-                                        <option selected disabled>Select a game type</option>
-                                        @foreach (var gameType in listGameTypes)
-                                        {
-                                            <option value="@gameType.Key">@gameType.Name</option>
-                                        }
-                                    </select>
-                                    <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TGameTypeKey))"></CSLAMessages>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-4">
-                                <div class="group-name-short-name-field-input-label">
-                                    <label for="">Max Entries per Player<span class="red-color">*</span></label>
-                                    <input @bind-value="vm.Model.MaxEntriesPerPlayer" 
-                                           @bind-value:event="oninput" 
-                                           disabled="@(!vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer).CanWrite)"
-                                           type="number" 
-                                           step="1"
-                                           label="Max Entries Per Player" />
-
-                                </div>
-                                <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></CSLAMessages>
-                            </div>
-                            
-                            @if (matchingGroup?.IsPublic != null && !matchingGroup.IsPublic.Value)
-                            {
-                                @if (vm.Model.IncludesPrizePool)
-                                {
-                                    <div class="col-md-6 mb-4">
-                                        <div class="group-name-short-name-field-input-label">
-                                            <label for="">Price per Entry<span class="red-color">*</span></label>
-                                            <input @bind-value="vm.Model.EntryPrice"
-                                                   @bind-value:event="oninput"
-                                                   disabled="@(!vm.GetPropertyInfo(() => vm.Model.EntryPrice).CanWrite)"
-                                                   type="number"
-                                                   step="0.01"
-                                                   label="Entry Price"/>
-                                        </div>
-                                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.EntryPrice))"></CSLAMessages>
-                                    </div>
-                                    <div class="col-md-6 mb-4">
-                                        <div class="group-name-short-name-field-input-label">
-                                            <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
-                                            <input @bind-value="vm.Model.EntryPaymentMethod"
-                                                   @bind-value:event="oninput"
-                                                   disabled="@(!vm.GetPropertyInfo(() => vm.Model.EntryPaymentMethod).CanWrite)"
-                                                   type="text"
-                                                   label="Enter Your Payment Description"/>
-                                        </div>
-                                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.EntryPaymentMethod))"></CSLAMessages>
-                                    </div>
-                                }
-
-                                <div class="col-md-12 mb-4">
-                                    <div class="form-check">
-                                        <input type="checkbox" class="form-check-input" @bind="vm.Model.IncludesPrizePool" id="includesPrizePool">
-                                        <label class="form-check-label" for="includesPrizePool">
-                                            Include Prize Pool Management?:
-                                        </label>
-                                    </div>
-                                    <label>Note: Master of the Bracket will not collect any money for the private groups.
-                                        Price Pool Management will help you manage entries for your tournament.
-                                    </label>
-                                </div>
-                            }
-                            <div class="col-md-6 mb-4">
-                                <div class="group-dashboard-home-table-title mb-3">
-                                    <h5>Scoring</h5>
-                                </div>
-                                <table class="table table-bordered bg-white individual-group-table individual-group-table-sm">
-                                    <thead>
-                                    <tr>
-                                        <th scope="col">Round</th>
-                                        <th scope="col">Points</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr style="vertical-align: middle;">
-                                        <td>Round 1</td>
-                                        <td>1</td>
-                                    </tr>
-                                    <tr style="vertical-align: middle;">
-                                        <td>Round 2</td>
-                                        <td>2</td>
-                                    </tr>
-                                    <tr style="vertical-align: middle;">
-                                        <td>Round 3</td>
-                                        <td>4</td>
-                                    </tr>
-                                    <tr style="vertical-align: middle;">
-                                        <td>Round 4</td>
-                                        <td>8</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="group-create-cancel-create-btn">
-                                    <a class="back-btn" href="/customer/editgroup/@Key">Cancel</a>
-                                    <button class="create-btn" @onclick="ClickJoin" disabled="@(!vm.Model.IsSavable)">Join</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        </section>
-    </MainContainer>
-
+        </div>
+    </section>
 }
 

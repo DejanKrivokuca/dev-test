@@ -1,0 +1,20 @@
+﻿<div class="col-md-5 col-lg-4 ps-md-4">
+    <h5 class="group-subtitle mb-3">Scoring</h5>
+    <table class="table-default table individual-group-table-sm">
+        <thead>
+            <tr>
+                <th><div class="col-title">Round</div></th>
+                <th><div class="col-title">Points</div></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var round in _scoringTable)
+            {
+                <tr>
+                    <td>@round.RoundName</td>
+                    <td>@round.Points</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

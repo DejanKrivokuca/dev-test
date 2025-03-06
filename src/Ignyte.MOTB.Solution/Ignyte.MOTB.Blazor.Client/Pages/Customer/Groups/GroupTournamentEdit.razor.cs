@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.Entries;
+﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
+using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Service;
@@ -61,6 +62,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public string? success { get; set; }
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
+
+        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
+        private BracketSize? _selectedBracketSize = null;
 
         /// <summary>
         /// 
@@ -147,6 +151,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     _isLeader = true;
                 }
+
+                _selectedBracketSize = (await bracketSizePortal.FetchAsync(CurrentTournament?.TBracketSizeKey));
 
                 DefineItemsProviderLambda();
 

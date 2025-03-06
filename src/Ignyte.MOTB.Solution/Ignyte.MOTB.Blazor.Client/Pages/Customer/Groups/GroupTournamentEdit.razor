@@ -8,6 +8,7 @@
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Users
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.FantasyEntries
 @using Ignyte.MOTB.BusinessLayer.GameTypes
@@ -19,6 +20,7 @@
 
 @inject IDataPortal<GroupToTournament> groupToTournamentEditPortal
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject IDataPortal<BracketSize> bracketSizePortal
 @inject IDataPortal<GameType> gameTypePortal
 @inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<GroupToTournament> groupToTournamentViewModel
@@ -323,58 +325,7 @@ else
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-6">
-                                    <div class="group-dashboard-home-desktop-table-total-section mt-4">
-                                        <div class="active-tournaments-table-section">
-                                            <div class="group-dashboard-home-table-title mb-3">
-                                                <h5>Scoring</h5>
-                                            </div>
-                                            <table class="table table-bordered bg-white individual-group-table individual-group-table-sm">
-                                                <thead>
-                                                    <tr>
-                                                        <th scope="col">Tournament</th>
-                                                        <th scope="col">Game Type</th>
-                                                        <th scope="col">Bracket Name</th>
-                                                        <th scope="col">Rank</th>
-                                                        <th scope="col">Points</th>
-                                                        <th scope="col">Possible Points</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr style="vertical-align: middle;">
-                                                        <td>2024 NCAA Men's Basketball</td>
-                                                        <td>Fantasy</td>
-                                                        <td>
-                                                            <div class="bracket-name">
-                                                                <h5>
-                                                                    Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                                </h5>
-                                                            </div>
-                                                        </td>
-                                                        <td>1st</td>
-                                                        <td>8</td>
-                                                        <td>162</td>
-                                                    </tr>
-                                                    <tr style="vertical-align: middle;">
-                                                        <td>2024 NCAA Men's Basketball</td>
-                                                        <td>Traditional</td>
-                                                        <td>
-                                                            <div class="bracket-name">
-                                                                <h5>
-                                                                    Bracket #1 &nbsp;<i class="fa-sharp fa-solid fa-star"></i>
-                                                                </h5>
-                                                            </div>
-                                                        </td>
-                                                        <td>3rd</td>
-                                                        <td>4</td>
-                                                        <td>154</td>
-                                                    </tr>
-
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
+                            <ScoringTable SelectedBracketSize="_selectedBracketSize"></ScoringTable>
                             </div>
                         </div>
                     </div>

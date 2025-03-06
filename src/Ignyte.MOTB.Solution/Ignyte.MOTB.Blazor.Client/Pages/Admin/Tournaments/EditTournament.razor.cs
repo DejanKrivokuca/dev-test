@@ -25,20 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 {
                     vm.Model.TBracketSizeKey = value;
                     // Update additional properties based on the new value
-                    var selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == value);
-                    if (selectedBracketSize != null)
-                    {
-                        // vm.Model.BracketSize = selectedBracketSize.Size;
-                        _selectedBracketSize = selectedBracketSize.Size;
-                        // Update other properties as needed
-
-                        _scoringTable = GetScoringTable();
-                        StateHasChanged();
-                    }
-                    else
-                    {
-                        _scoringTable = new List<ScoringRound>();
-                    }
+                    _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == value);
                 }
             }
         }
@@ -47,8 +34,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private List<Sport> _sportList = new List<Sport>();
         private List<BracketSize> _bracketSizeList = new List<BracketSize>();
-        IEnumerable<ScoringRound> _scoringTable = new List<ScoringRound>();
-        int _selectedBracketSize = 0;
+        private BracketSize? _selectedBracketSize = null;
+
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
@@ -120,17 +107,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 vm.Model.TSportKey = Guid.Empty;
                 vm.Model.TBracketSizeKey = Guid.Empty;
                 vm.Model.MaxEntriesPerPlayer = 1;
-                _selectedBracketSize = 0;
+                _selectedBracketSize = null;
                 _currentOperation = PageOperation.Add;
             }
             else
             {
                 await vm.RefreshAsync(() => tournamentPortal.FetchAsync(Key));
-                _selectedBracketSize = vm.Model.BracketSize;
+                _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == vm.Model.TBracketSizeKey);
                 _currentOperation = PageOperation.Edit;
             }
-
-            _scoringTable = GetScoringTable();
         }
 
         /// <summary>
@@ -280,34 +265,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 Logger.LogError(ex, "Team update failed.");
                 TNS.ShowError("Team update failed.");
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        IEnumerable<ScoringRound> GetScoringTable()
-        {
-            int totalRounds = (int)Math.Ceiling(Math.Log2(_selectedBracketSize));
-            int points = 1;
-            var rounds = new List<ScoringRound>();
-
-            for (int i = 1; i <= totalRounds; i++)
-            {
-                rounds.Add(new ScoringRound { RoundName = $"Round {i}", Points = points });
-                points *= 2; // Doubling points each round
-            }
-
-            return rounds;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public class ScoringRound
-        {
-            public string RoundName { get; set; } = "";
-            public int Points { get; set; }
         }
     }
 }

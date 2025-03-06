@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
+﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
+using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
@@ -11,7 +12,11 @@ using Telerik.Blazor;
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class JoinGroupToTournament : ComponentBase
-    {
+    {   
+        [Parameter]
+        public Guid? Key { get; set; }
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
         public List<Group> listGroups = new List<Group>();
         public Group? matchingGroup;
         public List<Tournament> listTournaments = new List<Tournament>();
@@ -22,15 +27,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private Guid? SelectedTournamentKey { get; set; }
         private Guid? SelectedGameTypeKey { get; set; }
         private Guid? GroupKey => vm.Model?.Key;
-
-        [Parameter]
-        public Guid? Key { get; set; }
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
+        
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
-        public TelerikNotification? NotificationReference { get; set; }
+        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
+        private BracketSize? _selectedBracketSize = null;
+        
+        public Guid SelectedTournament
+        {
+            get => vm.Model.TTournamentKey;
+            set
+            {
+                if (vm.Model.TTournamentKey != value)
+                {
+                    vm.Model.TTournamentKey = value;
+                    var selectedTournament = listTournaments.FirstOrDefault(tour => tour.Key == value);
+                    // Update additional properties based on the new value
+                    _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == selectedTournament?.TBracketSizeKey);
+                }
+            }
+        }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -75,6 +92,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
             groupToTournament = (await groupToTournamentListPortal.FetchAsync()).ToList();
             listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+            _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
             await vm.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
 
@@ -109,11 +127,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 )
             {
                 WarningMessage = $"The Tournament already exists.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                TNS.ShowError(WarningMessage);
+                Logger.LogError(WarningMessage);
                 return;
             }
 
@@ -130,11 +145,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                TNS.ShowError(WarningMessage);
             }
         }
     }
