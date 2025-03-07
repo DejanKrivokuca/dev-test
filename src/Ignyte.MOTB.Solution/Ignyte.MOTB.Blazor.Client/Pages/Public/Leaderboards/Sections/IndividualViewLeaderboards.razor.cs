@@ -26,7 +26,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Leaderboards.Leaderboard> _leaderboardListGrid = new();
         private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
         private List<GameType> _gameTypeList = new List<GameType>();
@@ -49,6 +48,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         {
 
         }
+
+        #region Filter methods
 
         /// <summary>
         /// 
@@ -166,6 +167,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
             await _leaderboardListGrid.RefreshDataAsync().ConfigureAwait(false);
         }
 
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -200,10 +203,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
             }
 
             return Task.CompletedTask;
@@ -231,57 +230,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                 _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
                 _sportList = (await sportListPortal.FetchAsync()).ToList();
                 _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
-
-                _leaderboardListProvider = async req =>
-                {
-                    try
-                    {
-                        var leaderboardListQueryPageObject = new LeaderboardListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            EntryNameSearchTerm = _entryNameDebounce.Filter.Trim(),
-                            TournamentNameSearchTerm = _tournamentNameDebounce.Filter.Trim(),
-                            UsernameSearchTerm = _usernameDebounce.Filter.Trim(),
-                            GameTypeSearchTerm = _gameTypeKey,
-                            SportSearchTerm = _sportKey,
-                            TournamentYearSearchTerm = _tournamentYear
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
-                        await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        areAllTournamentsSame =  vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Leaderboard>)[],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Leaderboard>(
-                            items: (List<Leaderboard>)[],
-                            totalItemCount: 0);
-                    }
-                };
+                
+                DefineItemsProviderLambda();
             }
             catch (Exception ex)
             {
@@ -289,6 +239,63 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                 _errorMessage = $"Initialization failed: {ex.Message}";
                 // Optionally log the error
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _leaderboardListProvider = async req =>
+            {
+                try
+                {
+                    var leaderboardListQueryPageObject = new LeaderboardListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        EntryNameSearchTerm = _entryNameDebounce.Filter.Trim(),
+                        TournamentNameSearchTerm = _tournamentNameDebounce.Filter.Trim(),
+                        UsernameSearchTerm = _usernameDebounce.Filter.Trim(),
+                        GameTypeSearchTerm = _gameTypeKey,
+                        SportSearchTerm = _sportKey,
+                        TournamentYearSearchTerm = _tournamentYear
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
+                    await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
+
+                    StateHasChanged();
+
+                    if (vm.Model != null)
+                    {
+
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Leaderboard>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Leaderboard>(
+                        items: (List<Leaderboard>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
     }
 }

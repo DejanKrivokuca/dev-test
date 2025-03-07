@@ -1,6 +1,6 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.GroupLeaderboards
 
-@attribute [StreamRendering]
+@* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
@@ -10,17 +10,13 @@
 @inject ILogger<GroupViewLeaderboards> Logger
 @inject IDataPortal<ReadOnlyGroupListLeaderboardTotalCount> readOnlyGroupListLeaderboardsTotalCountPortal
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <StaticText>
-    <div class="alert-info">@_renderMode</div>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
 </StaticText>
 
-@if (vm.Model == null || !IsInteractive)
+@if (vm.Model == null)
 {
     <StaticText>
         <p>Loading Group Leaderboard View...</p>
@@ -28,54 +24,56 @@
 }
 else
 {
-    <section class="individual-group-table-section group-create-section">
-        <div class="container">
-            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                <div class="col-md">
-                    <div class="form-select-compact my-3">
-                        <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                        <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
-                            <option>5</option>
-                            <option selected>10</option>
-                            <option>20</option>
-                            <option>50</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md">
-                    <div class=" my-3">
-                        <div class="input-group-prepend d-none">
-                            <span class="input-group-text" id="nameFilterInput">Name</span>
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                    <div class="col-md">
+                        <div class="form-select-compact my-3">
+                            <label for="selectPageSize" class="form-select-label">Items per page:</label>
+                            <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
+                                <option>5</option>
+                                <option selected>10</option>
+                                <option>20</option>
+                                <option>50</option>
+                            </select>
                         </div>
-                        <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
                     </div>
-                </div>
-                <div class="col-md">
-                    <div class="my-3">
-                        <div class="input-group-prepend d-none">
-                            <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
+                    <div class="col-md">
+                        <div class=" my-3">
+                            <div class="input-group-prepend d-none">
+                                <span class="input-group-text" id="nameFilterInput">Name</span>
+                            </div>
+                            <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
                         </div>
-                        <select @onchange="PublicFilterChanged" class="form-select">
-                            <option value="All">All</option>
-                            <option value="Private">Private</option>
-                            <option value="Public">Public</option>
-                        </select>
+                    </div>
+                    <div class="col-md">
+                        <div class="my-3">
+                            <div class="input-group-prepend d-none">
+                                <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
+                            </div>
+                            <select @onchange="PublicFilterChanged" class="form-select">
+                                <option value="All">All</option>
+                                <option value="Private">Private</option>
+                                <option value="Public">Public</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                <div class="individual-group-table-total-section">
-                    <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                        <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
-                        <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
-                        <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start" Sortable="true">
-                        </PropertyColumn>
-                    </QuickGrid>
-                    <Paginator State="@_pagination" />
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="individual-group-table-total-section">
+                        <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
+                            <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start" Sortable="true">
+                            </PropertyColumn>
+                        </QuickGrid>
+                        <Paginator State="@_pagination" />
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </TelerikRootComponent>
 }

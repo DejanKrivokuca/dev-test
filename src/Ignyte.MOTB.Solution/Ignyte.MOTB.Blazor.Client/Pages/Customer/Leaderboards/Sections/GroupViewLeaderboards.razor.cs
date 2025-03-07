@@ -12,9 +12,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
     public partial class GroupViewLeaderboards
         : ComponentBase
     {
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+        
         private const int TimerValue = 300;
         private Timer? _timerName;
         private int _totalCount;
+        
+        string onlyOngoing = "All";
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        QuickGrid<GroupLeaderboard> _groupListGrid = new();
+
+        private string _errorMessage = string.Empty;
+
+        string _nameFilter = string.Empty;
+        string _shortNameFilter = string.Empty;
+
+        private string _renderMode = "unknown";
+
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
+        private string Players => "Players";
+        private string AvgPoints => "Avg. Points";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
+
+        GridItemsProvider<GroupLeaderboard>? _groupListProvider;
+
         public GroupViewLeaderboards()
         {
         }
@@ -37,33 +64,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        string onlyOngoing = "All";
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<GroupLeaderboard> _groupListGrid = new();
-
-        private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
-
-        string _nameFilter = string.Empty;
-        string _shortNameFilter = string.Empty;
-
-        private string _renderMode = "unknown";
-
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Players => "Players";
-        private string AvgPoints => "Avg. Points";
-        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
-
-        GridItemsProvider<GroupLeaderboard>? _groupListProvider;
-
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
-
         private async Task DeleteGroup(Guid? key)
         {
             if (key == null) return;
@@ -84,19 +84,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _groupListGrid.RefreshDataAsync();
-                    }
-                }
             }
             return Task.CompletedTask;
         }
-
 
         protected override async Task OnInitializedAsync()
         {
@@ -106,18 +96,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new GroupListLeaderboardsQueryPageObjectCriteria(new GroupListLeaderboardQueryPageObject());
-            await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(mainCriteria));
+            var mainGroupListQueryPageObject = new GroupListLeaderboardQueryPageObject();
+            string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
+            await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(mainJsonData, ""));
+            
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+                TNS.ShowSuccess("Successfully saved group");
             }
 
-            GroupListProviderInit();
+            DefineItemsProviderLambda();
         }
 
-        private void GroupListProviderInit()
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
         {
             _groupListProvider = async req =>
             {
@@ -135,8 +130,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                 await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(jsonData, ""));
                 _totalCount = (await readOnlyGroupListLeaderboardsTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                //var criteria = new GroupListQueryPageObjectCriteria(groupListQueryPageObject);
-                //await vm.RefreshAsync(() => grouptListPortal.FetchAsync(criteria));
                 StateHasChanged();
                 if (vm.Model != null)
                 {

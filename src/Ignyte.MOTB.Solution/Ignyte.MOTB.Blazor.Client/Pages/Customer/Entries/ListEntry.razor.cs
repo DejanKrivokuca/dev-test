@@ -84,10 +84,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override Task OnAfterRenderAsync(bool firstRender)
         {
-            await base.OnAfterRenderAsync(firstRender);
-
             if (firstRender)
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
@@ -95,8 +93,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        _entryListGrid.RefreshDataAsync();
+                    }
                 }
             }
+            return base.OnAfterRenderAsync(firstRender);
         }
 
         /// <summary>

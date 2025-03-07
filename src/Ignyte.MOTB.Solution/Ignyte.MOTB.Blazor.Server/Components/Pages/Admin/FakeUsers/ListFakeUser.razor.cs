@@ -112,10 +112,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        _fakeUserListGrid.RefreshDataAsync();
+                    }
                 }
             }
 
-            return Task.CompletedTask;
+            return base.OnAfterRenderAsync(firstRender);
+
         }
 
         /// <summary>

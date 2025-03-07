@@ -3,7 +3,7 @@
 
 @using Ignyte.MOTB.BusinessLayer.Groups
 
-@attribute [StreamRendering]
+@* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
@@ -28,7 +28,7 @@
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <StaticText>
-    <div class="alert-info">@_renderMode</div>
+    <ReadEnvironment>@_renderMode</ReadEnvironment>
 </StaticText>
 
 @if (vm.Model == null || !IsInteractive)

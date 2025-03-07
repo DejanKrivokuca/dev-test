@@ -12,13 +12,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class ListGroup : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerShortName;
         private int _totalCount;
+        
+        string onlyOngoing = "All";
+        string onlyOfficial = "All";
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        QuickGrid<Group> _groupListGrid = new();
+
+        private string _errorMessage = string.Empty;
+        //public TelerikNotification? NotificationReference { get; set; }
+        public bool IsInteractive { get; set; }
+
+        string _nameFilter = string.Empty;
+        string _shortNameFilter = string.Empty;
+
+        private string _renderMode = "unknown";
+
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
+
+        GridItemsProvider<Group>? _groupListProvider;
+        
         public ListGroup()
         {
         }
+
+        #region Filter methods
+
         /// <summary>
         /// 
         /// </summary>
@@ -56,31 +86,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        string onlyOngoing = "All";
-        string onlyOfficial = "All";
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<Group> _groupListGrid = new();
-
-        private string _errorMessage = string.Empty;
-        //public TelerikNotification? NotificationReference { get; set; }
-        public bool IsInteractive { get; set; }
-
-        string _nameFilter = string.Empty;
-        string _shortNameFilter = string.Empty;
-
-        private string _renderMode = "unknown";
-
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
-
-        GridItemsProvider<Group>? _groupListProvider;
-
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
+        #endregion
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -102,9 +108,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
+                    if (localRenderMode is RenderModes.ServerInteractive)
+                    {
+                        _groupListGrid.RefreshDataAsync();
+                    }
                 }
 
                 if (successSave)
@@ -112,7 +123,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     TNS.ShowSuccess("Successfully saved group");
                 }
             }
-            return Task.CompletedTask;
+
+            return base.OnAfterRenderAsync(firstRender);
         }
 
 
@@ -125,13 +137,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             _renderMode = localRenderMode.ToString();
 
             var mainGroupListQueryPageObject = new GroupListQueryPageObject();
-
             string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
             await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainJsonData, ""));
 
             DefineItemsProviderLambda();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         private void DefineItemsProviderLambda()
         {
             _groupListProvider = async req =>

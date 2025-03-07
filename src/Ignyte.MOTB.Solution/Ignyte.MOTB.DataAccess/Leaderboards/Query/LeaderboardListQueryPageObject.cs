@@ -5,8 +5,8 @@ namespace Ignyte.MOTB.DataAccess.Leaderboards.Query
     [Serializable]
     public class LeaderboardListQueryPageObject
     {
-        public int? Take { get; set; } = 1;
-        public int Skip { get; set; } = 10;
+        public int? Take { get; set; } = 10;
+        public int Skip { get; set; } = 0;
         public string SortBy { get; set; } = "Points";
         public SortDirection SortDirection { get; set; } = SortDirection.Descending;
 
