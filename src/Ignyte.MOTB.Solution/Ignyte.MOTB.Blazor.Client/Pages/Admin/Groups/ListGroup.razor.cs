@@ -114,6 +114,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     IsInteractive = true;
                     if (localRenderMode is RenderModes.ServerInteractive)
                     {
+                        StateHasChanged();
                         _groupListGrid.RefreshDataAsync();
                     }
                 }
