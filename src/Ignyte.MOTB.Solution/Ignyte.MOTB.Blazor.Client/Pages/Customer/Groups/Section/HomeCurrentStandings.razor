@@ -35,7 +35,7 @@
     <ReadEnvironment>@_renderMode</ReadEnvironment>
 </StaticText>
 
-@if (!IsInteractive || vm.Model == null)
+@if (vm.Model == null)
 {
     <StaticText>
         <h4>
@@ -45,7 +45,7 @@
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
 
         <div class="container-fluid mt-4 px-0">
 
@@ -80,7 +80,7 @@ else
                 <Paginator State="@_pagination" />
             </div>
         </div>
-    </MainContainer>
+    </TelerikRootComponent>
 
 @*     <hr />
     <div class="for-mobile">

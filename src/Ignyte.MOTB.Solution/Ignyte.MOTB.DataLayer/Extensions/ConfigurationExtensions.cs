@@ -28,6 +28,7 @@ using Ignyte.MOTB.DataAccess.GroupLeaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
 using Ignyte.MOTB.DataAccess.TournamentGameScores;
 using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
+using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -71,6 +72,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<ITournamentGameScoreDal, TournamentGameScoreDLGDal>();
             services.AddTransient<ITournamentLeaderboardUserDal, TournamentLeaderboardUserDLGDal>();
             services.AddTransient<IFakeUserDal, FakeUserDLGDal>();
+            services.AddTransient<ILeaderboardRecordPerRoundDal, LeaderboardRecordPerRoundDLGDal>();
         }
     }
 }

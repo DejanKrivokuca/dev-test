@@ -1,5 +1,7 @@
 ﻿
 
+
+
 /*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : usp_TBracket_PointsCaluculationByPrimaryKey
@@ -27,6 +29,10 @@ BEGIN
 	declare @dlgErrorCodeCreateMissingEntries int
 	exec usp_TBracket_LeaderboardCalculateAndCreateMissingEntriesByMasterBracketKey @masterBracketKey, @dlgErrorCodeCreateMissingEntries
 
+	-- Create missing Leaderboard per round rows
+	declare @dlgErrorCodeCreateMissingPerRoundEntries int
+	exec usp_TBracket_LeaderboardPerRoundCalculateAndCreateMissingEntriesByMasterBracketKey @masterBracketKey, @dlgErrorCodeCreateMissingPerRoundEntries 
+
 	-- Calculate points
 	declare @dlgErrorCodeCalculatePoints int
 	exec usp_TBracket_LeaderboardCalculatePointsByMasterBracketKey @masterBracketKey, @dlgErrorCodeCalculatePoints
@@ -40,5 +46,5 @@ BEGIN
 	exec usp_TBracket_LeaderboardCalculatePossiblePointsByMasterBracketKey @masterBracketKey, @dlgErrorCodeCalculatePossiblePoints
 
 	-- Get the Error Code for the statment just executed
-	SET @dlgErrorCode = @dlgErrorCodeCreateMissingEntries + @dlgErrorCodeCalculatePoints + @dlgErrorCodeCalculatePosition + @dlgErrorCodeCalculatePossiblePoints
+	SET @dlgErrorCode = @dlgErrorCodeCreateMissingEntries + @dlgErrorCodeCreateMissingPerRoundEntries + @dlgErrorCodeCalculatePoints + @dlgErrorCodeCalculatePosition + @dlgErrorCodeCalculatePossiblePoints
 END

@@ -1,4 +1,7 @@
 ﻿
+
+
+
 /*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : usp_TBracket_PointsCaluculationByPrimaryKey
@@ -43,6 +46,8 @@ declare @TraditionalGameWinnerKey uniqueidentifier
 declare @TraditionalEntryPoints integer
 
 declare @gameKey uniqueidentifier
+declare @leaderboardKey uniqueidentifier
+declare @gamePoints integer
 
 ----- **********  Traditional entry points
 	DECLARE TraditionalEntry_Cursor CURSOR
@@ -61,6 +66,11 @@ declare @gameKey uniqueidentifier
 	WHILE @Outer_loop = 0
 	BEGIN
 		set @TraditionalEntryPoints = 0
+		-- Set traditional entry points per round to 0, for all rounds
+		set @leaderboardKey = (select top 1 [Key] from [TLeaderboardRecord] where [TTraditionalEntryKey] = @TraditionalEntryKey)
+		update [TLeaderboardRecordPerRound]
+		set [Points] = 0
+		where [TLeaderboardRecordKey] = @leaderboardKey 
 
 		----- ********** Master bracket games cursor
 				DECLARE MasterBracketGames_Cursor CURSOR
@@ -93,7 +103,13 @@ declare @gameKey uniqueidentifier
 					if( @MasterGameWinnerKey = @TraditionalGameWinnerKey )
 					begin
 						-- select 'Winner!', @TraditionalBracketKey, @TraditionalEntryName, @MasterGameRoundNumber, @MasterGameGameNumber,@MasterGameWinnerKey
-						set @TraditionalEntryPoints = @TraditionalEntryPoints + POWER(2,@MasterGameRoundNumber-1) 
+						set @gamePoints = POWER(2,@MasterGameRoundNumber-1)
+						set @TraditionalEntryPoints = @TraditionalEntryPoints + @gamePoints
+
+						-- Add points to this round record, LeaderboardId and round number
+						update [TLeaderboardRecordPerRound]
+						set [Points] = [Points] + @gamePoints
+						where [TLeaderboardRecordKey] = @leaderboardKey and [Round] = @MasterGameRoundNumber
 					end
 
 					FETCH NEXT
@@ -155,6 +171,11 @@ declare @FantasyTeam_loop  integer
 	WHILE @Outer_loop = 0
 	BEGIN
 		set @FantasyEntryPoints = 0
+		-- Set fantasy entry points per round to 0, for all rounds
+		set @leaderboardKey = (select top 1 [Key] from [TLeaderboardRecord] where [TFantasyEntryKey] = @FantasyEntryKey)
+		update [TLeaderboardRecordPerRound]
+		set [Points] = 0
+		where [TLeaderboardRecordKey] = @leaderboardKey 
 
 		----- ********** Master bracket games cursor
 				DECLARE MasterBracketGames_Cursor CURSOR
@@ -196,7 +217,13 @@ declare @FantasyTeam_loop  integer
 							if( @MasterGameWinnerKey = @FantasyTeamKey )
 							begin
 								-- select 'Winner!', @FantasyEntryKey, @FantasyEntryName, @MasterGameRoundNumber, @MasterGameGameNumber,@MasterGameWinnerKey
-								set @FantasyEntryPoints = @FantasyEntryPoints + POWER(2,@MasterGameRoundNumber-1) 
+								set @gamePoints = POWER(2,@MasterGameRoundNumber-1)
+								set @FantasyEntryPoints = @FantasyEntryPoints + @gamePoints
+
+								-- Add points to this round record, LeaderboardId and round number
+								update [TLeaderboardRecordPerRound]
+								set [Points] = [Points] + @gamePoints
+								where [TLeaderboardRecordKey] = @leaderboardKey and [Round] = @MasterGameRoundNumber
 							end
 
 							FETCH NEXT

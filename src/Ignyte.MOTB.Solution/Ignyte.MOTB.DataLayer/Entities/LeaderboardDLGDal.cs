@@ -734,9 +734,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbWhere =
                     $"({TLeaderboardRecordFields.TTraditionalEntryKey} IN (" +
-                    $"select [{TTraditionalEntryFields.Key}] from [{TTraditionalEntry.TableName}] where {TTraditionalEntryFields.TGroupToTournamentKey} = '{leaderboardListQueryPageObject.GroupToTournamentKey}') " +
+                    $"select [{TTraditionalEntryFields.Key}] from [{TTraditionalEntry.TableName}] where {TTraditionalEntryFields.TGroupToTournamentKey} = '{leaderboardListQueryPageObject.GroupToTournamentKey}')) " +
                     $"OR " +
-                    $"{TLeaderboardRecordFields.TFantasyEntryKey} IN (" +
+                    $"({TLeaderboardRecordFields.TFantasyEntryKey} IN (" +
                     $"select [{TFantasyEntryFields.Key}] from [{TFantasyEntry.TableName}] where {TFantasyEntryFields.TGroupToTournamentKey} = '{leaderboardListQueryPageObject.GroupToTournamentKey}'))";
                 predict = AppendCondition(predict, dbWhere);
             }

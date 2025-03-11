@@ -91,10 +91,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
             }
 
             return Task.CompletedTask;
@@ -115,7 +111,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainPageObject = new LeaderboardListQueryPageObject();
+                var mainPageObject = new LeaderboardListQueryPageObject()
+                {
+                    GroupToTournamentKey = GroupToTournamentKey
+                };
                 string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
                 await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
 

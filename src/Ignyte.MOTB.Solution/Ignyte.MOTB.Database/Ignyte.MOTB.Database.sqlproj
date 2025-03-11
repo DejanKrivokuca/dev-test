@@ -1004,6 +1004,29 @@
     <Build Include="dbo\Stored Procedures\usp_TFakeUser_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TFakeUser_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TIdentityUser_SelectOneWithTGroupUserInvitesUsingTIdentityUserId.sql" />
+    <Build Include="dbo\Tables\TLeaderboardRecordPerRound.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TBracket_LeaderboardPerRoundCalculateAndCreateMissingEntriesByMasterBracketKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecordPerRound_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecordPerRound_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecordPerRound_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TLeaderboardRecordPerRound_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Upsert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Update.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectByFieldPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAllPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAllCountByForeignKeyTLeaderboardRecordKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAllCount.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAllByForeignKeyTLeaderboardRecordKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAllByForeignKeyTLeaderboardRecordKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_SelectAll.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Insert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_ExistsByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_ExistsByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_DeleteByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_DeleteAllByForeignKeyTLeaderboardRecordKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Delete.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

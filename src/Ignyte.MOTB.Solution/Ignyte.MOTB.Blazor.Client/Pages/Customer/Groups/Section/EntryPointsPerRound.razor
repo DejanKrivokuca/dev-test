@@ -1,0 +1,45 @@
+﻿@using Ignyte.MOTB.BusinessLayer.LeaderboardRecordPerRounds
+@using Ignyte.MOTB.BusinessLayer.Leaderboards
+
+@inject IDataPortal<LeaderboardList> leaderboardListPortal
+@inject ViewModel<LeaderboardList> vm
+
+@inject IDataPortal<LeaderboardRecordPerRoundList> leaderboardRecordPerRoundListPortal
+@inject ViewModel<LeaderboardRecordPerRoundList> vmLeaderboardRecordPerRoundList
+
+
+@inject ILogger<EntryPointsPerRound> Logger
+
+
+<div class="group-dashboard-home-table-title mb-3">
+    <h5>Points Per Round</h5>
+</div>
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Leaderboards...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikChart>
+        <ChartSeriesItems>
+            @foreach(var item in SeriesList)
+            {
+                <ChartSeries Type="ChartSeriesType.Line" Name="@item.Name" Data="@item.Data">
+                </ChartSeries>
+            }
+        </ChartSeriesItems>
+
+        <ChartCategoryAxes>
+            <ChartCategoryAxis Categories="@_xAxisItems"></ChartCategoryAxis>
+        </ChartCategoryAxes>
+
+        <ChartTitle Text="Points per round"></ChartTitle>
+        <ChartLegend Position="ChartLegendPosition.Right">
+        </ChartLegend>
+    </TelerikChart>
+}
