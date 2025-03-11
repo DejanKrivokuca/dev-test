@@ -11,6 +11,35 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets.Bracket
 
+<TelerikRootComponent>
+<TelerikTooltip TargetSelector=".tooltip-target">
+    <Template>
+        @{
+            var dataAttributes = context.DataAttributes;
+            <div class="bracket-tooltip">
+
+                <h5>@dataAttributes["nameone"]</h5>
+                <ul>
+                        <li>Seed: <span class="value">@dataAttributes["seedone"]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes["conferencerecordone"]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes["overallrecordone"]</span></li>
+                </ul>
+
+                <p class="separator"><span>vs</span></p>
+
+                    <h5>@dataAttributes["nametwo"]</h5>
+                <ul>
+                        <li>Seed: <span class="value">@dataAttributes["seedtwo"]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes["conferencerecordtwo"]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes["overallrecordtwo"]</span></li>
+                </ul>
+
+            </div>
+        }
+    </Template>
+
+</TelerikTooltip>
+
 <section class="individual-group-table-section individual-bracket-section">
 
     @if (vm.Model != null)
@@ -56,3 +85,4 @@
     }
  
 </section>
+</TelerikRootComponent>

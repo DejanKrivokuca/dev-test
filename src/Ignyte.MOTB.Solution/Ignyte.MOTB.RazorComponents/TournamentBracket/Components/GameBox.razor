@@ -5,7 +5,17 @@
 
 @if (typeof(GameCell).IsAssignableFrom(GameCell.GetType()))
 {
-    <div class="game-box" title=@GetTooltipText()>
+
+    <div class="game-box tooltip-target" 
+         data-timestamp="@FillTeamData()"
+         data-nameone="@TeamOneData.TeamFullName"
+         data-seedone="@TeamOneData.Seed"
+         data-conferencerecordone="@TeamOneData.ConferenceRecord"
+         data-overallrecordone="@TeamOneData.OverallRecord"
+         data-nametwo="@TeamTwoData.TeamFullName"
+         data-seedtwo="@TeamTwoData.Seed"
+         data-conferencerecordtwo="@TeamTwoData.ConferenceRecord"
+         data-overallrecordtwo="@TeamTwoData.OverallRecord">
         @for (int i = 0; i < GameCell.ChildCells.Count; i++)
         {
             <TeamBox 
