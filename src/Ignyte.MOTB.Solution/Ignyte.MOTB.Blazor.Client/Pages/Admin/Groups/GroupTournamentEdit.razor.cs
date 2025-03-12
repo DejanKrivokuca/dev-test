@@ -106,6 +106,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         {
             try
             {
+                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 

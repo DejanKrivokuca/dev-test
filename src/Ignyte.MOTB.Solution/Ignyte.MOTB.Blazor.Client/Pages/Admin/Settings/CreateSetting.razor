@@ -17,9 +17,7 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)
 {

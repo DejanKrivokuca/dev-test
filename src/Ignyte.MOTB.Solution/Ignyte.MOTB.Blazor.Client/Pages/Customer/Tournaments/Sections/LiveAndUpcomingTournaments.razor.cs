@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using System.ComponentModel.DataAnnotations;
 using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 {
@@ -110,6 +111,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
         {
             try
             {
+                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
                 _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();

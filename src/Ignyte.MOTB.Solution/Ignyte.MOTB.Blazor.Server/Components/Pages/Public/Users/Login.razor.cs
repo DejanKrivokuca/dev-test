@@ -2,10 +2,12 @@
 using System.Security.Claims;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Identity.Client;
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
@@ -19,11 +21,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         private bool isPasswordVisible = false;
 
         [SupplyParameterFromForm]
-        private LoginModel loginModel { get; set; } = new();        
+        private LoginModel loginModel { get; set; } = new();
 
         [Parameter]
         [SupplyParameterFromQuery]
-        public string? success{ get; set; }
+        public string? success { get; set; }
 
         public StatusMessage.MessageObject MessageData { get; set; } = new StatusMessage.MessageObject();
 
@@ -74,7 +76,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                     else
                     {
                         // Otherwise, redirect to the home page or another default page
-                        if (NavigationManagerInstance.ToBaseRelativePath(NavigationManagerInstance.Uri).Equals("login")) {
+                        if (NavigationManagerInstance.ToBaseRelativePath(NavigationManagerInstance.Uri).Equals("login"))
+                        {
                             if (principal.IsInRole("Customer"))
                             {
                                 NavigationManagerInstance.NavigateTo("/customer/dashboard");

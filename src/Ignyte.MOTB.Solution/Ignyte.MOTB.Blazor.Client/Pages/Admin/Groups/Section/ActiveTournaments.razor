@@ -9,9 +9,7 @@
 
 @inherits CustomComponentBase
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vmTournamentListForGroup.Model == null)
 {

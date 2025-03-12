@@ -8,9 +8,7 @@
 
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null)
 {

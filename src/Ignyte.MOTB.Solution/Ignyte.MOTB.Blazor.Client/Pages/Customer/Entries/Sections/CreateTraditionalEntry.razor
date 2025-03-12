@@ -1,6 +1,7 @@
 ﻿@page "/customer/traditionalEntry/{Key:guid}"
 @page "/customer/traditionalEntry"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
@@ -25,11 +26,8 @@
 @inject IDataPortal<EntryAction> entryActionPortal
 @inject ViewModel<TraditionalEntry> traditionalEntryViewModel
 @inject ILogger<TraditionalEntry> Logger
-@inherits CustomComponentBase
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || traditionalEntryViewModel.Model == null || CurrentTournament == null || isCreateActionAllowed == null)
 {

@@ -4,6 +4,7 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
@@ -82,6 +83,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 

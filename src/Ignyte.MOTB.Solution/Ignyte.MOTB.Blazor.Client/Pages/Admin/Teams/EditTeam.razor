@@ -12,6 +12,7 @@
 @if (AsComponent)
 {
     <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+    <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 else
 {
@@ -37,9 +38,7 @@ else
         <p class="alert-danger">@_errorMessage</p>
     }
 
-    <StaticText>
-        <ReadEnvironment>@_renderMode</ReadEnvironment>
-    </StaticText>
+    <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 
 

@@ -7,6 +7,7 @@ using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.AddressDataTree;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -15,7 +16,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 {
-    public abstract class TournamentBracketPageBase : CustomComponentBase
+    public abstract class TournamentBracketPageBase : ComponentBase
     {
         [Inject]
         protected Csla.Blazor.ViewModel<Tournament> tournamentVM { get; set; } = default!;
@@ -71,6 +72,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
+
             // Every page _must_ initialize the state manager
             await StateManager.InitializeAsync();
 

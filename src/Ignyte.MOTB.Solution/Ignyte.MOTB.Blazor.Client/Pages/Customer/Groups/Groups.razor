@@ -1,12 +1,12 @@
 ﻿@page "/customer/groups"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase;
 
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
 
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @* @rendermode InteractiveAuto *@
@@ -24,6 +24,10 @@
 
 <PageTitle>Group list</PageTitle>
 
+<p class="alert-danger">@vm.ViewModelErrorText</p>
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
@@ -37,12 +41,6 @@
         </div>
     </div>
 </div>
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
 
 @if (vm.Model == null || !IsInteractive)
 {

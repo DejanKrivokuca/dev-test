@@ -17,9 +17,7 @@
 
 <PageTitle>Tournaments</PageTitle>
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)
 {

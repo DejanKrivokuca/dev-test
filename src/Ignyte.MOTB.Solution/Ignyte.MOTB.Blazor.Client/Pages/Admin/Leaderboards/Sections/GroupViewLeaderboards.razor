@@ -10,12 +10,8 @@
 @inject ILogger<GroupViewLeaderboards> Logger
 @inject IDataPortal<ReadOnlyGroupListLeaderboardTotalCount> readOnlyGroupListLeaderboardsTotalCountPortal
 
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 <p class="alert-danger">@vm.ViewModelErrorText</p>
-
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
 
 @if (vm.Model == null)
 {

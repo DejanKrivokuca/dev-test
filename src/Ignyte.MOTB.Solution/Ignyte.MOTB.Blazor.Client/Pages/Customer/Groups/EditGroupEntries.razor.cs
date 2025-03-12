@@ -1,12 +1,8 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Query;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.Extensions.Logging;
-
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
@@ -66,6 +62,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             try
             {
+                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 

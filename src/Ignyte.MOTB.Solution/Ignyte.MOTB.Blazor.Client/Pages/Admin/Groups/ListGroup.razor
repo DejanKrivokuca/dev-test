@@ -14,6 +14,7 @@
 @inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
 <PageTitle>Group list</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <div class="container">
     <div class="row mt-4">
@@ -26,10 +27,6 @@
 </div>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
-
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
 
 @if (vm.Model == null || !IsInteractive)
 {

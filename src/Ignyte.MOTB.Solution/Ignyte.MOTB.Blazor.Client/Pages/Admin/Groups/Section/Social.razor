@@ -14,9 +14,7 @@
 @inject ILoggerFactory Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (messageListViewModel.Model == null || messageViewModel.Model == null || vmGroup.Model == null)
 

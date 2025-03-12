@@ -21,15 +21,10 @@
 @inject ViewModel<Group> vmGroup
 @inject ILogger<CreateGroup> Logger
 
-@inherits CustomComponentBase
-
 <p style="background-color:red;color:white">@vmGroup.ViewModelErrorText</p>
 <p style="background-color:red;color:white">@vmGroupToTournament.ViewModelErrorText</p>
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vmGroup.Model == null || vmGroupToTournament.Model == null || !IsInteractive)
 {

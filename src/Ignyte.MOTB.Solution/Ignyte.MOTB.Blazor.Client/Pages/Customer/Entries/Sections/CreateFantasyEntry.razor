@@ -1,6 +1,7 @@
 ﻿@page "/customer/fantasyEntry/{Key:guid}"
 @page "/customer/fantasyEntry"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
@@ -25,12 +26,9 @@
 @inject IDataPortal<EntryAction> entryActionPortal
 @inject ViewModel<FantasyEntry> vm
 @inject ILogger<FantasyEntry> Logger
-@inherits CustomComponentBase
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
 
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null)
 {

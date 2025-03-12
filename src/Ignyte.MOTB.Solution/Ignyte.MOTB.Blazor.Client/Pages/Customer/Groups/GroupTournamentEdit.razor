@@ -1,7 +1,7 @@
 ﻿@page "/customer/grouptournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
+@inherits CustomComponentBase;
 
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
@@ -35,9 +35,7 @@
 
 @inject ILogger<GroupTournamentEdit> Logger
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || !IsInteractive)
 {
@@ -237,7 +235,7 @@ else
         </section>
     </TabStripTab>
 
-    <TabStripTab Title="Stats" Class="">
+    <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
         <div>
             <StatsForGroupToTournament></StatsForGroupToTournament>
         </div>

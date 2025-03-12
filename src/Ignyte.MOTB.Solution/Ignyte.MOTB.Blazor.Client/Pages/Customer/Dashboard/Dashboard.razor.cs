@@ -81,6 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
             authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();

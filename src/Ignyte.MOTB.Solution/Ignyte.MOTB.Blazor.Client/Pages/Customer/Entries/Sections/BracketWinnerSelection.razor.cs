@@ -11,6 +11,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
     public partial class BracketWinnerSelection : BracketWinnerPageWithDropdownListBase
     {
+
+        private string _renderMode = "unknown";
+
         TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
         {
             IsScoreChangeble = false,

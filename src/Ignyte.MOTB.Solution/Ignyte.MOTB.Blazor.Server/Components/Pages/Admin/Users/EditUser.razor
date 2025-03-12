@@ -8,6 +8,8 @@
 @inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 
 <PageTitle>Edit user</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
@@ -17,10 +19,6 @@
 {
     <p class="alert-danger">@vm.Exception.ToString()</p>
 }
-
-<StaticText UseMainWrapper="false">
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
 
 @if (!IsInteractive || vm.Model == null)
 {

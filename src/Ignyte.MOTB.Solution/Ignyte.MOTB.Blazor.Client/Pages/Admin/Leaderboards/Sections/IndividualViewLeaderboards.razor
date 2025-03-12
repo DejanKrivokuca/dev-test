@@ -19,6 +19,7 @@
 
 
 @* <PageTitle>Leaderboards</PageTitle> *@
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 @if (vm.Exception is not null)
@@ -31,9 +32,7 @@
     <p class="alert-danger">@_errorMessage</p>
 }
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+
 
 @if (vm.Model == null)
 {

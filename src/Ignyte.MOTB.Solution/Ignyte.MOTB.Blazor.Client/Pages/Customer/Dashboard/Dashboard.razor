@@ -1,11 +1,13 @@
 ﻿@page "/customer/dashboard"
 @attribute [Authorize(Roles = "Customer")]
 
+
+@inherits CustomComponentBase;
+
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
 @using System.Security.Claims
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -23,12 +25,9 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null || !IsInteractive)
 {
@@ -50,8 +49,6 @@ else
                 <div class="col-md-7">
                     <div class="individual-group-section-title">
                         <h4>Dashboard</h4>
-                        <font color="red" size="3">(UserID: @GetClaim(ClaimTypes.NameIdentifier))</font>
-                        <font color="red" size="3">(User roles: @("{" + string.Join(", ", GetRoles().Select(r => $"\"{r}\"")) + "}"))</font>
                     </div>
                 </div>
                 <div class="col-md-5">

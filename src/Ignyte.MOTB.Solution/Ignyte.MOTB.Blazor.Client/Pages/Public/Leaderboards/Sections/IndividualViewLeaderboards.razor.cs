@@ -230,7 +230,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                 _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
                 _sportList = (await sportListPortal.FetchAsync()).ToList();
                 _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
-                
+
                 DefineItemsProviderLambda();
             }
             catch (Exception ex)

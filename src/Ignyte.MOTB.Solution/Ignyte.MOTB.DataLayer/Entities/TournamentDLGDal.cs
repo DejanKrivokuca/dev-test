@@ -446,7 +446,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbTournamentToTeams = TTournamentToTeam.SelectByField("TTournamentKey", tournament.Key);
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", tournament.Key);
 
-            var retVal =  new TournamentDTO()
+            var retVal = new TournamentDTO()
             {
                 Key = tournament.Key,
                 Name = tournament.Name,
@@ -471,8 +471,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     FantasySalaryCup = a.FantasySalaryCup
                 }).ToList()
             };
-
-            Console.WriteLine(JsonConvert.SerializeObject(retVal));
 
             return retVal;
         }
@@ -568,7 +566,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             var dbActiveTournamentsWhere = String.Empty;
-            if(tournamentListQueryPageObject.IsActive != null)
+            if (tournamentListQueryPageObject.IsActive != null)
             {
                 var sqlDatePattern = "yyyy-MM-dd HH:mm:ss.fff";
                 dbActiveTournamentsWhere = $" AND {TTournamentFields.DateTimeStart} < '{DateTime.Now.ToString(sqlDatePattern)}' AND  ({TTournamentFields.DateTimeEnd} > '{DateTime.Now.ToString(sqlDatePattern)}' OR  {TTournamentFields.DateTimeEnd} IS NULL)";

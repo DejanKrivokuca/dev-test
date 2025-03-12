@@ -1,6 +1,7 @@
 ﻿
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
@@ -34,7 +35,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 await vm.SaveAsync();
                 NavigationManagerInstance.NavigateTo($"/login?success=true");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, ex.Message));
                 StateHasChanged();

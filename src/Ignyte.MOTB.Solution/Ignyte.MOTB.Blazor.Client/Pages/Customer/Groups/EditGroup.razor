@@ -1,13 +1,10 @@
 ﻿@page "/customer/editgroup/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
-@using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
-@using Ignyte.MOTB.BusinessLayer.Entries
-@using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -20,13 +17,9 @@
 
 @inject ILogger<EditGroup> Logger
 
-@inherits CustomComponentBase
-
 <PageTitle>Edit group</PageTitle>
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null || !IsInteractive)
 {
@@ -124,7 +117,7 @@ else
          </div>
         </TabStripTab>
 
-    <TabStripTab Title="Stats" Class="">
+    <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
         <StatsForGroup></StatsForGroup>
     </TabStripTab>
 

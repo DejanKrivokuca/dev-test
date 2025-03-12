@@ -2,10 +2,11 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using System.Net;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class GroupLeaderboard
+    public partial class GroupLeaderboard : CustomComponentBase
     {
         [Parameter] public Guid? GroupKey { get; set; }
         public List<GroupLeaderboardUser> listGroupLeadeboardUser = new List<GroupLeaderboardUser>();
@@ -19,6 +20,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
             try
             {
+                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 

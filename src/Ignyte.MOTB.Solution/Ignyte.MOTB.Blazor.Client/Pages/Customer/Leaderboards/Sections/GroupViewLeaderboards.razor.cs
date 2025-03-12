@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.GroupLeaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboards.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
@@ -90,6 +91,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 

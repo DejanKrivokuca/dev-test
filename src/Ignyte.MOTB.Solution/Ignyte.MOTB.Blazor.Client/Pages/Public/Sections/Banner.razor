@@ -1,14 +1,9 @@
 ﻿@inject IJSRuntime JSRuntime
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<div><h1>OVO JE BANNER 001</h1></div>
 <section class="main-banner-slider-section">
-    <div><h1>OVO JE BANNER 002</h1></div>
     <div class="owl-carousel home-banner-slider owl-theme" id="@carouselName">
-        <div><h1>OVO JE BANNER 003</h1></div>
         @foreach (var banner in _banners)
         {
             <div class="item">

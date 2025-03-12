@@ -1,4 +1,5 @@
 ﻿@* <h3>EditGroupPrivate</h3> *@
+@inherits CustomComponentBase
 @using Ignyte.MOTB.BusinessLayer.Groups
 @inject ViewModel<Group> vmGroup
 @inject ViewModel<GroupPrivate> vmGroupPrivate
@@ -6,7 +7,7 @@
 @inject IDataPortal<Group> groupEditPortal
 @inject IDataPortal<GroupPrivate> groupPrivateEditPortal
 
-@inherits CustomComponentBase
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>

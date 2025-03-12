@@ -1,8 +1,6 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Sports
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
-@using Ignyte.MOTB.DataAccess.Tournaments.Query
-@using Newtonsoft.Json
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
@@ -29,9 +27,7 @@
     <p class="alert-danger">@_errorMessage</p>
 }
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)
 {

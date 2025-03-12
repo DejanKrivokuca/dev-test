@@ -6,10 +6,7 @@
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject ViewModel<EntryList> vmEntryList
 
-
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vmEntryList.Model == null)
 {

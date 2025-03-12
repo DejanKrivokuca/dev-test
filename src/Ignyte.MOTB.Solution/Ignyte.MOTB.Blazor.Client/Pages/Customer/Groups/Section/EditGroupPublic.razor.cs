@@ -4,6 +4,8 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.TournamentBracket.Blazor;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
@@ -20,6 +22,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
+        private string _renderMode = "unknown";
+
         private async Task DeleteGroup(Guid? key)
         {
             if (key == null) return;
@@ -27,8 +31,28 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await vmGroupToTournament.SaveAsync();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="firstRender"></param>
+        /// <returns></returns>
+        protected override Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+            }
+
+            return Task.CompletedTask;
+        }
+
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
+
             vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             listTournaments = (await tournamentListPortal.FetchAsync()).ToList();

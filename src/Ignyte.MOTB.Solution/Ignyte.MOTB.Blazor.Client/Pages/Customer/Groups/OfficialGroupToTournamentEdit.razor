@@ -1,7 +1,7 @@
 ﻿@page "/customer/officialtournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
+@inherits CustomComponentBase;
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 @using Ignyte.MOTB.BusinessLayer.Entries
@@ -35,9 +35,7 @@
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
 </div>
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (groupToTournamentViewModel.Model == null || !IsInteractive)
 {

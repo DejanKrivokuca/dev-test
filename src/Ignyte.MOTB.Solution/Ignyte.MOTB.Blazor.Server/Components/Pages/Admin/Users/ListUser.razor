@@ -17,6 +17,7 @@
 @inject ViewModel<UserRole> userRoleVm
 
 <PageTitle>Users</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <div class="custom-notification-parent">
     <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
@@ -32,10 +33,6 @@
 {
     <p class="alert-danger">@_errorMessage</p>
 }
-
-<StaticText UseMainWrapper="false">
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
 
 @if (!IsInteractive || userListVm.Model == null)
 {

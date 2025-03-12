@@ -7,9 +7,6 @@ using Ignyte.TournamentBracket.Blazor;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.AddressDataTree;
 
-using System;
-using Telerik.SvgIcons;
-
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections.Brackets
 {

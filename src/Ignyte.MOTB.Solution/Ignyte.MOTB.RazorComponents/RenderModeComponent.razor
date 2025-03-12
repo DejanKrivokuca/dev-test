@@ -1,0 +1,10 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+
+@inherits CustomComponentBase
+
+@if (settingListViewModel.Model != null && ShowRenderMode)
+{
+    <StaticText UseMainWrapper="false">
+        <ReadEnvironment>@ChildContent</ReadEnvironment>
+    </StaticText>
+}

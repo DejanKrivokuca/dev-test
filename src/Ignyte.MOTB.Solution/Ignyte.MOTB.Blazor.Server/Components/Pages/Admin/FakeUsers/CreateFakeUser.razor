@@ -72,10 +72,7 @@
 @inject IDataPortal<GameList> gameListPortal
 
 <PageTitle>Select fake user</PageTitle>
-
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vmFakeUser.Model == null || _listTournaments == null)
 {

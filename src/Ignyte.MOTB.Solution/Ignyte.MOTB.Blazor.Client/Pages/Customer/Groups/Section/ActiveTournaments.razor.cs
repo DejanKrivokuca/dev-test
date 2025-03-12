@@ -1,9 +1,10 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class ActiveTournaments
+    public partial class ActiveTournaments : CustomComponentBase
     {
         [Parameter] public Guid? GroupKey { get; set; }
 
@@ -16,6 +17,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
             try
             {
+                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 

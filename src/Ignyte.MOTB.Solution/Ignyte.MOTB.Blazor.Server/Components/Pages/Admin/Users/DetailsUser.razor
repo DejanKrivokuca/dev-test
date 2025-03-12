@@ -6,6 +6,8 @@
 @inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
 @inject ViewModel<Ignyte.MOTB.BusinessLayer.Users.User> vm
 
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
 @if (vm.Model == null)
 {
     <StaticText>

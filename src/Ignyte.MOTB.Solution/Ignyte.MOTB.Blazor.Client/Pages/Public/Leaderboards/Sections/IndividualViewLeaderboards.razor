@@ -28,11 +28,7 @@
 {
     <p class="alert-danger">@_errorMessage</p>
 }
-
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 @if (vm.Model == null)
 {
     <StaticText>
@@ -115,7 +111,7 @@ else
                         </div>
                     </div>
                 </div>
-                        
+
             </div>
         </div>
 

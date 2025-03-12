@@ -15,7 +15,6 @@
 @inject ViewModel<CountryList> vm
 @inject ILogger<ListCountry> Logger
 
-
 <PageTitle>Countries</PageTitle>
 
 <div class="custom-notification-parent">
@@ -33,9 +32,7 @@
     <p class="alert-danger">@_errorMessage</p>
 }
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)
 {

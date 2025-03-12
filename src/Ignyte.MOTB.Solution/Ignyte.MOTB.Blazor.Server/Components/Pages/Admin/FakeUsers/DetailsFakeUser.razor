@@ -7,9 +7,7 @@
 @inject ViewModel<FakeUser> vm
 @inject ILogger<DetailsFakeUser> Logger
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive && vm.Model == null)
 {

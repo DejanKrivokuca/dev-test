@@ -1,5 +1,5 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Messages
-@using Ignyte.MOTB.RazorComponents
+
 @inherits CustomComponentBase
 @implements IAsyncDisposable
 @inject IJSRuntime JS
@@ -11,9 +11,7 @@
 @inject ILoggerFactory Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (messageListViewModel.Model == null || messageViewModel.Model == null)
 

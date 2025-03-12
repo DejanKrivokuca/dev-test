@@ -1,7 +1,7 @@
 @page "/customer/myentries"
 @attribute [Authorize(Roles = "Customer")]
 
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
+@inherits CustomComponentBase;
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
@@ -22,9 +22,7 @@
 
 <PageTitle>Entries</PageTitle>
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vmEntryList.Model == null)
 {

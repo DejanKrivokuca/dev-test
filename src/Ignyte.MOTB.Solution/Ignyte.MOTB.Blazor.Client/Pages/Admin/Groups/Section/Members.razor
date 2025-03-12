@@ -29,9 +29,7 @@
     </div>
 }
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vmGroupUserInviteList.Model == null)
 {

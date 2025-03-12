@@ -33,9 +33,7 @@
 
 @inject ILogger<GroupTournamentEdit> Logger
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (groupToTournamentViewModel.Model == null || CurrentTournament == null ||  !IsInteractive)
 {
@@ -199,7 +197,7 @@ else
             </section>
         </TabStripTab>
 
-        <TabStripTab Title="Stats" Class="">
+        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
             <div>
                 <StatsForGroupToTournament></StatsForGroupToTournament>
             </div>

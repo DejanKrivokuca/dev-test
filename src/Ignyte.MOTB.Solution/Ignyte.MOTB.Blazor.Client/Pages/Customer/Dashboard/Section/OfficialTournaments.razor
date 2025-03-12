@@ -20,9 +20,7 @@
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null)
 {

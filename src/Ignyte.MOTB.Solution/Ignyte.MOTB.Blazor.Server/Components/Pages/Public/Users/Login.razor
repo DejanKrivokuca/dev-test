@@ -10,10 +10,7 @@
 
 <PageScript Src="./Components/Pages/Public/Users/Login.razor.js" />
 
-<StaticText UseMainWrapper="false">
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 <!-- Login Section -->
 <section class="login-desktop-section">
     <div class="container">
@@ -27,11 +24,11 @@
                             </div>
                             <StatusMessage MessageData="@MessageData" />
                             <EditForm Model="loginModel" OnValidSubmit="LoginUser" FormName="loginform" class="login-form">
-                                <DataAnnotationsValidator/>
-                                <ValidationSummary/>
+                                <DataAnnotationsValidator />
+                                <ValidationSummary />
 
                                 <div class="login-form-input mb-4">
-                                    <InputText @bind-Value="loginModel.Username" type="text" placeholder="Username" class="form-control"/>
+                                    <InputText @bind-Value="loginModel.Username" type="text" placeholder="Username" class="form-control" />
                                 </div>
                                 <div class="login-form-input">
                                     <div class="password-show-hide-eye-icon">

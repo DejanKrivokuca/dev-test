@@ -23,9 +23,7 @@
 
 @inherits CustomComponentBase
 
-<StaticText>
-    <div class="alert-info">@_renderMode</div>
-</StaticText>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null || !IsInteractive)
 {
@@ -120,7 +118,7 @@ else
 
                         </TabStripTab>
         
-                        <TabStripTab Title="Stats" Class="">
+                        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
                             <StatsForGroup></StatsForGroup>
                         </TabStripTab>
     

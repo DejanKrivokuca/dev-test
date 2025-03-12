@@ -23,10 +23,7 @@
     @rendermode  InteractiveAuto
 
     <PageTitle>Edit tournamentToTeam</PageTitle>
-
-    <StaticText>
-        <ReadEnvironment>@_renderMode</ReadEnvironment>
-    </StaticText>
+    <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 
 @if (!IsInteractive || vm.Model == null || vmTeamList.Model == null || vmTeam.Model == null)

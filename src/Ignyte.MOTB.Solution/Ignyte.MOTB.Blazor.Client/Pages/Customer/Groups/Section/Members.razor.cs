@@ -84,6 +84,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
             try
             {
+                await base.OnInitializedAsync();
                 await StateManagerInstance.InitializeAsync();
                 _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
 

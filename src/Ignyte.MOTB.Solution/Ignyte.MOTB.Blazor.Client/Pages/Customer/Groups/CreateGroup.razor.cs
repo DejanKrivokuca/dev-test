@@ -11,7 +11,7 @@ using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
-    public partial class CreateGroup : CustomComponentBase
+    public partial class CreateGroup : ComponentBase
     {
         public List<Group> listGroups = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
@@ -74,6 +74,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             CurrentGroupState = GroupState.Private;
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();

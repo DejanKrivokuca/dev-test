@@ -12,10 +12,7 @@
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
-<StaticText>
-    <ReadEnvironment>@_renderMode</ReadEnvironment>
-</StaticText>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 @if (vm.Model == null)
 {
     <StaticText>
@@ -66,7 +63,7 @@ else
                         <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width" />
                             <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start" Sortable="true">
                             </PropertyColumn>
                         </QuickGrid>
