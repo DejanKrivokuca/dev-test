@@ -36,13 +36,12 @@
 
 @if (!IsInteractive || userListVm.Model == null)
 {
-    <MainContainer>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4>Users - Loading ...</h4>
+                            <h4>Users</h4>
                         </div>
                     </div>
                 </div>
@@ -52,10 +51,7 @@
                         <div class="form-select-compact my-3">
                             <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
                             <select id="selectPageSize" class="form-select" aria-label=".form-select-sm">
-                                <option>5</option>
                                 <option selected>10</option>
-                                <option>20</option>
-                                <option>50</option>
                             </select>
                         </div>
                     </div>
@@ -71,11 +67,10 @@
                 </div>
             </div>
         </section>
-    </MainContainer>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
                 <div class="row align-items-center">
@@ -132,5 +127,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }
