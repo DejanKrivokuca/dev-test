@@ -3,6 +3,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Telerik.Blazor.Components;
+using Exception = System.Exception;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 {
@@ -13,7 +14,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
-        public TelerikNotification? NotificationReference { get; set; }
 
         private async Task DeleteSetting(Guid? key)
         {
@@ -42,13 +42,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Settings save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Settings save failed: {ExceptionObject}", vm.Exception.Message);
+                    TNS.ShowError($"Settings save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}");
-            }
+                Logger.LogError("Settings save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Setting save failed: {ex.Message}"); }
         }
 
         /// <summary>
@@ -77,6 +78,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 

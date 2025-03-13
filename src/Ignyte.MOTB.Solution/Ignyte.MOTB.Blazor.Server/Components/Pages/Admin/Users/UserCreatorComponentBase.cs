@@ -4,11 +4,13 @@ using Ignyte.MOTB.BusinessLayer.UserRoles;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Telerik.Blazor.Components;
 using static Ignyte.MOTB.DataAccess.SharedConstants.EntityConstants;
+
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
@@ -60,7 +62,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         [Inject] private ILogger<UserCreatorComponentBase>? Logger { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
+        [Inject] private TelerikNotificationService? TNS { get; set; }
 
         #endregion
 
@@ -117,6 +119,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                             IconURL = $"{NavigationManager.BaseUri}assets/images/logo.png",
                         });
 
+                    TNS?.ShowErrorForServer($"Email sent to {user.Email}");
                     Logger?.LogInformation($"Email sent to {user.Email}");
 
                     // Navigate to the specified URL
@@ -126,13 +129,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 {
                     foreach (var error in userResult.Errors)
                     {
-                        Console.WriteLine(error.Description);
-                        NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, error.Description));
+                        Logger?.LogError(error.Description);
+                        TNS?.ShowErrorForServer(error.Description);
                     }
                 }
             }
             catch (Exception ex)
             {
+                TNS?.ShowErrorForServer($"Email not sent to user {ex.Message}");
                 Logger?.LogError(ex.Message, "Email not sent to user");
                 throw;
             }

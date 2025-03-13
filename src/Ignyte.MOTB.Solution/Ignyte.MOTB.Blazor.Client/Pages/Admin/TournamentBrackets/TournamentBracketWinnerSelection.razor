@@ -1,7 +1,5 @@
 ﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.BusinessLayer.Brackets
-@using Ignyte.TournamentBracket.Blazor
-@using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 ﻿
 @page "/administrator/tournamentbracket/winnerselection/{Key:guid}"
@@ -15,29 +13,23 @@
 
 <PageTitle>Tournament - Edit winner teams</PageTitle>
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <section class="individual-group-table-section individual-bracket-section">
     @if (notFirstRender && gamesListVM.Model != null)
     {
+        <div class="container">
+            <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
 
-            <div class="container">
-                <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
-
-                <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
-                   <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" TeamBoxInputSettings="@teamBoxInputSettings" />
-                </div>
-
-
-                <div class="group-create-cancel-create-btn mb-5">
-                    <button class="back-btn" @onclick=@GoToTournament>Back to Tournament</button>
-                    <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
-                    <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
-                </div>
-                <h4>@massage</h4>
+            <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
+                <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" TeamBoxInputSettings="@teamBoxInputSettings"/>
             </div>
+
+            <div class="group-create-cancel-create-btn mb-5">
+                <button class="back-btn" @onclick=@GoToTournament>Back to Tournament</button>
+                <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
+                <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
+            </div>
+            <h4>@message</h4>
+        </div>
     }
     else
     {

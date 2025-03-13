@@ -1,11 +1,4 @@
 ﻿using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.RazorComponents.TournamentBracket;
-using Microsoft.AspNetCore.Components;
-using Ignyte.TournamentBracket.Blazor;
-using Ignyte.AddressDataTree;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
@@ -18,9 +11,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             IsSeedChangeble = false
         };
 
-        public TelerikNotification? NotificationReference { get; set; }
-
-        string massage { get; set; } = "";
+        string message { get; set; } = "";
 
         protected override async Task OnInitializedAsync()
         {
@@ -40,11 +31,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 
             if (bracketViewModel.Exception == null)
             {
-                NotificationReference.ShowSuccess("Winners are saved");
+                TNS.ShowSuccess("Winners are saved");
             }
             else
             {
-                NotificationReference?.ShowError("Mastrer bracket calculate points failed");
+                TNS.ShowError("Mastrer bracket calculate points failed");
             }
         }
 

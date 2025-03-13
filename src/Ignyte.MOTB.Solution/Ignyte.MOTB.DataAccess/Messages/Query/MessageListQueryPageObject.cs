@@ -5,8 +5,8 @@ namespace Ignyte.MOTB.DataAccess.Messages.Query
     [Serializable]
     public class MessageListQueryPageObject
     {
-        public int? Take { get; set; } = 1;
-        public int Skip { get; set; } = 10;
+        public int? Take { get; set; } = 10;
+        public int Skip { get; set; } = 0;
         public string SortBy { get; set; } = "Message";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public string MessageSearchTerm { get; set; } = "";

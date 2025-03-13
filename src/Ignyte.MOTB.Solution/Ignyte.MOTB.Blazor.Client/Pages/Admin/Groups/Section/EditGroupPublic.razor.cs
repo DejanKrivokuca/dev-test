@@ -12,17 +12,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class EditGroupPublic : CustomComponentBase
     {
-        public List<Tournament> listTournaments = new List<Tournament>();
-        public List<GameType> listGameTypes = new List<GameType>();
-        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-
 
         [Parameter]
         public List<Group> Groups { get; set; } = new List<Group>();
-
+        
+        public List<Tournament> listTournaments = new List<Tournament>();
+        public List<GameType> listGameTypes = new List<GameType>();
+        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
+        
         public string WarningMessage { get; set; } = "";
 
-        //public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteGroup(Guid? key)
@@ -48,6 +47,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             vmGroupToTournament.Model.IsPublic = true;
             if (Groups.Any(group => group.ShortName == vmGroupToTournament.Model.ShortName))
             {
+                Logger.LogError("The ShortName: {ExceptionObject}", vmGroupToTournament.Model.ShortName);
                 TNS.ShowError($"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.");
                 return;
             }
@@ -83,6 +83,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 }
                 else
                 {
+                    Logger.LogError("Public Group save failed: {ExceptionObject}", vmGroupToTournament.ViewModelErrorText);
                     TNS.ShowError($"Public Group save failed: {vmGroupToTournament.ViewModelErrorText}");
                 }
 

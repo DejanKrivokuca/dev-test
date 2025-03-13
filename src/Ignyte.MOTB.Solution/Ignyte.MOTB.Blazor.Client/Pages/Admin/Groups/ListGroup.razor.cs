@@ -30,7 +30,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         QuickGrid<Group> _groupListGrid = new();
 
         private string _errorMessage = string.Empty;
-        //public TelerikNotification? NotificationReference { get; set; }
         public bool IsInteractive { get; set; }
 
         string _nameFilter = string.Empty;

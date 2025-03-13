@@ -25,7 +25,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
-        //public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         [Parameter]

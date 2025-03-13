@@ -20,7 +20,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         public List<Group> listGroupsToUser = new List<Group>();
         public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
-        public TelerikNotification? NotificationReference { get; set; }
 
         public Groups()
         {
@@ -160,7 +159,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             }
             catch
             {
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, "groups"));
+                TNS.ShowError($"Join to group error occurred.");
             }
         }
 

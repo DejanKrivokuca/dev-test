@@ -1,12 +1,6 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.TournamentBracket.Blazor;
-
 using Microsoft.AspNetCore.Components;
-using Telerik.Blazor;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
@@ -19,7 +13,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         [Parameter]
         public List<Group> Groups { get; set; } = new List<Group>();
 
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         /// <summary>
@@ -33,7 +26,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-
             }
 
             return Task.CompletedTask;
@@ -57,11 +49,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             if (Groups.Any(group => group.ShortName == vmGroupPrivate.Model.ShortName))
             {
                 WarningMessage = $"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.";
-                NotificationReference?.Show(new NotificationModel()
-                {
-                    Text = WarningMessage,
-                    ThemeColor = ThemeConstants.Notification.ThemeColor.Error
-                });
+                TNS.ShowError(WarningMessage);
+                Logger.LogError("The ShortName '{ExceptionObject}' already exists.", vmGroupPrivate.Model.ShortName);
                 return;
             }
 
@@ -96,7 +85,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
+                    Logger.LogError("Private Group save failed: '{ExceptionObject}'", vmGroupPrivate.ViewModelErrorText);
+                    TNS.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
                 }
 
                 Logger.LogInformation("Group and GroupToTournament saved successfully.");
@@ -105,7 +95,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
-                NotificationReference?.ShowError(WarningMessage);
+                TNS.ShowError(WarningMessage);
             }
         }
     }

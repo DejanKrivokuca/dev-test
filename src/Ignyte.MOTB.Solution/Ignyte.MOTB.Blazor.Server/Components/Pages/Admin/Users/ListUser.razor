@@ -19,19 +19,10 @@
 <PageTitle>Users</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <p class="alert-danger">@userListVm.ViewModelErrorText</p>
 @if (userListVm.Exception is not null)
 {
     <p class="alert-danger">@userListVm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
 }
 
 @if (!IsInteractive || userListVm.Model == null)

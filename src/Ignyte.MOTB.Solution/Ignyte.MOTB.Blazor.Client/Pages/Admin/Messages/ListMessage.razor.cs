@@ -1,22 +1,45 @@
-﻿using Csla;
-using Ignyte.MOTB.BusinessLayer.Messages;
+﻿using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {
     public partial class ListMessage : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerGroupName;
         //private Timer? _timerDateCreated;
         private int _totalCount;
+
+        string onlyOngoing = "All";
+
+        // Paging
+        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        QuickGrid<Message> _messageListGrid = new();
+
+        public bool IsInteractive { get; set; }
+
+        //https://www.youtube.com/watch?v=fW-rx2ONPGM
+        string _messageFilter = string.Empty;
+        string _groupNameFilter = string.Empty;
+
+        private string _renderMode = "unknown";
+
+        private string Name => string.IsNullOrEmpty(_messageFilter) ? "Name" : "Name (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
+        //private string DateCreated => string.IsNullOrEmpty(_dateCreatedFilter) ? "GroupName" : "GroupName (F)";
+
+        GridItemsProvider<Message>? _messageListProvider;
+
         public ListMessage()
         {
         }
@@ -57,33 +80,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        string onlyOngoing = "All";
+        private async Task PublicFilterChanged(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                onlyOngoing = e.Value?.ToString() ?? string.Empty;
+            }
+            else
+            {
+                onlyOngoing = string.Empty;
+            }
 
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<Message> _messageListGrid = new();
-
-        private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
-
-
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        string _messageFilter = string.Empty;
-        string _groupNameFilter = string.Empty;
-
-        private string _renderMode = "unknown";
-
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
-
-        private string Name => string.IsNullOrEmpty(_messageFilter) ? "Name" : "Name (F)";
-        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
-        //private string DateCreated => string.IsNullOrEmpty(_dateCreatedFilter) ? "GroupName" : "GroupName (F)";
-
-        GridItemsProvider<Message>? _messageListProvider;
+            await _messageListGrid.RefreshDataAsync();
+        }
 
         private async Task DeleteMessage(Guid? key)
         {
@@ -127,12 +136,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new MessageListQueryPageObjectCriteria(new MessageListQueryPageObject());
-            await vm.RefreshAsync(() => messageListPortal.FetchAsync(mainCriteria));
+            var mainMessageListQueryPageObject = new MessageListQueryPageObject();
+            string mainJsonData = JsonConvert.SerializeObject(mainMessageListQueryPageObject);
+            await vm.RefreshAsync(() => messageListPortal.FetchAsync(mainJsonData, ""));
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved message"));
+                TNS.ShowSuccess("Successfully saved message");
             }
 
             _messageListProvider = async req =>
@@ -153,7 +163,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
                 //var criteria = new MessageListQueryPageObjectCriteria(messageListQueryPageObject);
-                //await vm.RefreshAsync(() => messagetListPortal.FetchAsync(criteria));
+                //await vm.RefreshAsync(() => messageListPortal.FetchAsync(criteria));
                 StateHasChanged();
                 if (vm.Model != null)
                 {
@@ -170,18 +180,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             };
         }
 
-        private async Task PublicFilterChanged(ChangeEventArgs e)
-        {
-            if (e.Value != null)
-            {
-                onlyOngoing = e.Value?.ToString() ?? string.Empty;
-            }
-            else
-            {
-                onlyOngoing = string.Empty;
-            }
 
-            await _messageListGrid.RefreshDataAsync();
-        }
     }
 }

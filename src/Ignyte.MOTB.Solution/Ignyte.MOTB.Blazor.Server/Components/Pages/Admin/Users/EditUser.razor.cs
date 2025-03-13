@@ -16,8 +16,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [Parameter]
         public Guid? Key { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
-
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -44,7 +42,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             }
             catch(Exception ex)
             {
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error,ex.Message));
+                Logger.LogError("Failed user save: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Failed user save {ex.Message}");
                 StateHasChanged();
             }
         }

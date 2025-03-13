@@ -6,19 +6,14 @@
 @inject ViewModel<Ignyte.MOTB.BusinessLayer.Users.User> vm
 
 <PageTitle>Edit user</PageTitle>
-
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 @if (vm.Exception is not null)
 {
     <p class="alert-danger">@vm.Exception.ToString()</p>
 }
-<RenderModeComponent>@_renderMode</RenderModeComponent>
+
 @if (!IsInteractive || vm.Model == null)
 {
     <StaticText>

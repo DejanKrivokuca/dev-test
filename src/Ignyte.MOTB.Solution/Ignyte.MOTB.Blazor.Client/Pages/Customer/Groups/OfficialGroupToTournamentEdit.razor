@@ -28,14 +28,8 @@
 
 @inject ILogger<GroupTournamentEdit> Logger
 
-
-<p style="background-color:red;color:white">@groupToTournamentViewModel.ViewModelErrorText</p>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <RenderModeComponent>@_renderMode</RenderModeComponent>
+<p style="background-color:red;color:white">@groupToTournamentViewModel.ViewModelErrorText</p>
 
 @if (groupToTournamentViewModel.Model == null || !IsInteractive)
 {
@@ -52,7 +46,6 @@
 else
 {
     <MainContainer>
-        <TelerikNotification @ref="@NotificationReference" Class="MyTelerikNotification"></TelerikNotification>
         <section class="individual-group-table-section official-group-to-tournament-edit">
             <div class="container">
 

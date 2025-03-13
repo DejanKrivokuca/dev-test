@@ -1,27 +1,21 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components.Authorization;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
     public partial class Dashboard : CustomComponentBase
     {
-        private AuthenticationState authState = null!;
-
-        private string _renderMode = "unknown";
-        private Guid currentUserId = Guid.Empty;
-        public bool IsInteractive { get; set; }
-
-        public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
+
+        private AuthenticationState authState = null!;
+        private string _renderMode = "unknown";
+        private Guid currentUserId = Guid.Empty;
+        public bool IsInteractive { get; set; }
 
         private string GetClaim(string claimType)
         {
@@ -32,7 +26,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             }
             catch (Exception ex)
             {
-                NotificationReference?.ShowError($"{ex.Message}");
+                Logger.LogError("Failed to get claim {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Failed to get claim {ex.Message}");
             }
 
             return claimContent;
@@ -45,10 +40,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             {
                 roles = authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                Logger.LogError("Failed to get roles {ExceptionObject}", ex.Message);
+            }
 
             return roles;
-
         }
 
         /// <summary>
@@ -96,7 +93,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 
             if (successSave)
             {
-                NotificationReference?.ShowSuccess("Successfully saved group");
+                TNS.ShowSuccess("Successfully saved group");
             }
         }
 
@@ -111,11 +108,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             {
                 return $"{number}th";
             }
-                
 
             return (number % 10) switch
             {
-                
                 1 => $"{number}st",
                 2 => $"{number}nd",
                 3 => $"{number}rd",

@@ -1,30 +1,16 @@
-﻿using System.Diagnostics;
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Telerik.Blazor.Components;
-using System.Linq;
-using Microsoft.AspNetCore.Components.Authorization;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class Groups : CustomComponentBase
     {
-        private const int TimerValue = 300;
-        private Timer? _timerGroupName;
-        private Timer? _timerTournamentName;
-        public List<Group> listGroupsForCurrentUser = new List<Group>();
-        public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
-        private int _totalCount;
-        public TelerikNotification? NotificationReference { get; set; }
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
@@ -32,6 +18,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter]
         [SupplyParameterFromQuery]
         public Guid joinGroupId { get; set; } = Guid.Empty;
+
+        private const int TimerValue = 300;
+        private Timer? _timerGroupName;
+        private Timer? _timerTournamentName;
+        public List<Group> listGroupsForCurrentUser = new List<Group>();
+        public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
+        private int _totalCount;
 
         public Groups()
         {
@@ -145,7 +138,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             if (successSave)
             {
-                NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved group"));
+                TNS.ShowSuccessForServer("Successfully saved group");
             }
 
             if (joinGroupId != Guid.Empty)
@@ -218,9 +211,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                                         ["successSave"] = true
                                     }));
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, "groups"));
+                Logger.LogError(ex, "Failed to join group");
+                TNS.ShowErrorForServer(" Failed to join group");
             }
         }
 

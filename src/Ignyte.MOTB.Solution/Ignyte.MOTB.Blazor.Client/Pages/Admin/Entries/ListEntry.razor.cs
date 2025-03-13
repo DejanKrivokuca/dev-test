@@ -24,7 +24,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         private string _nameFilter = string.Empty;
@@ -42,8 +41,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "Group name" : "Group name (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
-
-        public TelerikNotification? NotificationReference { get; set; }
         
         private DateOnly? _fromDateTimeEntered = DateOnly.FromDateTime(DateTime.Now);
         private DateOnly? FromDateTimeEntered
@@ -269,12 +266,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _entryListGrid.RefreshDataAsync();
-                    }
                 }
             }
 
@@ -302,8 +293,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                 _fromDateTimeUpdated = today.AddYears(-1);
                 _toDateTimeUpdated = today.AddDays(1);
 
-                var mainCriteria = new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainCriteria));
+                var mainEntryListQueryPageObject = new EntryListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
                 _entryListProvider = async req =>
                 {
@@ -333,10 +325,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                         await vm.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                        // var criteria = entryListQueryPageObject != null ? new EntryListQueryPageObjectCriteria(entryListQueryPageObject) : new EntryListQueryPageObjectCriteria(new EntryListQueryPageObject());
-                        // await vm.RefreshAsync(() => entryListPortal.FetchAsync(criteria));
-                        // _totalCount = (await entryListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
                         StateHasChanged();
 
                         if (vm.Model != null)
@@ -355,7 +343,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
                         return GridItemsProviderResult.From<Entry>(
                             items: (List<Entry>) [],
                             totalItemCount: 0);
@@ -365,7 +353,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+
             }
         }
 

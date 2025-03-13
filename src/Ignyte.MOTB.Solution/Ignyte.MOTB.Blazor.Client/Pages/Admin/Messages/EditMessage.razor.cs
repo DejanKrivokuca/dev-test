@@ -10,15 +10,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 {
     public partial class EditMessage : CustomComponentBase
     {
-        public List<Group> listGroups = new List<Group>();
-        public Guid messageBoardKey = Guid.Empty;
-
         [Parameter]
         public Guid? Key { get; set; }
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
+        public List<Group> listGroups = new List<Group>();
+        public Guid messageBoardKey = Guid.Empty;
+
         private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -109,12 +108,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Message save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Message save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"Message save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Message save failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Message save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Message save failed: {ex.Message}");
             }
         }
     }

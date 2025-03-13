@@ -13,7 +13,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         public Guid? Key { get; set; }
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
-        public TelerikNotification? NotificationReference { get; set; }
 
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
@@ -97,12 +96,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError($"Country save failed: {vm.ViewModelErrorText}");
+                    TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Country save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Country save failed: {ex.Message}");
             }
         }
     }

@@ -14,6 +14,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 {
     public partial class ListCountry : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerValue;
@@ -22,7 +26,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Countries.Country> _countryListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
@@ -37,10 +40,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         private string PhoneCode => string.IsNullOrEmpty(_phoneCodeFilter) ? "PhoneCode" : "PhoneCode (F)";
 
         GridItemsProvider<Country>? _countryListProvider;
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success{ get; set; }
 
         public ListCountry()
         {
@@ -126,7 +125,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -177,7 +176,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
 
                 if (success == "true")
                 {
-                    NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Success, "country"));
+                    TNS.ShowSuccess("Country added successfully");
                 }
 
                 _countryListProvider = async req =>
@@ -221,7 +220,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
                         // Optionally log the error
                         return GridItemsProviderResult.From<Country>(
                             items: (List<Country>) [],
@@ -232,7 +231,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

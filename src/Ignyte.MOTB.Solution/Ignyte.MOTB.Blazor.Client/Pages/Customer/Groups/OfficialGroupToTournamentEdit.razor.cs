@@ -22,7 +22,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
         public bool UserOnly { get; set; }
 
@@ -39,7 +38,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         GridItemsProvider<Entry>? _entryListProvider;
 
-        public TelerikNotification? NotificationReference { get; set; }
         public List<Group> listGroups = new List<Group>();
 
         public Guid? gameTypeKey { get; set; }
@@ -126,7 +124,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 if (success == "true")
                 {
-                    NotificationReference?.ShowSuccess("Successfully added Group to Tournament");
+                    TNS.ShowSuccess("Successfully added Group to Tournament");
                 }
 
                 UserOnly = false;
@@ -140,7 +138,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -174,7 +172,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>)[],
@@ -237,10 +235,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             switch (state)
             {
                 case "error":
-                    NotificationReference?.ShowError("Failed to save group");
+                    Logger.LogError("Failed to save group");
+                    TNS.ShowError("Failed to save group");
                     break;
                 case "success":
-                    NotificationReference?.ShowSuccess("Successfully saved group");
+                    TNS.ShowSuccess("Successfully saved group");
                     break;
                 default:
                     break;

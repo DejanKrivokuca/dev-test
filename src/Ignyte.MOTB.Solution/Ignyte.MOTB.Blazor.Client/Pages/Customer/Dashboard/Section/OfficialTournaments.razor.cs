@@ -11,7 +11,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
     public partial class OfficialTournaments : CustomComponentBase
     {
         public List<GroupToTournament> groupToTournamentList = new List<GroupToTournament>();
-        public TelerikNotification? NotificationReference { get; set; }
 
         public OfficialTournaments()
         {

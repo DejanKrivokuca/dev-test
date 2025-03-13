@@ -12,12 +12,9 @@
 @inject IDataPortal<Country> countryPortal
 @inject ViewModel<Country> vm
 
+@inject ILogger<EditCountry> Logger
+
 <PageTitle>Edit country</PageTitle>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)

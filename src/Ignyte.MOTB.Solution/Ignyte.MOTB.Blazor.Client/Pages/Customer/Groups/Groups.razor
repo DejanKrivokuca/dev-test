@@ -21,16 +21,12 @@
 @inject IDataPortal<GroupToUser> groupToUserPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
 @inject IDataPortal<GameTypeList> gameTypeListPortal
+@inject ILogger<Groups> Logger
 
 <PageTitle>Group list</PageTitle>
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
+<p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <div class="container">
     <div class="row mt-4">

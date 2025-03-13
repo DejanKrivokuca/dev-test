@@ -11,11 +11,9 @@
 @inject IDataPortal<Setting> settingPortal
 @inject ViewModel<Setting> vm
 
-<PageTitle>Edit setting</PageTitle>
+@inject ILogger<EditSetting> Logger
 
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
+<PageTitle>Edit setting</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)

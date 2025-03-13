@@ -1,31 +1,24 @@
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
-using Telerik.Blazor.Components;
-
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
     public partial class EditTeam : CustomComponentBase
     {
-        [Inject] private ILogger<EditTeam>? Logger { get; set; }
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
 
         [Parameter] public bool AsComponent { get; set; } = false;
         [Parameter] public EventCallback<MouseEventArgs> OnCancelClickMethod { get; set; }
         [Parameter] public EventCallback<TeamDTO> OnSaveClick { get; set; }
-
-
+        
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        public TelerikNotification? NotificationReference { get; set; }
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private async Task DeleteTeam(Guid? key)
@@ -92,11 +85,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// <returns></returns>
         private async Task OnSaveClickMethod(MouseEventArgs arg)
         {
-            Logger?.LogInformation($"Save clicked with: {arg}");
-            Logger?.LogInformation($"Short name: {vm.Model.ShortName}");
-            Logger?.LogInformation($"Name: {vm.Model.Name}");
-            Logger?.LogInformation($"IsSavable: {vm.Model.IsSavable}");
-
             var result = new TeamDTO()
             {
                 Key = vm.Model.Key,
@@ -124,16 +112,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
                 if (vm.Exception == null)
                 {
-                    NotificationReference?.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
+                    TNS.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Team save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"Team save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Team save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Team save failed: {ex.Message}");
             }
         }
 
@@ -172,12 +162,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Team save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"Team save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Team save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Team save failed: {ex.Message}");
             }
         }
     }

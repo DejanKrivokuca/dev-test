@@ -1,10 +1,7 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.AddressDataTree;
-using Ignyte.TournamentBracket;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.BusinessLayer.Games;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
@@ -17,8 +14,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
     public partial class TournamentBracketTeamSelection : TournamentBracketPageWithDropdownListBase
     {
         List<Team> teams { get; set; } = new List<Team>();
-        public TelerikNotification? NotificationReference { get; set; }
-        string massage { get; set; } = "";
+        string message { get; set; } = "";
 
         public TournamentBracketTeamSelection()
         {
@@ -115,7 +111,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 
         protected async Task FillEmptyTeamsOfRound(int roundIndex)
         {
-            // Game list prepearing
+            // Game list preparing
             List<Game> dbGamesOfRound = gamesListVM.Model.ToList().Where(f => f.RoundNumber == roundIndex + 1).ToList();
             dbGamesOfRound.Sort((x, y) => x.GameNumber.CompareTo(y.GameNumber));
 
@@ -177,14 +173,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 
             if (isEmptyCell)
             {
-                massage = "Unable to save. Please do not leave missing team cells.";
-                NotificationReference?.ShowError($"Unable to save. Please do not leave missing team cells.");
+                Logger.LogError("Unable to save. Please do not leave missing team cells.");
+                message = "Unable to save. Please do not leave missing team cells.";
+                TNS.ShowError("Unable to save. Please do not leave missing team cells.");
             }
             else
             {
                 await SaveTournamentInDb();
-                NotificationReference?.ShowSuccess($"Initial position of teams is saved.");
-                massage = "Initial position of teams saved";
+                TNS.ShowSuccess($"Initial position of teams is saved.");
+                message = "Initial position of teams saved";
             }
         }
 
@@ -193,7 +190,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/winnerselection/{Key}");
         }
 
-        private void GoToTournamet()
+        private void GoToTournament()
         {
             if (Key == Guid.Empty) return;
             NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{Key}");

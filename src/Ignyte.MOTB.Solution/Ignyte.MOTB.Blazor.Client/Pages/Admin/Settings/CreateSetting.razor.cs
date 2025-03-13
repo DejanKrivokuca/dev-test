@@ -11,13 +11,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
     {
         [Parameter]
         public Guid? Key { get; set; }
-               
-        private string _renderMode = "unknown";
-        public bool IsInteractive { get; set; }
-        public TelerikNotification? NotificationReference { get; set; }
+
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
+
+        private string _renderMode = "unknown";
+        public bool IsInteractive { get; set; }
 
         private async Task DeleteSetting(Guid? key)
         {
@@ -46,12 +46,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 }
                 else
                 {
-                    NotificationReference?.ShowError($"Setting save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Settings save failed: {ExceptionObject}", vm.Exception.Message);
+                    TNS.ShowError($"Setting save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch
+            catch(Exception ex)
             {
-                NotificationReference?.ShowError($"Setting create failed: {vm.ViewModelErrorText}");
+                Logger.LogError("Settings save failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Setting create failed: {ex.Message}");
             }
         }
 
@@ -81,6 +83,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 

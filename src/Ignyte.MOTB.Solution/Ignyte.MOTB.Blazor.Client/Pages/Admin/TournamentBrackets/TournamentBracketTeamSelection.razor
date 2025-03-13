@@ -6,19 +6,16 @@
 @attribute [Authorize(Roles = "Administrator")]
 @inherits TournamentBracketPageWithDropdownListBase
 
+@inject ILogger<TournamentBracketTeamSelection> Logger
+
 @rendermode InteractiveAuto
 
 <PageTitle>Tournament - Bracket first edit</PageTitle>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
 
 <section class="individual-group-table-section individual-bracket-section">
 
     @if (notFirstRender && gamesListVM.Model != null && teams != null)
     {
-
         <div class="container-fluid container-lg">
                 <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Bracket first edit</FadeInUpTitle>
 
@@ -27,12 +24,12 @@
                 </div> 
 
                 <div class="group-create-cancel-create-btn mb-4">
-                    <button class="back-btn my-1" @onclick=@GoToTournamet>Back to Tournament</button>
+                    <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
                     <button class="back-btn my-1" @onclick=@GoToPickWinners>Go to Pick winners</button>
                     <button class="create-btn my-1" @onclick=@SaveInitialBracketPosition>Save initial teams position</button>
                 </div>
 
-                <h4>@massage</h4>
+                <h4>@message</h4>
         </div>
     }
     else
@@ -59,7 +56,5 @@
             />
             </div>
         </div>
-
     }
-
 </section>

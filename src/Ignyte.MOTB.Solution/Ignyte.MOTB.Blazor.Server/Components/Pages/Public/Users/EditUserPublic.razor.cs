@@ -15,11 +15,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         public string? username { get; set; }
 
         [Parameter]
-        public Guid? Key { get; set; }
-
-        public TelerikNotification? NotificationReference { get; set; }
-
-        public bool IsInteractive { get; set; }
+        public Guid? Key { get; set; } public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
         private void GoToSecureEdit()
@@ -37,7 +33,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             }
             catch (Exception ex)
             {
-                NotificationReference?.Show(NotificationService.GetNotificationModel(NotificationService.NotificationType.Error, ex.Message));
+                TNS.ShowError(ex.Message);
                 StateHasChanged();
             }
         }

@@ -15,25 +15,14 @@
 @inject ViewModel<SettingList> vm
 @inject ILogger<ListSetting> Logger
 
-
 <PageTitle>Settings</PageTitle>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 @if (vm.Exception is not null)
 {
     <p class="alert-danger">@vm.Exception.ToString()</p>
 }
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
-
-<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive || vm.Model == null)
 {

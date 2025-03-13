@@ -2,7 +2,6 @@
 @attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Messages
-@using Ignyte.MOTB.BusinessLayer.Groups
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -15,15 +14,9 @@
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
 
 <PageTitle>Message list</PageTitle>
-
-<div class="custom-notification-parent">
-    <TelerikNotification @ref="@NotificationReference" Class="custom-positioned-notifications" HorizontalPosition="@NotificationHorizontalPosition.Center" VerticalPosition="@NotificationVerticalPosition.Top"></TelerikNotification>
-</div>
-
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
-
-<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null || !IsInteractive)
 {

@@ -17,10 +17,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
     {
         [Parameter] public string OperationState { get; set; } = String.Empty;
         
-        public TelerikNotification? NotificationReference { get; set; }
         [SupplyParameterFromQuery] public bool successSave { get; set; } = false;
         [SupplyParameterFromQuery] public bool successCreate { get; set; } = false;
-
 
         private const int TimerUsername = 300;
         private Timer? _timerUsername;
@@ -31,7 +29,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Users.User> _userListGrid = new();
-        private string _errorMessage = string.Empty;
+
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -180,22 +178,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
                 if (successSave)
                 {
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Closable = true,
-                        Text = $"User successfully saved",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
-                    });
+                    TNS.ShowSuccess($"User successfully saved");
                 }
 
                 if (successCreate)
                 {
-                    NotificationReference?.Show(new NotificationModel()
-                    {
-                        Closable = true,
-                        Text = $"User successfully created",
-                        ThemeColor = ThemeConstants.Notification.ThemeColor.Success
-                    });
+                    TNS.ShowSuccess($"User successfully created");
                 }
 
                 _userListProvider = async req =>
@@ -236,7 +224,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
                         // Optionally log the error
                         return GridItemsProviderResult.From<BusinessLayer.Users.User>(
                             items: (List<BusinessLayer.Users.User>) [],
@@ -247,7 +235,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+
                 // Optionally log the error
             }
         }

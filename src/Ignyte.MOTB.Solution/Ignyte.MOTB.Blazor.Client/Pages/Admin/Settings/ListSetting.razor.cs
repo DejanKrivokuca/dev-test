@@ -13,6 +13,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
 {
     public partial class ListSetting : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerValue;
@@ -21,7 +25,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Settings.Setting> _settingListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
@@ -36,12 +39,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
 
         GridItemsProvider<Setting>? _settingListProvider;
-
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
-
+        
         public ListSetting()
         {
 
@@ -126,7 +124,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -145,12 +143,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _settingListGrid.RefreshDataAsync();
-                    }
                 }
             }
 
@@ -172,12 +164,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainCriteria = new SettingListQueryPageObjectCriteria(new SettingListQueryPageObject());
-                await vm.RefreshAsync(() => settingListPortal.FetchAsync(mainCriteria));
+                var mainSettingListQueryPageObject = new SettingListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainSettingListQueryPageObject);
+                await vm.RefreshAsync(() => settingListPortal.FetchAsync(mainJsonData, ""));
 
                 if (successSave)
                 {
-                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved settings"));
+                    TNS.ShowSuccess("Successfully saved settings");
                 }
 
                 _settingListProvider = async req =>
@@ -199,10 +192,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                         await vm.RefreshAsync(() => settingListPortal.FetchAsync(jsonData, ""));
                         _totalCount = (await readOnlySettingListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                        // var criteria = settingListQueryPageObject != null ? new SettingListQueryPageObjectCriteria(settingListQueryPageObject) : new SettingListQueryPageObjectCriteria(new SettingListQueryPageObject());
-                        // await vm.RefreshAsync(() => settingListPortal.FetchAsync(criteria));
-                        // _totalCount = (await settingListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
                         StateHasChanged();
 
                         if (vm.Model != null)
@@ -221,7 +210,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
                         // Optionally log the error
                         return GridItemsProviderResult.From<Setting>(
                             items: (List<Setting>) [],
@@ -232,7 +221,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

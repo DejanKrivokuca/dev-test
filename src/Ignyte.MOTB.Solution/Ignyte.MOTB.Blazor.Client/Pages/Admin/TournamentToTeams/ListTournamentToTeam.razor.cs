@@ -1,37 +1,32 @@
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 {
     public partial class ListTournamentToTeam : ComponentBase
     {
         [Parameter] public bool AsComponent { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerConference;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<TournamentToTeam> _tournamentToTeamListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
         private string _conferenceFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
-
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
 
         private string Conference => string.IsNullOrEmpty(_conferenceFilter) ? "Conference" : "Conference (F)";
 
@@ -81,7 +76,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -133,7 +128,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
                 if (successSave)
                 {
-                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved Tournament to Team"));
+                    TNS.ShowSuccess("Successfully saved Tournament to Team");
                 }
 
                 _tournamentToTeamListProvider = async req =>
@@ -175,7 +170,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
                         // Optionally log the error
                         return GridItemsProviderResult.From<TournamentToTeam>(
                             items: (List<TournamentToTeam>) [],
@@ -186,7 +181,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

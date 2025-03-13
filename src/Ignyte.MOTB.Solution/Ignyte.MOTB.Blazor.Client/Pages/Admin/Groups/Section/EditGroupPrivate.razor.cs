@@ -9,12 +9,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class EditGroupPrivate : CustomComponentBase
     {
-        public string WarningMessage { get; set; } = "";
-
         [Parameter]
         public List<Group> Groups { get; set; } = new List<Group>();
 
-        //public TelerikNotification? NotificationReference { get; set; }
+        public string WarningMessage { get; set; } = "";
+        
         private PageOperation _currentOperation = PageOperation.Edit;
 
         protected override async Task OnInitializedAsync()
@@ -32,6 +31,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
             if (Groups.Any(group => group.ShortName == vmGroupPrivate.Model.ShortName))
             {
+                Logger.LogError("The ShortName: {ExceptionObject}", vmGroupPrivate.Model.ShortName);
                 TNS.ShowError($"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.");
                 return;
             }
@@ -67,6 +67,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 }
                 else
                 {
+                    Logger.LogError("Private Group save failed: {ExceptionObject}", vmGroupPrivate.ViewModelErrorText);
                     TNS.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
                 }
 

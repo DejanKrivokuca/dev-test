@@ -14,6 +14,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
     public partial class ListTeam : ComponentBase
     {
         [Parameter] public bool AsComponent { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerShortName;
@@ -21,7 +26,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<Team> _teamListGrid = new();
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
@@ -34,12 +38,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
-
-        public TelerikNotification? NotificationReference { get; set; }
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
-
+        
         public ListTeam()
         {
 
@@ -103,7 +102,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -155,7 +154,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
                 if (successSave)
                 {
-                    NotificationReference?.Show(NotificationService.GetSuccessNotificationModel("Successfully saved team"));
+                    TNS.ShowSuccess("Successfully saved team");
                 }
 
                 _teamListProvider = async req =>
@@ -198,7 +197,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                     catch (Exception ex)
                     {
                         Logger.LogError(ex, "Data fetch failed.");
-                        _errorMessage = $"Data fetch failed: {ex.Message}";
+                        TNS.ShowError($"Data fetch failed: {ex.Message}");
+                        
                         // Optionally log the error
                         return GridItemsProviderResult.From<Team>(
                             items: (List<Team>) [],
@@ -209,7 +209,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }
