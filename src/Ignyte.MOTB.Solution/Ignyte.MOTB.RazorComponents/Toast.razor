@@ -2,13 +2,15 @@
 
 @rendermode InteractiveAuto
 
-<div>
+<div style="position: relative">
+    <div class="custom-notification-parent">
     <TelerikNotification
         @ref="@NotificationRef"
         Class="CustomTelerikNotification"
         HorizontalPosition="@NotificationHorizontalPosition.Center"
         VerticalPosition="@NotificationVerticalPosition.Top">
     </TelerikNotification>
+</div>
 </div>
 
 @code {
@@ -45,7 +47,6 @@
         width: auto;
         max-width: 600px;
         min-height: 42px !important;
-        top: 150px;
         font-size: 1rem;
         text-align: center;
         align-items: center;

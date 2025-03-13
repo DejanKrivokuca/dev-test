@@ -5848,18 +5848,25 @@ ul.blue-dot li::marker {
     opacity: 0.5;
 }
 /* bootstrap mod end */
+
+
 /* telerik notification start */
 .custom-notification-parent {
-    position: absolute; /* lets the notifications use this parent for positioning */
-    left: 50%;
-    top: 160px !important;
-    transform: translateX(-50%);
-    z-index: 9876; /* depends on other z-indexes on the page */
+/*  position: absolute;
+    left: auto;
+    transform: none;
+    z-index: 9876;*/
 }
 
 .custom-positioned-notifications {
-    position: relative; /* force the individual notifications respect the position of their parent */
-    flex-wrap: nowrap !important; /* display the individual notifications in a single column */
+    position: relative;
+    flex-wrap: nowrap !important;
+}
+
+.custom-notification-parent .k-notification-group.CustomTelerikNotification {
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
 }
 
 .custom-notification-parent .k-notification-container .k-notification {
@@ -5870,9 +5877,14 @@ ul.blue-dot li::marker {
     font-size: 1rem;
     text-align: center;
     align-items: center;
+    position: fixed;
+    bottom: 50px;
+    top: auto !important;
+    left: auto !important;
+    right: 50px;
 }
-/* telerik notification end */
 
+/* telerik notification end */
 
 
 /* telerik mod start ------------------------------- */
