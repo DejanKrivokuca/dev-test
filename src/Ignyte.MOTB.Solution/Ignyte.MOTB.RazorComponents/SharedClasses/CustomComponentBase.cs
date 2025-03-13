@@ -18,6 +18,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         [Inject]
         protected Csla.IDataPortal<SettingList> settingListPortal { get; set; } = default!;
 
+        [Inject]
         protected ILogger<CustomComponentBase> CustomComponentBaseLogger { get; set; } = default!;
 
         public bool ShowRenderMode { get; private set; }
