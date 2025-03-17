@@ -1,6 +1,6 @@
 ﻿using Ignyte.TournamentBracket;
 
-namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
+namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 {
     public class BracketRoundData : IRoundData
     {

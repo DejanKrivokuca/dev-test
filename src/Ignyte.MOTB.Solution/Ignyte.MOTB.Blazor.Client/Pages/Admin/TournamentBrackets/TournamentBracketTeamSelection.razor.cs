@@ -1,191 +1,161 @@
-﻿using Ignyte.MOTB.BusinessLayer.Teams;
-using Ignyte.AddressDataTree;
-using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+﻿using Microsoft.AspNetCore.Components;
+using Telerik.Blazor.Components;
+
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.Blazor.Client.Services;
+
 using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
-using Ignyte.MOTB.RazorComponents.TournamentBracket;
-using Microsoft.AspNetCore.Components;
-using Ignyte.TournamentBracket.Blazor;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.BusinessLayer.Brackets;
+
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
+
+using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
+using BuisnessLayer = Ignyte.MOTB.BusinessLayer;
+using Csla.Blazor;
+using Ignyte.MOTB.RazorComponents;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
 {
-    public partial class TournamentBracketTeamSelection : TournamentBracketPageWithDropdownListBase
+    public partial class TournamentBracketTeamSelection : CustomComponentBase
     {
-        List<Team> teams { get; set; } = new List<Team>();
-        string message { get; set; } = "";
+        [Inject]
+        protected Csla.IDataPortal<Tournament> tournamentPortal { get; set; } = default!;
 
-        public TournamentBracketTeamSelection()
+        [Inject]
+        protected Csla.IDataPortal<GameList> gameListPortal { get; set; } = default!;
+
+        [Inject]
+        protected Csla.Blazor.ViewModel<GameList> gameListVM { get; set; } = default!;
+
+        [Inject]
+        protected Csla.IDataPortal<BusinessLayer.Games.Game> gamePortal { get; set; } = default!;
+        [Inject]
+        protected Csla.Blazor.ViewModel<BusinessLayer.Games.Game> gameVM { get; set; } = default!;
+
+        [Inject]
+        protected Csla.IDataPortal<TournamentToTeamList> tournamentToTeamListPortal { get; set; } = default!;
+
+        [Inject]
+        protected Csla.IDataPortal<Bracket> bracketPortal { get; set; } = default!;
+        [Inject]
+        protected ViewModel<Bracket> bracketViewModel { get; set; } = default!;
+
+        [Parameter]
+        public Guid? Key { get; set; }
+
+        BracketData? CurrentBracketData;
+
+        TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
         {
-            isSetNullTeamsByRoundPattern = true;
-        }
+            OnTeamBoxClickBehavior = TeamBoxInputSettings.OnTeamBoxClickBehaviorEnum.OpenDropDownListForWinnerChose,
+            IsScoreChangeble = false,
+            IsSeedChangeble = false
+        };
 
-        protected override async Task OnInitializedAsync() 
+        string tournamentName = string.Empty;
+
+        protected override async Task OnInitializedAsync()
         {
-            await base.OnInitializedAsync();
+            // Every page _must_ initialize the state manager
+            await StateManagerInstance.InitializeAsync();
 
-            EventsCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object?>(this, (object? arg) => OpenDropDownList((BoxClickArgs)arg!)));
+            var tournament = await tournamentPortal.FetchAsync(Key);
 
-            foreach (TournamentToTeam tournamentToTeam in tournamentVM.Model.TournamentToTeamItems)
+            var filler = new BracketGameDBFiller(gameListPortal, gameListVM, gamePortal, gameVM);
+            await filler.CheckAndAddNonexistentGamesInDb(tournament.MasterTBracketKey, BracketService.GetBracketType(tournament.BracketSize));
+
+            await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(tournament.MasterTBracketKey));
+            var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(Key));
+            tournamentName = tournament.Name;
+
+            CurrentBracketData = new BracketDto.BracketData()
             {
-                await teamVM.RefreshAsync(() => teamPortal.FetchAsync(tournamentToTeam.TTeamKey));
-
-                teams.Add(teamVM.Model.Clone());
-            }
-        }
-
-        void SelectTeamInDropdown(Team team)
-        {
-            tournamentCell!.GetRound(selectedAddress![0]).GetGame(selectedAddress[1]).SetChildCell(selectedAddress[2], DbTeamToTeamCell(team, Get_TournamentToTeam_By_TTeamKey_FromList((Guid)team.Key!)));
-            ClearRepeatingTeamsInRounds(teamSelectionRoundsCount, team.Name, selectedAddress);
-
-            selectedAddress = null;
-            isDropdownOpen = false;
-
-            StateHasChanged();
-        }
-
-        void ClearRepeatingTeamsInRounds(int roundsCount, string teamName, Address newAddressOfTeam)
-        {
-            for (int r = 0; r < tournamentCell!.ChildCells.Count; r++)
-            { 
-                for (int g = 0; g < tournamentCell!.GetRound(r).ChildCells.Count; g++)
+                BracketKey = tournament.MasterTBracketKey,
+                BracketType = BracketService.GetBracketType(tournament.BracketSize),
+                Games = gameListVM.Model.Select(g => new BracketDto.Game()
                 {
-                    if (!tournamentCell.GetRound(r).ChildCells[g].IsHierarchyCellNullable())
-                    {
-                        for (int t = 0; t < tournamentCell.GetRound(r).GetGame(g).ChildCells.Count; t++)
-                        {
-                            if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[t].IsHierarchyCellNullable())
-                            {
-                                if (!Address.IsAddressesMatch(tournamentCell.GetRound(r).GetGame(g).GetTeam(t).RequestMyAddress(), selectedAddress!))
-                                {
-                                    if (tournamentCell.GetRound(r).GetGame(g).GetTeam(t).Data!.TeamName == teamName)
-                                    {
-                                        tournamentCell.GetRound(r).GetGame(g).SetChildCell(t, new TeamCell(new BracketTeamData()));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        protected override async Task FillTournamentFormDb()
-        {
-            for (int i = 0; i < teamSelectionRoundsCount; i++)
-            {
-                FillRoundEmptyTeams(i);
-
-                await FillEmptyTeamsOfRound(i);
-            }
-        }
-
-        protected void FillRoundEmptyTeams(int roundIndex)
-        {
-            List<int?> roundPattern = pattern![roundIndex];
-
-            for (int g = 0; g < tournamentCell!.GetRound(roundIndex).ChildCells.Count; g++)
-            {
-                if (roundPattern[g] != null)
+                    Key = g.Key ?? Guid.Empty,
+                    Team1TTeamKey = g.Team1TTeamKey,
+                    Team2TTeamKey = g.Team2TTeamKey,
+                    Team1PreviousTGameKey = g.Team1PreviousTGameKey,
+                    Team2PreviousTGameKey = g.Team2PreviousTGameKey,
+                    WinnerTTeamKey = g.WinnerTTeamKey,
+                    Team1Score = g.Team1Score,
+                    Team2Score = g.Team2Score,
+                    RoundNumber = g.RoundNumber,
+                    GameNumber = g.GameNumber
+                }).ToList(),
+                Teams = tournamentTeams.Select(tt => new BracketDto.Team()
                 {
-                    if (roundPattern[g] == 0 || roundPattern[g] == 2)
+                    Key = tt.TTeamKey,
+                    Name = tt.TeamName,
+                    ShortName = tt.TeamShortName,
+                    Seed = tt.Seed,
+                    OverallRecord = tt.OverallRecord,
+                    ConferenceRecord = tt.ConferenceRecord
+                }).ToList()
+            };
+        }
+
+        async Task SaveBracket()
+        {
+            if (CurrentBracketData != null)
+            {
+                if (IsAllTeamBoxFill())
+                {
+                    foreach (var dtoGame in CurrentBracketData.Games)
                     {
-                        tournamentCell.GetRound(roundIndex).GetGame(g).SetChildCell(0, new TeamCell(new BracketTeamData()));
+                        BuisnessLayer.Games.Game blGame = gameListVM.Model.First(g => g.Key == dtoGame.Key);
+
+                        blGame.Team1TTeamKey = dtoGame.Team1TTeamKey;
+                        blGame.Team2TTeamKey = dtoGame.Team2TTeamKey;
+                        blGame.Team1PreviousTGameKey = dtoGame.Team1PreviousTGameKey;
+                        blGame.Team2PreviousTGameKey = dtoGame.Team2PreviousTGameKey;
+                        blGame.WinnerTTeamKey = dtoGame.WinnerTTeamKey;
+                        blGame.Team1Score = dtoGame.Team1Score;
+                        blGame.Team2Score = dtoGame.Team2Score;
+                        blGame.RoundNumber = dtoGame.RoundNumber;
+                        blGame.GameNumber = dtoGame.GameNumber;
                     }
 
-                    if (roundPattern[g] == 1 || roundPattern[g] == 2)
-                    {
-                        tournamentCell.GetRound(roundIndex).GetGame(g).SetChildCell(1, new TeamCell(new BracketTeamData()));
-                    }
+                    await gameListVM.SaveAsync();
 
+                    // Update master bracket
+                    Tournament tournament = await tournamentPortal.FetchAsync(Key);
+                    var bracketKey = tournament.MasterTBracketKey;
+
+                    await bracketViewModel.RefreshAsync(() => bracketPortal.FetchAsync(bracketKey));
+                    await bracketViewModel.SaveAsync();
+
+
+                    if (bracketViewModel.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Initial position of teams is saved.");
+                    }
+                    else
+                    {
+                        TNS.ShowError($"Unable to save.");
+
+                    }
                 }
                 else
                 {
-                    tournamentCell.GetRound(roundIndex).SetChildCell(g, new NullableHierarchyCell());
-                }
-
-            }
-        }
-
-        protected async Task FillEmptyTeamsOfRound(int roundIndex)
-        {
-            // Game list preparing
-            List<Game> dbGamesOfRound = gamesListVM.Model.ToList().Where(f => f.RoundNumber == roundIndex + 1).ToList();
-            dbGamesOfRound.Sort((x, y) => x.GameNumber.CompareTo(y.GameNumber));
-
-            // Filling games
-            for (int gc = 0, g = 0; gc < tournamentCell!.GetRound(roundIndex).ChildCells.Count; gc++)
-            {
-                if (!tournamentCell!.GetRound(roundIndex).ChildCells[gc].IsHierarchyCellNullable())
-                {
-                    if(!tournamentCell!.GetRound(roundIndex).GetGame(gc).ChildCells[0].IsHierarchyCellNullable())
-                    {
-                        await teamVM.RefreshAsync(() => teamPortal.FetchAsync(dbGamesOfRound[g].Team1TTeamKey));
-
-                        if (teamVM.Model != null)
-                        {
-                            tournamentCell!.GetRound(roundIndex).GetGame(gc).SetChildCell(0, DbTeamToTeamCell(teamVM.Model, Get_TournamentToTeam_By_TTeamKey_FromList((Guid)teamVM.Model.Key!)));
-                        }
-                    }
-
-                    if (!tournamentCell!.GetRound(roundIndex).GetGame(gc).ChildCells[1].IsHierarchyCellNullable())
-                    {
-                        await teamVM.RefreshAsync(() => teamPortal.FetchAsync(dbGamesOfRound[g].Team2TTeamKey));
-                        if (teamVM.Model != null)
-                        {
-                            tournamentCell!.GetRound(roundIndex).GetGame(gc).SetChildCell(1, DbTeamToTeamCell(teamVM.Model, Get_TournamentToTeam_By_TTeamKey_FromList((Guid)teamVM.Model.Key!)));
-                        }
-                    }
-
-                    g++;
-                }
-                
-            }
-        }
-
-        async Task SaveInitialBracketPosition()
-        {
-            bool isEmptyCell = false;
-
-            for (int r = 0; r < tournamentCell!.ChildCells.Count; r++)
-            {     
-                for (int g = 0; g < tournamentCell.GetRound(r).ChildCells.Count; g++)
-                {
-                    if (!tournamentCell.GetRound(r).ChildCells[g].IsHierarchyCellNullable())
-                    {
-
-                        for (int t = 0; t < tournamentCell.GetRound(r).GetGame(g).ChildCells.Count; t++)
-                        {
-                            if (!tournamentCell.GetRound(r).GetGame(g).ChildCells[t].IsHierarchyCellNullable())
-                            {
-                                if (tournamentCell.GetRound(r).GetGame(g).GetTeam(t).Data!.TeamName == string.Empty)
-                                {
-                                    isEmptyCell = true;
-                                }
-                            }
-                        }
-                    }
+                    TNS.ShowError($"Unable to save. Please do not leave missing team cells.");
 
                 }
-            }
-
-            if (isEmptyCell)
-            {
-                Logger.LogError("Unable to save. Please do not leave missing team cells.");
-                message = "Unable to save. Please do not leave missing team cells.";
-                TNS.ShowError("Unable to save. Please do not leave missing team cells.");
             }
             else
             {
-                await SaveTournamentInDb();
-                TNS.ShowSuccess($"Initial position of teams is saved.");
-                message = "Initial position of teams saved";
+                throw new NullReferenceException("Impossible to save. CurrentBracketData is 'null'");
             }
+
         }
 
-        private void GoToPickWinners() {
+        private void GoToPickWinners()
+        {
             if (Key == Guid.Empty) return;
             NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/winnerselection/{Key}");
         }
@@ -196,6 +166,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{Key}");
         }
 
-        
+        bool IsAllTeamBoxFill()
+        {
+            BracketDto.Game? unfilledGame = CurrentBracketData!.Games.FirstOrDefault(g => g!.Team1TTeamKey == Guid.Empty || g!.Team2TTeamKey == Guid.Empty, null);
+
+            if (unfilledGame == null)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }

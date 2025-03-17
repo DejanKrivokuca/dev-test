@@ -33,7 +33,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         [Update]
         private async Task UpdateAsync([Inject] IGameDal gameDal)
         {
-             GameDTO gameDTO = new GameDTO()
+            GameDTO gameDTO = new GameDTO()
             {
                 Key = this.Key,
                 TBracketKey = this.TBracketKey,
@@ -76,7 +76,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
 
             await gameDal.InsertAsync(gameDTO);
         }
-        
+
         [Delete]
         private async Task DeleteAsync(Guid key, [Inject] IGameDal gameDal)
         {
@@ -147,6 +147,26 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                     await gameDTO.DeleteAsync((Guid)Key);
                 }
             }
+        }
+
+        [CreateChild]
+        private void CreateChildWithValues(GameDTO data)
+        {
+            Key = data.Key;
+            TBracketKey = data.TBracketKey;
+            Team1TTeamKey = data.Team1TTeamKey;
+            Team1PreviousTGameKey = data.Team1PreviousTGameKey;
+            Team2TTeamKey = data.Team2TTeamKey;
+            Team2PreviousTGameKey = data.Team2PreviousTGameKey;
+            WinnerTTeamKey = data.WinnerTTeamKey;
+            Team1Score = data.Team1Score;
+            Team2Score = data.Team2Score;
+            DateTimeStart = data.DateTimeStart;
+            RoundNumber = data.RoundNumber;
+            GameNumber = data.GameNumber;
+            Team1Name = data.Team1Name;
+            Team2Name = data.Team2Name;
+            DateLastUpdated = data.DateLastUpdated;
         }
     }
 }

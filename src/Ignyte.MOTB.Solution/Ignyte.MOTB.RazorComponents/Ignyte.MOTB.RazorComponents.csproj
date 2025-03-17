@@ -39,6 +39,9 @@
     <Content Update="CSLA\ClearTextInputRow.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
+    <Content Update="TournamentBracket\TournamentBracketLeftToRightV2.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

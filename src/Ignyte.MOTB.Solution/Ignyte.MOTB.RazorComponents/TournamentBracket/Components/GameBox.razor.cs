@@ -1,5 +1,5 @@
 ﻿using Ignyte.AddressDataTree;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
 using Ignyte.TournamentBracket;
 using Ignyte.TournamentBracket.Blazor;
@@ -30,73 +30,6 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
         }
         public BracketTeamData TeamOneData { get; set; }
         public BracketTeamData TeamTwoData { get; set; }
-
-        string GetTooltipText()
-        {
-            string text = "";
-
-            BracketGameData gameData = (GameCell as GameCell)!.Data!;
-
-            // team 1
-            if (GameCell.ChildCells[0] is not NullableHierarchyCell)
-            {
-
-                BracketTeamData team1Data = (GameCell.ChildCells[0] as TeamCell)!.Data!;
-
-
-                text += $"{team1Data.TeamFullName}" + "\r\n";
-                text += $"Seed: {team1Data.Seed}" + "\r\n";
-                text += $"Conference record: {team1Data.ConferenceRecord}" + "\r\n";
-                text += $"Overall record: {team1Data.OverallRecord}" + "\r\n";
-
-                if (gameData.WinnerIndex > -1)
-                {
-                    text += $"Score: {gameData.Score[0]}" + " ";
-
-                    if (gameData.WinnerIndex == 0)
-                    {
-                        text += $"Win" + "\r\n";
-                    }
-                    else
-                    {
-                        text += $"Lose" + "\r\n";
-                    }
-                }
-            }
-
-            if (GameCell.ChildCells[0] is not NullableHierarchyCell && GameCell.ChildCells[1] is not NullableHierarchyCell)
-            {
-                text += "\r\nvs\r\n\r\n";
-            }
-
-            // team 2
-            if (GameCell.ChildCells[1] is not NullableHierarchyCell)
-            {
-                BracketTeamData team2Data = (GameCell.ChildCells[1] as TeamCell)!.Data!;
-
-                text += $"{team2Data.TeamFullName}" + "\r\n";
-                text += $"Seed: {team2Data.Seed}" + "\r\n";
-                text += $"Conference record: {team2Data.ConferenceRecord}" + "\r\n";
-                text += $"Overall record: {team2Data.OverallRecord}" + "\r\n";
-
-                if (gameData.WinnerIndex > -1)
-                {
-                    text += $"Score: {gameData.Score[1]}" + " ";
-
-                    if (gameData.WinnerIndex == 1)
-                    {
-                        text += $"Win" + "\r\n";
-                    }
-                    else
-                    {
-                        text += $"Lose" + "\r\n";
-                    }
-                }
-            }
-
-
-            return text;
-        }
 
         private string FillTeamData()
         {
@@ -158,5 +91,18 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
         }
 
         private const string NotAvailable = "N/A";
+
+        public readonly struct DataProperty
+        {
+            public const string Timestamp = "timestamp";
+            public const string NameOne = "nameone";
+            public const string SeedOne = "seedone";
+            public const string ConferenceRecordOne = "conferencerecordone";
+            public const string OverallRecordOne = "overallrecordone";
+            public const string NameTwo = "nametwo";
+            public const string SeedTwo = "seedtwo";
+            public const string ConferenceRecordTwo = "conferencerecordtwo";
+            public const string OverallRecordTwo = "overallrecordtwo";
+        }
     }
 }

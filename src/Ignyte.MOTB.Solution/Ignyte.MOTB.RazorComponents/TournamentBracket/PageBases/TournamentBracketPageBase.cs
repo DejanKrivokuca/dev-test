@@ -9,8 +9,8 @@ using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.AddressDataTree;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 
 
 

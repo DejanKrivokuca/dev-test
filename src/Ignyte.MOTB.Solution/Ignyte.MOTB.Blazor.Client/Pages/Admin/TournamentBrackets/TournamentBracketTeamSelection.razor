@@ -1,10 +1,8 @@
-﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
-@using Ignyte.MOTB.RazorComponents.TournamentBracket;
-@using Ignyte.MOTB.BusinessLayer.Teams
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket;
 
 @page "/administrator/tournamentbracket/teamselection/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
-@inherits TournamentBracketPageWithDropdownListBase
+@inherits CustomComponentBase
 
 @inject ILogger<TournamentBracketTeamSelection> Logger
 
@@ -14,22 +12,20 @@
 
 <section class="individual-group-table-section individual-bracket-section">
 
-    @if (notFirstRender && gamesListVM.Model != null && teams != null)
+    @if (CurrentBracketData != null)
     {
         <div class="container-fluid container-lg">
-                <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Bracket first edit</FadeInUpTitle>
+            <FadeInUpTitle>Tournament @tournamentName - Bracket first edit</FadeInUpTitle>
 
             <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
-                  <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks />
-                </div> 
+                <TournamentBracketLeftToRightV2 BracketData=@CurrentBracketData TeamBoxInputSettings=@teamBoxInputSettings ShowOnlyFirstTeamPositions="@true" />
+            </div> 
 
-                <div class="group-create-cancel-create-btn mb-4">
-                    <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
-                    <button class="back-btn my-1" @onclick=@GoToPickWinners>Go to Pick winners</button>
-                    <button class="create-btn my-1" @onclick=@SaveInitialBracketPosition>Save initial teams position</button>
-                </div>
-
-                <h4>@message</h4>
+            <div class="group-create-cancel-create-btn mb-4">
+                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
+                <button class="back-btn my-1" @onclick=@GoToPickWinners>Go to Pick winners</button>
+                <button class="create-btn my-1" @onclick=@SaveBracket>Save initial teams position</button>
+            </div>
         </div>
     }
     else
@@ -37,23 +33,6 @@
         <div class="container-fluid container-lg">
             <div class="row">
                 <h2>Loading bracket...</h2>
-            </div>
-        </div>
-    }
-
-    @if (teams != null)
-    {
-        <div class="container-fluid container-lg">
-            <div class="row">
-            <DropdownList 
-            TItem="@Team"
-            Items="@teams"
-            ItemTemplate="@(item => item.Name)"
-            OnItemSelected="@SelectTeamInDropdown"
-            PositionX="@DropdownListPositionX"
-            PositionY="@DropdownListPositionY"
-            IsOpen="@isDropdownOpen" 
-            />
             </div>
         </div>
     }

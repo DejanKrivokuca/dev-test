@@ -1,0 +1,17 @@
+﻿@typeparam TItem
+
+@if (IsOpen)
+{
+    <div class="overlay" @onclick="Close"></div>
+    <div class="dropdown-list" style="top:@GetPositionAsCssString_Y(); left: @GetPositionAsCssString_X();">
+        @foreach (var item in Items)
+        {
+            <div class="dropdown-list-item" @onclick="(() => SelectItem(item))">@ItemTemplate(item)</div>
+        }
+        
+        @if(ChildContent != null)
+        {
+            @ChildContent
+        }
+    </div>
+}

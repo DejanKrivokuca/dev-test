@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.VersionTwo
+﻿namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
 {
     public class Team
     {

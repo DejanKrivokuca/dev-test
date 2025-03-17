@@ -1,11 +1,11 @@
 ﻿using Ignyte.AddressDataTree;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
 using Ignyte.TournamentBracket.Blazor;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.Net;
 using System;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
 {
@@ -49,7 +49,18 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
 
         private void OnScoreInput(ChangeEventArgs e)
         {
-            int num = int.Parse((string)e.Value!);
+            string value = (string)e.Value!;
+            int num;
+
+            if (value != string.Empty)
+            {
+                num = int.Parse((string)e.Value!);
+            }
+            else
+            {
+                num = 0;
+            }
+            
             Score = num;
             Address address = TeamCell.RequestMyAddress();
 

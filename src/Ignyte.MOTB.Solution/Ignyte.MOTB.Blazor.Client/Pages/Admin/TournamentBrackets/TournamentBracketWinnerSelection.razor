@@ -1,34 +1,28 @@
-﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
-@using Ignyte.MOTB.BusinessLayer.Brackets
-@using Ignyte.MOTB.RazorComponents.TournamentBracket
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket
 ﻿
 @page "/administrator/tournamentbracket/winnerselection/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
-@inherits TournamentBracketPageBase
+@inherits CustomComponentBase
 
 @rendermode InteractiveAuto
-
-@inject IDataPortal<Bracket> bracketPortal
-@inject ViewModel<Bracket> bracketViewModel
 
 <PageTitle>Tournament - Edit winner teams</PageTitle>
 
 <section class="individual-group-table-section individual-bracket-section">
-    @if (notFirstRender && gamesListVM.Model != null)
+    @if (CurrentBracketData != null && tournamentName != string.Empty)
     {
         <div class="container">
-            <FadeInUpTitle>Tournament @tournamentVM.Model.Name - Edit winner teams</FadeInUpTitle>
+            <FadeInUpTitle>Tournament @tournamentName - Edit winner teams</FadeInUpTitle>
 
             <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
-                <TournamentBracketLeftToRightWinnerEdit TournamentCell="@tournamentCell" TeamBoxInputSettings="@teamBoxInputSettings"/>
+                <TournamentBracketLeftToRightV2 BracketData=@CurrentBracketData TeamBoxInputSettings="@teamBoxInputSettings" />
             </div>
 
             <div class="group-create-cancel-create-btn mb-5">
                 <button class="back-btn" @onclick=@GoToTournament>Back to Tournament</button>
                 <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
-                <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
+                <button class="create-btn" @onclick=@SaveBracket >Save bracket</button>
             </div>
-            <h4>@message</h4>
         </div>
     }
     else

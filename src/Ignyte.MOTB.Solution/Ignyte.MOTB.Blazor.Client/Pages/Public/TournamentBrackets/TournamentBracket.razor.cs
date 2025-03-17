@@ -1,10 +1,10 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.VersionTwo;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Microsoft.AspNetCore.Components;
-using VersionTwo = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.VersionTwo;
+using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
 {
@@ -15,15 +15,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
         protected Csla.IDataPortal<GameList> gameListPortal { get; set; } = default!;
 
         [Inject]
-        protected Csla.IDataPortal<Tournament> tournamentPortal { get; set; } = default!;
+        protected Csla.Blazor.ViewModel<GameList> gameListVM { get; set; } = default!;
+
+        [Inject]
+        protected Csla.IDataPortal<BusinessLayer.Games.Game> gamePortal { get; set; } = default!;
+        [Inject]
+        protected Csla.Blazor.ViewModel<BusinessLayer.Games.Game> gameVM { get; set; } = default!;
 
         [Inject]
         protected Csla.IDataPortal<TournamentToTeamList> tournamentToTeamListPortal { get; set; } = default!;
 
+        [Inject]
+        protected Csla.IDataPortal<BusinessLayer.Tournaments.Tournament> tournamentPortal { get; set; } = default!;
+
+        BracketDto.BracketData? CurrentBracketData;
+
         [Parameter]
         public Guid? Key { get; set; }
-
-        VersionTwo.BracketData? CurrentBracketData;
 
         protected override async Task OnInitializedAsync()
         {
@@ -35,14 +43,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
             await vm.RefreshAsync(() => groupJoinOfficialPortal.FetchAsync(Key));
 
             var tournament = await tournamentPortal.FetchAsync(Key);
+
+            var filler = new BracketGameDBFiller(gameListPortal, gameListVM, gamePortal, gameVM);
+            await filler.CheckAndAddNonexistentGamesInDb(tournament.MasterTBracketKey, BracketService.GetBracketType(tournament.BracketSize));
+
             var games = (await gameListPortal.FetchAsync(tournament.MasterTBracketKey)).ToList();
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(Key));
 
-            CurrentBracketData = new VersionTwo.BracketData()
+            CurrentBracketData = new BracketDto.BracketData()
             {
                 BracketKey = tournament.MasterTBracketKey,
-                BracketSize = tournament.BracketSize,
-                Games = games.Select(g => new VersionTwo.Game()
+                BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
+                Games = games.Select(g => new BracketDto.Game()
                 {
                     Key = g.Key ?? Guid.Empty,
                     Team1TTeamKey = g.Team1TTeamKey,
@@ -55,7 +67,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
                     RoundNumber = g.RoundNumber,
                     GameNumber = g.GameNumber
                 }).ToList(),
-                Teams = tournamentTeams.Select(tt => new VersionTwo.Team()
+                Teams = tournamentTeams.Select(tt => new BracketDto.Team()
                 {
                     Key = tt.TTeamKey,
                     Name = tt.TeamName,
@@ -67,12 +79,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
             };
         }
 
-        string getCssUpdate(BracketData bracketData)
+        string getCssUpdate(BracketDto.BracketData bracketData)
         {
             var result = string.Empty;
-            switch (bracketData.BracketSize)
+            switch (bracketData.BracketType)
             {
-                case 64:
+                case BracketDto.BracketTypeEnum.Teams64:
                     result = "tournamentbracket-bracket-scrollable-64";
                     break;
                 default:

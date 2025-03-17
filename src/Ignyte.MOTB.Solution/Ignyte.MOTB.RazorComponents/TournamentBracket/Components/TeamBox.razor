@@ -1,6 +1,6 @@
-﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
-@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
 @using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 
 @inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.TeamBox<TeamCell, BracketTeamData>
 
@@ -22,6 +22,7 @@
 		<div class="team-box-seed">
 			@if (InputSettings!.IsSeedChangeble)
 			{
+				//TODO transfer from bind to implementation in TournamentBracketLeftToRight
 				<input type="number" @bind=@((TeamCell as TeamCell)!.Data!.Seed) @oninput=OnSeedInput @onclick:stopPropagation />
 			}
 			else
@@ -41,7 +42,7 @@
 		<div class="team-box-score">
 			@if(InputSettings!.IsScoreChangeble)
 			{
-				<input type="number" value=@Score @oninput=OnScoreInput @onclick:stopPropagation />
+				<input type="number" value=@Score @oninput=OnScoreInput @onclick:stopPropagation style="cursor:pointer"/>
 			}
 			else
 			{

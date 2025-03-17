@@ -1,12 +1,13 @@
 ﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 
 @inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.GameBox<GameCell, BracketGameData>
 
 @if (typeof(GameCell).IsAssignableFrom(GameCell.GetType()))
 {
 
-    <div class="game-box tooltip-target" 
+    <div class="game-box tooltip-target"
          data-timestamp="@FillTeamData()"
          data-nameone="@TeamOneData.TeamFullName"
          data-seedone="@TeamOneData.Seed"

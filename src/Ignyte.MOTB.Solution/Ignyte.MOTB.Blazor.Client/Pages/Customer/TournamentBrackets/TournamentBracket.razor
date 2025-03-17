@@ -1,6 +1,6 @@
 ﻿@page "/customer/tournamentbracket/view/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
-@inherits TournamentBracketPageBase
+@inherits CustomComponentBase
 
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
@@ -11,49 +11,79 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.Blazor.Client.Services
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.Components
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
+<TelerikRootComponent>
+    <TelerikTooltip TargetSelector=".tooltip-target">
+        <Template>
+            @{
+                var dataAttributes = context.DataAttributes;
+                <div class="bracket-tooltip">
 
-<section class="individual-group-table-section individual-bracket-section">
-    @if (vm.Model != null)
-    {
-        <div class="container-fluid container-lg">
-            <div class="row align-items-center mb-5">
-                <div class="col-md-7">
-                    <div class="individual-group-section-title">
-                        <h4>@vm.Model.TournamentName</h4>
+                    <h5>@dataAttributes[GameBox.DataProperty.NameOne]</h5>
+                    <ul>
+                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
+                    </ul>
+
+                    <p class="separator"><span>vs</span></p>
+
+                    <h5>@dataAttributes[GameBox.DataProperty.NameTwo]</h5>
+                    <ul>
+                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
+                    </ul>
+
+                </div>
+            }
+        </Template>
+
+    </TelerikTooltip>
+    <section class="individual-group-table-section individual-bracket-section">
+        @if (vm.Model != null)
+        {
+            <div class="container-fluid container-lg">
+                <div class="row align-items-center mb-5">
+                    <div class="col-md-7">
+                        <div class="individual-group-section-title">
+                            <h4>@vm.Model.TournamentName</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="view-bracket-button-section">
+                            <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate,vm.Model.GroupKey)))">Join Now</button>
+                            <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">View Leaderboard</button>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-5">
-                <div class="view-bracket-button-section">
-                    <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate,vm.Model.GroupKey)))">Join Now</button>
-                    <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">View Leaderboard</button>
-                </div>
+            </div>
+        }
+        else
+        {
+            <div class="container-fluid container-lg">
+                <div class="row">
+                    <h2>Loading groupJoinOfficial...</h2>
                 </div>
             </div>
-        </div>
-    }
-    else
-    {
-        <div class="container-fluid container-lg">
-            <div class="row">
-                <h2>Loading groupJoinOfficial...</h2>
-            </div>
-        </div>
-    }
+        }
 
-    @if (notFirstRender && gamesListVM.Model != null)
-    {
-         <div class="container-fluid container-lg container-lg tournamentbracket-bracket-scrollable-down-lg">
-             <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks/>
-         </div>
-    }
-    else
-    {
-        <div class="container-fluid container-lg">
-            <div class="row">
-               <h2>Loading bracket...</h2>
+        @if (CurrentBracketData != null)
+        {
+
+            <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
+                <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" />
             </div>
-        </div>
-    }
-</section>
+        }
+        else
+        {
+            <div class="container-fluid container-lg">
+                <div class="row">
+                    <h2>Loading bracket...</h2>
+                </div>
+            </div>
+        }
+    </section>
+</TelerikRootComponent>

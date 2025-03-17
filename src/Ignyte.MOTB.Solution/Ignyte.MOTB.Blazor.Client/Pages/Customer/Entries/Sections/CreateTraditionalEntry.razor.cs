@@ -1,30 +1,23 @@
-﻿using Csla.Blazor;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
+﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Microsoft.AspNetCore.Components.Web;
-using Ignyte.MOTB.BusinessLayer.FantasyEntries;
 using Ignyte.MOTB.BusinessLayer.TraditionalEntries;
-using Microsoft.JSInterop;
-using Telerik.SvgIcons;
-using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType;
 using Ignyte.TournamentBracket.Blazor;
 using Ignyte.MOTB.BusinessLayer.Service;
-
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
+using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.Games;
+using Ignyte.MOTB.RazorComponents.TournamentBracket;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
     public partial class CreateTraditionalEntry : CustomComponentBase
     {
-        [Inject]
-        protected Csla.Blazor.ViewModel<Game> gameViewModel { get; set; } = default!;
-        [Inject]
-        protected Csla.IDataPortal<Game> gamePortal { get; set; } = default!;
 
         [Inject]
         protected TournamentBracketService tournamentBracketService { get; set; } = default!;
@@ -50,13 +43,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private string _renderMode = "unknown";
         private Tournament? CurrentTournament { get; set; }
         private List<Game> tournamentGames = new List<Game>();
-        BracketWinnerSelection? bracketWinnerSelection;
-
 
         private List<TraditionalEntry> traditionalEntries = new List<TraditionalEntry>();
         private bool IsModalLoading;
         private Guid _userId;
         private bool? isCreateActionAllowed { get; set; }
+
+        TournamentBracketLeftToRightV2 tournamentBracket = new TournamentBracketLeftToRightV2();
+
+        TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
+        {
+            OnTeamBoxClickBehavior = TeamBoxInputSettings.OnTeamBoxClickBehaviorEnum.AutomaticWinnerControl,
+            IsScoreChangeble = false,
+            IsSeedChangeble = false
+        };
+
+        BracketDto.BracketData? CurrentBracketData;
 
         #region Component Events
 
@@ -142,14 +144,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         Guid userId = await GetUserId();
                         traditionalEntryViewModel.Model.TIdentityUserId = userId;
                         traditionalEntryViewModel.Model.CreatedBy = await GetUserName();
-                        var newGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+                        var newGames = getGamesFromBracket(traditionalEntryViewModel.Model);
                         traditionalEntryViewModel.Model.GameList.AddRange(newGames);
                         await traditionalEntryViewModel.SaveAsync();
                         traditionalEntryKey = traditionalEntryViewModel.Model.Key;
                         break;
                     case PageOperation.Edit:
                         traditionalEntryViewModel.Model.LastUpdatedBy = await GetUserName();
-                        var oldGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+                        var oldGames = getGamesFromBracket(traditionalEntryViewModel.Model);
                         traditionalEntryViewModel.Model.GameList.Clear();
                         traditionalEntryViewModel.Model.GameList.AddRange(oldGames);
                         await traditionalEntryViewModel.SaveAsync();
@@ -172,9 +174,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
+
+
         public void PickForMe()
         {
-            var currentGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+            var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
             currentGames.OrderBy(g => g.RoundNumber);
             var lastRound = currentGames.Select(g => g.RoundNumber).Max();
             var allWinnersAreSelected = currentGames.All(g => g.WinnerTTeamKey != null);
@@ -212,7 +216,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
             }
 
-            bracketWinnerSelection?.ReloadGames(currentGames);
+            setGamesToBracket(currentGames);
+            tournamentBracket.Refresh();
         }
 
         private async Task TraditionalEntryViewModel_Saved()
@@ -258,7 +263,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             var gamesToLoad = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();
 
-            var currentGames = bracketWinnerSelection?.GetBracketGames() ?? new List<Game>();
+            var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
             currentGames.OrderBy(g => g.RoundNumber);
 
             foreach (var game in currentGames)
@@ -271,43 +276,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 game.WinnerTTeamKey = gameToLoad?.WinnerTTeamKey;
             }
 
-            bracketWinnerSelection?.ReloadGames(currentGames);
-
+            setGamesToBracket(currentGames);
+            tournamentBracket.Refresh();
             TNS.ShowInfo("Existing Traditional Entry loaded");
         }
         #endregion
 
-        #region Bracket setup
-        private Guid GetBracketKey()
-        {
-            Guid bracketKey = Guid.Empty;
-            switch (_currentOperation)
-            {
-                case PageOperation.Add:
-                    bracketKey = Guid.Empty;
-                    break;
-                case PageOperation.Edit:
-                    bracketKey = traditionalEntryViewModel.Model.TBracketKey;
-                    break;
-                default:
-                    break;
-            }
 
-            return bracketKey;
-        }
-
-        private int GetBracketSize()
-        {
-            return CurrentTournament?.BracketSize ?? 0;
-        }
-
-        private List<Game> GetBracketInitialGames()
-        {
-            return tournamentGames;
-        }
-
-
-        #endregion
 
         private async Task DataLoadForAddOperation(Guid? groupToTournamentKey)
         {
@@ -319,12 +294,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
 
+            // Get Games
             var games = (await gameListPortal.FetchAsync(CurrentTournament.MasterTBracketKey)).ToList();
             BrockeConnectionWithOldBracketAndGames(games);
             if (games != null)
             {
                 tournamentGames.AddRange(games);
             }
+            // Get Teams
+            var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
+            LoadDataTotheBracket(CurrentTournament, tournamentGames, tournamentTeams);
 
             // Validate if create acttion is allowed            
             var ea = await entryActionPortal.CreateAsync();
@@ -346,11 +325,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                 officialTournamentToGameTypeKey = traditionalEntry.TOfficialTournamentToGameTypeKey;
 
+                // Get Games
                 var games = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();
                 if (games != null)
                 {
                     tournamentGames.AddRange(games);
                 }
+
+                // Get Teams
+                var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
+                LoadDataTotheBracket(CurrentTournament, tournamentGames, tournamentTeams);
             }
         }
 
@@ -398,6 +382,101 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
+        private void LoadDataTotheBracket(Tournament tournament, List<Game> games, TournamentToTeamList tournamentTeams)
+        {
+            CurrentBracketData = new BracketDto.BracketData()
+            {
+                BracketKey = tournament.MasterTBracketKey,
+                BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
+                Games = games.Select(g => new BracketDto.Game()
+                {
+                    Key = g.Key ?? Guid.Empty,
+                    Team1TTeamKey = g.Team1TTeamKey,
+                    Team2TTeamKey = g.Team2TTeamKey,
+                    Team1PreviousTGameKey = g.Team1PreviousTGameKey,
+                    Team2PreviousTGameKey = g.Team2PreviousTGameKey,
+                    WinnerTTeamKey = g.WinnerTTeamKey,
+                    Team1Score = g.Team1Score,
+                    Team2Score = g.Team2Score,
+                    RoundNumber = g.RoundNumber,
+                    GameNumber = g.GameNumber
+                }).ToList(),
+                Teams = tournamentTeams.Select(tt => new BracketDto.Team()
+                {
+                    Key = tt.TTeamKey,
+                    Name = tt.TeamName,
+                    ShortName = tt.TeamShortName,
+                    Seed = tt.Seed,
+                    OverallRecord = tt.OverallRecord,
+                    ConferenceRecord = tt.ConferenceRecord
+                }).ToList()
+            };
+        }
+
+        #region Bracket data communication
+        private List<Game> getGamesFromBracket(TraditionalEntry traditionalEntry)
+        {
+            var result = new List<Game>();
+            if (CurrentBracketData != null)
+            {
+                foreach (var bracketGame in CurrentBracketData.Games)
+                {
+                    var game = transformGameFromBracket(bracketGame, traditionalEntry);
+                    result.Add(game);
+                }
+            }
+            else
+            {
+                result = new List<Game>();
+            }
+
+            return result;
+        }
+
+        private Game transformGameFromBracket(BracketDto.Game game, TraditionalEntry traditionalEntry)
+        {
+            GameDTO gameDTO = new GameDTO();
+            gameDTO.Key = game.Key;
+            if (traditionalEntry.TBracketKey != Guid.Empty)
+            {
+                gameDTO.TBracketKey = traditionalEntry.TBracketKey;
+            }
+            gameDTO.Team1TTeamKey = game.Team1TTeamKey;
+            gameDTO.Team2TTeamKey = game.Team2TTeamKey;
+            gameDTO.Team1PreviousTGameKey = game.Team1PreviousTGameKey;
+            gameDTO.Team2PreviousTGameKey = game.Team2PreviousTGameKey;
+            gameDTO.WinnerTTeamKey = game.WinnerTTeamKey;
+            gameDTO.Team1Score = game.Team1Score;
+            gameDTO.Team2Score = game.Team2Score;
+            gameDTO.RoundNumber = game.RoundNumber;
+            gameDTO.GameNumber = game.GameNumber;
+
+            var result = gameChildPortal.CreateChild(gameDTO);
+
+            return result;
+        }
+
+        private void setGamesToBracket(List<Game> games)
+        {
+
+            CurrentBracketData!.Games.Clear();
+            CurrentBracketData!.Games.AddRange(games.Select(g => new BracketDto.Game()
+            {
+                Key = g.Key ?? Guid.Empty,
+                Team1TTeamKey = g.Team1TTeamKey,
+                Team2TTeamKey = g.Team2TTeamKey,
+                Team1PreviousTGameKey = g.Team1PreviousTGameKey,
+                Team2PreviousTGameKey = g.Team2PreviousTGameKey,
+                WinnerTTeamKey = g.WinnerTTeamKey,
+                Team1Score = g.Team1Score,
+                Team2Score = g.Team2Score,
+                RoundNumber = g.RoundNumber,
+                GameNumber = g.GameNumber
+            }
+            ));
+        }
+        #endregion
+
         /// <summary>
         /// 
         /// </summary>
@@ -406,6 +485,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
         {
             return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
+        }
+
+        string getCssUpdate(BracketDto.BracketData bracketData)
+        {
+            var result = string.Empty;
+            switch (bracketData.BracketType)
+            {
+                case BracketDto.BracketTypeEnum.Teams64:
+                    result = "tournamentbracket-bracket-scrollable-64";
+                    break;
+                default:
+                    result = "tournamentbracket-bracket-scrollable-down-lg";
+                    break;
+            }
+            return result;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData;
+﻿using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
 {

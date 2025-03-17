@@ -1,13 +1,13 @@
 ﻿using Ignyte.TournamentBracket;
 
-namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData
+namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 {
     public class BracketTeamData : ITeamData
     {
         public string TeamName { get; set; } = string.Empty;
 
         public string TeamFullName { get; set; } = string.Empty;
-        
+
         public string TeamShortName { get; set; } = string.Empty;
 
         public int Seed { get; set; }

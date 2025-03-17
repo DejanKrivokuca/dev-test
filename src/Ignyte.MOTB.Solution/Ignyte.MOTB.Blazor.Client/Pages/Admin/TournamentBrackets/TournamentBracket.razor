@@ -4,20 +4,15 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket;
 
 @attribute [Authorize(Roles = "Administrator")]
-@inherits TournamentBracketPageBase
+@inherits CustomComponentBase
 
 @rendermode InteractiveAuto
 
 <MainContainer>
     <h1>Tournament bracket view</h1>
 
-    @if (notFirstRender && gamesListVM.Model != null)
+    @if (CurrentBracketData != null)
     {
-        <TournamentBracketLeftToRight TournamentCell="@tournamentCell" EventsCallbacks=@EventsCallbacks
-        />
-    }
-    else
-    {
-        <h2>Loading bracket...</h2>
+        <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData"/>
     }
 </MainContainer>

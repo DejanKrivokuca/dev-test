@@ -1,0 +1,36 @@
+﻿@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
+
+@if (!firstRender)
+{
+    <section>
+        <div class="container">
+            <LeftToRight 
+                TTournamentCell="@TournamentCell" TTournamentData="BracketTournamentData"
+                TRoundCell=@RoundCell TRoundData=@BracketRoundData TRoundHeader=@RoundHeader
+                TGameCell=@GameCell TGameData=@BracketGameData TGameBox=@GameBox
+                TTeamCell=@TeamCell TTeamData=@BracketTeamData TTeamBox=@TeamBox
+        
+                Tournament=@tournamentCell
+                EventCallbacks=EventsCallbacks
+                Extensions=@Extensions
+
+                LineStroke="Gray"
+                GameBoxVerticalIndent="40" 
+            />
+        </div>
+    </section>
+
+    if (DropdownList != null)
+    {
+        <BracketDropdownList TItem=@Team @ref=@DropdownList />
+    }
+    
+}
+else
+{
+    <h2>Loading bracket...</h2>
+}
