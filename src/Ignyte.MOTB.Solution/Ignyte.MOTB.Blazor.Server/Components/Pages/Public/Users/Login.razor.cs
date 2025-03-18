@@ -103,11 +103,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 MessageData.Message = "Confirm email before login.";
                 MessageData.AlertType = StatusMessage.AlertType.Information;
                 NavigationManagerInstance.NavigateTo("/emailconfirmationneeded");
-
             }
             else
             {
-                TNS.ShowError("Invalid credentials");
+                MessageData.Message = "Login failed. Wrong username or password.";
+                MessageData.AlertType = StatusMessage.AlertType.Error;
+                TNS.ShowError("Login failed. Wrong username or password.");
             }
         }
 
