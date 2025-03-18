@@ -430,6 +430,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 result = new List<Game>();
             }
 
+            result = result.OrderBy(x => x.RoundNumber).ToList();
+
             return result;
         }
 

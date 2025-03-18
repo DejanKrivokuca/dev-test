@@ -13,6 +13,8 @@
 
     @if (CurrentBracketData != null)
     {
-        <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData"/>
+        <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
+            <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" />
+        </div>
     }
 </MainContainer>

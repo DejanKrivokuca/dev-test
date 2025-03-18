@@ -78,5 +78,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                 }).ToList()
             };
         }
+
+        string getCssUpdate(BracketDto.BracketData bracketData)
+        {
+            var result = string.Empty;
+            switch (bracketData.BracketType)
+            {
+                case BracketDto.BracketTypeEnum.Teams64:
+                    result = "tournamentbracket-bracket-scrollable-64";
+                    break;
+                default:
+                    result = "tournamentbracket-bracket-scrollable-down-lg";
+                    break;
+            }
+            return result;
+        }
     }
 }

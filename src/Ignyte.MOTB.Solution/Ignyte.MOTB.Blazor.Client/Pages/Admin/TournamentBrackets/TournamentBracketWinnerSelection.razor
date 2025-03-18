@@ -14,7 +14,7 @@
         <div class="container">
             <FadeInUpTitle>Tournament @tournamentName - Edit winner teams</FadeInUpTitle>
 
-            <div class="my-5 tournamentbracket-bracket-scrollable-down-lg">
+            <div class="my-5 tournamentbracket-bracket-scrollable-down-lg  @getCssUpdate(CurrentBracketData)">
                 <TournamentBracketLeftToRightV2 BracketData=@CurrentBracketData TeamBoxInputSettings="@teamBoxInputSettings" />
             </div>
 
