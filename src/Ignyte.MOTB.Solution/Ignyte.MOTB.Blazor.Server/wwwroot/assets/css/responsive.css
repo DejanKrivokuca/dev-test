@@ -1610,7 +1610,7 @@
     .official-tournament-dashboard-icon-number {
         border: 1px solid #008CD6;
         position: relative;
-        padding: 19px;
+        /*padding: 19px;*/
         border-radius: 6px;
     }
 
@@ -1634,7 +1634,7 @@
 
     .official-tournament-dashboard-number {
         text-align: center;
-        margin-left: 50px;
+        /*margin-left: 50px;*/
     }
 
         .official-tournament-dashboard-number h5 {
@@ -2618,10 +2618,6 @@
 
     .official-tournament-dashboard-group-card a {
         padding: 38px 19px;
-    }
-
-    .official-tournament-dashboard-icon-number {
-        /*margin: 0px 5px;*/
     }
 
     .official-tournament-dashboard-number h5 {
