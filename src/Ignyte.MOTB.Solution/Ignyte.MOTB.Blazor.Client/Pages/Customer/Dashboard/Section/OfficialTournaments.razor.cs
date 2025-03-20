@@ -17,8 +17,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
         }
 
         private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
-
         private string _renderMode = "unknown";
 
         #region Razor Events
@@ -30,22 +28,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
-            await LoadGroupToTournamentData(string.Empty);
-        }
-
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-
-                }
+                await LoadGroupToTournamentData(string.Empty);
             }
-            return Task.CompletedTask;
         }
 
         private const int TimerValue = 300;
@@ -70,7 +56,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
         private async Task LoadGroupToTournamentData(string tournamentNameSearcTerm)
         {
             var currentUserId = await GetUserId();
-            var mainCriteria = new GroupToTournamentListQueryPageObject() { GroupIsOfficial = true, SortBy = String.Empty, Take = Int32.MaxValue, Skip = 0, TournamentNameSearchTerm = tournamentNameSearcTerm, CurrentUserId = currentUserId };
+            var mainCriteria = new GroupToTournamentListQueryPageObject()
+            {
+                GroupIsOfficial = true,
+                SortBy = String.Empty,
+                Take = Int32.MaxValue,
+                Skip = 0,
+                TournamentNameSearchTerm = tournamentNameSearcTerm,
+                CurrentUserId = currentUserId,
+                TournamentIsNotFinished = true
+            };
 
             string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
             await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));

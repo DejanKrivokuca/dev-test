@@ -49,30 +49,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         }
 
         /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
@@ -86,10 +62,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            currentUserId = await GetUserId();
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
 
-            Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
-            await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
+                currentUserId = await GetUserId();
+                Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
+                await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
+            }
 
             if (successSave)
             {
@@ -99,7 +79,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 
         public static string GetOrdinal(int number)
         {
-            if(number == 0)
+            if (number == 0)
             {
                 return "N/A";
             }

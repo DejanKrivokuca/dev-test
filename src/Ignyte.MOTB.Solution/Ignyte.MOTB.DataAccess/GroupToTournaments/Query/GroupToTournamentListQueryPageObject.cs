@@ -20,5 +20,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments.Query
         public Guid? TournamentKey { get; set; } = null;
         public Guid? CurrentUserId { get; set; } = null;
 
+        public bool? TournamentIsNotFinished { get; set; } = null;
     }
 }

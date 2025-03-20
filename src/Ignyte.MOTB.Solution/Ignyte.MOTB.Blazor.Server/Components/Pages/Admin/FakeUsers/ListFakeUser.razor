@@ -18,11 +18,19 @@
 <PageTitle>FakeUsers</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
-    <StaticText>
+       <StaticText>
         <h4>
-            <p>Loading FakeUsers...</p>
+            <p>Loading FakeUsers App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+       <StaticText>
+        <h4>
+            <p>Loading FakeUsers Data...</p>
         </h4>
     </StaticText>
 }

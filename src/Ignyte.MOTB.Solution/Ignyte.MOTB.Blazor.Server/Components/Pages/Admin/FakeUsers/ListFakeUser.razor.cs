@@ -29,12 +29,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
         private GridItemsProvider<FakeUser>? _fakeUserListProvider;
 
-        
+
         [Parameter]
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
-        public ListFakeUser(){}
+        public ListFakeUser() { }
 
         /// <summary>
         /// 
@@ -101,31 +101,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        _fakeUserListGrid.RefreshDataAsync();
-                    }
-                }
-            }
-
-            return base.OnAfterRenderAsync(firstRender);
-
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
@@ -137,16 +112,20 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                
-                var mainFakeUserListQueryPageObject = new FakeUserListQueryPageObject();
-                var mainJsonData = JsonConvert.SerializeObject(mainFakeUserListQueryPageObject);
-                await vm.RefreshAsync(() => fakeUserListPortal.FetchAsync(mainJsonData, ""));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    var mainFakeUserListQueryPageObject = new FakeUserListQueryPageObject();
+                    var mainJsonData = JsonConvert.SerializeObject(mainFakeUserListQueryPageObject);
+                    await vm.RefreshAsync(() => fakeUserListPortal.FetchAsync(mainJsonData, ""));
+                }
 
                 if (successSave)
                 {
                     TNS.ShowSuccess("Successfully saved fakeUsers");
                 }
-                
+
                 DefineListProviderLambda();
             }
             catch (Exception ex)
@@ -156,7 +135,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 // Optionally log the error
             }
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -191,7 +170,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                     else
                     {
                         return GridItemsProviderResult.From(
-                            items: (List<FakeUser>) [],
+                            items: (List<FakeUser>)[],
                             totalItemCount: 0);
                     }
                 }
@@ -201,7 +180,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                     TNS.ShowError($"Data fetch failed. {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<FakeUser>(
-                        items: (List<FakeUser>) [],
+                        items: (List<FakeUser>)[],
                         totalItemCount: 0);
                 }
             };

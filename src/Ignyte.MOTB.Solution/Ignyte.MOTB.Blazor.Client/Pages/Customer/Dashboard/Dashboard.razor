@@ -24,10 +24,20 @@
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
-@if (vm.Model == null || !IsInteractive)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Dashboard</p>
+        <h4>
+            <p>Loading Dashboard App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Dashboard Data...</p>
+        </h4>
     </StaticText>
 }
 else
@@ -96,7 +106,7 @@ else
                                                         </div>
                                                     </div>
                                                 </div>
-                                                @if(group.NumberOfTournaments > 0) 
+                                                @if (group.NumberOfTournaments > 0)
                                                 {
                                                     <div class="col-6">
                                                         <div class="official-tournament-dashboard-icon-number">
@@ -109,7 +119,7 @@ else
                                                         </div>
                                                     </div>
                                                 }
-                                                @if(group.IsPublic.HasValue && !group.IsPublic.Value)
+                                                @if (group.IsPublic.HasValue && !group.IsPublic.Value)
                                                 {
                                                     @if (group.NumberOfTournaments == 1)
                                                     {

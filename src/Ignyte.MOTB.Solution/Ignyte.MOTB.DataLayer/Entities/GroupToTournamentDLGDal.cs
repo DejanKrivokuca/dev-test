@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
 using Newtonsoft.Json;
+using Ignyte.MOTB.DataLayer.Other;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -180,7 +181,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Source = AppDomain.CurrentDomain.FriendlyName
                 };
                 await dbGroupToUser.InsertAsync(true);
-                
+
                 groupToTournament.Key = dbGroupToTournament.Key;
 
                 TransactionHelper.CommitTransaction();
@@ -902,6 +903,20 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 predict = predict + " AND " + predictTournamentKey;
             }
+
+            var predictTournamentIsNotFinishedOperator = GroupToTournamentListQueryPageObject.TournamentIsNotFinished.GetValueOrDefault() ? ">" : "<";
+            var predictTournamentIsNotFinished = $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                                                                        $"WHERE {TTournamentFields.DateTimeEnd} {predictTournamentIsNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+
+            if (predict == String.Empty && GroupToTournamentListQueryPageObject.TournamentIsNotFinished != null)
+            {
+                predict = predictTournamentIsNotFinished;
+            }
+            else if (predict != String.Empty && GroupToTournamentListQueryPageObject.TournamentIsNotFinished != null)
+            {
+                predict = predict + " AND " + predictTournamentIsNotFinished;
+            }
+
 
             return predict;
         }
