@@ -67,7 +67,7 @@ else
         </div>
 
         <div class="row wow fadeInLeft" data-wow-delay="500ms">
-            <div class="individual-group-table-total-section table-responsive">
+            <div class="individual-group-table-total-section table-responsive mt-2 mt-lg-3 pb-2">
                 <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                     <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
