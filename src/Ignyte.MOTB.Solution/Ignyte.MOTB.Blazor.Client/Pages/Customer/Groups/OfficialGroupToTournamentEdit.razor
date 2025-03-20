@@ -7,6 +7,7 @@
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Users
 
@@ -22,16 +23,18 @@
 
 @inject IDataPortal<EntryList> entryListPortal
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
 @inject IDataPortal<User> userPortal
 
 @inject ViewModel<EntryList> vmEntryList
+@inject IDataPortal<EntryAction> entryActionPortal
 
-@inject ILogger<GroupTournamentEdit> Logger
+@inject ILogger<OfficialGroupToTournamentEdit> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 <p style="background-color:red;color:white">@groupToTournamentViewModel.ViewModelErrorText</p>
 
-@if (groupToTournamentViewModel.Model == null || !IsInteractive)
+@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || !IsInteractive)
 {
     <MainContainer>
         <div class="row">
@@ -64,18 +67,29 @@ else
                     </div>
                     <div class="col-xl">
                         <div class="view-bracket-button-section">
-                            @if(gameTypeName == "Traditional")
+                        @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                        {
+                            @if (gameTypeName == "Traditional")
                             {
-                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
+                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
                             }
-                            else if(gameTypeName == "Fantasy")
+                            else if (gameTypeName == "Fantasy")
                             {
-                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
+                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
                             }
                             else
                             {
-                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2">New Entry</a> <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
+                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
                             }
+                        }
+                        else
+                        {
+                            <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
+                            <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                        }
                         </div>
                     </div>
                 </div>
@@ -134,7 +148,23 @@ else
                                             <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
                                             <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
                                             <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</div>
+                                                @if (IsEditDisabled(entry))
+                                                {
+                                                    <div class="official-tournament-card-team-icon">
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                                    {
+                                                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                    }
+                                                }
                                             </TemplateColumn>
                                         </QuickGrid>
                                         <Paginator State="@_pagination" />

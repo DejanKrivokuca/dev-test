@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Ignyte.MOTB.DataAccess.Entries.Model;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -278,6 +279,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
 
                 await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwner(entry);
 
                 var dbEntry = new TFantasyEntry()
                 {
@@ -335,6 +337,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             try
             {
                 await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwner(entry);
 
                 if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(entry.Key)))
                 {
@@ -437,6 +440,22 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 throw new Exception("GroupToTournament does not exist!!");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private Task CheckIfEntryOwner(FantasyEntryDTO entry)
+        {
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId) is false)
+            {
+                throw new Exception("User is not an owner of the entry!!!");
+            }
+
+            return Task.CompletedTask;
         }
 
         /// <summary>

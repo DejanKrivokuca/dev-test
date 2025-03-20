@@ -13,6 +13,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
 
         public Guid? Key { get; set; }
         public Guid TIdentityUserId { get; set; }
+        public Guid? AccessUserId { get; set; }
         public Guid? TOfficialTournamentToGameTypeKey { get; set; }
         public Guid? TGroupToTournamentKey { get; set; }
         public string Name { get; set; } = string.Empty;

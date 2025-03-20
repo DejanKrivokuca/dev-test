@@ -1,6 +1,7 @@
 ﻿using Csla;
 using Csla.Data;
 using Ignyte.MOTB.BusinessLayer.Games;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 using Ignyte.MOTB.DataAccess.Games;
 
@@ -38,7 +39,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
             {
-                DataMapper.Map(data, this, ignoreList: ["GameList"]);
+                DataMapper.Map(data, this, ignoreList: ["GameList", "AccessUserId"]);
 
                 var childDataPortal = childPortalFactory.GetPortal<GameList>();
                 LoadProperty(GameListProperty, childDataPortal.FetchChild(data.Key));
@@ -54,6 +55,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                 var data = new TraditionalEntryDTO
                 {
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,
@@ -93,6 +95,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                 {
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TBracketKey = TBracketKey,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
@@ -136,6 +139,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                 {
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TBracketKey = TBracketKey,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,

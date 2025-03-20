@@ -292,6 +292,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
 
                 await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwner(entry);
 
                 // Create bracket
                 var dbBracket = new TBracket()
@@ -366,6 +367,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             try
             {
                 await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwner(entry);
 
                 if (await TTraditionalEntry.ExistsAsync(new TTraditionalEntryPrimaryKey(entry.Key)))
                 {
@@ -430,6 +432,22 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 throw new Exception("GroupToTournament does not exist!!");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private Task CheckIfEntryOwner(TraditionalEntryDTO entry)
+        {
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId) is false)
+            {
+                    throw new Exception("User is not an owner of the entry!!!");
+            }
+
+            return Task.CompletedTask;
         }
 
         /// <summary>

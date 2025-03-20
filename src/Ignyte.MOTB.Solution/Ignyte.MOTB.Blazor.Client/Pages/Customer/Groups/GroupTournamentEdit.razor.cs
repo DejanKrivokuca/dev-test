@@ -160,6 +160,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

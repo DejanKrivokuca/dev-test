@@ -39,7 +39,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
             {
-                DataMapper.Map(data, this, ignoreList: ["FantasyDraftedTeamList"]);
+                DataMapper.Map(data, this, ignoreList: ["FantasyDraftedTeamList", "AccessUserId"]);
 
                 var childDataPortal = childPortalFactory.GetPortal<FantasyDraftedTeamList>();
                 LoadProperty(FantasyDraftedTeamListProperty, childDataPortal.FetchChild(data.Key));
@@ -55,6 +55,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                 var data = new FantasyEntryDTO()
                 {
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,
@@ -83,6 +84,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                 {
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,
@@ -126,6 +128,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                 {
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,

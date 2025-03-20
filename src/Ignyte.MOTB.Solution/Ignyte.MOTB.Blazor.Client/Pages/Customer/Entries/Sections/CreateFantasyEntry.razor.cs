@@ -51,6 +51,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private Guid _userId;
         private bool? isCreateActionAllowed { get; set; }
 
+        public bool? IsEntryOwner { get; set; } = true;
+
         #region Component Events
 
         protected override async Task OnInitializedAsync()
@@ -414,10 +416,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="fantasyEntry"></param>
         /// <returns></returns>
-        private async Task DataLoadForEditOperation(FantasyEntry fantasyEntry)
+        private async Task DataLoadForEditOperation(FantasyEntry? fantasyEntry)
         {
-            if (vm.Model != null)
+            if (fantasyEntry != null)
             {
+                IsEntryOwner = fantasyEntry.TIdentityUserId == _userId;
                 officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
                 var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;

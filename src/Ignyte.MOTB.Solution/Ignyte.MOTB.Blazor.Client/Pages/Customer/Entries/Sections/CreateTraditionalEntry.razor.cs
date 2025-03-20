@@ -49,6 +49,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private Guid _userId;
         private bool? isCreateActionAllowed { get; set; }
 
+        public bool? IsEntryOwner { get; set; } = true;
+
         TournamentBracketLeftToRightV2 tournamentBracket = new TournamentBracketLeftToRightV2();
 
         TeamBoxInputSettings teamBoxInputSettings { get; set; } = new TeamBoxInputSettings()
@@ -283,7 +285,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         #endregion
 
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupToTournamentKey"></param>
+        /// <returns></returns>
         private async Task DataLoadForAddOperation(Guid? groupToTournamentKey)
         {
             var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
@@ -315,10 +321,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             this.isCreateActionAllowed = traditionalEntryAction.IsAllowed;
         }
 
-        private async Task DataLoadForEditOperation(TraditionalEntry traditionalEntry)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="traditionalEntry"></param>
+        /// <returns></returns>
+        private async Task DataLoadForEditOperation(TraditionalEntry? traditionalEntry)
         {
             if (traditionalEntry != null)
             {
+                IsEntryOwner = traditionalEntry.TIdentityUserId == _userId;
                 var groupToTournament =
                     await groupToTournamentPortal.FetchAsync(traditionalEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;
