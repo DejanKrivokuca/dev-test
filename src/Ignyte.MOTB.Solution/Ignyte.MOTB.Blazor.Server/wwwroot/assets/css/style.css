@@ -5329,6 +5329,13 @@ h6.group-subtitle {
 
 /* global and helpers start */
 
+html body .check-red, html body div .check-red, .check-red {
+    border: solid 3px red !important;
+}
+html body .check-blue, html body div .check-blue, .check-blue {
+    border: solid 3px blue !important;
+}
+
 .icon-child-reset [class^="fa"] {
     position: initial;
     top: initial;
