@@ -25,15 +25,21 @@
 @inject IDataPortal<Tournament> tournamentPortal
 @inject IDataPortal<EntryAction> entryActionPortal
 @inject ViewModel<FantasyEntry> vm
-@inject ILogger<FantasyEntry> Logger
+@inject ILogger<CreateFantasyEntry> Logger
 
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Fantasy Entry ...</p>
+        <p>Loading Fantasy Entry App...</p>
+    </StaticText>
+}
+else if( vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null)
+{
+    <StaticText>
+        <p>Loading Fantasy Entry Data...</p>
     </StaticText>
 }
 else

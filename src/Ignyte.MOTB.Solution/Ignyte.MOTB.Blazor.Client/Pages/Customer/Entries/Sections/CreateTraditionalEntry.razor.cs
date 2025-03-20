@@ -75,29 +75,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             traditionalEntryViewModel.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             traditionalEntryViewModel.Saved += async () => await TraditionalEntryViewModel_Saved();
-            _userId = await GetUserId();
 
-            if (Key is null)
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                // Create new traditional entry
-                _currentOperation = PageOperation.Add;
-                await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.CreateAsync());
-                if (groupToTournamentId != null)
+                IsInteractive = true;
+
+                _userId = await GetUserId();
+                if (Key is null)
                 {
-                    await DataLoadForAddOperation(groupToTournamentId);
-                    if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                    // Create new traditional entry
+                    _currentOperation = PageOperation.Add;
+                    await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.CreateAsync());
+                    if (groupToTournamentId != null)
                     {
-                        TNS.ShowError("Maximum number of entries is already created");
+                        await DataLoadForAddOperation(groupToTournamentId);
+                        if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                        {
+                            TNS.ShowError("Maximum number of entries is already created");
+                        }
                     }
                 }
-            }
-            else
-            {
-                // Update existing traditional entry
-                _currentOperation = PageOperation.Edit;
-                await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(Key));
-                await DataLoadForEditOperation(traditionalEntryViewModel.Model);
-                isCreateActionAllowed = true;
+                else
+                {
+                    // Update existing traditional entry
+                    _currentOperation = PageOperation.Edit;
+                    await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(Key));
+                    await DataLoadForEditOperation(traditionalEntryViewModel.Model);
+                    isCreateActionAllowed = true;
+                }
             }
         }
 
@@ -111,17 +116,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             if (firstRender)
             {
                 await tournamentBracketService.EnsureJsLoadedAsync();
-
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
 
                 if (successSave)
                 {

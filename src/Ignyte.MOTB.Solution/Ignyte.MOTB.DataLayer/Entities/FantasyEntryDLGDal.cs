@@ -1,16 +1,14 @@
-﻿using System.Diagnostics.CodeAnalysis;
-
-using Ignyte.MOTB.DataAccess;
+﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
+using Ignyte.MOTB.DataAccess.Entries.Model;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Model;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Query;
-using Ignyte.MOTB.DataAccess.Games;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
-using Ignyte.MOTB.DataAccess.Entries.Model;
-using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
+using Newtonsoft.Json;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -318,8 +316,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError("Insert Fantasy Entry failed with {ExceptionObject}", ex);
-                throw ex;
+                var objectAsString = JsonConvert.SerializeObject(entry, new JsonSerializerSettings() { MaxDepth = 5 });
+                _logger.LogInformation(objectAsString);
+                _logger.LogError("Insert Fantasy Entry failed with {ExceptionObject} for entry {FantasyEntryObject}", ex, objectAsString);
+                throw;
             }
 
             return await Task.FromResult(entry);

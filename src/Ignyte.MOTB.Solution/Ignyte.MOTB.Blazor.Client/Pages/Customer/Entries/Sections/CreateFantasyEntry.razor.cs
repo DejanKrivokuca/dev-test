@@ -66,29 +66,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
             vm.Saved += async () => await FantasyEntryViewModel_Saved();
-            _userId = await GetUserId();
 
-            if (Key is null)
+
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                // Create new fantasy entry
-                await vm.RefreshAsync(() => fantasyEntryPortal.CreateAsync());
-                _currentOperation = PageOperation.Add;
-                if (groupToTournamentId != null)
+                IsInteractive = true;
+
+                _userId = await GetUserId();
+
+                if (Key is null)
                 {
-                    await DataLoadForAddOperation();
-                    if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                    // Create new fantasy entry
+                    await vm.RefreshAsync(() => fantasyEntryPortal.CreateAsync());
+                    _currentOperation = PageOperation.Add;
+                    if (groupToTournamentId != null)
                     {
-                        TNS.ShowError("Maximum number of entries is already created");
+                        await DataLoadForAddOperation();
+                        if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                        {
+                            TNS.ShowError("Maximum number of entries is already created");
+                        }
                     }
                 }
-            }
-            else
-            {
-                // Update existing fantasy entry
-                await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(Key));
-                _currentOperation = PageOperation.Edit;
-                await DataLoadForEditOperation(vm.Model);
-                isCreateActionAllowed = true;
+                else
+                {
+                    // Update existing fantasy entry
+                    await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(Key));
+                    _currentOperation = PageOperation.Edit;
+                    await DataLoadForEditOperation(vm.Model);
+                    isCreateActionAllowed = true;
+                }
             }
         }
 
@@ -101,17 +108,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             if (firstRender)
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-
                 if (successSave)
                 {
                     TNS.ShowSuccess("Successfully saved entry");
@@ -141,6 +137,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         Guid userId = await GetUserId();
                         vm.Model.TIdentityUserId = userId;
                         vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.FantasyDraftedTeamList.Clear();
+                        Logger.LogInformation($"Selected teams count before distinct: {selectedTeams.Count}");
+                        selectedTeams = selectedTeams.DistinctBy(t => t.TTeamKey).ToList();
+                        Logger.LogInformation($"Selected teams count after distinct: {selectedTeams.Count}");
                         foreach (var team in selectedTeams)
                         {
                             var dtoElement = new FantasyDraftedTeamDTO()
@@ -246,6 +246,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             //selectedTeams.AddRange(selectedElements);
 
             selectedTeams = AddRandomElementsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap);
+            selectedTeams = ReorderTeams(selectedTeams);
 
             TNS.ShowInfo("Pick For Me selected");
             return Task.CompletedTask;
@@ -353,6 +354,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     selectedTeams.Add(team);
                 }
             });
+            selectedTeams = ReorderTeams(selectedTeams);
         }
 
         /// <summary>
@@ -398,6 +400,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             // Get teams
             tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+            tournamentToTeams = ReorderTeams(tournamentToTeams);
 
             fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
 
@@ -428,6 +431,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 // Get all teams
                 tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+                tournamentToTeams = ReorderTeams(tournamentToTeams);
                 var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
 
                 // Get currently selected teams
@@ -458,6 +462,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
 
                 selectedTeams.Add(tournamentToTeam);
+                selectedTeams = ReorderTeams(selectedTeams);
             }
         }
 
@@ -468,6 +473,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private void RemoveTeam(TournamentToTeam tournamentToTeam)
         {
             selectedTeams.Remove(tournamentToTeam);
+            selectedTeams = ReorderTeams(selectedTeams);
         }
 
         /// <summary>
@@ -522,6 +528,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
         {
             return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
+        }
+
+        private List<TournamentToTeam> ReorderTeams(List<TournamentToTeam> teams)
+        {
+            return teams.OrderBy(t => t.Seed).ThenBy(t => t.TeamName).ToList();
         }
     }
 }
