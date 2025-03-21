@@ -90,7 +90,7 @@ else
                                     <div class="below-title-btn-container btn-group-responsive-max-768">
                                         @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                         {
-                                            <button class="btn-base btn-sky-blue popup-target" @onclick="PickForMe">Pick For Me</button>
+                                            <button class="btn-base btn-sky-blue popup-target" @onclick="@( () => PopupRef?.Show() )">Pick For Me</button>
                                             <TelerikPopup @ref="@PopupRef"
                                                           AnchorSelector=".popup-target"
                                                           AnimationType="@AnimationType.SlideDown"
@@ -101,7 +101,7 @@ else
                                                           VerticalOffset="-10"
                                                           Width="300px"
                                                           Height="100px">
-                                                <RandomizePicks OnGenerateClicked="@( () => PopupRef?.Hide() )"></RandomizePicks>
+                                                <RandomizePicks OnGenerateClicked="PickForMe"></RandomizePicks>
                                             </TelerikPopup>
                                             <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
                                         }
