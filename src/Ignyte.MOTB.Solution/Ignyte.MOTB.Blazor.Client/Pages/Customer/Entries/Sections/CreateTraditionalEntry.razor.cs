@@ -13,6 +13,7 @@ using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.Bra
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.RazorComponents.TournamentBracket;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
@@ -37,6 +38,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
+        private TelerikPopup? PopupRef { get; set; }
+
 
         private PageOperation _currentOperation = PageOperation.Edit;
         public bool IsInteractive { get; set; }
@@ -174,46 +177,47 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public void PickForMe()
         {
-            var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
-            currentGames.OrderBy(g => g.RoundNumber);
-            var lastRound = currentGames.Select(g => g.RoundNumber).Max();
-            var allWinnersAreSelected = currentGames.All(g => g.WinnerTTeamKey != null);
-            foreach (var game in currentGames)
-            {
-                // Add winners only for not selected games
-                // If all winners are selected, select all winners again
-                if (allWinnersAreSelected || game.WinnerTTeamKey == null)
-                {
-                    // Chose winner
-                    Random r = new Random();
-                    int rInt = r.Next(1, 3); // random int 1 or 2
-                    var randomGameTeamWinnerKey = rInt == 1 ? game.Team1TTeamKey : game.Team2TTeamKey;
-                    game.WinnerTTeamKey = randomGameTeamWinnerKey;
-                    // Set winner as next round team
-                    var nextRoundTeam1TGame = currentGames.FirstOrDefault(g => g.Team1PreviousTGameKey.Equals(game.Key));
-                    var nextRoundTeam2TGame = currentGames.FirstOrDefault(g => g.Team2PreviousTGameKey.Equals(game.Key));
-                    if (nextRoundTeam1TGame != null && nextRoundTeam2TGame == null)
-                    {
-                        nextRoundTeam1TGame.Team1TTeamKey = randomGameTeamWinnerKey;
-                    }
-                    else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame != null)
-                    {
-                        nextRoundTeam2TGame.Team2TTeamKey = randomGameTeamWinnerKey;
-                    }
-                    else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame == null && game.RoundNumber == lastRound)
-                    {
-                        // no next games for last round
-                    }
-                    else
-                    {
-                        Logger.LogError("Games are not properly setup, game (round,number ) =({RoundNumber}, {GameNumber})", game.RoundNumber, game.GameNumber);
-                        TNS.ShowError($"Games are not properly setup, game (round,number ) =({game.RoundNumber},{game.GameNumber})");
-                    }
-                }
-            }
+            PopupRef?.Show();
+            //var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
+            //currentGames.OrderBy(g => g.RoundNumber);
+            //var lastRound = currentGames.Select(g => g.RoundNumber).Max();
+            //var allWinnersAreSelected = currentGames.All(g => g.WinnerTTeamKey != null);
+            //foreach (var game in currentGames)
+            //{
+            //    // Add winners only for not selected games
+            //    // If all winners are selected, select all winners again
+            //    if (allWinnersAreSelected || game.WinnerTTeamKey == null)
+            //    {
+            //        // Chose winner
+            //        Random r = new Random();
+            //        int rInt = r.Next(1, 3); // random int 1 or 2
+            //        var randomGameTeamWinnerKey = rInt == 1 ? game.Team1TTeamKey : game.Team2TTeamKey;
+            //        game.WinnerTTeamKey = randomGameTeamWinnerKey;
+            //        // Set winner as next round team
+            //        var nextRoundTeam1TGame = currentGames.FirstOrDefault(g => g.Team1PreviousTGameKey.Equals(game.Key));
+            //        var nextRoundTeam2TGame = currentGames.FirstOrDefault(g => g.Team2PreviousTGameKey.Equals(game.Key));
+            //        if (nextRoundTeam1TGame != null && nextRoundTeam2TGame == null)
+            //        {
+            //            nextRoundTeam1TGame.Team1TTeamKey = randomGameTeamWinnerKey;
+            //        }
+            //        else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame != null)
+            //        {
+            //            nextRoundTeam2TGame.Team2TTeamKey = randomGameTeamWinnerKey;
+            //        }
+            //        else if (nextRoundTeam1TGame == null && nextRoundTeam2TGame == null && game.RoundNumber == lastRound)
+            //        {
+            //            // no next games for last round
+            //        }
+            //        else
+            //        {
+            //            Logger.LogError("Games are not properly setup, game (round,number ) =({RoundNumber}, {GameNumber})", game.RoundNumber, game.GameNumber);
+            //            TNS.ShowError($"Games are not properly setup, game (round,number ) =({game.RoundNumber},{game.GameNumber})");
+            //        }
+            //    }
+            //}
 
-            setGamesToBracket(currentGames);
-            tournamentBracket.Refresh();
+            //setGamesToBracket(currentGames);
+            //tournamentBracket.Refresh();
         }
 
         private async Task TraditionalEntryViewModel_Saved()
