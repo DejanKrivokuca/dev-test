@@ -8,12 +8,11 @@
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Games
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Components
-@using Telerik.SvgIcons
-@using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -90,19 +89,7 @@ else
                                     <div class="below-title-btn-container btn-group-responsive-max-768">
                                         @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                         {
-                                            <button class="btn-base btn-sky-blue popup-target" @onclick="PickForMe">Pick For Me</button>
-                                            <TelerikPopup @ref="@PopupRef"
-                                                          AnchorSelector=".popup-target"
-                                                          AnimationType="@AnimationType.SlideDown"
-                                                          AnchorHorizontalAlign="PopupAnchorHorizontalAlign.Left"
-                                                          AnchorVerticalAlign="PopupAnchorVerticalAlign.Center"
-                                                          AnimationDuration="200"
-                                                          HorizontalOffset="5"
-                                                          VerticalOffset="-10"
-                                                          Width="300px"
-                                                          Height="100px">
-                                                <RandomizePicks OnGenerateClicked="@( () => PopupRef?.Hide() )"></RandomizePicks>
-                                            </TelerikPopup>
+                                            <button class="btn-base btn-sky-blue" @onclick="PickForMe">Pick For Me</button>
                                             <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
                                         }
                                         else
