@@ -175,10 +175,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
 
 
-        public void PickForMe(int weightFactor)
+        public void PickForMe()
         {
-            Console.WriteLine($"Received value: {weightFactor}");
-            PopupRef?.Hide();
+            PopupRef?.Show();
             //var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
             //currentGames.OrderBy(g => g.RoundNumber);
             //var lastRound = currentGames.Select(g => g.RoundNumber).Max();
