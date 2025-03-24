@@ -83,7 +83,8 @@
                                     <div class="faq-content">
                                         <div class="team-details-section">
                                             <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
+                                                <div class="team-details-inner-list-total-section cta-fake-btn" title="For more details, click here." onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
+                                                    <i class="fa-regular fa-chevron-right cta-fake-btn-icon"></i>
                                                     <div class="team-details-inner-list-title">
                                                         <h5>Tournament:</h5>
                                                     </div>
@@ -137,8 +138,8 @@
                                                     <div class="points-gametype-section justify-content-center">
                                                         @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
                                                         {
-                                                            <div @onclick:stopPropagation="true" @onclick:preventDefault="true" style="width: 100%">
-                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                                            <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
+                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-lg btn-primary px-sm-4 px-md-5">
                                                                     New Entry
                                                                 </a>
                                                             </div>

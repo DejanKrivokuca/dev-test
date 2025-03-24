@@ -513,7 +513,7 @@
             margin-bottom: 9px;
         }
 
-            .faq-tab li a {
+            .faq-tab li a:not(.btn) {
                 display: block;
                 width: 100%;
                 height: auto;
@@ -2481,7 +2481,7 @@
         margin-bottom: 2px;
     }
 
-    .bracket-tournament-filter-section .faq-tab li a {
+    .bracket-tournament-filter-section .faq-tab li a:not(.btn) {
         background: transparent;
     }
 
@@ -2636,7 +2636,11 @@
         width: 35px;
         height: 35px;
         font-size: 16px;
-        margin-right: -1px;
+        margin-right: 3px;
+    }
+
+    .group-dashboard-home-desktop-top-icon a:last-of-type {
+        margin-right: 0;
     }
 
     #filter-btn-Modal .modal-content {
@@ -2872,7 +2876,7 @@
         font-size: 14px;
     }
 
-    .faq-tab li a {
+    .faq-tab li a:not(.btn) {
         padding: 18px 8px;
     }
 

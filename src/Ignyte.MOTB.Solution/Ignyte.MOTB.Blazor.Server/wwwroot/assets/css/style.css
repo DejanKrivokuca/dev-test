@@ -5096,8 +5096,57 @@ h6.group-subtitle {
     .btn-motb-orange:hover {
         background: #3A4178;
     }
-/* buttons end */
 
+
+.cta-fake-btn {
+    border: solid 2px #008CD6 !important;
+    border-radius: 7px;
+    position: relative;
+    padding-left: 30px !important;
+    padding-right: 25px !important;
+    margin-left: -15px;
+    margin-right: -15px;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+    .cta-fake-btn:hover, .cta-fake-btn:active {
+        background-color: #008CD6;
+        color: #fff !important;
+    }
+
+        .cta-fake-btn:hover h5, .cta-fake-btn:active h5 {
+            color: #fff !important;
+        }
+
+    .cta-fake-btn .bracket-name-image-section {
+        margin-top: 5px !important;
+    }
+
+.cta-fake-btn-icon, .faq-tab li .cta-fake-btn-icon {
+    color: #008CD6;
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: auto;
+    font-size: 24px;
+}
+
+.cta-fake-btn:hover .cta-fake-btn-icon, .faq-tab li .cta-fake-btn:hover .cta-fake-btn-icon,
+.cta-fake-btn:active .cta-fake-btn-icon, .faq-tab li .cta-fake-btn:active .cta-fake-btn-icon {
+    color: #fff;
+}
+
+.cta-fake-btn-icon {
+    display: none;
+}
+
+.cta-fake-btn .cta-fake-btn-icon {
+    display: inline-block;
+}
+
+/* buttons end */
 /* motb message start */
 .motb-message {
     display: flex;
