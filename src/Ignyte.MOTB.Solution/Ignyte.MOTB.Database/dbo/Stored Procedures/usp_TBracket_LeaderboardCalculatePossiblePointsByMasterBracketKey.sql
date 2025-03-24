@@ -1,4 +1,5 @@
 ﻿
+
 /*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : usp_TBracket_PointsCaluculationByPrimaryKey
@@ -114,7 +115,7 @@ declare @isPossibleWinner bit
         -- Update points for this customer entry within Leaderboard 
 		if( @TraditionalPossiblePoints > 0)
 			begin
-				select 'Traditional Entry possible points!', @TraditionalEntryKey, @TraditionalBracketKey, @TraditionalEntryName, @TraditionalPossiblePoints
+				-- select 'Traditional Entry possible points!', @TraditionalEntryKey, @TraditionalBracketKey, @TraditionalEntryName, @TraditionalPossiblePoints
 				update [TLeaderboardRecord] 
 				set [PossiblePoints] = @TraditionalPossiblePoints
 				where [TTraditionalEntryKey] = @TraditionalEntryKey
@@ -241,7 +242,7 @@ declare @FantasyTeam_loopExit  bit
         -- Update points for this customer entry within Leaderboard 
 		if( @FantasyPossiblePoints > 0)
 			begin
-				select 'Fanatasy Entry possible points!', @FantasyEntryKey, @FantasyEntryName, @FantasyPossiblePoints
+				-- select 'Fanatasy Entry possible points!', @FantasyEntryKey, @FantasyEntryName, @FantasyPossiblePoints
 				update [TLeaderboardRecord] 
 				set [PossiblePoints] = @FantasyPossiblePoints
 				where [TFantasyEntryKey] = @FantasyEntryKey

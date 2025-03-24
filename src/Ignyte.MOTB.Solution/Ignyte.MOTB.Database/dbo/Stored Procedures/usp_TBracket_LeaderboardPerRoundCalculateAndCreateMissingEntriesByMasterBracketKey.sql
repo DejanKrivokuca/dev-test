@@ -2,6 +2,9 @@
 
 
 
+
+
+
 /*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : usp_TBracket_PointsCaluculationByPrimaryKey
@@ -42,7 +45,7 @@ begin
 	
 	set @numberOfRounds = CEILING(log(@numberOfTeams)/log(2))
 
-	select @numberOfRounds
+	--PRINT @numberOfRounds
 
 	-- ***** Leaderboard entries
 	declare @Outer_loop integer
