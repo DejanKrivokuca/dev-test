@@ -2975,7 +2975,7 @@ textarea {
     position: relative;
     /*padding: 19px;*/
     border-radius: 6px;
-    min-height:60px;
+    min-height: 60px;
 }
 
 .official-tournament-dashboard-icon {
@@ -4971,6 +4971,43 @@ h6.group-subtitle {
         box-shadow: 0 0 10px 0 rgba(0,0,0,0.1);
         margin: 0 5px;
     }
+
+@media (max-width: 575.98px) {
+    .paginator {
+        font-size: 14px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+}
+
+@media (max-width: 480px) {
+    .paginator {
+        font-size: 13px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 4px;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+}
+@media (max-width: 360px) {
+    .paginator {
+        font-size: 12px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 3px;
+            border-radius: 3px;
+            margin: 0 2px;
+        }
+}
+
+
 /* quickgrid table end */
 
 /* smaller table start */
@@ -5390,6 +5427,7 @@ h6.group-subtitle {
 html body .check-red, html body div .check-red, .check-red {
     border: solid 3px red !important;
 }
+
 html body .check-blue, html body div .check-blue, .check-blue {
     border: solid 3px blue !important;
 }
@@ -5410,13 +5448,13 @@ ul.blue-dot {
     list-style: disc;
 }
 
-ul.blue-dot li {
-    margin-bottom: 1rem;
-}
+    ul.blue-dot li {
+        margin-bottom: 1rem;
+    }
 
-ul.blue-dot li::marker {
-    color: #008cd6;
-}
+        ul.blue-dot li::marker {
+            color: #008cd6;
+        }
 
 .element-highlighted {
     border: 2px solid #00BAF2 !important;
@@ -5479,6 +5517,10 @@ ul.blue-dot li::marker {
 .d-flex-items-v-center {
     display: flex !important;
     align-items: center !important;
+}
+
+.pr-075 {
+    padding-right: 0.75rem !important;
 }
 
 .img-h-100-w-auto {
@@ -5550,7 +5592,7 @@ ul.blue-dot li::marker {
 .fade-in {
     -webkit-animation: fadeIn 2s;
     animation: fadeIn 2s;
-    opacity:0;
+    opacity: 0;
 }
 
 @-webkit-keyframes fadeIn {
@@ -5584,7 +5626,7 @@ ul.blue-dot li::marker {
 .fade-in-05 {
     -webkit-animation: fadeIn05 2s;
     animation: fadeIn05 2s;
-    opacity:0;
+    opacity: 0;
 }
 
 @-webkit-keyframes fadeIn05 {
@@ -5673,6 +5715,10 @@ ul.blue-dot li::marker {
     .px-4-down-xl {
         padding-right: 1.5rem !important;
         padding-left: 1.5rem !important;
+    }
+
+    .pr-075-down-xl {
+        padding-right: 0.75rem !important;
     }
 }
 
@@ -5876,11 +5922,11 @@ ul.blue-dot li::marker {
         transition: all 0.2s ease-in-out;
         background-size: 100%;
         position: fixed;
-        top:17px;
-        z-index:1050;
-        left:50%;
+        top: 17px;
+        z-index: 1050;
+        left: 50%;
         transform: translateX(-50%);
-        opacity:0.5;
+        opacity: 0.5;
     }
 
         .modal-popup-image .btn-close:hover {
@@ -5900,11 +5946,11 @@ ul.blue-dot li::marker {
 
 .bracket-image img + .icon-hover {
     position: absolute;
-    right:15px;
-    top:15px;
+    right: 15px;
+    top: 15px;
     font-size: 3em;
     color: #fff;
-    opacity:0;
+    opacity: 0;
     transition: all 0.2s ease-in-out;
     z-index: 5;
 }
@@ -5917,7 +5963,7 @@ ul.blue-dot li::marker {
 
 /* telerik notification start */
 .custom-notification-parent {
-/*  position: absolute;
+    /*  position: absolute;
     left: auto;
     transform: none;
     z-index: 9876;*/
@@ -5983,11 +6029,12 @@ ul.blue-dot li::marker {
 .bracket-tooltip {
     color: #fff;
 }
+
     .bracket-tooltip h5 {
         font-size: 14px;
         margin-bottom: 6px;
         color: #fff;
-        letter-spacing:0.03em;
+        letter-spacing: 0.03em;
     }
 
     .bracket-tooltip p {
@@ -6003,25 +6050,25 @@ ul.blue-dot li::marker {
             color: rgba(255,255,255,0.8);
         }
 
-        .bracket-tooltip p.separator::before {
-            display: block;
-            content: "";
-            position: absolute;
-            height: 1px;
-            width: 100%;
-            background-color: rgba(255,255,255,0.2);
-            left:0;
-            top: 50%;
-            z-index:1;
-        }
+            .bracket-tooltip p.separator::before {
+                display: block;
+                content: "";
+                position: absolute;
+                height: 1px;
+                width: 100%;
+                background-color: rgba(255,255,255,0.2);
+                left: 0;
+                top: 50%;
+                z-index: 1;
+            }
 
-        .bracket-tooltip p.separator span {
-            display: inline-block;
-            padding: 0 4px;
-            background: #2c5f80;
-            position: relative;
-            z-index:5;
-        }
+            .bracket-tooltip p.separator span {
+                display: inline-block;
+                padding: 0 4px;
+                background: #2c5f80;
+                position: relative;
+                z-index: 5;
+            }
 
 
     .bracket-tooltip ul {
@@ -6029,20 +6076,24 @@ ul.blue-dot li::marker {
         margin: 0 0 5px 0;
         color: rgba(255,255,255,0.8);
     }
-    .bracket-tooltip ul li {
-        margin-bottom: 3px;
-    }
-        .bracket-tooltip ul li:last-of-type {
-            margin-bottom: 0;
+
+        .bracket-tooltip ul li {
+            margin-bottom: 3px;
         }
+
+            .bracket-tooltip ul li:last-of-type {
+                margin-bottom: 0;
+            }
+
         .bracket-tooltip ul .value {
             color: #fff;
             font-size: 13px;
-            font-weight:600;
+            font-weight: 600;
         }
-    .bracket-tooltip ul:last-of-type {
-        margin-bottom: 1px;
-    }
+
+        .bracket-tooltip ul:last-of-type {
+            margin-bottom: 1px;
+        }
 /* telerik tab strip start */
 .group-name-short-name-field-input-label .k-datetimepicker {
     border-radius: 9px !important;

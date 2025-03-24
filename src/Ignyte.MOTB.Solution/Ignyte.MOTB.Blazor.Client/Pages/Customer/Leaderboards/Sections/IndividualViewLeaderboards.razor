@@ -121,7 +121,8 @@ else
         </div>
 
         <div class="row wow fadeInLeft" data-wow-delay="500ms">
-            <div class="individual-group-table-total-section table-responsive">
+            <div class="individual-group-table-total-section">
+                <div class="table-responsive pb-2">
                 <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                     <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
@@ -134,6 +135,7 @@ else
                     <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
                 </QuickGrid>
                 <Paginator State="@_pagination" />
+            </div>
             </div>
         </div>
     </TelerikRootComponent>
