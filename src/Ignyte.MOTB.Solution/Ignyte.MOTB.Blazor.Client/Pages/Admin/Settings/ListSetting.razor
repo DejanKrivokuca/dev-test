@@ -71,9 +71,9 @@ else
                             <PropertyColumn Property="@(p => p.Description)" Title="@Description" class="align-middle text-start description-width" Sortable="true"/>
 
                             <TemplateColumn Context="setting" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting/{setting.Key}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailssetting/{setting.Key}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteSetting(setting.Key))">Delete</div>
+                                <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting/{setting.Key}"))">Edit</div>
+                                <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailssetting/{setting.Key}"))">Details</div>
+                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSetting(setting.Key))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>

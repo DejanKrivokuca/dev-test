@@ -106,11 +106,11 @@ else
                                         {
                                             @if (entry.IsEntryValidForEdit ?? true)
                                             {
-                                                <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
                                             }
                                         }
                                     </TemplateColumn> 

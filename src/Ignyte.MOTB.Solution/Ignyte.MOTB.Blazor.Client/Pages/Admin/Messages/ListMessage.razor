@@ -69,9 +69,9 @@ else
                     <PropertyColumn Property="@(p => p.MessageText)" Title="Message" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.DateTimeSent)" Title="Created date" class="align-middle text-start name-width" Sortable="true" />
                     <TemplateColumn Context="message" class="text-center multi-button-rounded">
-                            <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editmessage/{message.Key}"))">Edit</div>
-                            <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsmessage/{message.Key}"))">Details</div>
-                        <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteMessage(message.Key))">Delete</div>
+                            <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editmessage/{message.Key}"))">Edit</div>
+                            <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsmessage/{message.Key}"))">Details</div>
+                            <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteMessage(message.Key))">Delete</div>
                     </TemplateColumn>
                 </QuickGrid>
                 @* <Paginator State="@_pagination" /> *@

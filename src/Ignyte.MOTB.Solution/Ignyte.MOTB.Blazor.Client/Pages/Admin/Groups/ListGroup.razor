@@ -100,9 +100,9 @@ else
                             <PropertyColumn Property="@(p => p.IsPublic)" Title="Is Public" class="align-middle text-start" />
                             <PropertyColumn Property="@(p => p.IsOfficial)" Title="Is Official" class="align-middle text-start" />
                             <TemplateColumn Context="group" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
+                                <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
+                                <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
+                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination" />

@@ -71,11 +71,11 @@ else
                         <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                             @if (entry.IsEntryValidForEdit.HasValue && entry.IsEntryValidForEdit.Value)
                             {
-                                <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
                             }
                         </TemplateColumn>
                     </QuickGrid>
@@ -168,11 +168,11 @@ else
                                             <div class="join-group-table-btn">
                                                 @if (entry.IsEntryValidForEdit.HasValue && entry.IsEntryValidForEdit.Value)
                                                 {
-                                                    <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
                                                 }
                                                 else
                                                 {
-                                                    <button type="button" class="btn btn-outline-primary m-1" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
                                                 }
                                             </div>
                                         </div>

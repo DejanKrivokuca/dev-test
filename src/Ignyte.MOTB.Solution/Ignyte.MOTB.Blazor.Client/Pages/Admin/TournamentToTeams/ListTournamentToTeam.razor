@@ -58,9 +58,9 @@ else
 
 
             <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournamentToTeam/{tournamentToTeam.Key}"))">Edit</div>
-                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournamentToTeam/{tournamentToTeam.Key}"))">Details</div>
-                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteTournamentToTeam(tournamentToTeam.Key))">Delete</div>
+                <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournamentToTeam/{tournamentToTeam.Key}"))">Edit</div>
+                <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournamentToTeam/{tournamentToTeam.Key}"))">Details</div>
+                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTournamentToTeam(tournamentToTeam.Key))">Delete</div>
             </TemplateColumn>
         </QuickGrid>
         <Paginator State="@_pagination"/>
@@ -105,9 +105,9 @@ else
                                 <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start name-width" Sortable="true" />
 
                                 <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                                    <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournamentToTeam/{tournamentToTeam.Key}"))">Edit</div>
-                                    <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournamentToTeam/{tournamentToTeam.Key}"))">Details</div>
-                                    <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteTournamentToTeam(tournamentToTeam.Key))">Delete</div>
+                                    <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournamentToTeam/{tournamentToTeam.Key}"))">Edit</div>
+                                    <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournamentToTeam/{tournamentToTeam.Key}"))">Details</div>
+                                    <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTournamentToTeam(tournamentToTeam.Key))">Delete</div>
                                 </TemplateColumn>
                             </QuickGrid>
                             <Paginator State="@_pagination" />
