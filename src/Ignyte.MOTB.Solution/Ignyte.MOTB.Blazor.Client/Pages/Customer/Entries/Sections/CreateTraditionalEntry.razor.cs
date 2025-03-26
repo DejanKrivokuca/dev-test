@@ -197,6 +197,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 case PageOperation.Edit:
                     await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
                     TNS.ShowSuccess("Traditional entry is saved.");
+                    ResetUI();
                     StateHasChanged();
                     break;
                 default:
@@ -216,7 +217,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             IsModalLoading = true;
             traditionalEntries = (await traditionalEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).OrderBy(entry => entry.Name).ToList();
             IsModalLoading = false;
+            ResetUI();
             await InvokeAsync(() => StateHasChanged());
+        }
+
+        private void ResetUI()
+        {
+            PopupRef?.Hide();
         }
 
         private async Task SelectTraditionalEntry(TraditionalEntry traditionalEntry)
