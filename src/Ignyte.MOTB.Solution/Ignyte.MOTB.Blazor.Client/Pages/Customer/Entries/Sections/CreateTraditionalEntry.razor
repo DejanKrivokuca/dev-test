@@ -8,11 +8,12 @@
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Games
-@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+@using Telerik.SvgIcons
+@using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -86,10 +87,21 @@ else
                             <div class="group-dashboard-home-desktop-top-title-icon-section">
                                 <div class="individual-group-section-title">
                                     <h4 class="mb-3">@CurrentTournament?.Name Traditional Tournament Entry</h4>
-                                    <div class="below-title-btn-container btn-group-responsive-max-768">
+                                    <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                         @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                         {
-                                            <button class="btn-base btn-sky-blue" @onclick="PickForMe">Pick For Me</button>
+                                            <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@( () => PopupRef?.Show() )">Pick For Me</TelerikButton>
+                                            <TelerikPopup @ref="@PopupRef"
+                                                          AnchorSelector=".popup-target"
+                                                          AnimationType="@AnimationType.SlideDown"
+                                                          AnchorHorizontalAlign="PopupAnchorHorizontalAlign.Left"
+                                                          AnchorVerticalAlign="PopupAnchorVerticalAlign.Bottom"
+                                                          AnimationDuration="200"
+                                                          Width="300px"
+                                                          Height="200px">
+                                                <RandomizePicks OnGenerateClicked="PickForMeWeightedByRound" OnClose="@( () => PopupRef?.Hide() )"></RandomizePicks>
+                                            </TelerikPopup>
+
                                             <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
                                         }
                                         else

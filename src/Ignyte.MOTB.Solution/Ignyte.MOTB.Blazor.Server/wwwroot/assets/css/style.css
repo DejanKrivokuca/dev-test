@@ -1659,6 +1659,11 @@ textarea {
     text-align: center;
 }
 
+    .btn-base.telerik-blazor.k-button {
+        line-height: 18px;
+        border:0;
+    }
+
 .btn-base {
     margin-left: 0;
 }
