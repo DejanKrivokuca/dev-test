@@ -53,36 +53,36 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         {
             get => GetProperty(WinnerTTeamKeyProperty);
             set => SetProperty(WinnerTTeamKeyProperty, value);
-        }        
-        
+        }
+
         public static readonly PropertyInfo<int?> Team1ScoreProperty = RegisterProperty<int?>(c => c.Team1Score);
         public int? Team1Score
         {
             get => GetProperty(Team1ScoreProperty);
             set => SetProperty(Team1ScoreProperty, value);
-        }        
-        
+        }
+
         public static readonly PropertyInfo<int?> Team2ScoreProperty = RegisterProperty<int?>(c => c.Team2Score);
         public int? Team2Score
         {
             get => GetProperty(Team2ScoreProperty);
             set => SetProperty(Team2ScoreProperty, value);
-        }        
-        
+        }
+
         public static readonly PropertyInfo<DateTime> DateTimeStartProperty = RegisterProperty<DateTime>(c => c.DateTimeStart);
         public DateTime DateTimeStart
         {
             get => GetProperty(DateTimeStartProperty);
             set => SetProperty(DateTimeStartProperty, value);
-        }        
-        
+        }
+
         public static readonly PropertyInfo<int> RoundNumberProperty = RegisterProperty<int>(c => c.RoundNumber);
         public int RoundNumber
         {
             get => GetProperty(RoundNumberProperty);
             set => SetProperty(RoundNumberProperty, value);
-        }        
-        
+        }
+
         public static readonly PropertyInfo<int> GameNumberProperty = RegisterProperty<int>(c => c.GameNumber);
         public int GameNumber
         {
@@ -104,8 +104,8 @@ namespace Ignyte.MOTB.BusinessLayer.Games
             set => SetProperty(Team2NameProperty, value);
         }
 
-        public static readonly PropertyInfo<DateTime> DateLastUpdatedProperty = RegisterProperty<DateTime>(c => c.DateLastUpdated);
-        public DateTime DateLastUpdated
+        public static readonly PropertyInfo<DateTime?> DateLastUpdatedProperty = RegisterProperty<DateTime?>(c => c.DateLastUpdated);
+        public DateTime? DateLastUpdated
         {
             get => GetProperty(DateLastUpdatedProperty);
             set => SetProperty(DateLastUpdatedProperty, value);
@@ -119,7 +119,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         }
 
         public static readonly PropertyInfo<string?> LastUpdatedByProperty = RegisterProperty<string?>(c => c.LastUpdatedBy);
-        
+
         public string? LastUpdatedBy
         {
             get => GetProperty(LastUpdatedByProperty);

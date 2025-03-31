@@ -45,9 +45,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                         Scores = listTournamentGameScore.Select(a => new MatchScore()
                         {
                             Team1 = a.Team1Name,
-                            Score1 = a.Team1Score.ToString(),
+                            Score1 = a.Team1Score,
                             Team2 = a.Team2Name,
-                            Score2 = a.Team2Score.ToString()
+                            Score2 = a.Team2Score
                         }).ToList()
                     };
 
@@ -76,6 +76,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
             return result;
         }
+
+        private string getScoreCssClass(MatchScore matchScore, int score)
+        {
+            string result;
+            
+            if (((matchScore.Score1 > matchScore.Score2) && (matchScore.Score1 == score)) ||
+                ((matchScore.Score1 < matchScore.Score2) && (matchScore.Score2 == score))
+                )
+            {
+                result = "top-score-number";
+            }
+            else
+            {
+                result = "low-score-number";
+            }
+
+            return result;
+        }
     }
 
     public class SportScores
@@ -89,8 +107,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
     public class MatchScore
     {
         public required string Team1 { get; set; }
-        public required string Score1 { get; set; }
+        public required int Score1 { get; set; }
         public required string Team2 { get; set; }
-        public required string Score2 { get; set; }
+        public required int Score2 { get; set; }
     }
 }

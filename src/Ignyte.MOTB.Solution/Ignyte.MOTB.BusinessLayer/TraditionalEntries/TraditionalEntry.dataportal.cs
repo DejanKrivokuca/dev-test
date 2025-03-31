@@ -152,7 +152,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
             }
         }
 
-private List<GameDTO> GetGameList()
+        private List<GameDTO> GetGameList()
         {
             return GameList.Select(g => new DataAccess.Games.GameDTO()
             {
@@ -165,7 +165,7 @@ private List<GameDTO> GetGameList()
                 WinnerTTeamKey = g.WinnerTTeamKey,
                 Team1Score = g.Team1Score,
                 Team2Score = g.Team2Score,
-                DateTimeStart = DateTime.Now,
+                DateTimeStart = g.DateTimeStart,
                 RoundNumber = g.RoundNumber,
                 GameNumber = g.GameNumber
             }).ToList();

@@ -28,7 +28,7 @@ namespace Ignyte.MOTB.DataAccess.Games
         public int? Team2Score { set; get; }
 
         public DateTime DateTimeStart { get; set; }
-        public DateTime DateLastUpdated { get; set; }
+        public DateTime? DateLastUpdated { get; set; }
 
         public int RoundNumber { get; set; }
 

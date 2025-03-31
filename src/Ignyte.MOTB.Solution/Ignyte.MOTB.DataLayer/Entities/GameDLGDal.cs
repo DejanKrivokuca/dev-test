@@ -29,7 +29,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     RoundNumber = tGame.RoundNumber,
                     GameNumber = tGame.GameNumber,
                     Team1Name = tTeam1?.Name,
-                    Team2Name = tTeam2?.Name
+                    Team2Name = tTeam2?.Name,
+                    DateLastUpdated = tGame.DateLastUpdated
                 };
 
                 return gameDTO;
@@ -51,8 +52,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TTeam? tTeam1 = tGame.Team1TTeamKey != null ?
                                 await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team1TTeamKey))
                                 : null;
-                TTeam? tTeam2 = tGame.Team2TTeamKey != null ? 
-                                await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey)) 
+                TTeam? tTeam2 = tGame.Team2TTeamKey != null ?
+                                await TTeam.SelectOneAsync(new TTeamPrimaryKey(tGame.Team2TTeamKey))
                                 : null;
 
                 if (tGame != null)
@@ -72,7 +73,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         RoundNumber = tGame.RoundNumber,
                         GameNumber = tGame.GameNumber,
                         Team1Name = tTeam1?.Name,
-                        Team2Name = tTeam2?.Name
+                        Team2Name = tTeam2?.Name,
+                        DateLastUpdated = tGame.DateLastUpdated
                     };
 
                     gameDTOs.Add(gameDTO);
@@ -94,23 +96,46 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 if (tGame != null)
                 {
-                    tGame.TBracketKey = gameDTO.TBracketKey;
-                    tGame.Team1TTeamKey = gameDTO.Team1TTeamKey;
-                    tGame.Team1PreviousTGameKey = gameDTO.Team1PreviousTGameKey;
-                    tGame.Team2TTeamKey = gameDTO.Team2TTeamKey;
-                    tGame.Team2PreviousTGameKey = gameDTO.Team2PreviousTGameKey;
-                    tGame.WinnerTTeamKey = gameDTO.WinnerTTeamKey;
-                    tGame.Team1Score = gameDTO.Team1Score;
-                    tGame.Team2Score = gameDTO.Team2Score;
-                    tGame.DateTimeStart = gameDTO.DateTimeStart;
-                    tGame.RoundNumber = gameDTO.RoundNumber;
-                    tGame.GameNumber = gameDTO.GameNumber;
+                    var isGameUpdated = IsGameUpdated(tGame, gameDTO);
+                    if (isGameUpdated)
+                    {
+                        // Game should be marked is updated only if there are any change on the properties
 
-                    await tGame.UpdateAsync();
+                        tGame.TBracketKey = gameDTO.TBracketKey;
+                        tGame.Team1TTeamKey = gameDTO.Team1TTeamKey;
+                        tGame.Team1PreviousTGameKey = gameDTO.Team1PreviousTGameKey;
+                        tGame.Team2TTeamKey = gameDTO.Team2TTeamKey;
+                        tGame.Team2PreviousTGameKey = gameDTO.Team2PreviousTGameKey;
+                        tGame.WinnerTTeamKey = gameDTO.WinnerTTeamKey;
+                        tGame.Team1Score = gameDTO.Team1Score;
+                        tGame.Team2Score = gameDTO.Team2Score;
+                        tGame.DateTimeStart = gameDTO.DateTimeStart;
+                        tGame.RoundNumber = gameDTO.RoundNumber;
+                        tGame.GameNumber = gameDTO.GameNumber;
+                        tGame.DateLastUpdated = gameDTO.DateLastUpdated;
+
+                        await tGame.UpdateAsync();
+                    }
                 }
             }
 
             return await Task.FromResult(gameDTO);
+        }
+
+        private bool IsGameUpdated(TGame tGame, GameDTO gameDTO)
+        {
+            var result = (tGame.TBracketKey != gameDTO.TBracketKey) ||
+                        (tGame.Team1TTeamKey != gameDTO.Team1TTeamKey) ||
+                        (tGame.Team1PreviousTGameKey != gameDTO.Team1PreviousTGameKey) ||
+                        (tGame.Team2TTeamKey != gameDTO.Team2TTeamKey) ||
+                        (tGame.Team2PreviousTGameKey != gameDTO.Team2PreviousTGameKey) ||
+                        (tGame.WinnerTTeamKey != gameDTO.WinnerTTeamKey) ||
+                        (tGame.Team1Score != gameDTO.Team1Score) ||
+                        (tGame.Team2Score != gameDTO.Team2Score) ||
+                        (tGame.DateTimeStart != gameDTO.DateTimeStart) ||
+                        (tGame.RoundNumber != gameDTO.RoundNumber) ||
+                        (tGame.GameNumber != gameDTO.GameNumber);
+            return result;
         }
 
         public async Task<GameDTO> InsertAsync(GameDTO gameDTO)
@@ -131,7 +156,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     DateTimeStart = gameDTO.DateTimeStart,
                     RoundNumber = gameDTO.RoundNumber,
                     GameNumber = gameDTO.GameNumber,
-
+                    DateLastUpdated = gameDTO.DateLastUpdated
                 };
                 await tGame.InsertAsync(true);
 

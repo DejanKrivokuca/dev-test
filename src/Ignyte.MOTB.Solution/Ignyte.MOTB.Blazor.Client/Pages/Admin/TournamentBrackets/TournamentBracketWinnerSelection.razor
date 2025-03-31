@@ -7,10 +7,23 @@
 @rendermode InteractiveAuto
 
 <PageTitle>Tournament - Edit winner teams</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<section class="individual-group-table-section individual-bracket-section">
-    @if (CurrentBracketData != null && tournamentName != string.Empty)
-    {
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Tournament Winner Selection App...</p>
+    </StaticText>
+}
+else if (CurrentBracketData == null || tournamentName == string.Empty)
+{
+    <StaticText>
+        <p>Loading Tournament Winner Selection Data...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section individual-bracket-section">
         <div class="container">
             <FadeInUpTitle>Tournament @tournamentName - Edit winner teams</FadeInUpTitle>
 
@@ -21,17 +34,8 @@
             <div class="group-create-cancel-create-btn mb-5">
                 <button class="back-btn" @onclick=@GoToTournament>Back to Tournament</button>
                 <button class="back-btn" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
-                <button class="create-btn" @onclick=@SaveBracket >Save bracket</button>
+                <button class="create-btn" @onclick=@SaveBracket>Save bracket</button>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="container">
-          <div class="row">
-            <h2>Loading bracket...</h2>
-          </div>
-        </div>
-    }
-
-</section>
+    </section>
+}

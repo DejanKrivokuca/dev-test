@@ -547,7 +547,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     Team1Score = g.Team1Score,
                     Team2Score = g.Team2Score,
                     RoundNumber = g.RoundNumber,
-                    GameNumber = g.GameNumber
+                    GameNumber = g.GameNumber,
+                    DateTimeStart = g.DateTimeStart
                 }).ToList(),
                 Teams = tournamentTeams.Select(tt => new BracketDto.Team()
                 {
@@ -614,6 +615,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             gameDTO.Team2Score = game.Team2Score;
             gameDTO.RoundNumber = game.RoundNumber;
             gameDTO.GameNumber = game.GameNumber;
+            gameDTO.DateTimeStart = game.DateTimeStart;
 
             var result = gameChildPortal.CreateChild(gameDTO);
 
@@ -635,7 +637,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 Team1Score = g.Team1Score,
                 Team2Score = g.Team2Score,
                 RoundNumber = g.RoundNumber,
-                GameNumber = g.GameNumber
+                GameNumber = g.GameNumber,
+                DateTimeStart = g.DateTimeStart
             }
             ));
         }

@@ -34,7 +34,7 @@
                                             {
                                                 <div class="top-score-latest-score">
                                                     <div class="top-score-low-score-section">
-                                                        <div class="top-score-number">
+                                                        <div class="@getScoreCssClass(score, score.Score1)">
                                                             <div class="latest-scores-name">
                                                                 <h5>@score.Team1</h5>
                                                             </div>
@@ -44,7 +44,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class="low-score-number">
+                                                        <div class="@getScoreCssClass(score, score.Score2)">
                                                             <div class="latest-scores-name">
                                                                 <h5>@score.Team2</h5>
                                                             </div>

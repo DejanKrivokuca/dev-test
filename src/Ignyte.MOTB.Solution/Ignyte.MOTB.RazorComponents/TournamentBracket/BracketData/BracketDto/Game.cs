@@ -12,5 +12,6 @@
         public int? Team2Score { get; set; }
         public int RoundNumber { get; set; }
         public int GameNumber { get; set; }
+        public DateTime DateTimeStart { get; set; }
     }
 }
