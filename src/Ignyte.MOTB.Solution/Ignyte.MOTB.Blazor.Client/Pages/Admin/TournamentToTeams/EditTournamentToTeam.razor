@@ -64,7 +64,7 @@ else
                                 <label for="selectedTeam">@(vm.GetPropertyInfo(() => vmTeam.Model.Name).FriendlyName)<span class="red-color">*</span></label>
                                 <select id="selectedTeam" @bind="vmTeam.Model.Key" @bind:after="TeamSelected" class="form-select">
                                     <option selected value="@(Guid.Empty)">-- Select Team --</option>
-                                    @foreach (var team in vmTeamList.Model)
+                                    @foreach (var team in vmTeamList.Model.OrderBy( t => t.Name))
                                     {
                                         <option value="@team.Key">@team.Name</option>
                                     }

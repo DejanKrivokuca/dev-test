@@ -130,7 +130,86 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             TournamentCell tournamentCell;
 
             // Set bracket hierarchy
-            if (bracketType == BracketDto.BracketTypeEnum.Teams12)
+            if (bracketType == BracketDto.BracketTypeEnum.Teams4)
+            {
+                tournamentCell = new TournamentCell();
+                
+                #region Round 1
+
+                tournamentCell.AddChildCell(new RoundCell());
+
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+
+                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
+
+                #endregion
+
+                #region Round 2
+
+                tournamentCell.AddChildCell(new RoundCell());
+
+                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
+
+                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+
+                #endregion
+
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
+            }
+            else if (bracketType == BracketDto.BracketTypeEnum.Teams8)
+            {
+                tournamentCell = new TournamentCell();
+
+                #region round 1
+                tournamentCell.AddChildCell(new RoundCell());
+
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
+
+                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[2].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[2].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[3].AddChildCell(new TeamCell());
+                tournamentCell.ChildCells[0].ChildCells[3].AddChildCell(new TeamCell());
+                #endregion
+
+                #region round 2
+                tournamentCell.AddChildCell(new RoundCell());
+
+                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
+                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
+
+                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+                tournamentCell.ChildCells[1].ChildCells[1].AddChildCell(new NullableHierarchyCell());
+                tournamentCell.ChildCells[1].ChildCells[1].AddChildCell(new NullableHierarchyCell());
+
+                #endregion
+
+                #region round 3
+
+                tournamentCell.AddChildCell(new RoundCell());
+
+                tournamentCell.ChildCells[2].AddChildCell(new GameCell());
+
+                tournamentCell.ChildCells[2].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+                tournamentCell.ChildCells[2].ChildCells[0].AddChildCell(new NullableHierarchyCell());
+
+                #endregion
+
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
+            }
+            else if (bracketType == BracketDto.BracketTypeEnum.Teams12)
             {
                 tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.EightGames);
 
@@ -154,6 +233,11 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
                 tournamentCell.GetRound(1).GetGame(1).Data!.IsFirstPositionOfTeam1InTournament = true;
                 tournamentCell.GetRound(1).GetGame(2).Data!.IsFirstPositionOfTeam2InTournament = true;
                 tournamentCell.GetRound(1).GetGame(3).Data!.IsFirstPositionOfTeam1InTournament = true;
+            }
+            else if (bracketType == BracketDto.BracketTypeEnum.Teams16)
+            {
+                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.EightGames);
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams16_8plus4plus4)
             {
@@ -205,16 +289,20 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
                 }
 
             }
+            else if (bracketType == BracketDto.BracketTypeEnum.Teams32)
+            {
+                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.SixteenGames);
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
+            }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams64)
             {
                 tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.ThirtyTwoGames);
-
-                for (int i = 0; i < tournamentCell.GetRound(0).ChildCells.Count; i++)
-                {
-                    tournamentCell.GetRound(0).GetGame(i).Data!.IsFirstPositionOfTeam1InTournament = true;
-                    tournamentCell.GetRound(0).GetGame(i).Data!.IsFirstPositionOfTeam2InTournament = true;
-                }
-
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
+            }
+            else if (bracketType == BracketDto.BracketTypeEnum.Teams128)
+            {
+                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.SixtyFourGames);
+                SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else
             {
@@ -258,6 +346,15 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             }
 
             return tournamentCell;
+
+            void SetFistPositionsOfTeamsForClassicTournaments(TournamentCell tournamentCell)
+            {
+                for (int i = 0; i < tournamentCell.GetRound(0).ChildCells.Count; i++)
+                {
+                    tournamentCell.GetRound(0).GetGame(i).Data!.IsFirstPositionOfTeam1InTournament = true;
+                    tournamentCell.GetRound(0).GetGame(i).Data!.IsFirstPositionOfTeam2InTournament = true;
+                }
+            }
         }
 
         protected virtual void FillTournamentFormDb()

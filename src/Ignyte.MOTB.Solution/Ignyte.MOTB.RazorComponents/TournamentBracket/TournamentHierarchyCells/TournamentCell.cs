@@ -11,7 +11,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
             TeamCell, BracketTeamData
         >
     {
-        public TournamentCell(BracketTournamentData data) : base(data)
+        public TournamentCell() : base(new BracketTournamentData())
         { }
 
         public TournamentCell(Ignyte.TournamentBracket.StandardGameCountInTournamentEnum standardGameCountInTournamentEnum) : base(new BracketTournamentData(), standardGameCountInTournamentEnum)

@@ -1,10 +1,6 @@
-﻿using Ignyte.AddressDataTree;
-using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.DataAccess.Brackets;
-using Ignyte.MOTB.RazorComponents.TournamentBracket;
+﻿using Ignyte.MOTB.RazorComponents.TournamentBracket;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
-using Ignyte.TournamentBracket;
 
 namespace Ignyte.MOTB.RazorComponents
 {
@@ -36,30 +32,66 @@ namespace Ignyte.MOTB.RazorComponents
             // Fill games
             await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(bracketKey));
 
-            if (bracketType == BracketTypeEnum.Teams12)
+            if (bracketType == BracketTypeEnum.Teams4)
             {
-                await CheckAndAddGame(0, 4);
-                await CheckAndAddGame(1, 4);
-                await CheckAndAddGame(2, 2);
-                await CheckAndAddGame(3, 1);
+                await CheckAndAddGameInDb(0, 2);
+                await CheckAndAddGameInDb(1, 1);
+            }
+            else if (bracketType == BracketTypeEnum.Teams8)
+            {
+                await CheckAndAddGameInDb(0, 4);
+                await CheckAndAddGameInDb(1, 2);
+                await CheckAndAddGameInDb(2, 1);
+            }
+            else if (bracketType == BracketTypeEnum.Teams12)
+            {
+                await CheckAndAddGameInDb(0, 4);
+                await CheckAndAddGameInDb(1, 4);
+                await CheckAndAddGameInDb(2, 2);
+                await CheckAndAddGameInDb(3, 1);
+            }
+            else if (bracketType == BracketTypeEnum.Teams16)
+            {
+                await CheckAndAddGameInDb(0, 8);
+                await CheckAndAddGameInDb(1, 4);
+                await CheckAndAddGameInDb(2, 2);
+                await CheckAndAddGameInDb(3, 1);
             }
             else if (bracketType == BracketTypeEnum.Teams16_8plus4plus4)
             {
-                await CheckAndAddGame(0, 4);
-                await CheckAndAddGame(1, 4);
-                await CheckAndAddGame(2, 4);
-                await CheckAndAddGame(3, 2);
-                await CheckAndAddGame(4, 1);
+                await CheckAndAddGameInDb(0, 4);
+                await CheckAndAddGameInDb(1, 4);
+                await CheckAndAddGameInDb(2, 4);
+                await CheckAndAddGameInDb(3, 2);
+                await CheckAndAddGameInDb(4, 1);
 
+            }
+            else if (bracketType == BracketTypeEnum.Teams32)
+            {
+                await CheckAndAddGameInDb(0, 16);
+                await CheckAndAddGameInDb(1, 8);
+                await CheckAndAddGameInDb(2, 4);
+                await CheckAndAddGameInDb(3, 2);
+                await CheckAndAddGameInDb(4, 1);
             }
             else if (bracketType == BracketTypeEnum.Teams64)
             {
-                await CheckAndAddGame(0, 32);
-                await CheckAndAddGame(1, 16);
-                await CheckAndAddGame(2, 8);
-                await CheckAndAddGame(3, 4);
-                await CheckAndAddGame(4, 2);
-                await CheckAndAddGame(5, 1);
+                await CheckAndAddGameInDb(0, 32);
+                await CheckAndAddGameInDb(1, 16);
+                await CheckAndAddGameInDb(2, 8);
+                await CheckAndAddGameInDb(3, 4);
+                await CheckAndAddGameInDb(4, 2);
+                await CheckAndAddGameInDb(5, 1);
+            }
+            else if (bracketType == BracketTypeEnum.Teams128)
+            {
+                await CheckAndAddGameInDb(0, 64);
+                await CheckAndAddGameInDb(1, 32);
+                await CheckAndAddGameInDb(2, 16);
+                await CheckAndAddGameInDb(3, 8);
+                await CheckAndAddGameInDb(4, 4);
+                await CheckAndAddGameInDb(5, 2);
+                await CheckAndAddGameInDb(6, 1);
             }
             else
             {
@@ -76,7 +108,7 @@ namespace Ignyte.MOTB.RazorComponents
             {
                 for (int gc = 0, g = 0; gc < tournamentCell.ChildCells[r].ChildCells.Count; gc++)
                 {
-                    BusinessLayer.Games.Game? game = gameListVM.Model.FirstOrDefault(game => game!.RoundNumber == r + 1 && game!.GameNumber == g + 1, null);
+                    BusinessLayer.Games.Game game = gameListVM.Model.First(game => game!.RoundNumber == r + 1 && game!.GameNumber == g + 1);
 
                     if (!tournamentCell!.ChildCells[r].ChildCells[gc].IsHierarchyCellNullable())
                     {
@@ -99,7 +131,7 @@ namespace Ignyte.MOTB.RazorComponents
 
             #region Methods
 
-            async Task CheckAndAddGame(int roundIndex, int gameCount)
+            async Task CheckAndAddGameInDb(int roundIndex, int gameCount)
             {
                 // Add Game
                 for (int g = 0; g < gameCount; g++)
@@ -144,7 +176,7 @@ namespace Ignyte.MOTB.RazorComponents
                 {
                     if (!tournamentCell!.ChildCells[r].ChildCells[gc].IsHierarchyCellNullable())
                     {
-                        BusinessLayer.Games.Game? game = gameListVM.Model.FirstOrDefault(game => game!.RoundNumber == r + 1 && game!.GameNumber == gn, null);
+                        BusinessLayer.Games.Game game = gameListVM.Model.First(game => game!.RoundNumber == r + 1 && game!.GameNumber == gn);
 
                         tournamentCell.GetRound(r).GetGame(gc).Data!.DatabaseId = (Guid)game!.Key!;
 
