@@ -36,6 +36,7 @@
   <ItemGroup>
     <Folder Include="Components\Pages\Customer\" />
     <Folder Include="Resources\" />
+    <Folder Include="wwwroot\assets\env-motb\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inherits CustomComponentBase
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,19 +11,18 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <base href="/" />
-    <link rel="stylesheet" href="app.css" />
     <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
 
-    <title>Master of the Bracket</title>
+    <title>@(EnvironmentTitle)</title>
 
-    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/app.css")" />
     <link type="text/css" rel="stylesheet" href="/assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="/assets/font-awesome-6/css/all.min.css">
     <link type="text/css" rel="stylesheet" href="/assets/css/animate.css">
     <link type="text/css" rel="stylesheet" href="/assets/css/owl.carousel.min.css">
     <link type="text/css" rel="stylesheet" href="/assets/css/owl.theme.default.min.css">
     <link type="text/css" rel="stylesheet" href="/assets/css/fixing.css?v=1">
-    <link type="image/ico" rel="icon" href="/assets/img/fabicon.png">
+    <link type="image/ico" rel="icon" href="@($"/assets/{EnvironmentPath}images/favicon.png")">
 
     @* Telerik start*@
     @* Info for Telerik kendo themes: https://www.telerik.com/design-system/docs/themes/kendo-themes/material/swatches/*@
@@ -30,8 +31,8 @@
     @* Telerik end*@
 
 
-    <link type="text/css" rel="stylesheet" href="/assets/css/style.css?v=1">
-    <link type="text/css" rel="stylesheet" href="assets/css/responsive.css?v=1">
+    <link type="text/css" rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/style.css?v=1")">
+    <link type="text/css" rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/responsive.css?v=1")">
 
     <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
 

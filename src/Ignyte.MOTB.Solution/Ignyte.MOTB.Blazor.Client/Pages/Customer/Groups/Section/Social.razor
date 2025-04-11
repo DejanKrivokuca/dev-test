@@ -45,7 +45,7 @@ else
                             <TemplateColumn Context="message" class="align-middle text-start name-width">
                                 <div class="@GetMessageCssClass(@message.TIdentityUserId,@CurrentUserId)">
                                     <span class="avatar">
-                                        <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                        <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                     </span>
 
                                     <div class="motb-message-container">

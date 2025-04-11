@@ -1,5 +1,6 @@
 ﻿@using System.Security.Claims
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inherits CustomComponentBase
 
 <AuthorizeView Roles="Customer">
     <Authorized>
@@ -8,7 +9,7 @@
                 <div class="container">
                     <nav class="navbar">
                         <NavLink class="brand" href="/customer">
-                            <img class="img-fluid" src="/assets/images/logo.png" alt="">
+                            <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                         </NavLink>
                         <div class="burger-phone-icon-section">
                             <button type="button" class="burger" id="burger">
@@ -46,14 +47,14 @@
 
                                         @* Avatar image version *@
                                         <span class="avatar">
-                                            <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                         </span>
                                     </button>
                                     <div class="dropdown-menu">
 
                                         <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
                                         <span class="avatar-big">
-                                            <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                         </span>
                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                         <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
@@ -76,7 +77,7 @@
                             <div class="col-md-6 col-6">
                                 <div class="dashboard-mobile-version-nav-logo">
                                     <NavLink href="/customer">
-                                        <img src="/assets/images/logo.png" alt="">
+                                        <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                                     </NavLink>
                                 </div>
                             </div>
@@ -89,14 +90,14 @@
                                                 <div class="dropdown user-avatar">
                                                     <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <span class="avatar">
-                                                            <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                                         </span>
                                                     </button>
                                                     <div class="dropdown-menu">
 
                                                         <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
                                                         <span class="avatar-big">
-                                                            <img src="/assets/images/avatar-image.jpg" alt="Avatar image">
+                                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                                         </span>
                                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                                         <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>

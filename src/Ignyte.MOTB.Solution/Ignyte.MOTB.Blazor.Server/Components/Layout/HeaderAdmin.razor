@@ -1,5 +1,6 @@
 ﻿@using System.Security.Claims
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inherits CustomComponentBase
 
 <AuthorizeView Roles="Administrator">
     <Authorized>
@@ -8,7 +9,7 @@
                 <div class="container">
                     <nav class="navbar">
                         <NavLink class="brand" href="/administrator">
-                            <img class="img-fluid" src="/assets/images/logo.png" alt="">
+                            <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                         </NavLink>
                         <div class="burger-phone-icon-section">
                             <button type="button" class="burger" id="burger">
@@ -78,7 +79,7 @@
                             <div class="col-md-6 col-6">
                                 <div class="dashboard-mobile-version-nav-logo">
                                     <NavLink href="/administrator">
-                                        <img src="/assets/images/logo.png" alt="">
+                                        <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                                     </NavLink>
                                 </div>
                             </div>

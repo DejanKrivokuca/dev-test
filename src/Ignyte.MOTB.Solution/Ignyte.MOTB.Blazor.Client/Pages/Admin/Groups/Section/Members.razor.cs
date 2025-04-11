@@ -143,7 +143,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                     else
                     {
                         _groupUserInviteListResult = GridItemsProviderResult.From(
-                            items: (List<GroupUserInvite>) [],
+                            items: (List<GroupUserInvite>)[],
                             totalItemCount: 0);
                     }
 
@@ -198,7 +198,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 await vmGroupUserInvite.SaveAsync();
 
 
-                if(vmGroupUserInvite.Exception == null)
+                if (vmGroupUserInvite.Exception == null)
                 {
                     Logger.LogInformation("GroupToTournament saved successfully.");
 
@@ -216,7 +216,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
-                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/images/logo.png",
+                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
                             }
                         };
 
@@ -246,7 +246,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
-                await InvokeAsync( () =>
+                await InvokeAsync(() =>
                 {
                     TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
                 });
@@ -300,7 +300,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
-                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/images/logo.png",
+                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
                             }
                         };
 

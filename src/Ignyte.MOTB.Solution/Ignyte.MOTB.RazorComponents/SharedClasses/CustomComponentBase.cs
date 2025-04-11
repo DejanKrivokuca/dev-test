@@ -23,10 +23,38 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
         public bool ShowRenderMode { get; private set; }
         public bool ShowStatsTab { get; private set; }
+
+        public MOTBEnvironment Environment { get; private set; }
+
+        public enum MOTBEnvironment
+        {
+            Motb, BracketTeam
+        }
+
+        public string EnvironmentPath { get; private set; } = string.Empty;
+        public string EnvironmentTitle { get; private set; } = string.Empty;
+
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
             await LoadDataSettingsAsync();
+
+            Environment = MOTBEnvironment.Motb;
+            switch (Environment)
+            {
+                case MOTBEnvironment.Motb:
+                    EnvironmentPath = string.Empty;
+                    EnvironmentTitle = "Master of the Bracket";
+                    break;
+                case MOTBEnvironment.BracketTeam:
+                    EnvironmentPath = "env-bt/";
+                    EnvironmentTitle = "Bracket Team";
+                    break;
+                default:
+                    EnvironmentPath = string.Empty;
+                    break;
+            }
+
         }
 
         private async Task LoadDataSettingsAsync()

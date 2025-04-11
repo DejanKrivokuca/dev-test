@@ -1,6 +1,7 @@
 ﻿@page "/customer/randomPickEntry/{Key:guid}"
 @page "/customer/randomPickEntry"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
 
 <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
     <div class="container">
@@ -46,7 +47,7 @@
                         </div>
                     </div>
                     <div class="group-create-entry-list" style="max-height: initial;">
-                        <img class="img-fluid d-block mx-auto" src="/assets/images/RandomPickEntryImage.png" alt="">
+                        <img class="img-fluid d-block mx-auto" src="@($"/assets/{EnvironmentPath}images/RandomPickEntryImage.png")" alt="">
                     </div>
                 </div>
             </div>

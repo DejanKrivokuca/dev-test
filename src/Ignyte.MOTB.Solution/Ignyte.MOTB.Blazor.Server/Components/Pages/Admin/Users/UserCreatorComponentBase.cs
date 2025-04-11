@@ -69,7 +69,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [CascadingParameter]
         protected bool IsPublicEnvironment { get; set; } = false;
 
-   
+
         protected override async Task OnInitializedAsync()
         {
             await StateManager.InitializeAsync();
@@ -116,7 +116,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                         "MOTB - Please confirm your email", new EmailData
                         {
                             ReturnURL = callbackUrl,
-                            IconURL = $"{NavigationManager.BaseUri}assets/images/logo.png",
+                            IconURL = $"{NavigationManager.BaseUri}assets/{EnvironmentPath}images/logo.png",
                         });
 
                     TNS?.ShowErrorForServer($"Email sent to {user.Email}");

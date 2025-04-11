@@ -1,41 +1,18 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 {
-    public partial class BannerTelerik : ComponentBase, IDisposable
+    public partial class BannerTelerik : CustomComponentBase, IDisposable
     {
         private string _bannerHeight = "497px";
         private int _width;
         private int _height;
         private DotNetObjectReference<BannerTelerik>? _objRef;
 
-        private List<BannerModel> _banners =
-        [
-            new BannerModel
-        {
-            ImageUrl = "/assets/images/home-page-banner.jpg",
-            Title = "Basketball Tournament 01",
-            TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
-            ButtonText = "More Details",
-            ButtonLink = "#",
-            MainBannerBtnFadeInUpDelay = "1900ms",
-            BannerBasketballTeamListFadeInUpDelay = "1700ms",
-            FadeInUpDelay = "1500ms"
-        },
+        private List<BannerModel> _banners = new List<BannerModel>();
 
-        new BannerModel
-        {
-            ImageUrl = "/assets/images/home-page-banner.jpg",
-            Title = "Basketball Tournament 02",
-            TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
-            ButtonText = "More Details",
-            ButtonLink = "#",
-            MainBannerBtnFadeInUpDelay = "1900ms",
-            BannerBasketballTeamListFadeInUpDelay = "1700ms",
-            FadeInUpDelay = "1500ms"
-        }
-        ];
 
         private string _renderMode = "unknown";
         protected override async Task OnInitializedAsync()
@@ -47,6 +24,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
             _renderMode = localRenderMode.ToString();
 
             await base.OnInitializedAsync();
+
+            _banners = new List<BannerModel>()
+            {
+                new BannerModel
+                {
+                    ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner.jpg",
+                    Title = "UEFA Champions League",
+                    TeamList = ["Enter our Dream Final competition"],
+                    ButtonText = "More Details",
+                    ButtonLink = "#",
+                    MainBannerBtnFadeInUpDelay = "1900ms",
+                    BannerBasketballTeamListFadeInUpDelay = "1700ms",
+                    FadeInUpDelay = "1500ms"
+                },
+                new BannerModel
+                {
+                    ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner-2.jpg",
+                    Title = "Basketball Tournament 02",
+                    TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
+                    ButtonText = "More Details",
+                    ButtonLink = "#",
+                    MainBannerBtnFadeInUpDelay = "1900ms",
+                    BannerBasketballTeamListFadeInUpDelay = "1700ms",
+                    FadeInUpDelay = "1500ms"
+                }
+            };
         }
 
         /// <summary>

@@ -85,7 +85,7 @@
 else
 {
     <TelerikRootComponent>
-        <section class="individual-group-table-section group-create-section">
+        <section class="individual-group-table-section group-create-section fake-users-content">
             <div class="container">
 
                 <div class="row align-items-center mb-5">
@@ -108,11 +108,11 @@ else
                                 <div class="row align-items-center mb-4">
                                     <div class="col-md-12">
                                         <div class="individual-group-section-title">
-                                            <h4 class="fs-30px fw-normal">
+                                        <h4 class="fs-30px fw-normal total-time-title">
                                                 @{
                                                     var timeSpentTotalFormated = CreateTimeSpentFormated(TimeSpentToCreateTraditionalEntries.TotalMilliseconds + TimeSpentToCreateFantasyEntries.TotalMilliseconds + TimeSpentToCreateGroups.TotalMilliseconds + TimeSpentToCreateUsers.TotalMilliseconds);
                                                 }
-                                                Total time: <span class="fw-semi-bold">@timeSpentTotalFormated</span>
+                                                Total time: <span class="fw-semi-bold total-time-number">@timeSpentTotalFormated</span>
                                             </h4>
                                         </div>
                                     </div>
@@ -123,7 +123,7 @@ else
                                     <label for="selectTournamentDropDown">Select Tournament: <span class="red-color">*</span></label>
                                     </div>
                                 <div class="col-lg-9">
-                                    <select disabled="@_createProcessIsActive" id="selectTournamentDropDown" class="border border-primary shadow w-100 p-3 bg-body-tertiary rounded" aria-label="Select a tournament" @bind="FakeUserTournamentKey">
+                                    <select disabled="@_createProcessIsActive" id="selectTournamentDropDown" class="border border-primary shadow w-100 p-3 bg-body-tertiary rounded select-tournament-dropdown" aria-label="Select a tournament" @bind="FakeUserTournamentKey">
                                      <option selected disabled value=@Guid.Empty>Select a tournament</option>
                                         @foreach (var tournament in _listTournaments)
                                         {
@@ -137,7 +137,7 @@ else
                                     <label for="numberOfFakeUsers">Number of fake users</label>
                                     </div>
                                     <div class="col-lg-4 mb-2 mb-lg-0">
-                                    <input id="numberOfFakeUsers" @bind-value="_numberOfFakeUsersToAdd" @bind-value:event="oninput" class="border border-primary shadow p-3 w-100 bg-body-tertiary rounded col-md-4"/>
+                                    <input id="numberOfFakeUsers" @bind-value="_numberOfFakeUsersToAdd" @bind-value:event="oninput" class="border border-primary shadow p-3 w-100 bg-body-tertiary rounded col-md-4 input-number-of-fake-users" />
                                 </div>
                                     <div class="col-lg-5">
                                     <button class="btn btn-primary shadow p-3 bg-body-tertiary rounded motb-rounded-btn w-100" @onclick="CreateFakeUsers">Create Fake Users</button>
