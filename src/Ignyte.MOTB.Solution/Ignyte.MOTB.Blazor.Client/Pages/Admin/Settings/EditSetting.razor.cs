@@ -11,15 +11,42 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
     {
         [Parameter]
         public Guid? Key { get; set; }
-        
+
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
 
         private async Task DeleteSetting(Guid? key)
         {
             if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
+
+
+            try
+            {
+                vm.Model.Delete();
+                await vm.SaveAsync();
+
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                    .NavigateTo(
+                        NavigationManagerInstance
+                            .GetUriWithQueryParameters($"/administrator/settings",
+                                new Dictionary<string, object?>
+                                {
+                                    ["successDelete"] = true
+                                }));
+                }
+                else
+                {
+                    Logger.LogError("Settings delete failed: {ExceptionObject}", vm.Exception.Message);
+                    TNS.ShowError($"Settings delete failed: {vm.ViewModelErrorText}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError("Settings delete failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Setting delete failed: {ex.Message}");
+            }
         }
 
         public async Task ClickSave()
@@ -46,34 +73,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                     TNS.ShowError($"Settings save failed: {vm.ViewModelErrorText}");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 Logger.LogError("Settings save failed: {ExceptionObject}", ex.Message);
-                TNS.ShowError($"Setting save failed: {ex.Message}"); }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
+                TNS.ShowError($"Setting save failed: {ex.Message}");
             }
-
-            return Task.CompletedTask;
         }
 
         protected override async Task OnInitializedAsync()
@@ -86,8 +90,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             _renderMode = localRenderMode.ToString();
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-            
-            await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
+
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
+                await vm.RefreshAsync(() => settingPortal.FetchAsync(Key));
+            }
         }
     }
 }

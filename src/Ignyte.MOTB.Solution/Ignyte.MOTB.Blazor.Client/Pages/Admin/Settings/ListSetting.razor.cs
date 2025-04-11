@@ -17,6 +17,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successDelete { get; set; } = false;
+
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerValue;
@@ -39,7 +44,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
 
         GridItemsProvider<Setting>? _settingListProvider;
-        
+
         public ListSetting()
         {
 
@@ -116,10 +121,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             try
             {
                 if (key == null) return;
+                var settingName = vm.Model.First(p => p.Key == key).Name;
                 vm.Model.Remove(vm.Model.First(p => p.Key == key));
                 await vm.Model.SaveAndMergeAsync();
                 StateHasChanged();
                 await _settingListGrid.RefreshDataAsync();
+                TNS.ShowSuccess($"Setting {settingName} is deleted.");
             }
             catch (Exception ex)
             {
@@ -129,30 +136,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
             try
@@ -164,59 +147,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainSettingListQueryPageObject = new SettingListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainSettingListQueryPageObject);
-                await vm.RefreshAsync(() => settingListPortal.FetchAsync(mainJsonData, ""));
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    var mainSettingListQueryPageObject = new SettingListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainSettingListQueryPageObject);
+                    await vm.RefreshAsync(() => settingListPortal.FetchAsync(mainJsonData, ""));
+
+                    _settingListProvider = settingsLoad();
+                }
 
                 if (successSave)
                 {
-                    TNS.ShowSuccess("Successfully saved settings");
+                    TNS.ShowSuccess("Successfully saved setting");
                 }
 
-                _settingListProvider = async req =>
+                if (successDelete)
                 {
-                    try
-                    {
-                        var settingListQueryPageObject = new SettingListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = _nameFilter.Trim(),
-                            ValueSearchTerm = _valueFilter.Trim(),
-                            DescriptionSearchTerm = _descriptionFilter.Trim()
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(settingListQueryPageObject);
-                        await vm.RefreshAsync(() => settingListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlySettingListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Setting>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError($"Data fetch failed: {ex.Message}");
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Setting>(
-                            items: (List<Setting>) [],
-                            totalItemCount: 0);
-                    }
-                };
+                    TNS.ShowSuccess("Successfully deleted setting");
+                }
             }
             catch (Exception ex)
             {
@@ -224,6 +175,55 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
+
+        }
+
+        private GridItemsProvider<Setting> settingsLoad()
+        {
+            return async req =>
+            {
+                try
+                {
+                    var settingListQueryPageObject = new SettingListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameFilter.Trim(),
+                        ValueSearchTerm = _valueFilter.Trim(),
+                        DescriptionSearchTerm = _descriptionFilter.Trim()
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(settingListQueryPageObject);
+                    await vm.RefreshAsync(() => settingListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlySettingListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Setting>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Setting>(
+                        items: (List<Setting>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
 
         /// <summary>

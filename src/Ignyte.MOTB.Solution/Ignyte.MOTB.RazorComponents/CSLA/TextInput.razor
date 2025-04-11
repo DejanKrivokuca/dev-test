@@ -1,10 +1,11 @@
 ﻿﻿<div>
     <input @bind-value="TextValue" @bind-value:event="oninput"
-           disabled="@(!Property.CanWrite)" />
+           disabled="@(!Property.CanWrite)" data-testid="@DataTestId" />
 </div>
 <CSLAMessages Property="@Property"></CSLAMessages>
 
 @code {
+    [Parameter] public string? DataTestId { get; set; }
 #nullable disable
     [Parameter]
     public Csla.Blazor.IPropertyInfo Property { get; set; }
@@ -13,5 +14,14 @@
     {
         get => (string)Property.Value;
         set => Property.Value = value;
+    }
+
+    protected override void OnParametersSet()
+    {
+        // Set default values
+        if (string.IsNullOrEmpty(DataTestId) && Property != null)
+        {
+            DataTestId = $"input{Property.PropertyName}";
+        }
     }
 }

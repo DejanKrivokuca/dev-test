@@ -3,7 +3,7 @@
 
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
-@rendermode  InteractiveAuto
+@rendermode InteractiveAuto
 
 @using Ignyte.MOTB.BusinessLayer.Settings
 @inherits CustomComponentBase
@@ -16,10 +16,16 @@
 <PageTitle>Edit setting</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Setting ...</p>
+        <p>Loading Setting App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Setting Data...</p>
     </StaticText>
 }
 else
@@ -34,9 +40,9 @@ else
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" href="/administrator/settings">Back To Settings</a>
-                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <a class="back-btn" data-testid="settingBack" href="/administrator/settings">Back To Settings</a>
+                            <a class="cancel-btn" data-testid="settingDelete" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
+                            <button class="create-btn" data-testid="settingSave" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                         </div>
                     </div>
                 </div>

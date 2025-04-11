@@ -6,7 +6,8 @@
         <input type="search" 
         placeholder="@FilterNamePlaceholder..." 
         class="form-control" 
-        aria-describedby="@ComponentId" 
+        aria-describedby="@ComponentId"
+        data-testid="@DataTestId"
         @oninput="OnChanged" 
         @oninput:preventDefault />
     </div>
@@ -17,13 +18,19 @@
     [Parameter] public string? FilterName { get; set; }
     [Parameter] public string? FilterNamePlaceholder { get; set; }
     [Parameter] public string? ComponentId { get; set; }
+    [Parameter] public string? DataTestId { get; set; }
 
     protected override void OnParametersSet()
     {
-        // Postavljanje default vrednosti
+        // Set default values
         if (string.IsNullOrEmpty(FilterNamePlaceholder) && !string.IsNullOrEmpty(FilterName))
         {
             FilterNamePlaceholder = FilterName;
+        }
+        
+        if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
+        {
+            DataTestId = $"filter{FilterName}";
         }
     }
 }
