@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+﻿using Csla.State;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
@@ -30,8 +31,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                 new BannerModel
                 {
                     ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner.jpg",
-                    Title = "UEFA Champions League",
-                    TeamList = ["Enter our Dream Final competition"],
+                    Title = Environment == MOTBEnvironment.Motb ? "Basketball 01"  : "UEFA Champions League",
+                    TeamList =  Environment == MOTBEnvironment.Motb ? ["Men's Basketball", "NCAA 2025", "10/10 Team"] : ["Enter our Dream Final competition"],
                     ButtonText = "More Details",
                     ButtonLink = "#",
                     MainBannerBtnFadeInUpDelay = "1900ms",
@@ -41,8 +42,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                 new BannerModel
                 {
                     ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner-2.jpg",
-                    Title = "Basketball Tournament 02",
-                    TeamList = ["Men’s Basketball", "NCAA 2024", "10/10 Team"],
+                    Title =  Environment == MOTBEnvironment.Motb ? "Basketball Tournament 02" : "",
+                    TeamList = Environment == MOTBEnvironment.Motb ?  ["Men’s Basketball", "NCAA 2024", "10/10 Team"] : ["EuroLeague 2024-25 Season"],
                     ButtonText = "More Details",
                     ButtonLink = "#",
                     MainBannerBtnFadeInUpDelay = "1900ms",

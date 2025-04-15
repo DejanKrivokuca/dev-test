@@ -34,11 +34,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public string EnvironmentPath { get; private set; } = string.Empty;
         public string EnvironmentTitle { get; private set; } = string.Empty;
 
-        protected override async Task OnInitializedAsync()
+        public CustomComponentBase()
         {
-            await base.OnInitializedAsync();
-            await LoadDataSettingsAsync();
-
             Environment = MOTBEnvironment.Motb;
             switch (Environment)
             {
@@ -55,6 +52,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                     break;
             }
 
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            await base.OnInitializedAsync();
+            await LoadDataSettingsAsync();
         }
 
         private async Task LoadDataSettingsAsync()
