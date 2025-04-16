@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGroup_Update
 						
-AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
-DATE	:	1/20/2025 11:24:56 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-04-09 14:04:13
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -15,6 +15,8 @@ INPUTS	:
 		@IsPublic bit  
 		@TournamentCredits int  
 		@IsSubscriptionActive bit  
+		@IsExtendedSubscriptionActive bit  
+		@IsSubscriptionExpireNotificationActive bit  
 		@IsActive bit  
 		@DateTimeLastViewed datetime  
 		@TStamp datetime  
@@ -41,6 +43,8 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_Update]
 @IsPublic bit , 
 @TournamentCredits int , 
 @IsSubscriptionActive bit , 
+@IsExtendedSubscriptionActive bit , 
+@IsSubscriptionExpireNotificationActive bit , 
 @IsActive bit , 
 @DateTimeLastViewed datetime , 
 @TStamp datetime , 
@@ -61,6 +65,8 @@ SET NOCOUNT ON
 SET @IsPublic = ISNULL(@IsPublic, ((1)));
 SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
 SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
+SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
+SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
 SET @DateTimeLastViewed = ISNULL(@DateTimeLastViewed, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
@@ -80,6 +86,8 @@ SET
 	[IsPublic] = @IsPublic ,
 	[TournamentCredits] = @TournamentCredits ,
 	[IsSubscriptionActive] = @IsSubscriptionActive ,
+	[IsExtendedSubscriptionActive] = @IsExtendedSubscriptionActive ,
+	[IsSubscriptionExpireNotificationActive] = @IsSubscriptionExpireNotificationActive ,
 	[IsActive] = @IsActive ,
 	[DateTimeLastViewed] = @DateTimeLastViewed ,
 	[TStamp] = @TStamp ,

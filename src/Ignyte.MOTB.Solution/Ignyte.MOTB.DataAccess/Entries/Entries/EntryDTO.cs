@@ -21,6 +21,7 @@ namespace Ignyte.MOTB.DataAccess.Entries
 
         public Guid? TGroupToTournamentKey { get; set; }
         public string GroupName { get; set; } = string.Empty;
+        public int GroupMembersCount { get; set; } = 0;
 
         public bool? IsGroupPublic { get; set; }
         public bool? IsEntryValidForEdit { get; set; }

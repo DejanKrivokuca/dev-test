@@ -5531,6 +5531,16 @@ html body .check-blue, html body div .check-blue, .check-blue {
     padding-right: 0.75rem !important;
 }
 
+.px-4-05 {
+    padding-right: 2.25rem !important;
+    padding-left: 2.25rem !important;
+}
+
+.px-2-05 {
+    padding-right: 0.75rem !important;
+    padding-left: 0.75rem !important;
+}
+
 .img-h-100-w-auto {
     height: 100% !important;
     width: auto !important;
@@ -5708,6 +5718,10 @@ html body .check-blue, html body div .check-blue, .check-blue {
         .px-4-down-md {
             padding-right: 1.5rem !important;
             padding-left: 1.5rem !important;
+        }
+
+        .w-100-down-md {
+            width: 100% !important;
         }
     }
 

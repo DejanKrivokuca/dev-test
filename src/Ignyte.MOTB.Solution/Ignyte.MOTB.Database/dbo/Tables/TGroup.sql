@@ -8,6 +8,8 @@
     [IsPublic]                  BIT              CONSTRAINT [DF_TGroup_IsPublic] DEFAULT ((1)) NOT NULL,
     [TournamentCredits]         INT              CONSTRAINT [DF_TGroup_TournamentCredits] DEFAULT ((0)) NOT NULL,
     [IsSubscriptionActive]      BIT              CONSTRAINT [DF_TGroup_IsSubscriptionActive] DEFAULT ((0)) NOT NULL,
+    [IsExtendedSubscriptionActive]      BIT      CONSTRAINT [DF_TGroup_IsExtendedSubscriptionActive] DEFAULT ((0)) NOT NULL,
+    [IsSubscriptionExpireNotificationActive]      BIT              CONSTRAINT [DF_TGroup_IsSubscriptionExpireNotificationActive] DEFAULT ((0)) NOT NULL,
     [IsActive]                  BIT              CONSTRAINT [DF_TGroup_IsActive] DEFAULT ((1)) NOT NULL,
     [DateTimeLastViewed]        DATETIME2 (7)    CONSTRAINT [DF_TGroup_DateTimeLastLogin] DEFAULT (getdate()) NOT NULL,
     [TStamp]                    DATETIME2 (7)    CONSTRAINT [DF_TGroup_TStamp] DEFAULT (getdate()) NOT NULL,

@@ -1,7 +1,7 @@
 //
 // Class	:	TGroups.cs
-// Author	:  	DLG Software ©  2011 (DLG 5.0.14.3)
-// Date		:	1/20/2025 11:24:56 PM
+// Author	:  	Ignyte Software ©  2011 (DLG 5.0.14.3)
+// Date		:	2025-04-09 14:04:13
 //
 
 using System;

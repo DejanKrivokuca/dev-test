@@ -24,11 +24,13 @@ using Ignyte.MOTB.Blazor.Server.Hubs;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Builder;
+using Stripe;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
 var builder = WebApplication.CreateBuilder(args);
 
+StripeConfiguration.ApiKey = builder.Configuration["Payment:Stripe:SecretKey"];
 // Add services to the container.
 builder.Services.AddControllers();
 

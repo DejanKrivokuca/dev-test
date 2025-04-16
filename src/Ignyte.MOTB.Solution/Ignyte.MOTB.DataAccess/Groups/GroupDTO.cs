@@ -16,6 +16,9 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public string TournamentName { get; set; } = "";
         public decimal TournamentEntryPrice { get; set; } = 0;
         public bool IsOfficial { get; set; } = false;
+        public bool IsSubscriptionActive { get; set; } = false;
+        public bool IsExtendedSubscriptionActive { get; set; } = false;
+        public bool IsSubscriptionExpireNotificationActive { get; set; } = false;
         public DateTime DateCreated { get; set; }
         public int Place { get; set; } = 0;
     }

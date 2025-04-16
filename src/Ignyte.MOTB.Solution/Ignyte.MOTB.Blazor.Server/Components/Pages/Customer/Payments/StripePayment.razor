@@ -1,0 +1,53 @@
+﻿@page "/customer/stripePayment/{Key:guid}"
+@attribute [Authorize(Roles = "Customer")]
+
+@inherits CustomComponentBase;
+
+@inject IDataPortal<MOTB.BusinessLayer.Groups.Group> groupEditPortal
+@inject ViewModel<MOTB.BusinessLayer.Groups.Group> vmGroup
+@inject IConfiguration Configuration
+@inject ILogger<StripePayment> Logger
+
+@if (SubscriptionPrice != null && vmGroup.Model != null)
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section">
+            <div class="container">
+
+                <div class="row align-items-center">
+                    <div class="col-md-12 mb-5">
+                        <div class="individual-group-section-title">
+                            <h4>Group subscription, @vmGroup.Model.Name</h4>
+                            <span>In order to start using private group benefits please make yearly subscription payment. </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row px-2-05">
+                    <div class="col-md-12 border p-5 bg-light rounded-4">
+                        <h3><b class="c-motb-dark fs-30px fw-semi-bold me-4">@(SubscriptionPrice.UnitAmountDecimal / 100) @SubscriptionPrice.Currency</b> <span class="d-inline-block">Yearly subscription, from @DateTime.Now.ToString("D")</span></h3>
+
+                        <div class="row mt-4">
+                            <div class="col-md-12 mb-4">
+                            <form method="post" @formname="checkout" @onsubmit="Checkout" class="py-1">
+                                    <button type="submit" class="btn btn-lg btn-primary motb-rounded-btn px-4-05 w-100-down-md">
+                                    Place Order
+                                   </button>
+                                <AntiforgeryToken />
+                            </form>
+                            </div>
+                            <div class="col-md-12">
+                            <div class="group-create-cancel-create-btn">
+                                    <a class="cancel-btn mx-0 w-100-down-md" href="/customer/dashboard">Cancel</a>
+                            </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

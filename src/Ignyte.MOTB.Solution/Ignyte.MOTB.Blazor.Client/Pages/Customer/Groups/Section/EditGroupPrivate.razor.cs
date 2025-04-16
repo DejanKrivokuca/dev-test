@@ -2,6 +2,9 @@
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 
+using Newtonsoft.Json;
+using Stripe;
+
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class EditGroupPrivate : CustomComponentBase
@@ -14,6 +17,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public List<Group> Groups { get; set; } = new List<Group>();
 
         private PageOperation _currentOperation = PageOperation.Edit;
+        private Price? _subscriptionPrice;
+        public HttpClient Http { get; set; }
+
+        public EditGroupPrivate()
+        {
+            this.Http = new HttpClient();
+        }
 
         /// <summary>
         /// 
@@ -40,6 +50,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
             _currentOperation = PageOperation.Add;
+
+            await InvokeAsync(async () =>
+            {
+                // Send email
+                var response = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/stripe/price/{StripeGroupSubscriptionPrice}");
+
+                if (response.IsSuccessStatusCode)
+                {
+                    _subscriptionPrice = JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
+
+                    StateHasChanged();
+                }
+                else
+                {
+                    // Handle failure (e.g., show an error message)
+                    var error = await response.Content.ReadAsStringAsync();
+                    throw new ApplicationException($"Error sending invite: {error}");
+                }
+
+            });
         }
 
         public async Task ClickSave()
@@ -72,7 +102,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         break;
                 }
 
-                if (vmGroupPrivate.Exception == null)
+                if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Add)
+                {
+                    NavigationManagerInstance
+                        .NavigateTo($"/customer/stripePayment/{vmGroupPrivate.Model.Key}");
+
+                } 
+                else if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Edit)
                 {
                     NavigationManagerInstance
                     .NavigateTo(

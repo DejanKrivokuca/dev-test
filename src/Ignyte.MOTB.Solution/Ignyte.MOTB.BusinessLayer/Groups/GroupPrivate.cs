@@ -87,6 +87,27 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(LeaderTIdentityUserIdProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionActive);
+        public bool IsSubscriptionActive
+        {
+            get => GetProperty(IsSubscriptionActiveProperty);
+            set => SetProperty(IsSubscriptionActiveProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsExtendedSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsExtendedSubscriptionActive);
+        public bool IsExtendedSubscriptionActive
+        {
+            get => GetProperty(IsExtendedSubscriptionActiveProperty);
+            set => SetProperty(IsExtendedSubscriptionActiveProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsSubscriptionExpireNotificationActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpireNotificationActive);
+        public bool IsSubscriptionExpireNotificationActive
+        {
+            get => GetProperty(IsSubscriptionExpireNotificationActiveProperty);
+            set => SetProperty(IsSubscriptionExpireNotificationActiveProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy

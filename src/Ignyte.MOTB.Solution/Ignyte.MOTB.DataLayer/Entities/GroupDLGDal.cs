@@ -9,6 +9,7 @@ using Ignyte.MOTB.DataAccess.Tournaments;
 using Newtonsoft.Json;
 using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess.FakeUsers.Query;
+using System.Xml.Linq;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -312,6 +313,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = g.IsPublic,
                     ShortName = g.ShortName,
                     IsOfficial = g.IsOfficial ?? false,
+                    IsSubscriptionActive = g.IsSubscriptionActive ?? false,
+                    IsExtendedSubscriptionActive = g.IsExtendedSubscriptionActive ?? false,
+                    IsSubscriptionExpireNotificationActive = g.IsSubscriptionExpireNotificationActive ?? false,
                     LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                     NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
                     NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
@@ -402,7 +406,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
-                    IsOfficial = group.IsOfficial
+                    IsOfficial = group.IsOfficial,
+                    IsSubscriptionActive = group.IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive ,
+                    IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -474,7 +481,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     IsOfficial = group.IsOfficial,
-                    CreatedBy = group.CreatedBy
+                    CreatedBy = group.CreatedBy,
+                    IsSubscriptionActive = group.IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive,
+                    IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -526,6 +536,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.ShortName = group.ShortName;
                         dbGroup.LastUpdatedBy = group.LastUpdatedBy;
                         dbGroup.IsOfficial = group.IsOfficial;
+                        dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
+                        dbGroup.IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive;
+                        dbGroup.IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
                     }
@@ -706,7 +719,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 ShortName = element.ShortName,
                 IsOfficial = element.IsOfficial ?? false,
                 LeaderTIdentityUserId = element.LeaderTIdentityUserId,
-                DateCreated = element.DateCreated ?? DateTime.MinValue
+                DateCreated = element.DateCreated ?? DateTime.MinValue,
+                IsSubscriptionActive = element.IsSubscriptionActive ?? false,
+                IsExtendedSubscriptionActive = element.IsExtendedSubscriptionActive ?? false,
+                IsSubscriptionExpireNotificationActive = element.IsSubscriptionExpireNotificationActive ?? false
                 //GroupPricing = element.GroupPricing
             };
         }

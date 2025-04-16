@@ -18,6 +18,7 @@ public partial class ReadOnlyEntryInfo
         TournamentName = data.TournamentName;
         TGroupToTournamentKey = data.TGroupToTournamentKey;
         GroupName = data.GroupName;
+        GroupMembersCount = data.GroupMembersCount;
         IsGroupPublic = data.IsGroupPublic;
         TTeamKey = data.TTeamKey;
         TeamName = data.TeamName;

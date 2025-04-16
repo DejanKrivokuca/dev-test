@@ -2,17 +2,17 @@
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
-    public partial class CreateGroup : ComponentBase
+    public partial class CreateGroup : CustomComponentBase
     {
+        [Parameter]
+        public Guid? Key { get; set; }
+
         public List<Group> listGroups = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GameType> listGameTypes = new List<GameType>();
@@ -20,9 +20,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private Guid? SelectedTournamentKey { get; set; }
         private Guid? SelectedGameTypeKey { get; set; }
-
-        [Parameter]
-        public Guid? Key { get; set; }
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -46,6 +43,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public enum GroupState { Public, Private }
 
         public GroupState CurrentGroupState { get; set; }
+
         /// <summary>
         /// 
         /// </summary>

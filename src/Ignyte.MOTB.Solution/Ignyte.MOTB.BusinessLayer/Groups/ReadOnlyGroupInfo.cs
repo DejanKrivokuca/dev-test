@@ -39,5 +39,26 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             get => GetProperty(ShortNameProperty);
             private set => LoadProperty(ShortNameProperty, value);
         }
+
+        public static readonly PropertyInfo<bool> IsSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionActive);
+        public bool IsSubscriptionActive
+        {
+            get => GetProperty(IsSubscriptionActiveProperty);
+            private set => LoadProperty(IsSubscriptionActiveProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsExtendedSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsExtendedSubscriptionActive);
+        public bool IsExtendedSubscriptionActive
+        {
+            get => GetProperty(IsExtendedSubscriptionActiveProperty);
+            private set => LoadProperty(IsExtendedSubscriptionActiveProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsSubscriptionExpireNotificationActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpireNotificationActive);
+        public bool IsSubscriptionExpireNotificationActive
+        {
+            get => GetProperty(IsSubscriptionExpireNotificationActiveProperty);
+            private set => LoadProperty(IsSubscriptionExpireNotificationActiveProperty, value);
+        }
     }
 }

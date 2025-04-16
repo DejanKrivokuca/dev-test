@@ -39,6 +39,9 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic ?? false,
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = CreatedBy,
+                    IsSubscriptionActive = IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
+                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     LeaderTIdentityUserId = LeaderTIdentityUserId.Equals(Guid.Empty) ? 
                         UserService.CurrentUserId(this.ApplicationContext) : LeaderTIdentityUserId
                 };

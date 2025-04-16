@@ -34,10 +34,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
-        public Guid? officialTournamentToGameTypeKey { get; set; }
-
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        public Guid? officialTournamentToGameTypeKey { get; set; }
+
         private TelerikPopup? PopupRef { get; set; }
 
 
@@ -431,6 +432,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
+            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
             CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
@@ -470,6 +472,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 var groupToTournament =
                     await groupToTournamentPortal.FetchAsync(traditionalEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;
+                await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                 officialTournamentToGameTypeKey = traditionalEntry.TOfficialTournamentToGameTypeKey;
 

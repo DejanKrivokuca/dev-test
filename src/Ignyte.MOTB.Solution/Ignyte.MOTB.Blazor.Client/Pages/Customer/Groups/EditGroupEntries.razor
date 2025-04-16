@@ -69,7 +69,7 @@ else
                         <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
                         <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                            @if (entry.IsEntryValidForEdit.HasValue && entry.IsEntryValidForEdit.Value)
+                            @if (IsEditAllowed(entry))
                             {
                                 <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
                             }
@@ -166,7 +166,7 @@ else
                                         </div>
                                         <div class="team-details-inner-list-total-section">
                                             <div class="join-group-table-btn">
-                                                @if (entry.IsEntryValidForEdit.HasValue && entry.IsEntryValidForEdit.Value)
+                                                @if (IsEditAllowed(entry))
                                                 {
                                                     <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
                                                 }

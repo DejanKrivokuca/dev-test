@@ -1,0 +1,10 @@
+﻿@page "/customer/success"
+@page "/customer/success"
+@attribute [Authorize(Roles = "Customer")]
+@* @rendermode InteractiveServer *@
+
+<h3>Payment Successful!</h3>
+
+<p>Your payment has been successfully processed. You can return to the main menu to continue guessing teams.</p>
+
+<a href="/">Return to Main Menu</a>

@@ -349,6 +349,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             var tournamentName = string.Empty;
             var groupName = string.Empty;
+            var groupMembersCount = 0;
             var teamName = string.Empty;
             var isCompleted = false;
             var isGroupPublic = false;
@@ -383,9 +384,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         isGroupPublic = dbGroup.IsPublic ?? false;
                         groupName = dbGroup.Name;
+
+                        groupMembersCount = TGroupToUser
+                            .SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(dbGroup.Key)).Count;
                     }
                 }
-
             }
 
             if (item.TTeamKey != null)
@@ -408,8 +411,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
             }
 
-
-
             return new EntryDTO
             {
                 Key = item.Key,
@@ -422,6 +423,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TournamentName = tournamentName,
                 TGroupToTournamentKey = item.TGroupToTournamentKey,
                 GroupName = groupName,
+                GroupMembersCount = groupMembersCount,
                 IsGroupPublic = isGroupPublic,
                 TTeamKey = item.TTeamKey,
                 TeamName = teamName,

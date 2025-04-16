@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGroup_SelectByUQ_TGroup_Name
 						
-AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
-DATE	:	1/20/2025 11:24:56 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-04-09 14:04:13
 
 INPUTS	: 
 		@Name nvarchar(50) 
@@ -22,7 +22,7 @@ AS
 SET NOCOUNT ON
 
 -- SELECT a row from the table
-SELECT	[Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[IsOfficial]
+SELECT	[Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[IsOfficial]
 FROM	[dbo].[TGroup]
 WHERE
 	[Name] = @Name

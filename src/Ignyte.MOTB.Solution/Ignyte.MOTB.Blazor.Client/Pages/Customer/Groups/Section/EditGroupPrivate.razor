@@ -23,7 +23,7 @@
 }
 else
 {
-<div class="col-md-6 mb-4">
+    <div class="col-md-6 mb-4">
         <div class="group-name-short-name-field-input-label">
             <label for="">@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.Name).FriendlyName)<span class="red-color">*</span></label>
             <TextInput Property="@(vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.Name))"></TextInput>
@@ -40,7 +40,7 @@ else
             <h5>URL: www.masterofthebracket.com/@vmGroupPrivate.Model.ShortName</h5>
         </div>
     </div>
-                        
+
     <div class="group-create-pricing-section">
         <div class="row">
             <div class="col-md-12">
@@ -100,13 +100,13 @@ else
                     </label>
                 </div>
             </div>
+        </div>
     </div>
-    </div> 
     <div class="col-md-12">
-    <div class="group-create-cancel-create-btn">
+        <div class="group-create-cancel-create-btn">
             <a class="back-btn mb-3" href="/customer/dashboard">Back to Groups</a>
             <button class="create-btn mb-3" @onclick="ClickSave" disabled="@(!vmGroupPrivate.Model.IsSavable)">Save group</button>
+        </div>
     </div>
-</div>
 
 }

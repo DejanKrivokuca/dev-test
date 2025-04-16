@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
@@ -11,6 +12,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
 
         [Parameter] public Guid? GroupKey { get; set; }
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilter _nameOrTournamentNameDebounce = new DebounceFilter();
@@ -151,6 +153,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     return _entryListResult;
                 }
             };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private bool IsEditAllowed(Entry? entry)
+        {
+            return entry is { IsEntryValidForEdit: not null } && entry.IsEntryValidForEdit.Value;
         }
 
         /// <summary>

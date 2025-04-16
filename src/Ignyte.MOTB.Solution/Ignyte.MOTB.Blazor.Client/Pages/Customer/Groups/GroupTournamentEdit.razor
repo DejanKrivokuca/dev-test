@@ -12,6 +12,7 @@
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.FantasyEntries
 @using Ignyte.MOTB.BusinessLayer.GameTypes
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
 
 @* @attribute [StreamRendering] *@
@@ -31,13 +32,17 @@
 @inject IDataPortal<EntryAction> entryActionPortal
 @inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
 
+@inject IDataPortal<Group> groupDataPortal
+@inject ViewModel<Group> vmGroup
+
 @inject ViewModel<EntryList> vmEntryList
+
 
 @inject ILogger<GroupTournamentEdit> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || !IsInteractive)
+@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null ||  !IsInteractive)
 {
     <MainContainer>
         <div class="row">
@@ -51,259 +56,270 @@
 }
 else
 {
-    <TelerikRootComponent>
-    <MainContainer>
-    <section class="individual-group-table-section">
-    <div class="container">
+    @if (vmGroup.Model.IsSubscriptionActive)
+    {
+        <TelerikRootComponent>
+            <section class="individual-group-table-section">
+                <div class="container">
 
-    <div class="row align-items-center mb-5">
-        <div class="col-xl-8">
-            <div class="group-dashboard-home-desktop-top-title-icon-section flex-column align-items-start flex-md-row align-items-md-center">
-                <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
+                    <div class="row align-items-center mb-5">
+                        <div class="col-xl-8">
+                            <div class="group-dashboard-home-desktop-top-title-icon-section flex-column align-items-start flex-md-row align-items-md-center">
+                                <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
                                     <h4>@groupToTournamentTitle<span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span></h4>
-                </div>
-                <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
-                    @if (_isLeader)
-                    {
-                        <a href="javascript:void(0);"><i class="fa-solid fa-rocket"></i></a>
-                    }
-                    @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
-                    {
-                        @if (groupToTournamentViewModel.Model.IncludesPrizePool)
-                        {
-                            <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
-                            <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
-                        }
-                    }
-                </div>
-            </div>
-        </div>
-        <div class="col-xl">
-            <div class="view-bracket-button-section">
-                @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
-                {
-                    @if (gameTypeName == "Traditional")
-                    {
-                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
-                    else if (gameTypeName == "Fantasy")
-                    {
-                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
-                    else
-                    {
-                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
-                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
-                }
-                else
-                {
-                    <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
-                    <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                }
-            </div>
-        </div>
-    </div>
-
-    <TelerikTabStrip Class="motb-tab-strip">
-    <TabStripTab Title="Summary" Class="">
-          <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
-            <div class="container px-lg-0">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="group-dashboard-home-desktop-table-total-section">
-                            <div class="active-tournaments-table-section">
-                                <EntryPointsPerRound GroupToTournamentKey="Key"></EntryPointsPerRound>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="group-dashboard-home-desktop-table-total-section">
-                            <div class="active-tournaments-table-section">
-                                <div class="group-dashboard-home-table-title mt-5">
-                                    <h5>Current Standings</h5>
                                 </div>
-                                <HomeCurrentStandings GroupToTournamentKey="Key"></HomeCurrentStandings>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </TabStripTab>
-
-    <TabStripTab Title="Entries" Class="">
-        <section class="individual-group-table-section group-create-section">
-            <div class="container-fluid mt-3 px-0">
-                <div class="select-view-bracket-section group-dashboard-stats-desktop-section mt-0">
-                    <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
-                        <div class="col-lg-6">
-                            <div class="group-dashboard-setting-filed-input">
-                                <div class="individual-group-select-section text-start mt-0">
-                                    <div class="individual-group-radio-input-section">
-                                        <input type="radio" id="myEntries" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
-                                        <label for="myEntries">My Entries Only</label>
-                                        <input type="radio" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
-                                        <label for="allEntries" class="select-group-label">All</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg"><ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect></div>
-
-                        <div class="col-lg">
-                            <div class="official-tournament-dashboard-search-field-section">
-                                <div class="search-icon">
-                                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
-                                </div>
-                                <input type="search"
-                                       placeholder="Search"
-                                       class="form-control"
-                                       aria-describedby="nameOrUsernameFilterInput2"
-                                       @oninput="NameOrUsernameClicked"
-                                       @oninput:preventDefault>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container-fluid px-0 overflow-x-hidden">
-                <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                    <div class="individual-group-table-total-section table-responsive">
-                        <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
-                            <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
-                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
-                            <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                @if (IsEditDisabled(entry))
-                                {
-                                    <div class="official-tournament-card-team-icon">
-                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
-                                    </div>
-                                }
-                                else
-                                {
-                                    @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
+                                    @if (_isLeader)
                                     {
-                                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                        <a href="javascript:void(0);"><i class="fa-solid fa-rocket"></i></a>
+                                    }
+                                    @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                                    {
+                                        @if (groupToTournamentViewModel.Model.IncludesPrizePool)
+                                        {
+                                            <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                                            <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl">
+                            <div class="view-bracket-button-section">
+                                @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                {
+                                    @if (gameTypeName == "Traditional")
+                                    {
+                                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                    }
+                                    else if (gameTypeName == "Fantasy")
+                                    {
+                                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
                                     }
                                     else
                                     {
-                                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-1">New Entry</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
                                     }
                                 }
-                            </TemplateColumn>
-                        </QuickGrid>
-                        <Paginator State="@_pagination"/>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </TabStripTab>
-
-    <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
-        <div>
-            <StatsForGroupToTournament></StatsForGroupToTournament>
-        </div>
-    </TabStripTab>
-    <TabStripTab Title="Social">
-        <div>
-            <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
-        </div>
-    </TabStripTab>
-    @if (_isLeader)
-    {
-        <TabStripTab Title="Settings">
-            <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
-                <div class="group-dashboard-setting-form-field-section">
-                    <div class="group-name-short-name-pricing-field-section">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-lg-6 col-md-12">
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="group-name-short-name-field-input-label">
-                                                <label for="">Max Entries per Player<span class="red-color">*</span></label>
-                                                <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
-                                                @bind-value:event="oninput"
-                                                type="number"
-                                                step="1"
-                                                label="Max Entries Per Player" />
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mb-4">
-                                            <div class="form-check mb-2">
-                                                <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
-                                                <label class="form-check-label align-text-bottom" for="includesPrizePool">
-                                                    Include Prize Pool Management?:
-                                                </label>
-                                            </div>
-                                            <label>
-                                                Note: Master of the Bracket will not collect any money for the private groups.
-                                                Price Pool Management will help you manage entries for your tournament.
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                                else
                                 {
-                                    <div class="col-lg-6 col-md-12">
-                                        <div class="row">
-                                            @if (groupToTournamentViewModel.Model.IncludesPrizePool)
-                                            {
-                                                <div class="col-12">
-                                                    <div class="group-name-short-name-field-input-label">
-                                                        <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
-                                                        <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
-                                                        @bind-value:event="oninput"
-                                                        type="text"
-                                                        label="Enter Your Payment Description" />
-                                                    </div>
-                                                </div>
-                                                <div class="col-12">
-                                                    <div class="group-name-short-name-field-input-label">
-                                                        <label for="">Price per Entry<span class="red-color">*</span></label>
-                                                        <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
-                                                        @bind-value:event="oninput"
-                                                        type="number"
-                                                        step="0.01"
-                                                        label="Entry Price" />
-                                                    </div>
-                                                </div>
-                                           }
-                                        </div>
-                                    </div>
+                                    <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
+                                    <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
                                 }
-                                <div class="col-md-12">
-                                    <div class="group-create-cancel-create-btn">
-                                        <a class="cancel-btn" href="#">Cancel</a>
-                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <ScoringTable SelectedBracketSize="_selectedBracketSize"></ScoringTable>
                             </div>
                         </div>
                     </div>
+
+                    <TelerikTabStrip Class="motb-tab-strip">
+                        <TabStripTab Title="Summary" Class="">
+                            <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
+                                <div class="container px-lg-0">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <div class="group-dashboard-home-desktop-table-total-section">
+                                                <div class="active-tournaments-table-section">
+                                                    <EntryPointsPerRound GroupToTournamentKey="Key"></EntryPointsPerRound>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="group-dashboard-home-desktop-table-total-section">
+                                                <div class="active-tournaments-table-section">
+                                                    <div class="group-dashboard-home-table-title mt-5">
+                                                        <h5>Current Standings</h5>
+                                                    </div>
+                                                    <HomeCurrentStandings GroupToTournamentKey="Key"></HomeCurrentStandings>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </TabStripTab>
+
+                        <TabStripTab Title="Entries" Class="">
+                            <section class="individual-group-table-section group-create-section">
+                                <div class="container-fluid mt-3 px-0">
+                                    <div class="select-view-bracket-section group-dashboard-stats-desktop-section mt-0">
+                                        <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
+                                            <div class="col-lg-6">
+                                                <div class="group-dashboard-setting-filed-input">
+                                                    <div class="individual-group-select-section text-start mt-0">
+                                                        <div class="individual-group-radio-input-section">
+                                                            <input type="radio" id="myEntries" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
+                                                            <label for="myEntries">My Entries Only</label>
+                                                            <input type="radio" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
+                                                            <label for="allEntries" class="select-group-label">All</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg"><ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect></div>
+
+                                            <div class="col-lg">
+                                                <div class="official-tournament-dashboard-search-field-section">
+                                                    <div class="search-icon">
+                                                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                                    </div>
+                                                    <input type="search"
+                                                           placeholder="Search"
+                                                           class="form-control"
+                                                           aria-describedby="nameOrUsernameFilterInput2"
+                                                           @oninput="NameOrUsernameClicked"
+                                                           @oninput:preventDefault>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="container-fluid px-0 overflow-x-hidden">
+                                    <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                                        <div class="individual-group-table-total-section table-responsive">
+                                            <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
+                                                <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
+                                                <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width"/>
+                                                <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                                    @if (IsEditDisabled(entry))
+                                                    {
+                                                        <div class="official-tournament-card-team-icon">
+                                                            <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                                        {
+                                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                        }
+                                                    }
+                                                </TemplateColumn>
+                                            </QuickGrid>
+                                            <Paginator State="@_pagination"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </TabStripTab>
+
+                        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
+                            <div>
+                                <StatsForGroupToTournament></StatsForGroupToTournament>
+                            </div>
+                        </TabStripTab>
+                        <TabStripTab Title="Social">
+                            <div>
+                                <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
+                            </div>
+                        </TabStripTab>
+                        @if (_isLeader)
+                        {
+                            <TabStripTab Title="Settings">
+                                <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
+                                    <div class="group-dashboard-setting-form-field-section">
+                                        <div class="group-name-short-name-pricing-field-section">
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col-lg-6 col-md-12">
+                                                        <div class="row">
+                                                            <div class="col-12">
+                                                                <div class="group-name-short-name-field-input-label">
+                                                                    <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                                                                    <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
+                                                                           @bind-value:event="oninput"
+                                                                           type="number"
+                                                                           step="1"
+                                                                           label="Max Entries Per Player"/>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-12 mb-4">
+                                                                <div class="form-check mb-2">
+                                                                    <input type="checkbox" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                                                    <label class="form-check-label align-text-bottom" for="includesPrizePool">
+                                                                        Include Prize Pool Management?:
+                                                                    </label>
+                                                                </div>
+                                                                <label>
+                                                                    Note: Master of the Bracket will not collect any money for the private groups.
+                                                                    Price Pool Management will help you manage entries for your tournament.
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                                                    {
+                                                        <div class="col-lg-6 col-md-12">
+                                                            <div class="row">
+                                                                @if (groupToTournamentViewModel.Model.IncludesPrizePool)
+                                                                {
+                                                                    <div class="col-12">
+                                                                        <div class="group-name-short-name-field-input-label">
+                                                                            <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
+                                                                                   @bind-value:event="oninput"
+                                                                                   type="text"
+                                                                                   label="Enter Your Payment Description"/>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-12">
+                                                                        <div class="group-name-short-name-field-input-label">
+                                                                            <label for="">Price per Entry<span class="red-color">*</span></label>
+                                                                            <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
+                                                                                   @bind-value:event="oninput"
+                                                                                   type="number"
+                                                                                   step="0.01"
+                                                                                   label="Entry Price"/>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    <div class="col-md-12">
+                                                        <div class="group-create-cancel-create-btn">
+                                                            <a class="cancel-btn" href="#">Cancel</a>
+                                                            <button class="create-btn" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <ScoringTable SelectedBracketSize="_selectedBracketSize"></ScoringTable>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </TabStripTab>
+                        }
+                    </TelerikTabStrip>
                 </div>
-            </div>
-        </TabStripTab>
+            </section>
+        </TelerikRootComponent>
     }
-    </TelerikTabStrip>
-    </div>
-    </section>
-    </MainContainer>
-    </TelerikRootComponent>
+    else
+    {
+        <TelerikRootComponent>
+            <section class="individual-group-table-section">
+                <div class="container">
+                    <div>Subscription not active</div>
+                </div>
+            </section>
+        </TelerikRootComponent>
+    }
 
 }

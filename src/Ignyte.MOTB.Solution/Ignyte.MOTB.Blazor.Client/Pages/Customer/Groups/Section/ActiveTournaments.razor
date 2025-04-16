@@ -1,8 +1,10 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListForGroupPortal
 @inject IDataPortal<TournamentListForGroup> tournamentListForGroupPortal
+
 @inject ILogger<ActiveTournaments> Logger
 
 @inherits CustomComponentBase

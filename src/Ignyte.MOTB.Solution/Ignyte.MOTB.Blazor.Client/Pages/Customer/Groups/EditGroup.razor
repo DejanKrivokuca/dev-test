@@ -37,155 +37,160 @@
 }
 else
 {
-    <TelerikRootComponent>
-    <MainContainer>
+    @if (vm.Model.IsSubscriptionActive || vm.Model.IsPublic == true)
+    {
+        <TelerikRootComponent>
+            <section class="individual-group-table-section">
+                <div class="container">
 
-    <section class="individual-group-table-section">
-    <div class="container">
+                    <div class="row align-items-center mb-5">
+                        <div class="col-md-8">
+                            <div class="group-dashboard-home-desktop-top-title-icon-section">
+                                <div class="individual-group-section-title">
+                                    <h4>
+                                        @vm.Model.Name <span class="group-dashboard-home-desktop-sub-text">est. @vm.Model.DateCreated.Year</span>
+                                    </h4>
+                                </div>
+                                <div class="group-dashboard-home-desktop-top-icon">
+                                    @if (_isLeader == true)
+                                    {
+                                        <a href="javascript:void(0);" title="Group Leader">
+                                            <i class="fa-solid fa-rocket"></i>
+                                        </a>
+                                    }
+                                    @if (vm.Model.IsPublic == true)
 
-    <div class="row align-items-center mb-5">
-        <div class="col-md-8">
-            <div class="group-dashboard-home-desktop-top-title-icon-section">
-                <div class="individual-group-section-title">
-                    <h4>
-                        @vm.Model.Name <span class="group-dashboard-home-desktop-sub-text">est. @vm.Model.DateCreated.Year</span>
-                    </h4>
-                </div>
-                <div class="group-dashboard-home-desktop-top-icon">
-                    @if(_isLeader == true){
-                        <a href="javascript:void(0);" title="Group Leader">
-                            <i class="fa-solid fa-rocket"></i>
-                        </a>
-                    }
-                    @if (vm.Model.IsPublic == true)
-
-                    {
-                        <a href="javascript:void(0);" title="Public Group">
-                            <i class="fa-solid fa-lock-open"></i>
-                        </a>
-                    }
-                    else
-                    {
-                        <a href="javascript:void(0);" title="Private Group">
-                            <i class="fa-solid fa-lock-keyhole"></i>
-                        </a>
-                    }
-                    <a href="javascript:void(0);" title="@numberOfMembers members">
-                        <i class="fa-solid fa-user"></i>
-                    </a>
-                    <a class="pool-eight-icon" href="javascript:void(0);">@numberOfMembers</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            @if (_isLeader)
-            {
-                <div class="view-bracket-button-section">
-                    <a href="/customer/jointournament/@Key">Join A Tournament</a>
-                </div>
-            }
-        </div>
-    </div>
-
-    <TelerikTabStrip Class="motb-tab-strip">
-
-        <TabStripTab Title="Home" Class="">
-
-            <div class="d-flex flex-column">
-
-            <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
-                <div class="container px-0">
-                    <div class="row">
-                        <div class="col-12 col-xl-9">
-                            <div class="group-dashboard-home-desktop-table-total-section">
-                                <ActiveTournaments GroupKey="Key"></ActiveTournaments>
-                                <EditGroupEntries GroupKey="Key"></EditGroupEntries>
-                            </div>
-                        </div>
-                           <div class="col-md px-4-down-xl">
-                            <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
-                                <GroupLeaderboard GroupKey="Key"></GroupLeaderboard>
-                                <div class="tabstrip-chat-sm-up-xl">
-                                    <Social CurrentGroup="CurrentGroup"></Social>
+                                    {
+                                        <a href="javascript:void(0);" title="Public Group">
+                                            <i class="fa-solid fa-lock-open"></i>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="javascript:void(0);" title="Private Group">
+                                            <i class="fa-solid fa-lock-keyhole"></i>
+                                        </a>
+                                    }
+                                    <a href="javascript:void(0);" title="@numberOfMembers members">
+                                        <i class="fa-solid fa-user"></i>
+                                    </a>
+                                    <a class="pool-eight-icon" href="javascript:void(0);">@numberOfMembers</a>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-4">
+                            @if (_isLeader)
+                            {
+                                <div class="view-bracket-button-section">
+                                    <a href="/customer/jointournament/@Key">Join A Tournament</a>
+                                </div>
+                            }
                         </div>
                     </div>
-                </div>
-            </div>
 
-         </div>
-        </TabStripTab>
+                    <TelerikTabStrip Class="motb-tab-strip">
 
-    <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
-        <StatsForGroup></StatsForGroup>
-    </TabStripTab>
+                        <TabStripTab Title="Home" Class="">
 
-    <TabStripTab Title="Members">
-        <Members GroupKey="Key"></Members>
-    </TabStripTab>
+                            <div class="d-flex flex-column">
 
-    <TabStripTab Title="Social">
-        <Social CurrentGroup="CurrentGroup"></Social>
-    </TabStripTab>
-    @if(_isLeader)
-    {
-        <TabStripTab Title="Settings">
-            <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
-
-                <div class="group-dashboard-setting-form-field-section">
-                    <div class="group-name-short-name-pricing-field-section">
-                        <div class="container px-0">
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
-                                    <div class="group-name-short-name-field-input-label">
-                                        <label for="">
-                                            @(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span>
-                                        </label>
-                                        <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-name-short-name-field-input-label">
-                                        <label for="">
-                                            @(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span>
-                                        </label>
-                                        <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="group-dashboard-setting-the-gun-text">
-                                        <p>URL: www.masterofthebracket.com/@vm.Model.ShortName</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="group-dashboard-setting-filed-input">
-                                        <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
-                                        <div class="individual-group-select-section">
-                                            <div class="individual-group-radio-input-section">
-                                                <input checked type="radio" id="individual" name="select">
-                                                <label for="individual">Delete</label>
-                                                <input type="radio" id="group" name="select">
-                                                <label for="group" class="select-group-label">Randomly Complete</label>
+                                <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
+                                    <div class="container px-0">
+                                        <div class="row">
+                                            <div class="col-12 col-xl-9">
+                                                <div class="group-dashboard-home-desktop-table-total-section">
+                                                    <ActiveTournaments GroupKey="Key" ></ActiveTournaments>
+                                                    <EditGroupEntries GroupKey="Key" ></EditGroupEntries>
+                                                </div>
+                                            </div>
+                                            <div class="col-md px-4-down-xl">
+                                                <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
+                                                    <GroupLeaderboard GroupKey="Key"></GroupLeaderboard>
+                                                    <div class="tabstrip-chat-sm-up-xl">
+                                                        <Social CurrentGroup="CurrentGroup"></Social>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="group-create-cancel-create-btn">
-                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+
+                            </div>
+                        </TabStripTab>
+
+                        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
+                            <StatsForGroup></StatsForGroup>
+                        </TabStripTab>
+
+                        <TabStripTab Title="Members">
+                            <Members GroupKey="Key" GroupMembersCount="@numberOfMembers"></Members>
+                        </TabStripTab>
+
+                        <TabStripTab Title="Social">
+                            <Social CurrentGroup="CurrentGroup"></Social>
+                        </TabStripTab>
+                        @if (_isLeader)
+                        {
+                            <TabStripTab Title="Settings">
+                                <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
+
+                                    <div class="group-dashboard-setting-form-field-section">
+                                        <div class="group-name-short-name-pricing-field-section">
+                                            <div class="container px-0">
+                                                <div class="row align-items-center">
+                                                    <div class="col-md-6">
+                                                        <div class="group-name-short-name-field-input-label">
+                                                            <label for="">
+                                                                @(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span>
+                                                            </label>
+                                                            <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="group-name-short-name-field-input-label">
+                                                            <label for="">
+                                                                @(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span>
+                                                            </label>
+                                                            <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="group-dashboard-setting-the-gun-text">
+                                                            <p>URL: www.masterofthebracket.com/@vm.Model.ShortName</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="group-dashboard-setting-filed-input">
+                                                            <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
+                                                            <div class="individual-group-select-section">
+                                                                <div class="individual-group-radio-input-section">
+                                                                    <input checked type="radio" id="individual" name="select">
+                                                                    <label for="individual">Delete</label>
+                                                                    <input type="radio" id="group" name="select">
+                                                                    <label for="group" class="select-group-label">Randomly Complete</label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="group-create-cancel-create-btn">
+                                                            <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
+                            </TabStripTab>
+                        }
+                    </TelerikTabStrip>
                 </div>
-            </div>
-        </TabStripTab>
+            </section>
+        </TelerikRootComponent>
     }
-    </TelerikTabStrip>
-    </div>
-    </section>
-    </MainContainer>
-    </TelerikRootComponent>
+    else
+    {
+        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/{Key}");
+    }
 }

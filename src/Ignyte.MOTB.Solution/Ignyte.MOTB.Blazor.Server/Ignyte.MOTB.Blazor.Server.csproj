@@ -31,10 +31,10 @@
     <PackageReference Include="Serilog.Enrichers.HttpContext" Version="8.0.8" />
     <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="8.0.0" />
     <PackageReference Include="Serilog.Sinks.Seq" Version="9.0.0" />
+    <PackageReference Include="Stripe.net" Version="48.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Components\Pages\Customer\" />
     <Folder Include="Resources\" />
     <Folder Include="wwwroot\assets\env-motb\" />
   </ItemGroup>

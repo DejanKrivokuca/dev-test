@@ -1,4 +1,5 @@
 ﻿using System.Net.Http.Json;
+using System.Runtime.InteropServices.Marshalling;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Microsoft.AspNetCore.Components;
 using System.Security.Claims;
@@ -19,6 +20,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class Members : CustomComponentBase
     {
+        [Parameter]
+        public Guid? GroupKey { get; set; }
+        [Parameter] public int GroupMembersCount { get; set; }
+
         public List<User> listUsersByGroupId = new List<User>();
 
         public Group? currentGroup;
@@ -40,11 +45,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         public bool IsInteractive { get; set; }
         public HttpClient Http { get; set; }
-
-
-        [Parameter]
-        public Guid? GroupKey { get; set; }
-
+        
         public Members()
         {
             this.Http = new HttpClient();
@@ -346,6 +347,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
         }
 
+        private bool CanInviteNewMembers()
+        {
+            if (currentGroup != null)
+            {
+                return (currentGroup.IsSubscriptionActive || currentGroup?.IsPublic == true) &&
+                       (GroupMembersCount < PlayersCountOnGroupCreate) ||
+                       ((GroupMembersCount >= PlayersCountOnGroupCreate) && currentGroup!.IsExtendedSubscriptionActive);
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+
         /// <summary>
         /// 
         /// </summary>
@@ -355,5 +371,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
 
+        private void UpgradeSubscription()
+        {
+           Logger.LogInformation("Upgrade subscription to add more members");
+        }
     }
 }

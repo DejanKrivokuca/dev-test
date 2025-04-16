@@ -11,6 +11,7 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Microsoft.AspNetCore.Components.Web;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Microsoft.Extensions.Logging;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
@@ -75,6 +76,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 IsInteractive = true;
 
                 _userId = await GetUserId();
+
 
                 if (Key is null)
                 {
@@ -253,8 +255,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             TNS.ShowInfo("Pick For Me selected");
             return Task.CompletedTask;
         }
-
-
 
         /// <summary>
         /// Adds random elements to an existing list as long as the sum of their FantasyValue does not exceed FantasySalaryCup.
@@ -539,6 +539,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
+            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
             CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
@@ -572,6 +573,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
                 var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;
+                await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
                 // Get all teams

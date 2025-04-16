@@ -34,6 +34,9 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             TournamentName = data.TournamentName;
             TournamentEntryPrice = data.TournamentEntryPrice;
             IsOfficial = data.IsOfficial;
+            IsSubscriptionActive = data.IsSubscriptionActive;
+            IsExtendedSubscriptionActive = data.IsExtendedSubscriptionActive;
+            IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;
             DateCreated = data.DateCreated;
             Place = data.Place;
         }
@@ -59,6 +62,9 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     ShortName = ShortName ?? string.Empty,
                     IsOfficial = IsOfficial,
                     CreatedBy = CreatedBy,
+                    IsSubscriptionActive = IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
+                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext)
                 };
                 var result = await dal.InsertAsync(data);
@@ -78,7 +84,10 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
                     LastUpdatedBy = LastUpdatedBy,
-                    IsOfficial = IsOfficial
+                    IsOfficial = IsOfficial,
+                    IsSubscriptionActive = IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
+                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive
                 };
                 dal.UpdateAsync(data);
             }
@@ -117,7 +126,10 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
                     IsOfficial = IsOfficial,
-                    LastUpdatedBy = LastUpdatedBy
+                    LastUpdatedBy = LastUpdatedBy,
+                    IsSubscriptionActive = IsSubscriptionActive,
+                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
+                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive
                     //GroupPricing = this.GroupPricing
                 };
                 await dal.UpdateAsync(item);

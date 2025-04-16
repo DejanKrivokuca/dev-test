@@ -1027,6 +1027,7 @@
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_DeleteByField.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_DeleteAllByForeignKeyTLeaderboardRecordKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Delete.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectOneWithTGroupUserInvitesUsingTGroupKey.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

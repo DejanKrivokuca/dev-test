@@ -67,9 +67,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             if (groupTournaments.Count() != 1)
             {
                 Logger.LogError(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connections");
                 throw new Exception(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connections");
             }
 
             var groupTournamentKey = groupTournaments.First().Key;
@@ -82,6 +82,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// 
         /// </summary>
         /// <param name="checkedTournament"></param>
+        /// <param name="isCreateEntryAllowed"></param>
         /// <returns></returns>
         private bool EnabledForNewEntry(TournamentForGroup? checkedTournament, bool isCreateEntryAllowed)
         {

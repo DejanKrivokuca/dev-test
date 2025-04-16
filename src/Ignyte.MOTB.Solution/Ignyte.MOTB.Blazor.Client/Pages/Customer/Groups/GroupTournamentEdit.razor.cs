@@ -16,7 +16,16 @@ using Newtonsoft.Json;
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class GroupTournamentEdit : CustomComponentBase
-    {
+    {        
+        [Parameter]
+        public Guid? Key { get; set; }
+
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public string? success { get; set; }
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
@@ -51,15 +60,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private readonly Dictionary<string, bool> _entryEditStates = new();
 
-        [Parameter]
-        public Guid? Key { get; set; }
 
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
-
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
 
@@ -119,15 +120,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
                 await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
+
                 var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                 tournamentKey = groupToTournament.TTournamentKey;
                 gameTypeKey = groupToTournament.TGameTypeKey;
+
 
                 if (groupToTournament != null)
                 {
                     CurrentGroupToTournament = groupToTournament;
                     CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                     groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+                    await vmGroup.RefreshAsync(() => groupDataPortal.FetchAsync(groupToTournament.TGroupKey));
 
                     await IsCreateActionAllowed(groupToTournament);
                 }
@@ -171,7 +175,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var tournamentKey = groupToTournament.TTournamentKey;
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
 
-            // Validate if create acttion is allowed            
+            // Validate if create action is allowed            
             var ea = await entryActionPortal.CreateAsync();
             ea.TIdentityUserId = await GetUserId();
             ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;

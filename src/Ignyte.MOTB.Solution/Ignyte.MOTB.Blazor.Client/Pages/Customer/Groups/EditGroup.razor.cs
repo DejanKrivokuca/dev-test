@@ -13,6 +13,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter] public Guid? Key { get; set; }
 
         [Parameter][SupplyParameterFromQuery] public string? success { get; set; }
+        [Parameter][SupplyParameterFromQuery] public bool subscribed { get; set; }
 
         [Parameter][SupplyParameterFromQuery] public bool successSave { get; set; } = false;
 
@@ -64,6 +65,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     var uriWithoutQuery = uri.Split('?')[0];
                     NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
                 }
+
+                if (uri.Contains("subscribed=True"))
+                {
+                    ShowNotifications();
+
+                    var uriWithoutQuery = uri.Split('?')[0];
+                    NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
+                }
             }
 
             await base.OnAfterRenderAsync(firstRender);
@@ -88,8 +97,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var currentUserId = await GetUserId();
                 listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
 
+
                 var uri = NavigationManagerInstance.Uri;
                 if (uri.Contains("successSave=True"))
+                {
+                    ShowNotifications();
+                }
+
+                if (uri.Contains("subscribed=True"))
                 {
                     ShowNotifications();
                 }
@@ -128,6 +143,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (successSave)
             {
                 TNS.ShowSuccess("Successfully joined group");
+            }
+
+            if (subscribed)
+            {
+                TNS.ShowSuccess("Successfully subscribed");
             }
 
             if (success == "true")

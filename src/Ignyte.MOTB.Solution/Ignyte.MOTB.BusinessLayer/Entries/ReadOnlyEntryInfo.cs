@@ -65,11 +65,18 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             private set => LoadProperty(TGroupToTournamentKeyProperty, value);
         }
 
-        public static readonly PropertyInfo<string?> GroupNameProperty = RegisterProperty<string?>(c => c.GroupName);
+        public static readonly PropertyInfo<string?> GroupNameProperty = RegisterProperty<string?>(c => c.GroupName, friendlyName:"Group name");
         public string? GroupName
         {
             get => GetProperty(GroupNameProperty);
             private set => LoadProperty(GroupNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> GroupMembersCountProperty = RegisterProperty<int>(c => c.GroupMembersCount, friendlyName: "Group members count");
+        public int GroupMembersCount
+        {
+            get => GetProperty(GroupMembersCountProperty);
+            private set => LoadProperty(GroupMembersCountProperty, value);
         }
 
         public static readonly PropertyInfo<bool> IsGroupPublicProperty = RegisterProperty<bool>(c => c.IsGroupPublic);

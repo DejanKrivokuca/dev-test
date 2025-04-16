@@ -217,7 +217,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// </summary>
         /// <param name="entry"></param>
         /// <returns></returns>
-        private bool IsEditDisabled(Entry entry)
+        private bool IsEditLocked(Entry entry)
         {
             // Return true if the entry should be disabled, false otherwise
             var retVal = !_entryEditStates.TryGetValue(entry.Key.ToString(), out var isEnabled) || !isEnabled;
@@ -227,51 +227,52 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="checkedTournament"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament)
+        private bool IsEditAllowed(Entry? entry)
         {
-            return checkedTournament is { IsStarted: false, IsFinished: false };
+            var retVal = entry is { IsEntryValidForEdit: not null } && entry.IsEntryValidForEdit.Value;
+            if (entry != null)
+                Logger.LogInformation("Group name: {GroupName}, members count: {GroupMembersCount}", entry.GroupName,
+                    entry.GroupMembersCount);
+            return retVal;
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="entryKey"></param>
-        /// <param name="entryType"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
-        private Task EditEntry(Guid entryKey, string entryType)
+        private Task EditEntry(Entry entry)
         {
-            return CommonEntry(entryKey, entryType);
+            return CommonEntry(entry);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="entryKey"></param>
-        /// <param name="entryType"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
-        private Task DetailsEntry(Guid entryKey, string entryType)
+        private Task DetailsEntry(Entry entry)
         {
 
-            return CommonEntry(entryKey, entryType);
+            return CommonEntry(entry);
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="entryKey"></param>
-        /// <param name="entryType"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
-        private Task CommonEntry(Guid entryKey, string entryType)
+        private Task CommonEntry(Entry entry)
         {
-            switch (entryType)
+            switch (entry.Type)
             {
                 case "Traditional":
-                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry/{entryKey}");
+                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry/{entry.Key}");
                     break;
                 case "Fantasy":
-                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entryKey}");
+                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entry.Key}");
                     break;
                 case "RandomPick":
                     NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry");
