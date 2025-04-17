@@ -905,7 +905,6 @@
 
     /* custome radio input css end*/
     .pricing-title-text h5 {
-        color: #3A4178;
         font-size: 33px;
         font-weight: 500;
         margin-bottom: 20px;
@@ -914,7 +913,6 @@
     .pricing-offer-list ul li {
         list-style-type: disc;
         font-size: 16px;
-        color: #3A4178;
         font-weight: 400;
         margin-bottom: 15px;
     }
@@ -924,12 +922,10 @@
     }
 
     .sup-text {
-        color: #181E47;
         font-size: 18px;
     }
 
     .sub-text {
-        color: #181E47;
         font-size: 18px;
     }
 
@@ -947,21 +943,6 @@
             margin: 0px 9px;
         }
 
-    .cancel-btn {
-        background: #717695;
-    }
-
-        .cancel-btn:hover {
-            background: #008cd6;
-        }
-
-    .create-btn {
-        background: #008AA8;
-    }
-
-        .create-btn:hover {
-            background: #008cd6;
-        }
 
     .group-create-cancel-create-btn {
         margin-top: 11px;

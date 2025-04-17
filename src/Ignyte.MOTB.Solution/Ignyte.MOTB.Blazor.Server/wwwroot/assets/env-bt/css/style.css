@@ -1,6 +1,6 @@
 @charset "utf-8";
 
-/* CSS Document */
+/* ENV BRACKET TEAM CSS Document */
 
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
 
@@ -147,6 +147,7 @@ a {
 
 hr {
     border-top: 1px solid #333;
+    opacity: 0.65;
 }
 
 *,
@@ -255,8 +256,8 @@ textarea {
     height: auto;
     /*overflow-x: hidden;*/
 }
-
 /** Basic css end here **/
+
 /* home page css start */
 .main-banner-image {
     position: relative;
@@ -2402,7 +2403,7 @@ textarea {
 }
 
     .cancel-btn:hover {
-        background: var(--col-gray-blue-dark);
+        background: var(--col-basic-dark);
     }
 
 .back-btn, .edit-btn {
@@ -5675,6 +5676,27 @@ ul.blue-dot {
     border: 2px solid var(--col-basic-secondary);
 }
 
+.panel-root {
+    position: relative;
+    padding: 40px 35px;
+    border-radius: 6px;
+    background-color: var(--col-darker-gray);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 20px 0px;
+}
+
+.border-root-panel {
+    border: solid 1px var(--col-dark-gray) !important;
+}
+
+.bg-root-panel {
+    background-color: var(--col-darker-gray) !important;
+}
+
+.title-subtext-inline {
+    display: inline-block;
+    opacity:0.75;
+}
+
 .edit-tournament .panel-motb-highlighted {
     width: calc(100% - 20px);
     margin-left: auto;
@@ -5737,6 +5759,16 @@ ul.blue-dot {
     padding-right: 0.75rem !important;
 }
 
+.px-4-05 {
+    padding-right: 2.25rem !important;
+    padding-left: 2.25rem !important;
+}
+
+.px-2-05 {
+    padding-right: 0.75rem !important;
+    padding-left: 0.75rem !important;
+}
+
 .img-h-100-w-auto {
     height: 100% !important;
     width: auto !important;
@@ -5784,6 +5816,14 @@ ul.blue-dot {
     margin-right: -0.25rem !important;
 }
 
+.mt-4-025 {
+    margin-top: 1.875rem !important;
+}
+
+.mt-4-05 {
+    margin-top: 2.25rem !important;
+}
+
 .cursor-pointer {
     cursor: pointer !important;
 }
@@ -5819,6 +5859,10 @@ ul.blue-dot {
 .cursor-pointer-blue-line:hover {
     border-color: var(--col-basic-secondary-lighter) !important;
     box-shadow: rgba(0, 186, 242, 0.15) 0px 7px 29px 0px !important;
+}
+
+.opacity-05-bt {
+    opacity: 0.5 !important;
 }
 
 .fade-in {
@@ -5920,6 +5964,10 @@ ul.blue-dot {
     .px-4-down-md {
         padding-right: 1.5rem !important;
         padding-left: 1.5rem !important;
+    }
+
+    .w-100-down-md {
+        width: 100% !important;
     }
 }
 
