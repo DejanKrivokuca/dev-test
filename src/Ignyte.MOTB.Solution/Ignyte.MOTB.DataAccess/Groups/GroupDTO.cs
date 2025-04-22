@@ -7,6 +7,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
     {
         public Guid? Key { get; set; }
         public Guid LeaderTIdentityUserId { get; set; }
+        public Guid? SubscrptionTStripePlanKey { get; set; }
         public Guid MessageBoardKey { get; set; }
         public string Name { get; set; } = "";
         public bool? IsPublic { get; set; }

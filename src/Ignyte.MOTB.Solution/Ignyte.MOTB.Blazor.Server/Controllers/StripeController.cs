@@ -1,4 +1,6 @@
 ﻿using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
+using Ignyte.MOTB.DataAccess.Settings;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Stripe;
@@ -12,12 +14,16 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         private readonly IConfiguration _configuration;
         private readonly ILogger<StripeController> _logger;
         private readonly IGroupDal _groupDal;
+        private readonly IPaymentRecordDal _paymentRecordDal;
+        private readonly ISettingDal _settingDal;
 
-        public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal)
+        public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal, IPaymentRecordDal paymentRecordDal, ISettingDal settingDal)
         {
             _configuration = configuration;
             _logger = logger;
             _groupDal = groupDal;
+            _paymentRecordDal = paymentRecordDal;
+            _settingDal = settingDal;
         }
 
         [HttpPost("webhooks")]
@@ -38,20 +44,49 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                 if (stripeEvent.Type == EventTypes.CheckoutSessionCompleted)
                 {
                     var session = stripeEvent.Data.Object as Session;
-                    var options = new SessionGetOptions();
-                    options.AddExpand("line_items");
 
-                    var service = new SessionService();
-                    // Retrieve the session. If you require line items in the response, you may include them by expanding line_items.
-                    var sessionWithLineItems = await service.GetAsync(session?.Id, options);
-                    StripeList<LineItem> lineItems = sessionWithLineItems.LineItems;
-                    _logger.LogInformation("line Items {LineItems}", JsonConvert.SerializeObject(lineItems, Formatting.Indented, new JsonSerializerSettings{ MaxDepth = 5}));
-                    _logger.LogInformation("client_reference_id: {ClientReferenceId}", sessionWithLineItems.ClientReferenceId);
+                    if (session?.ClientReferenceId != null)
+                    {
+                        _logger.LogInformation("client_reference_id: {ClientReferenceId}", session.ClientReferenceId);
 
-                    var groupToUnlock = await _groupDal.FetchAsync(new Guid(sessionWithLineItems.ClientReferenceId));
+                        var stripePlan = _configuration.GetValue<string>("Payment:StripePlan");
 
-                    groupToUnlock.IsSubscriptionActive = true;
-                    await _groupDal.UpdateAsync(groupToUnlock);
+                        var groupIdString = session.Metadata["GroupID"];
+                        var userIdString = session.Metadata["UserID"];
+                        var groupId = Guid.Parse(groupIdString);
+                        var userId = Guid.Parse(userIdString);
+
+                        //var groupToUnlock = await _groupDal.FetchAsync(new Guid(session.ClientReferenceId));
+                        var groupToUnlock = await _groupDal.FetchAsync(groupId);
+
+                        if (groupToUnlock != null)
+                        {
+                            groupToUnlock.IsSubscriptionActive = true;
+                            groupToUnlock.SubscrptionTStripePlanKey = stripePlan is null ? Guid.Empty : Guid.Parse(stripePlan);
+                            await _groupDal.UpdateAsync(groupToUnlock);
+
+                            var paymentRecord = new PaymentRecordDTO
+                            {
+                                TIdentityUserId = userId,
+                                TGroupKey = groupId,
+                                TStripePlanKey = stripePlan is null ? Guid.Empty : Guid.Parse(stripePlan),
+                                StripeId = session.Id,
+                                StripeStatus = session.Status,
+                                StripeAmount = session.AmountTotal is null ? 0 : session.AmountTotal.Value / 100m,
+                                WasSuccess = session.Status == "complete",
+                                DateTimePurchased = session.Created
+                            };
+                            await _paymentRecordDal.InsertAsync(paymentRecord);
+                        }
+                        else
+                        {
+                            _logger.LogError("Group to update is null!!!");
+                        }
+                    }
+                    else
+                    {
+                        _logger.LogError("Stripe session is null!!!");
+                    }
 
                     // do something here based on the order's line items!
                 }

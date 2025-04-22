@@ -160,7 +160,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="GroupListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<GroupListWithTotalCountModel> FetchAsyncPaged(GroupListQueryPageObject groupListQueryPageObject)
+        public async Task<GroupListWithTotalCountModel> FetchPagedAsync(GroupListQueryPageObject groupListQueryPageObject)
         {
             if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
@@ -217,14 +217,14 @@ namespace Ignyte.MOTB.DataLayer.Entities
             throw new Exception(
                 $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {groupListQueryPageObject.Take}, pageCountParameter: {groupListQueryPageObject.Skip}");
         }
-
+        
         /// <summary>
         /// 
         /// </summary>
         /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<int> FetchAsyncPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject)
+        public async Task<int> FetchPagedTotalCountAsync(GroupListQueryPageObject groupListQueryPageObject)
         {
             if (groupListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
@@ -317,6 +317,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsExtendedSubscriptionActive = g.IsExtendedSubscriptionActive ?? false,
                     IsSubscriptionExpireNotificationActive = g.IsSubscriptionExpireNotificationActive ?? false,
                     LeaderTIdentityUserId = g.LeaderTIdentityUserId,
+                    SubscrptionTStripePlanKey = g.SubscrptionTStripePlanKey ?? Guid.Empty,
                     NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
                     NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
                     TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
@@ -404,6 +405,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
+                    SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
                     IsOfficial = group.IsOfficial,
@@ -479,6 +481,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
+                    SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey.Equals(Guid.Empty) ? null : group.SubscrptionTStripePlanKey,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     IsOfficial = group.IsOfficial,
                     CreatedBy = group.CreatedBy,
@@ -539,6 +542,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
                         dbGroup.IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive;
                         dbGroup.IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive;
+                        dbGroup.SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
                     }
@@ -719,6 +723,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 ShortName = element.ShortName,
                 IsOfficial = element.IsOfficial ?? false,
                 LeaderTIdentityUserId = element.LeaderTIdentityUserId,
+                SubscrptionTStripePlanKey = element.SubscrptionTStripePlanKey ?? Guid.Empty,
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
                 IsSubscriptionActive = element.IsSubscriptionActive ?? false,
                 IsExtendedSubscriptionActive = element.IsExtendedSubscriptionActive ?? false,

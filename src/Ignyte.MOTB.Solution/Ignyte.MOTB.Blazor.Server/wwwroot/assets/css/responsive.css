@@ -931,22 +931,6 @@
             margin: 0px 9px;
         }
 
-    .cancel-btn {
-        background: #717695;
-    }
-
-        .cancel-btn:hover {
-            background: #008cd6;
-        }
-
-    .create-btn {
-        background: #008AA8;
-    }
-
-        .create-btn:hover {
-            background: #008cd6;
-        }
-
     .group-create-cancel-create-btn {
         margin-top: 11px;
         text-align: center;

@@ -70,6 +70,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     },
                 },
                 ClientReferenceId = $"{Key}",
+                Metadata = new Dictionary<string, string>
+                {
+                    ["GroupID"] = $"{Key}",
+                    ["UserID"] = $"{vmGroup.Model.LeaderTIdentityUserId}"
+                },
                 Mode = "subscription",
                 SuccessUrl = domain +
                              NavigationManagerInstance

@@ -1,0 +1,57 @@
+@page "/administrator/detailspaymentRecord/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
+
+@inject IDataPortal<PaymentRecord> paymentRecordPortal
+@inject ViewModel<PaymentRecord> vm
+
+
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Payment record App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Payment record Data...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <FadeInUpTitle>Details of Payment record</FadeInUpTitle>
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col-md-12">
+                    <table class="table table-bordered individual-group-table mt-5 bg-white">
+                        <tbody>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.TGroupKey))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.GroupName))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.TIdentityUserId))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.FullUserName))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.StripeId))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.StripeStatus))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.StripeAmount))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.WasSuccess))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimePurchased))"></LabelRow>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12">
+                    <div class="group-create-cancel-create-btn">
+                        <a class="back-btn" href="/administrator/paymentRecords">Back to Payment records</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+

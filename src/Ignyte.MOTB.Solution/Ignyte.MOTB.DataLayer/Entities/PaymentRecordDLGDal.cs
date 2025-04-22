@@ -1,0 +1,501 @@
+using Ignyte.MOTB.DataAccess;
+using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Model;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Logging;
+
+namespace Ignyte.MOTB.DataLayer.Entities
+{
+    public class PaymentRecordDLGDal : IPaymentRecordDal
+    {
+        private readonly ILogger<PaymentRecordDLGDal> _logger;
+
+        public PaymentRecordDLGDal(ILogger<PaymentRecordDLGDal> logger)
+        {
+            _logger = logger;
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public List<PaymentRecordDTO> Fetch()
+        {
+            var dbPaymentRecords = TPaymentRecord.SelectAll();
+            var result = dbPaymentRecords.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<PaymentRecordDTO>> FetchAsync()
+        {
+            var dbPaymentRecords = await TPaymentRecord.SelectAllAsync();
+            var result = dbPaymentRecords.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public List<PaymentRecordDTO> Fetch(string nameFilter)
+        {
+            var dbPaymentRecords = TPaymentRecord.SelectByField("Name", nameFilter);
+            var result = dbPaymentRecords.Select(r => CreateDTO(r));
+            return result.ToList();
+        }		 		
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="nameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<PaymentRecordDTO>> FetchAsync(string nameFilter)
+        {
+            var dbPaymentRecords = await TPaymentRecord.SelectByFieldAsync("Name", nameFilter);
+            var result = dbPaymentRecords.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public PaymentRecordDTO Fetch(Guid key)
+        {
+            var dbPaymentRecord = TPaymentRecord.SelectOne(new TPaymentRecordPrimaryKey(key));
+            if (dbPaymentRecord == null)
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "PaymentRecord not found");
+                throw new DataNotFoundException("PaymentRecord not found");
+            }
+            
+            var result = CreateDTO(dbPaymentRecord);
+
+            return result;
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<PaymentRecordDTO> FetchAsync(Guid key)
+        {
+            var dbPaymentRecord = await TPaymentRecord.SelectOneAsync(new TPaymentRecordPrimaryKey(key));
+            if (dbPaymentRecord == null)
+            {
+                _logger.LogError("Fetch(Guid key) failed with {ExceptionObject}", "PaymentRecord not found");
+                throw new DataNotFoundException("PaymentRecord not found");
+            }
+            
+            var result = CreateDTO(dbPaymentRecord);
+
+            return result;
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public PaymentRecordListWithTotalCountModel FetchPaged(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            if (paymentRecordListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (paymentRecordListQueryPageObject.Take <= 0) return new PaymentRecordListWithTotalCountModel();
+
+                var predict = CreatePredict(paymentRecordListQueryPageObject);
+                var dbPaymentRecordTotalCount = GetCountOverPredict(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(paymentRecordListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbPaymentRecordTotalCount / (int)paymentRecordListQueryPageObject.Take);
+
+                var pageSize = paymentRecordListQueryPageObject.Take;
+                var goToPage = (paymentRecordListQueryPageObject.Take + paymentRecordListQueryPageObject.Skip) /
+                               paymentRecordListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbPaymentRecordDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+
+                return new PaymentRecordListWithTotalCountModel()
+                { TotalCount = dbPaymentRecordTotalCount, PaymentRecordList = dbPaymentRecordDTOList };
+            }
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<PaymentRecordListWithTotalCountModel> FetchPagedAsync(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            if (paymentRecordListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (paymentRecordListQueryPageObject.Take <= 0) return new PaymentRecordListWithTotalCountModel();
+
+                var predict = CreatePredict(paymentRecordListQueryPageObject);
+
+                var dbPaymentRecordTotalCount = await GetCountOverPredictAsync(predict);
+
+                // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
+                var sortByWithDirection = GetSortByWithDirection(paymentRecordListQueryPageObject);
+
+                // Calculate total pages
+                var totalPages =
+                    (int)Math.Ceiling((double)dbPaymentRecordTotalCount / (int)paymentRecordListQueryPageObject.Take);
+
+                var pageSize = paymentRecordListQueryPageObject.Take;
+                var goToPage = (paymentRecordListQueryPageObject.Take + paymentRecordListQueryPageObject.Skip) /
+                               paymentRecordListQueryPageObject.Take;
+
+                if (goToPage > totalPages || goToPage <= 0)
+                {
+                    goToPage = 1;
+                }
+
+                var dbPaymentRecordDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
+
+                return new PaymentRecordListWithTotalCountModel()
+                { TotalCount = dbPaymentRecordTotalCount, PaymentRecordList = dbPaymentRecordDTOList };
+            }
+            
+            _logger.LogError("FetchPaged failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public int FetchPagedTotalCount(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            if (paymentRecordListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (paymentRecordListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(paymentRecordListQueryPageObject);
+                return GetCountOverPredict(predict);
+            }
+
+            _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public async Task<int> FetchPagedTotalCountAsync(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            if (paymentRecordListQueryPageObject is { Take: >= 0, Skip: >= 0 })
+            {
+                if (paymentRecordListQueryPageObject.Take <= 0) return 0;
+
+                var predict = CreatePredict(paymentRecordListQueryPageObject);
+
+                return await GetCountOverPredictAsync(predict);
+            }
+            
+            _logger.LogError("FetchPagedTotalCount failed with {ExceptionObject}", $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+            throw new Exception(
+                $"pageSizeParameter, pageCountParameter can not be negative value, pageSizeParameter: {paymentRecordListQueryPageObject.Take}, pageCountParameter: {paymentRecordListQueryPageObject.Skip}");
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecord"></param>
+        /// <returns></returns>
+        public async Task<PaymentRecordDTO> InsertAsync(PaymentRecordDTO paymentRecord)
+        {
+            TransactionHelper.BeginTransaction();
+
+            try
+            {
+                var dbPaymentRecord =
+                    new TPaymentRecord()
+                    {
+                        Key = Guid.NewGuid(),
+                        TIdentityUserId = paymentRecord.TIdentityUserId,
+                        TGroupKey = paymentRecord.TGroupKey,
+                        TStripePlanKey = paymentRecord.TStripePlanKey,
+                        StripeId = paymentRecord.StripeId,
+                        StripeStatus = paymentRecord.StripeStatus,
+                        StripeAmount = paymentRecord.StripeAmount,
+                        WasSuccess = paymentRecord.WasSuccess,
+                        DateTimePurchased = paymentRecord.DateTimePurchased,
+                        CreatedBy = paymentRecord.CreatedBy
+                    };
+
+                await dbPaymentRecord.InsertAsync(true);
+                paymentRecord.Key = dbPaymentRecord.Key!.Value;
+                
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert PaymentRecord failed with {ExceptionObject}", ex);
+                throw ex;
+            }
+            return await Task.FromResult(paymentRecord);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecord"></param>
+        /// <returns></returns>
+        public async Task<PaymentRecordDTO> UpdateAsync(PaymentRecordDTO paymentRecord)
+        {
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                if (await TPaymentRecord.ExistsAsync(new TPaymentRecordPrimaryKey(paymentRecord.Key)))
+                {
+                    var dbPaymentRecord = await TPaymentRecord.SelectOneAsync(new TPaymentRecordPrimaryKey(paymentRecord.Key));
+                    if (dbPaymentRecord != null)
+                    {
+                        dbPaymentRecord.TIdentityUserId = paymentRecord.TIdentityUserId;
+                        dbPaymentRecord.TGroupKey = paymentRecord.TGroupKey;
+                        dbPaymentRecord.TStripePlanKey = paymentRecord.TStripePlanKey;
+                        dbPaymentRecord.StripeId = paymentRecord.StripeId;
+                        dbPaymentRecord.StripeStatus = paymentRecord.StripeStatus;
+                        dbPaymentRecord.StripeAmount = paymentRecord.StripeAmount;
+                        dbPaymentRecord.WasSuccess = paymentRecord.WasSuccess;
+                        dbPaymentRecord.DateTimePurchased = paymentRecord.DateTimePurchased;
+                        dbPaymentRecord.LastUpdatedBy = paymentRecord.LastUpdatedBy;
+                        await dbPaymentRecord.UpdateAsync();
+                    }
+                }
+                
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Update PaymentRecord failed with {ex}");
+                throw;
+            }
+            return await Task.FromResult(paymentRecord);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public async Task<bool> DeleteAsync(Guid key)
+        {
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                if (await TPaymentRecord.ExistsAsync(new TPaymentRecordPrimaryKey(key)))
+                {
+                    return await TPaymentRecord.DeleteAsync(new TPaymentRecordPrimaryKey(key));
+                }
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError($"Delete PaymentRecord failed with {ex}");
+                throw;
+            }
+
+            return await Task.FromResult(false);
+        }
+
+        /// <summary>
+        /// Helper method to map SortDirection enum to SQL direction string
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        private string GetSortByWithDirection(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            return string.IsNullOrWhiteSpace(paymentRecordListQueryPageObject.SortBy)
+                ? string.Empty
+                : $"[{paymentRecordListQueryPageObject.SortBy}]{GetSortDirection(paymentRecordListQueryPageObject.SortDirection)}";
+        }
+
+        /// <summary>
+        /// Get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static int GetCountOverPredict(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TPaymentRecord.SelectAllCount();
+            }
+            else
+            {
+                return TPaymentRecord.SelectAllCountByPredict(predict);
+            }
+        }
+        
+        /// <summary>
+        /// Async get count of elements filtered by predict if exist otherwise get count of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <returns></returns>
+        private static async Task<int> GetCountOverPredictAsync(string predict)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return await TPaymentRecord.SelectAllCountAsync();
+            }
+            else
+            { 
+                return await TPaymentRecord.SelectAllCountByPredictAsync(predict);
+            }
+        }
+
+        /// <summary>
+        /// Create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static List<PaymentRecordDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return TPaymentRecord.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return TPaymentRecord.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+        
+        /// <summary>
+        /// Async create list of elements filtered by predict if exist otherwise list of all elements
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="goToPage"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortByWithDirection"></param>
+        /// <returns></returns>
+        private static async Task<List<PaymentRecordDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+            string sortByWithDirection)
+        {
+            if (predict.IsNullOrEmpty())
+            {
+                return (await TPaymentRecord.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+            else
+            {
+                return (await TPaymentRecord.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
+                    .Select(element => CreateDTO(element))
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Creates a PaymentRecordDTO from a TPaymentRecord entity.
+        /// </summary>
+        /// <param name="r">The TPaymentRecord entity.</param>
+        /// <returns>A new PaymentRecordDTO instance.</returns>
+        private static PaymentRecordDTO CreateDTO(TPaymentRecord r)
+        {
+            var user = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(r.TIdentityUserId));
+            var group = TGroup.SelectOne(new TGroupPrimaryKey(r.TGroupKey));
+
+            var userName = user != null ? $"{user.FirstName} {user.LastName}" : string.Empty;
+            var groupName = group != null ? group.Name : string.Empty;
+
+            return new PaymentRecordDTO
+            {
+                Key = r.Key!.Value,
+                TIdentityUserId = r.TIdentityUserId,
+                TGroupKey = r.TGroupKey,
+                TStripePlanKey = r.TStripePlanKey,
+                StripeId = r.StripeId,
+                StripeStatus = r.StripeStatus,
+                StripeAmount = r.StripeAmount ?? 0,
+                GroupName = groupName,
+                FullUserName = userName,
+                WasSuccess = r.WasSuccess,
+                DateTimePurchased = r.DateTimePurchased!.Value
+            };
+        }
+
+        // Helper method to map SortDirection enum to SQL direction string
+        private string GetSortDirection(SortDirection sortDirection) => sortDirection switch
+        {
+            SortDirection.Ascending => " ASC",
+            SortDirection.Descending => " DESC",
+            SortDirection.Auto => string.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(sortDirection), sortDirection, null)
+        };
+        
+                /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentRecordListQueryPageObject"></param>
+        /// <returns></returns>
+        private static string CreatePredict(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
+        {
+            var predict = string.Empty;
+            return predict;
+        }
+    }
+}
+

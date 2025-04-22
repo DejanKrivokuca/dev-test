@@ -17,6 +17,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             Name = data.Name;
             IsPublic = data.IsPublic;
             ShortName = data.ShortName;
+            SubscrptionTStripePlanKey = data.SubscrptionTStripePlanKey;
             IsSubscriptionActive = data.IsSubscriptionActive;
             IsExtendedSubscriptionActive = data.IsExtendedSubscriptionActive;
             IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;

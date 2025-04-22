@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TPaymentRecord_Update
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-04-19 23:42:17
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -12,6 +12,7 @@ INPUTS	:
 		@TStripePlanKey uniqueidentifier  
 		@StripeId nvarchar(500)  
 		@StripeStatus nvarchar(150)  
+		@StripeAmount float  
 		@WasSuccess bit  
 		@DateTimePurchased datetime  
 		@TStamp datetime  
@@ -34,6 +35,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Update]
 @TStripePlanKey uniqueidentifier , 
 @StripeId nvarchar(500) , 
 @StripeStatus nvarchar(150) , 
+@StripeAmount float , 
 @WasSuccess bit , 
 @DateTimePurchased datetime , 
 @TStamp datetime , 
@@ -47,6 +49,15 @@ AS
 
 SET NOCOUNT ON
 
+
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @StripeAmount = ISNULL(@StripeAmount, ((0)));
+SET @DateTimePurchased = ISNULL(@DateTimePurchased, (getdate()));
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
 -- UPDATE a row in the table
 UPDATE [dbo].[TPaymentRecord]
 SET
@@ -56,6 +67,7 @@ SET
 	[TStripePlanKey] = @TStripePlanKey ,
 	[StripeId] = @StripeId ,
 	[StripeStatus] = @StripeStatus ,
+	[StripeAmount] = @StripeAmount ,
 	[WasSuccess] = @WasSuccess ,
 	[DateTimePurchased] = @DateTimePurchased ,
 	[TStamp] = @TStamp ,

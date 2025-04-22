@@ -1,12 +1,9 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TPaymentRecord_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-04-19 23:42:17
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -15,6 +12,7 @@ INPUTS	:
 		@TStripePlanKey uniqueidentifier  
 		@StripeId nvarchar(500)  
 		@StripeStatus nvarchar(150)  
+		@StripeAmount float  
 		@WasSuccess bit  
 		@DateTimePurchased datetime  
 		@TStamp datetime  
@@ -37,6 +35,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Insert]
 @TStripePlanKey uniqueidentifier , 
 @StripeId nvarchar(500) , 
 @StripeStatus nvarchar(150) , 
+@StripeAmount float , 
 @WasSuccess bit , 
 @DateTimePurchased datetime , 
 @TStamp datetime , 
@@ -55,6 +54,7 @@ DECLARE @ShouldReturnValues AS BIT = 0
 
 --Check all columns with defined default values to see if we need to return the generated values
 IF (@Key IS NULL OR
+@StripeAmount IS NULL OR
 @DateTimePurchased IS NULL OR
 @TStamp IS NULL OR
 @DateCreated IS NULL OR
@@ -65,6 +65,7 @@ IF (@Key IS NULL OR
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @StripeAmount = ISNULL(@StripeAmount, ((0)));
 SET @DateTimePurchased = ISNULL(@DateTimePurchased, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
@@ -74,16 +75,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TStripePlanKey],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

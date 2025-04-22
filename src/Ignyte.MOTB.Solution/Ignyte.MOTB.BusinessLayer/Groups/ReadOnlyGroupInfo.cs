@@ -16,6 +16,14 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             private set => LoadProperty(KeyProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid> SubscrptionTStripePlanKeyProperty = RegisterProperty<Guid>(c => c.SubscrptionTStripePlanKey);
+
+        public Guid? SubscrptionTStripePlanKey
+        {
+            get => GetProperty(SubscrptionTStripePlanKeyProperty);
+            private set => LoadProperty(SubscrptionTStripePlanKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<string> NameProperty = RegisterProperty<string>(c => c.Name);
 
         public string Name

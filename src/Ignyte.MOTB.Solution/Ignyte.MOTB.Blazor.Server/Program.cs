@@ -31,6 +31,7 @@ const string BlazorClientPolicy = "AllowAllOrigins";
 var builder = WebApplication.CreateBuilder(args);
 
 StripeConfiguration.ApiKey = builder.Configuration["Payment:Stripe:SecretKey"];
+
 // Add services to the container.
 builder.Services.AddControllers();
 

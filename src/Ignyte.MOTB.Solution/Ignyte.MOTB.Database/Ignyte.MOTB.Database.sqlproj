@@ -1028,6 +1028,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_DeleteAllByForeignKeyTLeaderboardRecordKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecordPerRound_Delete.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectOneWithTGroupUserInvitesUsingTGroupKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TPaymentRecord_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TPaymentRecord_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TPaymentRecord_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TPaymentRecord_SelectByPredictPaged.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />
