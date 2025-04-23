@@ -17,7 +17,6 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         private readonly IGroupDal _groupDal;
         private readonly IPaymentRecordDal _paymentRecordDal;
         private readonly ISettingDal _settingDal;
-        public Guid? StripePlanYearlySubscription { get; set; }
 
         public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal, IPaymentRecordDal paymentRecordDal, ISettingDal settingDal)
         {
@@ -36,19 +35,6 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
 
             try
             {
-                var settingValue =  await _settingDal.FetchAsync(Constants.Settings.StripePlanYearlySubscriptionKey);
-                if (settingValue != null)
-                {
-                    try
-                    {
-                        StripePlanYearlySubscription = Guid.Parse(settingValue.Value);
-                    }
-                    catch (Exception)
-                    {
-                        StripePlanYearlySubscription = null;
-                    }
-                }
-
                 var stripeEvent = EventUtility.ConstructEvent(
                     json,
                     Request.Headers[Constants.StripeExtensions.Header.StripeSignature],
@@ -82,7 +68,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                             {
                                 TIdentityUserId = userId,
                                 TGroupKey = groupId,
-                                TStripePlanKey = StripePlanYearlySubscription ?? Guid.Empty, //stripePlan is null ? Guid.Empty : Guid.Parse(stripePlan),
+                                TStripePlanKey = stripePlan is null ? Guid.Empty : Guid.Parse(stripePlan),
                                 StripeId = session.Id,
                                 StripeStatus = session.Status,
                                 StripeAmount = session.AmountTotal is null ? 0 : session.AmountTotal.Value / 100m,

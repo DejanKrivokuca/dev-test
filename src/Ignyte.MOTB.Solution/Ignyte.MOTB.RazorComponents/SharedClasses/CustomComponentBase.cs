@@ -27,7 +27,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public bool ShowStatsTab { get; private set; }
         public string StripeGroupSubscriptionPrice { get; private set; } = string.Empty;
 
-        public Guid? StripePlanYearlySubscription { get; set; }
 
         public MOTBEnvironment Environment { get; private set; }
 
@@ -129,23 +128,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 {
                     StripeGroupSubscriptionPrice = string.Empty;
                 }
-
-                var stripePlanYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanYearlySubscriptionKey);
-                if (stripePlanYearlySubscription != null)
-                {
-                    try
-                    {
-                        StripePlanYearlySubscription = Guid.Parse(stripePlanYearlySubscription.Value);
-                    }
-                    catch (Exception)
-                    {
-                        StripePlanYearlySubscription = null;
-                    }
-                }
-                else
-                {
-                    StripePlanYearlySubscription = null;
-                }
             }
             else
             {
@@ -159,7 +141,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static readonly Guid PlayersCountOnGroupCreateKey = new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA");
             public static readonly Guid ExtendPlayersCountInGroupKey = new Guid("c0152f8c-7414-f011-8803-9c6b008fd0fa");
             public static readonly Guid StripeGroupSubscriptionKey = new Guid("4E04C5F4-E715-F011-8809-9C6B008FD0FA");
-
             public static Guid ShowStatiscTabsKey = new Guid("b13ceb16-df36-4056-a910-aa1f4acd84fe");
             public const string ON = "ON";
 

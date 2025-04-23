@@ -1,19 +1,14 @@
 ﻿@page "/customer/stripePayment/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
-@using Ignyte.MOTB.BusinessLayer.StripePlans
 @inherits CustomComponentBase;
 
 @inject IDataPortal<MOTB.BusinessLayer.Groups.Group> groupEditPortal
 @inject ViewModel<MOTB.BusinessLayer.Groups.Group> vmGroup
-
-@inject IDataPortal<StripePlan> stripePlanPortal
-@inject ViewModel<StripePlan> vmStripePlan
-
 @inject IConfiguration Configuration
 @inject ILogger<StripePayment> Logger
 
-@if (SubscriptionPrice != null && vmGroup.Model != null && vmStripePlan.Model != null)
+@if (SubscriptionPrice != null && vmGroup.Model != null)
 {
     <TelerikRootComponent>
         <section class="individual-group-table-section">
