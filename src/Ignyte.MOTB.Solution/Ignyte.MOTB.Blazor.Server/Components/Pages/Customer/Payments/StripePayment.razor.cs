@@ -69,7 +69,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         Quantity = 1,
                     },
                 },
-                ClientReferenceId = $"{Key}",
                 Metadata = new Dictionary<string, string>
                 {
                     ["GroupID"] = $"{Key}",
