@@ -1,14 +1,5 @@
-﻿using System.Configuration;
-using Ignyte.MOTB.BusinessLayer.Entries;
-
-using Ignyte.MOTB.DataAccess.Entries.Query;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
-
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.DataProtection.KeyManagement;
-using Microsoft.Identity.Client;
-
-using Newtonsoft.Json;
 using Stripe;
 using Stripe.Checkout;
 
@@ -28,7 +19,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 await StateManagerInstance.InitializeAsync();
 
                 // Initialize the Stripe API with your secret key
-                StripeConfiguration.ApiKey = Configuration.GetValue<string>("Payment:Stripe:SecretKey");
+                StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
                 var service = new PriceService();
                 SubscriptionPrice = await service.GetAsync(StripeGroupSubscriptionPrice);
                 await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
@@ -69,13 +60,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         Quantity = 1,
                     },
                 },
-                ClientReferenceId = $"{Key}",
                 Metadata = new Dictionary<string, string>
                 {
-                    ["GroupID"] = $"{Key}",
-                    ["UserID"] = $"{vmGroup.Model.LeaderTIdentityUserId}"
+                    [Constants.StripeExtensions.Metadata.GroupID] = $"{Key}",
+                    [Constants.StripeExtensions.Metadata.UserID] = $"{vmGroup.Model.LeaderTIdentityUserId}"
                 },
-                Mode = "subscription",
+                Mode = Constants.StripeExtensions.Mode.Subscription,
                 SuccessUrl = domain +
                              NavigationManagerInstance
                                  .GetUriWithQueryParameters($"customer/editgroup/{Key}",
