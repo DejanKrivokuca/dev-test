@@ -30,6 +30,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     return;
                 }
 
+                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanYearlySubscription));
+                if (vmStripePlan.Exception != null)
+                {
+                    Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
+                    TNS.ShowError($"Failed to fetch stripe plan data: {vmStripePlan.Exception.Message}");
+                    return;
+                }
+
+
                 StateHasChanged();
             }
             catch (Exception ex)
@@ -56,7 +65,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     new()
                     {
                         // Provide the exact Price ID (for example, price_1234) of the product you want to sell
-                        Price = StripeGroupSubscriptionPrice,
+                        Price = vmStripePlan.Model.StripeKey,
                         Quantity = 1,
                     },
                 },
