@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.Settings;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Stripe;
@@ -30,13 +31,13 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         public async Task<IActionResult> WebHooks()
         {
             var json = await new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
-            var secret = _configuration.GetValue<string>("Payment:Stripe:WebhookSecret");
+            var secret = _configuration.GetValue<string>(StripeConstants.PaymentStripeWebhookSecret);
 
             try
             {
                 var stripeEvent = EventUtility.ConstructEvent(
                     json,
-                    Request.Headers["Stripe-Signature"],
+                    Request.Headers[StripeConstants.HeaderStripeSignature],
                     secret
                 );
 
@@ -45,18 +46,16 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                 {
                     var session = stripeEvent.Data.Object as Session;
 
-                    if (session?.ClientReferenceId != null)
+                    if (session?.Metadata != null)
                     {
-                        _logger.LogInformation("client_reference_id: {ClientReferenceId}", session.ClientReferenceId);
 
-                        var stripePlan = _configuration.GetValue<string>("Payment:StripePlan");
+                        var stripePlan = _configuration.GetValue<string>(StripeConstants.PaymentStripePlan );
 
-                        var groupIdString = session.Metadata["GroupID"];
-                        var userIdString = session.Metadata["UserID"];
+                        var groupIdString = session.Metadata[StripeConstants.MetadataGroupID];
+                        var userIdString = session.Metadata[StripeConstants.MetadataUserID];
                         var groupId = Guid.Parse(groupIdString);
                         var userId = Guid.Parse(userIdString);
 
-                        //var groupToUnlock = await _groupDal.FetchAsync(new Guid(session.ClientReferenceId));
                         var groupToUnlock = await _groupDal.FetchAsync(groupId);
 
                         if (groupToUnlock != null)
@@ -73,7 +72,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                 StripeId = session.Id,
                                 StripeStatus = session.Status,
                                 StripeAmount = session.AmountTotal is null ? 0 : session.AmountTotal.Value / 100m,
-                                WasSuccess = session.Status == "complete",
+                                WasSuccess = session.Status.Equals(StripeConstants.StatusComplete),
                                 DateTimePurchased = session.Created
                             };
                             await _paymentRecordDal.InsertAsync(paymentRecord);
@@ -107,12 +106,12 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         public async Task<IActionResult> GetPrice(string priceId)
         {
             var json = await new StreamReader(HttpContext.Request.Body).ReadToEndAsync();
-            var secret = _configuration.GetValue<string>("Payment:Stripe:WebhookSecret");
+            var secret = _configuration.GetValue<string>(StripeConstants.PaymentStripeWebhookSecret);
 
             try
             {
                 // Initialize the Stripe API with your secret key
-                StripeConfiguration.ApiKey = _configuration.GetValue<string>("Payment:Stripe:SecretKey");
+                StripeConfiguration.ApiKey = _configuration.GetValue<string>(StripeConstants.PaymentStripeSecretKey);
                 var service = new PriceService();
                 var subscriptionPrice = await service.GetAsync(priceId);
 
