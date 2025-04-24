@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TPaymentRecord_Upsert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-19 23:42:17
+DATE	:	2025-04-24 12:40:38
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -15,6 +15,7 @@ INPUTS	:
 		@StripeAmount float  
 		@WasSuccess bit  
 		@DateTimePurchased datetime  
+		@SubscriptionValidTo datetime = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -38,6 +39,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Upsert]
 @StripeAmount float , 
 @WasSuccess bit , 
 @DateTimePurchased datetime , 
+@SubscriptionValidTo datetime = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -61,12 +63,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TPaymentRecord WHERE [Key] = @Key)
-	EXEC gsp_TPaymentRecord_Update @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Update @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

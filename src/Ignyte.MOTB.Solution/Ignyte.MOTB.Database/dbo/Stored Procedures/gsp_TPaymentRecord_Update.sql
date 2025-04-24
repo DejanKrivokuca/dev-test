@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TPaymentRecord_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-19 23:42:17
+DATE	:	2025-04-24 12:40:38
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -15,6 +15,7 @@ INPUTS	:
 		@StripeAmount float  
 		@WasSuccess bit  
 		@DateTimePurchased datetime  
+		@SubscriptionValidTo datetime = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -38,6 +39,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Update]
 @StripeAmount float , 
 @WasSuccess bit , 
 @DateTimePurchased datetime , 
+@SubscriptionValidTo datetime = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -70,6 +72,7 @@ SET
 	[StripeAmount] = @StripeAmount ,
 	[WasSuccess] = @WasSuccess ,
 	[DateTimePurchased] = @DateTimePurchased ,
+	[SubscriptionValidTo] = @SubscriptionValidTo ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,

@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.Groups;
+﻿using System.Configuration;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.Settings;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -71,6 +72,12 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                             _ => session.Id
                         };
 
+                        StripeConfiguration.ApiKey = _configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
+                        var service = new SubscriptionService();
+                        Subscription subscription = await service.GetAsync(session.SubscriptionId);
+
+                        var subscriptionItem = subscription.Items.First(item => item.Object.Equals(Constants.StripeExtensions.Object.SubscriptionItem));
+
                         var groupId = Guid.Parse(groupIdString);
                         var userId = Guid.Parse(userIdString);
 
@@ -91,7 +98,8 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                 StripeStatus = session.Status,
                                 StripeAmount = session.AmountTotal is null ? 0 : session.AmountTotal.Value / 100m,
                                 WasSuccess = session.Status.Equals(Constants.StripeExtensions.Status.Complete),
-                                DateTimePurchased = session.Created
+                                DateTimePurchased = session.Created,
+                                SubscriptionValidTo = subscriptionItem?.CurrentPeriodEnd,
                             };
                             await _paymentRecordDal.InsertAsync(paymentRecord);
                         }

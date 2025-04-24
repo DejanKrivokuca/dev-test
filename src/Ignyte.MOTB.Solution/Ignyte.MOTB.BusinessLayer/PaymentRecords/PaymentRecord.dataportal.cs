@@ -25,6 +25,7 @@ public partial class PaymentRecord
         StripeAmount = data.StripeAmount;
         WasSuccess = data.WasSuccess;
         DateTimePurchased = data.DateTimePurchased;
+        SubscriptionValidTo = data.SubscriptionValidTo;
         FullUserName = data.FullUserName;
         GroupName = data.GroupName;
     }
@@ -53,6 +54,7 @@ public partial class PaymentRecord
                 StripeAmount = StripeAmount,
                 WasSuccess = WasSuccess,
                 DateTimePurchased = DateTimePurchased,
+                SubscriptionValidTo = SubscriptionValidTo,
                 CreatedBy = CreatedBy,
                 LastUpdatedBy = LastUpdatedBy
             };
@@ -77,6 +79,7 @@ public partial class PaymentRecord
                 StripeAmount = StripeAmount,
                 WasSuccess = WasSuccess,
                 DateTimePurchased = DateTimePurchased,
+                SubscriptionValidTo = SubscriptionValidTo,
                 CreatedBy = CreatedBy,
                 LastUpdatedBy = LastUpdatedBy
             };
@@ -121,6 +124,7 @@ public partial class PaymentRecord
                 StripeAmount = StripeAmount,
                 WasSuccess = WasSuccess,
                 DateTimePurchased = DateTimePurchased,
+                SubscriptionValidTo = SubscriptionValidTo,
                 CreatedBy = CreatedBy,
                 LastUpdatedBy = LastUpdatedBy
             };

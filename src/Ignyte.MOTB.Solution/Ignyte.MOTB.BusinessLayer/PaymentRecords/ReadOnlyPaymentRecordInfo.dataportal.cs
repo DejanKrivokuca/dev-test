@@ -17,6 +17,7 @@ public partial class ReadOnlyPaymentRecordInfo
         StripeAmount = data.StripeAmount;
         WasSuccess = data.WasSuccess;
         DateTimePurchased = data.DateTimePurchased;
+        SubscriptionValidTo = data.SubscriptionValidTo;
         FullUserName = data.FullUserName;
         GroupName = data.GroupName;
     }

@@ -39,6 +39,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string Subscription = "subscription";
             }
 
+            public static class Object
+            {
+                public const string SubscriptionItem = "subscription_item";
+            }
+
+
             public static class Header
             {
                 public const string StripeSignature = "Stripe-Signature";

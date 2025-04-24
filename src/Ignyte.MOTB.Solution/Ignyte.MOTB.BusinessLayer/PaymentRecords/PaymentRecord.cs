@@ -76,6 +76,13 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
             set => SetProperty(DateTimePurchasedProperty, value);
         }
 
+        public static readonly PropertyInfo<DateTime?> SubscriptionValidToProperty = RegisterProperty<DateTime?>(c => c.SubscriptionValidTo);
+        public DateTime? SubscriptionValidTo
+        {
+            get => GetProperty(SubscriptionValidToProperty);
+            set => SetProperty(SubscriptionValidToProperty, value);
+        }
+
         public static readonly PropertyInfo<string> FullUserNameProperty = RegisterProperty<string>(c => c.FullUserName, friendlyName: "Full user name");
         public string FullUserName
         {

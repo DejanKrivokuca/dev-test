@@ -254,6 +254,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         StripeAmount = paymentRecord.StripeAmount,
                         WasSuccess = paymentRecord.WasSuccess,
                         DateTimePurchased = paymentRecord.DateTimePurchased,
+                        SubscriptionValidTo = paymentRecord.SubscriptionValidTo,
                         CreatedBy = paymentRecord.CreatedBy
                     };
 
@@ -295,6 +296,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbPaymentRecord.StripeAmount = paymentRecord.StripeAmount;
                         dbPaymentRecord.WasSuccess = paymentRecord.WasSuccess;
                         dbPaymentRecord.DateTimePurchased = paymentRecord.DateTimePurchased;
+                        dbPaymentRecord.SubscriptionValidTo = paymentRecord.SubscriptionValidTo;
                         dbPaymentRecord.LastUpdatedBy = paymentRecord.LastUpdatedBy;
                         await dbPaymentRecord.UpdateAsync();
                     }
@@ -461,7 +463,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 GroupName = groupName,
                 FullUserName = userName,
                 WasSuccess = r.WasSuccess,
-                DateTimePurchased = r.DateTimePurchased!.Value
+                DateTimePurchased = r.DateTimePurchased!.Value,
+                SubscriptionValidTo = r.SubscriptionValidTo
             };
         }
 

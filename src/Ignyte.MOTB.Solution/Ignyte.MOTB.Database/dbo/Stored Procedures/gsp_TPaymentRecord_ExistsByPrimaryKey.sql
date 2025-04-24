@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TPaymentRecord_ExistsByPrimaryKey
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-19 23:42:17
+DATE	:	2025-04-24 12:40:38
 
 INPUTS	: 
 		@Key uniqueidentifier 
