@@ -23,7 +23,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public int PlayersCountOnGroupCreate { get; private set; }
         public int ExtendPlayersCountInGroup { get; private set; }
         public bool ShowStatsTab { get; private set; }
-        public string StripeGroupSubscriptionPrice { get; private set; } = string.Empty;
 
         public Guid? StripePlanYearlySubscription { get; set; }
 
@@ -116,16 +115,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 else
                 {
                     ExtendPlayersCountInGroup = int.MaxValue;
-                }
-
-                var stripeGroupSubscriptionSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripeGroupSubscriptionKey);
-                if (stripeGroupSubscriptionSetting != null)
-                {
-                    StripeGroupSubscriptionPrice = stripeGroupSubscriptionSetting.Value;
-                }
-                else
-                {
-                    StripeGroupSubscriptionPrice = string.Empty;
                 }
 
                 var stripePlanYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanYearlySubscriptionKey);

@@ -51,10 +51,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
             _currentOperation = PageOperation.Add;
 
+            await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanYearlySubscription));
+            if (vmStripePlan.Exception != null)
+            {
+                Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
+                TNS.ShowError($"Failed to fetch stripe plan data: {vmStripePlan.Exception.Message}");
+                return;
+            }
+
             await InvokeAsync(async () =>
             {
-                // Send email
-                var response = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/stripe/price/{StripeGroupSubscriptionPrice}");
+                var response = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/stripe/price/{vmStripePlan.Model.StripeKey}");
 
                 if (response.IsSuccessStatusCode)
                 {

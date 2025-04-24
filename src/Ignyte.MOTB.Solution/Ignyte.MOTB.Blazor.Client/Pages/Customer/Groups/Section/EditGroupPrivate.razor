@@ -1,15 +1,19 @@
 ﻿@* <h3>EditGroupPrivate</h3> *@
 @inherits CustomComponentBase
 @using Ignyte.MOTB.BusinessLayer.Groups
-@inject ViewModel<Group> vmGroup
-@inject ViewModel<GroupPrivate> vmGroupPrivate
-@inject ILogger<EditGroupPrivate> Logger
-@inject IDataPortal<Group> groupEditPortal
+@using Ignyte.MOTB.BusinessLayer.StripePlans
+
 @inject IDataPortal<GroupPrivate> groupPrivateEditPortal
+@inject ViewModel<GroupPrivate> vmGroupPrivate
+@inject IDataPortal<StripePlan> stripePlanPortal
+@inject ViewModel<StripePlan> vmStripePlan
+
+@inject ILogger<EditGroupPrivate> Logger
+
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vmGroupPrivate.Model == null)
+@if (vmGroupPrivate.Model == null || vmStripePlan.Model == null )
 {
     <MainContainer>
         <div class="row">

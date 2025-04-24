@@ -18,10 +18,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 
-                // Initialize the Stripe API with your secret key
-                StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
-                var service = new PriceService();
-                SubscriptionPrice = await service.GetAsync(StripeGroupSubscriptionPrice);
                 await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
                 if (vmGroup.Exception != null)
                 {
@@ -37,6 +33,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     TNS.ShowError($"Failed to fetch stripe plan data: {vmStripePlan.Exception.Message}");
                     return;
                 }
+
+                // Initialize the Stripe API with your secret key
+                StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
+                var service = new PriceService();
+                SubscriptionPrice = await service.GetAsync(vmStripePlan.Model.StripeKey);
 
 
                 StateHasChanged();

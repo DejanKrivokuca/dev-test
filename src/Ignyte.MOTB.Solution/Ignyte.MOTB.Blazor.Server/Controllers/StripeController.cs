@@ -62,9 +62,6 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
 
                     if (session?.Metadata != null)
                     {
-
-                        var stripePlan = _configuration.GetValue<string>(Constants.Payment.StripePlan);
-
                         var groupIdString = session.Metadata[Constants.StripeExtensions.Metadata.GroupID];
                         var userIdString = session.Metadata[Constants.StripeExtensions.Metadata.UserID];
                         var groupId = Guid.Parse(groupIdString);
@@ -75,7 +72,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                         if (groupToUnlock != null)
                         {
                             groupToUnlock.IsSubscriptionActive = true;
-                            groupToUnlock.SubscrptionTStripePlanKey = stripePlan is null ? Guid.Empty : Guid.Parse(stripePlan);
+                            groupToUnlock.SubscrptionTStripePlanKey = StripePlanYearlySubscription ?? Guid.Empty;
                             await _groupDal.UpdateAsync(groupToUnlock);
 
                             var paymentRecord = new PaymentRecordDTO
