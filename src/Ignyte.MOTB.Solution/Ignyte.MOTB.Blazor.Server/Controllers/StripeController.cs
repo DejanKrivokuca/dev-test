@@ -64,6 +64,13 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                     {
                         var groupIdString = session.Metadata[Constants.StripeExtensions.Metadata.GroupID];
                         var userIdString = session.Metadata[Constants.StripeExtensions.Metadata.UserID];
+
+                        var stripeId = session.Mode switch
+                        {
+                            "subscription" => session.SubscriptionId,
+                            _ => session.Id
+                        };
+
                         var groupId = Guid.Parse(groupIdString);
                         var userId = Guid.Parse(userIdString);
 
@@ -80,7 +87,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                 TIdentityUserId = userId,
                                 TGroupKey = groupId,
                                 TStripePlanKey = StripePlanYearlySubscription ?? Guid.Empty, 
-                                StripeId = session.Id,
+                                StripeId = stripeId,
                                 StripeStatus = session.Status,
                                 StripeAmount = session.AmountTotal is null ? 0 : session.AmountTotal.Value / 100m,
                                 WasSuccess = session.Status.Equals(Constants.StripeExtensions.Status.Complete),

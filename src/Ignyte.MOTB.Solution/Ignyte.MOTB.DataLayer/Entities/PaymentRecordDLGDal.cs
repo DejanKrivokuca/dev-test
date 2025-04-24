@@ -246,7 +246,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbPaymentRecord =
                     new TPaymentRecord()
                     {
-                        Key = Guid.NewGuid(),
                         TIdentityUserId = paymentRecord.TIdentityUserId,
                         TGroupKey = paymentRecord.TGroupKey,
                         TStripePlanKey = paymentRecord.TStripePlanKey,
