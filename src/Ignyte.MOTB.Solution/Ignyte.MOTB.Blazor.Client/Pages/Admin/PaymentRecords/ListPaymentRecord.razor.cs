@@ -4,6 +4,7 @@ using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
@@ -11,7 +12,7 @@ using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
 {
-    public partial class ListPaymentRecord : ComponentBase
+    public partial class ListPaymentRecord : CustomComponentBase
     {		
         [Parameter]
         [SupplyParameterFromQuery]
@@ -209,10 +210,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
                         Skip = req.StartIndex,
                         Take = req.Count,
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                        NameSearchTerm = _nameFilter.Trim(),
-                        ValueSearchTerm = _valueFilter.Trim(),
-                        DescriptionSearchTerm = _descriptionFilter.Trim()
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction
                     };
 
                     var jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);

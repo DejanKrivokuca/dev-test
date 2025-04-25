@@ -6,6 +6,7 @@ using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Logging;
+using Ignyte.MOTB.DataAccess.Entries.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -496,6 +497,19 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private static string CreatePredict(PaymentRecordListQueryPageObject paymentRecordListQueryPageObject)
         {
             var predict = string.Empty;
+
+            if (paymentRecordListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            {
+                var dbWhere = $"{TPaymentRecordFields.TIdentityUserId} IN ('{paymentRecordListQueryPageObject.UserIdSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.GroupIdSearchTerm != Guid.Empty)
+            {
+                var dbWhere = $"{TPaymentRecordFields.TGroupKey} IN ('{paymentRecordListQueryPageObject.GroupIdSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             return predict;
         }
     }

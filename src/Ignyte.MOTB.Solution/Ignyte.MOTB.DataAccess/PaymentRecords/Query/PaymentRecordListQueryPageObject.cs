@@ -9,11 +9,8 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords.Query
         public int Skip { get; set; } = 0;
         public string SortBy { get; set; } = "DateTimePurchased";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
-        public string NameSearchTerm { get; set; } = "";
-        public string ValueSearchTerm { get; set; } = "";
-        public string DescriptionSearchTerm { get; set; } = "";
-
-
+        public Guid UserIdSearchTerm { get; set; }
+        public Guid GroupIdSearchTerm { get; set; }
     }
 }
 

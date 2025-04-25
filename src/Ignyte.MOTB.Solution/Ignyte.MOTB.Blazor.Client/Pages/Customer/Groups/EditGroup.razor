@@ -5,15 +5,21 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
 
 @inject IDataPortal<Group> groupEditPortal
+@inject ViewModel<Group> vmGroup
+
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
 @inject IDataPortal<GroupList> groupListPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
-@inject ViewModel<Group> vm
+
 
 @inject ILogger<EditGroup> Logger
 
@@ -21,9 +27,9 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vm.Model == null || !IsInteractive)
+@if (vmGroup.Model == null || !IsInteractive || vmPaymentRecordList.Model == null)
 {
-        <MainContainer>
+    <MainContainer>
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
@@ -37,7 +43,7 @@
 }
 else
 {
-    @if (vm.Model.IsSubscriptionActive || vm.Model.IsPublic == true)
+    @if ((vmGroup.Model.IsSubscriptionActive && _validToDays >= 0) || vmGroup.Model.IsPublic == true)
     {
         <TelerikRootComponent>
             <section class="individual-group-table-section">
@@ -48,17 +54,17 @@ else
                             <div class="group-dashboard-home-desktop-top-title-icon-section">
                                 <div class="individual-group-section-title">
                                     <h4>
-                                        @vm.Model.Name <span class="group-dashboard-home-desktop-sub-text">est. @vm.Model.DateCreated.Year</span>
+                                        @vmGroup.Model.Name <span class="group-dashboard-home-desktop-sub-text">est. @vmGroup.Model.DateCreated.Year</span>
                                     </h4>
                                 </div>
                                 <div class="group-dashboard-home-desktop-top-icon">
-                                    @if (_isLeader == true)
+                                    @if (_isLeader)
                                     {
                                         <a href="javascript:void(0);" title="Group Leader">
                                             <i class="fa-solid fa-rocket"></i>
                                         </a>
                                     }
-                                    @if (vm.Model.IsPublic == true)
+                                    @if (vmGroup.Model.IsPublic == true)
 
                                     {
                                         <a href="javascript:void(0);" title="Public Group">
@@ -76,6 +82,12 @@ else
                                     </a>
                                     <a class="pool-eight-icon" href="javascript:void(0);">@numberOfMembers</a>
                                 </div>
+                                @if (_isLeader && vmGroup.Model.IsPublic == false)
+                                {
+                                    <div>
+                                        Remaining subscription days: @_validToDays
+                                    </div>
+                                }
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -141,22 +153,22 @@ else
                                                     <div class="col-md-6">
                                                         <div class="group-name-short-name-field-input-label">
                                                             <label for="">
-                                                                @(vm.GetPropertyInfo(() => vm.Model.Name).FriendlyName)<span class="red-color">*</span>
+                                                                @(vmGroup.GetPropertyInfo(() => vmGroup.Model.Name).FriendlyName)<span class="red-color">*</span>
                                                             </label>
-                                                            <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInput>
+                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.Name))"></TextInput>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-name-short-name-field-input-label">
                                                             <label for="">
-                                                                @(vm.GetPropertyInfo(() => vm.Model.ShortName).FriendlyName)<span class="red-color">*</span>
+                                                                @(vmGroup.GetPropertyInfo(() => vmGroup.Model.ShortName).FriendlyName)<span class="red-color">*</span>
                                                             </label>
-                                                            <TextInput Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInput>
+                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.ShortName))"></TextInput>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-12">
                                                         <div class="group-dashboard-setting-the-gun-text">
-                                                            <p>URL: www.masterofthebracket.com/@vm.Model.ShortName</p>
+                                                            <p>URL: www.masterofthebracket.com/@vmGroup.Model.ShortName</p>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -174,7 +186,7 @@ else
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+                                                            <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">Save Group</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -191,6 +203,20 @@ else
     }
     else
     {
-        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/{Key}");
+        @if (_isLeader)
+        {
+            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/{Key}");
+        }
+        else
+        {
+            <TelerikRootComponent>
+                <section class="individual-group-table-section">
+                    <div class="container">
+                        <div>Subscription expired. Contact group owner.</div>
+                    </div>
+                </section>
+            </TelerikRootComponent>
+        }
+
     }
 }

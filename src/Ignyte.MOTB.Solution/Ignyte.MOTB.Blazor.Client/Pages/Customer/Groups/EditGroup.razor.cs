@@ -1,10 +1,10 @@
-﻿using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
-using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
@@ -21,6 +21,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<Group> listGroupsForCurrentUser = new List<Group>();
         public int numberOfMembers = 0;
         private string? originalShortName;
+        private int _validToDays = -1;
 
         private string _renderMode = "unknown";
 
@@ -37,8 +38,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private async Task DeleteGroup(Guid? key)
         {
             if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
+            vmGroup.Model.Delete();
+            await vmGroup.SaveAsync();
         }
 
         /// <summary>
@@ -50,13 +51,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (firstRender)
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-
                 var uri = NavigationManagerInstance.Uri;
                 if (uri.Contains("successSave=True"))
                 {
@@ -91,41 +85,70 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-                listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-
-                var currentUserId = await GetUserId();
-                listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                vmGroup.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
 
-                var uri = NavigationManagerInstance.Uri;
-                if (uri.Contains("successSave=True"))
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    ShowNotifications();
+                    IsInteractive = true;
+
+                    listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
+
+                    var currentUserId = await GetUserId();
+                    listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+
+
+                    var uri = NavigationManagerInstance.Uri;
+                    if (uri.Contains("successSave=True"))
+                    {
+                        ShowNotifications();
+                    }
+
+                    if (uri.Contains("subscribed=True"))
+                    {
+                        ShowNotifications();
+                    }
+
+                    var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+
+                    if (targetGroup != null)
+                    {
+                        numberOfMembers = targetGroup.NumberOfMembers;
+                        CurrentGroup = targetGroup;
+                    }
+
+                    await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                    originalShortName = vmGroup.Model.ShortName;
+
+
+                    if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
+                    {
+                        _isLeader = true;
+                    }
+
+                    var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+                    {
+                        Skip = 0,
+                        Take = int.MaxValue,
+                        SortBy = "DateTimePurchased",
+                        SortDirection = SortDirection.Descending,
+                        UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
+                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+                    await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+
+                    if (vmPaymentRecordList?.Model.Count > 0)
+                    {
+                        var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
+                        Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
+                        if (subscriptionValidTo != null)
+                        {
+                            _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                        }
+                    }
                 }
-
-                if (uri.Contains("subscribed=True"))
-                {
-                    ShowNotifications();
-                }
-
-                var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
-                if (targetGroup != null)
-                {
-                    numberOfMembers = targetGroup.NumberOfMembers;
-                    CurrentGroup = targetGroup;
-                }
-
-                await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-                originalShortName = vm.Model.ShortName;
-
-
-                if (vm.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vm.Model != null)
-                {
-                    _isLeader = true;
-                }
-
             }
             catch (Exception ex)
             {
@@ -167,11 +190,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public async Task ClickSave()
         {
 
-            if (originalShortName != vm.Model.ShortName)
+            if (originalShortName != vmGroup.Model.ShortName)
             {
-                if (listGroupsAll.Any(group => group.ShortName == vm.Model.ShortName))
+                if (listGroupsAll.Any(group => group.ShortName == vmGroup.Model.ShortName))
                 {
-                    WarningMessage = $"The ShortName '{vm.Model.ShortName}' already exists.";
+                    WarningMessage = $"The ShortName '{vmGroup.Model.ShortName}' already exists.";
                     AddNotification("error");
                     return;
                 }
@@ -184,18 +207,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         switch (_currentOperation)
                         {
                             case PageOperation.Add:
-                                vm.Model.CreatedBy = await GetUserName();
-                                await vm.SaveAsync();
+                                vmGroup.Model.CreatedBy = await GetUserName();
+                                await vmGroup.SaveAsync();
                                 break;
                             case PageOperation.Edit:
-                                vm.Model.LastUpdatedBy = await GetUserName();
-                                await vm.SaveAsync();
+                                vmGroup.Model.LastUpdatedBy = await GetUserName();
+                                await vmGroup.SaveAsync();
                                 break;
                             default:
                                 break;
                         }
 
-                        if (vm.Exception == null)
+                        if (vmGroup.Exception == null)
                         {
                             NavigationManagerInstance
                                 .NavigateTo(
@@ -208,14 +231,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         }
                         else
                         {
-                            Logger.LogError(vm.Exception, "Group save failed.");
-                            TNS.ShowError($"Group edit failed: {vm.ViewModelErrorText}");
+                            Logger.LogError(vmGroup.Exception, "Group save failed.");
+                            TNS.ShowError($"Group edit failed: {vmGroup.ViewModelErrorText}");
                         }
                     }
                     catch
                     {
-                        Logger.LogError(vm.Exception, "Group save failed.");
-                        TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        Logger.LogError(vmGroup.Exception, "Group save failed.");
+                        TNS.ShowError($"Country save failed: {vmGroup.ViewModelErrorText}");
                     }
                 }
             }
@@ -228,27 +251,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     switch (_currentOperation)
                     {
                         case PageOperation.Add:
-                            vm.Model.CreatedBy = await GetUserName();
-                            await vm.SaveAsync();
+                            vmGroup.Model.CreatedBy = await GetUserName();
+                            await vmGroup.SaveAsync();
                             break;
                         case PageOperation.Edit:
-                            vm.Model.LastUpdatedBy = await GetUserName();
-                            await vm.SaveAsync();
+                            vmGroup.Model.LastUpdatedBy = await GetUserName();
+                            await vmGroup.SaveAsync();
                             break;
                         default:
                             break;
                     }
 
-                    if (vm.Exception != null)
+                    if (vmGroup.Exception != null)
                     {
-                        Logger.LogError(vm.Exception, "Group save failed.");
-                        TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                        Logger.LogError(vmGroup.Exception, "Group save failed.");
+                        TNS.ShowError($"Country save failed: {vmGroup.ViewModelErrorText}");
                     }
                 }
                 catch
                 {
-                    Logger.LogError(vm.Exception, "Group save failed.");
-                    TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError(vmGroup.Exception, "Group save failed.");
+                    TNS.ShowError($"Country save failed: {vmGroup.ViewModelErrorText}");
                 }
             }
         }
