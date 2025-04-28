@@ -172,9 +172,6 @@ Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "tru
 // Register the Telerik services.
 builder.Services.AddTelerikBlazor();
 
-builder.Services.AddScoped<TournamentBracketService>();
-
-
 // Add necessary services forSignalR
 builder.Services.AddSignalR();
 

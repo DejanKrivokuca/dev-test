@@ -1,10 +1,9 @@
 ﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
-@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 
-@inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.TeamBox<TeamCell, BracketTeamData>
+@inherits Ignyte.TournamentBracket.Blazor.View.BoxesBase.TeamBoxBase<TeamCell, BracketTeamData>
 
-@if (typeof(TeamCell).IsAssignableFrom(TeamCell.GetType()))
+@if (typeof(TeamCell).IsAssignableFrom(Cell.GetType()))
 {
 	if (IsWinner)
 	{
@@ -17,21 +16,21 @@
 
 	<div class="@TeamBoxCssClass"  @onclick=@OnClick>
 		<div class="team-box-logo">
-			<img src=@((TeamCell as TeamCell)!.Data!.TeamIconUrl)>
+			<img src=@((Cell as TeamCell)!.Data!.TeamIconUrl)>
 		</div>
 		<div class="team-box-seed">
 			@if (InputSettings!.IsSeedChangeble)
 			{
 				//TODO transfer from bind to implementation in TournamentBracketLeftToRight
-				<input type="number" @bind=@((TeamCell as TeamCell)!.Data!.Seed) @oninput=OnSeedInput @onclick:stopPropagation />
+				<input type="number" @bind=@((Cell as TeamCell)!.Data!.Seed) @oninput=OnSeedInput @onclick:stopPropagation />
 			}
 			else
 			{
-				@((TeamCell as TeamCell)!.Data!.Seed)
+				@((Cell as TeamCell)!.Data!.Seed)
 			}
 		</div>
 		<div class="team-box-name">
-			@((TeamCell as TeamCell)!.Data!.TeamName)
+			@((Cell as TeamCell)!.Data!.TeamName)
 		</div>
 		<div class="team-box-logo">
 			@if (IsWinner)
@@ -53,7 +52,7 @@
 	
 	
 }
-else if (TeamCell.IsHierarchyCellNullable())
+else if (Cell.IsHierarchyCellNullable())
 {
 	<div class="team-box">
 		<div class="team-box-logo">

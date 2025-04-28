@@ -2,7 +2,7 @@
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 {
-    public class BracketTournamentData : ITournamentData
+    public class BracketTournamentData : ITournamentCellData
     {
         public Guid DatabaseId { get; set; }
         

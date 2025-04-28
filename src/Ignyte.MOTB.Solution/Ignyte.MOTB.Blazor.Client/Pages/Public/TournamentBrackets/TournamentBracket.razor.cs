@@ -85,6 +85,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
             switch (bracketData.BracketType)
             {
                 case BracketDto.BracketTypeEnum.Teams64:
+                case BracketDto.BracketTypeEnum.Teams128:
                     result = "tournamentbracket-bracket-scrollable-64";
                     break;
                 default:

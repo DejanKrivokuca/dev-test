@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Ignyte.MOTB.BusinessLayer.TraditionalEntries;
 using Ignyte.TournamentBracket.Blazor;
 using Ignyte.MOTB.BusinessLayer.Service;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes;
 using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.Games;
@@ -19,10 +19,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
     public partial class CreateTraditionalEntry : CustomComponentBase
     {
-
-        [Inject]
-        protected TournamentBracketService tournamentBracketService { get; set; } = default!;
-
         [Parameter]
         public Guid? Key { get; set; }
 
@@ -115,12 +111,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
+        protected override void OnAfterRender(bool firstRender)
         {
             if (firstRender)
             {
-                await tournamentBracketService.EnsureJsLoadedAsync();
-
                 if (successSave)
                 {
                     TNS.ShowSuccess("Successfully saved entry");
@@ -663,6 +657,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             switch (bracketData.BracketType)
             {
                 case BracketDto.BracketTypeEnum.Teams64:
+                case BracketDto.BracketTypeEnum.Teams128:
                     result = "tournamentbracket-bracket-scrollable-64";
                     break;
                 default:

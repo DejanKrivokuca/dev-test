@@ -2,17 +2,16 @@
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 {
-    public class BracketGameData : IGameData
+    public class BracketGameData : IGameCellData
     {
-        public int?[] Score { get; set; } = new int?[2];
+        public float?[] Score { get; set; } = new float?[2];
 
-        public int WinnerIndex { get; set; } = -1;
+        public GameWinnerData Winner { get; set; } = new GameWinnerData();
 
         public Guid DatabaseId { get; set; }
 
         public bool IsFirstPositionOfTeam1InTournament { get; set; } = false;
         public bool IsFirstPositionOfTeam2InTournament { get; set; } = false;
         public int DbGameNumber { get; set; }
-
     }
 }

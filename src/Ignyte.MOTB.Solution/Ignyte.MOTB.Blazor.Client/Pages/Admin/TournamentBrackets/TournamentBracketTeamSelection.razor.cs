@@ -10,10 +10,9 @@ using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.BusinessLayer.Brackets;
 
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes;
 
 using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
-using BuisnessLayer = Ignyte.MOTB.BusinessLayer;
 using Csla.Blazor;
 using Ignyte.MOTB.RazorComponents;
 
@@ -108,7 +107,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                 {
                     foreach (var dtoGame in CurrentBracketData.Games)
                     {
-                        BuisnessLayer.Games.Game blGame = gameListVM.Model.First(g => g.Key == dtoGame.Key);
+                        BusinessLayer.Games.Game blGame = gameListVM.Model.First(g => g.Key == dtoGame.Key);
 
                         blGame.Team1TTeamKey = dtoGame.Team1TTeamKey;
                         blGame.Team2TTeamKey = dtoGame.Team2TTeamKey;
@@ -186,6 +185,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
             switch (bracketData.BracketType)
             {
                 case BracketDto.BracketTypeEnum.Teams64:
+                case BracketDto.BracketTypeEnum.Teams128:
                     result = "tournamentbracket-bracket-scrollable-64";
                     break;
                 default:

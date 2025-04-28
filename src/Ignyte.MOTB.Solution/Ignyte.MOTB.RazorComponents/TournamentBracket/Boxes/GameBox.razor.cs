@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.Runtime.CompilerServices;
 
-namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 {
-    public partial class GameBox : Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.GameBox<GameCell, BracketGameData>
+    public partial class GameBox : Ignyte.TournamentBracket.Blazor.View.BoxesBase.GameBoxBase<GameCell, BracketGameData>
     {
         public GameBox()
         {
@@ -19,7 +19,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
 
         bool IsWinnerTeamByIndex(int index)
         {
-            if ((GameCell as GameCell)!.Data!.WinnerIndex == index)
+            if ((Cell as GameCell)!.Data!.Winner.Index == index)
             {
                 return true;
             }
@@ -34,10 +34,10 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
         private string FillTeamData()
         {
 
-            if (GameCell.ChildCells[0] is not NullableHierarchyCell)
+            if (Cell.ChildCells[0] is not NullableHierarchyCell)
             {
 
-                TeamOneData = (GameCell.ChildCells[0] as TeamCell)!.Data!;
+                TeamOneData = (Cell.ChildCells[0] as TeamCell)!.Data!;
                 ValidateData(TeamOneData);
             }
             else
@@ -45,9 +45,9 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
                 TeamOneData = GetEmptyData();
             }
 
-            if (GameCell.ChildCells[1] is not NullableHierarchyCell)
+            if (Cell.ChildCells[1] is not NullableHierarchyCell)
             {
-                TeamTwoData = (GameCell.ChildCells[1] as TeamCell)!.Data!;
+                TeamTwoData = (Cell.ChildCells[1] as TeamCell)!.Data!;
                 ValidateData(TeamTwoData);
             }
             else

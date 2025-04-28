@@ -108,10 +108,10 @@ namespace Ignyte.MOTB.RazorComponents
             {
                 for (int gc = 0, g = 0; gc < tournamentCell.ChildCells[r].ChildCells.Count; gc++)
                 {
-                    BusinessLayer.Games.Game game = gameListVM.Model.First(game => game!.RoundNumber == r + 1 && game!.GameNumber == g + 1);
-
                     if (!tournamentCell!.ChildCells[r].ChildCells[gc].IsHierarchyCellNullable())
                     {
+                        BusinessLayer.Games.Game game = gameListVM.Model.First(game => game!.RoundNumber == r + 1 && game!.GameNumber == g + 1);
+
                         if (!tournamentCell.ChildCells[r - 1].ChildCells[GetPreviousGameCellIndex1(gc)].IsHierarchyCellNullable())
                         {
                             game!.Team1PreviousTGameKey = tournamentCell.GetRound(r - 1).GetGame(GetPreviousGameCellIndex1(gc)).Data!.DatabaseId;

@@ -7,27 +7,15 @@ using Ignyte.TournamentBracket.Blazor;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells;
 using InBracket = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.Components;
-
-using BuisnessLayer = Ignyte.MOTB.BusinessLayer;
-using Ignyte.MOTB.DataAccess.Brackets;
+using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 {
-    public partial class TournamentBracketLeftToRightV2 : ComponentBase
+    public partial class TournamentBracketLeftToRightV2 : ExtensibleComponentBase
     {
-        [Inject]
-        protected TournamentBracketService tournamentBracketService { get; set; } = default!;
-
         #region Parameters
 
         #region Mandatory
-
-        [Parameter]
-        public Dictionary<Enum, EventCallback<object?>> EventsCallbacks { get; set; } = new Dictionary<Enum, EventCallback<object?>>();
-
-        [Parameter]
-        public Dictionary<Enum, object> Extensions { get; set; } = new Dictionary<Enum, object>();
 
         [Parameter, EditorRequired]
         public BracketDto.BracketData? BracketData { get; set; }
@@ -67,7 +55,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
         {
             if (BracketData != null)
             {
-                Extensions.Add(TeamBoxExtensionsEnum.InputSettings, TeamBoxInputSettings);
+                ExtensionObjects.Add(TeamBoxExtensionsEnum.InputSettings, TeamBoxInputSettings);
 
                 if(TeamBoxInputSettings.OnTeamBoxClickBehavior == TeamBoxInputSettings.OnTeamBoxClickBehaviorEnum.None)
                 { 
@@ -75,12 +63,12 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
                 }
                 else if (TeamBoxInputSettings.OnTeamBoxClickBehavior == TeamBoxInputSettings.OnTeamBoxClickBehaviorEnum.AutomaticWinnerControl)
                 {
-                    EventsCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object?>(this, (object? arg) => OnTeamBoxClicked_WinnerControl((BoxClickArgs)arg!)));
+                    ExtensionEventCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object>(this, (object arg) => OnTeamBoxClicked_WinnerControl((BoxClickArgs)arg!)));
                 }
                 else if (TeamBoxInputSettings.OnTeamBoxClickBehavior == TeamBoxInputSettings.OnTeamBoxClickBehaviorEnum.OpenDropDownListForWinnerChose)
                 {
                     DropdownList = new BracketDropdownList<BracketDto.Team>();
-                    EventsCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object?>(this, (object? arg) => OpenDropdownList((BoxClickArgs)arg!)));
+                    ExtensionEventCallbacks.Add(TeamBoxCallbacksEnum.OnTeamBoxClicked, EventCallback.Factory.Create<object>(this, (object arg) => OpenDropdownList((BoxClickArgs)arg!)));
                     DropdownListTeams = GetTeamsList();
                     isSetNewTeamCellsForFirstSellPositions = true;
                 }
@@ -91,12 +79,12 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 
                 if (TeamBoxInputSettings.IsSeedChangeble)
                 {
-                    EventsCallbacks.Add(TeamBoxCallbacksEnum.OnSeedInput, EventCallback.Factory.Create<object?>(this, (object? arg) => OnSeedInput()));
+                    ExtensionEventCallbacks.Add(TeamBoxCallbacksEnum.OnSeedInput, EventCallback.Factory.Create<object>(this, (object arg) => OnSeedInput()));
                 }
 
                 if (TeamBoxInputSettings.IsScoreChangeble)
                 {
-                    EventsCallbacks.Add(TeamBoxCallbacksEnum.OnScoreInput, EventCallback.Factory.Create<object?>(this, (object? arg) => OnScoreInput((ScoreInputArgs)arg!)));
+                    ExtensionEventCallbacks.Add(TeamBoxCallbacksEnum.OnScoreInput, EventCallback.Factory.Create<object>(this, (object arg) => OnScoreInput((ScoreInputArgs)arg!)));
                 }
 
                 tournamentCell = GetPreparedHierarchyTournamentCell(BracketData!.BracketType, isSetNewTeamCellsForFirstSellPositions);
@@ -118,7 +106,6 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             if (firstRender)
             {
                 this.firstRender = false;
-                await tournamentBracketService.EnsureJsLoadedAsync();
                 StateHasChanged();
             }
 
@@ -132,86 +119,17 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             // Set bracket hierarchy
             if (bracketType == BracketDto.BracketTypeEnum.Teams4)
             {
-                tournamentCell = new TournamentCell();
-                
-                #region Round 1
-
-                tournamentCell.AddChildCell(new RoundCell());
-
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-
-                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
-
-                #endregion
-
-                #region Round 2
-
-                tournamentCell.AddChildCell(new RoundCell());
-
-                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
-
-                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-
-                #endregion
-
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.Four);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams8)
             {
-                tournamentCell = new TournamentCell();
-
-                #region round 1
-                tournamentCell.AddChildCell(new RoundCell());
-
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-                tournamentCell.ChildCells[0].AddChildCell(new GameCell());
-
-                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[0].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[1].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[2].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[2].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[3].AddChildCell(new TeamCell());
-                tournamentCell.ChildCells[0].ChildCells[3].AddChildCell(new TeamCell());
-                #endregion
-
-                #region round 2
-                tournamentCell.AddChildCell(new RoundCell());
-
-                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
-                tournamentCell.ChildCells[1].AddChildCell(new GameCell());
-
-                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-                tournamentCell.ChildCells[1].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-                tournamentCell.ChildCells[1].ChildCells[1].AddChildCell(new NullableHierarchyCell());
-                tournamentCell.ChildCells[1].ChildCells[1].AddChildCell(new NullableHierarchyCell());
-
-                #endregion
-
-                #region round 3
-
-                tournamentCell.AddChildCell(new RoundCell());
-
-                tournamentCell.ChildCells[2].AddChildCell(new GameCell());
-
-                tournamentCell.ChildCells[2].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-                tournamentCell.ChildCells[2].ChildCells[0].AddChildCell(new NullableHierarchyCell());
-
-                #endregion
-
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.Eight);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams12)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.EightGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.Sixteen);
 
                 tournamentCell.Data!.RoundsCountWithTeamSelection = 2;
 
@@ -236,12 +154,12 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams16)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.EightGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.Sixteen);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams16_8plus4plus4)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.SixteenGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.ThirtyTwo);
 
                 tournamentCell.Data!.RoundsCountWithTeamSelection = 3;
 
@@ -291,17 +209,17 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams32)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.SixteenGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.ThirtyTwo);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams64)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.ThirtyTwoGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.SixtyFour);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else if (bracketType == BracketDto.BracketTypeEnum.Teams128)
             {
-                tournamentCell = new TournamentCell(StandardGameCountInTournamentEnum.SixtyFourGames);
+                tournamentCell = new TournamentCell(StandardTeamsCountInTournamentEnum.OneHundredTwentyEight);
                 SetFistPositionsOfTeamsForClassicTournaments(tournamentCell);
             }
             else
@@ -394,27 +312,30 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 
                             if (game.WinnerTTeamKey == null)
                             {
-                                roundCell.GetGame(gc).Data!.WinnerIndex = -1;
+                                roundCell.GetGame(gc).Data.Winner.Remove();
                             }
                             else if (!roundCell.GetGame(gc).ChildCells[0].IsHierarchyCellNullable() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(0).Data!.DatabaseId)
                             {
-                                roundCell.GetGame(gc).Data!.WinnerIndex = 0;
+                                roundCell.GetGame(gc).Data.Winner.Set(0);
                             }
                             else if (!roundCell.GetGame(gc).ChildCells[1].IsHierarchyCellNullable() && game.WinnerTTeamKey == roundCell.GetGame(gc).GetTeam(1).Data!.DatabaseId)
                             {
-                                roundCell.GetGame(gc).Data!.WinnerIndex = 1;
+                                roundCell.GetGame(gc).Data!.Winner.Set(1);
                             }
 
-                            // Pushing winner to next round
-                            if (roundCell.GetGame(gc).Data!.WinnerIndex == 0)
+                            if (r < tournamentCell!.ChildCells.Count - 1)
                             {
-                                Address address = roundCell.GetGame(gc).GetTeam(0).RequestMyAddress();
-                                tournamentCell!.SetWinnerOnBracketLine(address);
-                            }
-                            else if (roundCell.GetGame(gc).Data!.WinnerIndex == 1)
-                            {
-                                Address address = roundCell.GetGame(gc).GetTeam(1).RequestMyAddress();
-                                tournamentCell!.SetWinnerOnBracketLine(address);
+                                // Pushing winner to next round
+                                if (roundCell.GetGame(gc).Data!.Winner.Index == 0)
+                                {
+                                    Address address = roundCell.GetGame(gc).GetTeam(0).RequestMyAddress();
+                                    tournamentCell!.SetWinnerOnBracketWinnerLine(address);
+                                }
+                                else if (roundCell.GetGame(gc).Data!.Winner.Index == 1)
+                                {
+                                    Address address = roundCell.GetGame(gc).GetTeam(1).RequestMyAddress();
+                                    tournamentCell!.SetWinnerOnBracketWinnerLine(address);
+                                }
                             }
 
                             // Score
@@ -461,20 +382,28 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
 
         void OnTeamBoxClicked_WinnerControl(BoxClickArgs args)
         {
-            Address address = args.HierarchyCell.RequestMyAddress();
-
             if (args.HierarchyCell is TeamCell)
             {
-                if (tournamentCell!.GetRound(address[0]).GetGame(address[1]).Data!.WinnerIndex != address[2])
-                {
-                    // Set new winner
-                    tournamentCell!.SetWinnerOnBracketLine(address);
+                Address clickedTeamCellAddress = args.HierarchyCell.RequestMyAddress();
+                GameCell changedGameCell = (GameCell)args.HierarchyCell.Parent!;
 
-                }
+                if (changedGameCell.Data.Winner.Status == GameWinnerStatusEnum.Defined)
+                {
+                    if (changedGameCell.Data.Winner.Index != clickedTeamCellAddress[2])
+                    {
+                        // Change winner
+                        tournamentCell!.SetWinnerOnBracketWinnerLine(clickedTeamCellAddress);
+                    }
+                    else
+                    {
+                        // Remove winner
+                        tournamentCell!.RemoveWinnerOnBracketWinnerLineFrom((GameCell)args.HierarchyCell.Parent!);
+                    }
+                }                    
                 else
                 {
-                    // Remove winner
-                    tournamentCell!.ClearWinnerBracketLine(address);
+                    // Set winner
+                    tournamentCell!.SetWinnerOnBracketWinnerLine(clickedTeamCellAddress);
                 }
 
                 UpdateBracketData();
@@ -613,7 +542,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             if (!gameCell.ChildCells[0].IsHierarchyCellNullable())
             {
                 dtoGame.Team1TTeamKey = gameCell.GetTeam(0).Data!.DatabaseId;
-                dtoGame.Team1Score = gameCell.Data!.Score[0];
+                dtoGame.Team1Score = (int?)gameCell.Data!.Score[0];
             }
             else
             {
@@ -625,7 +554,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             if (!gameCell.ChildCells[1].IsHierarchyCellNullable())
             {
                 dtoGame.Team2TTeamKey = gameCell.GetTeam(1).Data!.DatabaseId;
-                dtoGame.Team2Score = gameCell.Data!.Score[1];
+                dtoGame.Team2Score = (int?)gameCell.Data!.Score[1];
             }
             else
             {
@@ -634,13 +563,21 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket
             }
             
             //Winner
-            if (gameCell.Data!.WinnerIndex == -1)
+            if (gameCell.Data!.Winner.Index == -1)
             {
                 dtoGame.WinnerTTeamKey = null;
             }
             else
             {
-                dtoGame.WinnerTTeamKey = gameCell.GetTeam(gameCell.Data!.WinnerIndex).Data!.DatabaseId;
+                try
+                {
+                    TeamCell teamCell = gameCell.GetTeam(gameCell.Data!.Winner.Index);
+                    dtoGame.WinnerTTeamKey = teamCell.Data!.DatabaseId;
+                }
+                catch (Exception ex)
+                { 
+                    ex.ToString();
+                }
             }
 
         }

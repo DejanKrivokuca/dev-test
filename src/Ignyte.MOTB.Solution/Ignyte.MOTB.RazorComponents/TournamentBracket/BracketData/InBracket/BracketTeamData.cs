@@ -2,7 +2,7 @@
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 {
-    public class BracketTeamData : ITeamData
+    public class BracketTeamData : ITeamCellData
     {
         public string TeamName { get; set; } = string.Empty;
 

@@ -1,4 +1,4 @@
-﻿namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+﻿namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 {
     public class TeamBoxInputSettings
     {

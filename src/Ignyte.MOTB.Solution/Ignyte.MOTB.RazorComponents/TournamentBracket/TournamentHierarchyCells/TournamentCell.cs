@@ -14,7 +14,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
         public TournamentCell() : base(new BracketTournamentData())
         { }
 
-        public TournamentCell(Ignyte.TournamentBracket.StandardGameCountInTournamentEnum standardGameCountInTournamentEnum) : base(new BracketTournamentData(), standardGameCountInTournamentEnum)
+        public TournamentCell(Ignyte.TournamentBracket.StandardTeamsCountInTournamentEnum standardGameCountInTournamentEnum) : base(new BracketTournamentData(), standardGameCountInTournamentEnum)
         { }
 
         public RoundCell GetRound(int index)

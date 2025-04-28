@@ -2,9 +2,9 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 
-@inherits Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.GameBox<GameCell, BracketGameData>
+@inherits Ignyte.TournamentBracket.Blazor.View.BoxesBase.GameBoxBase<GameCell, BracketGameData>
 
-@if (typeof(GameCell).IsAssignableFrom(GameCell.GetType()))
+@if (typeof(GameCell).IsAssignableFrom(Cell.GetType()))
 {
 
     <div class="game-box tooltip-target"
@@ -17,19 +17,19 @@
          data-seedtwo="@TeamTwoData.Seed"
          data-conferencerecordtwo="@TeamTwoData.ConferenceRecord"
          data-overallrecordtwo="@TeamTwoData.OverallRecord">
-        @for (int i = 0; i < GameCell.ChildCells.Count; i++)
+        @for (int i = 0; i < Cell.ChildCells.Count; i++)
         {
             <TeamBox 
-                TeamCell=@(GameCell.ChildCells[i]) 
-                EventCallbacks=@EventCallbacks 
-                Extensions=@Extensions
-                Score=@((GameCell as GameCell)!.Data!.Score[i]) 
+                Cell=@(Cell.ChildCells[i]) 
+                ExtensionEventCallbacks=@ExtensionEventCallbacks 
+                ExtensionObjects=@ExtensionObjects
+                Score=@((int?)(Cell as GameCell)!.Data!.Score[i]) 
                 IsWinner=@IsWinnerTeamByIndex(i)
             />
         }
     </div>
 }
-else if (GameCell.IsHierarchyCellNullable())
+else if (Cell.IsHierarchyCellNullable())
 { }
 else
 {

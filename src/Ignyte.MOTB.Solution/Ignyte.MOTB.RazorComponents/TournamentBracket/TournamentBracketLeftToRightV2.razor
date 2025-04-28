@@ -1,8 +1,10 @@
 ﻿@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition
-@using Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
+
+@inherits Ignyte.TournamentBracket.Blazor.ExtensibleComponentBase
 
 @if (!firstRender)
 {
@@ -15,8 +17,8 @@
                 TTeamCell=@TeamCell TTeamData=@BracketTeamData TTeamBox=@TeamBox
         
                 Tournament=@tournamentCell
-                EventCallbacks=EventsCallbacks
-                Extensions=@Extensions
+                ExtensionEventCallbacks=@ExtensionEventCallbacks
+                ExtensionObjects=@ExtensionObjects
 
                 LineStroke="Gray"
                 GameBoxVerticalIndent="40" 

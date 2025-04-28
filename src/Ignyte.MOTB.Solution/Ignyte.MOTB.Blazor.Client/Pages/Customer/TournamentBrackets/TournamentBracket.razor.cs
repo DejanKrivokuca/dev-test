@@ -1,10 +1,6 @@
-﻿using Ignyte.AddressDataTree;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.PageBases;
+﻿using Microsoft.AspNetCore.Components;
+
 using Ignyte.MOTB.BusinessLayer.Games;
-using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
@@ -98,6 +94,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
             switch (bracketData.BracketType)
             {
                 case BracketDto.BracketTypeEnum.Teams64:
+                case BracketDto.BracketTypeEnum.Teams128:
                     result = "tournamentbracket-bracket-scrollable-64";
                     break;
                 default:

@@ -7,14 +7,17 @@ using System.Net;
 using System;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket;
 
-namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
+namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 {
-    public partial class TeamBox : Ignyte.TournamentBracket.Blazor.View.AbsolutePosition.BoxesBase.TeamBox<TeamCell, BracketTeamData>
+    public partial class TeamBox : Ignyte.TournamentBracket.Blazor.View.BoxesBase.TeamBoxBase<TeamCell, BracketTeamData>
     {
         public TeamBoxInputSettings InputSettings { get; set; } = new TeamBoxInputSettings();
 
         [Parameter]
         public bool IsWinner { get; set; } = false;
+
+        [Parameter, EditorRequired]
+        public int? Score { get; set; }
 
         public string WinnerIcon { get; set; } = "_content/Ignyte.MOTB.RazorComponents/Icons/winner-icon.png";
 
@@ -24,9 +27,9 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
 
         protected override async Task OnInitializedAsync()
         {
-            if (Extensions.ContainsKey(TeamBoxExtensionsEnum.InputSettings))
+            if (ExtensionObjects.ContainsKey(TeamBoxExtensionsEnum.InputSettings))
             {
-                InputSettings = (Extensions[TeamBoxExtensionsEnum.InputSettings] as TeamBoxInputSettings)!;
+                InputSettings = (ExtensionObjects[TeamBoxExtensionsEnum.InputSettings] as TeamBoxInputSettings)!;
             }
             
             await base.OnInitializedAsync();
@@ -36,13 +39,13 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
         {
             BoxClickArgs args = new BoxClickArgs()
             {
-                HierarchyCell = TeamCell,
+                HierarchyCell = Cell,
                 MouseEventArgs = e
             };
 
-            if (EventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnTeamBoxClicked))
+            if (ExtensionEventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnTeamBoxClicked))
             {
-                EventCallbacks[TeamBoxCallbacksEnum.OnTeamBoxClicked].InvokeAsync(args);
+                ExtensionEventCallbacks[TeamBoxCallbacksEnum.OnTeamBoxClicked].InvokeAsync(args);
             }
 
         }
@@ -62,21 +65,21 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracket.Components
             }
             
             Score = num;
-            Address address = TeamCell.RequestMyAddress();
+            Address address = Cell.RequestMyAddress();
 
-            if (EventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnScoreInput))
+            if (ExtensionEventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnScoreInput))
             {
-                EventCallbacks[TeamBoxCallbacksEnum.OnScoreInput].InvokeAsync(new ScoreInputArgs(address, num));
+                ExtensionEventCallbacks[TeamBoxCallbacksEnum.OnScoreInput].InvokeAsync(new ScoreInputArgs(address, num));
             }
         }
 
         void OnSeedInput(ChangeEventArgs e) 
         {
-            (TeamCell as TeamCell)!.Data!.Seed = int.Parse((string)e.Value!);
+            (Cell as TeamCell)!.Data!.Seed = int.Parse((string)e.Value!);
 
-            if (EventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnSeedInput))
+            if (ExtensionEventCallbacks.ContainsKey(TeamBoxCallbacksEnum.OnSeedInput))
             {
-                EventCallbacks[TeamBoxCallbacksEnum.OnSeedInput].InvokeAsync();
+                ExtensionEventCallbacks[TeamBoxCallbacksEnum.OnSeedInput].InvokeAsync();
             }
         }
     }
