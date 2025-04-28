@@ -5312,6 +5312,11 @@ h6.group-subtitle {
     border-color: var(--col-basic-secondary-lighter);
     box-shadow: rgba(0,0,0,0.3) 0px 7px 29px 0px;
 }
+
+.notdefined {
+    background-color: #ffe6e6;
+    border-color: #ff9999;
+}
 /* dashboard end */
 
 /* buttons start */

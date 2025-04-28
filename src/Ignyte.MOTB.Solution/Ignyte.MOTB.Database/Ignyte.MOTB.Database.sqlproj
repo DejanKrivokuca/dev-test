@@ -1036,6 +1036,7 @@
     <Build Include="dbo\Stored Procedures\usp_TStripePlan_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TStripePlan_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TStripePlan_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_Administrator_Dashboard.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

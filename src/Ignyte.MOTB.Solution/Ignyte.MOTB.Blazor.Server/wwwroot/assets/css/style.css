@@ -5120,6 +5120,11 @@ h6.group-subtitle {
     background-color: #e5f9ff;
     border-color: #00BAF2;
 }
+
+.notdefined {
+    background-color: #ffe6e6;
+    border-color: #ff9999;
+}
 /* dashboard end */
 
 /* buttons start */

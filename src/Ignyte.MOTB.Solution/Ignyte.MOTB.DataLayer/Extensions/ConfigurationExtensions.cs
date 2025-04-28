@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.AdministratorDashboards;
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Countries;
@@ -77,6 +78,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<ILeaderboardRecordPerRoundDal, LeaderboardRecordPerRoundDLGDal>();
             services.AddTransient<IPaymentRecordDal, PaymentRecordDLGDal>();
             services.AddTransient<IStripePlanDal, StripePlanDLGDal>();
+            services.AddTransient<IAdministratorDashboardDal, AdministratorDashboardDLGDal>();
         }
     }
 }
