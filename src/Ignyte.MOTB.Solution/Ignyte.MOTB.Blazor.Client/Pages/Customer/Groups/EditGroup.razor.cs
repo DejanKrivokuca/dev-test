@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
 
+
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class EditGroup : CustomComponentBase
@@ -17,8 +18,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         [Parameter][SupplyParameterFromQuery] public bool successSave { get; set; } = false;
 
-        public List<Group> listGroupsAll = new List<Group>();
-        public List<Group> listGroupsForCurrentUser = new List<Group>();
         public int numberOfMembers = 0;
         private string? originalShortName;
         private int _validToDays = -1;
@@ -29,11 +28,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
-        public string WarningMessage { get; set; } = "";
-
         public bool IsInteractive { get; set; }
-
-        public Group? CurrentGroup { get; set; }
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -92,12 +87,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     IsInteractive = true;
 
-                    listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-
-                    var currentUserId = await GetUserId();
-                    listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-
-
                     var uri = NavigationManagerInstance.Uri;
                     if (uri.Contains("successSave=True"))
                     {
@@ -109,17 +98,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         ShowNotifications();
                     }
 
-                    var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
-                    if (targetGroup != null)
-                    {
-                        numberOfMembers = targetGroup.NumberOfMembers;
-                        CurrentGroup = targetGroup;
-                    }
-
                     await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
                     originalShortName = vmGroup.Model.ShortName;
-
+                    numberOfMembers = vmGroup.Model.NumberOfMembers;
 
                     if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
                     {
@@ -133,7 +114,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         SortBy = "DateTimePurchased",
                         SortDirection = SortDirection.Descending,
                         UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
-                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty,
+                        
                     };
 
                     string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
@@ -189,19 +171,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         public async Task ClickSave()
         {
-
             if (originalShortName != vmGroup.Model.ShortName)
             {
-                if (listGroupsAll.Any(group => group.ShortName == vmGroup.Model.ShortName))
+                var sameShortNameGroups = (await groupListPortal.FetchAsync(vmGroup.Model.ShortName)).ToList();
+
+                if (sameShortNameGroups.Any())
                 {
-                    WarningMessage = $"The ShortName '{vmGroup.Model.ShortName}' already exists.";
-                    AddNotification("error");
+                    AddNotification("error", $"Group with short name '{vmGroup.Model.ShortName}' already exists.");
                     return;
                 }
                 else
                 {
-                    WarningMessage = string.Empty;
-
                     try
                     {
                         switch (_currentOperation)
@@ -246,8 +226,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 try
                 {
-                    WarningMessage = string.Empty;
-
                     switch (_currentOperation)
                     {
                         case PageOperation.Add:
@@ -280,13 +258,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// 
         /// </summary>
         /// <param name="state"></param>
-        public void AddNotification(string state)
+        /// <param name="message"></param>
+        public void AddNotification(string state, string message = "")
         {
             switch (state)
             {
                 case "error":
-                    Logger.LogError("Failed to save group");
-                    TNS.ShowError("Failed to save group");
+                    if (!string.IsNullOrEmpty(message))
+                    {
+                        Logger.LogError("Failed to save group, {ErrorMessage}", message);
+                        TNS.ShowError($"Failed to save group, {message}");
+                    }
+                    else
+                    {
+                        Logger.LogError("Failed to save group");
+                        TNS.ShowError("Failed to save group");
+                    }
                     break;
                 case "success":
                     TNS.ShowSuccess("Successfully saved group");
@@ -294,6 +281,110 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 default:
                     break;
             }
+        }
+
+        /// <summary>
+        /// Determines whether the group is considered “subscription–active”.
+        /// </summary>
+        private bool GroupSubscriptionActive()
+        {
+            // 1.     Fail fast if the view-model or its Model is missing.
+            if (vmGroup?.Model == null)
+                return false;
+
+            // 2.     Public groups are always treated as active.
+            if (vmGroup.Model.IsPublic == true)
+                return true;
+
+            // 3-A.Free tier – owner may add up to MaxFreePlayers without paying.
+            if (vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 4.     Anything else is inactive.
+            return false;
+        }
+
+
+        /// <summary>
+        /// Returns true if the group is a private group with free subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionFree()
+        {
+            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } &&
+                   vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with an active subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionStandard()
+        {
+            return vmGroup.Model is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
+                   _validToDays >= 0;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with an active extended subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionExtended()
+        {
+            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: true } &&
+                   _validToDays >= 0;
+        }
+
+        /// <summary>
+        /// Returns the current subscription status as a formatted string.
+        /// </summary>
+        /// <returns></returns>
+        public MarkupString CurrentSubscription()
+        {
+            if (IsSubscriptionExtended())
+            {
+                return $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members),<br> remaining days: {_validToDays}".AsMarkup();
+            }
+            else if(IsSubscriptionStandard())
+            {
+                return $"Standard subscription (up to {GroupMaxStandardSubscriptionMembers} members),<br> remaining days: {_validToDays}".AsMarkup();
+            }
+            else if (IsSubscriptionFree())
+            {
+                return $"Free subscription (up to {GroupMaxFreeMembers} members)".AsMarkup();
+            }
+            else 
+            {
+                return "Unknown subscription".AsMarkup();
+            }
+        }
+
+        private void UpgradeSubscription()
+        {
+            if (IsSubscriptionFree())
+            {
+                NavigationManagerInstance
+                    .NavigateTo($"/customer/upgradesubscriptionfromfree/{Key}");
+
+            }
+
+            if (IsSubscriptionStandard())
+            {
+                NavigationManagerInstance
+                    .NavigateTo($"/customer/upgradesubscriptionfromstandard/{Key}");
+
+            }
+
         }
     }
 }

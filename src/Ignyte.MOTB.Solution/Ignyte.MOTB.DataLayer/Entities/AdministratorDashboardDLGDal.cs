@@ -48,7 +48,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TotalPrices = administratorDashboard.TotalPrices,
                 MonthlyRevenue = administratorDashboard.MonthlyRevenue,
                 YearlyRevenue = administratorDashboard.YearlyRevenue,
-                TotalAmount = administratorDashboard.TotalAmount
+                TotalRevenue = administratorDashboard.TotalRevenue
             };
         }
     }

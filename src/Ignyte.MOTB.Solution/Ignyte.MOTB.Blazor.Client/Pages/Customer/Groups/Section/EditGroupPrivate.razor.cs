@@ -17,28 +17,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public List<Group> Groups { get; set; } = new List<Group>();
 
         private PageOperation _currentOperation = PageOperation.Edit;
-        private Price? _subscriptionPrice;
+
         public HttpClient Http { get; set; }
+
+        private string SelectedPricing { get; set; } = "free";
+
+
+        private List<SubscriptionOption> _subscriptionOptions;
 
         public EditGroupPrivate()
         {
+            _subscriptionOptions = [];
+
             this.Http = new HttpClient();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
         }
 
         protected override async Task OnInitializedAsync()
@@ -46,37 +37,97 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await base.OnInitializedAsync();
             await StateManagerInstance.InitializeAsync();
 
+            _subscriptionOptions = new List<SubscriptionOption>
+            {
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.Free,
+                    MembersUpTo = GroupMaxFreeMembers,
+                    Price = await GetPriceForSubscription()
+                },
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.Standard,
+                    MembersUpTo = GroupMaxStandardSubscriptionMembers,
+                    Price =  await GetPriceForSubscription(StripePlanStandardYearlySubscription)
+                },
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.Extended,
+                    MembersUpTo = GroupMaxExtendedSubscriptionMembers,
+                    Price =  await GetPriceForSubscription(StripePlanExtendedYearlySubscription)
+                }
+            };
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
             vmGroupPrivate.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
             _currentOperation = PageOperation.Add;
+        }
 
-            await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanYearlySubscription));
-            if (vmStripePlan.Exception != null)
+        /// <summary>
+        /// Get the price for the subscription plan
+        /// </summary>
+        /// <param name="subscriptionKey"></param>
+        /// <returns></returns>
+        /// <exception cref="ApplicationException"></exception>
+        private async Task<MarkupString> GetPriceForSubscription(Guid? subscriptionKey = null)
+        {
+            try
             {
-                Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
-                TNS.ShowError($"Failed to fetch stripe plan data: {vmStripePlan.Exception.Message}");
-                return;
+                if (subscriptionKey == null)
+                {
+                    return
+                        $"<h5>Free</h5>".AsMarkup();
+                }
+
+                Price? subscriptionPrice = null;
+                var stripePlan = await stripePlanPortal.FetchAsync(subscriptionKey);
+
+                if (stripePlan == null)
+                {
+                    Logger.LogError("Failed to fetch group data.");
+                    TNS.ShowError($"Failed to fetch stripe plan data");
+                    return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
+                }
+
+                await InvokeAsync(async () =>
+                {
+                    var response =
+                        await Http.GetAsync(
+                            $"{NavigationManagerInstance.BaseUri}api/stripe/price/{stripePlan.StripeKey}");
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        subscriptionPrice =
+                            JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
+                    }
+                    else
+                    {
+                        // Handle failure (e.g., show an error message)
+                        var error = await response.Content.ReadAsStringAsync();
+                        throw new ApplicationException($"Error sending invite: {error}");
+                    }
+
+                });
+
+                if (subscriptionPrice != null)
+                {
+                    return
+                        $"<h5><sup><span class=\"sup-text\">$</span></sup>{subscriptionPrice.UnitAmountDecimal / 100}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
+                }
+
+                return "Free".AsMarkup();
             }
-
-            await InvokeAsync(async () =>
+            catch (Exception ex)
             {
-                var response = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/stripe/price/{vmStripePlan.Model.StripeKey}");
-
-                if (response.IsSuccessStatusCode)
-                {
-                    _subscriptionPrice = JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
-
-                    StateHasChanged();
-                }
-                else
-                {
-                    // Handle failure (e.g., show an error message)
-                    var error = await response.Content.ReadAsStringAsync();
-                    throw new ApplicationException($"Error sending invite: {error}");
-                }
-
-            });
+                Logger.LogError("Failed to fetch group data.{ExceptionObject}", ex);
+                TNS.ShowError($"Failed to fetch stripe plan data {ex.Message}");
+                return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
+            }
         }
 
         public async Task ClickSave()
@@ -111,9 +162,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                 if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Add)
                 {
-                    NavigationManagerInstance
-                        .NavigateTo($"/customer/stripePayment/{vmGroupPrivate.Model.Key}");
-
+                    NavigateOnGroupCreate();
                 } 
                 else if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Edit)
                 {
@@ -141,5 +190,50 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 TNS.ShowError(WarningMessage);
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void NavigateOnGroupCreate()
+        {
+            switch (SelectedPricing)
+            {
+                case Constants.StripeExtensions.Type.Free:
+                    // free → just go to dashboard
+                    NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/customer/dashboard",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successSave"] = true
+                                    }));
+                    break;
+
+                case Constants.StripeExtensions.Type.Standard:
+                    // standard → tournament‐level checkout
+                    NavigationManagerInstance
+                        .NavigateTo($"/customer/stripePaymentStandard/{vmGroupPrivate.Model.Key}");
+                    break;
+
+                case Constants.StripeExtensions.Type.Extended:
+                    // extended → yearly checkout
+                    NavigationManagerInstance
+                        .NavigateTo($"/customer/stripePaymentExtended/{vmGroupPrivate.Model.Key}");
+                    break;
+            }
+        }
+
+        private void CheckSelected()
+        {
+            Console.WriteLine(SelectedPricing);
+        }
+    }
+
+    public class SubscriptionOption
+    {
+        public string? SubscriptionType { get; set; }
+        public int MembersUpTo { get; set; }
+        public MarkupString? Price { get; set; }
     }
 }

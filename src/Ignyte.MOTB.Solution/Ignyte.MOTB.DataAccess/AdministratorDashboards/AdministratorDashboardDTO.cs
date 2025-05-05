@@ -12,7 +12,7 @@ namespace Ignyte.MOTB.DataAccess.AdministratorDashboards
         public decimal? TotalPrices { get; set; }
         public decimal? MonthlyRevenue { get; set; }
         public decimal? YearlyRevenue { get; set; }
-        public decimal? TotalAmount { get; set; }
+        public decimal? TotalRevenue { get; set; }
     }
 }
 

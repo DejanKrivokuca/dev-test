@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Newtonsoft.Json;
 using System.Diagnostics.CodeAnalysis;
+using System.Net.WebSockets;
 using Ignyte.MOTB.DataAccess.FakeUsers.Query;
 using System.Xml.Linq;
 
@@ -51,9 +52,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="nameFilter"></param>
         /// <returns></returns>
-        public List<GroupDTO> Fetch(string nameFilter)
+        public List<GroupDTO> FetchByName(string nameFilter)
         {
-            var dbGroups = TGroup.SelectByField("Name", nameFilter);
+            var dbGroups = TGroup.SelectByField(TGroupFields.Name, nameFilter);
             var result = dbGroups.Select(r => CreateDTO(r));
             return result.ToList();
         }
@@ -63,9 +64,33 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="nameFilter"></param>
         /// <returns></returns>
-        public async Task<List<GroupDTO>> FetchAsync(string nameFilter)
+        public async Task<List<GroupDTO>> FetchByNameAsync(string nameFilter)
         {
-            var dbGroups = await TGroup.SelectByFieldAsync("Name", nameFilter);
+            var dbGroups = await TGroup.SelectByFieldAsync(TGroupFields.Name, nameFilter);
+            var result = dbGroups.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortNameFilter"></param>
+        /// <returns></returns>
+        public List<GroupDTO> FetchByShortName(string shortNameFilter)
+        {
+            var dbGroups = TGroup.SelectByField(TGroupFields.ShortName, shortNameFilter);
+            var result = dbGroups.Select(r => CreateDTO(r));
+            return result.ToList();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortNameFilter"></param>
+        /// <returns></returns>
+        public async Task<List<GroupDTO>> FetchByShortNameAsync(string shortNameFilter)
+        {
+            var dbGroups = await TGroup.SelectByFieldAsync(TGroupFields.ShortName, shortNameFilter);
             var result = dbGroups.Select(r => CreateDTO(r));
             return result.ToList();
         }
@@ -714,6 +739,29 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static GroupDTO CreateDTO(TGroup element)
         {
+
+            var dbGroupToTournaments = TGroupToTournament.SelectAll();
+            var dbTournaments = TTournament.SelectAll();
+            var dbLeaderboardRecords = TLeaderboardRecord.SelectAll();
+            var dbOfficialTournaments = TOfficialTournamentToGameType.SelectAll();
+
+
+            var numberOfMembers = TGroupToUser.SelectAllCountByField(TGroupToUserFields.TGroupKey, element.Key!);
+
+            var numberOfTournaments =
+                TGroupToTournament.SelectAllCountByField(TGroupToTournamentFields.TGroupKey, element.Key!);
+
+            var tournamentName = string.Empty;
+            var tournamentEntryPrice = 0m;
+            if (numberOfTournaments == 1)
+            {
+                var dbGroupToTournament = TGroupToTournament.SelectByField(TGroupToTournamentFields.TGroupKey, element.Key!).FirstOrDefault();
+                if(dbGroupToTournament != null)
+                {
+                    tournamentName = TTournament.SelectOne(new TTournamentPrimaryKey(dbGroupToTournament.TTournamentKey)).Name;
+                    tournamentEntryPrice = dbGroupToTournament.EntryPrice;
+                }
+            }
             return new GroupDTO
             {
                 Key = element.Key,
@@ -727,8 +775,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
                 IsSubscriptionActive = element.IsSubscriptionActive ?? false,
                 IsExtendedSubscriptionActive = element.IsExtendedSubscriptionActive ?? false,
-                IsSubscriptionExpireNotificationActive = element.IsSubscriptionExpireNotificationActive ?? false
-                //GroupPricing = element.GroupPricing
+                IsSubscriptionExpireNotificationActive = element.IsSubscriptionExpireNotificationActive ?? false,
+                NumberOfMembers = numberOfMembers,
+                NumberOfTournaments = numberOfTournaments,
+                TournamentName = tournamentName,
+                TournamentEntryPrice = tournamentEntryPrice,
             };
         }
 

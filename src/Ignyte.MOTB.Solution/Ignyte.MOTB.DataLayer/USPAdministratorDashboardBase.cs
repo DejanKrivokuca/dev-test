@@ -33,7 +33,7 @@ namespace Ignyte.MOTB.DataLayer
         public const string TotalPrices = "TotalPrices";
         public const string MonthlyRevenue = "MonthlyRevenue";
         public const string YearlyRevenue = "YearlyRevenue";
-        public const string TotalAmount = "TotalAmount";
+        public const string TotalRevenue = "TotalRevenue";
 
     }
 
@@ -57,7 +57,7 @@ namespace Ignyte.MOTB.DataLayer
         private decimal? _totalPrices = 0;
         private decimal? _monthlyRevenue = 0;
         private decimal? _yearlyRevenue = 0;
-        private decimal? _totalAmount = 0;
+        private decimal? _totalRevenue = 0;
 
 
         #endregion
@@ -129,10 +129,10 @@ namespace Ignyte.MOTB.DataLayer
             set => _yearlyRevenue = value;
         }
 
-        public decimal? TotalAmount
+        public decimal? TotalRevenue
         {
-            get => _totalAmount;
-            set => _totalAmount = value;
+            get => _totalRevenue;
+            set => _totalRevenue = value;
         }
 
         #endregion
@@ -163,7 +163,7 @@ namespace Ignyte.MOTB.DataLayer
             obj.TotalPrices = rdr[USPAdministratorDashboardFields.TotalPrices] != DBNull.Value ? Convert.ToDecimal(rdr[USPAdministratorDashboardFields.TotalPrices]) : null;
             obj.MonthlyRevenue = rdr[USPAdministratorDashboardFields.MonthlyRevenue] != DBNull.Value ? Convert.ToDecimal(rdr[USPAdministratorDashboardFields.MonthlyRevenue]) : null;
             obj.YearlyRevenue = rdr[USPAdministratorDashboardFields.YearlyRevenue] != DBNull.Value ? Convert.ToDecimal(rdr[USPAdministratorDashboardFields.YearlyRevenue]) : null;
-            obj.TotalAmount = rdr[USPAdministratorDashboardFields.TotalAmount] != DBNull.Value ? Convert.ToDecimal(rdr[USPAdministratorDashboardFields.TotalAmount]) : null;
+            obj.TotalRevenue = rdr[USPAdministratorDashboardFields.TotalRevenue] != DBNull.Value ? Convert.ToDecimal(rdr[USPAdministratorDashboardFields.TotalRevenue]) : null;
         }
 
         /// <summary>

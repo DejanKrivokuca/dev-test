@@ -1,4 +1,6 @@
-﻿using Ignyte.MOTB.BusinessLayer.Settings;
+﻿using Csla.Blazor.State;
+
+using Ignyte.MOTB.BusinessLayer.Settings;
 using Ignyte.MOTB.DataAccess.Settings.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -19,12 +21,16 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         [Inject]
         protected ILogger<CustomComponentBase> CustomComponentBaseLogger { get; set; } = default!;
 
+        [Inject] private StateManager StateManagerInstance { get; set; } = default!;
+
         public bool ShowRenderMode { get; private set; }
-        public int PlayersCountOnGroupCreate { get; private set; }
-        public int ExtendPlayersCountInGroup { get; private set; }
+        public int GroupMaxFreeMembers { get; private set; }
+        public int GroupMaxStandardSubscriptionMembers { get; private set; }
+        public int GroupMaxExtendedSubscriptionMembers { get; private set; }
         public bool ShowStatsTab { get; private set; }
 
-        public Guid? StripePlanYearlySubscription { get; set; }
+        public Guid? StripePlanExtendedYearlySubscription { get; set; }
+        public Guid? StripePlanStandardYearlySubscription { get; set; }
 
         public MOTBEnvironment Environment { get; private set; }
 
@@ -59,6 +65,10 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
+            // Every page _must_ initialize the state manager
+            // Note that without this, data not fetched (wasm) on child page manual reload 
+            await StateManagerInstance.InitializeAsync();
+
             await LoadDataSettingsAsync();
         }
 
@@ -69,6 +79,9 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
             string jsonData = JsonConvert.SerializeObject(settingListQueryPageObject);
             await settingListViewModel.RefreshAsync(() => settingListPortal.FetchAsync(jsonData, ""));
+
+            if (settingListViewModel.Exception != null)
+                CustomComponentBaseLogger.LogError(settingListViewModel.Exception, "Settings load failed (client)");
 
             if (settingListViewModel.Exception == null)
             {
@@ -97,41 +110,68 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                     ShowStatsTab = false;
                 }
 
-                var playersCountOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.PlayersCountOnGroupCreateKey);
-                if (playersCountOnGroupCreateSetting != null && int.TryParse(playersCountOnGroupCreateSetting.Value, out int playersCountOnGroupCreate))
+                var maxFreePlayersSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxFreeMembersKey);
+                if (maxFreePlayersSetting != null && int.TryParse(maxFreePlayersSetting.Value, out int maxFreePlayers))
                 {
-                    PlayersCountOnGroupCreate = playersCountOnGroupCreate;
+                    GroupMaxFreeMembers = maxFreePlayers;
                 }
                 else
                 {
-                    PlayersCountOnGroupCreate = int.MaxValue;
+                    GroupMaxFreeMembers = int.MaxValue;
                 }
 
-                var extendPlayersCountInGroupSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ExtendPlayersCountInGroupKey);
+                var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
+                if (playersOnGroupCreateSetting != null && int.TryParse(playersOnGroupCreateSetting.Value, out int playersOnGroupCreate))
+                {
+                    GroupMaxStandardSubscriptionMembers = playersOnGroupCreate;
+                }
+                else
+                {
+                    GroupMaxStandardSubscriptionMembers = int.MaxValue;
+                }
+
+                var extendPlayersCountInGroupSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
                 if (extendPlayersCountInGroupSetting != null && int.TryParse(extendPlayersCountInGroupSetting.Value, out int extendPlayersCountInGroup))
                 {
-                    ExtendPlayersCountInGroup = extendPlayersCountInGroup;
+                    GroupMaxExtendedSubscriptionMembers = extendPlayersCountInGroup;
                 }
                 else
                 {
-                    ExtendPlayersCountInGroup = int.MaxValue;
+                    GroupMaxExtendedSubscriptionMembers = int.MaxValue;
                 }
 
-                var stripePlanYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanYearlySubscriptionKey);
-                if (stripePlanYearlySubscription != null)
+                var stripePlanExtendedYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
+                if (stripePlanExtendedYearlySubscription != null)
                 {
                     try
                     {
-                        StripePlanYearlySubscription = Guid.Parse(stripePlanYearlySubscription.Value);
+                        StripePlanExtendedYearlySubscription = Guid.Parse(stripePlanExtendedYearlySubscription.Value);
                     }
                     catch (Exception)
                     {
-                        StripePlanYearlySubscription = null;
+                        StripePlanExtendedYearlySubscription = null;
                     }
                 }
                 else
                 {
-                    StripePlanYearlySubscription = null;
+                    StripePlanExtendedYearlySubscription = null;
+                }
+
+                var stripePlanStandardYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardYearlySubscriptionKey);
+                if (stripePlanStandardYearlySubscription != null)
+                {
+                    try
+                    {
+                        StripePlanStandardYearlySubscription = Guid.Parse(stripePlanStandardYearlySubscription.Value);
+                    }
+                    catch (Exception)
+                    {
+                        StripePlanStandardYearlySubscription = null;
+                    }
+                }
+                else
+                {
+                    StripePlanStandardYearlySubscription = null;
                 }
             }
             else

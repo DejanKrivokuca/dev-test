@@ -1,15 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using System.Xml.Linq;
+﻿using System.Text.Json;
 using Csla;
-using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.Groups;
-using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
@@ -32,7 +23,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             using (LoadListMode)
             {
-                List<GroupDTO> list = name == null ? dal.Fetch() : dal.Fetch(name);
+                List<GroupDTO> list = name == null ? dal.Fetch() : dal.FetchByShortName(name);
                 foreach (var item in list)
                     Add(portal.FetchChild(item));
             }

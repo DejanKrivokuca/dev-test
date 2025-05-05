@@ -15,23 +15,37 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         {
             public static readonly Guid ShowRenderModeKey = new Guid("18cf8e8f-f810-44ba-9b74-7d528d74a8d1");
 
-            public static readonly Guid PlayersCountOnGroupCreateKey = new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA");
+            public static readonly Guid GroupMaxFreeMembersKey = new Guid("29D74E0F-3F24-F011-8820-9C6B008FD0FA");
 
-            public static readonly Guid ExtendPlayersCountInGroupKey = new Guid("c0152f8c-7414-f011-8803-9c6b008fd0fa");
+            public static readonly Guid GroupMaxStandardSubscriptionMembersKey = new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA");
+
+            public static readonly Guid GroupMaxExtendedSubscriptionMembersKey = new Guid("c0152f8c-7414-f011-8803-9c6b008fd0fa");
 
             public static Guid ShowStatiscTabsKey = new Guid("b13ceb16-df36-4056-a910-aa1f4acd84fe");
 
-            public static readonly Guid StripePlanYearlySubscriptionKey = new Guid("A2E0541C-2920-F011-881A-9C6B008FD0FA");
+            public static readonly Guid StripePlanExtendedYearlySubscriptionKey = new Guid("A2E0541C-2920-F011-881A-9C6B008FD0FA");
+
+            public static readonly Guid StripePlanStandardYearlySubscriptionKey = new Guid("4a1745ff-2025-f011-8821-9c6b008fd0fa");
 
             public const string ON = "ON";
         }
 
         public static class StripeExtensions
         {
+            public const string StripePlanNotAvailable = "N/A";
             public static class Metadata
             {
                 public const string GroupID = "GroupID";
                 public const string UserID = "UserID";
+                public const string SubscriptionType = "Type";
+
+            }
+
+            public static class Type
+            {
+                public const string Free = "free";
+                public const string Standard = "standard";
+                public const string Extended = "extended";
             }
 
             public static class Mode

@@ -85,16 +85,33 @@ else
                                     }
                                     else
                                     {
-                                        <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeSubscription">Upgrade subscription</button>
-                                        <TelerikTooltip TargetSelector=".tooltip-target">
-                                            <Template>
-                                                @{
-                                                    <div class="bracket-tooltip">
-                                                        Upgrade subscription to enable more members
-                                                    </div>
-                                                }
-                                            </Template>
-                                        </TelerikTooltip>
+                                        @if (GroupMembersCount >= GroupMaxFreeMembers && GroupMembersCount < GroupMaxExtendedSubscriptionMembers)
+                                        {
+                                            <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                            <TelerikTooltip TargetSelector=".tooltip-target">
+                                                <Template>
+                                                    @{
+                                                        <div class="bracket-tooltip">
+                                                            Upgrade subscription to enable more members
+                                                        </div>
+                                                    }
+                                                </Template>
+                                            </TelerikTooltip>
+                                        }
+
+                                        @if (GroupMembersCount >= GroupMaxExtendedSubscriptionMembers)
+                                        {
+                                            <button type="button" class="btn btn-primary tooltip-target-max">Maximum reached</button>
+                                            <TelerikTooltip TargetSelector=".tooltip-target-max">
+                                                <Template>
+                                                    @{
+                                                        <div class="bracket-tooltip">
+                                                            Maximum number of members reached
+                                                        </div>
+                                                    }
+                                                </Template>
+                                            </TelerikTooltip>
+                                        }
                                     }
                                 </div>
                             </div>

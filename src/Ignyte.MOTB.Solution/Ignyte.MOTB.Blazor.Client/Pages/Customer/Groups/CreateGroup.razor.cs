@@ -15,11 +15,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public List<Group> listGroups = new List<Group>();
         public List<Tournament> listTournaments = new List<Tournament>();
-        public List<GameType> listGameTypes = new List<GameType>();
         public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-
-        private Guid? SelectedTournamentKey { get; set; }
-        private Guid? SelectedGameTypeKey { get; set; }
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -44,29 +40,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public GroupState CurrentGroupState { get; set; }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
 
         protected override async Task OnInitializedAsync()
         {
@@ -81,10 +54,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             vmGroupToTournament.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard");
             vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            listGroups = (await groupListPortal.FetchAsync()).ToList();
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
 
-            await vmGroup.RefreshAsync(() => groupCreatePortal.CreateAsync());
-            await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+                listGroups = (await groupListPortal.FetchAsync()).ToList();
+
+                await vmGroup.RefreshAsync(() => groupCreatePortal.CreateAsync());
+                await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+            }
         }
 
         public void PublicChecked()

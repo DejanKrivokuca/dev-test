@@ -73,12 +73,12 @@ namespace Ignyte.MOTB.BusinessLayer.AdministratorDashboards
             private set => LoadProperty(YearlyRevenueProperty, value);
         }
 
-        public static readonly PropertyInfo<decimal> TotalAmountProperty = RegisterProperty<decimal>(c => c.TotalAmount, friendlyName: "Total amount");
+        public static readonly PropertyInfo<decimal> TotalRevenueProperty = RegisterProperty<decimal>(c => c.TotalRevenue, friendlyName: "Total revenue");
 
-        public decimal TotalAmount
+        public decimal TotalRevenue
         {
-            get => GetProperty(TotalAmountProperty);
-            private set => LoadProperty(TotalAmountProperty, value);
+            get => GetProperty(TotalRevenueProperty);
+            private set => LoadProperty(TotalRevenueProperty, value);
         }
 
     }

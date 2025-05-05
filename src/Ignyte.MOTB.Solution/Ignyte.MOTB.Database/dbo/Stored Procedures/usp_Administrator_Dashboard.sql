@@ -56,7 +56,7 @@ BEGIN
         TotalPrices = 5000.00,
 
         -- Sum of all payments ever made
-        TotalAmount = (SELECT SUM(p.StripeAmount)
+        TotalRevenue = (SELECT SUM(p.StripeAmount)
                        FROM dbo.TPaymentRecord AS p),
 
         -- Revenue for the current month

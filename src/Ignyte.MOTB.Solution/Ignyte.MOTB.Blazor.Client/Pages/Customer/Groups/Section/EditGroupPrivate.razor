@@ -6,14 +6,13 @@
 @inject IDataPortal<GroupPrivate> groupPrivateEditPortal
 @inject ViewModel<GroupPrivate> vmGroupPrivate
 @inject IDataPortal<StripePlan> stripePlanPortal
-@inject ViewModel<StripePlan> vmStripePlan
 
 @inject ILogger<EditGroupPrivate> Logger
 
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vmGroupPrivate.Model == null || vmStripePlan.Model == null )
+@if (vmGroupPrivate.Model == null)
 {
     <MainContainer>
         <div class="row">
@@ -52,58 +51,30 @@ else
                     <label for="">Pricing<span class="red-color">*</span></label>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="select-pricing-total-section">
-                    <input checked type="radio" id="pricing1" name="pricing">
-                    <label for="pricing1">
-                        <div class="pricing-select-inner-section">
-                            <div class="pricing-title-text">
-                                <h5>Free</h5>
+            @foreach (var subscriptionOption in _subscriptionOptions)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="select-pricing-total-section">
+                        <input 
+                            type="radio" 
+                            name="pricing"
+                               id="@subscriptionOption.SubscriptionType"
+                               checked="@(SelectedPricing == subscriptionOption.SubscriptionType)"
+                               @onchange="@(() => SelectedPricing = subscriptionOption?.SubscriptionType ?? Constants.StripeExtensions.Type.Free)">
+                        <label for="@subscriptionOption.SubscriptionType">
+                            <div class="pricing-select-inner-section">
+                                <div class="pricing-title-text">@subscriptionOption.Price
+                                </div>
+                                <div class="pricing-offer-list">
+                                    <ul>
+                                        <li>(members up to @subscriptionOption.MembersUpTo)</li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div class="pricing-offer-list">
-                                <ul>
-                                    <li>1-4 Members</li>
-                                    <li>Unlimited Tournaments</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </label>
+                        </label>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="select-pricing-total-section">
-                    <input type="radio" id="tournament" name="pricing">
-                    <label for="tournament">
-                        <div class="pricing-select-inner-section">
-                            <div class="pricing-title-text">
-                                <h5><sup><span class="sup-text">$</span></sup>2/<sub><span class="sub-text">Tournament</span></sub></h5>
-                            </div>
-                            <div class="pricing-offer-list">
-                                <ul>
-                                    <li>Unlimited Members</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </label>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="select-pricing-total-section">
-                    <input type="radio" id="year" name="pricing">
-                    <label for="year">
-                        <div class="pricing-select-inner-section">
-                            <div class="pricing-title-text">
-                                <h5><sup><span class="sup-text">$</span></sup>5/<sub><span class="sub-text">Year</span></sub></h5>
-                            </div>
-                            <div class="pricing-offer-list">
-                                <ul>
-                                    <li>Unlimited Everything</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </label>
-                </div>
-            </div>
+            }
         </div>
     </div>
     <div class="col-md-12">
@@ -112,5 +83,4 @@ else
             <button class="create-btn mb-3" @onclick="ClickSave" disabled="@(!vmGroupPrivate.Model.IsSavable)">Save group</button>
         </div>
     </div>
-
 }

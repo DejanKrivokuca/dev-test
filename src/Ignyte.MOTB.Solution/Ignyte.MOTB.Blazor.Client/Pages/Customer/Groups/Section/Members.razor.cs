@@ -323,7 +323,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                             var error = await response.Content.ReadAsStringAsync();
                             throw new ApplicationException($"Error sending invite: {error}");
                         }
-
                     });
                 }
                 else
@@ -347,18 +346,49 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
         }
 
+        /// <summary>
+        /// Business rule for enabling the “Invite” button.
+        /// </summary>
         private bool CanInviteNewMembers()
         {
-            if (currentGroup != null)
-            {
-                return (currentGroup.IsSubscriptionActive || currentGroup?.IsPublic == true) &&
-                       (GroupMembersCount < PlayersCountOnGroupCreate) ||
-                       ((GroupMembersCount >= PlayersCountOnGroupCreate) && currentGroup!.IsExtendedSubscriptionActive);
-            }
-            else
-            {
+            // 1. Fail-fast if we don’t have a group.
+            if (currentGroup == null) return false;
+
+            // 2. Public groups are always allowed (up to the hard cap above).
+            if (currentGroup!.IsPublic == true)
+                return true;
+
+            // 3. Absolute HARD CAP for private group type.
+            if (GroupMembersCount >= GroupMaxExtendedSubscriptionMembers)
                 return false;
+
+            // 4. -------- Private group branch below --------
+
+            // 4-A. Free tier – owner may add up to MaxFreePlayers without paying.
+            try
+            {
+                if (GroupMembersCount < GroupMaxFreeMembers)
+                {
+                    return true;
+                }
             }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to get MaxFreePlayers.");
+                TNS.ShowError($"Failed to get MaxFreePlayers: {ex.Message}");
+            }
+
+            // 4-B. Regular subscription tier (still supported for legacy reasons).
+            if (currentGroup!.IsSubscriptionActive &&
+                GroupMembersCount < GroupMaxStandardSubscriptionMembers)
+                return true;
+
+            // 4-C. Extended subscription tier.
+            if (currentGroup.IsExtendedSubscriptionActive)
+                return true;
+
+            // 5. Any other scenario fails.
+            return false;
         }
 
 
@@ -370,10 +400,52 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             _isButtonEnabled = string.IsNullOrEmpty(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).ErrorText);
         }
 
-
         private void UpgradeSubscription()
         {
-           Logger.LogInformation("Upgrade subscription to add more members");
+            if (IsSubscriptionFree())
+            {
+                NavigationManagerInstance
+                    .NavigateTo($"/customer/upgradesubscriptionfromfree/{GroupKey}");
+
+            }
+
+            if (IsSubscriptionStandard())
+            {
+                NavigationManagerInstance
+                    .NavigateTo($"/customer/upgradesubscriptionfromstandard/{GroupKey}");
+
+            }
+            Logger.LogInformation("Upgrade subscription to add more members");
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with free subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionFree()
+        {
+            return currentGroup is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } &&
+                   GroupMembersCount <= GroupMaxFreeMembers;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with an active subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionStandard()
+        {
+            return currentGroup is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
+                   GroupMembersCount <= GroupMaxStandardSubscriptionMembers;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with an active extended subscription.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSubscriptionExtended()
+        {
+            return currentGroup is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: true } &&
+                   GroupMembersCount <= GroupMaxExtendedSubscriptionMembers;
         }
     }
 }

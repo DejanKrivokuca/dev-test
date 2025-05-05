@@ -1,0 +1,164 @@
+﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+
+using Newtonsoft.Json;
+using Stripe;
+
+namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
+{
+    public partial class UpgradeSubscriptionFromFree : CustomComponentBase
+    {
+        [Parameter] public Guid? Key { get; set; }
+        [Parameter] public List<Group> Groups { get; set; } = new List<Group>();
+
+
+        private string _renderMode = "unknown";
+
+        public HttpClient Http { get; set; }
+
+        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Standard;
+
+        public bool IsInteractive { get; set; }
+
+
+        private List<SubscriptionOption> _subscriptionOptions;
+
+        public UpgradeSubscriptionFromFree()
+        {
+            _subscriptionOptions = [];
+
+            this.Http = new HttpClient();
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            await base.OnInitializedAsync();
+            await StateManagerInstance.InitializeAsync();
+
+            _subscriptionOptions = new List<SubscriptionOption>
+            {
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.Standard,
+                    MembersUpTo = GroupMaxStandardSubscriptionMembers,
+                    Price =  await GetPriceForSubscription(StripePlanStandardYearlySubscription)
+                },
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.Extended,
+                    MembersUpTo = GroupMaxExtendedSubscriptionMembers,
+                    Price =  await GetPriceForSubscription(StripePlanExtendedYearlySubscription)
+                }
+            };
+
+            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+            _renderMode = localRenderMode.ToString();
+
+
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
+            }
+        }
+
+        /// <summary>
+        /// Get the price for the subscription plan
+        /// </summary>
+        /// <param name="subscriptionKey"></param>
+        /// <returns></returns>
+        /// <exception cref="ApplicationException"></exception>
+        private async Task<MarkupString> GetPriceForSubscription(Guid? subscriptionKey = null)
+        {
+            try
+            {
+                if (subscriptionKey == null)
+                {
+                    return
+                        $"<h5>Free</h5>".AsMarkup();
+                }
+
+                Price? subscriptionPrice = null;
+                var stripePlan = await stripePlanPortal.FetchAsync(subscriptionKey);
+
+                if (stripePlan == null)
+                {
+                    Logger.LogError("Failed to fetch group data.");
+                    TNS.ShowError($"Failed to fetch stripe plan data");
+                    return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
+                }
+
+                await InvokeAsync(async () =>
+                {
+                    var response =
+                        await Http.GetAsync(
+                            $"{NavigationManagerInstance.BaseUri}api/stripe/price/{stripePlan.StripeKey}");
+
+                    if (response.IsSuccessStatusCode)
+                    {
+                        subscriptionPrice =
+                            JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
+                    }
+                    else
+                    {
+                        // Handle failure (e.g., show an error message)
+                        var error = await response.Content.ReadAsStringAsync();
+                        throw new ApplicationException($"Error sending invite: {error}");
+                    }
+
+                });
+
+                if (subscriptionPrice != null)
+                {
+                    return
+                        $"<h5><sup><span class=\"sup-text\">$</span></sup>{subscriptionPrice.UnitAmountDecimal / 100}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
+                }
+
+                return "Free".AsMarkup();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError("Failed to fetch group data.{ExceptionObject}", ex);
+                TNS.ShowError($"Failed to fetch stripe plan data {ex.Message}");
+                return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
+            }
+        }
+
+        public Task UpgradeMethod()
+        {
+            try
+            {
+                switch (SelectedPricing)
+                {
+                    case Constants.StripeExtensions.Type.Free:
+                        // free → just go to dashboard
+                        NavigationManagerInstance.NavigateTo("/customer/dashboard");
+                        break;
+
+                    case Constants.StripeExtensions.Type.Standard:
+                        // standard → tournament‐level checkout
+                        NavigationManagerInstance
+                            .NavigateTo($"/customer/stripePaymentStandard/{Key}");
+                        break;
+
+                    case Constants.StripeExtensions.Type.Extended:
+                        // extended → yearly checkout
+                        NavigationManagerInstance
+                            .NavigateTo($"/customer/stripePaymentExtended/{Key}");
+                        break;
+                }
+
+                Logger.LogInformation("Subscription successful.");
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error subscribing.");
+                TNS.ShowError("An error occurred subscribing.");
+            }
+
+            return Task.CompletedTask;
+        }
+    }
+}

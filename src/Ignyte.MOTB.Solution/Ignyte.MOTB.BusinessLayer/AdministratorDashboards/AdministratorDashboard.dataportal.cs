@@ -17,7 +17,7 @@ namespace Ignyte.MOTB.BusinessLayer.AdministratorDashboards
             TotalPrices = data.TotalPrices ?? -1;
             MonthlyRevenue = data.MonthlyRevenue ?? -1;
             YearlyRevenue = data.YearlyRevenue ?? -1;
-            TotalAmount = data.TotalAmount ?? -1;
+            TotalRevenue = data.TotalRevenue ?? -1;
         }
     }
 }

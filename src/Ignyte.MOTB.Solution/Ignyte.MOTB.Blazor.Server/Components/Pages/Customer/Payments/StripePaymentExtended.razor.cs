@@ -5,7 +5,7 @@ using Stripe.Checkout;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
 {
-    public partial class StripePayment : CustomComponentBase
+    public partial class StripePaymentExtended : CustomComponentBase
     {
         [Parameter] public Guid? Key { get; set; }
         private Price SubscriptionPrice { get; set; } = default!;
@@ -26,7 +26,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     return;
                 }
 
-                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanYearlySubscription));
+                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanExtendedYearlySubscription));
                 if (vmStripePlan.Exception != null)
                 {
                     Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
@@ -73,7 +73,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 Metadata = new Dictionary<string, string>
                 {
                     [Constants.StripeExtensions.Metadata.GroupID] = $"{Key}",
-                    [Constants.StripeExtensions.Metadata.UserID] = $"{vmGroup.Model.LeaderTIdentityUserId}"
+                    [Constants.StripeExtensions.Metadata.UserID] = $"{vmGroup.Model.LeaderTIdentityUserId}",
+                    [Constants.StripeExtensions.Metadata.SubscriptionType] = Constants.StripeExtensions.Type.Extended
                 },
                 Mode = Constants.StripeExtensions.Mode.Subscription,
                 SuccessUrl = domain +
