@@ -71,7 +71,7 @@ else
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
                         <QuickGrid ItemsProvider="@_settingListProvider" class="table table-bordered individual-group-table" data-testid="settingGrid" Pagination="@_pagination" @ref="_settingListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" IsDefaultSortColumn="true"/>
                             <PropertyColumn Property="@(p => p.Value)" Title="@Value" class="align-middle text-start value-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Description)" Title="@Description" class="align-middle text-start description-width" Sortable="true" />
 

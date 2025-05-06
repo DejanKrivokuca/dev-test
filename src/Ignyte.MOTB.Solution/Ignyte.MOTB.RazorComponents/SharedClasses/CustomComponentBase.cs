@@ -12,6 +12,10 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public abstract class CustomComponentBase : ComponentBase
     {
+
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+
         [Inject]
         protected Csla.Blazor.ViewModel<SettingList> settingListViewModel { get; set; } = default!;
 
@@ -28,7 +32,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public int GroupMaxStandardSubscriptionMembers { get; private set; }
         public int GroupMaxExtendedSubscriptionMembers { get; private set; }
         public bool ShowStatsTab { get; private set; }
-
         public Guid? StripePlanExtendedYearlySubscription { get; set; }
         public Guid? StripePlanStandardYearlySubscription { get; set; }
 
@@ -39,7 +42,10 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             Motb, BracketTeam
         }
 
-        public string EnvironmentPath { get; private set; } = string.Empty;
+        public string StripePlanCurrentCurrencySign { get; private set; } = Constants.StripeExtensions.Currency.SignNotAvailable;
+        public string StripePlanCurrentCurrencyISO { get; private set; } = Constants.StripeExtensions.Currency.ISONotAvailable;
+
+        public string EnvironmentPath { get; private set; }
         public string EnvironmentTitle { get; private set; } = string.Empty;
 
         public CustomComponentBase()
@@ -59,7 +65,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                     EnvironmentPath = string.Empty;
                     break;
             }
-
         }
 
         protected override async Task OnInitializedAsync()
@@ -72,6 +77,10 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             await LoadDataSettingsAsync();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         private async Task LoadDataSettingsAsync()
         {
             var settingListQueryPageObject = new SettingListQueryPageObject();
@@ -87,92 +96,21 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             {
                 var settings = settingListViewModel.Model.ToList();
 
-                var showRenderModeSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowRenderModeKey);
+                SetShowRenderMode(settings);
 
-                if (showRenderModeSetting is not null && showRenderModeSetting.Value.ToUpper().Equals(Constants.Settings.ON))
-                {
-                    ShowRenderMode = true;
-                }
-                else
-                {
-                    ShowRenderMode = false;
-                }
+                SetShowStatsTab(settings);
 
-                var showStatsTabSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowStatiscTabsKey);
+                SetGroupMaxFreeMembers(settings);
 
+                SetGroupMaxStandardSubscriptionMembers(settings);
 
-                if (showStatsTabSetting != null && showStatsTabSetting.Value.ToUpper().Equals(Constants.Settings.ON))
-                {
-                    ShowStatsTab = true;
-                }
-                else
-                {
-                    ShowStatsTab = false;
-                }
+                SetGroupMaxExtendedSubscriptionMembers(settings);
 
-                var maxFreePlayersSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxFreeMembersKey);
-                if (maxFreePlayersSetting != null && int.TryParse(maxFreePlayersSetting.Value, out int maxFreePlayers))
-                {
-                    GroupMaxFreeMembers = maxFreePlayers;
-                }
-                else
-                {
-                    GroupMaxFreeMembers = int.MaxValue;
-                }
+                SetStripePlanExtendedYearlySubscription(settings);
 
-                var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
-                if (playersOnGroupCreateSetting != null && int.TryParse(playersOnGroupCreateSetting.Value, out int playersOnGroupCreate))
-                {
-                    GroupMaxStandardSubscriptionMembers = playersOnGroupCreate;
-                }
-                else
-                {
-                    GroupMaxStandardSubscriptionMembers = int.MaxValue;
-                }
+                SetStripePlanStandardYearlySubscription(settings);
 
-                var extendPlayersCountInGroupSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
-                if (extendPlayersCountInGroupSetting != null && int.TryParse(extendPlayersCountInGroupSetting.Value, out int extendPlayersCountInGroup))
-                {
-                    GroupMaxExtendedSubscriptionMembers = extendPlayersCountInGroup;
-                }
-                else
-                {
-                    GroupMaxExtendedSubscriptionMembers = int.MaxValue;
-                }
-
-                var stripePlanExtendedYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
-                if (stripePlanExtendedYearlySubscription != null)
-                {
-                    try
-                    {
-                        StripePlanExtendedYearlySubscription = Guid.Parse(stripePlanExtendedYearlySubscription.Value);
-                    }
-                    catch (Exception)
-                    {
-                        StripePlanExtendedYearlySubscription = null;
-                    }
-                }
-                else
-                {
-                    StripePlanExtendedYearlySubscription = null;
-                }
-
-                var stripePlanStandardYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardYearlySubscriptionKey);
-                if (stripePlanStandardYearlySubscription != null)
-                {
-                    try
-                    {
-                        StripePlanStandardYearlySubscription = Guid.Parse(stripePlanStandardYearlySubscription.Value);
-                    }
-                    catch (Exception)
-                    {
-                        StripePlanStandardYearlySubscription = null;
-                    }
-                }
-                else
-                {
-                    StripePlanStandardYearlySubscription = null;
-                }
+                SetStripePlanCurrentCurrency(settings);
             }
             else
             {
@@ -180,8 +118,178 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             }
         }
 
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetStripePlanCurrentCurrency(List<Setting> settings)
+        {
+            var currentCurrency = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanCurrentCurrencyKey);
+            if (currentCurrency != null)
+            {
+                var info = JsonConvert.DeserializeObject<CurrencyInfo>(currentCurrency.Value);
+                if (info is not null)
+                {
+                    StripePlanCurrentCurrencySign = info.CurrencySign;
+                    StripePlanCurrentCurrencyISO = info.IsoName;
+                }
+                else
+                {
+                    StripePlanCurrentCurrencySign = Constants.StripeExtensions.Currency.SignNotAvailable;
+                    StripePlanCurrentCurrencyISO = Constants.StripeExtensions.Currency.ISONotAvailable;
+                }
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("CurrentCurrencyKey: {SettingsKey} does not exist", Constants.Settings.StripePlanCurrentCurrencyKey);
+                StripePlanCurrentCurrencySign = Constants.StripeExtensions.Currency.SignNotAvailable;
+                StripePlanCurrentCurrencyISO = Constants.StripeExtensions.Currency.ISONotAvailable;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetStripePlanStandardYearlySubscription(List<Setting> settings)
+        {
+            var stripePlanStandardYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardYearlySubscriptionKey);
+            if (stripePlanStandardYearlySubscription != null)
+            {
+                try
+                {
+                    StripePlanStandardYearlySubscription = Guid.Parse(stripePlanStandardYearlySubscription.Value);
+                }
+                catch (Exception ex)
+                {
+                    CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
+                    StripePlanStandardYearlySubscription = null;
+                }
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("StripePlanStandardYearlySubscriptionKey: {SettingsKey} does not exist", Constants.Settings.StripePlanStandardYearlySubscriptionKey);
+                StripePlanStandardYearlySubscription = null;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetStripePlanExtendedYearlySubscription(List<Setting> settings)
+        {
+            var stripePlanExtendedYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
+            if (stripePlanExtendedYearlySubscription != null)
+            {
+                try
+                {
+                    StripePlanExtendedYearlySubscription = Guid.Parse(stripePlanExtendedYearlySubscription.Value);
+                }
+                catch (Exception ex)
+                {
+                    CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
+                    StripePlanExtendedYearlySubscription = null;
+                }
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("CurrentCurrencyKey: {SettingsKey} does not exist", Constants.Settings.StripePlanCurrentCurrencyKey);
+                StripePlanExtendedYearlySubscription = null;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetGroupMaxExtendedSubscriptionMembers(List<Setting> settings)
+        {
+            var extendPlayersCountInGroupSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
+            if (extendPlayersCountInGroupSetting != null && int.TryParse(extendPlayersCountInGroupSetting.Value, out int extendPlayersCountInGroup))
+            {
+                GroupMaxExtendedSubscriptionMembers = extendPlayersCountInGroup;
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError(
+                    "GroupMaxExtendedSubscriptionMembersKey: {SettingsKey} does not exist",
+                    Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
+                GroupMaxExtendedSubscriptionMembers = int.MaxValue;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetGroupMaxStandardSubscriptionMembers(List<Setting> settings)
+        {
+            var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
+            if (playersOnGroupCreateSetting != null && int.TryParse(playersOnGroupCreateSetting.Value, out int playersOnGroupCreate))
+            {
+                GroupMaxStandardSubscriptionMembers = playersOnGroupCreate;
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("GroupMaxStandardSubscriptionMembersKey: {SettingsKey} does not exist", Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
+                GroupMaxStandardSubscriptionMembers = int.MaxValue;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetGroupMaxFreeMembers(List<Setting> settings)
+        {
+            var maxFreePlayersSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxFreeMembersKey);
+            if (maxFreePlayersSetting != null && int.TryParse(maxFreePlayersSetting.Value, out int maxFreePlayers))
+            {
+                GroupMaxFreeMembers = maxFreePlayers;
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("GroupMaxFreeMembersKey: {SettingsKey} does not exist", Constants.Settings.GroupMaxFreeMembersKey);
+                GroupMaxFreeMembers = int.MaxValue;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetShowStatsTab(List<Setting> settings)
+        {
+            var showStatsTabSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowStatisticTabsKey);
+            if (showStatsTabSetting != null && showStatsTabSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+            {
+                ShowStatsTab = true;
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("ShowStatisticTabsKey: {SettingsKey} does not exist", Constants.Settings.ShowStatisticTabsKey);
+                ShowStatsTab = false;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="settings"></param>
+        private void SetShowRenderMode(List<Setting> settings)
+        {
+            var showRenderModeSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowRenderModeKey);
+            if (showRenderModeSetting is not null && showRenderModeSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+            {
+                ShowRenderMode = true;
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("ShowRenderModeKey: {SettingsKey} does not exist", Constants.Settings.ShowRenderModeKey);
+                ShowRenderMode = false;
+            }
+        }
 
         /// <summary>
         /// 
@@ -200,9 +308,19 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         protected async Task<Guid> GetUserId()
         {
             var user = (await AuthenticationStateTask!).User;
-            var userid = Guid.Empty;
-            Guid.TryParse(user.FindFirst(u => u.Type.Contains(ClaimTypes.NameIdentifier))?.Value, out userid);
+            var claimValue = user.FindFirst(u => u.Type.Contains(ClaimTypes.NameIdentifier))?.Value;
+            Guid.TryParse(claimValue, out var userid);
             return userid;
         }
+    }
+
+
+    public class CurrencyInfo
+    {
+        [JsonProperty("currency_sign")]
+        public string CurrencySign { get; set; } = Constants.StripeExtensions.Currency.SignPlaceHolder;
+
+        [JsonProperty("iso_name")]
+        public string IsoName { get; set; } = Constants.StripeExtensions.Currency.ISOPlaceHolder;
     }
 }

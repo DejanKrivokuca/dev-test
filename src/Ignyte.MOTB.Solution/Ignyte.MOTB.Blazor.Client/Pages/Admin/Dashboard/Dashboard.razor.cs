@@ -1,6 +1,8 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -8,7 +10,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Dashboard
 {
-    public partial class Dashboard : ComponentBase
+    public partial class Dashboard : CustomComponentBase
     {
         public List<Group> listGroups = new List<Group>();
         public int publicGroupCount = 0;
@@ -23,6 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Dashboard
 
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 

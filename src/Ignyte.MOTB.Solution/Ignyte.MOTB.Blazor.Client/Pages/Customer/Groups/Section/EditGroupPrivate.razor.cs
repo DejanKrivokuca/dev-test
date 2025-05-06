@@ -81,7 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 if (subscriptionKey == null)
                 {
                     return
-                        $"<h5>Free</h5>".AsMarkup();
+                        $"<h5>{Constants.StripeExtensions.Type.Free.ToPascalCase()}</h5>".AsMarkup();
                 }
 
                 Price? subscriptionPrice = null;
@@ -114,13 +114,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                 });
 
-                if (subscriptionPrice != null)
-                {
-                    return
-                        $"<h5><sup><span class=\"sup-text\">$</span></sup>{subscriptionPrice.UnitAmountDecimal / 100}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
-                }
+                if (subscriptionPrice == null) return Constants.StripeExtensions.Type.Free.ToPascalCase().AsMarkup();
 
-                return "Free".AsMarkup();
+
+                // use your new extension here:
+                var currencySign = subscriptionPrice.Currency.ToCurrencySign();
+                var amountPerYear = subscriptionPrice.UnitAmountDecimal / 100;
+
+                return
+                    $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountPerYear}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
+
             }
             catch (Exception ex)
             {
