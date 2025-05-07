@@ -353,11 +353,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (IsSubscriptionExtended())
             {
-                return $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members),<br> remaining days: {_validToDays}".AsMarkup();
+                return $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members), remaining days: {_validToDays}".AsMarkup();
             }
             else if(IsSubscriptionStandard())
             {
-                return $"Standard subscription (up to {GroupMaxStandardSubscriptionMembers} members),<br> remaining days: {_validToDays}".AsMarkup();
+                return $"Standard subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}".AsMarkup();
             }
             else if (IsSubscriptionFree())
             {

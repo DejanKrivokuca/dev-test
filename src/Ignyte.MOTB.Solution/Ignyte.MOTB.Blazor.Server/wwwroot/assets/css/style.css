@@ -1524,7 +1524,36 @@ textarea {
     display: none;
 }
 
+.circle-badge {
+    position: absolute;
+    border-radius: 50rem;
+    transform: translate(-50%, -50%);
+    left: 88%;
+    top: 2px;
+    background-color: #2C5F80;
+    color: #fff;
+    height: 18px;
+    min-width: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+}
 
+.current-subscription-text {
+    color: #3b3b3b;
+}
+
+.icon-subscription {
+    background-color: #2C5F80 !important;
+}
+
+.icon-subscription img {
+    width:75%;
+    height:auto;
+    object-fit: contain;
+    object-position: center;
+}
 
 
 @media only screen and (min-width: 1200px) {
@@ -1706,11 +1735,11 @@ textarea {
 }
 
 
-.btn-default {
+.btn-default, .view-bracket-button-section .btn-default  {
     background: #717695;
 }
 
-    .btn-default:hover {
+    .btn-default:hover, .view-bracket-button-section .btn-default {
         background: #5b5f78;
     }
 
@@ -1722,11 +1751,11 @@ textarea {
         background: #cc3d47;
     }
 
-.header-login-btn, .btn-sky-blue {
+.header-login-btn, .btn-sky-blue, .view-bracket-button-section .btn-sky-blue {
     background: #008cd6 !important;
 }
 
-    .header-login-btn:hover, .btn-sky-blue:hover {
+    .header-login-btn:hover, .btn-sky-blue:hover, .view-bracket-button-section .btn-sky-blue:hover {
         background: #2c5f80 !important;
     }
 
@@ -5453,6 +5482,21 @@ html body .check-blue, html body div .check-blue, .check-blue {
     right: initial;
     bottom: initial;
 }
+
+.mixed-icons {
+    position: relative;
+}
+    .mixed-icons .mixed-icon-1 {
+    }
+
+    .mixed-icons .mixed-icon-2 {
+        position: absolute;
+        top: 50%;
+        left:50%;
+        transform: translate(-50%,-50%);
+        font-size:0.5em;
+    }
+
 
 .motb-rounded-btn {
     border-radius: 9px !important;

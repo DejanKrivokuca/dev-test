@@ -80,17 +80,15 @@ else
                                             <i class="fa-solid fa-lock-keyhole"></i>
                                         </a>
                                     }
-                                    <a href="javascript:void(0);" title="@numberOfMembers members">
+                                    <a href="javascript:void(0);" title="@numberOfMembers members" class="position-relative">
                                         <i class="fa-solid fa-user"></i>
+                                        <span class="circle-badge">@numberOfMembers<span class="visually-hidden">number of members</span></span>
                                     </a>
-                                    <a class="pool-eight-icon" href="javascript:void(0);">@numberOfMembers</a>
+                                    <a class="icon-subscription" href="javascript:void(0);" title="Subscription: 5/364">
+                                        <img src="assets/images/subscription-dollar-white.png" alt="">
+                                        @* <img src="assets/images/subscription-euro-white.png" alt=""> *@
+                                    </a>
                                 </div>
-                                @if (_isLeader && vmGroup.Model.IsPublic == false)
-                                {
-                                    <div>
-                                        @CurrentSubscription()
-                                    </div>
-                                }
                             </div>
                         </div>
                         <div class="col-md-5">
@@ -101,9 +99,17 @@ else
                                 <div class="view-bracket-button-section">
                                     @if (IsSubscriptionExtended() is false)
                                     {
-                                        <button type="button" class="me-3" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                        <button type="button" class="btn-sky-blue my-2 me-3" @onclick="UpgradeSubscription">Upgrade subscription</button>
                                     }
-                                    <a href="/customer/jointournament/@Key">Join A Tournament</a>
+                                    <a class=" my-2" href="/customer/jointournament/@Key">Join A Tournament</a>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-12 mt-3">
+                            @if (_isLeader && vmGroup.Model.IsPublic == false)
+                            {
+                                <div class="current-subscription-text">
+                                    @CurrentSubscription()
                                 </div>
                             }
                         </div>
