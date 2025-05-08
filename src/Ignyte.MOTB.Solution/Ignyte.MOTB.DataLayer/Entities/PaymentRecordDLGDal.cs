@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.Groups.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -498,16 +499,70 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var predict = string.Empty;
 
-            if (paymentRecordListQueryPageObject.UserIdSearchTerm != Guid.Empty)
+            if (paymentRecordListQueryPageObject.UserIdSearchTerm.Equals(Guid.Empty) is false)
             {
                 var dbWhere = $"{TPaymentRecordFields.TIdentityUserId} IN ('{paymentRecordListQueryPageObject.UserIdSearchTerm}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 
-            if (paymentRecordListQueryPageObject.GroupIdSearchTerm != Guid.Empty)
+            if (paymentRecordListQueryPageObject.GroupIdSearchTerm.Equals(Guid.Empty) is false)
             {
                 var dbWhere = $"{TPaymentRecordFields.TGroupKey} IN ('{paymentRecordListQueryPageObject.GroupIdSearchTerm}')";
                 predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.FullUserNameSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbUsersWhere = $"{TPaymentRecordFields.TIdentityUserId} IN (select u.[Id] from TIdentityUser u where u.[FirstName] LIKE '%{paymentRecordListQueryPageObject.FullUserNameSearchTerm}%' OR u.[LastName] LIKE '%{paymentRecordListQueryPageObject.FullUserNameSearchTerm}%')";
+                predict = AppendCondition(predict, dbUsersWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.GroupNameSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbGroupsWhere = $"{TPaymentRecordFields.TGroupKey} IN (select g.[Key] from TGroup g where g.[Name] LIKE '%{paymentRecordListQueryPageObject.GroupNameSearchTerm}%' )";
+                predict = AppendCondition(predict, dbGroupsWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.StripeStatusSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbWhere = $"({TPaymentRecordFields.StripeStatus} LIKE '%{paymentRecordListQueryPageObject.StripeStatusSearchTerm}%')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.StripeAmountSearchTerm > 0)
+            {
+                var dbWhere = $"({TPaymentRecordFields.StripeAmount} = {paymentRecordListQueryPageObject.StripeAmountSearchTerm})";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.WasSuccessSearchTerm.IsNullOrEmpty() is false)
+            {
+                switch (paymentRecordListQueryPageObject.WasSuccessSearchTerm)
+                {
+                    case "Success":
+                    {
+                        var dbWhere = $"({TPaymentRecordFields.WasSuccess} = 1)";
+                        predict = AppendCondition(predict, dbWhere);
+                        break;
+                    }
+                    case "Fail":
+                    {
+                        var dbWhere = $"({TPaymentRecordFields.WasSuccess} = 0)";
+                        predict = AppendCondition(predict, dbWhere);
+                        break;
+                    }
+                }
+            }
+
+            if (paymentRecordListQueryPageObject is { FromDateTimePurchased: not null, ToDateTimePurchased: not null })
+            {
+                if (paymentRecordListQueryPageObject.ToDateTimePurchased >
+                    paymentRecordListQueryPageObject.FromDateTimePurchased)
+                {
+                    var dbDateTimeUpdated =
+                        $"{TPaymentRecordFields.DateTimePurchased} BETWEEN '{paymentRecordListQueryPageObject.FromDateTimePurchased.Value:O}' AND '{paymentRecordListQueryPageObject.ToDateTimePurchased.Value:O}'";
+                    predict = AppendCondition(predict, dbDateTimeUpdated);
+                }
             }
 
             return predict;

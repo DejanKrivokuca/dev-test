@@ -15,9 +15,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
     {
         private const int TimerValue = 300;
 
-        private readonly DebounceFilter _entryNameDebounce = new DebounceFilter();
-        private readonly DebounceFilter _tournamentNameDebounce = new DebounceFilter();
-        private readonly DebounceFilter _usernameDebounce = new DebounceFilter();
+        private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _tournamentNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _usernameDebounceString = new DebounceFilterString();
         private Guid? _gameTypeKey = Guid.Empty;
         private Guid? _sportKey = Guid.Empty;
         private int? _tournamentYear;
@@ -35,9 +35,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private int _totalCount = 0;
         private bool areAllTournamentsSame = true;
 
-        private string EntryName => string.IsNullOrEmpty(_entryNameDebounce.Filter) ? "Entry name" : "Entry name (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounce.Filter) ? "TournamentName" : "Tournament name (F)";
-        private string Player => string.IsNullOrEmpty(_usernameDebounce.Filter) ? "Player" : "Player (F)";
+        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "TournamentName" : "Tournament name (F)";
+        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? "Player" : "Player (F)";
 
         private string GameType => _gameTypeKey.Equals(Guid.Empty) ? "Game type" : "Game type (F)";
         private string Sport => _sportKey.Equals(Guid.Empty) ? "Sport" : "Sport (F)";
@@ -58,14 +58,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private void EntryNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_entryNameDebounce.Filter == (string)e.Value) return;
+            if (_entryNameDebounceString.Filter == (string)e.Value) return;
 
-            _entryNameDebounce.Timer?.Dispose();
-            _entryNameDebounce.Timer = new Timer(async _ =>
+            _entryNameDebounceString.Timer?.Dispose();
+            _entryNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _entryNameDebounce.Filter = (string)e.Value;
+                    _entryNameDebounceString.Filter = (string)e.Value;
                     await (_leaderboardListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -78,14 +78,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private void TournamentNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_tournamentNameDebounce.Filter == (string)e.Value) return;
+            if (_tournamentNameDebounceString.Filter == (string)e.Value) return;
 
-            _tournamentNameDebounce.Timer?.Dispose();
-            _tournamentNameDebounce.Timer = new Timer(async _ =>
+            _tournamentNameDebounceString.Timer?.Dispose();
+            _tournamentNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _tournamentNameDebounce.Filter = (string)e.Value;
+                    _tournamentNameDebounceString.Filter = (string)e.Value;
                     await (_leaderboardListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -98,14 +98,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private void UsernameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_usernameDebounce.Filter == (string)e.Value) return;
+            if (_usernameDebounceString.Filter == (string)e.Value) return;
 
-            _usernameDebounce.Timer?.Dispose();
-            _usernameDebounce.Timer = new Timer(async _ =>
+            _usernameDebounceString.Timer?.Dispose();
+            _usernameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _usernameDebounce.Filter = (string)e.Value;
+                    _usernameDebounceString.Filter = (string)e.Value;
                     await (_leaderboardListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -256,9 +256,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                         Take = req.Count,
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                        EntryNameSearchTerm = _entryNameDebounce.Filter.Trim(),
-                        TournamentNameSearchTerm = _tournamentNameDebounce.Filter.Trim(),
-                        UsernameSearchTerm = _usernameDebounce.Filter.Trim(),
+                        EntryNameSearchTerm = _entryNameDebounceString.Filter.Trim(),
+                        TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
+                        UsernameSearchTerm = _usernameDebounceString.Filter.Trim(),
                         GameTypeSearchTerm = _gameTypeKey,
                         SportSearchTerm = _sportKey,
                         TournamentYearSearchTerm = _tournamentYear

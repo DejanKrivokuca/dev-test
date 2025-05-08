@@ -1,0 +1,49 @@
+﻿<div class="col-md col-md-6-768-992">
+    <div class="form-select-compact my-3">
+        <label for="@ComponentId" class="form-select-label text-truncate">@FilterHeader</label>
+        <InputDate class="form-control"        
+                   id="@ComponentId"
+                   @bind-Value="_internalValue"
+                   @bind-Value:after="HandleValueChanged">
+        </InputDate>
+    </div>
+</div>
+
+@code {
+    private DateTime? _internalValue;
+
+    [Parameter] public DateTime? Value { get; set; }
+    [Parameter] public EventCallback<DateTime?> ValueChanged { get; set; }
+
+    [Parameter] public string? FilterName { get; set; }
+    [Parameter] public string? FilterHeader { get; set; }
+    [Parameter] public string? ComponentId { get; set; }
+    [Parameter] public string? DataTestId { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (_internalValue != Value)
+        {
+            _internalValue = Value;
+        }
+
+        // Set default values
+        if (string.IsNullOrEmpty(FilterHeader) && !string.IsNullOrEmpty(FilterName))
+        {
+            FilterHeader = FilterName;
+        }
+
+        if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
+        {
+            DataTestId = $"filter{FilterName}";
+        }
+    }
+
+    private async Task HandleValueChanged()
+    {
+        if (Value != _internalValue)
+        {
+            await ValueChanged.InvokeAsync(_internalValue);
+        }
+    }
+}

@@ -49,8 +49,8 @@
                     
                     <FilterInput FilterName="Username" ComponentId="usernameFilterInput"/>
                     <FilterInput FilterName="Email" ComponentId="emailFilterInput"/>
-                    <FilterInput FilterName="FirstName" FilterNamePlaceholder="First name" ComponentId="emailFilterInput"/>
-                    <FilterInput FilterName="LastName" FilterNamePlaceholder="Last name" ComponentId="emailFilterInput"/>
+                    <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput"/>
+                    <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
                     
                     <div class="col-md view-bracket-button-section">
                         <button >Add User</button>
@@ -87,8 +87,8 @@ else
                     
                     <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged=@UsernameClicked/>
                     <FilterInput FilterName="Email" ComponentId="emailFilterInput" OnChanged=@EmailClicked/>
-                    <FilterInput FilterName="FirstName" FilterNamePlaceholder="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
-                    <FilterInput FilterName="LastName" FilterNamePlaceholder="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
+                    <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
+                    <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
                     
                     <div class="col-md view-bracket-button-section">
                         <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add User</button>

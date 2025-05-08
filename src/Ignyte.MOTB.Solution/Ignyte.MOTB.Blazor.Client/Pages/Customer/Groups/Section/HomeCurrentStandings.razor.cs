@@ -14,8 +14,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
     {
         private const int TimerValue = 300;
 
-        private readonly DebounceFilter _entryNameDebounce = new DebounceFilter();
-        private readonly DebounceFilter _usernameDebounce = new DebounceFilter();
+        private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _usernameDebounceString = new DebounceFilterString();
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -26,8 +26,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string EntryName => string.IsNullOrEmpty(_entryNameDebounce.Filter) ? "Entry name" : "Entry name (F)";
-        private string Player => string.IsNullOrEmpty(_usernameDebounce.Filter) ? "Player" : "Player (F)";
+        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
+        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? "Player" : "Player (F)";
 
 
         [Parameter]
@@ -47,14 +47,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private void EntryNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_entryNameDebounce.Filter == (string)e.Value) return;
+            if (_entryNameDebounceString.Filter == (string)e.Value) return;
 
-            _entryNameDebounce.Timer?.Dispose();
-            _entryNameDebounce.Timer = new Timer(async _ =>
+            _entryNameDebounceString.Timer?.Dispose();
+            _entryNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _entryNameDebounce.Filter = (string)e.Value;
+                    _entryNameDebounceString.Filter = (string)e.Value;
                     await (_leaderboardListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -67,14 +67,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private void UsernameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_usernameDebounce.Filter == (string)e.Value) return;
+            if (_usernameDebounceString.Filter == (string)e.Value) return;
 
-            _usernameDebounce.Timer?.Dispose();
-            _usernameDebounce.Timer = new Timer(async _ =>
+            _usernameDebounceString.Timer?.Dispose();
+            _usernameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _usernameDebounce.Filter = (string)e.Value;
+                    _usernameDebounceString.Filter = (string)e.Value;
                     await (_leaderboardListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -129,8 +129,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                             Take = req.Count,
                             SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                             SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            EntryNameSearchTerm = _entryNameDebounce.Filter.Trim(),
-                            UsernameSearchTerm = _usernameDebounce.Filter.Trim(),
+                            EntryNameSearchTerm = _entryNameDebounceString.Filter.Trim(),
+                            UsernameSearchTerm = _usernameDebounceString.Filter.Trim(),
                             GroupToTournamentKey = GroupToTournamentKey
                         };
 

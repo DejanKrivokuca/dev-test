@@ -44,11 +44,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private bool _isLeader = false;
         private int _totalCount = 0;
 
-        private readonly DebounceFilter _nameOrUsernameDebounce = new DebounceFilter();
+        private readonly DebounceFilterString _nameOrUsernameDebounceString = new DebounceFilterString();
 
-        private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounce.Filter) ? "Name" : "Name (F)";
+        private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Name" : "Name (F)";
         private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
-        private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounce.Filter) ? "Username" : "Username (F)";
+        private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Username" : "Username (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
 
@@ -73,14 +73,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private void NameOrUsernameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_nameOrUsernameDebounce.Filter == (string)e.Value) return;
+            if (_nameOrUsernameDebounceString.Filter == (string)e.Value) return;
 
-            _nameOrUsernameDebounce.Timer?.Dispose();
-            _nameOrUsernameDebounce.Timer = new Timer(async _ =>
+            _nameOrUsernameDebounceString.Timer?.Dispose();
+            _nameOrUsernameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _nameOrUsernameDebounce.Filter = (string)e.Value;
+                    _nameOrUsernameDebounceString.Filter = (string)e.Value;
                     await _entryListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -253,7 +253,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         TypeSearchTerm = _typeFilter.Trim(),
                         TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
                         UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
-                        NameOrUsername = _nameOrUsernameDebounce.Filter,
+                        NameOrUsername = _nameOrUsernameDebounceString.Filter,
                         UseNameOrUsername = true
                     };
 

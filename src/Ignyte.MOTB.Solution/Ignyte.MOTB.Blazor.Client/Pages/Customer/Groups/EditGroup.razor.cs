@@ -114,8 +114,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         SortBy = "DateTimePurchased",
                         SortDirection = SortDirection.Descending,
                         UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
-                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty,
-                        
+                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
                     };
 
                     string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
@@ -367,6 +366,47 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 return "Unknown subscription".AsMarkup();
             }
+        }
+
+        /// <summary>
+        /// Returns the current subscription status as a formatted string.
+        /// </summary>
+        /// <returns></returns>
+        public MarkupString CurrentSubscriptionToolTip()
+        {
+            if (IsSubscriptionExtended())
+            {
+                return $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"Subscription: {GroupMaxExtendedSubscriptionMembers}/{_validToDays}\">{CurrentSubscriptionCurrencyIcon()}</a>"
+                    .AsMarkup();
+            }
+
+            if (IsSubscriptionStandard())
+            {
+                return $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"Subscription: {GroupMaxStandardSubscriptionMembers}/{_validToDays}\">{CurrentSubscriptionCurrencyIcon()}</a>"
+                    .AsMarkup();
+            }
+
+            return "".AsMarkup();
+        }
+
+
+        /// <summary>
+        /// Returns the current subscription status as a formatted string.
+        /// </summary>
+        /// <returns></returns>
+        public MarkupString CurrentSubscriptionCurrencyIcon()
+        {
+
+            if (string.IsNullOrWhiteSpace(StripePlanCurrentCurrencyISO))
+                return Constants.StripeExtensions.Currency.ISONotAvailable.AsMarkup();
+
+            // normalize to lower‐case for matching
+            return StripePlanCurrentCurrencyISO.ToLowerInvariant() switch
+            {
+                "usd" => "<img src=\"assets/images/subscription-dollar-white.png\" alt=\"\">".AsMarkup(),
+                "eur" => "<img src=\"assets/images/subscription-euro-white.png\" alt=\"\">".AsMarkup(),
+                _ => Constants.StripeExtensions.Currency.ISONotAvailable.AsMarkup()
+            };
         }
 
         private void UpgradeSubscription()

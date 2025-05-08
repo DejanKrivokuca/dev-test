@@ -1,6 +1,4 @@
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
+using System.Globalization;
 using Ignyte.MOTB.BusinessLayer.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -8,7 +6,6 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
 {
@@ -23,46 +20,159 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
         public bool successDelete { get; set; } = false;
         
         private const int TimerValue = 300;
-        private Timer? _timerName;
-        private Timer? _timerValue;
-        private Timer? _timerDescription;
+
+        private readonly DebounceFilterString _fullUserNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _groupNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _stripeStatusDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterDecimal _stripeAmountDebounceDecimal = new DebounceFilterDecimal();
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.PaymentRecords.PaymentRecord> _paymentRecordListGrid = new();
+        QuickGrid<PaymentRecord> _paymentRecordListGrid = new();
         public bool IsInteractive { get; set; }
 
-        private string _nameFilter = string.Empty;
-        private string _valueFilter = string.Empty;
-        private string _descriptionFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
+        private string _wasSuccess = "All";
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Value => string.IsNullOrEmpty(_valueFilter) ? "Value" : "Value (F)";
-        private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
+        private string FullUserName => string.IsNullOrEmpty(_fullUserNameDebounceString.Filter) ? "User" : "User (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? "Group" : "Group (F)";
+        private string StripeStatus => string.IsNullOrEmpty(_stripeStatusDebounceString.Filter) ? "Stripe status" : "Stripe status (F)";
+        private string StripeAmount => _stripeAmountDebounceDecimal.Filter <= 0 ? "Stripe amount" : "Stripe amount (F)";
+        private string WasSuccess => (string.IsNullOrEmpty(_wasSuccess) || _wasSuccess.Equals("All")) ? "Was success" : "Was success (F)";
 
-        GridItemsProvider<PaymentRecord>? _paymentRecordListProvider;
+        private string DateTimePurchased =>
+            _fromDateTimePurchased.Equals(_toDateTimePurchased) ? "Purchased on" : "Purchased on (F)";
 
-        public ListPaymentRecord(){}
+        private GridItemsProvider<PaymentRecord>? _paymentRecordListProvider;
+
+
+        private DateTime? _fromDateTimePurchased;
+        private DateTime? FromDateTimePurchased
+        {
+            get => _fromDateTimePurchased;
+            set
+            {
+                if (_fromDateTimePurchased.Equals(value)) return;
+
+                _fromDateTimePurchased = value;
+                _ = FromDateTimeUpdatedChanged(_fromDateTimePurchased);
+            }
+        }
+
+        private DateTime? _toDateTimePurchased;
+        private DateTime? ToDateTimePurchased
+        {
+            get => _toDateTimePurchased;
+            set
+            {
+                Console.WriteLine($"Parent prima: {value}");
+                if (_toDateTimePurchased.Equals(value)) return;
+
+                _toDateTimePurchased = value;
+                _ = ToDateTimeUpdatedChanged(_toDateTimePurchased);
+            }
+        }
+
+        #region Filter methods
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="e"></param>
-        private void NameClicked(ChangeEventArgs e)
+        private void FullUserNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_nameFilter == (string)e.Value) return;
+            if (_fullUserNameDebounceString.Filter == (string)e.Value) return;
 
-            _timerName?.Dispose();
-            _timerName = new Timer(async _ =>
+            _fullUserNameDebounceString.Timer?.Dispose();
+            _fullUserNameDebounceString.Timer = new Timer(async void (_) =>
             {
-                await InvokeAsync(async () =>
+                try
                 {
-                    _nameFilter = (string)e.Value;
-                    await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
-                });
+                    await InvokeAsync(async () =>
+                    {
+                        _fullUserNameDebounceString.Filter = (string)e.Value;
+                        await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Error in FullUserNameClicked");
+                }
+                finally
+                {
+                    _fullUserNameDebounceString.Timer?.Dispose();
+                    _fullUserNameDebounceString.Timer = null;
+                }
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void GroupNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_groupNameDebounceString.Filter == (string)e.Value) return;
+
+            _groupNameDebounceString.Timer?.Dispose();
+            _groupNameDebounceString.Timer = new Timer(async void (_) =>
+            {
+                try
+                {
+                    await InvokeAsync(async () =>
+                    {
+                        _groupNameDebounceString.Filter = (string)e.Value;
+                        await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Error in GroupNameClicked");
+                }
+                finally
+                {
+                    _groupNameDebounceString.Timer?.Dispose();
+                    _groupNameDebounceString.Timer = null;
+                }
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void StripeStatusClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_stripeStatusDebounceString.Filter == (string)e.Value) return;
+
+            _stripeStatusDebounceString.Timer?.Dispose();
+            _stripeStatusDebounceString.Timer = new Timer(async void (_) =>
+            {
+                try
+                {
+                    await InvokeAsync(async () =>
+                    {
+                        _stripeStatusDebounceString.Filter = (string)e.Value;
+                        await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Error in StripeStatusClicked");
+                }
+                finally
+                {
+                    _stripeStatusDebounceString.Timer?.Dispose();
+                    _stripeStatusDebounceString.Timer = null;
+                }
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
@@ -70,42 +180,100 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
         /// 
         /// </summary>
         /// <param name="e"></param>
-        private void ValueClicked(ChangeEventArgs e)
+        private void StripeAmountClicked(ChangeEventArgs e)
         {
-            if (e.Value == null) return;
-            if (_valueFilter == (string)e.Value) return;
+            if (e?.Value is null) return;
 
-            _timerValue?.Dispose();
-            _timerValue = new Timer(async _ =>
+            if (!decimal.TryParse(
+                    e.Value.ToString(),                   
+                    NumberStyles.Number,                  
+                    CultureInfo.CurrentCulture,           
+                    out var newValue))
             {
-                await InvokeAsync(async () =>
+                return;
+            }
+
+            if (_stripeAmountDebounceDecimal.Filter == newValue) return;
+
+            _stripeAmountDebounceDecimal.Timer?.Dispose();
+            _stripeAmountDebounceDecimal.Timer = new Timer(async void (_) =>
+            {
+                try
                 {
-                    _valueFilter = (string)e.Value;
-                    await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
-                });
+                    await InvokeAsync(async () =>
+                    {
+                        _stripeAmountDebounceDecimal.Filter = newValue;
+                        await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Error in StripeStatusClicked");
+                }
+                finally
+                {
+                    _stripeAmountDebounceDecimal.Timer?.Dispose();
+                    _stripeAmountDebounceDecimal.Timer = null;
+                }
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="e"></param>
-        private void DescriptionClicked(ChangeEventArgs e)
+        /// <param name="upToDate"></param>
+        private async Task FromDateTimeUpdatedChanged(DateTime? upToDate)
         {
-            if (e.Value == null) return;
-            if (_descriptionFilter == (string)e.Value) return;
-
-            _timerDescription?.Dispose();
-            _timerDescription = new Timer(async _ =>
+            if (_toDateTimePurchased < _fromDateTimePurchased)
             {
-                await InvokeAsync(async () =>
-                {
-                    _descriptionFilter = (string)e.Value;
-                    await (_paymentRecordListGrid.RefreshDataAsync()).ConfigureAwait(false);
-                });
-            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+                _toDateTimePurchased = _fromDateTimePurchased;
+            }
+
+            await InvokeAsync(async () =>
+            {
+                await _paymentRecordListGrid!.RefreshDataAsync();
+                StateHasChanged();
+            });
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="upToDate"></param>
+        private async Task ToDateTimeUpdatedChanged(DateTime? upToDate)
+        {
+            if (_toDateTimePurchased < _fromDateTimePurchased)
+            {
+                _toDateTimePurchased = _fromDateTimePurchased;
+            }
+
+            await InvokeAsync(async () =>
+            {
+                await _paymentRecordListGrid!.RefreshDataAsync();
+                StateHasChanged();
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="arg"></param>
+        /// <returns></returns>
+        private async Task WasSuccessFilterChanged(ChangeEventArgs arg)
+        {
+            if (arg.Value != null)
+            {
+                _wasSuccess = arg.Value?.ToString() ?? string.Empty;
+            }
+            else
+            {
+                _wasSuccess = string.Empty;
+            }
+
+            await _paymentRecordListGrid.RefreshDataAsync();
+        }
+
+        #endregion
 
         /// <summary>
         /// 
@@ -129,26 +297,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
                 TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-
-            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -210,7 +358,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
                         Skip = req.StartIndex,
                         Take = req.Count,
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        FullUserNameSearchTerm = _fullUserNameDebounceString.Filter,
+                        GroupNameSearchTerm = _groupNameDebounceString.Filter,
+                        StripeStatusSearchTerm = _stripeStatusDebounceString.Filter,
+                        FromDateTimePurchased = _fromDateTimePurchased,
+                        ToDateTimePurchased = _toDateTimePurchased,
+                        WasSuccessSearchTerm = _wasSuccess,
+                        StripeAmountSearchTerm = _stripeAmountDebounceDecimal.Filter
                     };
 
                     var jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);

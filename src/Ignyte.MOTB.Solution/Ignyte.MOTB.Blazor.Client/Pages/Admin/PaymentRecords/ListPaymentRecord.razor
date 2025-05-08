@@ -31,7 +31,7 @@ else if (vm.Model == null)
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
 
@@ -42,15 +42,60 @@ else
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="container-fluid mt-3">
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                        <div class="row align-items-center">
+                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                            
+                            <FilterInput
+                                FilterName="FullUserName"
+                                ComponentId="fullUserNameFilterInput"
+                                OnChanged="FullUserNameClicked"
+                                FilterHeader="User">
+                            </FilterInput>
+                            
+                            <FilterInput
+                                FilterName="GroupName"
+                                ComponentId="groupNameFilterInput"
+                                OnChanged="GroupNameClicked"
+                                FilterHeader="Group">
+                            </FilterInput>
 
-                        <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                            <FilterInput
+                                FilterName="StripeStatus"
+                                ComponentId="stripeStatusFilterInput"
+                                OnChanged="StripeStatusClicked"
+                                FilterHeader="Stripe status">
+                            </FilterInput>
 
-                        <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                        <FilterInput FilterName="Value" ComponentId="valueFilterInput" OnChanged="ValueClicked"></FilterInput>
-                        <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
+                            <FilterInputDecimal
+                                FilterName="StripeAmount"
+                                ComponentId="stripeAmountFilterInputDecimal"
+                                OnChanged="StripeAmountClicked"
+                                FilterHeader="Stripe amount">
+                            </FilterInputDecimal>
+
+                            <div class="col-md">
+                                <div class="form-select-compact my-3">
+                                    <label class="form-select-label" for="selectWasSuccess">Was success</label>
+                                    <select @onchange="WasSuccessFilterChanged" id="selectWasSuccess" class="form-select">
+                                        <option selected value="All">All</option>
+                                        <option value="Success">Success</option>
+                                        <option value="Fail">Fail</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row align-items-center">
+                            <FilterInputDateTimeTelerik @bind-Value="FromDateTimePurchased"
+                                                        FilterHeader="From date Purchased"
+                                                        ComponentId="fromDateTimePurchased"/>
+
+                            <FilterInputDateTimeTelerik @bind-Value="ToDateTimePurchased"
+                                                 FilterHeader="To date Purchased"
+                                                 ComponentId="toDateTimePurchased"/>
+                        </div>
                     </div>
                 </div>
 
@@ -58,15 +103,15 @@ else
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
                         <QuickGrid ItemsProvider="@_paymentRecordListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_paymentRecordListGrid">
-                            <PropertyColumn Property="@(p => p.FullUserName)" Title="User" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.GroupName)" Title="Group" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.StripeStatus)" Title="Stripe status" class="align-middle text-start name-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.StripeAmount)" Title="Stripe amount" class="align-middle text-start value-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.WasSuccess)" Title="Was success" class="align-middle text-start value-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.DateTimePurchased)" Title="Timestamp of purchase" class="align-middle text-start description-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.FullUserName)" Title="@FullUserName" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.StripeStatus)" Title="@StripeStatus" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.StripeAmount)" Title="@StripeAmount" class="align-middle text-start value-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.WasSuccess)" Title="@WasSuccess" class="align-middle text-start value-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.DateTimePurchased)" Title="@DateTimePurchased" class="align-middle text-start description-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending"/>
 
                             <TemplateColumn Context="paymentRecord" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailspaymentRecord/{paymentRecord.Key}"))">Details</div>
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsPaymentRecord/{paymentRecord.Key}"))">Details</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>
@@ -74,5 +119,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

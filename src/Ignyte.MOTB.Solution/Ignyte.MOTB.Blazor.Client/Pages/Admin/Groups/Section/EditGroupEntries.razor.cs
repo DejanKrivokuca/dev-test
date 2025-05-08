@@ -17,11 +17,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         [Parameter] public Guid? GroupKey { get; set; }
         private const int TimerValue = 300;
 
-        private readonly DebounceFilter _nameOrTournamentNameDebounce = new DebounceFilter();
+        private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new DebounceFilterString();
 
-        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Bracket name" : "Bracket name (F)";
+        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Bracket name" : "Bracket name (F)";
 
-        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounce.Filter) ? "Tournament name" : "Tournament name (F)";
+        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Tournament name" : "Tournament name (F)";
 
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private QuickGrid<Entry> _entryListGrid = new();
@@ -33,14 +33,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         private void NameOrTournamentClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_nameOrTournamentNameDebounce.Filter == (string)e.Value) return;
+            if (_nameOrTournamentNameDebounceString.Filter == (string)e.Value) return;
 
-            _nameOrTournamentNameDebounce.Timer?.Dispose();
-            _nameOrTournamentNameDebounce.Timer = new Timer(async _ =>
+            _nameOrTournamentNameDebounceString.Timer?.Dispose();
+            _nameOrTournamentNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _nameOrTournamentNameDebounce.Filter = (string)e.Value;
+                    _nameOrTournamentNameDebounceString.Filter = (string)e.Value;
                     await _entryListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -75,7 +75,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var mainEntryListQueryPageObject = new EntryListQueryPageObject()
                 {
                     GroupKeySearchTerm = GroupKey,
-                    NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                    NameOrTournamentName = _nameOrTournamentNameDebounceString.Filter,
                     UseNameOrTournamentName = true
                 };
                 string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
@@ -110,7 +110,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                         GroupKeySearchTerm = GroupKey,
-                        NameOrTournamentName = _nameOrTournamentNameDebounce.Filter,
+                        NameOrTournamentName = _nameOrTournamentNameDebounceString.Filter,
                         UseNameOrTournamentName = true
                     };
 

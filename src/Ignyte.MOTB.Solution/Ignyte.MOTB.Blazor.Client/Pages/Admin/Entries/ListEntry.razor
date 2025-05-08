@@ -80,46 +80,26 @@ else
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md col-md-4-768-992">
-                            <div class="form-select-compact my-3">
-                                <label for="fromDateTimeEntered" class="form-select-label text-truncate">From date entered</label>
-                                <InputDate class="form-control"
-                                           id="fromDateTimeEntered"
-                                           @bind-Value="FromDateTimeEntered">
-                                </InputDate>
-                            </div>
-                        </div>
-                        <div class="col-md col-md-4-768-992">
-                            <div class="form-select-compact my-3">
-                                <label for="toDateTimeEntered" class="form-select-label text-truncate">To date entered</label>
-                                <InputDate class="form-control"
-                                           id="toDateTimeEntered"
-                                           @bind-Value="ToDateTimeEntered">
-                                </InputDate>
-                            </div>
-                        </div>
-                        <div class="col-md col-md-6-768-992">
-                            <div class="form-select-compact my-3">
-                                <label for="fromDateTimeUpdated" class="form-select-label text-truncate">From date Updated</label>
-                                <InputDate class="form-control"
-                                           id="fromDateTimeUpdated"
-                                           @bind-Value="FromDateTimeUpdated">
-                                </InputDate>
-                            </div>
-                        </div>
-                        <div class="col-md col-md-6-768-992">
-                            <div class="form-select-compact my-3">
-                                <label for="toDateTimeUpdated" class="form-select-label text-truncate">To date Updated</label>
-                                <InputDate class="form-control"
-                                           id="toDateTimeUpdated"
-                                           @bind-Value="ToDateTimeUpdated">
-                                </InputDate>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
 
-                    <div class="container-fluid overflow-x-hidden px-0">
+                        <FilterInputDate @bind-Value="FromDateTimeEntered"
+                                             FilterHeader="From date entered"
+                                             ComponentId="fromDateTimeEntered" />
+
+                        <FilterInputDate @bind-Value="ToDateTimeEntered"
+                                             FilterHeader="To date entered"
+                                             ComponentId="toDateTimeEntered" />
+
+                        <FilterInputDate @bind-Value="FromDateTimeUpdated"
+                                             FilterHeader="From date Updated"
+                                             ComponentId="fromDateTimeUpdated" />
+
+                        <FilterInputDate @bind-Value="ToDateTimeUpdated"
+                                             FilterHeader="To date Updated"
+                                             ComponentId="toDateTimeUpdated" />
+                    </div>
+                </div>
+
+                <div class="container-fluid overflow-x-hidden px-0">
                     <div class="row wow fadeInLeft" data-wow-delay="500ms">
                         <div class="individual-group-table-total-section table-responsive mt-5">
                             <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
@@ -155,10 +135,7 @@ else
                             <Paginator State="@_pagination" />
                         </div>
                     </div>
-
                 </div>
-
-
             </div>
         </section>
     </MainContainer>

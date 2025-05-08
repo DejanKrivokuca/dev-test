@@ -84,18 +84,13 @@ else
                                         <i class="fa-solid fa-user"></i>
                                         <span class="circle-badge">@numberOfMembers<span class="visually-hidden">number of members</span></span>
                                     </a>
-                                    <a class="icon-subscription" href="javascript:void(0);" title="Subscription: 5/364">
-                                        <img src="assets/images/subscription-dollar-white.png" alt="">
-                                        @* <img src="assets/images/subscription-euro-white.png" alt=""> *@
-                                    </a>
+                                    @CurrentSubscriptionToolTip()
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-5">
                             @if (_isLeader)
                             {
-
-
                                 <div class="view-bracket-button-section">
                                     @if (IsSubscriptionExtended() is false)
                                     {

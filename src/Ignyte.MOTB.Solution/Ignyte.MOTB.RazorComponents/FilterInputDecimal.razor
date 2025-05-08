@@ -1,0 +1,76 @@
+﻿<div class="col-md">
+    <div class="form-select-compact my-3">
+        <label class="form-select-label" for="@ComponentId">
+            @FilterHeader
+        </label>
+        <input 
+            type="number" 
+            min="0" 
+            value="@_text" 
+            step=".01"
+            placeholder="0" 
+            class="form-control" 
+            aria-describedby="@ComponentId"
+            data-testid="@DataTestId"
+            @oninput="HandleInput"
+            @oninput:preventDefault />
+    </div>
+</div>
+
+@code {
+    [Parameter] public EventCallback<ChangeEventArgs> OnChanged { get; set; }
+    [Parameter] public string? FilterName { get; set; }
+    [Parameter] public string? FilterHeader { get; set; }
+    [Parameter] public string? ComponentId { get; set; }
+    [Parameter] public string? DataTestId { get; set; }
+    private string _text = "0";
+
+    protected override void OnParametersSet()
+    {
+        // Set default values
+        if (string.IsNullOrEmpty(FilterHeader) && !string.IsNullOrEmpty(FilterName))
+        {
+            FilterHeader = FilterName;
+        }
+
+        if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
+        {
+            DataTestId = $"filter{FilterName}";
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="e"></param>
+    /// <returns></returns>
+    private async Task HandleInput(ChangeEventArgs e)
+    {
+        var raw = e.Value?.ToString() ?? "";
+
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            _text = "0";                  
+            await NotifyParentAsync(0m);  
+        }
+        else
+        {
+            _text = raw;                  
+
+            if (decimal.TryParse(raw, out var amount))
+            {
+                await NotifyParentAsync(amount);
+            }
+        }
+
+        StateHasChanged();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    private Task NotifyParentAsync(decimal value) =>
+        OnChanged.InvokeAsync(new ChangeEventArgs { Value = value });
+}

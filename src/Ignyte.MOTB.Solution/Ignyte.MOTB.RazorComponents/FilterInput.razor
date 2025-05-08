@@ -1,31 +1,32 @@
 ﻿<div class="col-md">
-    <div class="my-3">
-        <div class="input-group-prepend d-none">
-            <span class="input-group-text" id="@ComponentId">@FilterName</span>
-        </div>
-        <input type="search" 
-        placeholder="@FilterNamePlaceholder..." 
-        class="form-control" 
-        aria-describedby="@ComponentId"
-        data-testid="@DataTestId"
-        @oninput="OnChanged" 
-        @oninput:preventDefault />
+    <div class="form-select-compact my-3">
+        <label class="form-select-label" for="@ComponentId">
+            @FilterHeader
+        </label>
+        <input 
+            type="search" 
+            placeholder="Enter value.." 
+            class="form-control" 
+            aria-describedby="@ComponentId"
+            data-testid="@DataTestId"
+            @oninput="OnChanged" 
+            @oninput:preventDefault />
     </div>
 </div>
 
 @code {
     [Parameter] public EventCallback<ChangeEventArgs> OnChanged { get; set; }
     [Parameter] public string? FilterName { get; set; }
-    [Parameter] public string? FilterNamePlaceholder { get; set; }
+    [Parameter] public string? FilterHeader { get; set; }
     [Parameter] public string? ComponentId { get; set; }
     [Parameter] public string? DataTestId { get; set; }
 
     protected override void OnParametersSet()
     {
         // Set default values
-        if (string.IsNullOrEmpty(FilterNamePlaceholder) && !string.IsNullOrEmpty(FilterName))
+        if (string.IsNullOrEmpty(FilterHeader) && !string.IsNullOrEmpty(FilterName))
         {
-            FilterNamePlaceholder = FilterName;
+            FilterHeader = FilterName;
         }
         
         if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
