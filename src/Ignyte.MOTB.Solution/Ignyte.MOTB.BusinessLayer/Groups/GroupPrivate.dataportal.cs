@@ -44,7 +44,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     LeaderTIdentityUserId = LeaderTIdentityUserId.Equals(Guid.Empty) ? 
                         UserService.CurrentUserId(this.ApplicationContext) : LeaderTIdentityUserId,
-                    SubscrptionTStripePlanKey = SubscrptionTStripePlanKey,
+                    SubscriptionTStripePlanKey = SubscrptionTStripePlanKey,
 
                 };
                 var result = await dal.InsertPrivateGroupAsync(data);

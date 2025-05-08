@@ -24,12 +24,12 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         }
 
 
-        public static readonly PropertyInfo<Guid> SubscrptionTStripePlanKeyProperty = RegisterProperty<Guid>(c => c.SubscrptionTStripePlanKey);
+        public static readonly PropertyInfo<Guid?> SubscriptionTStripePlanKeyProperty = RegisterProperty<Guid?>(c => c.SubscriptionTStripePlanKey);
 
-        public Guid? SubscrptionTStripePlanKey
+        public Guid? SubscriptionTStripePlanKey
         {
-            get => GetProperty(SubscrptionTStripePlanKeyProperty);
-            set => SetProperty(SubscrptionTStripePlanKeyProperty, value);
+            get => GetProperty(SubscriptionTStripePlanKeyProperty);
+            set => SetProperty(SubscriptionTStripePlanKeyProperty, value);
         }
 
         public static readonly PropertyInfo<Guid> MessageBoardKeyProperty = RegisterProperty<Guid>(c => c.MessageBoardKey);

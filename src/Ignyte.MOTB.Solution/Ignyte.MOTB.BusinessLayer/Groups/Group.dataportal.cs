@@ -25,7 +25,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             Key = data.Key;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
-            SubscrptionTStripePlanKey = data.SubscrptionTStripePlanKey;
+            SubscriptionTStripePlanKey = data.SubscriptionTStripePlanKey;
             MessageBoardKey = data.MessageBoardKey;
             Name = data.Name;
             IsPublic = data.IsPublic;
@@ -67,7 +67,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
                     IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext),
-                    SubscrptionTStripePlanKey = Guid.Empty,
+                    SubscriptionTStripePlanKey = Guid.Empty,
                 };
                 var result = await dal.InsertAsync(data);
                 Key = result.Key;
@@ -89,7 +89,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsOfficial = IsOfficial,
                     IsSubscriptionActive = IsSubscriptionActive,
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
-                    SubscrptionTStripePlanKey = SubscrptionTStripePlanKey ?? Guid.Empty,
+                    SubscriptionTStripePlanKey = SubscriptionTStripePlanKey,
                     IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive
                 };
                 dal.UpdateAsync(data);
@@ -133,7 +133,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsSubscriptionActive = IsSubscriptionActive,
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
                     IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
-                    SubscrptionTStripePlanKey = SubscrptionTStripePlanKey ?? Guid.Empty,
+                    SubscriptionTStripePlanKey = SubscriptionTStripePlanKey,
                     //GroupPricing = this.GroupPricing
                 };
                 await dal.UpdateAsync(item);

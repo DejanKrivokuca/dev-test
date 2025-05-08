@@ -342,7 +342,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsExtendedSubscriptionActive = g.IsExtendedSubscriptionActive ?? false,
                     IsSubscriptionExpireNotificationActive = g.IsSubscriptionExpireNotificationActive ?? false,
                     LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                    SubscrptionTStripePlanKey = g.SubscrptionTStripePlanKey ?? Guid.Empty,
+                    SubscriptionTStripePlanKey = g.SubscrptionTStripePlanKey,
                     NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
                     NumberOfTournaments = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].NumberOfTournaments : 0,
                     TournamentName = groupTournamentData.ContainsKey((Guid)g.Key) && groupTournamentData[(Guid)g.Key].NumberOfTournaments == 1
@@ -430,7 +430,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
-                    SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey,
+                    SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
                     IsOfficial = group.IsOfficial,
@@ -506,7 +506,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = group.IsPublic,
                     ShortName = group.ShortName,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId, //EntityConstants.TIdentityUserId,
-                    SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey.Equals(Guid.Empty) ? null : group.SubscrptionTStripePlanKey,
+                    SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey.Equals(Guid.Empty) ? null : group.SubscriptionTStripePlanKey,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     IsOfficial = group.IsOfficial,
                     CreatedBy = group.CreatedBy,
@@ -567,7 +567,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
                         dbGroup.IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive;
                         dbGroup.IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive;
-                        dbGroup.SubscrptionTStripePlanKey = group.SubscrptionTStripePlanKey;
+                        dbGroup.SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
                     }
@@ -771,7 +771,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 ShortName = element.ShortName,
                 IsOfficial = element.IsOfficial ?? false,
                 LeaderTIdentityUserId = element.LeaderTIdentityUserId,
-                SubscrptionTStripePlanKey = element.SubscrptionTStripePlanKey ?? Guid.Empty,
+                SubscriptionTStripePlanKey = element.SubscrptionTStripePlanKey,
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
                 IsSubscriptionActive = element.IsSubscriptionActive ?? false,
                 IsExtendedSubscriptionActive = element.IsExtendedSubscriptionActive ?? false,

@@ -97,7 +97,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                         if (groupToUnlock != null)
                         {
                             groupToUnlock.IsSubscriptionActive = true;
-                            groupToUnlock.SubscrptionTStripePlanKey = StripePlanYearlySubscription;
+                            groupToUnlock.SubscriptionTStripePlanKey = StripePlanYearlySubscription;
 
                             switch (subscriptionTypeString)
                             {
