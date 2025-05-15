@@ -83,6 +83,13 @@ else
             {
                 <div class="col-md-6 mb-4">
                     <div class="group-name-short-name-field-input-label">
+                        <label for="">@(vm.GetPropertyInfo(() => vm.Model.TeamIcon).FriendlyName)</label>
+                        <input @bind-value="@TeamIconValue" disabled />
+                        <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TeamIcon))"></CSLAMessages>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="group-name-short-name-field-input-label">
                         <label for="">@(vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName)</label>
                         <input @bind-value="@TeamNameValue" disabled />
                         <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></CSLAMessages>
@@ -98,17 +105,19 @@ else
             }
             else
             {
+                <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.TeamIcon))"></TextInputRow>
                 <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
                 <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
             }
         }
         else
         {
+            <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.TeamIcon))"></TextInputRow>
             <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
             <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
         }
 
-        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>
+        <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>
         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ConferenceRecord))"></TextInputRow>
         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.OverallRecord))"></TextInputRow>
         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Seed))"></IntegerInputRow>
@@ -126,6 +135,7 @@ else
                     <div class="container">
                         <FadeInUpTitle>Edit TournamentToTeam</FadeInUpTitle>
                         <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
+                            <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.TeamIcon))"></TextInputRow>
                             <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamName))"></TextInputRow>
                             <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.TeamShortName))"></TextInputRow>
                             <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Conference))"></TextInputRow>

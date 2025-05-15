@@ -10,5 +10,7 @@ public partial class ReadOnlyTeamInfo
     {
         Key = data.Key;
         Name = data.Name;
+        ShortName = data.ShortName;
+        Icon = data.Icon;
     }
 }

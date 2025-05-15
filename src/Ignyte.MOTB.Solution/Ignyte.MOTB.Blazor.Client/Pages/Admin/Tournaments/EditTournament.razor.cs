@@ -247,6 +247,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 {
                     _tournamentToTeamForEdit.TeamName = tournamentToTeamDTO.TeamName;
                     _tournamentToTeamForEdit.TeamShortName = tournamentToTeamDTO.TeamShortName;
+                    _tournamentToTeamForEdit.TeamIcon = tournamentToTeamDTO.TeamIcon;
                     _tournamentToTeamForEdit.Conference = tournamentToTeamDTO.Conference;
                     _tournamentToTeamForEdit.ConferenceRecord = tournamentToTeamDTO.ConferenceRecord;
                     _tournamentToTeamForEdit.OverallRecord = tournamentToTeamDTO.OverallRecord;
@@ -265,6 +266,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 Logger.LogError(ex, "Team update failed.");
                 TNS.ShowError("Team update failed.");
             }
+        }
+
+        private string Logo(TournamentToTeam t)
+        {
+            return string.IsNullOrEmpty(t.TeamIcon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.TeamIcon}";
         }
     }
 }

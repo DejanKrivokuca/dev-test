@@ -11,9 +11,6 @@ public partial class Team
     protected override void AddBusinessRules()
     {
         base.AddBusinessRules();
-        //BusinessRules.AddRule(new InfoText(NameProperty, "Team name (required)"));
-        //BusinessRules.AddRule(new CheckCase(NameProperty));
-        //BusinessRules.AddRule(new NoZAllowed(NameProperty));
         BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
     }
 
@@ -24,6 +21,7 @@ public partial class Team
         Key = data.Key;
         Name = data.Name;
         ShortName = data.ShortName;
+        Icon = data.Icon;
     }
 
     [Fetch]
@@ -44,6 +42,7 @@ public partial class Team
             {
                 Name = Name,
                 ShortName = ShortName,
+                Icon = Icon,
                 CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             var result = await dal.InsertAsync(data);
@@ -61,6 +60,7 @@ public partial class Team
                 Key = Key,
                 Name = Name,
                 ShortName = ShortName,
+                Icon = Icon,
                 LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             dal.UpdateAsync(data);
@@ -98,6 +98,7 @@ public partial class Team
                 Key = Key,
                 Name = Name,
                 ShortName = ShortName,
+                Icon = Icon,
                 LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             await dal.UpdateAsync(item);

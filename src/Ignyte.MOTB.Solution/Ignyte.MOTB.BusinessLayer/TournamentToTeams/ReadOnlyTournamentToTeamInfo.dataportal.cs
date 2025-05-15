@@ -11,6 +11,9 @@ public partial class ReadOnlyTournamentToTeamInfo
         Key = data.Key;
         TTournamentKey = data.TTournamentKey;
         TTeamKey = data.TTeamKey;
+        TeamName = data.TeamName;
+        TeamShortName = data.TeamShortName;
+        TeamIcon = data.TeamIcon;
         Conference = data.Conference;
         OverallRecord = data.OverallRecord;
         ConferenceRecord = data.ConferenceRecord;

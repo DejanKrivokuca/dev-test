@@ -89,20 +89,23 @@ else
                             <div class="row">
                                 <div class="col">
                                     <div class="table-responsive">
-                                    <QuickGrid Items="@vm.Model.TournamentToTeamItems.AsQueryable()" class="table table-bordered individual-group-table mb-0" Pagination="@_pagination">
-                                        <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true" />
-                                        <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true" />
+                                        <QuickGrid Items="@vm.Model.TournamentToTeamItems.AsQueryable()" class="table table-bordered individual-group-table mb-0" Pagination="@_pagination">
+                                            <TemplateColumn Context="tournamentToTeam" class="text-center team-logo-cell">
+                                                <img src="@Logo(tournamentToTeam)" alt="@tournamentToTeam.TeamName logo"/>
+                                            </TemplateColumn>
+                                            <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true"/>
 
-                                        <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
+                                            <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
                                                 <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
                                                 <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
-                                        </TemplateColumn>
-                                    </QuickGrid>
+                                            </TemplateColumn>
+                                        </QuickGrid>
                                     <Paginator State="@_pagination" />
                                     </div>
                                 </div>

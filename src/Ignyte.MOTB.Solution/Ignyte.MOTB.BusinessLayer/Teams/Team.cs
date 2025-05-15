@@ -39,6 +39,13 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             set => SetProperty(ShortNameProperty, value);
         }
 
+        public static readonly PropertyInfo<string?> IconProperty = RegisterProperty<string?>(c => c.Icon);
+        public string? Icon
+        {
+            get => GetProperty(IconProperty);
+            set => SetProperty(IconProperty, value);
+        }
+
         [Create, RunLocal]
         private void Create()
         {

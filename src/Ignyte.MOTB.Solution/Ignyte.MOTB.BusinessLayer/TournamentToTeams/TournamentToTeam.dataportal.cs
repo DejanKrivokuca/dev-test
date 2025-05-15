@@ -39,6 +39,7 @@ public partial class TournamentToTeam
         TTeamKey = data.TTeamKey;
         TeamName = data.TeamName;
         TeamShortName = data.TeamShortName;
+        TeamIcon = data.TeamIcon;
         Conference = data.Conference;
         OverallRecord = data.OverallRecord;
         ConferenceRecord = data.ConferenceRecord;
@@ -138,6 +139,7 @@ public partial class TournamentToTeam
         TTeamKey = data.TTeamKey;
         TeamName = data.TeamName;
         TeamShortName = data.TeamShortName;
+        TeamIcon = data.TeamIcon;
         Conference = data.Conference;
         OverallRecord = data.OverallRecord;
         ConferenceRecord = data.ConferenceRecord;
@@ -158,6 +160,7 @@ public partial class TournamentToTeam
                     TTeamKey = this.TTeamKey,
                     TeamName = this.TeamName,
                     TeamShortName = this.TeamShortName,
+                    TeamIcon = this.TeamIcon,
                     Conference = this.Conference,
                     OverallRecord = this.OverallRecord,
                     ConferenceRecord = this.ConferenceRecord,
@@ -211,6 +214,7 @@ public partial class TournamentToTeam
                 FantasyValue = FantasyValue,
                 TeamName = TeamName,
                 TeamShortName = TeamShortName,
+                TeamIcon = TeamIcon,
                 LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
             };
             await dal.UpdateWithTeamAsync(item);

@@ -30,6 +30,10 @@ else
         <table class="table table-bordered individual-group-table mt-5 bg-white">
             <tbody>
             <tr>
+                <td>@vm.GetPropertyInfo(() => vm.Model.TeamIcon).FriendlyName</td>
+                <td>@vm.Model.TeamIcon</td>
+            </tr>
+            <tr>
                 <td>@vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName</td>
                 <td>@vm.Model.TeamName</td>
             </tr>
@@ -74,37 +78,41 @@ else
                         <div class="col-md-12">
                             <table class="table table-bordered individual-group-table mt-5">
                                 <tbody>
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName</td>
-                                        <td>@vm.Model.TeamName</td>
-                                    </tr>
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.TeamShortName).FriendlyName</td>
-                                        <td>@vm.Model.TeamShortName</td>
-                                    </tr>
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.Conference).FriendlyName</td>
-                                        <td>@vm.Model.Conference</td>
-                                    </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.TeamIcon).FriendlyName</td>
+                                    <td>@vm.Model.TeamIcon</td>
+                                </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.TeamName).FriendlyName</td>
+                                    <td>@vm.Model.TeamName</td>
+                                </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.TeamShortName).FriendlyName</td>
+                                    <td>@vm.Model.TeamShortName</td>
+                                </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.Conference).FriendlyName</td>
+                                    <td>@vm.Model.Conference</td>
+                                </tr>
 
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.ConferenceRecord).FriendlyName</td>
-                                        <td>@vm.Model.ConferenceRecord</td>
-                                    </tr>
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.OverallRecord).FriendlyName</td>
-                                        <td>@vm.Model.OverallRecord</td>
-                                    </tr>
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.Seed).FriendlyName</td>
-                                        <td>@vm.Model.Seed</td>
-                                    </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.ConferenceRecord).FriendlyName</td>
+                                    <td>@vm.Model.ConferenceRecord</td>
+                                </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.OverallRecord).FriendlyName</td>
+                                    <td>@vm.Model.OverallRecord</td>
+                                </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.Seed).FriendlyName</td>
+                                    <td>@vm.Model.Seed</td>
+                                </tr>
 
 
-                                    <tr>
-                                        <td>@vm.GetPropertyInfo(() => vm.Model.FantasyValue).FriendlyName</td>
-                                        <td>@vm.Model.FantasyValue</td>
-                                    </tr>
+                                <tr>
+                                    <td>@vm.GetPropertyInfo(() => vm.Model.FantasyValue).FriendlyName</td>
+                                    <td>@vm.Model.FantasyValue</td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>

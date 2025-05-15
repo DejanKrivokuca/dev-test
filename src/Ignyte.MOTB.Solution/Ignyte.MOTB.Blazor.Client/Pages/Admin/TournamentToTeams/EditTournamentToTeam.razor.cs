@@ -28,6 +28,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
         private bool _showSelectTeam = false;
 
+        private string TeamIconValue
+        {
+            get => (string)vm.GetPropertyInfo(() => vm.Model.TeamIcon).Value;
+            set => vm.GetPropertyInfo(() => vm.Model.TeamIcon).Value = value;
+        }
+
         private string TeamNameValue
         {
             get => (string)vm.GetPropertyInfo(() => vm.Model.TeamName).Value;
@@ -110,6 +116,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                     vm.Model.FantasyValue = TournamentToTeamForEdit.FantasyValue;
                     vm.Model.TeamName = TournamentToTeamForEdit.TeamName;
                     vm.Model.TeamShortName = TournamentToTeamForEdit.TeamShortName;
+                    vm.Model.TeamIcon = TournamentToTeamForEdit.TeamIcon;
                     vm.Model.TTeamKey = TournamentToTeamForEdit.TTeamKey;
                     _currentOperation = PageOperation.Edit;
                 }
@@ -150,6 +157,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 Key = vm.Model.Key,
                 TeamName = vm.Model.TeamName,
                 TeamShortName = vm.Model.TeamShortName,
+                TeamIcon = vm.Model.TeamIcon,
                 TTeamKey = vm.Model.TTeamKey,
                 Conference = vm.Model.Conference,
                 ConferenceRecord = vm.Model.ConferenceRecord,

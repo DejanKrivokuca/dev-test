@@ -8,6 +8,7 @@ namespace Ignyte.MOTB.DataAccess.Teams
         public Guid? Key { get; set; }
         [Required] [StringLength(100)] public string Name { get; set; } = "";
         [Required] [StringLength(25)] public string ShortName { get; set; } = "";
+        [Required] [StringLength(100)] public string? Icon { get; set; } = "";
     }
 }
 

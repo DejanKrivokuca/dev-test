@@ -1,13 +1,10 @@
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.DataAccess.Teams.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 {
@@ -28,7 +25,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         QuickGrid<Team> _teamListGrid = new();
         public bool IsInteractive { get; set; }
 
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
         private string _nameFilter = string.Empty;
         private string _shortNameFilter = string.Empty;
         private string _renderMode = "unknown";
@@ -38,11 +34,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
-        
-        public ListTeam()
-        {
 
-        }
 
         /// <summary>
         /// 
@@ -110,32 +102,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _teamListGrid.RefreshDataAsync();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
@@ -148,63 +114,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainTeamListQueryPageObject = new TeamListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainTeamListQueryPageObject);
-                await vm.RefreshAsync(() => teamListPortal.FetchAsync(mainJsonData, ""));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    var mainTeamListQueryPageObject = new TeamListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainTeamListQueryPageObject);
+                    await vm.RefreshAsync(() => teamListPortal.FetchAsync(mainJsonData, ""));
+
+                    DefineItemsProviderLambda();
+                }
 
                 if (successSave)
                 {
                     TNS.ShowSuccess("Successfully saved team");
                 }
 
-                _teamListProvider = async req =>
-                {
-                    try
-                    {
-                        var teamListQueryPageObject = new TeamListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = _nameFilter.Trim(),
-                            ShortNameSearchTerm = _shortNameFilter.Trim(),
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(teamListQueryPageObject);
-                        await vm.RefreshAsync(() => teamListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyTeamListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        // var criteria = teamListQueryPageObject != null ? new TeamListQueryPageObjectCriteria(teamListQueryPageObject) : new TeamListQueryPageObjectCriteria(new TeamListQueryPageObject());
-                        // await vm.RefreshAsync(() => teamListPortal.FetchAsync(criteria));
-                        // _totalCount = (await teamListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Team>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError($"Data fetch failed: {ex.Message}");
-                        
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<Team>(
-                            items: (List<Team>) [],
-                            totalItemCount: 0);
-                    }
-                };
             }
             catch (Exception ex)
             {
@@ -214,31 +138,59 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pageIndex"></param>
-        /// <returns></returns>
-        private async Task GoToPageAsync(int pageIndex)
+        private void DefineItemsProviderLambda()
         {
-            await _pagination.SetCurrentPageIndexAsync(pageIndex);
+
+            _teamListProvider = async req =>
+            {
+                try
+                {
+                    var teamListQueryPageObject = new TeamListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameFilter.Trim(),
+                        ShortNameSearchTerm = _shortNameFilter.Trim(),
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(teamListQueryPageObject);
+                    await vm.RefreshAsync(() => teamListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyTeamListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Team>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Team>(
+                        items: (List<Team>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pageIndex"></param>
-        /// <returns></returns>
-        private string? PageButtonClass(int pageIndex)
-            => _pagination.CurrentPageIndex == pageIndex ? "current" : null;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pageIndex"></param>
-        /// <returns></returns>
-        private string? AriaCurrentValue(int pageIndex)
-            => _pagination.CurrentPageIndex == pageIndex ? "page" : null;
+        private string Logo(Team t)
+        {
+            return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.Icon}";
+        }
     }
 }
 

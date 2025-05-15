@@ -241,7 +241,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     Name = team.Name,
                     ShortName = team.ShortName,
-                    CreatedBy = team.CreatedBy
+                    CreatedBy = team.CreatedBy,
+                    Icon = team.Icon
                 };
 
                 await dbTeam.InsertAsync(true);
@@ -276,6 +277,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbTeam.Name = team.Name;
                         dbTeam.ShortName = team.ShortName;
                         dbTeam.LastUpdatedBy = team.LastUpdatedBy;
+                        dbTeam.Icon = team.Icon;
 
                         await dbTeam.UpdateAsync();
                     }
@@ -377,7 +379,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 Key = team.Key,
                 Name = team.Name,
-                ShortName = team.ShortName
+                ShortName = team.ShortName,
+                Icon = team.Icon,
             };
         }
 

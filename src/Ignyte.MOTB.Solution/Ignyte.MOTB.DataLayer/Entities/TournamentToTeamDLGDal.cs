@@ -313,6 +313,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         ShortName = tournamentToTeam.TeamShortName,
                         Name = tournamentToTeam.TeamName,
+                        Icon = tournamentToTeam.TeamIcon,
                         CreatedBy = tournamentToTeam.CreatedBy
                     };
                     await dbTeam.InsertAsync(true);
@@ -405,6 +406,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         dbTeam.ShortName = tournamentToTeam.TeamShortName;
                         dbTeam.Name = tournamentToTeam.TeamName;
+                        dbTeam.Icon = tournamentToTeam.TeamIcon;
                         dbTeam.LastUpdatedBy = tournamentToTeam.LastUpdatedBy;
                         await dbTeam.UpdateAsync();
                     }
@@ -537,7 +539,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Seed = dbTournamentToTeam.Seed,
                 FantasyValue = dbTournamentToTeam.FantasyValue,
                 TeamName = dbTeam is not null ? dbTeam.Name : "",
-                TeamShortName = dbTeam is not null ? dbTeam.ShortName : ""
+                TeamShortName = dbTeam is not null ? dbTeam.ShortName : "",
+                TeamIcon = dbTeam?.Icon,
             };
         }
 

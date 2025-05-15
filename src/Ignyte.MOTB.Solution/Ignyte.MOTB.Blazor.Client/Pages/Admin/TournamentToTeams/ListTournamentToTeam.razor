@@ -48,6 +48,7 @@ else
     if (AsComponent) 
     {
         <QuickGrid ItemsProvider="@_tournamentToTeamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentToTeamListGrid">
+            <PropertyColumn Property="@(p => p.TeamIcon)" Title="Team icon" class="align-middle text-start name-width"/>
             <PropertyColumn Property="@(p => p.TeamName)" Title="Team name" class="align-middle text-start name-width" Sortable="true"/>
             <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short team name" class="align-middle text-start name-width" Sortable="true"/>
             <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start name-width" Sortable="true"/>
@@ -96,6 +97,7 @@ else
                         <div class="individual-group-table-total-section">
                             @* <QuickGrid Items="@vm.Model.AsQueryable()" class="table table-striped" Pagination="@_pagination">  *@
                             <QuickGrid ItemsProvider="@_tournamentToTeamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentToTeamListGrid">
+                                <PropertyColumn Property="@(p => p.TeamIcon)" Title="Team icon" class="align-middle text-start name-width"/>
                                 <PropertyColumn Property="@(p => p.TeamName)" Title="Team name" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short team name" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start name-width" Sortable="true" />

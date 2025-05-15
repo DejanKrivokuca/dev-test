@@ -12,7 +12,6 @@
 
 @if (AsComponent)
 {
-    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
     <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 else
@@ -23,20 +22,19 @@ else
 
     <PageTitle>Edit team</PageTitle>
     <RenderModeComponent>@_renderMode</RenderModeComponent>
-
-    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-
-    @if (vm.Exception is not null)
-    {
-        <p class="alert-danger">@vm.Exception.ToString()</p>
-    }
 }
 
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Team ...</p>
+        <p>Loading Team App ...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Team Model...</p>
     </StaticText>
 }
 else
@@ -47,6 +45,10 @@ else
             <div class="row mb-child-remove mt-4">
                 <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                 <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Icon))"></TextInputRow>
+                <div class="team-logo-cell">
+                    <img src="@Logo(vm.Model)" alt="@vm.Model.Name logo"/>
+                </div>
             </div>
         </div>
         <BackDeleteSaveGroup>
@@ -56,13 +58,17 @@ else
     }
     else
     {
-        <MainContainer>
+        <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section">
                 <div class="container">
                     <FadeInUpTitle>Edit Team</FadeInUpTitle>
                     <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                        <TextInputRow IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Icon))"></TextInputRow>
+                        <div class="team-logo-cell">
+                            <img src="@Logo(vm.Model)" alt="@vm.Model.Name logo"/>
+                        </div>
                         <BackDeleteSaveGroup>
                             <a class="back-btn" href="/administrator/teams">Back to Teams</a>
                             <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTeam(Key))">Delete</a>
@@ -71,8 +77,6 @@ else
                     </div>
                 </div>
             </section>
-        </MainContainer>
+        </TelerikRootComponent>
     }
-
 }
-

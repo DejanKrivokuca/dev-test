@@ -1,3 +1,4 @@
+using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -31,30 +32,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
@@ -66,15 +43,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            if (Key is null)
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                await vm.RefreshAsync(() => teamPortal.CreateAsync());
-                _currentOperation = PageOperation.Add;
-            }
-            else
-            {
-                await vm.RefreshAsync(() => teamPortal.FetchAsync(Key));
-                _currentOperation = PageOperation.Edit;
+                IsInteractive = true;
+                if (Key is null)
+                {
+                    await vm.RefreshAsync(() => teamPortal.CreateAsync());
+                    _currentOperation = PageOperation.Add;
+                }
+                else
+                {
+                    await vm.RefreshAsync(() => teamPortal.FetchAsync(Key));
+                    _currentOperation = PageOperation.Edit;
+                }
             }
         }
 
@@ -90,6 +71,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 Key = vm.Model.Key,
                 Name = vm.Model.Name,
                 ShortName = vm.Model.ShortName,
+                Icon = vm.Model.Icon
             };
 
             try
@@ -171,6 +153,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 Logger.LogError("Team save failed: {ExceptionObject}", ex.Message);
                 TNS.ShowError($"Team save failed: {ex.Message}");
             }
+        }
+
+        private string Logo(Team t)
+        {
+            return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.Icon}";
         }
     }
 }

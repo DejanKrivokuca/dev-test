@@ -44,6 +44,14 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
             private set => LoadProperty(TeamShortNameProperty, value);
         }
 
+        public static readonly PropertyInfo<string?> TeamIconProperty = RegisterProperty<string?>(c => c.TeamIcon, friendlyName: "Team icon");
+
+        public string? TeamIcon
+        {
+            get => GetProperty(TeamIconProperty);
+            private set => LoadProperty(TeamIconProperty, value);
+        }
+
         public static readonly PropertyInfo<string> ConferenceProperty = RegisterProperty<string>(c => c.Conference);
         [Required]
         public string Conference

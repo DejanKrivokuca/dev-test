@@ -2,13 +2,14 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTeam_Update
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:21 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2025-05-14 14:40:41
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@Name nvarchar(100)  
 		@ShortName nvarchar(25)  
+		@Icon nvarchar(100) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -26,6 +27,7 @@ CREATE PROCEDURE [dbo].[gsp_TTeam_Update]
 @Key uniqueidentifier , 
 @Name nvarchar(100) , 
 @ShortName nvarchar(25) , 
+@Icon nvarchar(100) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -37,12 +39,20 @@ AS
 
 SET NOCOUNT ON
 
+
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
 -- UPDATE a row in the table
 UPDATE [dbo].[TTeam]
 SET
 	[Key] = @Key ,
 	[Name] = @Name ,
 	[ShortName] = @ShortName ,
+	[Icon] = @Icon ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,

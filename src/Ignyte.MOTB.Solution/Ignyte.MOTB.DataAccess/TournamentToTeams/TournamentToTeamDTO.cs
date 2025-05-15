@@ -11,6 +11,7 @@ namespace Ignyte.MOTB.DataAccess.TournamentToTeams
         [Required] public Guid TTeamKey { get; set; }
         [Required] [StringLength(100)] public string TeamName { get; set; } = "";
         [Required] [StringLength(25)] public string TeamShortName { get; set; } = "";
+        [StringLength(100)] public string? TeamIcon { get; set; }
         [Required] [StringLength(50)] public string Conference { get; set; } = "";
         [Required] [StringLength(7)] public string OverallRecord { get; set; } = "";
         [Required] [StringLength(7)] public string ConferenceRecord { get; set; } = "";

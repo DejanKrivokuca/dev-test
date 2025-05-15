@@ -31,6 +31,13 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             get => GetProperty(ShortNameProperty);
             private set => LoadProperty(ShortNameProperty, value);
         }
+
+        public static readonly PropertyInfo<string?> IconProperty = RegisterProperty<string?>(c => c.Icon);
+        public string? Icon
+        {
+            get => GetProperty(IconProperty);
+            private set => LoadProperty(IconProperty, value);
+        }
     }
 }
 

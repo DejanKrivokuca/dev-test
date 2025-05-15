@@ -2,6 +2,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public static class Constants
     {
+        public static class TeamLogos
+        {
+            public const string Default = "_content/Ignyte.MOTB.RazorComponents/Icons/shield-crossed-out.png";
+            public const string Path = "assets/images/teams/";
+        }
+
         public static class Payment
         {
             public static class Stripe

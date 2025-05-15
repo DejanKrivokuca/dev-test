@@ -1320,6 +1320,15 @@ textarea {
             font-weight: 400;
         }
 
+.team-logo-cell {
+    vertical-align: middle;
+}
+
+.team-logo-cell img {
+    width: 100%;
+    max-width: 40px;
+    height: auto;
+}
 
 .table-number-section {
     width: 4%;

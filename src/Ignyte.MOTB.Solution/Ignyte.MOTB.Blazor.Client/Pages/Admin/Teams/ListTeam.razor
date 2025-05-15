@@ -10,7 +10,6 @@
 
 @if(AsComponent)
 {
-    <p class="alert-danger">@vm.ViewModelErrorText</p>    
     <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 else
@@ -24,19 +23,21 @@ else
 
     <PageTitle>Teams</PageTitle>
     <RenderModeComponent>@_renderMode</RenderModeComponent>
-
-    <p class="alert-danger">@vm.ViewModelErrorText</p>
-    @if (vm.Exception is not null)
-    {
-        <p class="alert-danger">@vm.Exception.ToString()</p>
-    }
 }
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Teams...</p>
+            <p>Loading Teams App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Teams Data...</p>
         </h4>
     </StaticText>
 }
@@ -50,6 +51,14 @@ else
                 <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                     <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.Icon)" Title="Icon path" class="align-middle text-start value-width"  />
+                    <TemplateColumn Context="team" class="text-center multi-button-rounded" Title="Icon">
+                        <div class="bracket-team">
+                            <div class="bracket-team-logo">
+                                <img src="@Logo(team)" alt="@team.Name logo"/>
+                            </div>
+                        </div>
+                    </TemplateColumn>
 
                     <TemplateColumn Context="team" class="text-center multi-button-rounded">
                         <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
@@ -63,7 +72,7 @@ else
     }
     else
     {
-        <MainContainer>
+        <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section">
                 <div class="container">
 
@@ -95,6 +104,10 @@ else
                             <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.Icon)" Title="Icon path" class="align-middle text-start value-width" />
+                                <TemplateColumn Context="team" class="text-center team-logo-cell" Title="Icon">
+                                    <img src="@Logo(team)" alt="@team.Name logo" />
+                                </TemplateColumn>
 
                                 <TemplateColumn Context="team" class="text-center multi-button-rounded">
                                     <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
@@ -107,7 +120,6 @@ else
                     </div>
                 </div>
             </section>
-        </MainContainer>
+        </TelerikRootComponent>
     }
-
 }
