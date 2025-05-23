@@ -262,14 +262,20 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         private void SetShowStatsTab(List<Setting> settings)
         {
             var showStatsTabSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowStatisticTabsKey);
-            if (showStatsTabSetting != null && showStatsTabSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+            if (showStatsTabSetting != null)
             {
-                ShowStatsTab = true;
+                if (showStatsTabSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+                {
+                    ShowStatsTab = true;
+                }
+                else
+                {
+                    ShowStatsTab = false;
+                }
             }
             else
             {
                 CustomComponentBaseLogger.LogError("ShowStatisticTabsKey: {SettingsKey} does not exist", Constants.Settings.ShowStatisticTabsKey);
-                ShowStatsTab = false;
             }
         }
 
@@ -280,14 +286,20 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         private void SetShowRenderMode(List<Setting> settings)
         {
             var showRenderModeSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowRenderModeKey);
-            if (showRenderModeSetting is not null && showRenderModeSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+            if (showRenderModeSetting is not null)
             {
-                ShowRenderMode = true;
+                if (showRenderModeSetting.Value.ToUpper().Equals(Constants.Settings.ON))
+                {
+                    ShowRenderMode = true;
+                }
+                else
+                {
+                    ShowRenderMode = false;
+                }
             }
             else
             {
                 CustomComponentBaseLogger.LogError("ShowRenderModeKey: {SettingsKey} does not exist", Constants.Settings.ShowRenderModeKey);
-                ShowRenderMode = false;
             }
         }
 

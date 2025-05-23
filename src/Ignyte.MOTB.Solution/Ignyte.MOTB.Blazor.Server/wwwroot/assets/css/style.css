@@ -38,16 +38,29 @@
     src: url(../fonts/poppins-font/Poppins-Thin.ttf), format('ttf');
 }
 
-
-/* josefin-sans-font start */
+/* Twentieth Century font start */
 @import url('https://fonts.cdnfonts.com/css/tw-cen-mt');
 
 @font-face {
     src: url(../fonts/tw-cen-mt-font/Tw\ Cen\ MT.ttf), format('ttf');
 }
-/* josefin-sans-font end*/
+/* Twentieth Century font end*/
 
 
+:root {
+    --bracket-item-w-280: 280px;
+    --bracket-item-w-220: 220px;
+    --bracket-item-w-184: 184px;
+    --bracket-item-16-half-width: var(--bracket-item-w-184);
+    --bracket-item-margin-bottom: 11px;
+    --bracket-game-wrap-height: 80px;
+    --bracket-col-margin-right: 60px;
+    --bracket-col-64-margin-right: 20px;
+    --bracket-col-16-half-margin: 16px;
+    --title-support-v-space-mobile: 35px;
+    --round-title-height-margin: 44px;
+    --bracket-team-logo-size: 20px;
+}
 
 /** BASIC CSS **/
 
@@ -117,10 +130,6 @@ a {
     outline: none;
     color: #4b5460;
 }
-
-    a:focus {
-        outline: none;
-    }
 
     a:focus {
         outline: none;
@@ -4656,13 +4665,20 @@ h6.group-subtitle {
 }
 
 .bracket-tournament-filter-button button {
-    color: #9095B5;
+    color: #686c82;
     font-size: 19px;
     display: inline-block;
     margin-right: 30px;
     padding-bottom: 20px;
     border-bottom: 5px solid transparent;
+    background: transparent;
+    min-width: 40px;
+    text-align: center;
 }
+
+    .bracket-tournament-filter-button button:hover {
+        color: #383d5f;
+    }
 
 .bracket-tournament-filter-button {
     border-bottom: 2px solid #DFE1ED;
@@ -5702,6 +5718,29 @@ ul.blue-dot {
     border-radius: 1rem !important
 }
 
+.z-0 {
+    z-index: 0 !important;
+}
+
+.z-1 {
+    z-index: 1 !important;
+}
+
+.z-2 {
+    z-index: 2 !important;
+}
+
+.z-3 {
+    z-index: 3 !important;
+}
+
+.z-4 {
+    z-index: 4 !important;
+}
+
+.z-5 {
+    z-index: 5 !important;
+}
 
 .cursor-pointer-blue-line:hover {
     border-color: #00BAF2 !important;
@@ -5847,38 +5886,7 @@ ul.blue-dot {
 
 /* global and helpers end */
 
-/* bracket control start */
 
-@media (max-width: 991.98px) {
-    .tournamentbracket-bracket-scrollable-down-lg {
-        overflow-x: auto;
-    }
-
-        .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
-            width: 990px;
-        }
-}
-
-.tournamentbracket-bracket-scrollable-64 {
-    overflow-x: auto;
-    width: 100%;
-    max-width: initial;
-}
-
-    .tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
-        width: 1840px;
-        max-width: initial;
-        margin: auto auto;
-    }
-
-
-
-    .tournamentbracket-bracket-scrollable-64 .container {
-        width: 100%;
-        max-width: initial;
-    }
-
-/* bracket control end */
 
 
 /* bootstrap mod start */

@@ -156,6 +156,71 @@ $(".filter-button").click(function () {
 	$(this).addClass("active-filter-btn");
 });
 
+
+
+// Bracket 16 Mobile Jump to position
+
+$("#btn-16-first-round").click(function () {
+    console.log("first round clicked");
+	$('#bracket-16-mobile-main').removeClass();
+	$('#bracket-16-mobile-main').addClass("filter-section filter first-round tb-16-first-round");
+});
+
+$("#btn-16-second-round").click(function () {
+    console.log("second round clicked");
+	$('#bracket-16-mobile-main').removeClass();
+	$('#bracket-16-mobile-main').addClass("filter-section filter first-round tb-16-second-round");
+});
+
+$("#btn-16-final-four").click(function () {
+    console.log("final four clicked");
+	$('#bracket-16-mobile-main').removeClass();
+	$('#bracket-16-mobile-main').addClass("filter-section filter first-round tb-16-third-round");
+});
+
+$("#btn-16-championship").click(function () {
+    console.log("championship clicked");
+	$('#bracket-16-mobile-main').removeClass();
+	$('#bracket-16-mobile-main').addClass("filter-section filter first-round tb-16-third-round tb-16-championship");
+});
+
+
+// Bracket 64 Left-Right Mobile Jump to position
+
+$("#btn-64-lr-first-round").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-first-round");
+});
+
+$("#btn-64-lr-second-round").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-second-round");
+});
+
+$("#btn-64-lr-sweet-16").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-sweet-16");
+});
+
+$("#btn-64-lr-elite-8").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-elite-8");
+});
+
+$("#btn-64-lr-final-four").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-final-four");
+});
+
+$("#btn-64-lr-championship").click(function () {
+	$('#bracket-64-lr-mobile-main').removeClass();
+	$('#bracket-64-lr-mobile-main').addClass("filter-section filter first-round tb-64-lr-final-four tb-64-lr-championship");
+});
+
+
+
+// Wow animation
+
 wow = new WOW(
 	{
 

@@ -4,10 +4,42 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
     {
         public static class TeamLogos
         {
-            public const string Default = "_content/Ignyte.MOTB.RazorComponents/Icons/shield-crossed-out.png";
+            public const string Default = "assets/images/teams/team-unknown-logo.png";
             public const string Path = "assets/images/teams/";
         }
 
+        public static class RoundNames
+        {
+            public const string Final = "Final";
+            public const string SemiFinals = "Semi-finals";
+            public const string QuarterFinals = "Quarter-finals";
+
+            // Defined as constants for numbered rounds
+            public const string RoundOf16 = "Round of 16";
+            public const string RoundOf32 = "Round of 32";
+            public const string RoundOf64 = "Round of 64";
+            public const string RoundOf128 = "Round of 128";
+            public const string RoundOf256 = "Round of 256";
+            public const string RoundOf512 = "Round of 512";
+            public const string RoundOf1024 = "Round of 1024";
+
+            public const string Unknown = "Unknown Round";
+
+            public static string GetRoundName(int round)
+            {
+                return round switch
+                {
+                    16 => "Round of 16",
+                    32 => "Round of 32",
+                    64 => "Round of 64",
+                    128 => "Round of 128",
+                    256 => "Round of 256",
+                    512 => "Round of 512",
+                    1024 => "Round of 1024",
+                    _ => "Unknown Round"
+                };
+            }
+        }
         public static class Payment
         {
             public static class Stripe

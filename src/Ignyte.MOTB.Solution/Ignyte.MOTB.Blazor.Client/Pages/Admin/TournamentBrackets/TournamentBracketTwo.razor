@@ -1,0 +1,29 @@
+﻿@page "/administrator/tournamentbrackettwo/view/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
+@inherits CustomComponentBase
+
+@rendermode InteractiveAuto
+
+@if (CurrentBracketData != null && _tournament != null)
+{
+    <div class="container-fluid container-lg">
+        <FadeInUpTitle>Tournament@_tournament?.Name - Bracket first edit</FadeInUpTitle>
+    </div>
+
+    <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData"></Bracket>
+
+    <div class="container-fluid container-lg">
+        <div class="group-create-cancel-create-btn mb-4">
+            <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container-fluid container-lg">
+        <div class="row">
+            <h2>Loading bracket...</h2>
+        </div>
+    </div>
+}

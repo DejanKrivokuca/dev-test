@@ -1,0 +1,18 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@inherits CustomComponentBase
+
+
+<div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
+    <section class="individual-group-table-section for-desktop individual-bracket-section">
+        <div class="my-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+            <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" />
+        </div>
+    </section>
+
+    <section class="individual-group-table-section new-tournament-section for-mobile">
+        <div class="my-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+            <BracketMobile BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" />
+        </div>
+    </section>
+</div>
+

@@ -1,0 +1,79 @@
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+<div class="bracket-item @CssClass" style="@(Game.IsVirtual ? "visibility:hidden;" : null)">
+    <div class="bracket-game-wrap @WinnerBigLogo">
+        @if (Game.IsBye)
+        {
+            if (Top is null)
+            {
+                <!-- Bottom team -->
+                <BracketTeam Team="Bottom"
+                             Score="BottomScore"
+                             IsWinner="Game.BottomIsWinner"
+                             WinnerSelected="Game.WinnerSelected"
+                             IsInFinalGame="IsInFinalGame"
+                             ShowBigLogo="@(Top is null)"/>
+            }
+
+            if (Bottom is null)
+            {
+                <!-- Top team -->
+                <BracketTeam Team="Top"
+                             Score="TopScore"
+                             IsWinner="Game.TopIsWinner"
+                             WinnerSelected="Game.WinnerSelected"
+                             IsInFinalGame="IsInFinalGame"
+                             ShowBigLogo="@(Bottom is null)"/>
+            }
+        }
+        else
+        {
+            @if (Bottom is not null && Top is not null)
+            {
+                <div class="bracket-series-header">Final</div>
+            }
+
+            if (Top is null)
+            {
+                <BracketTeam IsEmpty="true"/>
+            }
+            else
+            {
+                <!-- Top team -->
+                <BracketTeam Team="Top"
+                             Score="TopScore"
+                             IsWinner="Game.TopIsWinner"
+                             IsInFinalGame="IsInFinalGame"
+                             WinnerSelected="Game.WinnerSelected"/>
+            }
+
+            if (Bottom is null)
+            {
+                <BracketTeam IsEmpty="true"/>
+            }
+            else
+            {
+                <!-- Top team -->
+                <BracketTeam Team="Bottom"
+                             Score="BottomScore"
+                             IsWinner="Game.BottomIsWinner"
+                             IsInFinalGame="IsInFinalGame"
+                             WinnerSelected="Game.WinnerSelected"/>
+            }
+        }
+    </div>
+</div>
+
+
+@code {
+    [Parameter] public GameTwo Game { get; set; } = default!;
+    [Parameter] public string CssClass { get; set; } = "";
+    [Parameter] public bool IsInFinalGame { get; set; }
+
+
+    private TeamTwo? Top            => Game.Top;
+    private TeamTwo? Bottom        => Game.Bottom;
+    private int?  TopScore      => Game.TopScore;
+    private int?  BottomScore   => Game.BottomScore;
+
+    private string WinnerBigLogo => Game.IsBye ? "winner-logo-big" : "";
+}

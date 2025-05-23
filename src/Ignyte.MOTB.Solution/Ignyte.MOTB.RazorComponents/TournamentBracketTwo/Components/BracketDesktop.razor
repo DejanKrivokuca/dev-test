@@ -1,0 +1,83 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+@using Newtonsoft.Json
+<CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
+    <div class="tournament-bracket-section">
+        <div class="container-fluid overflow-h">
+            <div class="bracket-main-wrap bracket-item-w-220">
+                @foreach (var round in Rounds)
+                {
+                    <div class="bracket-col">
+                        <h3>@round.Name</h3>
+
+                        @foreach (var pair in round.Games.Chunk(2))
+                        {
+                            <div class="bracket-row @RowSizeClass(round)">
+                                @if (round.Name == "Final")
+                                {
+                                    <BracketGame Game="pair[0]" CssClass="bracket-item-v-center" IsInFinalGame="true" />
+                                }
+                                else
+                                {
+                                    <BracketGame Game="pair[0]" CssClass="bracket-item-top" />
+                                    <BracketGame Game="pair[1]" CssClass="bracket-item-bottom" />
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</CascadingValue>
+
+@code {
+
+    [Parameter] public int BracketSize { get; set; } = 16;
+    [Parameter] public string TeamsLogoPath { get; set; } = Constants.TeamLogos.Path;
+    [Parameter] public BracketData? CurrentBracketData { get; set; }
+    public required IReadOnlyList<RoundTwo> Rounds;
+
+    protected override Task OnInitializedAsync()
+    {
+        base.OnInitializedAsync();
+
+
+        if (CurrentBracketData is null)
+        {
+            throw new ArgumentNullException(nameof(CurrentBracketData), "CurrentBracketData cannot be null or empty.");
+        }
+        else
+        {
+            Rounds = BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private string RowSizeClass(RoundTwo r)
+    {
+        if (r.Name == "Final")
+        {
+            var valueToReturn = BracketSize switch
+            {
+                4 => "bracket-row-4-final",
+                8 => "bracket-row-8-final",
+                12 => "bracket-row-16-final",
+                16 => "bracket-row-16-final",
+                32 => "bracket-row-32-final",
+                64 => "bracket-row-64-final",
+                128 => "bracket-row-128-final",
+                _ => "bracket-row-16-final"
+            };
+
+            return valueToReturn;
+        }
+        else
+        {
+            return r.RowSize == 1 ? string.Empty : $"bracket-row-size-{r.RowSize}";
+        }
+    }
+}
