@@ -10,6 +10,7 @@
 @using Ignyte.MOTB.BusinessLayer.Games
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.Entries
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 @using Telerik.SvgIcons
@@ -33,6 +34,8 @@
 @inject IChildDataPortal<Game> gameChildPortal
 @inject ViewModel<TraditionalEntry> traditionalEntryViewModel
 @inject ViewModel<Game> gameViewModel
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
 @inject ILogger<TraditionalEntry> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -51,7 +54,7 @@ else if (traditionalEntryViewModel.Model == null || CurrentTournament == null ||
 }
 else
 {
-    @if (vmGroup.Model.IsSubscriptionActive)
+    @if (GroupSubscriptionActive())
     {
         @if (IsEntryOwner == true)
         {

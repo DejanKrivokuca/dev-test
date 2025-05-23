@@ -107,28 +107,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         _isLeader = true;
                     }
 
-                    var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
-                    {
-                        Skip = 0,
-                        Take = int.MaxValue,
-                        SortBy = "DateTimePurchased",
-                        SortDirection = SortDirection.Descending,
-                        UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
-                        GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
-                    };
-
-                    string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
-                    await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
-
-                    if (vmPaymentRecordList?.Model.Count > 0)
-                    {
-                        var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
-                        Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
-                        if (subscriptionValidTo != null)
-                        {
-                            _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
-                        }
-                    }
+                    await GetSubscriptionValidTo();
                 }
             }
             catch (Exception ex)
@@ -136,6 +115,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 TNS.ShowError($"Failed to load group: {ex.Message}");
                 Logger.LogError(ex, "Initialization failed.");
                 // Optionally log the error
+            }
+        }
+
+        /// <summary>
+        /// Try to fetch valid to days for subscription
+        /// </summary>
+        /// <returns></returns>
+        private async Task GetSubscriptionValidTo()
+        {
+            var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                SortBy = "DateTimePurchased",
+                SortDirection = SortDirection.Descending,
+                UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
+                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+            };
+
+            string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+            await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+
+            if (vmPaymentRecordList?.Model.Count > 0)
+            {
+                var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
+                Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
+                if (subscriptionValidTo != null)
+                {
+                    _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                }
             }
         }
 

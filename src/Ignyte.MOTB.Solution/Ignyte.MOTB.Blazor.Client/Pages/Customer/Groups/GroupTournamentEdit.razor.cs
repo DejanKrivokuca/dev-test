@@ -5,6 +5,7 @@ using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -29,6 +30,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
+        private int _validToDays = -1;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -89,22 +91,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -115,50 +102,56 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
-
-
-                var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
-                tournamentKey = groupToTournament.TTournamentKey;
-                gameTypeKey = groupToTournament.TGameTypeKey;
-
-
-                if (groupToTournament != null)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    CurrentGroupToTournament = groupToTournament;
-                    CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
-                    groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
-                    await vmGroup.RefreshAsync(() => groupDataPortal.FetchAsync(groupToTournament.TGroupKey));
+                    IsInteractive = true;
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                    await IsCreateActionAllowed(groupToTournament);
+
+                    var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
+                    tournamentKey = groupToTournament.TTournamentKey;
+                    gameTypeKey = groupToTournament.TGameTypeKey;
+
+
+                    if (groupToTournament != null)
+                    {
+                        CurrentGroupToTournament = groupToTournament;
+                        CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                        groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+                        await vmGroup.RefreshAsync(() => groupDataPortal.FetchAsync(groupToTournament.TGroupKey));
+
+                        await IsCreateActionAllowed(groupToTournament);
+                    }
+
+                    var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
+                    gameTypeName = gameTypeItem.Name;
+
+                    groupToTournamentViewModel.ModelPropertyChanged +=
+                        async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    UserOnly = false;
+
+                    await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
+
+                    if (groupToTournamentViewModel.Model.LeaderTIdentityUserId.Equals(await GetUserId()) &&
+                        groupToTournamentViewModel.Model != null)
+                    {
+                        _isLeader = true;
+                    }
+
+                    _selectedBracketSize = (await bracketSizePortal.FetchAsync(CurrentTournament?.TBracketSizeKey));
+
+                    await GetSubscriptionValidTo();
+
+                    DefineItemsProviderLambda();
                 }
-
-                var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
-                gameTypeName = gameTypeItem.Name;
-
-                groupToTournamentViewModel.ModelPropertyChanged +=
-                    async (s, e) => await InvokeAsync(() => StateHasChanged());
 
                 if (success == "true")
                 {
                     TNS.ShowSuccess("Successfully added Group to Tournament");
                 }
-
-                UserOnly = false;
-
-                await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
-
-                if (groupToTournamentViewModel.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && groupToTournamentViewModel.Model != null)
-                {
-                    _isLeader = true;
-                }
-
-                _selectedBracketSize = (await bracketSizePortal.FetchAsync(CurrentTournament?.TBracketSizeKey));
-
-                DefineItemsProviderLambda();
 
             }
             catch (Exception ex)
@@ -232,6 +225,67 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             // Return true if the entry should be disabled, false otherwise
             var retVal = !_entryEditStates.TryGetValue(entry.Key.ToString(), out var isEnabled) || !isEnabled;
             return retVal;
+        }
+
+        /// <summary>
+        /// Determines whether the group is considered “subscription–active”.
+        /// </summary>
+        private bool GroupSubscriptionActive()
+        {
+            // 1.     Fail fast if the view-model or its Model is missing.
+            if (vmGroup?.Model == null)
+                return false;
+
+            // 2.     Public groups are always treated as active.
+            if (vmGroup.Model.IsPublic == true)
+                return true;
+
+            // 3-A.Free tier – owner may add up to MaxFreePlayers without paying.
+            if (vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 4.     Anything else is inactive.
+            return false;
+        }
+
+        /// <summary>
+        /// Try to fetch valid to days for subscription
+        /// </summary>
+        /// <returns></returns>
+        private async Task GetSubscriptionValidTo()
+        {
+            var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                SortBy = "DateTimePurchased",
+                SortDirection = SortDirection.Descending,
+                UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
+                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+            };
+
+            string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+            await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+
+            if (vmPaymentRecordList?.Model.Count > 0)
+            {
+                var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
+                Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
+                if (subscriptionValidTo != null)
+                {
+                    _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                }
+            }
         }
 
         /// <summary>

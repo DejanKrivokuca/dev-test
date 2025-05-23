@@ -14,6 +14,7 @@
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -37,18 +38,33 @@
 
 @inject ViewModel<EntryList> vmEntryList
 
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
 
 @inject ILogger<GroupTournamentEdit> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null ||  !IsInteractive)
+@if (!IsInteractive)
 {
     <MainContainer>
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament ...</p></h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament App...</p></h4>
+                </div>
+            </div>
+        </div>
+    </MainContainer>
+}
+else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null)
+{
+    <MainContainer>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament Data...</p></h4>
                 </div>
             </div>
         </div>
@@ -56,7 +72,7 @@
 }
 else
 {
-    @if (vmGroup.Model.IsSubscriptionActive)
+    @if (GroupSubscriptionActive())
     {
         <TelerikRootComponent>
             <section class="individual-group-table-section">

@@ -11,6 +11,7 @@
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams
 @using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
@@ -28,6 +29,10 @@
 @inject ViewModel<FantasyEntry> vm
 @inject IDataPortal<Group> groupPortal
 @inject ViewModel<Group> vmGroup
+
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
 @inject ILogger<CreateFantasyEntry> Logger
 
 
@@ -47,7 +52,7 @@ else if (vm.Model == null || CurrentTournament == null || isCreateActionAllowed 
 }
 else
 {
-    @if (vmGroup.Model.IsSubscriptionActive)
+    @if (GroupSubscriptionActive())
     {
         @if (IsEntryOwner == true)
         {

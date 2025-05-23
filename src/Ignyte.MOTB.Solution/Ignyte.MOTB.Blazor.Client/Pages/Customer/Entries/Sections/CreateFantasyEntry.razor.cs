@@ -12,6 +12,9 @@ using Microsoft.AspNetCore.Components.Web;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Microsoft.Extensions.Logging;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Newtonsoft.Json;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
@@ -49,6 +52,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private List<FantasyEntry> fantasyEntries = new List<FantasyEntry>();
 
         private bool IsModalLoading;
+        private int _validToDays = -1;
 
         private Guid _userId;
         private bool? isCreateActionAllowed { get; set; }
@@ -76,6 +80,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 IsInteractive = true;
 
                 _userId = await GetUserId();
+                await GetSubscriptionValidTo();
 
 
                 if (Key is null)
@@ -233,6 +238,69 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             if (key == null) return;
             vm.Model.Delete();
             await vm.SaveAsync();
+        }
+
+
+        /// <summary>
+        /// Try to fetch valid to days for subscription
+        /// </summary>
+        /// <returns></returns>
+        private async Task GetSubscriptionValidTo()
+        {
+            var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                SortBy = "DateTimePurchased",
+                SortDirection = SortDirection.Descending,
+                UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
+                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+            };
+
+            string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+            await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+
+            if (vmPaymentRecordList?.Model.Count > 0)
+            {
+                var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
+                Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
+                if (subscriptionValidTo != null)
+                {
+                    _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                }
+            }
+        }
+
+
+        /// <summary>
+        /// Determines whether the group is considered “subscription–active”.
+        /// </summary>
+        private bool GroupSubscriptionActive()
+        {
+            // 1.     Fail fast if the view-model or its Model is missing.
+            if (vmGroup?.Model == null)
+                return false;
+
+            // 2.     Public groups are always treated as active.
+            if (vmGroup.Model.IsPublic == true)
+                return true;
+
+            // 3-A.Free tier – owner may add up to MaxFreePlayers without paying.
+            if (vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 3-B. Private groups: subscription must be active *and* not expired.
+            //         ( _validToDays >= 0  ➜ still within the paid period )
+            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
+                return true;
+
+            // 4.     Anything else is inactive.
+            return false;
         }
 
         #endregion
