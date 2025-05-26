@@ -48,30 +48,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             await vm.SaveAsync();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -83,26 +59,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-                listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
-                listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
 
-                var currentUserId = await GetUserId();
-                listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-                ShowNotifications();
-
-                var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
-
-
-                if (targetGroup != null)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    numberOfMembers = targetGroup.NumberOfMembers;
-                    CurrentGroup = targetGroup;
+                    IsInteractive = true;
+                    vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                    listGroupsAll = (await groupListPortal.FetchAsync()).ToList();
+                    listTournaments = (await tournamentListForGroupPortal.FetchAsync(Key)).ToList();
+
+                    var currentUserId = await GetUserId();
+                    listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                    ShowNotifications();
+
+                    var targetGroup = listGroupsForCurrentUser.FirstOrDefault(group => group.Key == Key);
+                    
+                    if (targetGroup != null)
+                    {
+                        numberOfMembers = targetGroup.NumberOfMembers;
+                        CurrentGroup = targetGroup;
+                    }
+
+                    await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                    originalShortName = vm.Model.ShortName;
                 }
-
-
-                await vm.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-                originalShortName = vm.Model.ShortName;
             }
             catch (Exception ex)
             {

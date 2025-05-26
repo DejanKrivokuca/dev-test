@@ -13,25 +13,24 @@
 @inject ILogger<ListGroup> Logger
 @inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
-<PageTitle>Group list</PageTitle>
+<PageTitle>Groups</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<div class="container">
-    <div class="row mt-4">
-        <div class="col-md-12">
-            <div class="individual-group-section-title">
-                <h4 class="wow fadeInUp" data-wow-duration="500ms">Group list</h4>
-            </div>
-        </div>
-    </div>
-</div>
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-
-@if (vm.Model == null || !IsInteractive)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Group List...</p>
+        <h4>
+            <p>Loading Groups App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Groups Data...</p>
+        </h4>
     </StaticText>
 }
 else
@@ -39,6 +38,13 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Groups</h4>
+                        </div>
+                    </div>
+                </div>
                 <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
                     <div class="col-md">
                         <div class="form-select-compact my-3">
@@ -56,7 +62,7 @@ else
                             <div class="input-group-prepend d-none">
                                 <span class="input-group-text" id="nameFilterInput">Name</span>
                             </div>
-                            <input type="search" @oninput="NameClicked" id="inputGroupName" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
+                            <input type="search" @oninput="NameClicked" id="inputGroupName" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput"/>
                         </div>
                     </div>
                     <div class="col-md">
@@ -64,7 +70,7 @@ else
                             <div class="input-group-prepend d-none">
                                 <span class="input-group-text" id="shortNameFilterInput">Short name</span>
                             </div>
-                            <input type="search" @oninput="ShortNameClicked" id="inputShortGroupName" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput" />
+                            <input type="search" @oninput="ShortNameClicked" id="inputShortGroupName" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput"/>
                         </div>
                     </div>
                     <div class="col-md">
@@ -95,17 +101,17 @@ else
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
                         <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is Public" class="align-middle text-start" />
-                            <PropertyColumn Property="@(p => p.IsOfficial)" Title="Is Official" class="align-middle text-start" />
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is Public" class="align-middle text-start"/>
+                            <PropertyColumn Property="@(p => p.IsOfficial)" Title="Is Official" class="align-middle text-start"/>
                             <TemplateColumn Context="group" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
                                 <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteGroup(group.Key))">Delete</div>
+                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteGroup(group))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>
-                        <Paginator State="@_pagination" />
+                        <Paginator State="@_pagination"/>
                     </div>
                 </div>
 

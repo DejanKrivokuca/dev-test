@@ -63,7 +63,7 @@ else
                     <TemplateColumn Context="team" class="text-center multi-button-rounded">
                         <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
                         <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">Details</div>
-                        <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team.Key))">Delete</div>
+                        <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">Delete</div>
                     </TemplateColumn>
                 </QuickGrid>
                 <Paginator State="@_pagination" />
@@ -112,7 +112,7 @@ else
                                 <TemplateColumn Context="team" class="text-center multi-button-rounded">
                                     <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
                                     <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">Details</div>
-                                    <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team.Key))">Delete</div>
+                                    <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">Delete</div>
                                 </TemplateColumn>
                             </QuickGrid>
                             <Paginator State="@_pagination" />

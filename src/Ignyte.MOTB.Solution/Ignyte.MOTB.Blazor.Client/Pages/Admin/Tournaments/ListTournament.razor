@@ -22,12 +22,14 @@
 @if (!IsInteractive || vm.Model == null)
 {
     <StaticText>
+        <h4>
             <p>Loading Tournaments...</p>
+        </h4>
     </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
                 <FadeInUpTitle>Tournaments</FadeInUpTitle>
@@ -48,6 +50,7 @@ else
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.SportName)" Title="@Sport" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.BracketSize)" Title="@BracketSize" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.TournamentToTeamItems.Count)" Title="Team count" class="align-middle text-start name-width"/>
                                 <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.DateTimeStart)" Title="@DateTimeStart" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.DateTimeEnd)" Title="@DateTimeEnd" class="align-middle text-start name-width" Sortable="true"/>
@@ -64,5 +67,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

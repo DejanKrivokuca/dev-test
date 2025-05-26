@@ -1,12 +1,9 @@
-﻿using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
@@ -87,46 +84,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         #endregion
 
-        private async Task DeleteGroup(Guid? key)
+        private async Task DeleteGroup(Group? group)
         {
-            if (key == null) return;
-            vm.Model.Remove(vm.Model.First(p => p.Key == key));
-            await vm.Model.SaveAndMergeAsync();
-            StateHasChanged();
-            await _groupListGrid.RefreshDataAsync();
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
+            try
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                if (group == null) return;
+                if (vm.Model.Remove(group))
                 {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _groupListGrid.RefreshDataAsync();
-                    }
+                    await vm.Model.SaveAndMergeAsync();
+                    StateHasChanged();
+                    await _groupListGrid.RefreshDataAsync();
+                    TNS.ShowSuccess($"Successfully deleted group");
                 }
-
-                if (successSave)
+                else
                 {
-                    TNS.ShowSuccess("Successfully saved group");
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
                 }
             }
-
-            return base.OnAfterRenderAsync(firstRender);
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}");
+            }
         }
-
 
         protected override async Task OnInitializedAsync()
         {
@@ -136,11 +117,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainGroupListQueryPageObject = new GroupListQueryPageObject();
-            string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
-            await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainJsonData, ""));
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
+                var mainGroupListQueryPageObject = new GroupListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
+                await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainJsonData, ""));
 
-            DefineItemsProviderLambda();
+                DefineItemsProviderLambda();
+            }
+
+            if (successSave)
+            {
+                TNS.ShowSuccess("Successfully saved group");
+            }
         }
 
         /// <summary>

@@ -593,37 +593,21 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
+            var elementDeleted = false;
+
             // Begin the transaction context
             TransactionHelper.BeginTransaction();
             try
             {
                 if (await TGroup.ExistsAsync(new TGroupPrimaryKey(key)))
                 {
-                    var groupKeyQuery = from gt in TGroupToTournament.SelectAll()
-                                        where gt.TGroupKey == key
-                                        select gt.Key;
-
-                    var groupToUserKeyQuery = from gu in TGroupToUser.SelectAll()
-                                              where gu.TGroupKey == key
-                                              select gu.Key;
-
-                    var groupToTournamentKey = groupKeyQuery.FirstOrDefault();
-                    var groupToUserKey = groupToUserKeyQuery.FirstOrDefault();
-
-                    if (groupToTournamentKey != null)
-                    {
-                        await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey((groupToTournamentKey)));
-                    }
-
-                    if (groupToUserKey != null)
-                    {
-                        await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey((groupToUserKey)));
-                    }
-
-                    return await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
+                    await TGroupToUser.DeleteAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(key));
+                    await TGroupToTournament.DeleteAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(key));
+                    await TGroup.DeleteAsync(new TGroupPrimaryKey(key));
                 }
 
                 TransactionHelper.CommitTransaction();
+                elementDeleted = true;
             }
             catch (Exception ex)
             {
@@ -633,7 +617,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 throw;
             }
 
-            return await Task.FromResult(false);
+            return await Task.FromResult(elementDeleted);
         }
 
         /// <summary>

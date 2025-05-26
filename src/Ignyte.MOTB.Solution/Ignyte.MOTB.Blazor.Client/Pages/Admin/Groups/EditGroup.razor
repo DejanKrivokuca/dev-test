@@ -4,8 +4,6 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
-@using Telerik.Blazor.Components
-@using Telerik.Blazor
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
@@ -25,25 +23,25 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vm.Model == null || !IsInteractive)
+@if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms">
-                        <p>Loading Group ...</p>
-                    </h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+    <StaticText>
+        <h4>
+            <p>Loading Group App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Group Data...</p>
+        </h4>
+    </StaticText>
 }
 else
 {
     <TelerikRootComponent>
-        <MainContainer>
-
             <section class="individual-group-table-section">
                 <div class="container">
 
@@ -200,7 +198,6 @@ else
 
                 </div>
             </section>
-        </MainContainer>
     </TelerikRootComponent>
 }
 

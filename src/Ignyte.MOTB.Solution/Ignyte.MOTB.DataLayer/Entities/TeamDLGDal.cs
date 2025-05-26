@@ -302,12 +302,29 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TTeam.ExistsAsync(new TTeamPrimaryKey(key)))
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                return await TTeam.DeleteAsync(new TTeamPrimaryKey(key));
+                if (await TTeam.ExistsAsync(new TTeamPrimaryKey(key)))
+                {
+                    await TTeam.DeleteAsync(new TTeamPrimaryKey(key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Team failed with {ExceptionObject}", ex);
+                throw;
             }
 
-            return await Task.FromResult(false);
+            return await Task.FromResult(elementDeleted);
         }
 
         /// <summary>

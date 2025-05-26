@@ -79,23 +79,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="key"></param>
+        /// <param name="team"></param>
         /// <returns></returns>
-        private async Task DeleteTeam(Guid? key)
+        private async Task DeleteTeam(Team? team)
         {
             try
             {
-                if (key == null) return;
-                vm.Model.Remove(vm.Model.First(p => p.Key == key));
-                await vm.Model.SaveAndMergeAsync();
-                StateHasChanged();
-                await _teamListGrid.RefreshDataAsync();
+                if (team == null) return;
+                if (vm.Model.Remove(team))
+                {
+                    await vm.Model.SaveAndMergeAsync();
+                    StateHasChanged();
+                    await _teamListGrid.RefreshDataAsync();
+                    TNS.ShowSuccess($"Successfully deleted team");
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
                 TNS.ShowError($"Delete failed: {ex.Message}");
-                // Optionally log the error
             }
         }
 
