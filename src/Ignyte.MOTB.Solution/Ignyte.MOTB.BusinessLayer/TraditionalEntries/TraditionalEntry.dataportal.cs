@@ -39,7 +39,7 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
             {
-                DataMapper.Map(data, this, ignoreList: ["GameList", "AccessUserId"]);
+                DataMapper.Map(data, this, ignoreList: ["GameList", "AccessUserId", "AccessUserRole"]);
 
                 var childDataPortal = childPortalFactory.GetPortal<GameList>();
                 LoadProperty(GameListProperty, childDataPortal.FetchChild(data.Key));

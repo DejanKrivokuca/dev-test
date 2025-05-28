@@ -28,7 +28,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
             TGroupToTournamentKey = data.TGroupToTournamentKey;
             Name = data.Name;
             DateTimeEntered = data.DateTimeEntered;
-            DateTimeUpdated = data.DateTimeUpdated;
+            DateTimeUpdated = data.DateTimeUpdated ?? DateTime.Now;
 
             LoadProperty(FantasyDraftedTeamListProperty, childDataPortal.FetchChild(data.Key));
         }
@@ -39,7 +39,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
             {
-                DataMapper.Map(data, this, ignoreList: ["FantasyDraftedTeamList", "AccessUserId"]);
+                DataMapper.Map(data, this, ignoreList: ["FantasyDraftedTeamList", "AccessUserId", "AccessUserRole"]);
 
                 var childDataPortal = childPortalFactory.GetPortal<FantasyDraftedTeamList>();
                 LoadProperty(FantasyDraftedTeamListProperty, childDataPortal.FetchChild(data.Key));

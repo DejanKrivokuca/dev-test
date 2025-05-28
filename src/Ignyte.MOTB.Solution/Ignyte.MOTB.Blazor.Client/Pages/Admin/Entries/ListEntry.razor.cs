@@ -1,15 +1,10 @@
-using Csla;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Criteria;
 using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
 {
@@ -24,6 +19,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
+        private readonly Dictionary<string, bool> _entryEditStates = new();
         public bool IsInteractive { get; set; }
 
         private string _nameFilter = string.Empty;
@@ -255,21 +251,78 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
+        /// <param name="e"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        private async Task EntryTypeFilterChanged(ChangeEventArgs e)
         {
-            if (firstRender)
+            if (e.Value != null)
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                var selectedType = e.Value?.ToString() ?? string.Empty;
+                switch (selectedType)
                 {
-                    IsInteractive = true;
+                    case Constants.Entry.Type.Traditional:
+                    case Constants.Entry.Type.Fantasy:
+                    case Constants.Entry.Type.RandomPick:
+                        _typeFilter = selectedType;
+                        break;
+                    default:
+                        _typeFilter = string.Empty;
+                        break;
+
+                }
+                await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
+            }
+            else
+            {
+                _typeFilter = string.Empty;
+                await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private async Task DeleteEntry(Entry? entry)
+        {
+            try
+            {
+                if (entry == null) return;
+
+                await vmEntry.RefreshAsync(() => entryPortal.FetchAsync(entry.Key));
+
+                if (vmEntry.Model != null)
+                {
+                    vmEntry.Model.Delete();
+                    await vmEntry.SaveAsync();
+
+                    if (vmEntry.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted entry");
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmEntry.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmEntry.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
                 }
             }
-
-            return Task.CompletedTask;
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}");
+            }
+            finally
+            {
+                StateHasChanged();
+                await _entryListGrid.RefreshDataAsync();
+            }
         }
 
         /// <summary>
@@ -287,102 +340,134 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var today = DateOnly.FromDateTime(DateTime.Now);
-                _fromDateTimeEntered = today.AddYears(-1);
-                _toDateTimeEntered = today.AddDays(1);
-                _fromDateTimeUpdated = today.AddYears(-1);
-                _toDateTimeUpdated = today.AddDays(1);
-
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vm.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
-
-                _entryListProvider = async req =>
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    try
-                    {
-                        var entryListQueryPageObject = new EntryListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            NameSearchTerm = _nameFilter.Trim(),
-                            TypeSearchTerm = _typeFilter.Trim(),
-                            UsernameSearchTerm = _userNameFilter.Trim(),
-                            GroupNameSearchTerm = _groupNameFilter.Trim(),
-                            TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
-                            FromDateTimeEntered = _fromDateTimeEntered,
-                            ToDateTimeEntered = _toDateTimeEntered,
-                            FromDateTimeUpdated = _fromDateTimeUpdated,
-                            ToDateTimeUpdated = _toDateTimeUpdated,
-                            UserIdSearchTerm = Guid.Empty,
-                            NameOrUsername = "",
-                            UseNameOrUsername = false
-                        };
+                    IsInteractive = true;
+                    var today = DateOnly.FromDateTime(DateTime.Now);
+                    _fromDateTimeEntered = today.AddYears(-1);
+                    _toDateTimeEntered = today.AddDays(1);
+                    _fromDateTimeUpdated = today.AddYears(-1);
+                    _toDateTimeUpdated = today.AddDays(1);
 
-                        string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
-                        await vm.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Entry>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError($"Data fetch failed: {ex.Message}");
-                        return GridItemsProviderResult.From<Entry>(
-                            items: (List<Entry>) [],
-                            totalItemCount: 0);
-                    }
-                };
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
                 TNS.ShowError($"Initialization failed: {ex.Message}");
-
             }
         }
 
-        private async Task EntryTypeFilterChanged(ChangeEventArgs e)
+        private void DefineItemsProviderLambda()
         {
-            if (e.Value != null)
+            _entryListProvider = async req =>
             {
-                var selectedType = e.Value?.ToString() ?? string.Empty;
-                switch (selectedType)
+                try
                 {
-                    case "TraditionalEntry":
-                    case "FantasyEntry":
-                    case "RandomPickEntry":
-                        _typeFilter = selectedType;
-                        break;
-                    default:
-                        _typeFilter = string.Empty;
-                        break;
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameFilter.Trim(),
+                        TypeSearchTerm = _typeFilter.Trim(),
+                        UsernameSearchTerm = _userNameFilter.Trim(),
+                        GroupNameSearchTerm = _groupNameFilter.Trim(),
+                        TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
+                        FromDateTimeEntered = _fromDateTimeEntered,
+                        ToDateTimeEntered = _toDateTimeEntered,
+                        FromDateTimeUpdated = _fromDateTimeUpdated,
+                        ToDateTimeUpdated = _toDateTimeUpdated,
+                        UserIdSearchTerm = Guid.Empty,
+                        NameOrUsername = "",
+                        UseNameOrUsername = false
+                    };
 
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>)[],
+                            totalItemCount: 0);
+                    }
                 }
-                await(_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
-            }
-            else
-            {
-                _typeFilter = string.Empty;
-                await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
-            }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private bool IsEditAllowed(Entry? entry)
+        {
+            var retVal = entry is { IsEntryValidForEdit: not null } && entry.IsEntryValidForEdit.Value;
+            if (entry != null)
+                Logger.LogInformation("Group name: {GroupName}, members count: {GroupMembersCount}", entry.GroupName,
+                    entry.GroupMembersCount);
+            return retVal;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private Task DetailsEntry(Entry entry)
+        {
+
+            return CommonEntry(entry);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private Task CommonEntry(Entry entry)
+        {
+            switch (entry.Type)
+            {
+                case "Traditional":
+                    NavigationManagerInstance.NavigateTo($"/administrator/detailsTraditionalEntry/{entry.Key}");
+                    break;
+                case "Fantasy":
+                    NavigationManagerInstance.NavigateTo($"/administrator/detailsFantasyEntry/{entry.Key}");
+                    break;
+                case "RandomPick":
+                    NavigationManagerInstance.NavigateTo($"/administrator/detailsRandomPickEntry/{entry.Key}");
+                    break;
+
+            }
+
+            return Task.CompletedTask;
+        }
+
     }
 }
 

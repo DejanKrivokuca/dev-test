@@ -27,6 +27,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
         Task<TraditionalEntryDTO> InsertAsync(TraditionalEntryDTO entry);
         Task<TraditionalEntryDTO> UpdateAsync(TraditionalEntryDTO entry);
         Task<bool> DeleteAsync(Guid key);
+        Task<bool> DeleteAsync(TraditionalEntryDTO entry);
 
         EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
 

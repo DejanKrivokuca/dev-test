@@ -9,8 +9,6 @@
 @using Ignyte.MOTB.BusinessLayer.Users
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
-@using Ignyte.MOTB.BusinessLayer.TraditionalEntries
-@using Ignyte.MOTB.BusinessLayer.FantasyEntries
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
@@ -27,7 +25,6 @@
 @inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<GroupToTournament> groupToTournamentViewModel
 
-@inject IDataPortal<EntryList> entryListPortal
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject IDataPortal<User> userPortal
 @inject IDataPortal<EntryAction> entryActionPortal
@@ -36,11 +33,14 @@
 @inject IDataPortal<Group> groupDataPortal
 @inject ViewModel<Group> vmGroup
 
+@inject IDataPortal<EntryList> entryListPortal
 @inject ViewModel<EntryList> vmEntryList
+
+@inject IDataPortal<Entry> entryPortal
+@inject ViewModel<Entry> vmEntry
 
 @inject IDataPortal<PaymentRecordList> paymentRecordListPortal
 @inject ViewModel<PaymentRecordList> vmPaymentRecordList
-
 
 @inject ILogger<GroupTournamentEdit> Logger
 
@@ -48,27 +48,19 @@
 
 @if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament App...</p></h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+    <StaticText>
+        <h4 class="wow fadeInUp" data-wow-duration="500ms">
+            <p>Loading Group Tournament App...</p>
+        </h4>
+    </StaticText>
 }
 else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament Data...</p></h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+    <StaticText>
+        <h4 class="wow fadeInUp" data-wow-duration="500ms">
+            <p>Loading Group Tournament Data...</p>
+        </h4>
+    </StaticText>
 }
 else
 {
@@ -218,6 +210,8 @@ else
                                                         @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
                                                         {
                                                             <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+
                                                         }
                                                         else
                                                         {

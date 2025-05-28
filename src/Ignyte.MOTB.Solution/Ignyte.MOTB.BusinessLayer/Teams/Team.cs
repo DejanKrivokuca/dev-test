@@ -46,13 +46,6 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             set => SetProperty(IconProperty, value);
         }
 
-        [Create, RunLocal]
-        private void Create()
-        {
-            Key = Guid.Empty;
-            base.Child_Create();
-        }
-
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy
@@ -69,6 +62,15 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             get => GetProperty(LastUpdatedByProperty);
             set => SetProperty(LastUpdatedByProperty, value);
         }
+
+        [Create, RunLocal]
+        private void Create()
+        {
+            Key = Guid.Empty;
+            base.Child_Create();
+        }
+
+
     }
 }
 

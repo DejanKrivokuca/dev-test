@@ -13,31 +13,37 @@
 @using Ignyte.MOTB.BusinessLayer.Entries
 
 @inject IDataPortal<EntryList> entryListPortal
+@inject ViewModel<EntryList> vmEntryList
+
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 
-@inject ViewModel<EntryList> vm
+@inject IDataPortal<Entry> entryPortal
+@inject ViewModel<Entry> vmEntry
+
 @inject ILogger<ListEntry> Logger
 
 <PageTitle>Entries</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Entries...</p>
+            <p>Loading Entries App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vmEntryList.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Entries Data...</p>
         </h4>
     </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
 
@@ -62,10 +68,10 @@ else
                             <FilterInput FilterName="Username" ComponentId="userNameFilterInput" OnChanged="UsernameClicked"></FilterInput>
                         </div>
                         <div class="col-md col-md-6-768-992">
-                            <FilterInput FilterName="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                            <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
                         </div>
                         <div class="col-md col-md-6-768-992">
-                            <FilterInput FilterName="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+                            <FilterInput FilterName="TournamentName" FilterHeader="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
                         </div>
                     </div>
                     <div class="row align-items-center">
@@ -74,9 +80,9 @@ else
                                 <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
                                 <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
                                     <option value="All">All</option>
-                                    <option value="FantasyEntry">Fantasy</option>
-                                    <option value="RandomPickEntry">Random pick</option>
-                                    <option value="TraditionalEntry">Traditional</option>
+                                    <option value=@Constants.Entry.Type.Fantasy>@Constants.Entry.Name.Fantasy</option>
+                                    <option value=@Constants.Entry.Type.RandomPick>@Constants.Entry.Name.RandomPick</option>
+                                    <option value=@Constants.Entry.Type.Traditional>@Constants.Entry.Name.Traditional</option>
                                 </select>
                             </div>
                         </div>
@@ -131,6 +137,13 @@ else
                                 <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.DateTimeEntered)" Title="Date entered" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.DateTimeUpdated)" Title="Date updated" class="align-middle text-start name-width" Sortable="true" />
+                                <TemplateColumn Context="entry" class="text-center multi-button-rounded">
+                                    <button type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))">Details</button>
+                                    @if (IsEditAllowed(entry))
+                                    {
+                                        <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                    }
+                                </TemplateColumn>
                             </QuickGrid>
                             <Paginator State="@_pagination" />
                         </div>
@@ -138,5 +151,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

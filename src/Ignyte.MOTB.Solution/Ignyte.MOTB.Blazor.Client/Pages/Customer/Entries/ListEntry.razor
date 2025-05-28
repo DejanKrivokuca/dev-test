@@ -14,17 +14,30 @@
 @using Ignyte.MOTB.BusinessLayer.Users
 
 @inject IDataPortal<EntryList> entryListPortal
+@inject ViewModel<EntryList> vmEntryList
+
+@inject IDataPortal<Entry> entryPortal
+@inject ViewModel<Entry> vmEntry
+
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject IDataPortal<User> userPortal
 
-@inject ViewModel<EntryList> vmEntryList
+
 @inject ILogger<ListEntry> Logger
 
 <PageTitle>Entries</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vmEntryList.Model == null)
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Entries...</p>
+        </h4>
+    </StaticText>
+}
+else if (vmEntryList.Model == null)
 {
     <StaticText>
         <h4>
@@ -57,9 +70,9 @@ else
                                 <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
                                 <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
                                     <option value="All">All</option>
-                                    <option value="TraditionalEntry">Traditional</option>
-                                    <option value="FantasyEntry">Fantasy</option>
-                                    <option value="RandomPickEntry">Random pick</option>
+                                    <option value=@Constants.Entry.Type.Fantasy>@Constants.Entry.Name.Fantasy</option>
+                                    <option value=@Constants.Entry.Type.RandomPick>@Constants.Entry.Name.RandomPick</option>
+                                    <option value=@Constants.Entry.Type.Traditional>@Constants.Entry.Name.Traditional</option>
                                 </select>
                             </div>
                         </div>
@@ -107,6 +120,7 @@ else
                                         @if (IsEditAllowed(entry))
                                         {
                                             <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))">Edit</button>
+                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
                                         }
                                         else
                                         {

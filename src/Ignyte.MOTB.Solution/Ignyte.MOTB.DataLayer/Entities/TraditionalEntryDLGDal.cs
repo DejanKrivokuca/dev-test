@@ -1,16 +1,9 @@
-﻿using Ignyte.MOTB.DataAccess.Countries;
-using Ignyte.MOTB.DataAccess;
-using Ignyte.MOTB.DataAccess.Groups;
-using Ignyte.MOTB.DataAccess.Messages;
-using Microsoft.AspNetCore.DataProtection.KeyManagement;
+﻿using Ignyte.MOTB.DataAccess;
 using Microsoft.Extensions.Logging;
-using System.Runtime.InteropServices;
 using Ignyte.MOTB.DataAccess.Games;
-using System.Security.Cryptography.Xml;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
-using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Model;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Query;
@@ -311,7 +304,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TGroupToTournamentKey = entry.TGroupToTournamentKey,
                     Name = entry.Name,
                     DateTimeEntered = entry.DateTimeEntered,
-                    DateTimeUpdated = entry.DateTimeUpdated,
+                    DateTimeUpdated = entry.DateTimeUpdated ?? DateTime.Now,
                     CreatedBy = entry.CreatedBy,
                 };
                 await dbEntry.InsertAsync(true);
@@ -380,7 +373,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbEntry.TGroupToTournamentKey = entry.TGroupToTournamentKey;
                         dbEntry.Name = entry.Name;
                         dbEntry.DateTimeEntered = entry.DateTimeEntered;
-                        dbEntry.DateTimeUpdated = entry.DateTimeUpdated;
+                        dbEntry.DateTimeUpdated = entry.DateTimeUpdated ?? DateTime.Now;
                         dbEntry.LastUpdatedBy = entry.LastUpdatedBy;
                         await dbEntry.UpdateAsync();
                     }
@@ -453,18 +446,87 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private Task CheckIfEntryOwnerOrAdmin(TraditionalEntryDTO entry)
+        {
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId)
+                || entry.AccessUserRole.Equals("Administrator"))
+            {
+                return Task.CompletedTask;
+            }
+            throw new Exception("User is not an owner of the entry!!!");
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TTraditionalEntry.ExistsAsync(new TTraditionalEntryPrimaryKey(key)))
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                return await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(key));
+                if (await TTraditionalEntry.ExistsAsync(new TTraditionalEntryPrimaryKey(key)))
+                {
+                    await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Traditional Entry failed with {ExceptionObject}", ex);
+                throw;
             }
 
-            return await Task.FromResult(false);
+            return await Task.FromResult(elementDeleted);
         }
 
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        public async Task<bool> DeleteAsync(TraditionalEntryDTO entry)
+        {
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwnerOrAdmin(entry);
+
+                if (await TTraditionalEntry.ExistsAsync(new TTraditionalEntryPrimaryKey(entry.Key)))
+                {
+                    await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(entry.Key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Traditional Entry failed with {ExceptionObject}", ex);
+                throw;
+            }
+
+            return await Task.FromResult(elementDeleted);
+        }
 
         /// <summary>
         /// Helper method to map SortDirection enum to SQL direction string

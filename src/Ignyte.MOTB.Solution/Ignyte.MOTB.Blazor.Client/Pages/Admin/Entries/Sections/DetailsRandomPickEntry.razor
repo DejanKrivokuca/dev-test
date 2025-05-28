@@ -1,0 +1,74 @@
+﻿@page "/administrator/detailsRandomPickEntry/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
+
+<section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+    <div class="container">
+        <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+            <div class="col-lg-7 col-xl-8">
+                <div class="group-dashboard-home-desktop-top-title-icon-section">
+                    <div class="individual-group-section-title">
+                        <h4 class="mb-3">2024 NCAA Men's Basketball Random Pick Tournament Entry</h4>
+                        <h5 class="subtitle">
+                            Each entry fee increases the total prizepool by $2
+                        </h5>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-5 col-xl-4">
+                <div class="row">
+                    <div class="col-8 col-sm-9 col-lg-8">
+                        <div class="official-tournament-dashboard-search-field-section">
+                            <input type="text" placeholder="Bracket Name #1">
+                        </div>
+                    </div>
+                    <div class="col-4 col-sm-3 col-lg-4">
+                        <div class="view-bracket-button-section">
+                            <a class="btn-base btn-orange-blue-hover" href="#">
+                                Submit
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
+                    <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                        <div class="group-create-entry-left-side-title flex-grow-1 text-center">
+                            <h4>$2*/Spin</h4>
+                        </div>
+                        <div class="group-dashboard-chatbox-left-side-contact-search-btn">
+                            <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                        </div>
+                    </div>
+                    <div class="group-create-entry-list" style="max-height: initial;">
+                        <img class="img-fluid d-block mx-auto" src="@($"/assets/{EnvironmentPath}images/RandomPickEntryImage.png")" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="group-create-entry-right-section">
+                    <div class="create-entry-title-section">
+                        <div class="entry-total">
+                            <h4><span>Teams Owned</span></h4>
+                        </div>
+                    </div>
+                    <div class="create-entry-selected">
+
+                        <div class="row entry-selected-label">
+                            <div class="col-10 d-flex-items-v-center team-title"><h3><span class="seed">1</span> Kentucky (234 owned)</h3></div>
+                            <div class="col-2">
+                                <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2"><i class="fa-sharp fa-solid fa-minus fa-xl"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

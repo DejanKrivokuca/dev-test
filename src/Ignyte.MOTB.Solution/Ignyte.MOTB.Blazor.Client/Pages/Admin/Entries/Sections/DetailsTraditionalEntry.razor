@@ -1,0 +1,132 @@
+﻿@page "/administrator/detailsTraditionalEntry/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.Games
+@using Ignyte.MOTB.BusinessLayer.TraditionalEntries
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
+@using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
+
+@* @attribute [StreamRendering] *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
+
+@inject IDataPortal<TraditionalEntry> traditionalEntryPortal
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
+@inject IDataPortal<Group> groupPortal
+@inject ViewModel<Group> vmGroup
+@inject IDataPortal<Tournament> tournamentPortal
+@inject IDataPortal<GameList> gameListPortal
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+@inject IChildDataPortal<Game> gameChildPortal
+@inject ViewModel<TraditionalEntry> traditionalEntryViewModel
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+@inject ILogger<TraditionalEntry> Logger
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Traditional Entry App...</p>
+    </StaticText>
+}
+else if (traditionalEntryViewModel.Model == null || CurrentTournament == null || vmGroup.Model == null)
+{
+    <StaticText>
+        <p>Loading Traditional Entry Data...</p>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        @if (GroupSubscriptionActive() is false)
+        {
+            <section class="individual-group-table-section">
+                <div class="container">
+                    <div>Subscription not active for this entry</div>
+                </div>
+            </section>
+        }
+        <TelerikTooltip TargetSelector=".tooltip-target">
+            <Template>
+                @{
+                    var dataAttributes = context.DataAttributes;
+                    <div class="bracket-tooltip">
+
+                        <h5>@dataAttributes[GameBox.DataProperty.NameOne]</h5>
+                        <ul>
+                            <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
+                            <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
+                            <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
+                        </ul>
+
+                        <p class="separator"><span>vs</span></p>
+
+                        <h5>@dataAttributes[GameBox.DataProperty.NameTwo]</h5>
+                        <ul>
+                            <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
+                            <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
+                            <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
+                        </ul>
+
+                    </div>
+                }
+            </Template>
+        </TelerikTooltip>
+
+        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+            <div class="container">
+                <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+                    <div class="col-lg-7 col-xl-8">
+                        <div class="group-dashboard-home-desktop-top-title-icon-section">
+                            <div class="individual-group-section-title">
+                                <h4 class="mb-3">@CurrentTournament?.Name Traditional Tournament Entry</h4>
+                                <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
+                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-xl-4">
+                        <div class="row input-label-button-group">
+                            <div class="col-8 col-sm-9 col-lg-8">
+                                <div class="official-tournament-dashboard-search-field-section">
+                                    <TextInputRow Property="@(traditionalEntryViewModel.GetPropertyInfo(() => traditionalEntryViewModel.Model.Name))" UseInternalCss="false"></TextInputRow>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <section class="individual-group-table-section individual-bracket-section">
+                            @if (CurrentBracketData != null)
+                            {
+                                <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
+                                    <TournamentBracketLeftToRightV2 @ref="@tournamentBracket" BracketData="@CurrentBracketData" TeamBoxInputSettings="@teamBoxInputSettings"/>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="container">
+                                    <h2>Loading bracket...</h2>
+                                </div>
+                            }
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}
+

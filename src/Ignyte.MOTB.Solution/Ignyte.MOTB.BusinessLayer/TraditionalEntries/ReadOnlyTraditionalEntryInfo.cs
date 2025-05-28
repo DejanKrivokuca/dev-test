@@ -59,9 +59,9 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
             private set => LoadProperty(DateTimeEnteredProperty, value);
         }
 
-        public static readonly PropertyInfo<DateTime> DateTimeUpdatedProperty = RegisterProperty<DateTime>(c => c.DateTimeUpdated);
+        public static readonly PropertyInfo<DateTime?> DateTimeUpdatedProperty = RegisterProperty<DateTime?>(c => c.DateTimeUpdated);
         [Required]
-        public DateTime DateTimeUpdated
+        public DateTime? DateTimeUpdated
         {
             get => GetProperty(DateTimeUpdatedProperty);
             private set => LoadProperty(DateTimeUpdatedProperty, value);

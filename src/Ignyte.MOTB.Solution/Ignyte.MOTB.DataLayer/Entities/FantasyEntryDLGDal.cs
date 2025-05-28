@@ -220,7 +220,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbFantasyEntry = TFantasyEntry.SelectOne(new TFantasyEntryPrimaryKey(key));
             if (dbFantasyEntry == null)
-                throw new DataNotFoundException("Project");
+                throw new DataNotFoundException("Fantasy Entry");
             var result = CreateDTO(dbFantasyEntry);
 
             return result;
@@ -286,7 +286,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TGroupToTournamentKey = entry.TGroupToTournamentKey,
                     Name = entry.Name,
                     DateTimeEntered = entry.DateTimeEntered,
-                    DateTimeUpdated = entry.DateTimeUpdated,
+                    DateTimeUpdated = entry.DateTimeUpdated ?? DateTime.Now,
                     CreatedBy = entry.CreatedBy,
                 };
                 await dbEntry.InsertAsync(true);
@@ -349,7 +349,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbEntry.TGroupToTournamentKey = entry.TGroupToTournamentKey;
                         dbEntry.Name = entry.Name;
                         dbEntry.DateTimeEntered = entry.DateTimeEntered;
-                        dbEntry.DateTimeUpdated = entry.DateTimeUpdated;
+                        dbEntry.DateTimeUpdated = entry.DateTimeUpdated ?? DateTime.Now;
                         dbEntry.LastUpdatedBy = entry.LastUpdatedBy;
                         await dbEntry.UpdateAsync();
                     }
@@ -461,24 +461,99 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private Task CheckIfEntryOwnerOrAdmin(FantasyEntryDTO entry)
+        {
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId)
+                || entry.AccessUserRole.Equals("Administrator"))
+            {
+                return Task.CompletedTask;
+            }
+            throw new Exception("User is not an owner of the entry!!!");
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(key)))
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                return await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(key));
+
+                if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(key)))
+                {
+                    await TFantasyDraftedTeam.DeleteAllByForeignKeyTFantasyEntryKeyAsync(
+                        new TFantasyEntryPrimaryKey(key));
+                    await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Fantasy Entry failed with {ExceptionObject}", ex);
+                throw;
             }
 
-            return await Task.FromResult(false);
+            return await Task.FromResult(elementDeleted);
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        public async Task<bool> DeleteAsync(FantasyEntryDTO entry)
+        {
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryOwnerOrAdmin(entry);
+
+                if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(entry.Key)))
+                {
+                    await TFantasyDraftedTeam.DeleteAllByForeignKeyTFantasyEntryKeyAsync(
+                        new TFantasyEntryPrimaryKey(entry.Key));
+                    await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(entry.Key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Fantasy Entry failed with {ExceptionObject}", ex);
+                throw;
+            }
+
+            return await Task.FromResult(elementDeleted);
         }
 
         /// <summary>
-        /// Helper method to map SortDirection enum to SQL direction string
-        /// </summary>
-        /// <param name="fantasyEntryListQueryPageObject"></param>
-        /// <returns></returns>
-        private string GetSortByWithDirection(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
+    /// Helper method to map SortDirection enum to SQL direction string
+    /// </summary>
+    /// <param name="fantasyEntryListQueryPageObject"></param>
+    /// <returns></returns>
+    private string GetSortByWithDirection(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject)
         {
             return string.IsNullOrWhiteSpace(fantasyEntryListQueryPageObject.SortBy)
                 ? string.Empty

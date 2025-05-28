@@ -1,8 +1,11 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.Games;
+
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Extensions.Logging;
+
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ignyte.MOTB.DataLayer.Entities
@@ -23,15 +26,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<FantasyDraftedTeamDTO>> FetchAsync()
         {
             var dbFantasyDraftedTeam = await TFantasyDraftedTeam.SelectAllAsync();
-            var result = from r in dbFantasyDraftedTeam
-                         select new FantasyDraftedTeamDTO()
-                         {
-                             Key = r.Key,
-                             FantasyEntryKey = r.TFantasyEntryKey,
-                             TeamKey = r.TTeamKey,
-                             CreatedBy = r.CreatedBy,
-                             LastUpdatedBy = r.LastUpdatedBy
-                         };
+            var result = dbFantasyDraftedTeam.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -42,15 +37,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<FantasyDraftedTeamDTO> Fetch()
         {
             var dbFantasyDraftedTeam = TFantasyDraftedTeam.SelectAll();
-            var result = from r in dbFantasyDraftedTeam
-                         select new FantasyDraftedTeamDTO()
-                         {
-                             Key = r.Key,
-                             FantasyEntryKey = r.TFantasyEntryKey,
-                             TeamKey = r.TTeamKey,
-                             CreatedBy = r.CreatedBy,
-                             LastUpdatedBy = r.LastUpdatedBy
-                         };
+            var result = dbFantasyDraftedTeam.Select(r => CreateDTO(r));
             return result.ToList();
         }
 
@@ -64,16 +51,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbFantasyDraftedTeam = TFantasyDraftedTeam.SelectOne(new TFantasyDraftedTeamPrimaryKey(key));
             if (dbFantasyDraftedTeam == null)
-                throw new DataNotFoundException("Fantasy Entry");
-            var result =
-                new FantasyDraftedTeamDTO
-                {
-                    Key = dbFantasyDraftedTeam.Key,
-                    FantasyEntryKey = dbFantasyDraftedTeam.TFantasyEntryKey,
-                    TeamKey = dbFantasyDraftedTeam.TTeamKey,
-                    CreatedBy = dbFantasyDraftedTeam.CreatedBy,
-                    LastUpdatedBy = dbFantasyDraftedTeam.LastUpdatedBy
-                };
+                throw new DataNotFoundException("Fantasy Drafted Team");
+            var result =CreateDTO(dbFantasyDraftedTeam);
 
             return result;
         }
@@ -81,7 +60,34 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="FantasyDraftedTeam"></param>
+        /// <param name="fantasyEntryKey"></param>
+        /// <returns></returns>
+        /// <exception cref="DataNotFoundException"></exception>
+        public async Task<List<FantasyDraftedTeamDTO>> FetchListAsync(Guid fantasyEntryKey)
+        {
+            var fantasyDraftedTeamDTOs = new List<FantasyDraftedTeamDTO>();
+            TFantasyDraftedTeams dbFantasyDraftedTeams = await TFantasyDraftedTeam.SelectByFieldAsync("TFantasyEntryKey", fantasyEntryKey);
+
+            foreach (TFantasyDraftedTeam dbFantasyDraftedTeam in dbFantasyDraftedTeams)
+            {
+                if (dbFantasyDraftedTeam != null)
+                {
+                    FantasyDraftedTeamDTO fantasyDraftedTeamDTO = CreateDTO(dbFantasyDraftedTeam);
+                    fantasyDraftedTeamDTOs.Add(fantasyDraftedTeamDTO);
+                }
+                else
+                {
+                    throw new DataNotFoundException($"Game with key {dbFantasyDraftedTeam?.Key} not found");
+                }
+            }
+
+            return fantasyDraftedTeamDTOs;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
         /// <returns></returns>
         public async Task<FantasyDraftedTeamDTO> InsertAsync(FantasyDraftedTeamDTO entry)
         {
@@ -103,7 +109,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(entry);
@@ -112,7 +118,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="FantasyDraftedTeam"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
         public async Task<FantasyDraftedTeamDTO> UpdateAsync(FantasyDraftedTeamDTO entry)
         {
@@ -153,46 +159,52 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TFantasyDraftedTeam.ExistsAsync(new TFantasyDraftedTeamPrimaryKey(key)))
+            var elementDeleted = false;
+
+            // Begin the transaction context
+            TransactionHelper.BeginTransaction();
+            try
             {
-                return await TFantasyDraftedTeam.DeleteAsync(new TFantasyDraftedTeamPrimaryKey(key));
+                if (await TFantasyDraftedTeam.ExistsAsync(new TFantasyDraftedTeamPrimaryKey(key)))
+                {
+                    return await TFantasyDraftedTeam.DeleteAsync(new TFantasyDraftedTeamPrimaryKey(key));
+                }
+
+                TransactionHelper.CommitTransaction();
+                elementDeleted = true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Delete Fantasy Drafted Team failed with {ExceptionObject}", ex);
+                throw;
             }
 
-            return await Task.FromResult(false);
+            return await Task.FromResult(elementDeleted);
         }
 
-        public async Task<List<FantasyDraftedTeamDTO>> FetchListAsync(Guid fantasyEntryKey)
+        /// <summary>
+        /// Creates a FantasyEntryDTO from a TFantasyEntry entity.
+        /// </summary>
+        /// <param name="entry">The TFantasyEntry entity.</param>
+        /// <returns>A new FantasyEntryDTO instance.</returns>
+        private static FantasyDraftedTeamDTO CreateDTO(TFantasyDraftedTeam entry)
         {
-            var fantasyDraftedTeamDTOs = new List<FantasyDraftedTeamDTO>();
-            TFantasyDraftedTeams fantasyDraftedTeams = await TFantasyDraftedTeam.SelectByFieldAsync("TFantasyEntryKey", fantasyEntryKey);
-
-            foreach (TFantasyDraftedTeam fantasyDraftedTeam in fantasyDraftedTeams)
+            TTeam? tTeam = entry.TTeamKey != null ?
+                TTeam.SelectOne(new TTeamPrimaryKey(entry.TTeamKey))
+                : null;
+            return new FantasyDraftedTeamDTO
             {
-                TTeam? tTeam = fantasyDraftedTeam.TTeamKey != null ?
-                                await TTeam.SelectOneAsync(new TTeamPrimaryKey(fantasyDraftedTeam.TTeamKey))
-                                : null;
-
-                if (fantasyDraftedTeam != null)
-                {
-                    FantasyDraftedTeamDTO fantasyDraftedTeamDTO = new FantasyDraftedTeamDTO()
-                    {
-                        Key = fantasyDraftedTeam.Key,
-                        FantasyEntryKey = fantasyDraftedTeam.TFantasyEntryKey,
-                        TeamKey = fantasyDraftedTeam.TTeamKey,
-                        CreatedBy = fantasyDraftedTeam.CreatedBy ?? "",
-                        LastUpdatedBy = fantasyDraftedTeam.LastUpdatedBy,
-                        TeamName = tTeam?.Name
-                    };
-
-                    fantasyDraftedTeamDTOs.Add(fantasyDraftedTeamDTO);
-                }
-                else
-                {
-                    throw new DataNotFoundException($"Game with key \"{fantasyDraftedTeam.Key}\" not found");
-                }
-            }
-
-            return fantasyDraftedTeamDTOs;
+                Key = entry.Key,
+                FantasyEntryKey = entry.TFantasyEntryKey,
+                TeamKey = entry.TTeamKey,
+                CreatedBy = entry.CreatedBy,
+                LastUpdatedBy = entry.LastUpdatedBy,
+                TeamName = tTeam?.Name ?? string.Empty,
+            };
         }
+
+
     }
 }

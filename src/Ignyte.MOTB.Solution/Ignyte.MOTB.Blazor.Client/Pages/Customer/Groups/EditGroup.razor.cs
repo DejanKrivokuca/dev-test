@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
+using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -17,6 +18,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter][SupplyParameterFromQuery] public bool subscribed { get; set; }
 
         [Parameter][SupplyParameterFromQuery] public bool successSave { get; set; } = false;
+
+        private ActiveTournaments _activeTournamentsRef = new ActiveTournaments();
 
         public int numberOfMembers = 0;
         private string? originalShortName;
@@ -434,6 +437,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             }
 
+        }
+
+        private async Task OnDeleteClickHandler()
+        {
+            await _activeTournamentsRef.RefreshQuickGrid();
         }
     }
 }

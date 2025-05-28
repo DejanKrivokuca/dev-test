@@ -1,26 +1,25 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Entries
 @inherits CustomComponentBase
 
-@inject ILogger<EditGroupEntries> Logger
 @inject IDataPortal<EntryList> entryListPortal
-@inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject ViewModel<EntryList> vmEntryList
+
+@inject IDataPortal<Entry> entryPortal
+@inject ViewModel<Entry> vmEntry
+
+@inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
+
+@inject ILogger<EditGroupEntries> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vmEntryList.Model == null)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms">
-                        <p>Loading entries ...</p>
-                    </h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+    <StaticText>
+        <h4 class="wow fadeInUp" data-wow-duration="500ms">
+            <p>Loading entries ...</p>
+        </h4>
+    </StaticText>
 }
 else
 {
@@ -72,6 +71,7 @@ else
                             @if (IsEditAllowed(entry))
                             {
                                 <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
                             }
                             else
                             {
@@ -169,6 +169,7 @@ else
                                                 @if (IsEditAllowed(entry))
                                                 {
                                                     <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                                    <button type="button" class="btn btn-outline-danger m-1 rounded-4 btn-lg px-5" @onclick="@(() => DeleteEntry(entry))">Delete</button>
                                                 }
                                                 else
                                                 {

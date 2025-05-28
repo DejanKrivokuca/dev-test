@@ -11,6 +11,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
         Task<FantasyEntryDTO> InsertAsync(FantasyEntryDTO entry);
         Task<FantasyEntryDTO> UpdateAsync(FantasyEntryDTO entry);
         Task<bool> DeleteAsync(Guid key);
+        Task<bool> DeleteAsync(FantasyEntryDTO entry);
 
         FantasyEntryDTO Fetch(Guid key);
 

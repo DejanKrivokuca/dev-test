@@ -2,6 +2,23 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public static class Constants
     {
+        public static class Entry
+        {
+            public static class Type
+            {
+
+                public const string Traditional = "TraditionalEntry";
+                public const string Fantasy = "FantasyEntry";
+                public const string RandomPick = "RandomPickEntry";
+            }
+            public static class Name
+            {
+                public const string Traditional = "Traditional";
+                public const string Fantasy = "Fantasy";
+                public const string RandomPick = "Random pick";
+            }
+        }
+
         public static class TeamLogos
         {
             public const string Default = "assets/images/teams/team-unknown-logo.png";
@@ -40,6 +57,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 };
             }
         }
+
         public static class Payment
         {
             public static class Stripe
@@ -62,7 +80,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
             public const string ON = "ON";
         }
-
 
         public static class StripeExtensions
         {

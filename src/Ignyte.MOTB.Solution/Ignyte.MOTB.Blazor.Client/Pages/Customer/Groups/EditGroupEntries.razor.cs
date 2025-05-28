@@ -1,6 +1,6 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -12,7 +12,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
 
         [Parameter] public Guid? GroupKey { get; set; }
-
+        [Parameter] public EventCallback<TournamentToTeamDTO> OnDeleteClick { get; set; }
+        
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new DebounceFilterString();
@@ -99,8 +100,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             _entryListProvider = async req =>
             {
-
-                Console.WriteLine("U DefineItemsProviderLambda za EditGroup");
                 try
                 {
                     var entryListQueryPageObject = new EntryListQueryPageObject()
@@ -153,6 +152,54 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     return _entryListResult;
                 }
             };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entry"></param>
+        /// <returns></returns>
+        private async Task DeleteEntry(Entry? entry)
+        {
+            try
+            {
+                if (entry == null) return;
+
+                await vmEntry.RefreshAsync(() => entryPortal.FetchAsync(entry.Key));
+
+                if (vmEntry.Model != null)
+                {
+                    vmEntry.Model.Delete();
+                    await vmEntry.SaveAsync();
+
+                    if (vmEntry.Exception == null)
+                    {
+                        await OnDeleteClick.InvokeAsync();
+                        TNS.ShowSuccess($"Successfully deleted entry");
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmEntry.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmEntry.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
+
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}");
+            }
+            finally
+            {
+                StateHasChanged();
+                await _entryListGrid.RefreshDataAsync();
+            }
         }
 
         /// <summary>

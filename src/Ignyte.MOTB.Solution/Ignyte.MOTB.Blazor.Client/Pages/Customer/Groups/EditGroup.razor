@@ -121,8 +121,8 @@ else
                                         <div class="row">
                                             <div class="col-12 col-xl-9">
                                                 <div class="group-dashboard-home-desktop-table-total-section">
-                                                    <ActiveTournaments GroupKey="Key" ></ActiveTournaments>
-                                                    <EditGroupEntries GroupKey="Key" ></EditGroupEntries>
+                                                    <ActiveTournaments GroupKey="Key" @ref="@_activeTournamentsRef" ></ActiveTournaments>
+                                                    <EditGroupEntries OnDeleteClick="@OnDeleteClickHandler" GroupKey="Key" ></EditGroupEntries>
                                                 </div>
                                             </div>
                                             <div class="col-md px-4-down-xl">

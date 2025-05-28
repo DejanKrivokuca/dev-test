@@ -18,8 +18,8 @@ namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
         public Guid? TGroupToTournamentKey { get; set; }
         public string Name { get; set; } = string.Empty;
         public DateTime DateTimeEntered { get; set; }
-        public DateTime DateTimeUpdated { get; set; }
-
+        public DateTime? DateTimeUpdated { get; set; }
+        public string AccessUserRole { get; set; } = string.Empty;
         public List<GameDTO> GameList { get; set; }
     }
 }

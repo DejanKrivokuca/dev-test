@@ -46,33 +46,11 @@ else
                     </div>
                 </div>
                 <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                    <div class="col-md">
-                        <div class="form-select-compact my-3">
-                            <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                            <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
-                                <option>5</option>
-                                <option selected>10</option>
-                                <option>20</option>
-                                <option>50</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md">
-                        <div class=" my-3">
-                            <div class="input-group-prepend d-none">
-                                <span class="input-group-text" id="nameFilterInput">Name</span>
-                            </div>
-                            <input type="search" @oninput="NameClicked" id="inputGroupName" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput"/>
-                        </div>
-                    </div>
-                    <div class="col-md">
-                        <div class="my-3">
-                            <div class="input-group-prepend d-none">
-                                <span class="input-group-text" id="shortNameFilterInput">Short name</span>
-                            </div>
-                            <input type="search" @oninput="ShortNameClicked" id="inputShortGroupName" placeholder="Short name..." @oninput:preventDefault class="form-control" aria-describedby="shortNameFilterInput"/>
-                        </div>
-                    </div>
+
+                    <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                    <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                    <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+
                     <div class="col-md">
                         <div class="form-select-compact my-3">
                             <label class="form-select-label" for="selectPublicPrivateAll">Public/Private</label>

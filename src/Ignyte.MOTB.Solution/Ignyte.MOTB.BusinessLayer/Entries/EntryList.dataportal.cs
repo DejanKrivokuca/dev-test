@@ -1,9 +1,13 @@
-using System.Diagnostics;
-using System.Text.Json;
 using Csla;
+
 using Ignyte.MOTB.BusinessLayer.Criteria;
+using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
+
+using System.Diagnostics;
+using System.Text.Json;
 
 namespace Ignyte.MOTB.BusinessLayer.Entries
 {
@@ -60,6 +64,8 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                     Add(portal.FetchChild(item));
             }
         }
+
+
 
         [Update]
         private void Update()

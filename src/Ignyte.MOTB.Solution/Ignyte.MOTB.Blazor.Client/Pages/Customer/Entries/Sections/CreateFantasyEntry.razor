@@ -64,7 +64,7 @@ else
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
                                         <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
-                                        <div class="below-title-btn-container btn-group-responsive-max-768">
+                                        <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())"

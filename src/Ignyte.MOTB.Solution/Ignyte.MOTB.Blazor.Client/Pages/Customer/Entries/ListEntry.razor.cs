@@ -78,29 +78,55 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
-        
+
+
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
+        /// <param name="entry"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        private async Task DeleteEntry(Entry? entry)
         {
-            if (firstRender)
+            try
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                if (entry == null) return;
+
+                await vmEntry.RefreshAsync(() => entryPortal.FetchAsync(entry.Key));
+
+                if (vmEntry.Model != null)
                 {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
+                    vmEntry.Model.Delete();
+                    await vmEntry.SaveAsync();
+
+                    if(vmEntry.Exception == null)
                     {
-                        _entryListGrid.RefreshDataAsync();
+                        TNS.ShowSuccess($"Successfully deleted entry");
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmEntry.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmEntry.ViewModelErrorText}");
                     }
                 }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
+
             }
-            return base.OnAfterRenderAsync(firstRender);
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}");
+            }
+            finally
+            {
+                StateHasChanged();
+                await _entryListGrid.RefreshDataAsync();
+            }
         }
+
 
         /// <summary>
         /// 
@@ -119,15 +145,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    UserIdSearchTerm = await GetUserId()
-                };
+                    IsInteractive = true;
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        UserIdSearchTerm = await GetUserId()
+                    };
 
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                DefineItemsProviderLambda();
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
@@ -295,9 +325,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 var selectedType = e.Value?.ToString() ?? string.Empty;
                 switch (selectedType)
                 {
-                    case "TraditionalEntry":
-                    case "FantasyEntry":
-                    case "RandomPickEntry":
+                    case Constants.Entry.Type.Traditional:
+                    case Constants.Entry.Type.Fantasy:
+                    case Constants.Entry.Type.RandomPick:
                         _typeFilter = selectedType;
                         break;
                     default:

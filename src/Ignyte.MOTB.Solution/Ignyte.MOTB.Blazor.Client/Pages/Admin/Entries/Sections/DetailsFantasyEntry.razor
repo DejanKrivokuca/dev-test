@@ -1,0 +1,152 @@
+﻿@page "/administrator/detailsFantasyEntry/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.FantasyEntries
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
+
+@* @attribute [StreamRendering] *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
+
+@inject IDataPortal<FantasyEntry> fantasyEntryPortal
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+@inject IDataPortal<Tournament> tournamentPortal
+@inject ViewModel<FantasyEntry> vm
+@inject IDataPortal<Group> groupPortal
+@inject ViewModel<Group> vmGroup
+
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
+@inject ILogger<DetailsFantasyEntry> Logger
+
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Fantasy Entry App...</p>
+    </StaticText>
+}
+else if (vm.Model == null || CurrentTournament == null || vmGroup.Model == null)
+{
+    <StaticText>
+        <p>Loading Fantasy Entry Data...</p>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        @if (GroupSubscriptionActive() is false)
+        {
+            <section class="individual-group-table-section">
+                <div class="container">
+                    <div>Subscription not active for this entry</div>
+                </div>
+            </section>
+        }
+        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+            <div class="container">
+                <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+                    <div class="col-lg-7 col-xl-8">
+                        <div class="group-dashboard-home-desktop-top-title-icon-section">
+                            <div class="individual-group-section-title">
+                                <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
+                                <div class="below-title-btn-container btn-group-responsive-max-768">
+                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-xl-4">
+                        <div class="row input-label-button-group">
+                            <div class="col-8 col-sm-9 col-lg-8">
+                                <div class="official-tournament-dashboard-search-field-section">
+                                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))" UseInternalCss="false"></TextInputRow>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
+                            <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                <div class="group-create-entry-left-side-title">
+                                    <h4>Draft Your Teams</h4>
+                                </div>
+                                <div class="group-dashboard-chatbox-left-side-contact-search-btn">
+                                    <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                </div>
+                            </div>
+                            <div class="group-create-entry-list">
+                                <div class="group-dashboard-chatbox-contact-user-btn">
+                                    @foreach (var team in tournamentToTeams)
+                                    {
+                                        <div class="row group-create-entry-list-row pe-2 pe-md-0">
+                                            <div class="col-8">
+                                                <div class="row">
+                                                    <div class="col-12 col-md-12">
+                                                        <div class="row h-100">
+                                                            <div class="col-md-8 d-flex-items-v-center team-title">
+                                                                <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
+                                                            </div>
+                                                            <div class="col-md-4 d-flex-items-vh-center text-center entry-info">
+                                                                <span class="d-inline-block mx-1">Overall @team.OverallRecord</span>
+                                                                <span class="d-inline-block mx-1">SEC @team.ConferenceRecord</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="row h-100">
+                                                    <div class="col-8 d-flex-items-vh-center">
+                                                        <h4>$@team.FantasyValue</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="group-create-entry-right-section">
+                            <div class="create-entry-title-section">
+                                <div class="row entry-selected-label">
+                                    <div class="col-10 entry-total">
+                                        <h4>$@TotalFantasyValue/ @fantasyTournamentSalaryCap </h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="create-entry-selected">
+                                @foreach (var team in selectedTeams)
+                                {
+                                    <div class="row entry-selected-label">
+                                        <div class="col-8 d-flex-items-v-center team-title">
+                                            <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
+                                        </div>
+                                        <div class="col-2 px-0">$@team.FantasyValue</div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

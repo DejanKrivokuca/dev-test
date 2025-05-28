@@ -89,6 +89,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             return checkedTournament is { IsStarted: false, IsFinished: false } && isCreateEntryAllowed;
         }
 
+        public async Task RefreshQuickGrid()
+        {
+            listTournaments = (await tournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
+            StateHasChanged();
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -114,15 +120,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             // Navigate
             switch (gameType)
             {
-                case GameTypes.Traditional:
+                case Constants.Entry.Name.Traditional:
                     NavigationManagerInstance.NavigateTo(
                         $"/customer/traditionalEntry?groupToTournamentId={groupTournamentKey}");
                     break;
-                case GameTypes.Fantasy:
+                case Constants.Entry.Name.Fantasy:
                     NavigationManagerInstance.NavigateTo(
                         $"/customer/fantasyEntry?groupToTournamentId={groupTournamentKey}");
                     break;
-                case GameTypes.RandomPick:
+                case Constants.Entry.Name.RandomPick:
                     NavigationManagerInstance.NavigateTo(
                         $"/customer/randomPickEntry?groupToTournamentId={groupTournamentKey}");
                     break;
@@ -131,15 +137,5 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         $"Group id:{GroupKey} and tournament id: {tournamentKey} not allowed game type {gameType}");
             }
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private struct GameTypes
-        {
-            public const string Traditional = "Traditional";
-            public const string Fantasy = "Fantasy";
-            public const string RandomPick = "Random pick";
-        };
     }
 }

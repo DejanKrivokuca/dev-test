@@ -88,9 +88,8 @@ else
                         <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                             <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
-
                             <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                            <FilterInput FilterName="ShortName" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+                            <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
 
                             <div class="col-md view-bracket-button-section">
                                 <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createteam"))">Add team</button>
