@@ -4,12 +4,14 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 @using Newtonsoft.Json
 <CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
-    <div class="bracket-tournament-filter-section tournament-bracket-section">
-        <div class="container">
-            <div class="row">
-                <div class="bracket-tournament-filter-button mx-auto">
-                    <button class="nav-arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
-                    @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
+<div class="bracket-tournament-filter-section tournament-bracket-section">
+    <div class="container">
+        <div class="row">
+            <div class="bracket-tournament-filter-button mx-auto">
+                <button class="nav-arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
+                @* @if (RightToLeft)
+                {
+                    @for (var roundCounter = Rounds.Count - 1; roundCounter >= 0; roundCounter--)
                     {
                         var currentRound = roundCounter;
                         <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
@@ -17,42 +19,54 @@
                             @Short(Rounds[roundCounter].Name)
                         </button>
                     }
-                    <button class="nav-arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <div class="bracket-tournament-filter-section overflow-hidden pt-3 px-0">
-                    <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
-                        <div class="faq-blocks">
-                            <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
-                                @foreach (var round in Rounds)
-                                {
-                                    <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first": "")">
-                                        <h3>@round.Name</h3>
+                }
+                else
+                { *@
+                @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
+                {
+                    var currentRound = roundCounter;
+                    <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                            @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
+                        @Short(Rounds[roundCounter].Name)
+                    </button>
+                }
+                @* } *@
+                <button class="nav-arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="bracket-tournament-filter-section overflow-hidden pt-3 px-0">
+                <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
+                    <div class="faq-blocks">
+                        <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
+                            @foreach (var round in Rounds)
+                            {
+                                <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first": "")">
+                                    <h3>@round.Name</h3>
 
-                                        @foreach (var pair in round.Games.Chunk(2))
-                                        {
+                                    @foreach (var pair in round.Games.Chunk(2))
+                                    {
 
-                                            <div class="bracket-row @RowSizeClass(round) @ShouldHide(pair)">
-                                                @if (round.Name == "Final")
-                                                {
-                                                    <BracketGame Game="pair[0]" CssClass="bracket-item-v-center" IsInFinalGame="true"/>
-                                                }
-                                                else
-                                                {
-                                                    <BracketGame Game="pair[0]" CssClass="bracket-item-top" />
-                                                    <BracketGame Game="pair[1]" CssClass="bracket-item-bottom" />
-                                                }
-                                            </div>
-                                        }
+                                        <div class="bracket-row @RowSizeClass(round) @ShouldHide(pair)">
+                                            @if (round.Name == "Final")
+                                            {
+                                                <BracketGame Game="pair[0]" CssClass="bracket-item-v-center" IsInFinalGame="true"/>
+                                            }
+                                            else
+                                            {
+                                                <BracketGame Game="pair[0]" CssClass="bracket-item-top" />
+                                                <BracketGame Game="pair[1]" CssClass="bracket-item-bottom" />
+                                            }
+                                        </div>
+                                    }
 
-                                    </div>
-                                }
-                            </div>
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </CascadingValue>
 
 @code {
@@ -61,8 +75,9 @@
     [Parameter] public bool UseMock { get; set; }
     [Parameter] public string TeamsLogoPath { get; set; } = Constants.TeamLogos.Path;
     [Parameter] public BracketData? CurrentBracketData { get; set; }
-    public required IReadOnlyList<RoundTwo> Rounds;
+    [Parameter] public bool RightToLeft { get; set; }
 
+    public required IReadOnlyList<RoundTwo> Rounds;
     private int _current = 0;
     private string _classForRound = "tb-16-first-round";
 
@@ -82,6 +97,13 @@
 
         SetPageParameters(1);
         return Task.CompletedTask;
+    }
+
+
+    private IEnumerable<RoundTwo> GetRounds()
+    {
+        // return RightToLeft ? Rounds.OrderByDescending(r => r.RoundNumber) : Rounds.OrderBy(r => r.RoundNumber);
+        return Rounds.OrderBy(r => r.RoundNumber);
     }
 
     private static string Short(string full) => full switch

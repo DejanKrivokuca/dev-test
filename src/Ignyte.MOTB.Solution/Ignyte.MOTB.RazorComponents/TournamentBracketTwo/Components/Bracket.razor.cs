@@ -9,6 +9,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [Parameter] public int BracketSize { get; set; } = 16;
         [Parameter] public string TeamsLogoPath { get; set; } = Constants.TeamLogos.Path;
         [Parameter] public BracketData? CurrentBracketData { get; set; }
+        [Parameter] public bool RightToLeft { get; set; }
 
         protected override async Task OnInitializedAsync()
         {

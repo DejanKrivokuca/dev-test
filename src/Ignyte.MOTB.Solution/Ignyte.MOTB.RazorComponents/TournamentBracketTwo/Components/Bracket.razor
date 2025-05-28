@@ -1,18 +1,21 @@
 ﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
 @inherits CustomComponentBase
+<CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
+    <CascadingValue Value="RightToLeft" Name="RightToLeftValue">
 
+        <div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
+            <section class="individual-group-table-section for-desktop individual-bracket-section">
+                <div class="mt-4 mb-5 my-sm-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+                    <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData"  RightToLeft="@RightToLeft"/>
+                </div>
+            </section>
 
-<div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
-    <section class="individual-group-table-section for-desktop individual-bracket-section">
-        <div class="mt-4 mb-5 my-sm-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-            <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" />
+            <section class="individual-group-table-section new-tournament-section for-mobile">
+                <div class="mt-4 mb-5 my-sm-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+                    <BracketMobile BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData"  RightToLeft="@RightToLeft"/>
+                </div>
+            </section>
         </div>
-    </section>
 
-    <section class="individual-group-table-section new-tournament-section for-mobile">
-        <div class="mt-4 mb-5 my-sm-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-            <BracketMobile BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" />
-        </div>
-    </section>
-</div>
-
+    </CascadingValue>
+</CascadingValue>
