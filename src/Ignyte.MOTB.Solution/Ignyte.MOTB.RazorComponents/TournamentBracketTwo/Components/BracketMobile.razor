@@ -8,6 +8,7 @@
         <div class="container">
             <div class="row">
                 <div class="bracket-tournament-filter-button mx-auto">
+                    <button class="nav-arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
                     @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
                     {
                         var currentRound = roundCounter;
@@ -16,8 +17,9 @@
                             @Short(Rounds[roundCounter].Name)
                         </button>
                     }
+                    <button class="nav-arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <div class="bracket-tournament-filter-section overflow-hidden pt-2 px-0">
+                <div class="bracket-tournament-filter-section overflow-hidden pt-3 px-0">
                     <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
                         <div class="faq-blocks">
                             <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">

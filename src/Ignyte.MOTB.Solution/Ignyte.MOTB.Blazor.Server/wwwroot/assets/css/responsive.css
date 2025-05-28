@@ -2587,6 +2587,7 @@
     }
 
     .individual-group-section-title h4 {
+        line-height:1;
         font-size: 27px;
     }
 

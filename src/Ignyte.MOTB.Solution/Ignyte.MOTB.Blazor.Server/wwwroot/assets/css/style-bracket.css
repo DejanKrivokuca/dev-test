@@ -88,6 +88,92 @@ textarea {
 
 
 /* xxxxxxxxxxxxxxxxxxxxxxxxxxxx Tournament Bracket section css start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
+
+.bracket-tournament-filter-button .filter-button {
+    color: #686c82;
+    font-size: 19px;
+    display: inline-block;
+    margin-right: 18px;
+    padding-bottom: 20px;
+    border-bottom: 5px solid transparent;
+    background: transparent;
+    min-width: 22px;
+    text-align: center;
+}
+
+    .bracket-tournament-filter-button .filter-button:hover {
+        color: #383d5f;
+    }
+
+.bracket-tournament-filter-button {
+    border-bottom: 2px solid #DFE1ED;
+    width: auto;
+    white-space: nowrap;
+    overflow: auto;
+    position: relative;
+    width: 375px;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .bracket-tournament-filter-button {
+        width: 100%;
+    }
+}
+
+
+.bracket-tournament-filter-button .nav-arrow-left,
+.bracket-tournament-filter-button .nav-arrow-right {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 20px;
+    color: #4bb8ef;
+    padding: 8px 5px 8px 10px;
+    background-color: transparent;
+}
+
+.bracket-tournament-filter-button .nav-arrow-right {
+    left: auto;
+    right: 0;
+    padding: 8px 10px 8px 5px;
+}
+
+    .bracket-tournament-filter-button .nav-arrow-left:hover,
+    .bracket-tournament-filter-button .nav-arrow-right:hover {
+        color: #398bd3;
+    }
+
+    .bracket-tournament-filter-button .nav-arrow-left:active,
+    .bracket-tournament-filter-button .nav-arrow-right:active,
+    .bracket-tournament-filter-button .nav-arrow-left:focus,
+    .bracket-tournament-filter-button .nav-arrow-right:focus {
+        color: #0066bf;
+    }
+
+    .bracket-tournament-filter-button .nav-arrow-left:disabled,
+    .bracket-tournament-filter-button .nav-arrow-right:disabled {
+        color: #d1d6dd;
+        pointer-events: none;
+    }
+
+.active-filter-btn {
+    color: #181E47 !important;
+    font-weight: 500;
+    border-bottom: 5px solid #008CD6 !important;
+}
+
+@media (min-width: 768px) {
+    .bracket-tournament-filter-button .filter-button {
+        margin-right: 25px;
+        min-width: 30px;
+    }
+
+    .bracket-tournament-filter-button {
+        width: 500px;
+    }
+}
+
 /* bracket scrollable container start */
 @media (max-width: 991.98px) {
     .tournamentbracket-bracket-scrollable-down-lg {
@@ -252,41 +338,6 @@ textarea {
 
 
 /* xxx Bracket 128 Mobile Tabs-Jump to Position start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/
-/* Bracket position classes start */
-/*.tb-128-round {
-    width: 1680px;
-    margin-left: 10px;
-}
-
-.tb-64-round {
-    width: 1680px;
-    margin-left: -236px;
-}
-
-.tb-32-round {
-    width: 1680px;
-    margin-left: -476px;
-    min-height: 600px;
-}
-
-.tb-16-round {
-    width: 1680px;
-    margin-left: -714px;
-    min-height: 600px;
-}
-
-.tb-quaterfinals {
-    width: 1680px;
-    margin-left: -954px;
-    min-height: 600px;
-}
-
-.tb-semifinals {
-    width: 1680px;
-    margin-left: -1194px;
-    min-height: 600px;
-}*/
-/* Bracket position classes end */
 
 #bracket-128-mobile-main.filter-section {
     min-height: 500px;
@@ -411,21 +462,27 @@ textarea {
 .tb-round-2-position .bracket-col-first .bracket-row .bracket-item.bracket-item-top::before,
 .tb-round-2-position .bracket-col-first .bracket-row .bracket-item.bracket-item-top::after,
 .tb-round-2-position .bracket-col-first .bracket-row .bracket-item.bracket-item-bottom::before,
+.tb-round-2-position .bracket-col-first .bracket-row .bracket-item.bracket-item-bottom::after,
 .tb-round-3-position .bracket-row-size-2 .bracket-item.bracket-item-top::before,
 .tb-round-3-position .bracket-row-size-2 .bracket-item.bracket-item-top::after,
 .tb-round-3-position .bracket-row-size-2 .bracket-item.bracket-item-bottom::before,
+.tb-round-3-position .bracket-row-size-2 .bracket-item.bracket-item-bottom::after,
 .tb-round-4-position .bracket-row-size-3 .bracket-item.bracket-item-top::before,
 .tb-round-4-position .bracket-row-size-3 .bracket-item.bracket-item-top::after,
 .tb-round-4-position .bracket-row-size-3 .bracket-item.bracket-item-bottom::before,
+.tb-round-4-position .bracket-row-size-3 .bracket-item.bracket-item-bottom::after,
 .tb-round-5-position .bracket-row-size-4 .bracket-item.bracket-item-top::before,
 .tb-round-5-position .bracket-row-size-4 .bracket-item.bracket-item-top::after,
 .tb-round-5-position .bracket-row-size-4 .bracket-item.bracket-item-bottom::before,
+.tb-round-5-position .bracket-row-size-4 .bracket-item.bracket-item-bottom::after,
 .tb-round-6-position .bracket-row-size-5 .bracket-item.bracket-item-top::before,
 .tb-round-6-position .bracket-row-size-5 .bracket-item.bracket-item-top::after,
 .tb-round-6-position .bracket-row-size-5 .bracket-item.bracket-item-bottom::before,
+.tb-round-6-position .bracket-row-size-5 .bracket-item.bracket-item-bottom::after,
 .tb-round-7-position .bracket-row-size-6 .bracket-item.bracket-item-top::before,
 .tb-round-7-position .bracket-row-size-6 .bracket-item.bracket-item-top::after,
-.tb-round-7-position .bracket-row-size-6 .bracket-item.bracket-item-bottom::before {
+.tb-round-7-position .bracket-row-size-6 .bracket-item.bracket-item-bottom::before,
+.tb-round-7-position .bracket-row-size-6 .bracket-item.bracket-item-bottom::after {
     display: none;
 }
 
