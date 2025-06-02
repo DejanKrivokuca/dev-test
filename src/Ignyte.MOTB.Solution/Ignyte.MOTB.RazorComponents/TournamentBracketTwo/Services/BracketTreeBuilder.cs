@@ -19,7 +19,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
             int totalRounds = (int)Math.Ceiling(Math.Log(totalTeams, 2));
 
             var teams = bracketData.Teams.ToDictionary(t => t.Key,
-                t => new TeamTwo(t.Name, t.Icon, t.Seed, t.OverallRecord));
+                t => new TeamTwo(t.Name, t.ShortName, t.Icon, t.Seed, t.ConferenceRecord, t.OverallRecord));
 
             var byRoundGame = bracketData.Games.ToDictionary(g => (g.RoundNumber, g.GameNumber), g => g);
             var byKey = bracketData.Games.ToDictionary(g => g.Key, g => g);

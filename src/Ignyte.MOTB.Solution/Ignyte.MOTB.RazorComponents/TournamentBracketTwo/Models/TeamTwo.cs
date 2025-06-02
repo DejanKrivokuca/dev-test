@@ -3,6 +3,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 
 public record TeamTwo(
     string Name,
+    string ShortName,
     string Logo,      // "uconn.png"
     int Seed,
-    string Record);   // "23-15"
+    string ConferenceRecord, 
+    string OverallRecord);   // "23-15"

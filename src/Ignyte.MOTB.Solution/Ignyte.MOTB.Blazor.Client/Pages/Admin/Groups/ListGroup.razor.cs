@@ -89,12 +89,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             try
             {
                 if (group == null) return;
-                if (vm.Model.Remove(group))
+
+                await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(group.Key));
+
+                if (vmGroup.Model != null)
                 {
-                    await vm.Model.SaveAndMergeAsync();
-                    StateHasChanged();
-                    await _groupListGrid.RefreshDataAsync();
-                    TNS.ShowSuccess($"Successfully deleted group");
+                    vmGroup.Model.Delete();
+                    await vmGroup.SaveAsync();
+
+                    if (vmGroup.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted group");
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmGroup.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmGroup.ViewModelErrorText}");
+                    }
                 }
                 else
                 {
@@ -106,6 +117,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             {
                 Logger.LogError(ex, "Delete failed.");
                 TNS.ShowError($"Delete failed: {ex.Message}");
+            }
+            finally
+            {
+                StateHasChanged();
+                await _groupListGrid.RefreshDataAsync();
             }
         }
 

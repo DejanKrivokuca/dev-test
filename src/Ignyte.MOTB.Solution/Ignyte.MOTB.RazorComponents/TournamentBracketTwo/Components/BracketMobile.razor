@@ -8,7 +8,11 @@
     <div class="container">
         <div class="row">
             <div class="bracket-tournament-filter-button mx-auto">
-                <button class="nav-arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="nav-arrow-left"
+                        disabled="@(_current == 0)"
+                        @onclick="() => ChangeRound(-1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
                 @* @if (RightToLeft)
                 {
                     @for (var roundCounter = Rounds.Count - 1; roundCounter >= 0; roundCounter--)
@@ -31,7 +35,11 @@
                     </button>
                 }
                 @* } *@
-                <button class="nav-arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
+                <button class="nav-arrow-right"
+                        disabled="@(_current == Rounds.Count - 1)"
+                        @onclick="() => ChangeRound(+1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
             <div class="bracket-tournament-filter-section overflow-hidden pt-3 px-0">
                 <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
@@ -142,6 +150,20 @@
         else
         {
             return r.RowSize == 1 ? string.Empty : $"bracket-row-size-{r.RowSize}";
+        }
+    }
+
+    /// <summary>
+    /// delta is +1 or -1
+    /// </summary>
+    /// <param name="delta"></param>
+    private void ChangeRound(int delta)
+    {
+        var newIndex = _current + delta;
+        if (newIndex >= 0 && newIndex < Rounds.Count)
+        {
+            // rounds are 1-based in SetPageParameters
+            SetPageParameters(newIndex + 1);
         }
     }
 

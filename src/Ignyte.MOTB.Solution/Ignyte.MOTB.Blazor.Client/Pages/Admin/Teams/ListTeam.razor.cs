@@ -16,6 +16,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         [SupplyParameterFromQuery]
         public bool successSave { get; set; } = false;
 
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successDelete { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerShortName;
@@ -86,12 +90,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             try
             {
                 if (team == null) return;
-                if (vm.Model.Remove(team))
+
+                await vmTeam.RefreshAsync(() => teamPortal.FetchAsync(team.Key));
+
+                if (vmTeam.Model != null)
                 {
-                    await vm.Model.SaveAndMergeAsync();
-                    StateHasChanged();
-                    await _teamListGrid.RefreshDataAsync();
-                    TNS.ShowSuccess($"Successfully deleted team");
+                    vmTeam.Model.Delete();
+                    await vmTeam.SaveAsync();
+
+                    if (vmTeam.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted team");
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmTeam.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmTeam.ViewModelErrorText}");
+                    }
                 }
                 else
                 {
@@ -104,6 +119,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 Logger.LogError(ex, "Delete failed.");
                 TNS.ShowError($"Delete failed: {ex.Message}");
             }
+            finally
+            {
+                StateHasChanged();
+                await _teamListGrid.RefreshDataAsync();
+            }
+
         }
 
         /// <summary>
@@ -134,6 +155,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 if (successSave)
                 {
                     TNS.ShowSuccess("Successfully saved team");
+                }
+
+                if (successDelete)
+                {
+                    TNS.ShowSuccess("Successfully deleted team");
                 }
 
             }

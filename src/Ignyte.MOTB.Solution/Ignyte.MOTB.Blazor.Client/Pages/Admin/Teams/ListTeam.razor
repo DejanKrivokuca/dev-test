@@ -4,8 +4,12 @@
 @using Ignyte.MOTB.BusinessLayer.Teams
 
 @inject IDataPortal<TeamList> teamListPortal
-@inject IDataPortal<ReadOnlyTeamListTotalCount> readOnlyTeamListTotalCount
 @inject ViewModel<TeamList> vm
+
+@inject IDataPortal<Team> teamPortal
+@inject ViewModel<Team> vmTeam
+
+@inject IDataPortal<ReadOnlyTeamListTotalCount> readOnlyTeamListTotalCount
 @inject ILogger<ListTeam> Logger
 
 @if(AsComponent)

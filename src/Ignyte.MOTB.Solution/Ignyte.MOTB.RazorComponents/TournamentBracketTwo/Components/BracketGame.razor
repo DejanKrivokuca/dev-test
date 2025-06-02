@@ -1,6 +1,16 @@
 ﻿@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+
 <div class="bracket-item @CssClass" style="@(Game.IsVirtual ? "visibility:hidden;" : null)">
-    <div class="bracket-game-wrap @WinnerBigLogo">
+    <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo"
+         data-topname="@(Top?.Name ?? "N/A")"
+         data-topseed="@(Top?.Seed ?? 0)"
+         data-topconferencerecord="@(Top?.ConferenceRecord ?? "N/A")"
+         data-topoverallrecord="@(Top?.OverallRecord ?? "N/A")"
+         data-bottomname="@(Bottom?.Name ?? "N/A")"
+         data-bottomseed="@(Bottom?.Seed ?? 0)"
+         data-bottomconferencerecord="@(Bottom?.ConferenceRecord ?? "N/A")"
+         data-bottomoverallrecord="@(Bottom?.OverallRecord ?? "N/A")">
+
         @if (Game.IsBye)
         {
             if (Top is null)
@@ -76,4 +86,17 @@
     private int?  BottomScore   => Game.BottomScore;
 
     private string WinnerBigLogo => Game.IsBye ? "winner-logo-big" : "";
+
+    public readonly struct DataProperty
+    {
+        public const string Timestamp = "timestamp";
+        public const string TopName = "topname";
+        public const string TopSeed = "topseed";
+        public const string TopConferenceRecord = "topconferencerecord";
+        public const string TopOverallRecord = "topoverallrecord";
+        public const string BottomName = "bottomname";
+        public const string BottomSeed = "bottomseed";
+        public const string BottomConferenceRecord = "bottomconferencerecord";
+        public const string BottomOverallRecord = "bottomoverallrecord";
+    }
 }

@@ -5,7 +5,7 @@
 @using Ignyte.MOTB.BusinessLayer.Teams
 
 @inject IDataPortal<Team> teamPortal
-@inject ViewModel<Team> vm
+@inject ViewModel<Team> vmTeam
 @inject ILogger<EditTeam> Logger 
 
 @inherits CustomComponentBase
@@ -31,7 +31,7 @@ else
         <p>Loading Team App ...</p>
     </StaticText>
 }
-else if (vm.Model == null)
+else if (vmTeam.Model == null)
 {
     <StaticText>
         <p>Loading Team Model...</p>
@@ -43,19 +43,19 @@ else
     {
         <div class="container">
             <div class="row mb-child-remove mt-4">
-                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-                <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.Name))"></TextInputRow>
+                <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.ShortName))"></TextInputRow>
                 <div class="row-input-with-image">
                     <div class ="group-name-short-name-field-input-label">
-                    <TextInputRow IsRequired="false" UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Icon))"></TextInputRow>
+                    <TextInputRow IsRequired="false" UseInternalCss="false" Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.Icon))"></TextInputRow>
                     </div>
-                    <img src="@Logo(vm.Model)" class="team-logo" alt="@vm.Model.Name logo" />
+                    <img src="@Logo(vmTeam.Model)" class="team-logo" alt="@vmTeam.Model.Name logo" />
                 </div>
             </div>
         </div>
         <BackDeleteSaveGroup>
             <a class="cancel-btn" @onclick="OnCancelClickMethod">Cancel</a>
-            <a class="create-btn" @onclick="OnSaveClickMethod" disabled="@(!vm.Model.IsSavable)">Save</a>
+            <a class="create-btn" @onclick="OnSaveClickMethod" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
         </BackDeleteSaveGroup>
     }
     else
@@ -65,20 +65,19 @@ else
                 <div class="container">
                     <FadeInUpTitle>Edit Team</FadeInUpTitle>
                     <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
-                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
-                        <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.ShortName))"></TextInputRow>
+                        <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.Name))"></TextInputRow>
+                        <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.ShortName))"></TextInputRow>
                         <div class="col-md-6 mb-4 row-input-with-image">
                             <div class="group-name-short-name-field-input-label">
-                            <TextInputRow IsRequired="false" UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Icon))"></TextInputRow>
+                            <TextInputRow IsRequired="false" UseInternalCss="false" Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.Icon))"></TextInputRow>
                             </div>
-                            <img src="@Logo(vm.Model)" class="team-logo" alt="@vm.Model.Name logo" />
+                            <img src="@Logo(vmTeam.Model)" class="team-logo" alt="@vmTeam.Model.Name logo" />
                         </div>
-
 
                         <BackDeleteSaveGroup>
                             <a class="back-btn mb-2" href="/administrator/teams">Back to Teams</a>
-                            <a class="cancel-btn mb-2" href="#" @onclick="@(async () => await DeleteTeam(Key))">Delete</a>
-                            <a class="create-btn mb-2" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</a>
+                            <a class="cancel-btn mb-2" @onclick="@(async () => await DeleteTeam())">Delete</a>
+                            <a class="create-btn mb-2" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
                         </BackDeleteSaveGroup>
                     </div>
                 </div>

@@ -9,9 +9,10 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 
 <TelerikRootComponent>
-<TelerikTooltip TargetSelector=".tooltip-target">
+@* <TelerikTooltip TargetSelector=".tooltip-target">
     <Template>
         @{
             var dataAttributes = context.DataAttributes;
@@ -36,8 +37,7 @@
             </div>
         }
     </Template>
-
-</TelerikTooltip>
+</TelerikTooltip> *@
 
 <section class="individual-group-table-section individual-bracket-section">
 
@@ -71,7 +71,8 @@
     @if (CurrentBracketData != null)
     {
         <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
-            <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" />
+            @* <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
+            <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData"></Bracket>
         </div>
     }
     else

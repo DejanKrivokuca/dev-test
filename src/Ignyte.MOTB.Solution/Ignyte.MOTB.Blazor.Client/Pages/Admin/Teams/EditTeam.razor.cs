@@ -22,11 +22,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
-        private async Task DeleteTeam(Guid? key)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task DeleteTeam()
         {
-            if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
+            try
+            {
+                if (vmTeam.Model != null)
+                {
+                    vmTeam.Model.Delete();
+                    await vmTeam.SaveAsync();
+
+                    if (vmTeam.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted team");
+                        NavigationManagerInstance
+                            .NavigateTo(
+                                NavigationManagerInstance
+                                    .GetUriWithQueryParameters($"/administrator/teams",
+                                        new Dictionary<string, object?>
+                                        {
+                                            ["successDelete"] = true
+                                        }));
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmTeam.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmTeam.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -41,19 +78,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            vmTeam.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
                 if (Key is null)
                 {
-                    await vm.RefreshAsync(() => teamPortal.CreateAsync());
+                    await vmTeam.RefreshAsync(() => teamPortal.CreateAsync());
                     _currentOperation = PageOperation.Add;
                 }
                 else
                 {
-                    await vm.RefreshAsync(() => teamPortal.FetchAsync(Key));
+                    await vmTeam.RefreshAsync(() => teamPortal.FetchAsync(Key));
                     _currentOperation = PageOperation.Edit;
                 }
             }
@@ -68,10 +105,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         {
             var result = new TeamDTO()
             {
-                Key = vm.Model.Key,
-                Name = vm.Model.Name,
-                ShortName = vm.Model.ShortName,
-                Icon = vm.Model.Icon
+                Key = vmTeam.Model.Key,
+                Name = vmTeam.Model.Name,
+                ShortName = vmTeam.Model.ShortName,
+                Icon = vmTeam.Model.Icon
             };
 
             try
@@ -79,27 +116,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vm.Model.CreatedBy = await GetUserName();
-                        result.CreatedBy = vm.Model.CreatedBy;
+                        vmTeam.Model.CreatedBy = await GetUserName();
+                        result.CreatedBy = vmTeam.Model.CreatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
-                        result.LastUpdatedBy = vm.Model.LastUpdatedBy;
+                        vmTeam.Model.LastUpdatedBy = await GetUserName();
+                        result.LastUpdatedBy = vmTeam.Model.LastUpdatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
                     default:
                         break;
                 }
 
-                if (vm.Exception == null)
+                if (vmTeam.Exception == null)
                 {
                     TNS.ShowInfo($"Team is added. Please click on Save button on the bottom of the page.");
                 }
                 else
                 {
-                    Logger.LogError("Team save failed: {ExceptionObject}", vm.ViewModelErrorText);
-                    TNS.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Team save failed: {ExceptionObject}", vmTeam.ViewModelErrorText);
+                    TNS.ShowError($"Team save failed: {vmTeam.ViewModelErrorText}");
                 }
             }
             catch(Exception ex)
@@ -120,18 +157,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vm.Model.CreatedBy = await GetUserName();
-                        await vm.SaveAsync();
+                        vmTeam.Model.CreatedBy = await GetUserName();
+                        await vmTeam.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
-                        await vm.SaveAsync();
+                        vmTeam.Model.LastUpdatedBy = await GetUserName();
+                        await vmTeam.SaveAsync();
                         break;
                     default:
                         break;
                 }
 
-                if (vm.Exception == null)
+                if (vmTeam.Exception == null)
                 {
                     NavigationManagerInstance
                     .NavigateTo(
@@ -144,8 +181,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 }
                 else
                 {
-                    Logger.LogError("Team save failed: {ExceptionObject}", vm.ViewModelErrorText);
-                    TNS.ShowError($"Team save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("Team save failed: {ExceptionObject}", vmTeam.ViewModelErrorText);
+                    TNS.ShowError($"Team save failed: {vmTeam.ViewModelErrorText}");
                 }
             }
             catch(Exception ex)

@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Games;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -30,6 +31,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
 
         BracketDto.BracketData? CurrentBracketData;
 
+        private Tournament? _tournament;
+
         [Parameter]
         public Guid? Key { get; set; }
 
@@ -42,18 +45,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
 
             await vm.RefreshAsync(() => groupJoinOfficialPortal.FetchAsync(Key));
 
-            var tournament = await tournamentPortal.FetchAsync(Key);
+            _tournament = await tournamentPortal.FetchAsync(Key);
 
             var filler = new BracketGameDBFiller(gameListPortal, gameListVM, gamePortal, gameVM);
-            await filler.CheckAndAddNonexistentGamesInDb(tournament.MasterTBracketKey, BracketService.GetBracketType(tournament.BracketSize));
+            await filler.CheckAndAddNonexistentGamesInDb(_tournament.MasterTBracketKey, BracketService.GetBracketType(_tournament.BracketSize));
 
-            var games = (await gameListPortal.FetchAsync(tournament.MasterTBracketKey)).ToList();
+            var games = (await gameListPortal.FetchAsync(_tournament.MasterTBracketKey)).ToList();
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(Key));
 
             CurrentBracketData = new BracketDto.BracketData()
             {
-                BracketKey = tournament.MasterTBracketKey,
-                BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
+                BracketKey = _tournament.MasterTBracketKey,
+                BracketType = BracketDto.BracketService.GetBracketType(_tournament.BracketSize),
                 Games = games.Select(g => new BracketDto.Game()
                 {
                     Key = g.Key ?? Guid.Empty,
@@ -93,6 +96,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
                     break;
             }
             return result;
+        }
+
+        private int GetBracketSize()
+        {
+            return _tournament != null ? _tournament.BracketSize : 0;
         }
     }
 }
