@@ -76,6 +76,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static readonly Guid GroupMaxExtendedSubscriptionMembersKey = new Guid("c0152f8c-7414-f011-8803-9c6b008fd0fa");
             public static readonly Guid StripePlanExtendedYearlySubscriptionKey = new Guid("A2E0541C-2920-F011-881A-9C6B008FD0FA");
             public static readonly Guid StripePlanStandardYearlySubscriptionKey = new Guid("4a1745ff-2025-f011-8821-9c6b008fd0fa");
+            public static readonly Guid StripePlanStandardPerTournamentFeeKey = new Guid("7a2eb294-953f-f011-885b-2c9c5897fcd6");
             public static readonly Guid StripePlanCurrentCurrencyKey = new Guid("7E253EA1-612A-F011-882D-9C6B008FD0FA");
 
             public const string ON = "ON";
@@ -86,9 +87,11 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public const string StripePlanNotAvailable = "N/A";
             public static class Metadata
             {
-                public const string GroupID = "GroupID";
-                public const string UserID = "UserID";
-                public const string SubscriptionType = "Type";
+                public const string GroupIDKey = "GroupID";
+                public const string UserIDKey = "UserID";
+                public const string TournamentIDListKey = "TournamentIDList";
+                public const string SubscriptionTypeKey = "Type";
+                public const string PaymentTypeKey = "PaymentType";
             }
 
             public static class Currency
@@ -106,11 +109,13 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string Free = "free";
                 public const string Standard = "standard";
                 public const string Extended = "extended";
+                public const string PerTournamentFee = "perTournamentFee";
             }
 
             public static class Mode
             {
                 public const string Subscription = "subscription";
+                public const string Payment = "payment";
             }
 
             public static class Object

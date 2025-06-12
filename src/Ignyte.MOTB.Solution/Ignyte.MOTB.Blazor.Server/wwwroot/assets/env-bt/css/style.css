@@ -28,6 +28,8 @@
 /* contrax font end */
 
 :root {
+    --col-white: #ffffff;
+    --col-black: #000000;
     --col-lightest-gray: #f0f1f2;
     --col-lighter-gray: #e3e4e5;
     --col-light-gray: #979899;
@@ -2583,6 +2585,169 @@ textarea {
 }
 
 /* new tournament desktop css end*/
+
+/* join to tournament payment start */
+
+.payment-message {
+    display: flex;
+    align-items: center;
+    border: solid 1px lightgray;
+    border-radius: 0.25rem;
+    padding: 0.75rem
+}
+
+.payment-message-content,
+.payment-message-content > label {
+    display: block;
+    font-weight: 500;
+}
+
+.payment-message-icon {
+    flex-shrink: 0;
+    margin-right: 10px;
+}
+
+.pm-status-icon {
+    line-height: 18px;
+    left: auto;
+    right: 2px;
+    font-size: 18px;
+    top: -7px;
+    background: var(--col-darkest-gray);
+    border-radius: 100%;
+    display: inline-block;
+    width: auto;
+    border: solid 2px var(--col-darkest-gray);
+}
+
+    .pm-status-icon::before {
+        position: relative;
+        z-index:5;
+    }
+    .pm-status-icon::after {
+        display: block;
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        background-color: var(--col-white);
+        border-radius: 50%;
+        height: 0.75em;
+        width: 0.75em;
+        z-index: 1;
+        transform: translate(-50%,-50%);
+    }
+
+@media (min-width: 768px) {
+    .g-0 .payment-message.col-md-6 {
+        width: calc(50% - 0.75rem);
+    }
+}
+
+.get-note-message {
+    position: relative;
+    top: -2.1rem;
+    margin-bottom: 1rem;
+}
+
+.select-label-paid {
+    background-color: #198754;
+    color: #fff;
+}
+
+select option:checked,
+select option:hover {
+    box-shadow: 0 0 10px 100px #000 inset;
+}
+
+.select-label-paid-alt {
+    background-color: #1e9f64;
+    color: #fff;
+}
+
+.select-label-paid-light {
+    background-color: #d1eddf;
+}
+
+.bill-description {
+    font-size: 1.75rem;
+    color: #7d7f80;
+    display: block;
+    font-weight: 500;
+    display: flex;
+    max-width: 500px;
+    align-items: center;
+}
+
+.bill-label {
+    margin-right: 20px;
+    flex: 1;
+}
+
+.bill-value {
+    font-size: 30px;
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 90px;
+}
+
+@media (max-width: 767.98px) {
+    .bill-description {
+        font-size: 1.1rem;
+    }
+
+    .bill-label {
+        margin-right: 10px;
+    }
+
+    .bill-value {
+        font-size: 22px;
+        min-width: 60px;
+    }
+}
+
+.payment-message .fa-stack {
+    position: relative;
+}
+
+/*Paid*/
+.payment-message.payment-message-paid {
+    color: #198754;
+    border-color: #198754;
+}
+
+.pm-custom-text {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #fff;
+    line-height: normal;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+/*Not Paid*/
+.payment-message.payment-message-notpaid {
+    color: var(--col-basic);
+    border-color: var(--col-basic);
+}
+
+.text-notpaid {
+    color: var(--col-basic) !important;
+}
+
+/*Free*/
+.payment-message.payment-message-free {
+    color: #008cd6;
+    border-color: #008cd6;
+}
+
+    .payment-message.payment-message-free .fa-credit-card {
+        top: -4px;
+    }
+/* join to tournament payment end */
 
 /* login desktop css start */
 .login-desktop-section {
@@ -5270,7 +5435,7 @@ h6.group-subtitle {
     .individual-group-table-sm tbody tr td {
         padding: 14px 9px;
         font-size: 14px;
-        color: #3A4178;
+        color: var(--col-lighter-gray);
         font-weight: 500;
     }
 /* smaller table end */
@@ -6152,13 +6317,20 @@ ul.blue-dot {
 
 .form-control, .form-select {
     height: 48px;
-    background: var(--col-gray-form-control);
+    background-color: var(--col-gray-form-control);
     border-radius: 9px;
     font-weight: 400;
     color: #fff;
     transition: all 0.3s ease-in-out;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
     border: 0;
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23eb483f' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
 }
 
     .form-control:hover, .form-select:hover {

@@ -72,7 +72,7 @@ else
                                         <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a>
                                     }
                                     <a href="#"><i class="fa-solid fa-user"></i></a>
-                                    <h4>@numberOfMembers</h4>
+                                    <h4>@_numberOfMembers</h4>
                                 </div>
                             </div>
                         </div>
@@ -184,7 +184,7 @@ else
                                                 <div class="col-md-6">
                                                     <div class="group-create-cancel-create-btn">
                                                         @* <a class="group-dashboard-settig-save-btn" href="#">Save</a> *@
-                                                        <button class="create-btn" @onclick="clickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+                                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
                                                     </div>
                                                 </div>
                                             </div>

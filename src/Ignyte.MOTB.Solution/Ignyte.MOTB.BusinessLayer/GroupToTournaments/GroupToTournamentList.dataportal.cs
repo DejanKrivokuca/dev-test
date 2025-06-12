@@ -36,20 +36,25 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
         {
             using (LoadListMode)
             {
-                List<GroupToTournamentDTO> list = name == null ? dal.Fetch() : dal.Fetch(name);
+                var list = name == null ? dal.Fetch() : dal.Fetch(name);
                 foreach (var item in list)
                     Add(portal.FetchChild(item));
             }
         }
 
         [Fetch]
-        private void Fetch(Guid groupId, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
+        private async Task Fetch(Guid groupId, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<GroupToTournament> portal)
         {
             using (LoadListMode)
             {
-                List<GroupToTournamentDTO> list = dal.FetchByGroupId(groupId);
+                var list = await dal.FetchByGroupId(groupId);
                 foreach (var item in list)
-                    Add(portal.FetchChild(item));
+                {
+                    if (item != null)
+                    {
+                        Add(portal.FetchChild(item));
+                    }
+                }
             }
         }
 
@@ -61,10 +66,10 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             using (LoadListMode)
             {
                 if (criteria.GroupToTournamentListQueryPageObject == null) return;
-                var GroupToTournamentListWithTotalCountModel = await dal.FetchPagedPublic(criteria.GroupToTournamentListQueryPageObject);
-                TotalCount = GroupToTournamentListWithTotalCountModel.TotalCount;
+                var groupToTournamentListWithTotalCountModel = await dal.FetchPagedPublic(criteria.GroupToTournamentListQueryPageObject);
+                TotalCount = groupToTournamentListWithTotalCountModel.TotalCount;
 
-                foreach (var item in GroupToTournamentListWithTotalCountModel.GroupToTournamentList)
+                foreach (var item in groupToTournamentListWithTotalCountModel.GroupToTournamentList)
                     Add(portal.FetchChild(item));
             }
         }
@@ -92,7 +97,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                             var officialTournamentToGameTypeKey = officialTournamentToGameTypeDal.Fetch(item.TGameTypeKey, item.TTournamentKey).Key ?? Guid.Empty;
                             var tournamentForGroup = new TournamentForGroupDTO()
                             {
-                                UserKey = myData.CurrentUserId ?? Guid.Empty,
+                                UserKey = myData.CurrentUserIdSearchTerm ?? Guid.Empty,
                                 GroupToTournamentKey = item.Key ?? Guid.Empty,
                                 GameTypeKey = item.TGameTypeKey,
                                 OfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey

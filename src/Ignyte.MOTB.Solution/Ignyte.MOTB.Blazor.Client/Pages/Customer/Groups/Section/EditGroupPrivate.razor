@@ -67,7 +67,18 @@ else
                                 </div>
                                 <div class="pricing-offer-list">
                                     <ul>
-                                        <li>(members up to @subscriptionOption.MembersUpTo)</li>
+                                        @if (@subscriptionOption.MembersUpTo == -1)
+                                        {
+                                            <li>
+                                                (unlimited members)
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            <li>
+                                                (members up to @subscriptionOption.MembersUpTo)
+                                            </li>
+                                        }
                                     </ul>
                                 </div>
                             </div>

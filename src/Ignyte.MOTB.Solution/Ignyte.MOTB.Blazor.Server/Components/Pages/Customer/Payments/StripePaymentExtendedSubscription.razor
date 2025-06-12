@@ -1,4 +1,4 @@
-﻿@page "/customer/stripePaymentStandard/{Key:guid}"
+﻿@page "/customer/stripePaymentExtended/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
 @using Ignyte.MOTB.BusinessLayer.StripePlans
@@ -11,7 +11,7 @@
 @inject ViewModel<StripePlan> vmStripePlan
 
 @inject IConfiguration Configuration
-@inject ILogger<StripePaymentStandard> Logger
+@inject ILogger<StripePaymentExtendedSubscription> Logger
 
 @if (SubscriptionPrice != null && vmGroup.Model != null && vmStripePlan.Model != null)
 {

@@ -105,6 +105,8 @@ else
                         <QuickGrid ItemsProvider="@_paymentRecordListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_paymentRecordListGrid">
                             <PropertyColumn Property="@(p => p.FullUserName)" Title="@FullUserName" class="align-middle text-start name-width"/>
                             <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament name" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.PaymentType)" Title="Payment type" class="align-middle text-start name-width"/>
                             <PropertyColumn Property="@(p => p.StripeStatus)" Title="@StripeStatus" class="align-middle text-start name-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.StripeAmount)" Title="@StripeAmount" class="align-middle text-start value-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.WasSuccess)" Title="@WasSuccess" class="align-middle text-start value-width" Sortable="true"/>

@@ -188,7 +188,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                     SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                     GroupNameSearchTerm = _groupNameFilter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
-                    GameTypeSearchTerm = _gameTypeIdFilter
+                    GameTypeKeySearchTerm = _gameTypeIdFilter
                 };
 
                 string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);

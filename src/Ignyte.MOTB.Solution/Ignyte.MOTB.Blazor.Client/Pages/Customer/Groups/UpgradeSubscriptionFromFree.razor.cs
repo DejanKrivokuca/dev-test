@@ -11,8 +11,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class UpgradeSubscriptionFromFree : CustomComponentBase
     {
-        [Parameter] public Guid? Key { get; set; }
+        [Parameter] public Guid? GroupKey { get; set; }
         [Parameter] public List<Group> Groups { get; set; } = new List<Group>();
+        [Parameter][SupplyParameterFromQuery(Name = "tournament")] public Guid TournamentKey { get; set; }
 
 
         private string _renderMode = "unknown";
@@ -38,21 +39,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             await base.OnInitializedAsync();
             await StateManagerInstance.InitializeAsync();
 
-            _subscriptionOptions = new List<SubscriptionOption>
-            {
+            _subscriptionOptions =
+            [
+                new SubscriptionOption
+                {
+                    SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
+                    MembersUpTo = -1,
+                    Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee)
+                },
+
                 new SubscriptionOption
                 {
                     SubscriptionType = Constants.StripeExtensions.Type.Standard,
                     MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                    Price =  await GetPriceForSubscription(StripePlanStandardYearlySubscription)
-                },
-                new SubscriptionOption
-                {
-                    SubscriptionType = Constants.StripeExtensions.Type.Extended,
-                    MembersUpTo = GroupMaxExtendedSubscriptionMembers,
-                    Price =  await GetPriceForSubscription(StripePlanExtendedYearlySubscription)
+                    Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription)
                 }
-            };
+
+                //new SubscriptionOption
+                //{
+                //    SubscriptionType = Constants.StripeExtensions.Type.Extended,
+                //    MembersUpTo = GroupMaxExtendedSubscriptionMembers,
+                //    Price =  await GetPriceForSubscription(StripePlanExtendedYearlySubscription)
+                //}
+
+            ];
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
@@ -67,21 +77,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <summary>
         /// Get the price for the subscription plan
         /// </summary>
-        /// <param name="subscriptionKey"></param>
+        /// <param name="stripePlanKey"></param>
         /// <returns></returns>
         /// <exception cref="ApplicationException"></exception>
-        private async Task<MarkupString> GetPriceForSubscription(Guid? subscriptionKey = null)
+        private async Task<MarkupString> GetPriceForSubscription(Guid? stripePlanKey = null)
         {
             try
             {
-                if (subscriptionKey == null)
+                if (stripePlanKey == null)
                 {
                     return
                         $"<h5>{Constants.StripeExtensions.Type.Free.ToPascalCase()}</h5>".AsMarkup();
                 }
 
-                Price? subscriptionPrice = null;
-                var stripePlan = await stripePlanPortal.FetchAsync(subscriptionKey);
+                Price? stripePlanPrice = null;
+                var stripePlan = await stripePlanPortal.FetchAsync(stripePlanKey);
 
                 if (stripePlan == null)
                 {
@@ -98,7 +108,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                     if (response.IsSuccessStatusCode)
                     {
-                        subscriptionPrice =
+                        stripePlanPrice =
                             JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
                     }
                     else
@@ -110,14 +120,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 });
 
-                if (subscriptionPrice == null) return Constants.StripeExtensions.Type.Free.ToPascalCase().AsMarkup();
+                if (stripePlanPrice == null) return Constants.StripeExtensions.Type.Free.ToPascalCase().AsMarkup();
 
                 // use your new extension here:
-                var currencySign = subscriptionPrice.Currency.ToCurrencySign();
-                var amountPerYear = subscriptionPrice.UnitAmountDecimal / 100;
+                var currencySign = stripePlanPrice.Currency.ToCurrencySign();
+                var amountDecimal = stripePlanPrice.UnitAmountDecimal / 100;
 
-                return
-                    $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountPerYear}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
+                if (stripePlanKey == StripePlanStandardPerTournamentFee)
+                {
+                    return
+                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Tournament</span></sub></h5>".AsMarkup();
+
+                }
+                else
+                {
+                    return
+                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
+                }
 
             }
             catch (Exception ex)
@@ -128,7 +147,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
-        public Task UpgradeMethod()
+        private Task UpgradeMethod()
         {
             try
             {
@@ -139,16 +158,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         NavigationManagerInstance.NavigateTo("/customer/dashboard");
                         break;
 
+                    case Constants.StripeExtensions.Type.PerTournamentFee:
+                        // standard → tournament‐level checkout
+                        NavigationManagerInstance
+                            .NavigateTo(TournamentKey == Guid.Empty
+                                ? $"/customer/stripePaymentStandardPerTournament/{GroupKey}"
+                                : $"/customer/stripePaymentStandardPerTournament/{GroupKey}?tournament={TournamentKey}");
+                        break;
+
                     case Constants.StripeExtensions.Type.Standard:
                         // standard → tournament‐level checkout
                         NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentStandard/{Key}");
+                            .NavigateTo($"/customer/stripePaymentStandard/{GroupKey}");
                         break;
 
                     case Constants.StripeExtensions.Type.Extended:
                         // extended → yearly checkout
                         NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentExtended/{Key}");
+                            .NavigateTo($"/customer/stripePaymentExtended/{GroupKey}");
                         break;
                 }
 

@@ -11,7 +11,9 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords.Query
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public Guid UserIdSearchTerm { get; set; }
         public Guid GroupIdSearchTerm { get; set; }
+        public Guid TournamentIdSearchTerm { get; set; }
         public string FullUserNameSearchTerm { get; set; } = string.Empty;
+        public string PaymentTypeSearchTerm { get; set; } = string.Empty;
         public string GroupNameSearchTerm { get; set; } = string.Empty;
         public string StripeStatusSearchTerm { get; set; } = string.Empty;
         public DateTime? FromDateTimePurchased { get; set; }

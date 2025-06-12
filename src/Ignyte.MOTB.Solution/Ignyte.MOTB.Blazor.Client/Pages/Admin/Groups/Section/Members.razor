@@ -163,171 +163,171 @@ else
     }
 
     <div class="for-mobile">
-    <div class="select-team-faq">
-    <div class="container">
-    <div class="row">
-    <div class="col-12">
-    <div class="faq-blocks">
-        <ul class="faq-tab my-entries-mobile-faq-tab">
-            @foreach (var user in listUsersByGroupId)
-            {
-                <li>
-                    <a href="javascript:void(0);">
-                        <div class="team-name-pts-number-section">
-                            <div class="team-name">
-                                <h5>@user.Username</h5>
-                            </div>
+        <div class="select-team-faq">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="faq-blocks">
+                            <ul class="faq-tab my-entries-mobile-faq-tab">
+                                @foreach (var user in listUsersByGroupId)
+                                {
+                                    <li>
+                                        <a href="javascript:void(0);">
+                                            <div class="team-name-pts-number-section">
+                                                <div class="team-name">
+                                                    <h5>@user.Username</h5>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
+                                        </a>
+                                        <div class="faq-content">
+                                            <div class="team-details-section">
+                                                <div class="team-details-inner-list-section">
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Player:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>@user.Username</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Name:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>@user.FirstName @user.LastName</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Best Finish:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>TODO</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Favorite Team:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>TODO</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Most Picked Team:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>TODO</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="points-gametype-section">
+                                                            <div class="points-text">
+                                                                <h5>Date Joined:</h5>
+                                                            </div>
+                                                            <div class="points-number">
+                                                                <h5>@user.DateJoined</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
                         </div>
-                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                    </a>
-                    <div class="faq-content">
-                        <div class="team-details-section">
-                            <div class="team-details-inner-list-section">
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="team-details-inner-list-title">
-                                        <h5>Player:</h5>
-                                    </div>
-                                    <div class="bracket-name-image-section">
-                                        <div class="bracket-name">
-                                            <h5>@user.Username</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="team-details-inner-list-title">
-                                        <h5>Name:</h5>
-                                    </div>
-                                    <div class="bracket-name-image-section">
-                                        <div class="bracket-name">
-                                            <h5>@user.FirstName @user.LastName</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="team-details-inner-list-title">
-                                        <h5>Best Finish:</h5>
-                                    </div>
-                                    <div class="bracket-name-image-section">
-                                        <div class="bracket-name">
-                                            <h5>TODO</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="team-details-inner-list-title">
-                                        <h5>Favorite Team:</h5>
-                                    </div>
-                                    <div class="bracket-name-image-section">
-                                        <div class="bracket-name">
-                                            <h5>TODO</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="team-details-inner-list-title">
-                                        <h5>Most Picked Team:</h5>
-                                    </div>
-                                    <div class="bracket-name-image-section">
-                                        <div class="bracket-name">
-                                            <h5>TODO</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="team-details-inner-list-total-section">
-                                    <div class="points-gametype-section">
-                                        <div class="points-text">
-                                            <h5>Date Joined:</h5>
-                                        </div>
-                                        <div class="points-number">
-                                            <h5>@user.DateJoined</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-            }
-        </ul>
-    </div>
-    @if (_isLeader)
-    {
+                        @if (_isLeader)
+                        {
 
-        <div class="group-dashboard-member-invite-btn">
-            <div class="view-bracket-button-section">
-                <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
-            </div>
-        </div>
-        <div class="faq-blocks">
-            <div class="group-dashboard-home-table-title">
-                <h5>Pending</h5>
-            </div>
-            <ul class="faq-tab my-entries-mobile-faq-tab">
-                @if (_groupUserInviteListResult is { Items: not null, TotalItemCount: > 0 })
-                {
-                    @foreach (var user in _groupUserInviteListResult.Items)
-                    {
-                        <li>
-                            <a href="javascript:void(0);">
-                                <div class="team-name-pts-number-section">
-                                    <div class="team-name">
-                                        <h5>@user.Email</h5>
-                                    </div>
-                                </div>
-                                <i class="fa-solid fa-plus plus-minus-icon"></i>
-                            </a>
-                            <div class="faq-content">
-                                <div class="team-details-section">
-                                    <div class="team-details-inner-list-section">
-                                        <div class="team-details-inner-list-total-section">
-                                            <div class="team-details-inner-list-title">
-                                                <h5>Email Address</h5>
-                                            </div>
-                                            <div class="bracket-name-image-section">
-                                                <div class="bracket-name">
-                                                    <h5>@user.Email</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="team-details-inner-list-total-section">
-                                            <div class="points-gametype-section">
-                                                <div class="points-text">
-                                                    <h5>Last Invited</h5>
-                                                </div>
-                                                <div class="points-number">
-                                                    <h5>@user.InvitationDate</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="team-details-inner-list-total-section">
-                                            <div class="points-gametype-section">
-                                                <div class="points-text">
-                                                    <h5>Number of Invites</h5>
-                                                </div>
-                                                <div class="points-number">
-                                                    <h5>@user.TotalNumber</h5>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="team-details-inner-list-total-section">
-                                            <div class="join-group-table-btn">
-                                                <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <div class="group-dashboard-member-invite-btn">
+                                <div class="view-bracket-button-section">
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
                                 </div>
                             </div>
-                        </li>
-                    }
-                }
-            </ul>
-            <Paginator State="@_pagination"/>
+                            <div class="faq-blocks">
+                                <div class="group-dashboard-home-table-title">
+                                    <h5>Pending</h5>
+                                </div>
+                                <ul class="faq-tab my-entries-mobile-faq-tab">
+                                    @if (_groupUserInviteListResult is { Items: not null, TotalItemCount: > 0 })
+                                    {
+                                        @foreach (var user in _groupUserInviteListResult.Items)
+                                        {
+                                            <li>
+                                                <a href="javascript:void(0);">
+                                                    <div class="team-name-pts-number-section">
+                                                        <div class="team-name">
+                                                            <h5>@user.Email</h5>
+                                                        </div>
+                                                    </div>
+                                                    <i class="fa-solid fa-plus plus-minus-icon"></i>
+                                                </a>
+                                                <div class="faq-content">
+                                                    <div class="team-details-section">
+                                                        <div class="team-details-inner-list-section">
+                                                            <div class="team-details-inner-list-total-section">
+                                                                <div class="team-details-inner-list-title">
+                                                                    <h5>Email Address</h5>
+                                                                </div>
+                                                                <div class="bracket-name-image-section">
+                                                                    <div class="bracket-name">
+                                                                        <h5>@user.Email</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="team-details-inner-list-total-section">
+                                                                <div class="points-gametype-section">
+                                                                    <div class="points-text">
+                                                                        <h5>Last Invited</h5>
+                                                                    </div>
+                                                                    <div class="points-number">
+                                                                        <h5>@user.InvitationDate</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="team-details-inner-list-total-section">
+                                                                <div class="points-gametype-section">
+                                                                    <div class="points-text">
+                                                                        <h5>Number of Invites</h5>
+                                                                    </div>
+                                                                    <div class="points-number">
+                                                                        <h5>@user.TotalNumber</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="team-details-inner-list-total-section">
+                                                                <div class="join-group-table-btn">
+                                                                    <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+                                <Paginator State="@_pagination"/>
+                            </div>
+                        }
+                    </div >
+                </div>
+            </div>
         </div>
-    }
-    </div >
-    </div>
-    </div>
-    </div>
     </div>
 
 }

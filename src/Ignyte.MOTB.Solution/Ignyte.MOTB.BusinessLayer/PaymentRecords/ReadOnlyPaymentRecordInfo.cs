@@ -1,5 +1,8 @@
-using System.ComponentModel.DataAnnotations;
 using Csla;
+
+using Ignyte.MOTB.DataAccess.PaymentRecords;
+
+using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
 {
@@ -29,12 +32,28 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
             private set => LoadProperty(TGroupKeyProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid?> TTournamentKeyProperty = RegisterProperty<Guid?>(c => c.TTournamentKey, friendlyName: "Tournament key");
+
+        public Guid? TTournamentKey
+        {
+            get => GetProperty(TTournamentKeyProperty);
+            private set => LoadProperty(TTournamentKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<Guid> TStripePlanKeyProperty = RegisterProperty<Guid>(c => c.TStripePlanKey, friendlyName: "Stripe plan key");
         [Required]
         public Guid TStripePlanKey
         {
             get => GetProperty(TStripePlanKeyProperty);
             private set => LoadProperty(TStripePlanKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<PaymentType> PaymentTypeProperty = RegisterProperty<PaymentType>(c => c.PaymentType, friendlyName: "Payment type");
+        [Required]
+        public PaymentType PaymentType
+        {
+            get => GetProperty(PaymentTypeProperty);
+            private set => LoadProperty(PaymentTypeProperty, value);
         }
 
         public static readonly PropertyInfo<string> StripeIdProperty = RegisterProperty<string>(c => c.StripeId, friendlyName: "Stripe id");
@@ -95,6 +114,13 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
         {
             get => GetProperty(GroupNameProperty);
             private set => LoadProperty(GroupNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> TournamentNameProperty = RegisterProperty<string>(c => c.TournamentName, friendlyName: "Tournament name");
+        public string TournamentName
+        {
+            get => GetProperty(TournamentNameProperty);
+            private set => LoadProperty(TournamentNameProperty, value);
         }
     }
 }

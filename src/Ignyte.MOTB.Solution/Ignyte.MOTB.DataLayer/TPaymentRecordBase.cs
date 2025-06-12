@@ -1,7 +1,7 @@
 //
 // Class	:	TPaymentRecordBase.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	2025-04-24 12:40:38
+// Date		:	2025-06-03 14:52:38
 //
 
 using System;
@@ -21,7 +21,9 @@ namespace Ignyte.MOTB.DataLayer
 		public const string Key                       = "Key";
 		public const string TIdentityUserId           = "TIdentityUserId";
 		public const string TGroupKey                 = "TGroupKey";
+		public const string TTournamentKey            = "TTournamentKey";
 		public const string TStripePlanKey            = "TStripePlanKey";
+		public const string PaymentType               = "PaymentType";
 		public const string StripeId                  = "StripeId";
 		public const string StripeStatus              = "StripeStatus";
 		public const string StripeAmount              = "StripeAmount";
@@ -49,7 +51,9 @@ namespace Ignyte.MOTB.DataLayer
 		private Guid?          	_key                     	= null;
 		private Guid           	_tIdentityUserId         	= Guid.Empty;
 		private Guid           	_tGroupKey               	= Guid.Empty;
+		private Guid?          	_tTournamentKey          	= null;
 		private Guid           	_tStripePlanKey          	= Guid.Empty;
+		private string?        	_paymentType             	= "subscription";
 		private string         	_stripeId                	= string.Empty;
 		private string         	_stripeStatus            	= string.Empty;
 		private decimal?       	_stripeAmount            	= 0M;
@@ -146,6 +150,24 @@ namespace Ignyte.MOTB.DataLayer
 
 		
 		/// <summary>
+		/// The foreign key connected with another persistent object. If null, the database will use the default value.
+		/// </summary>
+		public Guid? TTournamentKey
+		{
+			get 
+			{ 
+				return _tTournamentKey;
+			}
+			set 
+			{
+			
+				_tTournamentKey = value; 
+			}
+		}
+      
+
+		
+		/// <summary>
 		/// The foreign key connected with another persistent object. Mandatory.
 		/// </summary>
 		public Guid TStripePlanKey
@@ -158,6 +180,34 @@ namespace Ignyte.MOTB.DataLayer
 			{
 			
 				_tStripePlanKey = value; 
+			}
+		}
+      
+
+		
+		/// <summary>
+		/// This property is mapped to the "PaymentType" field. Length must be between 0 and 20 characters. If null, the database will use the default value.
+		/// </summary>
+		public string? PaymentType
+		{
+			get 
+			{ 
+				if (_paymentType is null) return _paymentType;
+				return _paymentType.Trim(); 
+			}
+			set 
+			{
+				if (value is null)
+					_paymentType = value;
+				
+				
+				if (value is not null && value.Length > 20)
+					throw new ArgumentException("PaymentType length must be between 0 and 20 characters.");
+				
+				if (value is not null)
+				{		           
+					_paymentType = value.Trim(); 
+				}
 			}
 		}
       
@@ -431,7 +481,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -509,7 +559,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -585,7 +635,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -639,7 +689,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -701,7 +751,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM		Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -780,7 +830,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM		Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -855,7 +905,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -917,7 +967,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -982,7 +1032,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1048,7 +1098,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1115,7 +1165,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1179,7 +1229,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1242,7 +1292,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1296,7 +1346,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1349,7 +1399,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1392,7 +1442,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1437,7 +1487,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1494,7 +1544,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1551,7 +1601,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1577,7 +1627,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1605,7 +1655,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1666,7 +1716,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1726,7 +1776,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1775,7 +1825,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1829,7 +1879,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1890,7 +1940,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1943,7 +1993,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1985,7 +2035,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2030,7 +2080,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2079,7 +2129,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2127,7 +2177,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2181,7 +2231,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2234,7 +2284,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2259,7 +2309,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2284,7 +2334,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2309,7 +2359,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2334,7 +2384,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2359,7 +2409,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2385,7 +2435,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2434,7 +2484,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2483,7 +2533,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2534,7 +2584,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2588,7 +2638,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2643,7 +2693,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2696,7 +2746,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2767,7 +2817,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2840,7 +2890,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2889,7 +2939,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2938,7 +2988,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2989,7 +3039,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3043,7 +3093,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3098,7 +3148,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3151,7 +3201,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3222,7 +3272,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3295,7 +3345,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3344,7 +3394,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3393,7 +3443,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3444,7 +3494,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3498,7 +3548,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3553,7 +3603,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3606,7 +3656,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3677,7 +3727,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3734,6 +3784,461 @@ namespace Ignyte.MOTB.DataLayer
 			
 		}
 
+
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TPaymentRecords SelectAllByForeignKeyTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			obj = new TPaymentRecords();
+			obj = TPaymentRecord.PopulateObjectsFromReaderWithCheckingReader(dr, databaseHelper);
+			
+			dr.Close();  
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TPaymentRecords></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TPaymentRecords> SelectAllByForeignKeyTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			obj = new TPaymentRecords();
+			obj = TPaymentRecord.PopulateObjectsFromReaderWithCheckingReader(dr, databaseHelper);
+			
+			dr.Close();  
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will count row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static int SelectAllCountByForeignKeyTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TPaymentRecord_SelectAllCountByForeignKeyTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			int count = 0;
+			using (DataTable dt = new DataTable())
+            {
+                dt.Load(dr);
+                count = Convert.ToInt32(dt.Rows[0][0]);
+            }     
+			dh.Dispose();
+			return count;
+			
+		}
+
+		/// <summary>
+		/// This method will count row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TPaymentRecords></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<int> SelectAllCountByForeignKeyTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TPaymentRecord_SelectAllCountByForeignKeyTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			int count = 0;
+			using (DataTable dt = new DataTable())
+            {
+                dt.Load(dr);
+                count = Convert.ToInt32(dt.Rows[0][0]);
+            }     
+			dh.Dispose();
+			return count;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TPaymentRecords SelectAllByForeignKeyTTournamentKeyPaged(TTournamentPrimaryKey pk, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			dh.AddParameter("@PageSize",pageSize);
+			dh.AddParameter("@PageNumber", pageNumber);
+			dh.AddParameter("@OrderByStatement", orderByStatement );
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKeyPaged");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			obj = new TPaymentRecords();
+			obj = TPaymentRecord.PopulateObjectsFromReaderWithCheckingReader(dr, databaseHelper);
+			
+			dr.Close();  
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TPaymentRecords> SelectAllByForeignKeyTTournamentKeyPagedAsync(TTournamentPrimaryKey pk, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TPaymentRecords? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			dh.AddParameter("@PageSize",pageSize);
+			dh.AddParameter("@PageNumber", pageNumber);
+			dh.AddParameter("@OrderByStatement", orderByStatement );
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKeyPaged");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			
+			obj = new TPaymentRecords();
+			obj = TPaymentRecord.PopulateObjectsFromReaderWithCheckingReader(dr, databaseHelper);
+			
+			dr.Close();  
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will delete row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool DeleteAllByForeignKeyTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+			dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			try
+            {
+                //Try Primary Server
+                var executionResult = dh.ExecuteNonQuery("gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey");
+				wasExecutionSuccessful = executionResult.WasSuccessful;
+
+                //Try Backup Server if Primary Server Succeeds (to keep both servers in sync)
+                if (dh.ShouldUseBackupServer && wasExecutionSuccessful)
+                {
+                    try
+                    {
+                        bool backupExecutionState = false;
+
+                        dh.ExecuteNonQuery("gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey", CommandType.StoredProcedure, ConnectionState.CloseOnExit);
+                    }
+                    catch (Exception ex)
+                    {
+                        dh.ProcessException(ex, false);
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                dh.Dispose();
+            }
+			
+			return wasExecutionSuccessful;
+			
+		}
+
+		/// <summary>
+		/// This method will delete row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAllByForeignKeyTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+			dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey, nvc[nvcKey] );
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+				try
+            {
+                //Try Primary Server
+                var executionResult = await dh.ExecuteNonQueryAsync("gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey");
+                wasExecutionSuccessful = executionResult.WasSuccessful;
+
+                //Try Backup Server if Primary Server Succeeds (to keep both servers in sync)
+                if (dh.ShouldUseBackupServer && wasExecutionSuccessful && dh.BackupConnectionString.Length != 0)
+                {
+                    try
+                    {
+                        bool backupExecutionState = false;
+
+                        await dh.ExecuteNonQueryAsync("gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey", CommandType.StoredProcedure, ConnectionState.CloseOnExit);
+                    }
+                    catch (Exception ex)
+                    {
+                        dh.ProcessException(ex, false);
+                    }
+                }
+            }
+            catch
+            {
+                throw;
+            }
+            finally
+            {
+                dh.Dispose();
+            }
+			
+			return wasExecutionSuccessful;
+			
+		}
+
 		/// <summary>
 		/// This method will get row(s) from the database using the value of the field specified 
 		/// along with the details of the child table.
@@ -3748,7 +4253,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3774,7 +4279,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3800,7 +4305,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3826,7 +4331,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3855,7 +4360,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3884,7 +4389,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3910,7 +4415,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3936,7 +4441,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3964,7 +4469,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3990,7 +4495,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4016,7 +4521,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4042,7 +4547,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4071,7 +4576,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4100,7 +4605,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4126,7 +4631,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4152,7 +4657,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4180,7 +4685,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4206,7 +4711,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4232,7 +4737,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4258,7 +4763,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4287,7 +4792,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4316,7 +4821,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4342,7 +4847,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4368,7 +4873,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4378,6 +4883,222 @@ namespace Ignyte.MOTB.DataLayer
 		{
 			var pk = new TStripePlanPrimaryKey(key);
 			return await DeleteAllByForeignKeyTStripePlanKeyAsync(pk, databaseHelper);
+		}
+
+
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TPaymentRecords SelectAllByForeignKeyTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectAllByForeignKeyTTournamentKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TPaymentRecords></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TPaymentRecords> SelectAllByForeignKeyTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectAllByForeignKeyTTournamentKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static int SelectAllCountByForeignKeyTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectAllCountByForeignKeyTTournamentKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TPaymentRecords></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<int> SelectAllCountByForeignKeyTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectAllCountByForeignKeyTTournamentKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TPaymentRecords SelectAllByForeignKeyTTournamentKeyPaged(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectAllByForeignKeyTTournamentKeyPaged(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TPaymentRecords</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TPaymentRecords> SelectAllByForeignKeyTTournamentKeyPagedAsync(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectAllByForeignKeyTTournamentKeyPagedAsync(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool DeleteAllByForeignKeyTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return DeleteAllByForeignKeyTTournamentKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAllByForeignKeyTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await DeleteAllByForeignKeyTTournamentKeyAsync(pk, databaseHelper);
 		}
 
 		#endregion	
@@ -4394,7 +5115,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4406,7 +5127,13 @@ namespace Ignyte.MOTB.DataLayer
 			obj.Key = rdr.GetGuid(rdr.GetOrdinal(TPaymentRecordFields.Key));
 			obj.TIdentityUserId = rdr.GetGuid(rdr.GetOrdinal(TPaymentRecordFields.TIdentityUserId));
 			obj.TGroupKey = rdr.GetGuid(rdr.GetOrdinal(TPaymentRecordFields.TGroupKey));
+			if (!rdr.IsDBNull(rdr.GetOrdinal(TPaymentRecordFields.TTournamentKey)))
+			{
+				obj.TTournamentKey = rdr.GetGuid(rdr.GetOrdinal(TPaymentRecordFields.TTournamentKey));
+			}
+			
 			obj.TStripePlanKey = rdr.GetGuid(rdr.GetOrdinal(TPaymentRecordFields.TStripePlanKey));
+			obj.PaymentType = rdr.GetString(rdr.GetOrdinal(TPaymentRecordFields.PaymentType));
 			obj.StripeId = rdr.GetString(rdr.GetOrdinal(TPaymentRecordFields.StripeId));
 			obj.StripeStatus = rdr.GetString(rdr.GetOrdinal(TPaymentRecordFields.StripeStatus));
 			obj.StripeAmount = rdr.GetDecimal(rdr.GetOrdinal(TPaymentRecordFields.StripeAmount));
@@ -4442,7 +5169,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4475,7 +5202,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4518,7 +5245,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			04-24-2025 12:40:38 PM				Created function
+		/// DLGenerator			06-03-2025 2:52:38 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4538,8 +5265,20 @@ namespace Ignyte.MOTB.DataLayer
 			// Pass the value of '_tGroupKey' as parameter 'TGroupKey' of the stored procedure.
 			dh.AddParameter("@TGroupKey", _tGroupKey);
 
+			// Pass the value of '_tTournamentKey' as parameter 'TTournamentKey' of the stored procedure.
+			if(_tTournamentKey is not null)
+			  dh.AddParameter("@TTournamentKey", _tTournamentKey);
+			else
+			  dh.AddParameter("@TTournamentKey", DBNull.Value );
+
 			// Pass the value of '_tStripePlanKey' as parameter 'TStripePlanKey' of the stored procedure.
 			dh.AddParameter("@TStripePlanKey", _tStripePlanKey);
+
+			// Pass the value of '_paymentType' as parameter 'PaymentType' of the stored procedure.
+			if(_paymentType is not null)
+			  dh.AddParameter("@PaymentType", _paymentType);
+			else
+			  dh.AddParameter("@PaymentType", DBNull.Value );
 
 			// Pass the value of '_stripeId' as parameter 'StripeId' of the stored procedure.
 			dh.AddParameter("@StripeId", _stripeId);

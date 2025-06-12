@@ -1,13 +1,17 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataLayer.Other;
+
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
-using System.Diagnostics.CodeAnalysis;
+
 using Newtonsoft.Json;
-using Ignyte.MOTB.DataLayer.Other;
+
+using System.Diagnostics.CodeAnalysis;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -548,8 +552,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbGroupToTournamentList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 var dbGroupToTournamentDTOList = dbGroupToTournamentList.Select(gt =>
-                {
-                    return new GroupToTournamentDTO
+                    new GroupToTournamentDTO
                     {
                         Key = gt.Key,
                         TGroupKey = gt.TGroupKey,
@@ -569,8 +572,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         TournamentDateTimeStart = DateTime.Now,
                         GameTypeName = string.Empty,
                         Players = 0
-                    };
-                }).ToList();
+                    }).ToList();
 
 
 
@@ -796,127 +798,140 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="groupId"></param>
         /// <returns></returns>
-        public List<GroupToTournamentDTO> FetchByGroupId(Guid groupId)
+        public async Task<List<GroupToTournamentDTO?>> FetchByGroupId(Guid groupId)
         {
 
+            var group = await TGroup.SelectOneAsync(new TGroupPrimaryKey(groupId));
+            if (group == null)
+            {
+                _logger.LogError("Group with ID {GroupId} not found.", groupId);
+                return [];
+            }
+
             // Fetch all required tables synchronously
-            var dbGroupToTournaments = TGroupToTournament.SelectAll();
-            var dbGroups = TGroup.SelectAll();
-            var dbTournaments = TTournament.SelectAll();
-            var dbGameTypes = TGameType.SelectAll();
+            var dbGroupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupId));
 
-            // Join GroupToTournament with Group, Tournament, and GameType tables
-            var result = from gtt in dbGroupToTournaments
-                         join g in dbGroups on gtt.TGroupKey equals g.Key
-                         join t in dbTournaments on gtt.TTournamentKey equals t.Key
-                         join gt in dbGameTypes on gtt.TGameTypeKey equals gt.Key
-                         where g.Key == groupId
-                         select new GroupToTournamentDTO()
-                         {
-                             Key = gtt.Key,
-                             TGroupKey = gtt.TGroupKey,
-                             TTournamentKey = gtt.TTournamentKey,
-                             TGameTypeKey = gtt.TGameTypeKey,
-                             TMessageBoard = gtt.TMessageBoard,
-                             MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer,
-                             IncludesPrizePool = (bool)gtt.IncludesPrizePool,
-                             EntryPaymentMethod = gtt.EntryPaymentMethod,
-                             EntryPrice = gtt.EntryPrice,
-                             TStamp = (DateTime)gtt.TStamp,
-                             DateCreated = (DateTime)gtt.DateCreated,
-                             CreatedBy = gtt.CreatedBy,
-                             LastUpdatedBy = gtt.LastUpdatedBy,
-                             Source = gtt.Source,
-                             Name = g.Name,
-                             TournamentName = t.Name,
-                             TournamentDateTimeStart = t.DateTimeStart,
-                             GameTypeName = gt.Name,
-                             LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                             IsPublic = g.IsPublic ?? false
-                         };
+            var tournamentKeys = dbGroupToTournaments.Select(gtt => gtt.TTournamentKey).Distinct().ToList();
+            var gameTypeKeys = dbGroupToTournaments.Select(gtt => gtt.TGameTypeKey).Distinct().ToList();
 
-            return result.ToList();
+            var tournaments = new Dictionary<Guid, TTournament>();
+
+            foreach (var tournamentKey in tournamentKeys)
+            {
+                tournaments[tournamentKey] = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(tournamentKey));
+            }
+
+            var gameTypes = new Dictionary<Guid, TGameType>();
+            foreach (var gameTypeKey in gameTypeKeys)
+            {
+                    gameTypes[gameTypeKey] = await TGameType.SelectOneAsync(new TGameTypePrimaryKey(gameTypeKey));
+            }
+
+            return dbGroupToTournaments.Select(gtt =>
+            {
+                if(gtt == null) return null;
+                if (tournaments.TryGetValue(gtt.TTournamentKey, out var tournament) is false) return null;
+                if (gameTypes.TryGetValue(gtt.TGameTypeKey, out var gameType) is false) return null;
+                
+                return new GroupToTournamentDTO
+                {
+                    Key = gtt.Key,
+                    TGroupKey = gtt.TGroupKey,
+                    TTournamentKey = gtt.TTournamentKey,
+                    TGameTypeKey = gtt.TGameTypeKey,
+                    TMessageBoard = gtt.TMessageBoard,
+                    MaxEntriesPerPlayer = (int)gtt.MaxEntriesPerPlayer!,
+                    IncludesPrizePool = (bool)gtt.IncludesPrizePool!,
+                    EntryPaymentMethod = gtt.EntryPaymentMethod ?? string.Empty,
+                    EntryPrice = gtt.EntryPrice,
+                    TStamp = (DateTime)gtt.TStamp!,
+                    DateCreated = (DateTime)gtt.DateCreated!,
+                    CreatedBy = gtt.CreatedBy,
+                    LastUpdatedBy = gtt.LastUpdatedBy,
+                    Source = gtt.Source ?? string.Empty,
+                    Name = group.Name,
+                    TournamentName = tournament?.Name ?? string.Empty,
+                    TournamentDateTimeStart = tournament!.DateTimeStart,
+                    GameTypeName = gameType?.Name ?? string.Empty,
+                    LeaderTIdentityUserId = group.LeaderTIdentityUserId,
+                    IsPublic = group.IsPublic ?? false
+                };
+            })
+            .Where(dto => dto != null)
+            .ToList();
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="GroupToTournamentListQueryPageObject"></param>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
         /// <returns></returns>
-
-        public string CreatePredict(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
+        private static string AppendCondition(string predict, string condition)
         {
-            var predict = String.Empty;
+            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+        }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="queryPageObject"></param>
+        /// <returns></returns>
+        private string CreatePredict(GroupToTournamentListQueryPageObject queryPageObject)
+        {
+            var predict = string.Empty;
 
-            var predictGroupName = $"[TGroupKey] IN (SELECT [Key] FROM TGroup WHERE [Name] LIKE '%'+ '{GroupToTournamentListQueryPageObject.GroupNameSearchTerm}' + '%')";
-
-            if (predict == String.Empty && !GroupToTournamentListQueryPageObject.GroupNameSearchTerm.IsNullOrEmpty())
+            if (!queryPageObject.GroupNameSearchTerm.IsNullOrEmpty())
             {
-                predict = predictGroupName;
-            }
-            else if (predict != String.Empty && !GroupToTournamentListQueryPageObject.GroupNameSearchTerm.IsNullOrEmpty())
-            {
-                predict = predict + " AND " + predictGroupName;
-            }
-
-            var predictTournamentName = $"[TTournamentKey] IN (SELECT [Key] FROM TTournament WHERE [Name] LIKE '%'+ '{GroupToTournamentListQueryPageObject.TournamentNameSearchTerm}' + '%')";
-
-            if (predict == String.Empty && !GroupToTournamentListQueryPageObject.TournamentNameSearchTerm.IsNullOrEmpty())
-            {
-                predict = predictTournamentName;
-            }
-            else if (predict != String.Empty && !GroupToTournamentListQueryPageObject.TournamentNameSearchTerm.IsNullOrEmpty())
-            {
-                predict = predict + " AND " + predictTournamentName;
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TGroupKey}] IN (SELECT [{TGroupFields.Key}] FROM {TGroup.TableName} WHERE [{TGroupFields.Name}] LIKE '%'+ '{queryPageObject.GroupNameSearchTerm}' + '%')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var predictGameType = $"[TGameTypeKey] IN ('{GroupToTournamentListQueryPageObject.GameTypeSearchTerm}')";
-
-            if (predict == String.Empty && GroupToTournamentListQueryPageObject.GameTypeSearchTerm != Guid.Empty)
+            if (!queryPageObject.TournamentNameSearchTerm.IsNullOrEmpty())
             {
-                predict = predictGameType;
-            }
-            else if (predict != String.Empty && GroupToTournamentListQueryPageObject.GameTypeSearchTerm != Guid.Empty)
-            {
-                predict = predict + " AND " + predictGameType;
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} WHERE [{TTournamentFields.Name}] LIKE '%'+ '{queryPageObject.TournamentNameSearchTerm}' + '%')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var predictGroupIsOfficial = $"[TGroupKey] IN (SELECT [Key] FROM TGroup WHERE [IsOfficial] = '{GroupToTournamentListQueryPageObject.GroupIsOfficial}')";
-
-            if (predict == String.Empty && GroupToTournamentListQueryPageObject.GroupIsOfficial != null)
+            if (queryPageObject.GameTypeKeySearchTerm != Guid.Empty)
             {
-                predict = predictGroupIsOfficial;
-            }
-            else if (predict != String.Empty && GroupToTournamentListQueryPageObject.GroupIsOfficial != null)
-            {
-                predict = predict + " AND " + predictGroupIsOfficial;
+                var dbWhere = $"[{TGroupToTournamentFields.TGameTypeKey}] IN ('{queryPageObject.GameTypeKeySearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var predictTournamentKey = $"[TTournamentKey] = '{GroupToTournamentListQueryPageObject.TournamentKey}'";
 
-            if (predict == String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
+            if (queryPageObject.GroupIsOfficialSearchTerm != null)
             {
-                predict = predictTournamentKey;
-            }
-            else if (predict != String.Empty && (GroupToTournamentListQueryPageObject.TournamentKey != null))
-            {
-                predict = predict + " AND " + predictTournamentKey;
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TGroupKey}] IN (SELECT [{TGroupFields.Key}] FROM {TGroup.TableName} WHERE [{TGroupFields.IsOfficial}] = '{queryPageObject.GroupIsOfficialSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var predictTournamentIsNotFinishedOperator = GroupToTournamentListQueryPageObject.TournamentIsNotFinished.GetValueOrDefault() ? ">" : "<";
-            var predictTournamentIsNotFinished = $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
-                                                                        $"WHERE {TTournamentFields.DateTimeEnd} {predictTournamentIsNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
 
-            if (predict == String.Empty && GroupToTournamentListQueryPageObject.TournamentIsNotFinished != null)
+            if (queryPageObject.TournamentKeySearchTerm != Guid.Empty)
             {
-                predict = predictTournamentIsNotFinished;
-            }
-            else if (predict != String.Empty && GroupToTournamentListQueryPageObject.TournamentIsNotFinished != null)
-            {
-                predict = predict + " AND " + predictTournamentIsNotFinished;
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN ('{queryPageObject.TournamentKeySearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.GroupKeySearchTerm != Guid.Empty)
+            {
+                var dbWhere = $"[{TGroupToTournamentFields.TGroupKey}] IN ('{queryPageObject.GroupKeySearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+
+            var isNotFinishedOperator = queryPageObject.TournamentIsNotFinished.GetValueOrDefault() ? ">" : "<";
+            if (queryPageObject.TournamentIsNotFinished != null)
+            {
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                    $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
 
             return predict;
         }

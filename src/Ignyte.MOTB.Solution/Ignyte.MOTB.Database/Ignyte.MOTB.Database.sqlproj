@@ -1037,6 +1037,10 @@
     <Build Include="dbo\Stored Procedures\usp_TStripePlan_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TStripePlan_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_Administrator_Dashboard.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllCountByForeignKeyTTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

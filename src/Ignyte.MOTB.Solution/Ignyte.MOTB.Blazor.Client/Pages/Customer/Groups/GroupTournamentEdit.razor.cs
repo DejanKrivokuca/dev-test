@@ -5,6 +5,7 @@ using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -24,9 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "success")] public bool Success { get; set; } = false;
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
@@ -108,13 +107,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     var mainEntryListQueryPageObject = new EntryListQueryPageObject();
                     string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
                     await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    
 
-
+                    await vmGroupToTournamentListForGroup.RefreshAsync(() =>
+                        groupToTournamentListForGroupPortal.FetchAsync(Key));
+                    
                     var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                     tournamentKey = groupToTournament.TTournamentKey;
                     gameTypeKey = groupToTournament.TGameTypeKey;
-
-
+                    
                     if (groupToTournament != null)
                     {
                         CurrentGroupToTournament = groupToTournament;
@@ -148,7 +149,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     DefineItemsProviderLambda();
                 }
 
-                if (success == "true")
+                if (Success)
                 {
                     TNS.ShowSuccess("Successfully added Group to Tournament");
                 }
@@ -261,6 +262,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             //         ( _validToDays >= 0  ➜ still within the paid period )
             if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
                 return true;
+
+            if (vmGroup.Model.NumberOfMembers > GroupMaxFreeMembers &&
+                vmGroup.Model!.IsSubscriptionActive is false &&
+                vmGroup.Model!.IsExtendedSubscriptionActive is false)
+            {
+                var paidTournamentList = vmPaymentRecordList.Model
+                    .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
+                    .Select(pr => pr.TTournamentKey).Distinct().ToList();
+
+                var allTournamentsPaid = false;
+
+                if (paidTournamentList is { Count: > 0 })
+                {
+                    // 5. If all tournaments in the group are paid, we can invite new members.
+                    allTournamentsPaid = vmGroupToTournamentListForGroup.Model
+                        .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
+                }
+
+                if (allTournamentsPaid) return true;
+            }
 
             // 4.     Anything else is inactive.
             return false;
@@ -508,11 +529,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
-        public string GetPrice()
+        private string GetPrice()
         {
             var price = groupToTournamentViewModel.Model.EntryPrice * groupToTournamentViewModel.Model.MaxEntriesPerPlayer;
 
-            var result = $"${price.ToString("N0")}/${groupToTournamentViewModel.Model.EntryPrice.ToString("N0")}";
+            var result = $"${price:N0}/${groupToTournamentViewModel.Model.EntryPrice:N0}";
 
             return result;
         }

@@ -46,6 +46,12 @@
 }
 /* Twentieth Century font end*/
 
+:root {
+    --col-white: #ffffff;
+    --col-black: #000000;
+    --col-page-bg: #F1F2F9;
+}
+
 
 /** BASIC CSS **/
 
@@ -66,7 +72,7 @@ body {
     height: auto;
     max-width: 100%;
     min-width: 100%;
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     font-family: 'Poppins', sans-serif;
     font-size: 14px;
     line-height: 18px;
@@ -2488,6 +2494,164 @@ textarea {
 
 /* new tournament desktop css end*/
 
+
+/* join to tournament payment start */
+
+.payment-message {
+    display: flex;
+    align-items: center;
+    border: solid 1px lightgray;
+    border-radius: 0.25rem;
+    padding: 0.75rem
+}
+
+.payment-message-content,
+.payment-message-content > label {
+    display: block;
+    font-weight:500;
+}
+
+.payment-message-icon {
+    flex-shrink:0;
+    margin-right: 10px;
+}
+
+.pm-status-icon {
+    line-height: 18px;
+    left: auto;
+    right: 2px;
+    font-size: 18px;
+    top: -7px;
+    background: var(--col-white);
+    border-radius: 100%;
+    display: inline-block;
+    width: auto;
+    border: solid 2px var(--col-page-bg);
+}
+
+    .pm-status-icon::before {
+        position: relative;
+        z-index: 5;
+    }
+
+    .pm-status-icon::after {
+        display: block;
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        background-color: var(--col-white);
+        border-radius: 50%;
+        height: 0.75em;
+        width: 0.75em;
+        z-index: 1;
+        transform: translate(-50%,-50%);
+    }
+
+@media (min-width: 768px) {
+    .g-0 .payment-message.col-md-6 {
+        width: calc(50% - 0.75rem);
+    }
+}
+
+.get-note-message {
+    position: relative;
+    top: -2.1rem;
+    margin-bottom:1rem;
+}
+
+.select-label-paid {
+    background-color: #198754;
+    color: #fff;
+}
+
+.select-label-paid-alt {
+    background-color: #1e9f64;
+    color: #fff;
+}
+
+.select-label-paid-light {
+    background-color: #d1eddf;
+}
+
+.bill-description {
+    font-size: 1.75rem;
+    color: #7d7f80;
+    display: block;
+    font-weight: 500;
+    display: flex;
+    max-width: 500px;
+    align-items: center;
+}
+
+.bill-label {
+    margin-right: 20px;
+    flex:1;
+}
+
+.bill-value {
+    font-size: 30px;
+    font-weight: 600;
+    flex-shrink:0;
+    min-width:90px;
+}
+
+@media (max-width: 767.98px) {
+    .bill-description {
+        font-size: 1.1rem;
+    }
+    .bill-label {
+        margin-right: 10px;
+    }
+    .bill-value {
+        font-size: 22px;
+        min-width: 60px;
+    }
+
+}
+
+.payment-message .fa-stack {
+    position: relative;
+}
+
+/*Paid*/
+.payment-message.payment-message-paid {
+    color: #198754;
+    border-color: #198754;
+}
+
+.pm-custom-text {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #fff;
+    line-height: normal;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+/*Not Paid*/
+.payment-message.payment-message-notpaid {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+.text-notpaid {
+    color: #dc3545 !important;
+}
+
+/*Free*/
+.payment-message.payment-message-free {
+    color: #008cd6;
+    border-color: #008cd6;
+}
+    .payment-message.payment-message-free .fa-credit-card {
+        top: -4px;
+    }
+/* join to tournament payment end */
+
+
 /* login desktop css start */
 .login-desktop-section {
     margin: 60px 0px;
@@ -2578,7 +2742,7 @@ textarea {
 
 .login-form-input input {
     width: 100%;
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     padding: 15px 20px;
     font-size: 16px;
     color: #000;
@@ -2857,7 +3021,7 @@ textarea {
 .draft-team-icon {
     width: 111px;
     height: 89px;
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -2880,7 +3044,7 @@ textarea {
 
 .draft-team-price-text h4 {
     padding: 16px 20px;
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     color: #008CD6;
     font-weight: 500;
     font-size: 30px;
@@ -3449,7 +3613,7 @@ h6.group-subtitle {
 
     .chat-text-left .chat-text {
         display: inline-block;
-        background: #F1F2F9;
+        background: var(--col-page-bg);
         border-radius: 10px 10px 10px 0px;
         padding: 16px 20px;
     }
@@ -3495,7 +3659,7 @@ h6.group-subtitle {
 }
 
 .chat-type-section-input input {
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     width: 100%;
     padding: 12px 44px;
     font-size: 14px;
@@ -3713,7 +3877,7 @@ h6.group-subtitle {
 }
 
     .group-dashboard-chatbox-contact-user-btn a:hover {
-        background: #F1F2F9;
+        background: var(--col-page-bg);
         border-bottom: 1px solid transparent;
         border-radius: 9px;
     }
@@ -3723,7 +3887,7 @@ h6.group-subtitle {
     }
 
 .active-chatbox-user-btn {
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     border-radius: 9px;
     border-bottom: none !important;
 }
@@ -3738,7 +3902,7 @@ h6.group-subtitle {
 
 .chat-box-images {
     display: inline-block;
-    background: #F1F2F9;
+    background: var(--col-page-bg);
     border-radius: 10px 10px 10px 0px;
     padding: 16px 20px;
 }
@@ -5237,7 +5401,7 @@ h6.group-subtitle {
     border-radius: 0 10px 10px 10px;
     margin-right: 10%;
     padding: 6px 8px;
-    background-color: #F1F2F9;
+    background-color: var(--col-page-bg);
 }
 
 .motb-message.motb-message-actual-user .motb-message-container {
@@ -5550,7 +5714,7 @@ ul.blue-dot {
 
 .title-subtext-inline {
     display: inline-block;
-    opacity: 0.75;
+    color: #7d7f80;
 }
 
 .edit-tournament .panel-motb-highlighted {
@@ -5647,7 +5811,7 @@ ul.blue-dot {
 }
 
 .body-page-color {
-    background-color: #F1F2F9 !important;
+    background-color: var(--col-page-bg) !important;
 }
 
 .view-toggle .form-check-label > input {
@@ -5665,6 +5829,11 @@ ul.blue-dot {
 
 .mt-4-05 {
     margin-top: 2.25rem !important;
+}
+
+.p-r-neg-t-2rem {
+    position: relative;
+    top:-2rem;
 }
 
 .cursor-pointer {
@@ -5880,6 +6049,10 @@ ul.blue-dot {
     border-color: #008cd6;
 }
 
+.text-primary {
+    color: #008cd6 !important;
+}
+
 .form-check-input-lg {
     width: 1.25rem;
     height: 1.25rem;
@@ -5954,7 +6127,7 @@ ul.blue-dot {
 }
 
 .modal-content {
-    background-color: #F1F2F9;
+    background-color: var(--col-page-bg);
     border-radius: 0.75rem;
 }
 

@@ -5,6 +5,7 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @* @attribute [StreamRendering] *@
@@ -17,6 +18,9 @@
 
 @inject IDataPortal<PaymentRecordList> paymentRecordListPortal
 @inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
+@inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
+@inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
 
 @inject IDataPortal<GroupList> groupListPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
@@ -36,7 +40,9 @@
         </h4>
     </StaticText>
 }
-else if (vmGroup.Model == null || vmPaymentRecordList.Model == null)
+else if (vmGroup.Model == null || 
+         vmPaymentRecordList.Model == null ||
+         vmGroupToTournamentListForGroup.Model == null)
 {
     <StaticText>
         <h4>
@@ -80,9 +86,9 @@ else
                                             <i class="fa-solid fa-lock-keyhole"></i>
                                         </a>
                                     }
-                                    <a href="javascript:void(0);" title="@numberOfMembers members" class="position-relative">
+                                    <a href="javascript:void(0);" title="@_numberOfMembers members" class="position-relative">
                                         <i class="fa-solid fa-user"></i>
-                                        <span class="circle-badge">@numberOfMembers<span class="visually-hidden">number of members</span></span>
+                                        <span class="circle-badge">@_numberOfMembers<span class="visually-hidden">number of members</span></span>
                                     </a>
                                     @CurrentSubscriptionToolTip()
                                 </div>
@@ -92,9 +98,15 @@ else
                             @if (_isLeader)
                             {
                                 <div class="view-bracket-button-section">
-                                    @if (IsSubscriptionExtended() is false)
+                                    @if (vmGroup.Model.IsPublic is false)
                                     {
-                                        <button type="button" class="btn-sky-blue my-2 me-3" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                        @if ((IsSubscriptionExtended() == false && ExtendedSubscriptionAvailable) ||
+                                             IsOneTimeFeePaid() ||
+                                             IsSubscriptionFree() ||
+                                             GroupHasNoTournaments())
+                                        {
+                                            <button type="button" class="btn-sky-blue my-2 me-3" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                        }
                                     }
                                     <a class=" my-2" href="/customer/jointournament/@Key">Join A Tournament</a>
                                 </div>
@@ -145,7 +157,7 @@ else
                         </TabStripTab>
 
                         <TabStripTab Title="Members">
-                            <Members GroupKey="Key" GroupMembersCount="@numberOfMembers"></Members>
+                            <Members GroupKey="Key" GroupMembersCount="@_numberOfMembers"></Members>
                         </TabStripTab>
 
                         <TabStripTab Title="Social">

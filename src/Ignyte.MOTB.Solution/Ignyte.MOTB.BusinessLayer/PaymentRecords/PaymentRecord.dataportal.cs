@@ -19,7 +19,9 @@ public partial class PaymentRecord
         Key = data.Key;
         TIdentityUserId = data.TIdentityUserId;
         TGroupKey = data.TGroupKey;
+        TTournamentKey = data.TTournamentKey;
         TStripePlanKey = data.TStripePlanKey;
+        PaymentType = data.PaymentType;
         StripeId = data.StripeId;
         StripeStatus = data.StripeStatus;
         StripeAmount = data.StripeAmount;
@@ -28,6 +30,7 @@ public partial class PaymentRecord
         SubscriptionValidTo = data.SubscriptionValidTo;
         FullUserName = data.FullUserName;
         GroupName = data.GroupName;
+        TournamentName = data.TournamentName;
     }
 
     [Fetch]
@@ -48,7 +51,9 @@ public partial class PaymentRecord
             {
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
+                TTournamentKey = TTournamentKey,
                 TStripePlanKey = TStripePlanKey,
+                PaymentType = PaymentType,
                 StripeId = StripeId,
                 StripeStatus = StripeStatus,
                 StripeAmount = StripeAmount,
@@ -73,7 +78,9 @@ public partial class PaymentRecord
                 Key = Key!.Value,
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
+                TTournamentKey = TTournamentKey,
                 TStripePlanKey = TStripePlanKey,
+                PaymentType = PaymentType,
                 StripeId = StripeId,
                 StripeStatus = StripeStatus,
                 StripeAmount = StripeAmount,
@@ -118,7 +125,9 @@ public partial class PaymentRecord
                 Key = Key!.Value,
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
+                TTournamentKey = TTournamentKey,
                 TStripePlanKey = TStripePlanKey,
+                PaymentType = PaymentType,
                 StripeId = StripeId,
                 StripeStatus = StripeStatus,
                 StripeAmount = StripeAmount,

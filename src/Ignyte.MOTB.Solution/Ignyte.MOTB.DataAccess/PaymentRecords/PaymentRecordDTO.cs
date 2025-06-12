@@ -13,8 +13,14 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords
         [Required]
         public Guid TGroupKey { get; set; }
 
+        public Guid? TTournamentKey { get; set; }
+
         [Required]
         public Guid TStripePlanKey { get; set; }
+
+        [Required]
+        [StringLength(64)]
+        public required PaymentType PaymentType { get; set; }
 
         [Required]
         [StringLength(500)]
@@ -34,6 +40,7 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords
         public string FullUserName { get; set; } = string.Empty;
 
         public string GroupName { get; set; } = string.Empty;
+        public string TournamentName { get; set; } = string.Empty;
         public DateTime? SubscriptionValidTo { get; set; }
     }
 }

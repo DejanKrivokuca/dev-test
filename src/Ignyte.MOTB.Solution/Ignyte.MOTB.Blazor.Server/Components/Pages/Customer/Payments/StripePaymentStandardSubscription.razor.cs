@@ -1,11 +1,14 @@
-﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+﻿using Ignyte.MOTB.DataAccess.PaymentRecords;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
+
 using Stripe;
 using Stripe.Checkout;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
 {
-    public partial class StripePaymentExtended : CustomComponentBase
+    public partial class StripePaymentStandardSubscription : CustomComponentBase
     {
         [Parameter] public Guid? Key { get; set; }
         private Price SubscriptionPrice { get; set; } = default!;
@@ -26,7 +29,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     return;
                 }
 
-                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanExtendedYearlySubscription));
+                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanStandardYearlySubscription));
                 if (vmStripePlan.Exception != null)
                 {
                     Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
@@ -72,9 +75,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 },
                 Metadata = new Dictionary<string, string>
                 {
-                    [Constants.StripeExtensions.Metadata.GroupID] = $"{Key}",
-                    [Constants.StripeExtensions.Metadata.UserID] = $"{vmGroup.Model.LeaderTIdentityUserId}",
-                    [Constants.StripeExtensions.Metadata.SubscriptionType] = Constants.StripeExtensions.Type.Extended
+                    [Constants.StripeExtensions.Metadata.GroupIDKey] = $"{Key}",
+                    [Constants.StripeExtensions.Metadata.UserIDKey] = $"{vmGroup.Model.LeaderTIdentityUserId}",
+                    [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.Standard,
+                    [Constants.StripeExtensions.Metadata.TournamentIDListKey] = "",
+                    [Constants.StripeExtensions.Metadata.PaymentTypeKey] = nameof(PaymentType.Subscription),
                 },
                 Mode = Constants.StripeExtensions.Mode.Subscription,
                 SuccessUrl = domain +

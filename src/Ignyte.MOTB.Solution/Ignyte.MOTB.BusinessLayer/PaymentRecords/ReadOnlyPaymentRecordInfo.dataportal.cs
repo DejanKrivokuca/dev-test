@@ -11,7 +11,9 @@ public partial class ReadOnlyPaymentRecordInfo
         Key = data.Key;
         TIdentityUserId = data.TIdentityUserId;
         TGroupKey = data.TGroupKey;
+        TTournamentKey = data.TTournamentKey;
         TStripePlanKey = data.TStripePlanKey;
+        PaymentType = data.PaymentType;
         StripeId = data.StripeId;
         StripeStatus = data.StripeStatus;
         StripeAmount = data.StripeAmount;
@@ -20,5 +22,6 @@ public partial class ReadOnlyPaymentRecordInfo
         SubscriptionValidTo = data.SubscriptionValidTo;
         FullUserName = data.FullUserName;
         GroupName = data.GroupName;
+        TournamentName = data.TournamentName;
     }
 }

@@ -34,6 +34,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public bool ShowStatsTab { get; private set; }
         public Guid? StripePlanExtendedYearlySubscription { get; set; }
         public Guid? StripePlanStandardYearlySubscription { get; set; }
+        public Guid? StripePlanStandardPerTournamentFee { get; set; }
 
         public MOTBEnvironment Environment { get; private set; }
 
@@ -110,6 +111,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
                 SetStripePlanStandardYearlySubscription(settings);
 
+                SetStripePlanStandardPerTournamentFee(settings);
+
                 SetStripePlanCurrentCurrency(settings);
             }
             else
@@ -117,6 +120,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 CustomComponentBaseLogger.LogError($"Settings load error: {settingListViewModel.Exception.Message}");
             }
         }
+
+
 
         /// <summary>
         /// 
@@ -194,8 +199,30 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             }
             else
             {
-                CustomComponentBaseLogger.LogError("CurrentCurrencyKey: {SettingsKey} does not exist", Constants.Settings.StripePlanCurrentCurrencyKey);
+                CustomComponentBaseLogger.LogError("StripePlanExtendedYearlySubscription: {SettingsKey} does not exist", Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
                 StripePlanExtendedYearlySubscription = null;
+            }
+        }
+
+        private void SetStripePlanStandardPerTournamentFee(List<Setting> settings)
+        {
+            var stripePlanStandardPerTournamentFee = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardPerTournamentFeeKey);
+            if (stripePlanStandardPerTournamentFee != null)
+            {
+                try
+                {
+                    StripePlanStandardPerTournamentFee = Guid.Parse(stripePlanStandardPerTournamentFee.Value);
+                }
+                catch (Exception ex)
+                {
+                    CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
+                    StripePlanStandardPerTournamentFee = null;
+                }
+            }
+            else
+            {
+                CustomComponentBaseLogger.LogError("StripePlanStandardPerTournamentFee: {SettingsKey} does not exist", Constants.Settings.StripePlanStandardPerTournamentFeeKey);
+                StripePlanStandardPerTournamentFee = null;
             }
         }
 

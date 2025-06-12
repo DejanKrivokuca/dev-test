@@ -3,13 +3,15 @@
 OBJECT NAME : gsp_TPaymentRecord_Upsert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-24 12:40:38
+DATE	:	2025-06-03 14:52:37
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TIdentityUserId uniqueidentifier  
 		@TGroupKey uniqueidentifier  
+		@TTournamentKey uniqueidentifier = null  
 		@TStripePlanKey uniqueidentifier  
+		@PaymentType varchar (20)  
 		@StripeId nvarchar(500)  
 		@StripeStatus nvarchar(150)  
 		@StripeAmount float  
@@ -33,7 +35,9 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Upsert]
 @Key uniqueidentifier , 
 @TIdentityUserId uniqueidentifier , 
 @TGroupKey uniqueidentifier , 
+@TTournamentKey uniqueidentifier = null , 
 @TStripePlanKey uniqueidentifier , 
+@PaymentType varchar (20) , 
 @StripeId nvarchar(500) , 
 @StripeStatus nvarchar(150) , 
 @StripeAmount float , 
@@ -54,6 +58,7 @@ SET NOCOUNT ON
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @PaymentType = ISNULL(@PaymentType, ('Subscription'));
 SET @StripeAmount = ISNULL(@StripeAmount, ((0)));
 SET @DateTimePurchased = ISNULL(@DateTimePurchased, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
@@ -63,12 +68,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TPaymentRecord WHERE [Key] = @Key)
-	EXEC gsp_TPaymentRecord_Update @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Update @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TStripePlanKey,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TPaymentRecord_Insert @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

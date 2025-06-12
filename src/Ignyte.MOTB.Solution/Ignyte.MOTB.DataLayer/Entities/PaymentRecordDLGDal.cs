@@ -1,13 +1,16 @@
 using Ignyte.MOTB.DataAccess;
-using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Model;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
+
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.IdentityModel.Tokens;
 using Microsoft.Extensions.Logging;
-using Ignyte.MOTB.DataAccess.Entries.Query;
-using Ignyte.MOTB.DataAccess.Groups.Query;
+using Microsoft.IdentityModel.Tokens;
+
+using System.Diagnostics.CodeAnalysis;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -250,7 +253,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         TIdentityUserId = paymentRecord.TIdentityUserId,
                         TGroupKey = paymentRecord.TGroupKey,
+                        TTournamentKey = paymentRecord.TTournamentKey, // Nullable, can be null
                         TStripePlanKey = paymentRecord.TStripePlanKey,
+                        PaymentType =  paymentRecord.PaymentType.ToString(),
                         StripeId = paymentRecord.StripeId,
                         StripeStatus = paymentRecord.StripeStatus,
                         StripeAmount = paymentRecord.StripeAmount,
@@ -269,7 +274,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert PaymentRecord failed with {ExceptionObject}", ex);
-                throw ex;
+                throw;
             }
             return await Task.FromResult(paymentRecord);
         }
@@ -292,7 +297,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     {
                         dbPaymentRecord.TIdentityUserId = paymentRecord.TIdentityUserId;
                         dbPaymentRecord.TGroupKey = paymentRecord.TGroupKey;
+                        dbPaymentRecord.TTournamentKey = paymentRecord.TTournamentKey; // Nullable, can be null
                         dbPaymentRecord.TStripePlanKey = paymentRecord.TStripePlanKey;
+                        dbPaymentRecord.PaymentType = paymentRecord.PaymentType.ToString();
                         dbPaymentRecord.StripeId = paymentRecord.StripeId;
                         dbPaymentRecord.StripeStatus = paymentRecord.StripeStatus;
                         dbPaymentRecord.StripeAmount = paymentRecord.StripeAmount;
@@ -310,7 +317,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update PaymentRecord failed with {ex}");
+                _logger.LogError("Update PaymentRecord failed with {ExceptionObject}", ex);
                 throw;
             }
             return await Task.FromResult(paymentRecord);
@@ -337,11 +344,47 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Delete PaymentRecord failed with {ex}");
+                _logger.LogError("Delete PaymentRecord failed with {ExceptionObject}", ex);
                 throw;
             }
 
             return await Task.FromResult(false);
+        }
+
+        public async Task<List<PaymentRecordDTO?>> FetchByGroupId(Guid groupId)
+        {
+            var group = await TGroup.SelectOneAsync(new TGroupPrimaryKey(groupId));
+            if (group == null)
+            {
+                _logger.LogError("Group with ID {GroupId} not found.", groupId);
+                return [];
+            }
+
+            // Fetch all required tables synchronously
+            var dbPaymentRecords = await TPaymentRecord.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupId));
+
+            return dbPaymentRecords.Select(paymentRecord =>
+            {
+                if (paymentRecord == null) return null;
+
+                return new PaymentRecordDTO()
+                {
+                    TIdentityUserId = paymentRecord.TIdentityUserId,
+                    TGroupKey = paymentRecord.TGroupKey,
+                    TTournamentKey = paymentRecord.TTournamentKey, // Nullable, can be null
+                    TStripePlanKey = paymentRecord.TStripePlanKey,
+                    PaymentType = Enum.TryParse<PaymentType>(paymentRecord.PaymentType, out var paymentType) ? paymentType : PaymentType.Unknown,
+                    StripeId = paymentRecord.StripeId,
+                    StripeStatus = paymentRecord.StripeStatus,
+                    StripeAmount = paymentRecord.StripeAmount ?? 0,
+                    WasSuccess = paymentRecord.WasSuccess,
+                    DateTimePurchased = paymentRecord.DateTimePurchased ?? DateTime.Now,
+                    SubscriptionValidTo = paymentRecord.SubscriptionValidTo,
+                    CreatedBy = paymentRecord.CreatedBy
+                };
+            })
+            .Where(dto => dto != null)
+            .ToList();
         }
 
         /// <summary>
@@ -404,13 +447,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (predict.IsNullOrEmpty())
             {
                 return TPaymentRecord.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
-                    .Select(element => CreateDTO(element))
+                    .Select(CreateDTO)
                     .ToList();
             }
             else
             {
                 return TPaymentRecord.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
-                    .Select(element => CreateDTO(element))
+                    .Select(CreateDTO)
                     .ToList();
             }
         }
@@ -429,13 +472,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (predict.IsNullOrEmpty())
             {
                 return (await TPaymentRecord.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
-                    .Select(element => CreateDTO(element))
+                    .Select(CreateDTO)
                     .ToList();
             }
             else
             {
                 return (await TPaymentRecord.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(element => CreateDTO(element))
+                    .Select(CreateDTO)
                     .ToList();
             }
         }
@@ -449,20 +492,27 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var user = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(r.TIdentityUserId));
             var group = TGroup.SelectOne(new TGroupPrimaryKey(r.TGroupKey));
+             var tournament = r.TTournamentKey.HasValue
+                ? TTournament.SelectOne(new TTournamentPrimaryKey(r.TTournamentKey.Value))
+                : null;
 
             var userName = user != null ? $"{user.FirstName} {user.LastName}" : string.Empty;
             var groupName = group != null ? group.Name : string.Empty;
+            var tournamentName = tournament != null ? tournament.Name : string.Empty;
 
             return new PaymentRecordDTO
             {
                 Key = r.Key!.Value,
                 TIdentityUserId = r.TIdentityUserId,
                 TGroupKey = r.TGroupKey,
+                TTournamentKey = r.TTournamentKey, // Nullable, can be null
                 TStripePlanKey = r.TStripePlanKey,
+                PaymentType = Enum.TryParse<PaymentType>(r.PaymentType, out var paymentType) ? paymentType : PaymentType.Unknown,
                 StripeId = r.StripeId,
                 StripeStatus = r.StripeStatus,
                 StripeAmount = r.StripeAmount ?? 0,
                 GroupName = groupName,
+                TournamentName = tournamentName,
                 FullUserName = userName,
                 WasSuccess = r.WasSuccess,
                 DateTimePurchased = r.DateTimePurchased!.Value,
@@ -508,6 +558,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (paymentRecordListQueryPageObject.GroupIdSearchTerm.Equals(Guid.Empty) is false)
             {
                 var dbWhere = $"{TPaymentRecordFields.TGroupKey} IN ('{paymentRecordListQueryPageObject.GroupIdSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.TournamentIdSearchTerm.Equals(Guid.Empty) is false)
+            {
+                var dbWhere = $"{TPaymentRecordFields.TTournamentKey} IN ('{paymentRecordListQueryPageObject.TournamentIdSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (paymentRecordListQueryPageObject.PaymentTypeSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbWhere = $"({TPaymentRecordFields.PaymentType} LIKE '%{paymentRecordListQueryPageObject.PaymentTypeSearchTerm}%')";
                 predict = AppendCondition(predict, dbWhere);
             }
 

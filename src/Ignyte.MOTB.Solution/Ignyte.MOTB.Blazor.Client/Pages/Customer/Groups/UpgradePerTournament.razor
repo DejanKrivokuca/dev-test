@@ -1,0 +1,93 @@
+﻿@page "/customer/upgradepertournament/{GroupKey:guid}"
+@attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.StripePlans
+
+@* @attribute [StreamRendering] *@
+@* @rendermode InteractiveAuto *@
+@rendermode @(new InteractiveAutoRenderMode(prerender: false))
+@* @rendermode InteractiveServer *@
+
+@inject IDataPortal<StripePlan> stripePlanPortal
+
+@inject ILogger<UpgradePerTournament> Logger
+
+
+<PageTitle>Upgrade subscription</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+<section class="individual-group-table-section">
+    <div class="container">
+
+        @if (!IsInteractive)
+        {
+            <StaticText>
+                <h4>
+                    <p>Loading Subscription Upgrade App...</p>
+                </h4>
+            </StaticText>
+        }
+        else
+        {
+            <div class="group-create-pricing-section">
+                <div class="row">
+                    <div class="col-md-12 mb-5">
+                        <div class="individual-group-section-title">
+                            <h4>
+                                Upgrade Options From Free
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="group-name-short-name-field-input-label">
+                            <label for="">Pricing<span class="red-color">*</span></label>
+                        </div>
+                    </div>
+                    @foreach (var subscriptionOption in _subscriptionOptions)
+                    {
+                        <div class="col-lg-4 col-md-6">
+                            <div class="select-pricing-total-section">
+                                <input type="radio"
+                                       name="pricing"
+                                       id="@subscriptionOption.SubscriptionType"
+                                       checked="@(SelectedPricing == subscriptionOption.SubscriptionType)"
+                                       @onchange="@(() => SelectedPricing = subscriptionOption?.SubscriptionType ?? Constants.StripeExtensions.Type.Free)">
+                                <label for="@subscriptionOption.SubscriptionType">
+                                    <div class="pricing-select-inner-section">
+                                        <div class="pricing-title-text">
+                                            @subscriptionOption.Price
+                                        </div>
+                                        <div class="pricing-offer-list">
+                                            <ul>
+                                                @if (@subscriptionOption.MembersUpTo == -1)
+                                                {
+                                                    <li>
+                                                        (unlimited members)
+                                                    </li>
+                                                }
+                                                else
+                                                {
+                                                    <li>
+                                                        (members up to @subscriptionOption.MembersUpTo)
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="group-create-cancel-create-btn">
+                    <a class="back-btn mb-3" href="/customer/dashboard">Back to Groups</a>
+                    <button class="create-btn mb-3" @onclick="UpgradeMethod">Upgrade</button>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>

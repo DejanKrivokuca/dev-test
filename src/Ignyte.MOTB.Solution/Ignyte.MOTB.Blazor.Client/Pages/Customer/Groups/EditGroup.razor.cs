@@ -1,11 +1,16 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
 using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+
 using Newtonsoft.Json;
+using Telerik.DataSource;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
@@ -14,15 +19,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
         [Parameter] public Guid? Key { get; set; }
 
-        [Parameter][SupplyParameterFromQuery] public string? success { get; set; }
-        [Parameter][SupplyParameterFromQuery] public bool subscribed { get; set; }
-
-        [Parameter][SupplyParameterFromQuery] public bool successSave { get; set; } = false;
+        [Parameter][SupplyParameterFromQuery(Name = "subscribed")] public bool Success { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "alreadyJoined")] public bool AlreadyJoined { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "subscribed")] public bool Subscribed { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "successSave")] public bool SuccessSave { get; set; } = false;
 
         private ActiveTournaments _activeTournamentsRef = new ActiveTournaments();
 
-        public int numberOfMembers = 0;
-        private string? originalShortName;
+        private int _numberOfMembers = 0;
+        private string? _originalShortName;
         private int _validToDays = -1;
 
         private string _renderMode = "unknown";
@@ -31,7 +37,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
+        private bool ExtendedSubscriptionAvailable { get; set; } = false;
 
         private async Task DeleteGroup(Guid? key)
         {
@@ -49,27 +56,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (firstRender)
             {
-                var uri = NavigationManagerInstance.Uri;
-                if (uri.Contains("successSave=True"))
-                {
-                    ShowNotifications();
-
-                    var uriWithoutQuery = uri.Split('?')[0];
-                    NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
-                }
-
-                if (uri.Contains("subscribed=True"))
-                {
-                    ShowNotifications();
-
-                    var uriWithoutQuery = uri.Split('?')[0];
-                    NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
-                }
+                NotifyWithNavigate();
             }
 
             await base.OnAfterRenderAsync(firstRender);
         }
-
 
         protected override async Task OnInitializedAsync()
         {
@@ -90,20 +81,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     IsInteractive = true;
 
-                    var uri = NavigationManagerInstance.Uri;
-                    if (uri.Contains("successSave=True"))
-                    {
-                        ShowNotifications();
-                    }
-
-                    if (uri.Contains("subscribed=True"))
-                    {
-                        ShowNotifications();
-                    }
+                    NotifyWithNavigate();
 
                     await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
-                    originalShortName = vmGroup.Model.ShortName;
-                    numberOfMembers = vmGroup.Model.NumberOfMembers;
+
+                    await vmGroupToTournamentListForGroup.RefreshAsync(() =>
+                        groupToTournamentListForGroupPortal.FetchAsync(Key));
+
+                    _originalShortName = vmGroup.Model.ShortName;
+                    _numberOfMembers = vmGroup.Model.NumberOfMembers;
 
                     if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
                     {
@@ -122,31 +108,55 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        private void NotifyWithNavigate()
+        {
+            // Check all relevant flags at once
+            if (SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success)
+            {
+                ShowNotifications();
+
+                var uri = NavigationManagerInstance.Uri;
+                var uriWithoutQuery = uri.Split('?')[0];
+                NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
+            }
+        }
+
+        /// <summary>
         /// Try to fetch valid to days for subscription
         /// </summary>
         /// <returns></returns>
         private async Task GetSubscriptionValidTo()
         {
-            var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+            var queryPageObject = new PaymentRecordListQueryPageObject()
             {
                 Skip = 0,
                 Take = int.MaxValue,
                 SortBy = "DateTimePurchased",
                 SortDirection = SortDirection.Descending,
                 UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
-                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty
+                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty,
+                PaymentTypeSearchTerm = string.Empty
             };
 
-            string jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+            var jsonData = JsonConvert.SerializeObject(queryPageObject);
             await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
 
-            if (vmPaymentRecordList?.Model.Count > 0)
+            if (vmPaymentRecordList.Model != null)
             {
-                var subscriptionValidTo = vmPaymentRecordList?.Model[0].SubscriptionValidTo;
-                Logger.LogInformation("SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
-                if (subscriptionValidTo != null)
+                if (vmPaymentRecordList.Model.Any(pr => pr.PaymentType == PaymentType.Subscription))
                 {
-                    _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                    var subscriptionValidTo = vmPaymentRecordList?.Model
+                        .OrderByDescending(pr => pr.DateTimePurchased)
+                        .First(pr => pr.PaymentType == PaymentType.Subscription)
+                        .SubscriptionValidTo;
+                    
+                    Logger.LogInformation("----------------------------SubscriptionValidTo: {SubscriptionValidTo}", subscriptionValidTo);
+                    if (subscriptionValidTo != null)
+                    {
+                        _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
+                    }
                 }
             }
         }
@@ -156,21 +166,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         private void ShowNotifications()
         {
-            if (successSave)
+            if (SuccessSave)
             {
                 TNS.ShowSuccess("Successfully joined group");
             }
 
-            if (subscribed)
+            if (Subscribed)
             {
                 TNS.ShowSuccess("Successfully subscribed");
             }
 
-            if (success == "true")
+            if (OneTimeFeePaid)
+            {
+                TNS.ShowSuccess("Successfully paid one time fee");
+            }
+
+            if (Success)
             {
                 TNS.ShowSuccess("Successfully joined the group");
             }
-            else if (success == "alreadyjoined")
+            
+            if (AlreadyJoined)
             {
                 TNS.ShowInfo("Group is already joined");
             }
@@ -180,9 +196,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// 
         /// </summary>
         /// <returns></returns>
-        public async Task ClickSave()
+        private async Task ClickSave()
         {
-            if (originalShortName != vmGroup.Model.ShortName)
+            if (_originalShortName != vmGroup.Model.ShortName)
             {
                 var sameShortNameGroups = (await groupListPortal.FetchAsync(vmGroup.Model.ShortName)).ToList();
 
@@ -270,7 +286,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         /// <param name="state"></param>
         /// <param name="message"></param>
-        public void AddNotification(string state, string message = "")
+        private void AddNotification(string state, string message = "")
         {
             switch (state)
             {
@@ -321,6 +337,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
                 return true;
 
+
+            if (vmGroup.Model!.NumberOfMembers > GroupMaxFreeMembers &&
+                vmGroup.Model!.NumberOfMembers <= GroupMaxStandardSubscriptionMembers &&
+                vmGroup.Model!.IsSubscriptionActive is false &&
+                vmGroup.Model!.IsExtendedSubscriptionActive is false
+               )
+            {
+                var paidTournamentList = vmPaymentRecordList.Model
+                    .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
+                    .Select(pr => pr.TTournamentKey).Distinct().ToList();
+
+                var allTournamentsPaid = false;
+
+                if (paidTournamentList is { Count: > 0 })
+                {
+                    if (vmGroupToTournamentListForGroup.Model.Count > 0)
+                    {
+                        // 5. If all tournaments in the group are paid, we can invite new members.
+                        allTournamentsPaid = vmGroupToTournamentListForGroup.Model
+                            .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
+                    }
+                }
+
+                if (allTournamentsPaid) return true;
+            }
+
+            // If group did not join any tournaments and did not hit hard limit on member numbers 
+            if (vmGroupToTournamentListForGroup.Model.Count < 1 && vmGroup.Model.NumberOfMembers <= GroupMaxStandardSubscriptionMembers) return true;
+
             // 4.     Anything else is inactive.
             return false;
         }
@@ -330,27 +375,77 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// Returns true if the group is a private group with free subscription.
         /// </summary>
         /// <returns></returns>
-        public bool IsSubscriptionFree()
+        private bool IsSubscriptionFree()
         {
-            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } &&
+            var paidTournamentList = vmPaymentRecordList.Model
+                .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
+                .Select(pr => pr.TTournamentKey).Distinct().ToList();
+
+            var allTournamentsPaid = false;
+            if (paidTournamentList is { Count: > 0 })
+            {
+                // 5. If all tournaments in the group are paid, we can invite new members.
+                allTournamentsPaid = vmGroupToTournamentListForGroup.Model
+                    .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
+            }
+
+            return allTournamentsPaid is false &&
+                   vmGroup.Model is
+                   {
+                       IsSubscriptionActive: false,
+                       IsExtendedSubscriptionActive: false
+                   } &&
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
+        }
+
+
+        /// <summary>
+        /// Returns true if the group is a private group with free subscription.
+        /// </summary>
+        /// <returns></returns>
+        private bool IsOneTimeFeePaid()
+        {
+            var paidTournamentList = vmPaymentRecordList.Model
+                .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
+                .Select(pr => pr.TTournamentKey).Distinct().ToList();
+
+            Console.WriteLine($"list of tournament keys: {JsonConvert.SerializeObject(paidTournamentList)}");
+
+            var allTournamentsPaid = false;
+            if (paidTournamentList is { Count: > 0 })
+            {
+                // 5. If all tournaments in the group are paid, we can invite new members.
+                allTournamentsPaid = vmGroupToTournamentListForGroup.Model
+                    .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
+            }
+
+            return allTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } ;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with free subscription.
+        /// </summary>
+        /// <returns></returns>
+        private bool GroupHasNoTournaments()
+        {
+            return vmGroupToTournamentListForGroup.Model.Count < 1;
         }
 
         /// <summary>
         /// Returns true if the group is a private group with an active subscription.
         /// </summary>
         /// <returns></returns>
-        public bool IsSubscriptionStandard()
+        private bool IsSubscriptionStandard()
         {
             return vmGroup.Model is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
-                   _validToDays >= 0;
+                         _validToDays >= 0;
         }
 
         /// <summary>
         /// Returns true if the group is a private group with an active extended subscription.
         /// </summary>
         /// <returns></returns>
-        public bool IsSubscriptionExtended()
+        private bool IsSubscriptionExtended()
         {
             return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: true } &&
                    _validToDays >= 0;
@@ -360,21 +455,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// Returns the current subscription status as a formatted string.
         /// </summary>
         /// <returns></returns>
-        public MarkupString CurrentSubscription()
+        private MarkupString CurrentSubscription()
         {
             if (IsSubscriptionExtended())
             {
                 return $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members), remaining days: {_validToDays}".AsMarkup();
             }
-            else if(IsSubscriptionStandard())
+            else if (IsSubscriptionStandard())
             {
                 return $"Standard subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}".AsMarkup();
+            }
+            else if(IsOneTimeFeePaid())
+            {
+                return $"One Time Fee Paid (unlimited members)".AsMarkup();
             }
             else if (IsSubscriptionFree())
             {
                 return $"Free subscription (up to {GroupMaxFreeMembers} members)".AsMarkup();
             }
-            else 
+            else if (GroupHasNoTournaments())
+            {
+                return $" Free subscription, no tournaments selected".AsMarkup();
+            }
+            else
             {
                 return "Unknown subscription".AsMarkup();
             }
@@ -384,7 +487,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// Returns the current subscription status as a formatted string.
         /// </summary>
         /// <returns></returns>
-        public MarkupString CurrentSubscriptionToolTip()
+        private MarkupString CurrentSubscriptionToolTip()
         {
             if (IsSubscriptionExtended())
             {
@@ -406,7 +509,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// Returns the current subscription status as a formatted string.
         /// </summary>
         /// <returns></returns>
-        public MarkupString CurrentSubscriptionCurrencyIcon()
+        private MarkupString CurrentSubscriptionCurrencyIcon()
         {
 
             if (string.IsNullOrWhiteSpace(StripePlanCurrentCurrencyISO))
@@ -423,6 +526,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private void UpgradeSubscription()
         {
+
+            if (IsOneTimeFeePaid())
+            {
+                NavigationManagerInstance
+                    .NavigateTo($"/customer/upgradepertournament/{Key}");
+
+            }
+
             if (IsSubscriptionFree())
             {
                 NavigationManagerInstance
@@ -430,13 +541,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             }
 
-            if (IsSubscriptionStandard())
+            if (GroupHasNoTournaments())
             {
                 NavigationManagerInstance
-                    .NavigateTo($"/customer/upgradesubscriptionfromstandard/{Key}");
+                    .NavigateTo($"/customer/upgradenotournament/{Key}");
 
             }
-
         }
 
         private async Task OnDeleteClickHandler()

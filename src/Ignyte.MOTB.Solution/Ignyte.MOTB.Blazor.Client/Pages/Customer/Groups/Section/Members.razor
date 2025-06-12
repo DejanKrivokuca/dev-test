@@ -1,5 +1,7 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupUserInvites
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.BusinessLayer.Users
 
 @inherits CustomComponentBase
@@ -9,6 +11,7 @@
 @inject ViewModel<UserList> vmUserList
 
 @inject IDataPortal<Group> groupPortal
+@inject ViewModel<Group> vmGroup
 
 @inject IDataPortal<GroupUserInviteList> groupUserInviteListPortal
 @inject IDataPortal<GroupUserInvite> groupUserInvitePortal
@@ -16,6 +19,14 @@
 
 @inject IDataPortal<ReadOnlyGroupUserInviteListTotalCount> readOnlyGroupUserInviteListTotalCount
 @inject ViewModel<GroupUserInviteList> vmGroupUserInviteList
+
+@inject IDataPortal<PaymentRecordListForGroup> paymentRecordListForGroupPortal
+@inject ViewModel<PaymentRecordListForGroup> vmPaymentRecordListForGroup
+
+@inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
+@inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
+
+
 @inject ILogger<Members> Logger
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
@@ -31,15 +42,29 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vmGroupUserInviteList.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Members...</p>
+            <p>Loading Members App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vmGroupUserInviteList.Model == null ||
+         vmPaymentRecordListForGroup.Model == null ||
+         vmGroupToTournamentListForGroup == null ||
+         vmGroup.Model == null ||
+         listUsersByGroupId == null ||
+         _currentGroup == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Members Data...</p>
         </h4>
     </StaticText>
 }
 else
+
 {
     <div class="individual-group-table-total-section group-dashboard-stats-desktop-section group-dashboard-home-desktop-table-leader-board-chat-section for-desktop">
         <div class="container px-0">
@@ -76,7 +101,6 @@ else
                         </div>
                         @if (_isLeader)
                         {
-
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
                                     @if (CanInviteNewMembers())
@@ -85,21 +109,21 @@ else
                                     }
                                     else
                                     {
-                                        @if (GroupMembersCount >= GroupMaxFreeMembers && GroupMembersCount < GroupMaxExtendedSubscriptionMembers)
+                                        @if (GroupMembersCount >= GroupMaxFreeMembers && GroupMembersCount < GroupMaxStandardSubscriptionMembers)
                                         {
-                                            <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                            <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeOptions">Upgrade options</button>
                                             <TelerikTooltip TargetSelector=".tooltip-target">
                                                 <Template>
                                                     @{
                                                         <div class="bracket-tooltip">
-                                                            Upgrade subscription to enable more members
+                                                            Upgrade options to enable more members
                                                         </div>
                                                     }
                                                 </Template>
                                             </TelerikTooltip>
                                         }
 
-                                        @if (GroupMembersCount >= GroupMaxExtendedSubscriptionMembers)
+                                        @if (GroupMembersCount >= GroupMaxStandardSubscriptionMembers)
                                         {
                                             <button type="button" class="btn btn-primary tooltip-target-max">Maximum reached</button>
                                             <TelerikTooltip TargetSelector=".tooltip-target-max">
@@ -168,7 +192,7 @@ else
                     <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="callMemberWithEmailModalLabel">
                             <h5>Send invitation for group</h5>
-                            <h4>@currentGroup?.Name</h4>
+                            <h4>@_currentGroup?.Name</h4>
                         </div>
                         <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">
@@ -304,7 +328,6 @@ else
                         </div>
                         @if (_isLeader)
                         {
-
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
                                     @if (CanInviteNewMembers())
@@ -313,7 +336,7 @@ else
                                     }
                                     else
                                     {
-                                        <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeSubscription">Upgrade subscription</button>
+                                        <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeOptions">Upgrade subscription</button>
                                         <TelerikTooltip TargetSelector=".tooltip-target">
                                             <Template>
                                                 @{
@@ -417,5 +440,3 @@ else
         </div>
     </div>
 }
-
-    

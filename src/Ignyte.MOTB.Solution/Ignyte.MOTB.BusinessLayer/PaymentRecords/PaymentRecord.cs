@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Csla;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
 
 namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
 {
@@ -29,12 +30,28 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
             set => SetProperty(TGroupKeyProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid?> TTournamentKeyProperty = RegisterProperty<Guid?>(c => c.TTournamentKey, friendlyName:"Tournament key");
+
+        public Guid? TTournamentKey
+        {
+            get => GetProperty(TTournamentKeyProperty);
+            set => SetProperty(TTournamentKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<Guid> TStripePlanKeyProperty = RegisterProperty<Guid>(c => c.TStripePlanKey, friendlyName:"Stripe plan key");
         [Required]
         public Guid TStripePlanKey
         {
             get => GetProperty(TStripePlanKeyProperty);
             set => SetProperty(TStripePlanKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<PaymentType> PaymentTypeProperty = RegisterProperty<PaymentType>(c => c.PaymentType, friendlyName:"Payment type");
+        [Required]
+        public PaymentType PaymentType
+        {
+            get => GetProperty(PaymentTypeProperty);
+            set => SetProperty(PaymentTypeProperty, value);
         }
 
         public static readonly PropertyInfo<string> StripeIdProperty = RegisterProperty<string>(c => c.StripeId, friendlyName:"Stripe id");
@@ -95,6 +112,13 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
         {
             get => GetProperty(GroupNameProperty);
             set => SetProperty(GroupNameProperty, value);
+        }
+
+        public static readonly PropertyInfo<string> TournamentNameProperty = RegisterProperty<string>(c => c.TournamentName, friendlyName: "Tournament name");
+        public string TournamentName
+        {
+            get => GetProperty(TournamentNameProperty);
+            set => SetProperty(TournamentNameProperty, value);
         }
 
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");

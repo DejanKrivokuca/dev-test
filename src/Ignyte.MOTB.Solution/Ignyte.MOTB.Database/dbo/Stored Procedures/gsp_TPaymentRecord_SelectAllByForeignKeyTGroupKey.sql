@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TPaymentRecord_SelectAllByForeignKeyTGroupKey
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-24 12:40:38
+DATE	:	2025-06-03 14:52:37
 
 INPUTS	: 
 		@Key uniqueidentifier 

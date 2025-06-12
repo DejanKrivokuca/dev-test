@@ -25,8 +25,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             var filter = new GroupToTournamentListQueryPageObject()
             {
-                TournamentKey = tournamentId,
-                GroupIsOfficial = true,
+                TournamentKeySearchTerm = tournamentId,
+                GroupIsOfficialSearchTerm = true,
                 SortBy = String.Empty
             };
 

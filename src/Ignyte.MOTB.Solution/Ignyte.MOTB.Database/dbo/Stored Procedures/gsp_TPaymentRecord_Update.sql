@@ -3,13 +3,15 @@
 OBJECT NAME : gsp_TPaymentRecord_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-24 12:40:38
+DATE	:	2025-06-03 14:52:37
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TIdentityUserId uniqueidentifier  
 		@TGroupKey uniqueidentifier  
+		@TTournamentKey uniqueidentifier = null  
 		@TStripePlanKey uniqueidentifier  
+		@PaymentType varchar (20)  
 		@StripeId nvarchar(500)  
 		@StripeStatus nvarchar(150)  
 		@StripeAmount float  
@@ -33,7 +35,9 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Update]
 @Key uniqueidentifier , 
 @TIdentityUserId uniqueidentifier , 
 @TGroupKey uniqueidentifier , 
+@TTournamentKey uniqueidentifier = null , 
 @TStripePlanKey uniqueidentifier , 
+@PaymentType varchar (20) , 
 @StripeId nvarchar(500) , 
 @StripeStatus nvarchar(150) , 
 @StripeAmount float , 
@@ -54,6 +58,7 @@ SET NOCOUNT ON
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @PaymentType = ISNULL(@PaymentType, ('Subscription'));
 SET @StripeAmount = ISNULL(@StripeAmount, ((0)));
 SET @DateTimePurchased = ISNULL(@DateTimePurchased, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
@@ -66,7 +71,9 @@ SET
 	[Key] = @Key ,
 	[TIdentityUserId] = @TIdentityUserId ,
 	[TGroupKey] = @TGroupKey ,
+	[TTournamentKey] = @TTournamentKey ,
 	[TStripePlanKey] = @TStripePlanKey ,
+	[PaymentType] = @PaymentType ,
 	[StripeId] = @StripeId ,
 	[StripeStatus] = @StripeStatus ,
 	[StripeAmount] = @StripeAmount ,

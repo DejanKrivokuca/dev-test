@@ -1,7 +1,7 @@
 //
 // Class	:	TPaymentRecordPrimaryKey.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	2025-04-24 12:40:38
+// Date		:	2025-06-03 14:52:38
 //
 
 using System;
@@ -78,7 +78,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			2025-04-24 12:40:38				Created function
+		/// DLGenerator			2025-06-03 14:52:38				Created function
 		/// 
 		/// </RevisionHistory>
 		///

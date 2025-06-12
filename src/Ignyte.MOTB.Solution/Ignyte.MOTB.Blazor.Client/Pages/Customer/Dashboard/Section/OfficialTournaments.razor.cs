@@ -58,12 +58,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
             var currentUserId = await GetUserId();
             var mainCriteria = new GroupToTournamentListQueryPageObject()
             {
-                GroupIsOfficial = true,
+                GroupIsOfficialSearchTerm = true,
                 SortBy = String.Empty,
                 Take = Int32.MaxValue,
                 Skip = 0,
                 TournamentNameSearchTerm = tournamentNameSearcTerm,
-                CurrentUserId = currentUserId,
+                CurrentUserIdSearchTerm = currentUserId,
                 TournamentIsNotFinished = true
             };
 
