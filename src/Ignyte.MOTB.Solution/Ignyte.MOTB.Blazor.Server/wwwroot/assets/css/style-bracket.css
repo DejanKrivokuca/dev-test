@@ -14,6 +14,8 @@
     --title-support-v-space-mobile: 35px;
     --round-title-height-margin: 44px;
     --bracket-team-logo-size: 20px;
+    --bracket-dd-team-logo-size: 30px;
+    --col-white: #ffffff;
 }
 
 /** BASIC CSS **/
@@ -119,6 +121,10 @@ textarea {
     .bracket-tournament-filter-button {
         width: 100%;
     }
+        .bracket-tournament-filter-button .filter-button {
+            margin-right: 10px;
+            min-width: 15px;
+        }
 }
 
 
@@ -1810,6 +1816,195 @@ textarea {
 }
 /* tb championship banner end */
 
+
+
+
+/* Bracket Drag and Drop start */
+
+.bracket-drag-drop-wrap {
+
+}
+
+.bracket-drag-drop-panel {
+    width: 210px;
+    position: fixed;
+    left: 10px;
+    border-radius: 9px;
+    z-index: 8;
+    background-color: #fff;
+    box-shadow: 1px 1px 5px 0 rgba(0,0,0,0.1);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+
+    height: calc(100vh - 280px);
+    margin-top: 47px; /* height of nav buttons */
+}
+
+.bracket-drag-drop-panel:hover {
+    box-shadow: 1px 1px 8px 0 rgba(0,0,0,0.16);
+}
+
+.bracket-dd-header {
+    border-bottom: solid 1px #e6e7e8;
+}
+
+.bracket-dd-title {
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 10px;
+}
+
+    .bracket-dd-title h3 {
+        color: #3a8dd6;
+        font-size: 16px;
+        line-height: 1;
+        flex: 1;
+    }
+
+.btn-options {
+    color: #3a8dd6;
+    padding:10px;
+    background-color: transparent;
+    position: relative;
+}
+
+.bracket-dd-search {
+    padding: 5px 10px 10px 10px;
+}
+
+.bracket-dd-search-field {
+    position: relative;
+}
+
+.btn-search {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7a8b99;
+    background-color: transparent;
+    width: 32px;
+    height: 32px;
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-search:hover {
+        color: #3a8dd6;
+    }
+
+.bracket-dd-search-field input {
+    background-color: #f1f2f9;
+    border-radius: 5px;
+    width: 100%;
+    padding: 5px 30px 5px 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+    .bracket-dd-search-field input:focus {
+        background-color: #e5e7fa;
+    }
+
+    .bracket-dd-search-field input::placeholder {
+        color: #a1a6c9;
+    }
+
+    .bracket-dd-search-field input:focus + .btn-search {
+        color: #3a8dd6;
+    }
+
+.badge-num {
+    display: inline-block;
+    padding: .35em .65em;
+    font-size: .85em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 50rem;
+    background-color: #3a8dd6;
+    margin-right: 10px;
+}
+
+
+.bracket-dd-body {
+    scrollbar-width: thin;
+    flex: 1;
+    overflow: auto;
+    padding: 5px;
+}
+
+.bracket-dd-team-item {
+    display: flex;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    align-items: center;
+    font-size: 11px;
+    padding: 2px 3px;
+    margin-bottom: 3px;
+    font-size: 12px;
+    position: relative;
+    border-radius: 3px;
+    transition: all 0.2s ease-in-out;
+    background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23e6e7e8' stroke-width='3' stroke-dasharray='0' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+}
+
+.bracket-dd-team-item:last-of-type {
+    margin-bottom: 0;
+}
+    .bracket-dd-team-item:hover {
+        background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23bdbebf' stroke-width='3' stroke-dasharray='5%2c 5' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+        cursor: move;
+    }
+    .bracket-dd-team-item:active {
+        background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%233a8dd6' stroke-width='3' stroke-dasharray='5%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+        cursor: grabbing;
+    }
+
+.bracket-dd-team-logo {
+    height: var(--bracket-dd-team-logo-size);
+    width: var(--bracket-dd-team-logo-size);
+    flex-shrink: 0;
+    padding: 0 1px;
+    margin: 2px 5px 2px 1px;
+    background-color: var(--col-white);
+    border-radius: 2px;
+}
+
+.bracket-dd-team-logo img {
+    object-fit: contain;
+    object-position: center;
+    height:100%;
+    width:100%;
+}
+.bracket-dd-team-name {
+    flex: 1;
+    font-weight: 600;
+    position: relative;
+    line-height: 1;
+    color: #2b2e33;
+}
+.bracket-dd-team-rank {
+    width: 20px;
+    flex-shrink: 0;
+    text-align: center;
+    color: #575966;
+}
+.bracket-dd-footer {
+    height: 12px;
+    border-top: solid 1px #e6e7e8;
+}
+
+/* Bracket Drag and Drop end */
+
+
+
+
 /* Specific Bracket Breakpoints start */
 .for-mobile {
     display: none;
@@ -1828,7 +2023,7 @@ textarea {
     }
 }
 
-@media (max-width: 1465px) {
+@media (max-width: 1475px) {
     .bracket-64-showing .for-mobile {
         display: block;
     }
@@ -1848,16 +2043,56 @@ textarea {
     }
 }
 
+.bracket-create-mode .for-mobile {
+    display: block;
+}
+
+.bracket-create-mode .for-desktop {
+    display: none;
+}
+
+.bracket-create-mode-32 .container {
+    max-width: 100%;
+}
+
+    .bracket-create-mode .bracket-tournament-filter-content {
+        max-width: calc(100% - 240px);
+        margin-left:230px;
+        border: solid 1px #c2c7cc;
+        border-radius: 9px;
+        box-shadow: inset 0 0 10px 0 rgba(0,0,0,0.05);
+        background-color: rgba(0,0,0,0.01);
+    }
+
+    .bracket-create-mode .bracket-tournament-filter-button {
+        border-bottom-color: transparent;
+    }
+
+
+@media (min-width: 992px) {
+
+    .bracket-create-mode .bracket-tournament-filter-content {
+        margin-left: 0;
+        max-width: calc(100% - 10px);
+    }
+
+    .bracket-create-mode .tournament-bracket-section-wrap {
+        padding-left: 230px;
+    }
+}
+
+
     .bracket-256-showing {
         /*TODO*/
     }
     /* Specific Bracket Breakpoints end */
 
-    /* Helpers start */
-    .overflow-h {
-        overflow: auto;
-        overflow-y: hidden;
-    }
+
+/* Helpers start */
+.overflow-h {
+    overflow: auto;
+    overflow-y: hidden;
+}
 
     .overflow-x-hidden {
         overflow-x: hidden !important;

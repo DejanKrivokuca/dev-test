@@ -3,17 +3,24 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 @using Newtonsoft.Json
+
 <CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
-<div class="bracket-tournament-filter-section tournament-bracket-section">
-    <div class="container">
-        <div class="row">
-            <div class="bracket-tournament-filter-button mx-auto">
-                <button class="nav-arrow-left"
-                        disabled="@(_current == 0)"
-                        @onclick="() => ChangeRound(-1)">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                @* @if (RightToLeft)
+
+    @if( Mode == BracketMode.Create )
+    {
+        <BracketDragAndDropPanel></BracketDragAndDropPanel>
+    }
+
+    <div class="bracket-tournament-filter-section tournament-bracket-section">
+        <div class="container">
+            <div class="row flex-column tournament-bracket-section-wrap">
+                <div class="bracket-tournament-filter-button mx-auto">
+                    <button class="nav-arrow-left"
+                            disabled="@(_current == 0)"
+                            @onclick="() => ChangeRound(-1)">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    @* @if (RightToLeft)
                 {
                     @for (var roundCounter = Rounds.Count - 1; roundCounter >= 0; roundCounter--)
                     {
@@ -26,55 +33,55 @@
                 }
                 else
                 { *@
-                @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
-                {
-                    var currentRound = roundCounter;
-                    <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
-                            @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
-                        @Short(Rounds[roundCounter].Name)
+                    @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
+                    {
+                        var currentRound = roundCounter;
+                        <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                                @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
+                            @Short(Rounds[roundCounter].Name)
+                        </button>
+                    }
+                    @* } *@
+                    <button class="nav-arrow-right"
+                            disabled="@(_current == Rounds.Count - 1)"
+                            @onclick="() => ChangeRound(+1)">
+                        <i class="fa-solid fa-chevron-right"></i>
                     </button>
-                }
-                @* } *@
-                <button class="nav-arrow-right"
-                        disabled="@(_current == Rounds.Count - 1)"
-                        @onclick="() => ChangeRound(+1)">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-            <div class="bracket-tournament-filter-section overflow-hidden pt-3 px-0">
-                <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
-                    <div class="faq-blocks">
-                        <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
-                            @foreach (var round in Rounds)
-                            {
-                                <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first": "")">
-                                    <h3>@round.Name</h3>
+                </div>
+                <div class="bracket-tournament-filter-content overflow-hidden pt-3 px-0">
+                    <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
+                        <div class="faq-blocks">
+                            <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
+                                @foreach (var round in Rounds)
+                                {
+                                    <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first" : "")">
+                                        <h3>@round.Name</h3>
 
-                                    @foreach (var pair in round.Games.Chunk(2))
-                                    {
+                                        @foreach (var pair in round.Games.Chunk(2))
+                                        {
 
-                                        <div class="bracket-row @RowSizeClass(round) @ShouldHide(pair)">
-                                            @if (round.Name == "Final")
-                                            {
-                                                <BracketGame Game="pair[0]" CssClass="bracket-item-v-center" IsInFinalGame="true"/>
-                                            }
-                                            else
-                                            {
-                                                <BracketGame Game="pair[0]" CssClass="bracket-item-top" />
-                                                <BracketGame Game="pair[1]" CssClass="bracket-item-bottom" />
-                                            }
-                                        </div>
-                                    }
+                                            <div class="bracket-row @RowSizeClass(round) @ShouldHide(pair)">
+                                                @if (round.Name == "Final")
+                                                {
+                                                    <BracketGame Game="pair[0]" CssClass="bracket-item-v-center" IsInFinalGame="true" />
+                                                }
+                                                else
+                                                {
+                                                    <BracketGame Game="pair[0]" CssClass="bracket-item-top" />
+                                                    <BracketGame Game="pair[1]" CssClass="bracket-item-bottom" />
+                                                }
+                                            </div>
+                                        }
 
-                                </div>
-                            }
+                                    </div>
+                                }
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </CascadingValue>
 
 @code {
@@ -126,7 +133,7 @@
         Constants.RoundNames.QuarterFinals => "QF",
         Constants.RoundNames.SemiFinals => "SF",
         Constants.RoundNames.Final => "F",
-        _              => full
+        _ => full
     };
 
     private string RowSizeClass(RoundTwo r)
@@ -208,71 +215,71 @@
                         break;
                     }
                 case > 8 and <= 16:
-                {
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
                     {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 4)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 4)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 3)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 3)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 8) && (pair[1].GameNumber <= numberOfGamesInRound / 4))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 8) && (pair[1].GameNumber <= numberOfGamesInRound / 4))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 16) && (pair[1].GameNumber <= numberOfGamesInRound / 8))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 16) && (pair[1].GameNumber <= numberOfGamesInRound / 8))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
+                        }
 
-                    break;
-                }
+                        break;
+                    }
                 case > 4 and <= 8:
-                {
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
                     {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 3)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 3)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 8) && (pair[1].GameNumber <= numberOfGamesInRound / 4))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 8) && (pair[1].GameNumber <= numberOfGamesInRound / 4))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
+                        }
 
-                    break;
-                }
+                        break;
+                    }
                 case > 2 and <= 4:
-                {
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
                     {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 2)}";
+                        }
 
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
-                    {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 4) && (pair[1].GameNumber <= numberOfGamesInRound / 2))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
+                        }
 
-                    break;
-                }
+                        break;
+                    }
                 case > 1 and <= 2:
-                {
-                    if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
                     {
-                        return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
-                    }
+                        if ((pair[0].GameNumber > numberOfGamesInRound / 2) && (pair[1].GameNumber <= numberOfGamesInRound))
+                        {
+                            return $"hide-from-{GetOrderLevelName(numberOfRounds - 1)}";
+                        }
 
-                    break;
-                }
+                        break;
+                    }
             }
         }
 

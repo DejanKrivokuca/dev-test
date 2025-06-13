@@ -2586,10 +2586,10 @@
         display: none;
     }
 
-    .individual-group-section-title h4 {
+/*    .individual-group-section-title h4 {
         line-height:1;
         font-size: 27px;
-    }
+    }*/
 
     .official-tournament-dashboard-inner-title-section h5 {
         font-size: 22px;
@@ -2988,8 +2988,8 @@
 
     /* for mobile menu responsive section responsive css start */
     .header .menu-link {
-        /*font-size: 14px;
-        padding: 0px 5px;*/
+        font-size: 15px;
+        padding: 0px 5px;
     }
 
     .header-phone-number-section a {

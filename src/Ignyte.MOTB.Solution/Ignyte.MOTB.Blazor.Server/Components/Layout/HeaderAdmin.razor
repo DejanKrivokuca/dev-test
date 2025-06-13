@@ -40,16 +40,21 @@
                                     <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/leaderboards">Leaderboards</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/messages">Messages</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/Teams">Teams</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/settings">Settings</NavLink>
-                                </li>
-                                <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/paymentRecords">Payment records</NavLink>
-                                </li>
-                                <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/fakeUsers">Fake users</NavLink>
+                                    <div class="dropdown">
+                                        <button type="button" class="btn btn-secondary dropdown-toggle menu-link" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Other
+                                        </button>
+
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/messages">Messages</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/settings">Settings</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/paymentRecords">Payment records</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/fakeUsers">Fake users</NavLink>
+                                        </ul>
+                                    </div>
                                 </li>
                             </ul>
                             <div class="header-user-avatar-section">
@@ -144,6 +149,9 @@
                                     </li>
                                     <li class="menu-item">
                                         <a class="menu-link" href="/administrator/leaderboards">LEADER BOARDS</a>
+                                    </li>
+                                    <li>
+                                        <NavLink href="/administrator/teams">TEAMS</NavLink>
                                     </li>
                                     <li>
                                         <NavLink href="/administrator/messages">MESSAGES</NavLink>
