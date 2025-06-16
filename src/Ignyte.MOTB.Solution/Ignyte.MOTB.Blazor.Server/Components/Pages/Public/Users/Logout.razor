@@ -3,10 +3,7 @@
 @rendermode InteractiveServer
 
 @using Microsoft.AspNetCore.Authentication
-@using Microsoft.AspNetCore.Authentication.Cookies
-@using System.Security.Claims
 @inject IHttpContextAccessor httpContextAccessor
-@inject NavigationManager NavigationManager
 
 <h3>Logout</h3>
 
@@ -29,6 +26,14 @@
             }
         }
 
-        NavigationManager.NavigateTo("/");
+        try
+        {
+            NavigationManagerInstance.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            // Handle navigation failure, e.g., log the error or show a message
+            Console.WriteLine($"Navigation failed: {ex.Message}");
+        }
     }
 }

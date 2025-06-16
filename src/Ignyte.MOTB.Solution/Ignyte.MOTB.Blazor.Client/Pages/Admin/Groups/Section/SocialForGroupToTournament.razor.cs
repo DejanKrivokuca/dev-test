@@ -29,13 +29,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         public Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
 
-        private readonly ILogger<SocialForGroupToTournament>? _logger;
-
-        public SocialForGroupToTournament(LoggerFactory logger) : this()
-        {
-            _logger = new Logger<SocialForGroupToTournament>(logger);
-        }
-
         /// <summary>
         ///
         /// </summary>
@@ -119,19 +112,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             {
                 // Create the chat client
                 string baseUrl = NavigationManagerInstance.BaseUri;
-                _client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                //_client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                _client = new SocialGroupChatClient(_username, baseUrl);
                 // add an event handler for incoming messages
                 _client.MessageReceived += MessageReceived;
                 // start the client
-                _logger?.LogInformation("Index: chart starting...");
+                Logger.LogInformation("Index: chart starting...");
                 await _client.StartAsync();
-                _logger?.LogInformation("Index: chart started?");
+                Logger.LogInformation("Index: chart started?");
 
                 _chatting = true;
             }
             catch (Exception ex)
             {
-                _logger?.LogError("Error {ExceptionObject}", ex);
+                Logger.LogError("Error {ExceptionObject}", ex);
             }
         }
 

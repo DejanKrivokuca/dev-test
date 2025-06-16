@@ -11,43 +11,47 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <base href="/" />
-    <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
 
     <title>@(EnvironmentTitle)</title>
 
-    <link rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/app.css")" />
-    <link type="text/css" rel="stylesheet" href="/assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/assets/font-awesome-6/css/all.min.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/animate.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/owl.carousel.min.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/owl.theme.default.min.css">
-    <link type="text/css" rel="stylesheet" href="/assets/css/fixing.css?v=1">
-    <link type="image/ico" rel="icon" href="@($"/assets/{EnvironmentPath}images/favicon.png")">
+    <link rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/app.css"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets["/assets/css/bootstrap.min.css"]" />
+    <link rel="stylesheet" href="@Assets["/assets/font-awesome-6/css/all.min.css"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets["/assets/css/animate.css"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets["/assets/css/owl.carousel.min.css"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets["/assets/css/owl.theme.default.min.css"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets["/assets/css/fixing.css?v=1"]" />
+    <link type="image/ico" rel="icon" href="@Assets[$"/assets/{EnvironmentPath}images/favicon.png"]" />
 
     @* Telerik start*@
     @* Info for Telerik kendo themes: https://www.telerik.com/design-system/docs/themes/kendo-themes/material/swatches/*@
-    <link rel="stylesheet" href="https://blazor.cdn.telerik.com/blazor/7.1.0/kendo-theme-default/swatches/default-ocean-blue.css" />
-    <script src="https://blazor.cdn.telerik.com/blazor/7.1.0/telerik-blazor.min.js" defer></script>
+    <link rel="stylesheet" href="https://blazor.cdn.telerik.com/blazor/9.0.0/kendo-theme-default/swatches/default-ocean-blue.css" />
+    <script src="https://blazor.cdn.telerik.com/blazor/9.0.0/telerik-blazor.min.js" defer></script>
     @* Telerik end*@
+    
+    
+    @* <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" /> *@
+    @* <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" /> *@
+    @* <link rel="stylesheet" href="@Assets["app.css"]" /> *@
+    <link rel="stylesheet" href="@Assets["Ignyte.MOTB.Blazor.Server.styles.css"]" />
+    
+    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/style.css?v=1"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/responsive.css?v=1"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/style-bracket.css?v=1"]" />
 
-
-    <link type="text/css" rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/style.css?v=1")">
-    <link type="text/css" rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/responsive.css?v=1")">
-    <link type="text/css" rel="stylesheet" href="@($"/assets/{EnvironmentPath}css/style-bracket.css?v=1")">
-
-    <link rel="stylesheet" href="Ignyte.MOTB.Blazor.Server.styles.css" />
-
+    <ImportMap />
     <HeadOutlet />
 </head>
 
 <body>
     <Routes />
     <script src="_framework/blazor.web.js"></script>
-    <script type="text/javascript" src="/assets/js/jquery-3.4.1.min.js"></script>
-    <script type="text/javascript" src="/assets/js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="/assets/js/owl.carousel.min.js"></script>
-    <script type="text/javascript" src="/assets/js/wow.min.js"></script>
-    <script type="text/javascript" src="/assets/js/custom.js?v=1"></script>
+    <script type="text/javascript" src="@Assets["/assets/js/jquery-3.4.1.min.js"]"></script>
+    <script type="text/javascript" src="@Assets["/assets/js/bootstrap.min.js"]"></script>
+    <script type="text/javascript" src="@Assets["/assets/js/owl.carousel.min.js"]"></script>
+    <script type="text/javascript" src="@Assets["/assets/js/wow.min.js"]"></script>
+    <script type="text/javascript" src="@Assets["/assets/js/custom.js?v=1"]"></script>
 </body>
 
 </html>
+ 

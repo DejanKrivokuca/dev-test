@@ -1381,6 +1381,14 @@ textarea {
             font-weight: 400;
         }
 
+.quickgrid[theme="default"].table tr:has(> td:not(:empty)) > td {
+    display: table-cell;
+}
+
+.quickgrid[theme="default"].table td:empty {
+    display: none;
+}
+
 .team-logo-cell {
     vertical-align: middle;
 }

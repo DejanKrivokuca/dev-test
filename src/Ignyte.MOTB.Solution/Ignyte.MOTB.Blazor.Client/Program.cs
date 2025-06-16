@@ -1,8 +1,10 @@
 using Csla.Configuration;
+
 using Ignyte.MOTB.Blazor.Client;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedServices;
 using Ignyte.TournamentBracket.Blazor;
+
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
@@ -30,10 +32,10 @@ builder.Services.AddCsla(o => o
         o.ClientSideDataPortal(o =>
         {
             o.UseHttpProxy(o =>
-                {
-                    o.DataPortalUrl = dataPortalUrl;
-                    o.UseTextSerialization = false;
-                });
+            {
+                o.DataPortalUrl = dataPortalUrl;
+                o.UseTextSerialization = false;
+            });
         });
     }));
 
@@ -45,7 +47,7 @@ builder.Services.AddCsla(o => o
 //    .DataPortal(o => o.ClientSideDataPortal(o => o
 //        .UseHttpProxy(o => o.DataPortalUrl = "/api/DataPortal"))));
 
-var host =  builder.Build();
+var host = builder.Build();
 
 var logger = host.Services.GetRequiredService<ILoggerFactory>()
     .CreateLogger<Program>();

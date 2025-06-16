@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net9.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -17,9 +17,9 @@
     <PackageReference Include="Ignyte.TournamentBracket" Version="6.0.7" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="6.0.7" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor.View" Version="6.0.7" />
-    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="8.0.13" />
-    <PackageReference Include="System.Text.Json" Version="8.0.5" />
-    <PackageReference Include="Telerik.UI.for.Blazor" Version="7.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.6" />
+    <PackageReference Include="System.Text.Json" Version="9.0.6" />
+    <PackageReference Include="Telerik.UI.for.Blazor" Version="9.0.0" PrivateAssets="none" />
   </ItemGroup>
 
   <ItemGroup>

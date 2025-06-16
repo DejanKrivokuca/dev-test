@@ -9,7 +9,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
-    public partial class Social() : CustomComponentBase
+    public partial class Social : CustomComponentBase
     {
         private string _renderMode = "unknown";
         GridItemsProvider<Message>? _messageListProvider;
@@ -27,13 +27,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         public Group? CurrentGroup { get; set; }
         public Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
-
-        private readonly ILogger<Social>? _logger;
-
-        public Social(LoggerFactory logger) : this()
-        {
-            _logger = new Logger<Social>(logger);
-        }
 
         /// <summary>
         ///
@@ -119,19 +112,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 // Create the chat client
                 string baseUrl = NavigationManagerInstance.BaseUri;
-                _client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                //_client = new SocialGroupChatClient(_username, baseUrl, Logger);
+                _client = new SocialGroupChatClient(_username, baseUrl);
                 // add an event handler for incoming messages
                 _client.MessageReceived += MessageReceived;
                 // start the client
-                _logger?.LogInformation("Index: chart starting...");
+                Logger.LogInformation("Index: chart starting...");
                 await _client.StartAsync();
-                _logger?.LogInformation("Index: chart started?");
+                Logger.LogInformation("Index: chart started?");
 
                 _chatting = true;
             }
             catch (Exception ex)
             {
-                _logger?.LogError("Error {ExceptionObject}", ex);
+                Logger.LogError("Error {ExceptionObject}", ex);
             }
         }
 

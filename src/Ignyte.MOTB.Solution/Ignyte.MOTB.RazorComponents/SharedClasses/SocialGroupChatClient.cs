@@ -15,7 +15,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
         private HubConnection? _hubConnection;
 
-        private readonly Logger<SocialGroupChatClient> _logger;
+        //private readonly Logger<SocialGroupChatClient> _logger;
 
         /// <summary>
         /// Ctor: create a new client for the given hub URL
@@ -26,7 +26,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// <remarks>
         /// Changed client to accept just the base server URL so any client can use it, including ConsoleApp!
         /// </remarks>
-        public SocialGroupChatClient(string username, string siteUrl, ILoggerFactory logger)
+        //public SocialGroupChatClient(string username, string siteUrl, ILoggerFactory logger)
+        public SocialGroupChatClient(string username, string siteUrl)
         {
             // check inputs
             if (string.IsNullOrWhiteSpace(username))
@@ -37,7 +38,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             _username = username;
             // set the hub URL
             _hubUrl = siteUrl.TrimEnd('/') + HubURL;
-            _logger = new Logger<SocialGroupChatClient>(logger);
+            //_logger = new Logger<SocialGroupChatClient>(logger);
 
         }
 
@@ -62,7 +63,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 _hubConnection = new HubConnectionBuilder()
                     .WithUrl(_hubUrl)
                     .Build();
-                _logger.LogInformation("SocialGroupChatClient: calling Start()");
+                //_logger.LogInformation("SocialGroupChatClient: calling Start()");
 
                 // add handler for receiving messages
                 _hubConnection.On(ChatMessages.RECEIVE, () =>
@@ -73,7 +74,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 // start the connection
                 await _hubConnection.StartAsync();
 
-                _logger.LogInformation("SocialGroupChatClient: Start returned");
+                //_logger.LogInformation("SocialGroupChatClient: Start returned");
                 _started = true;
 
                 // register user on hub to let other clients know they've joined
@@ -138,7 +139,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
         public async ValueTask DisposeAsync()
         {
-            _logger.LogInformation("SocialGroupChatClient: Disposing");
+            //_logger.LogInformation("SocialGroupChatClient: Disposing");
             await StopAsync();
         }
     }
