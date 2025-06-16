@@ -1,0 +1,18 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Teams
+@using Ignyte.Blazor.RandomPickers
+@using Ignyte.Blazor.RandomPickers.Models
+
+@inject ILogger<RandomPickSpinner> Logger
+@rendermode InteractiveAuto
+
+<div>
+
+    <RandomWheel @ref="wheel"
+                 Slots="slots"
+                 OnSpinCompleted="OnSpinCompleted"
+                 OnSpinStarted="OnSpinStarted"
+                 OnSpinStarting="OnSpinStarting"
+                 OnSpinStopped="OnSpinStopped"
+                 SpinButtonText="Spin" />
+</div>
+

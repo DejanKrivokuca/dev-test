@@ -1,12 +1,9 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TRandomPickEntry_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:22 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	11/06/2025 15:36:42
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -19,6 +16,9 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
+		@TGroupToTournamentKey uniqueidentifier = null  
+		@Name nvarchar(50)  
+		@DateTimeUpdated datetime  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -38,6 +38,9 @@ CREATE PROCEDURE [dbo].[gsp_TRandomPickEntry_Insert]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
+@TGroupToTournamentKey uniqueidentifier = null , 
+@Name nvarchar(50) , 
+@DateTimeUpdated datetime , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -66,16 +69,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[TGroupToTournamentKey],[Name],[DateTimeUpdated] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@TGroupToTournamentKey,@Name,@DateTimeUpdated )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[TGroupToTournamentKey],[Name],[DateTimeUpdated] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@TGroupToTournamentKey,@Name,@DateTimeUpdated )
 ELSE
-	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TRandomPickEntry]( [Key],[TIdentityUserId],[TOfficialTournamentToGameTypeKey],[TTeamKey],[DateTimeEntered],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[TGroupToTournamentKey],[Name],[DateTimeUpdated] )
+	VALUES ( @Key,@TIdentityUserId,@TOfficialTournamentToGameTypeKey,@TTeamKey,@DateTimeEntered,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@TGroupToTournamentKey,@Name,@DateTimeUpdated )
 
 
 -- Get the Error Code for the statment just executed

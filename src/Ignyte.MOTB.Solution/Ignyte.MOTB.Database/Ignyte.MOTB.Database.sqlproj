@@ -1041,6 +1041,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKeyPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTTournamentKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_DeleteAllByForeignKeyTTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TRandomPickEntry_SelectAllCountByForeignKeyTGroupToTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TRandomPickEntry_SelectAllByForeignKeyTGroupToTournamentKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TRandomPickEntry_SelectAllByForeignKeyTGroupToTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TRandomPickEntry_DeleteAllByForeignKeyTGroupToTournamentKey.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

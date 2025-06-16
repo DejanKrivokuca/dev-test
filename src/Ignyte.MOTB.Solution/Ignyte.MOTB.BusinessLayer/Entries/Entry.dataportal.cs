@@ -5,6 +5,7 @@ using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
+using Ignyte.MOTB.DataAccess.RandomPickEntries;
 
 namespace Ignyte.MOTB.BusinessLayer.Entries;
 
@@ -54,15 +55,15 @@ public partial class Entry
 
     [DeleteSelf]
     private async Task DeleteSelfAsync([Inject] ITraditionalEntryDal dalTraditional,
-        [Inject] IFantasyEntryDal dalFantasy)
+        [Inject] IFantasyEntryDal dalFantasy, [Inject] IRandomPickEntryDal dalRandomPick)
     {
         //await DeleteAsync(ReadProperty(KeyProperty), dalTraditional, dalFantasy);
-        await DeleteAsync(dalTraditional, dalFantasy);
+        await DeleteAsync(dalTraditional, dalFantasy, dalRandomPick);
     }
 
     [Delete]
     private async Task DeleteAsync(Guid key, [Inject] ITraditionalEntryDal dalTraditional,
-        [Inject] IFantasyEntryDal dalFantasy)
+        [Inject] IFantasyEntryDal dalFantasy, [Inject] IRandomPickEntryDal dalRandomPick)
     {
         switch (Type)
         {
@@ -74,69 +75,85 @@ public partial class Entry
                 await dalFantasy.DeleteAsync(Key);
                 break;
             case "RandomPick":
+                await dalRandomPick.DeleteAsync(Key);
                 break;
         }
     }
 
     [Delete]
     private async Task DeleteAsync([Inject] ITraditionalEntryDal dalTraditional,
-      [Inject] IFantasyEntryDal dalFantasy)
+      [Inject] IFantasyEntryDal dalFantasy, [Inject] IRandomPickEntryDal dalRandomPick)
     {
-      switch (Type)
-      {
-        case "Traditional":
-          var itemTraditional = new TraditionalEntryDTO()
-          {
-            Key = Key,
-            TIdentityUserId = TIdentityUserId,
-            AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
-            TBracketKey = TBracketKey ?? Guid.Empty,
-            TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
-            TGroupToTournamentKey = TGroupToTournamentKey,
-            Name = Name ?? string.Empty,
-            DateTimeEntered = DateTimeEntered,
-            DateTimeUpdated = DateTimeUpdated,
-            LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
-            AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
-          };
-          await dalTraditional.DeleteAsync(itemTraditional);
-          break;
-        case "Fantasy":
-          var itemFantasy = new FantasyEntryDTO()
-          {
-            Key = Key,
-            TIdentityUserId = TIdentityUserId,
-            AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
-            TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
-            TGroupToTournamentKey = TGroupToTournamentKey,
-            Name = Name ?? string.Empty,
-            DateTimeEntered = DateTimeEntered,
-            DateTimeUpdated = DateTimeUpdated,
-            LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
-            AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
-          };
-          await dalFantasy.DeleteAsync(itemFantasy);
-        break;
-        case "RandomPick":
-          break;
+        switch (Type)
+        {
+            case "Traditional":
+                var itemTraditional = new TraditionalEntryDTO()
+                {
+                    Key = Key,
+                    TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    TBracketKey = TBracketKey ?? Guid.Empty,
+                    TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
+                    TGroupToTournamentKey = TGroupToTournamentKey,
+                    Name = Name ?? string.Empty,
+                    DateTimeEntered = DateTimeEntered,
+                    DateTimeUpdated = DateTimeUpdated,
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                };
+                await dalTraditional.DeleteAsync(itemTraditional);
+                break;
+            case "Fantasy":
+                var itemFantasy = new FantasyEntryDTO()
+                {
+                    Key = Key,
+                    TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
+                    TGroupToTournamentKey = TGroupToTournamentKey,
+                    Name = Name ?? string.Empty,
+                    DateTimeEntered = DateTimeEntered,
+                    DateTimeUpdated = DateTimeUpdated,
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                };
+                await dalFantasy.DeleteAsync(itemFantasy);
+                break;
+            case "RandomPick":
+                var itemRandomPick = new RandomPickEntryDTO()
+                {
+                    Key = Key,
+                    TIdentityUserId = TIdentityUserId,
+                    AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey ?? Guid.Empty,
+                    TGroupToTournamentKey = TGroupToTournamentKey,
+                    Name = Name ?? string.Empty,
+                    TTeamKey = TTeamKey ?? Guid.Empty,
+                    DateTimeEntered = DateTimeEntered,
+                    DateTimeUpdated = DateTimeUpdated,
+                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                };
+                await dalRandomPick.DeleteAsync(itemRandomPick);
+                break;
 
-      }
+        }
     }
 
     [DeleteSelfChild]
     private async Task DeleteSelfChild([Inject] ITraditionalEntryDal dalTraditional,
-        [Inject] IFantasyEntryDal dalFantasy)
+        [Inject] IFantasyEntryDal dalFantasy, [Inject] IRandomPickEntryDal dalRandomPick)
     {
         using (BypassPropertyChecks)
         {
             //await DeleteAsync(ReadProperty(KeyProperty), dalTraditional, dalFantasy);
-            await DeleteAsync(dalTraditional, dalFantasy);
+            await DeleteAsync(dalTraditional, dalFantasy, dalRandomPick);
         }
     }
 
     [UpdateChild]
     private async Task UpdateChild([Inject] ITraditionalEntryDal dalTraditional,
-        [Inject] IFantasyEntryDal dalFantasy)
+        [Inject] IFantasyEntryDal dalFantasy, [Inject] IRandomPickEntryDal dalRandomPick)
     {
         using (BypassPropertyChecks)
         {
@@ -170,12 +187,27 @@ public partial class Entry
                         Name = Name ?? string.Empty,
                         DateTimeEntered = DateTimeEntered,
                         DateTimeUpdated = DateTimeUpdated,
-                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext), 
+                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
                         AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                     };
                     await dalFantasy.UpdateAsync(itemFantasy);
                     break;
                 case "RandomPick":
+                    var itemRandomPick = new RandomPickEntryDTO()
+                    {
+                        Key = Key,
+                        TIdentityUserId = TIdentityUserId,
+                        AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                        TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey ?? Guid.Empty,
+                        TGroupToTournamentKey = TGroupToTournamentKey,
+                        TTeamKey = TTeamKey ?? Guid.Empty,
+                        Name = Name ?? string.Empty,
+                        DateTimeEntered = DateTimeEntered,
+                        DateTimeUpdated = DateTimeUpdated,
+                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                        AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                    };
+                    await dalRandomPick.UpdateAsync(itemRandomPick);
                     break;
 
             }

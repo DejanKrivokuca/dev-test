@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TRandomPickEntry_DeleteAllByForeignKeyTOfficialTournamentToGameTypeKey
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:22 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	11/06/2025 15:36:42
 
 INPUTS	: 
 		@Key uniqueidentifier 

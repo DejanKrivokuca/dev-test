@@ -235,6 +235,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             {
                 ea.ActionName = ActionService.Customer.FantasyEntry.CreateAction;
             }
+            else if (gameTypeKey == EntityConstants.GameTypes.RandomPick)
+            {
+                ea.ActionName = ActionService.Customer.RandomPickEntry.CreateAction;
+            }
             else
             {
                 throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");

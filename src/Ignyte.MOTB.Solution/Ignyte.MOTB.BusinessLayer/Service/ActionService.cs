@@ -18,6 +18,11 @@
             {
                 public const string CreateAction = "Can new fantasy entry be created?";
             }
+
+            public struct RandomPickEntry
+            {
+                public const string CreateAction = "Can new random pick entry be created?";
+            }
         }
 
         public struct Public

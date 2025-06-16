@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TRandomPickEntry_Update
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:22 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	11/06/2025 15:36:42
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -16,6 +16,9 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
+		@TGroupToTournamentKey uniqueidentifier = null  
+		@Name nvarchar(50)  
+		@DateTimeUpdated datetime  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -35,12 +38,22 @@ CREATE PROCEDURE [dbo].[gsp_TRandomPickEntry_Update]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
+@TGroupToTournamentKey uniqueidentifier = null , 
+@Name nvarchar(50) , 
+@DateTimeUpdated datetime , 
 @dlgErrorCode int OUTPUT
 
 AS
 
 SET NOCOUNT ON
 
+
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
 -- UPDATE a row in the table
 UPDATE [dbo].[TRandomPickEntry]
 SET
@@ -53,7 +66,10 @@ SET
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,
 	[LastUpdatedBy] = @LastUpdatedBy ,
-	[Source] = @Source
+	[Source] = @Source ,
+	[TGroupToTournamentKey] = @TGroupToTournamentKey ,
+	[Name] = @Name ,
+	[DateTimeUpdated] = @DateTimeUpdated
 WHERE
 [Key] = @Key
 

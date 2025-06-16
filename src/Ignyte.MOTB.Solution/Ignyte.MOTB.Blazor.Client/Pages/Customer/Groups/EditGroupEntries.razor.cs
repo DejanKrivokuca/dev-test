@@ -229,7 +229,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entryKey}");
                     break;
                 case "RandomPick":
-                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry");
+                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry/{entryKey}");
                     break;
 
             }

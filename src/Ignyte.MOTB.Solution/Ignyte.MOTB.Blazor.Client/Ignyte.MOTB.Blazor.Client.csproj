@@ -13,6 +13,7 @@
     </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.6" />
     <PackageReference Include="Csla" Version="8.2.7" />
     <PackageReference Include="Csla.Blazor" Version="8.2.7" />

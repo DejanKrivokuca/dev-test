@@ -1,79 +1,152 @@
 ﻿@page "/customer/randomPickEntry/{Key:guid}"
 @page "/customer/randomPickEntry"
+@using Ignyte.MOTB.BusinessLayer.RandomPickEntries
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
-<section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
-    <div class="container">
-        <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
-            <div class="col-lg-7 col-xl-8">
-                <div class="group-dashboard-home-desktop-top-title-icon-section">
-                    <div class="individual-group-section-title">
-                        <h4 class="mb-3">2024 NCAA Men's Basketball Random Pick Tournament Entry</h4>
-                        <h5 class="subtitle">
-                            Each entry fee increases the total prizepool by $2
-                        </h5>
-                    </div>
+@using Ignyte.MOTB.BusinessLayer.Entries
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.FantasyEntries
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
-                </div>
-            </div>
-            <div class="col-lg-5 col-xl-4">
-                <div class="row">
-                    <div class="col-8 col-sm-9 col-lg-8">
-                        <div class="official-tournament-dashboard-search-field-section">
-                            <input type="text" placeholder="Bracket Name #1">
-                        </div>
-                    </div>
-                    <div class="col-4 col-sm-3 col-lg-4">
-                        <div class="view-bracket-button-section">
-                            <a class="btn-base btn-orange-blue-hover" href="#">
-                                Submit
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+@* @attribute [StreamRendering] *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
 
-        <div class="row">
-            <div class="col-lg-8 mb-4">
-                <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
-                    <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
-                        <div class="group-create-entry-left-side-title flex-grow-1 text-center">
-                            <h4>$2*/Spin</h4>
-                        </div>
-                        <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                            <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
-                        </div>
-                    </div>
-                    <div class="group-create-entry-list" style="max-height: initial;">
-                        <img class="img-fluid d-block mx-auto" src="@($"/assets/{EnvironmentPath}images/RandomPickEntryImage.png")" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 mb-4">
-                <div class="group-create-entry-right-section">
-                    <div class="create-entry-title-section">
-                        <div class="entry-total">
-                            <h4><span>Teams Owned</span></h4>
-                        </div>
-                    </div>
-                    <div class="create-entry-selected">
+@inject IDataPortal<RandomPickEntry> randomPickEntryPortal
+@inject IDataPortal<RandomPickEntryList> randomPickEntryListPortal
 
-                        <div class="row entry-selected-label">
-                            <div class="col-10 d-flex-items-v-center team-title"><h3><span class="seed">1</span> Kentucky (234 owned)</h3></div>
-                            <div class="col-2">
-                                <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2"><i class="fa-sharp fa-solid fa-minus fa-xl"></i></button>
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+@inject IDataPortal<Tournament> tournamentPortal
+@inject IDataPortal<EntryAction> entryActionPortal
+@inject ViewModel<RandomPickEntry> vm
+@inject IDataPortal<Group> groupPortal
+@inject ViewModel<Group> vmGroup
+
+@inject IDataPortal<PaymentRecordList> paymentRecordListPortal
+@inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
+@inject ILogger<CreateRandomPickEntry> Logger
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Random Pick Entry App...</p>
+    </StaticText>
+}
+else if (vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null || vmGroup.Model == null)
+{
+    <StaticText>
+        <p>Loading Random Pick Entry Entry Data...</p>
+    </StaticText>
+}
+else
+{
+    @if (GroupSubscriptionActive())
+    {
+        @if (IsEntryOwner == true)
+        {
+            <TelerikRootComponent>
+                <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+                    <div class="container">
+                        <div class="row align-items-center mb-3 mb-sm-4 mb-md-5">
+                            <div class="col-lg-7 col-xl-8">
+                                <div class="group-dashboard-home-desktop-top-title-icon-section">
+                                    <div class="individual-group-section-title">
+                                        <h4 class="mb-3">@CurrentTournament.Name Random Pick Tournament Entry</h4>
+                                        <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
+                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            {
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction"
+                                                               Title="Randomly select team">Pick For Me</TelerikButton>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn-base btn-secondary" disabled>Pick For Me</button>
+                                            }
+                                            <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5 col-xl-4">
+                                <div class="row input-label-button-group">
+                                    <div class="col-8 col-sm-9 col-lg-8">
+                                        <div class="official-tournament-dashboard-search-field-section">
+                                            <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))" UseInternalCss="false"></TextInputRow>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 col-sm-3 col-lg-4 ps-0">
+                                        <div class="view-bracket-button-section">
+                                            <span class="d-block">&nbsp;</span>
+                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            {
+                                                <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn-base btn-secondary" disabled>Save</button>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                       
 
+                        <div class="row">
+                            <div class="col-lg-8 mb-4">
+                                <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
+                                    <RandomPickSpinner TournamentToTeams="@tournamentToTeams" @ref="@randomPickSpinner" OnTeamASelected="TeamSelected"></RandomPickSpinner>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 mb-4">
+                                <div class="group-create-entry-right-section">
+                                    <div class="create-entry-title-section">
+                                        <div class="entry-total">
+                                            <h4><span>Team Selected</span></h4>
+                                        </div>
+                                    </div>
+                                    @if (SelectedTeam != null)
+                                    {
+                                        <div class="create-entry-selected">
+                                            <div class="row entry-selected-label">
+                                                <div class="col-10 d-flex-items-v-center team-title"><h3><span class="seed">@SelectedTeam!.Seed</span> @SelectedTeam!.TeamName</h3></div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
                     </div>
+
+                </section>
+            </TelerikRootComponent>
+        }
+        else
+        {
+            <AccessDenied></AccessDenied>
+        }
+    }
+    else
+    {
+        <TelerikRootComponent>
+            <section class="individual-group-table-section">
+                <div class="container">
+                    <div>Subscription not active</div>
                 </div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
+            </section>
+        </TelerikRootComponent>
+    }
+}

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net9.0-windows</TargetFramework>
@@ -22,6 +22,7 @@
         <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
         <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
         <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
+        <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
         <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.6" />
         <PackageReference Include="Azure.Identity" Version="1.14.0" />
         <PackageReference Include="Csla" Version="8.2.7" />

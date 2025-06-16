@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
+using Ignyte.MOTB.DataAccess.RandomPickEntries;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Tournaments;
 
@@ -17,7 +18,7 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
         }
 
         [Fetch]
-        private void FetchActionIsAllowed(EntryAction ea, [Inject] IFantasyEntryDal fantasyEntryDal, [Inject] ITraditionalEntryDal traditionalEntryDal)
+        private void FetchActionIsAllowed(EntryAction ea, [Inject] IFantasyEntryDal fantasyEntryDal, [Inject] ITraditionalEntryDal traditionalEntryDal, [Inject] IRandomPickEntryDal randomPickEntryDal)
         {
             using (BypassPropertyChecks)
             {
@@ -35,6 +36,11 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                         this.IsAllowed = entryActionModelTE.IsAllowed;
                         this.CreatedEntriesForUser = entryActionModelTE.CreatedEntries;
                         break;
+                    case ActionService.Customer.RandomPickEntry.CreateAction:
+                        var entryActionModelRP = randomPickEntryDal.InsertIsAllowed(ea.TIdentityUserId, ea.TGroupToTournamentKey, ea.TOfficialTournamentToGameTypeKey);
+                        this.IsAllowed = entryActionModelRP.IsAllowed;
+                        this.CreatedEntriesForUser = entryActionModelRP.CreatedEntries;
+                        break;
                     default:
                         break;
                 }
@@ -45,14 +51,14 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
 
         [CreateChild]
         private void CreateChild
-           (TournamentForGroupDTO data, [Inject] IChildDataPortalFactory childPortalFactory, [Inject] IFantasyEntryDal fantasyEntryDal, [Inject] ITraditionalEntryDal traditionalEntryDal)
+           (TournamentForGroupDTO data, [Inject] IChildDataPortalFactory childPortalFactory, [Inject] IFantasyEntryDal fantasyEntryDal, [Inject] ITraditionalEntryDal traditionalEntryDal, [Inject] IRandomPickEntryDal randomPickEntryDal)
         {
             this.TIdentityUserId = data.UserKey;
             this.TGroupToTournamentKey = data.GroupToTournamentKey;
             this.TOfficialTournamentToGameTypeKey = data.OfficialTournamentToGameTypeKey;
             this.ActionName = getActionName(data.GameTypeKey);
 
-            this.FetchActionIsAllowed(this, fantasyEntryDal, traditionalEntryDal);
+            this.FetchActionIsAllowed(this, fantasyEntryDal, traditionalEntryDal, randomPickEntryDal);
         }
 
         private string getActionName(Guid gameTypeKey)
@@ -65,6 +71,10 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             else if (gameTypeKey == EntityConstants.GameTypes.Fantasy)
             {
                 actionName = ActionService.Customer.FantasyEntry.CreateAction;
+            }
+            else if (gameTypeKey == EntityConstants.GameTypes.RandomPick)
+            {
+                actionName = ActionService.Customer.RandomPickEntry.CreateAction;
             }
             else
             {

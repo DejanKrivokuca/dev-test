@@ -4,34 +4,35 @@ using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Countries;
 using Ignyte.MOTB.DataAccess.Entries;
-using Ignyte.MOTB.DataAccess.Games;
-using Ignyte.MOTB.DataAccess.Groups;
-using Ignyte.MOTB.DataAccess.Messages;
-using Ignyte.MOTB.DataAccess.Settings;
-using Ignyte.MOTB.DataAccess.Sports;
-using Ignyte.MOTB.DataAccess.Teams;
-using Ignyte.MOTB.DataAccess.Tournaments;
-using Ignyte.MOTB.DataAccess.TournamentToTeams;
-using Ignyte.MOTB.DataAccess.UserRoles;
-using Ignyte.MOTB.DataAccess.Users;
-using Ignyte.MOTB.DataAccess.GroupToTournaments;
-using Ignyte.MOTB.DataLayer.Entities;
-using Microsoft.Extensions.DependencyInjection;
-using Ignyte.MOTB.DataAccess.GroupToUsers;
-using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 using Ignyte.MOTB.DataAccess.FakeUsers;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
-using Ignyte.MOTB.DataAccess.GroupUserInvites;
-using Ignyte.MOTB.DataAccess.Leaderboards;
+using Ignyte.MOTB.DataAccess.Games;
 using Ignyte.MOTB.DataAccess.GroupLeaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
+using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.GroupToUsers;
+using Ignyte.MOTB.DataAccess.GroupUserInvites;
+using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds;
+using Ignyte.MOTB.DataAccess.Leaderboards;
+using Ignyte.MOTB.DataAccess.Messages;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
+using Ignyte.MOTB.DataAccess.RandomPickEntries;
+using Ignyte.MOTB.DataAccess.Settings;
+using Ignyte.MOTB.DataAccess.Sports;
+using Ignyte.MOTB.DataAccess.StripePlans;
+using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.DataAccess.TournamentGameScores;
 using Ignyte.MOTB.DataAccess.TournamentLeaderboardUsers;
-using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds;
-using Ignyte.MOTB.DataAccess.PaymentRecords;
-using Ignyte.MOTB.DataAccess.StripePlans;
+using Ignyte.MOTB.DataAccess.Tournaments;
+using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.UserRoles;
+using Ignyte.MOTB.DataAccess.Users;
+using Ignyte.MOTB.DataLayer.Entities;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
 {
@@ -79,6 +80,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IPaymentRecordDal, PaymentRecordDLGDal>();
             services.AddTransient<IStripePlanDal, StripePlanDLGDal>();
             services.AddTransient<IAdministratorDashboardDal, AdministratorDashboardDLGDal>();
+            services.AddTransient<IRandomPickEntryDal, RandomPickEntryDLGDal>();
         }
     }
 }
