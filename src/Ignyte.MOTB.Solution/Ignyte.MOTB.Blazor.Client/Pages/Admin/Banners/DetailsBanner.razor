@@ -1,0 +1,56 @@
+@page "/administrator/detailsbanner/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.Banners
+
+@inject IDataPortal<Banner> bannerPortal
+@inject ViewModel<Banner> vm
+
+@inject ILogger<DetailsBanner> Logger
+
+<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Banner App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Banner Data...</p>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <FadeInUpTitle>Details of Banner</FadeInUpTitle>
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="col-md-12">
+                    <table class="table table-bordered individual-group-table mt-5 bg-white">
+                        <tbody>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.Title))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.ImageUrl))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.ButtonText))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.ButtonUrl))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.IsActive))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.ViewOrderIndex))"></LabelRow>
+                            <LabelRow Property="@(vm.GetPropertyInfo(() => vm.Model.CSSClass))"></LabelRow>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12">
+                    <div class="group-create-cancel-create-btn">
+                        <a class="back-btn" href="/administrator/banners">Back to Banners</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+

@@ -1,0 +1,32 @@
+﻿@if (Property.CanRead)
+{
+    if (UseInternalCss)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="group-name-short-name-field-input-label">
+                <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
+                <BooleanInput Property="@Property" />
+            </div>
+        </div>
+    }
+    else
+    {
+        <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
+        <BooleanInput Property="@Property" />
+    }
+}
+
+@code {
+#nullable disable
+    [Parameter]
+    public Csla.Blazor.IPropertyInfo Property { get; set; }
+
+    [Parameter]
+    public bool UseInternalCss { get; set; } = true;
+
+    private bool BooleanValue
+    {
+        get => (bool)Property.Value;
+        set => Property.Value = value;
+    }
+}

@@ -1,7 +1,9 @@
 ﻿using Csla.State;
+using Ignyte.MOTB.DataAccess.Banners.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 {
@@ -26,31 +28,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
             await base.OnInitializedAsync();
 
-            _banners = new List<BannerModel>()
+            var mainBannerListQueryPageObject = new BannerListQueryPageObject() { IsActiveSearchTerm = true };
+            var mainJsonData = JsonConvert.SerializeObject(mainBannerListQueryPageObject);
+            await vmBannerList.RefreshAsync(() => bannerListPortal.FetchAsync(mainJsonData, ""));
+            var activeBanners = vmBannerList.Model.OrderBy(b => b.ViewOrderIndex).ToList();
+
+            _banners = activeBanners.Select(b => new BannerModel
             {
-                new BannerModel
-                {
-                    ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner.jpg",
-                    Title = Environment == MOTBEnvironment.Motb ? "Basketball 01"  : "UEFA Champions League",
-                    TeamList =  Environment == MOTBEnvironment.Motb ? ["Men's Basketball", "NCAA 2025", "10/10 Team"] : ["Enter our Dream Final competition"],
-                    ButtonText = "More Details",
-                    ButtonLink = "#",
-                    MainBannerBtnFadeInUpDelay = "1900ms",
-                    BannerBasketballTeamListFadeInUpDelay = "1700ms",
-                    FadeInUpDelay = "1500ms"
-                },
-                new BannerModel
-                {
-                    ImageUrl = $"/assets/{EnvironmentPath}images/home-page-banner-2.jpg",
-                    Title =  Environment == MOTBEnvironment.Motb ? "Basketball Tournament 02" : "",
-                    TeamList = Environment == MOTBEnvironment.Motb ?  ["Men’s Basketball", "NCAA 2024", "10/10 Team"] : ["EuroLeague 2024-25 Season"],
-                    ButtonText = "More Details",
-                    ButtonLink = "#",
-                    MainBannerBtnFadeInUpDelay = "1900ms",
-                    BannerBasketballTeamListFadeInUpDelay = "1700ms",
-                    FadeInUpDelay = "1500ms"
-                }
-            };
+                ImageUrl = $"/assets/{EnvironmentPath}images/tournaments/{b.ImageUrl ?? string.Empty}",
+                Title = b.Title,
+                DescriptionList = b.Description?.Split('|').ToList() ?? new List<string>(), // Convert array to List<string> and handle null
+                ButtonText = b.ButtonText ?? string.Empty,
+                ButtonLink = b.ButtonUrl ?? string.Empty,
+                CSSClass = b.CSSClass,
+                MainBannerBtnFadeInUpDelay = "1900ms",
+                BannerBasketballTeamListFadeInUpDelay = "1700ms",
+                FadeInUpDelay = "1500ms"
+            }).ToList();
         }
 
         /// <summary>
@@ -107,10 +101,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
         {
             public required string ImageUrl { get; set; }
             public required string Title { get; set; }
-            public required List<string> TeamList { get; set; }
+            public required List<string> DescriptionList { get; set; }
             public required string ButtonText { get; set; }
             public required string ButtonLink { get; set; }
-
+            public string? CSSClass { get; set; }
             public required string MainBannerBtnFadeInUpDelay { get; set; }
             public required string BannerBasketballTeamListFadeInUpDelay { get; set; }
             public required string FadeInUpDelay { get; set; }

@@ -1,0 +1,21 @@
+﻿﻿<div style="text-align: left; padding-top: 14px;">
+    <input style="height: 25px; width: 25px; margin-left: 1px;" type="checkbox" checked="@BooleanValue"
+           @bind-value="BooleanValue" @bind-value:event="oninput" disabled="@(!Property.CanWrite)" />
+</div>
+<div>
+    <span class="text-danger">@Property.ErrorText</span>
+    <span class="text-warning">@Property.WarningText</span>
+    <span class="text-info">@Property.InformationText</span>
+</div>
+
+@code {
+#nullable disable
+    [Parameter]
+    public IPropertyInfo Property { get; set; }
+
+    private bool BooleanValue
+    {
+        get => (bool)Property.Value;
+        set => Property.Value = value;
+    }
+}

@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.AdministratorDashboards;
+using Ignyte.MOTB.DataAccess.Banners;
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Countries;
@@ -81,6 +82,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IStripePlanDal, StripePlanDLGDal>();
             services.AddTransient<IAdministratorDashboardDal, AdministratorDashboardDLGDal>();
             services.AddTransient<IRandomPickEntryDal, RandomPickEntryDLGDal>();
+            services.AddTransient<IBannerDal, BannerDLGDal>();
         }
     }
 }
