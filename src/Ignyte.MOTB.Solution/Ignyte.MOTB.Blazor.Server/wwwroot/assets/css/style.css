@@ -426,10 +426,10 @@ textarea {
 
 
 
-    .main-banner-slider-section > .k-scrollview {
-        height: 300px !important;
-        background: var(--col-page-bg);
-    }
+.main-banner-slider-section > .k-scrollview {
+    height: 300px !important;
+    background: var(--col-page-bg);
+}
 
 @media (min-width: 768px) {
     .main-banner-slider-section > .k-scrollview {

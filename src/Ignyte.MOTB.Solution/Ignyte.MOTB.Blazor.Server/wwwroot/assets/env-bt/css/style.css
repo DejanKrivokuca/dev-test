@@ -62,12 +62,11 @@
     --col-table-bg-dark-gray: #303133;
     --col-table-head-gray: #606366;
     --col-table-td: #cfd1e5;
+    --col-page-bg: var(--col-body-bg);
 }
 
 
-
 /** BASIC CSS **/
-
 * {
     margin: 0;
     padding: 0;
@@ -272,12 +271,29 @@ textarea {
         width: 100%;
         background-repeat: no-repeat;
         top: 0px;
-        /*height: 497px;*/
         object-fit: cover;
         object-position: center;
         height: 100%;
         width: 100%;
     }
+
+@media (max-width: 1199.98px) {
+    .main-banner-image img {
+        object-position: 40% center;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .main-banner-image img {
+        object-position: 30% center;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .main-banner-image img {
+        object-position: 20% center;
+    }
+}
 
 .main-banner-text h1 {
     color: #fff;
@@ -349,9 +365,118 @@ textarea {
         font-weight: 500;
     }
 
-.main-banner-slider-section .k-scrollview {
+/* wimbledon-banner start */
+.wimbledon-banner .main-banner-text h1 {
+    color: #abdc65;
+    margin-bottom: 9px;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: none;
+}
+
+.wimbledon-banner .banner-basketball-team-list ul li {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--col-white);
+    font-weight: normal;
+    font-size: 18px;
+}
+
+    .wimbledon-banner .banner-basketball-team-list ul li:first-of-type {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .wimbledon-banner .banner-basketball-team-list ul li:last-of-type {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+.wimbledon-banner .solid-btn {
+    background: #3c265c;
+}
+
+    .wimbledon-banner .solid-btn:hover {
+        background: #5a3988;
+    }
+
+.wimbledon-banner .banner-text-separator {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+
+    .banner-basketball-team-list {
+        margin: 10px 0px;
+    }
+
+    .wimbledon-banner .main-banner-text h1 {
+        font-size: 30px;
+    }
+
+    .wimbledon-banner .banner-basketball-team-list ul li {
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+        .wimbledon-banner .banner-basketball-team-list ul li:first-of-type {
+            font-size: 19px;
+        }
+
+        .wimbledon-banner .banner-basketball-team-list ul li:last-of-type {
+            font-size: 16px;
+        }
+
+    .wimbledon-banner .solid-btn {
+        padding: 12px 22px;
+    }
+
+    .main-banner-btn {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .wimbledon-banner .main-banner-text h1 {
+        font-size: 24px;
+    }
+
+    .wimbledon-banner .banner-basketball-team-list ul li {
+        margin-bottom: 5px;
+        font-size: 13px;
+    }
+
+        .wimbledon-banner .banner-basketball-team-list ul li:first-of-type {
+            font-size: 15px;
+        }
+
+        .wimbledon-banner .banner-basketball-team-list ul li:last-of-type {
+            font-size: 13px;
+        }
+
+    .wimbledon-banner .solid-btn {
+        padding: 8px 18px;
+    }
+}
+/* wimbledon-banner end */
+
+.main-banner-slider-section > .k-scrollview {
+    height: 300px !important;
+    background: var(--col-page-bg);
     border: 0;
-    background: var(--col-darkest-gray);
+}
+
+@media (min-width: 768px) {
+    .main-banner-slider-section > .k-scrollview {
+        height: 400px !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .main-banner-slider-section > .k-scrollview {
+        height: 495px !important;
+    }
 }
 
     .main-banner-slider-section .k-scrollview.k-scrollview-light .k-scrollview-nav-wrap {
