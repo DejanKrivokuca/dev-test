@@ -254,6 +254,16 @@ textarea {
     position: relative;
 }
 
+body > .main-wrapper {
+    padding-top: 83px;
+}
+
+@media (max-width: 1199.98px) {
+    body > .main-wrapper {
+        padding-top: 88px;
+    }
+}
+
 .main-wrapper {
     width: 100%;
     height: auto;
@@ -1599,8 +1609,25 @@ textarea {
 .footer-copy-right-text p {
     margin-bottom: 0px;
     color: #fff;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 500;
+}
+
+@media (max-width: 767.98px) {
+
+    .footer-copyright-social-media-section {
+        display: block !important;
+    }
+
+    .footer-copy-right-text p, .footer-social-media-link {
+        text-align: center;
+        display: block;
+    }
+
+        .footer-copy-right-text p > span {
+            display: block;
+            text-align: center;
+        }
 }
 
 .footer-link ul {
@@ -1610,6 +1637,16 @@ textarea {
     .footer-link ul li {
         display: inline-block;
     }
+
+@media (max-width: 575.98px) {
+    .footer-link ul li {
+        display: block !important;
+    }
+
+    .footer-link ul .separator {
+        display: none;
+    }
+}
 
         .footer-link ul li a {
             color: #fff;
@@ -1646,9 +1683,9 @@ textarea {
 
 .sticky {
     top: 0 !important;
-    background-color: #000;
-    -webkit-animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
-    animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
+    background-color: var(--col-black);
+/*    -webkit-animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
+    animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;*/
     position: fixed;
     box-shadow: 0px 5px 35px 0px rgb(211 221 241 / 5%);
     z-index: 999;
@@ -1675,6 +1712,10 @@ textarea {
     height: auto;
     z-index: 999;
     margin: 0 auto;
+    /* update */
+    position: fixed;
+    background-color: var(--col-black);
+    width: 100%;
 }
 
     .header .navbar {
@@ -1985,21 +2026,34 @@ textarea {
 }
 
 
-.btn-default {
+.btn-default, .view-bracket-button-section .btn-default {
     background: #717695;
+    transition: all 0.2s ease-in-out;
 }
 
-    .btn-default:hover {
+    .btn-default:hover, .view-bracket-button-section .btn-default {
         background: #5b5f78;
     }
 
-.btn-logout, .btn-gray-hover-red {
+.btn-logout, .btn-gray-hover-red, .view-bracket-button-section .btn-gray-hover-red {
     background: #717695;
+    transition: all 0.2s ease-in-out;
 }
 
-    .btn-logout:hover, .btn-gray-hover-red:hover {
-        background: #cc3d47;
+.btn-gray-hover-red, .view-bracket-button-section .btn-gray-hover-red {
+    background: #444759;
+}
+
+    .btn-logout:hover, .btn-gray-hover-red:hover, .view-bracket-button-section .btn-gray-hover-red:hover {
+        background: var(--col-basic);
     }
+
+.btn-padd-sm, .view-bracket-button-section .btn-padd-sm {
+    padding: 10px;
+    height: 48px;
+    min-width: 50px;
+    text-align: center;
+}
 
 .header-login-btn, .btn-sky-blue, .btn-red-light,
 .view-bracket-button-section .btn-sky-blue,
@@ -3164,6 +3218,24 @@ select option:hover {
         background-color: #375e7e;
         border-color: #375e7e;
         opacity: 0.4;
+    }
+
+.terms-and-privacy {
+    margin-bottom: 1.5rem;
+    padding-left: 1.8em;
+}
+
+    .terms-and-privacy .form-check-label {
+        font-size: 13px;
+        color: var(--col-light-gray);
+    }
+
+    .terms-and-privacy .form-check-input {
+        box-shadow: none !important;
+        height: 18px;
+        width: 18px;
+        margin-left: -1.8em;
+        margin-top: 0;
     }
 
 /* sign up desktop css end*/
@@ -4753,7 +4825,15 @@ h6.group-subtitle {
 
 /* dashboard desktop responsive css end*/
 
-
+.mobile-menu {
+    display: none;
+    position: fixed;
+    width: 100%;
+    left: 0;
+    top: 0;
+    background-color: var(--col-black);
+    z-index: 999;
+}
 
 .mobile-menu {
     display: none;
@@ -6325,6 +6405,10 @@ ul.blue-dot {
     100% {
         opacity: 0.5;
     }
+}
+
+.fs-20px {
+    font-size: 20px !important;
 }
 
 .fs-30px {

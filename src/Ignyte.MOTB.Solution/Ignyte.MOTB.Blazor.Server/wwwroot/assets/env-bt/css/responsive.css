@@ -70,7 +70,7 @@
 
     .footer-social-media-link {
         text-align: center;
-        margin-top: 8px;
+        margin-bottom: 8px;
     }
 }
 
@@ -445,7 +445,6 @@
 
     .footer-copy-right-text p {
         margin-bottom: 0px;
-        font-size: 17px;
         font-weight: 500;
     }
 
@@ -734,9 +733,9 @@
 
     .sticky {
         top: 0 !important;
-        background-color: #000;
-        -webkit-animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
-        animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
+        background-color: var(--col-black);
+        /*-webkit-animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
+        animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;*/
         position: fixed;
         box-shadow: 0px 5px 35px 0px rgb(211 221 241 / 5%);
         z-index: 999;
@@ -1207,7 +1206,6 @@
     }
 
         .sign-up-now-text-btn p {
-            color: #464C76;
             font-weight: 400;
             font-size: 15px;
         }
@@ -2462,6 +2460,14 @@
         width: 99px;
         height: 107px;
         background-size: contain;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .footer-social-media-link {
+        text-align: center;
+        display: block;
+        margin: 0;
     }
 }
 

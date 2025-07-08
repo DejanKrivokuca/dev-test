@@ -29,7 +29,7 @@ else
                         <div class="col-xl-5 col-lg-8 col-md-9 col-md-9 col-12">
                             <div class="login-card">
                                 <div class="login-card-title">
-                                    <h5>Sign Up</h5>
+                                    <h5>Free Sign Up</h5>
                                 </div>
                                 <div class="login-form-input">
                                     <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.Username)) UsePlaceholder=true />
@@ -46,7 +46,12 @@ else
                                 <div class="login-form-input">
                                     <MaskedInputWithPlaceholder Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.ConfirmPassword)) />
                                 </div>
-
+                                <div class="form-check terms-and-privacy">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkDefault">
+                                    <label class="form-check-label" for="checkDefault">
+                                        I have read and agree to Terms and Conditions and Privacy Policy
+                                    </label>
+                                </div>
                                 <div class="d-grid gap-2 sign-up-btn">
                                     <button class="btn btn-primary btn-lg" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
                                 </div>
