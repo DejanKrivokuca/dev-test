@@ -2,30 +2,6 @@
 /* CSS Document */
 
 
-/*
-
-// Extra small devices (portrait phones, less than 576px)
-// No media query since this is the default in Bootstrap
-
-// Small devices (landscape phones, 576px and up)
-@media (min-width: 576px) { ... }
-
-// Medium devices (tablets, 768px and up)
-@media (min-width: 768px) { ... }
-
-// Large devices (desktops, 992px and up)
-@media (min-width: 992px) { ... }
-
-// Extra large devices (large desktops, 1200px and up)
-@media (min-width: 1200px) { ... }
-
-*/
-
-
-
-/* @media (max-width: 575.98px) { */
-
-
 @media (min-width: 769px) and (max-width: 912px) {
     .footer-link ul {
         text-align: center;
@@ -487,9 +463,6 @@
         top: 0;
         left: 0;
     }
-    /* .modal-backdrop {
-        display: none !important;
-    } */
 
     /* select team dropdown faq css start */
     .faq-sec {
@@ -607,18 +580,31 @@
     /* for mobile menu css start*/
     .dashboard-mobile-version-nav {
         background: #fff;
-        padding: 15px 0px;
-        box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.16);
+        padding: 12px 0px;
+        box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
         position: relative;
         z-index: 99;
+        height: 83px;
+        display: flex;
+        width: 100%;
+        align-items: center;
+    }
+
+    @media (max-width: 430px) {
+        .dashboard-mobile-version-nav {
+            height: 72px;
+            padding-top: 15px;
+        }
+    }
+
+    .nav-logo-bars-section {
+        width: 100%;
     }
 
     .dashboard-mobile-version-bars-icon {
         text-align: right;
     }
-        /* .dashboard-mobile-version-bars-icon{
-        width: 30px;
-    } */
+
         .dashboard-mobile-version-bars-icon a {
             color: #898989;
             font-size: 35px;
@@ -640,7 +626,7 @@
     }
 
     .dashboard-mobile-version-nav-link-section-add-class {
-        top: 70px;
+        top: 68px;
         visibility: visible;
         opacity: 1;
     }
@@ -701,11 +687,7 @@
         .header-login-btn a:hover {
             background: #181E47;
         }
-    /* .bar-and-login-btn{
-        display: flex;
-        align-items: center;
-        justify-content: end;
-    } */
+
     .bar-and-login-btn {
         text-align: right;
     }
@@ -717,10 +699,8 @@
     .sticky {
         top: 0 !important;
         background-color: #fff;
-        /*-webkit-animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;
-        animation: 500ms ease-in-out 0s normal none 1 running fadeInDown;*/
         position: fixed;
-        box-shadow: 0px 5px 35px 0px rgb(211 221 241 / 75%);
+        box-shadow: 0px 5px 25px 0px rgb(0,0,0,0.2);
         z-index: 999;
         width: 100%;
     }
@@ -1593,7 +1573,6 @@
     .official-tournament-dashboard-icon-number {
         border: 1px solid #008CD6;
         position: relative;
-        /*padding: 19px;*/
         border-radius: 6px;
     }
 
@@ -1617,7 +1596,6 @@
 
     .official-tournament-dashboard-number {
         text-align: center;
-        /*margin-left: 50px;*/
     }
 
         .official-tournament-dashboard-number h5 {
@@ -1630,7 +1608,6 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        /*margin-top: 17px;*/
     }
 
     .official-tournament-card-team-name-text h5 {
@@ -1720,18 +1697,6 @@
     .official-tournament-dashboard-search-field-section {
         position: relative;
     }
-
-    /*    .search-icon {
-        position: absolute;
-        right: 20px;
-        top: 13px;
-    }
-
-        .search-icon button {
-            color: #6B6B6B;
-            font-size: 19px;
-            background: none;
-        }*/
 
     .official-tournament-dashboard-inner-title-section p {
         color: #3A4178;
@@ -2552,15 +2517,12 @@
     .footer-social-media-link {
         text-align: center;
         display: block;
-        margin:0;
+        margin: 0;
     }
 }
 
 /* dashboard mobile responsive css start */
 @media (max-width: 575.98px) {
-    .dashboard-mobile-version-nav-link-section-add-class {
-        top: 9%;
-    }
 
     #filter-btn-Modal .modal-content {
         margin: 30px;
@@ -2592,11 +2554,6 @@
         opacity: 0;
         display: none;
     }
-
-/*    .individual-group-section-title h4 {
-        line-height:1;
-        font-size: 27px;
-    }*/
 
     .official-tournament-dashboard-inner-title-section h5 {
         font-size: 22px;
@@ -2631,9 +2588,9 @@
         margin-right: 3px;
     }
 
-    .group-dashboard-home-desktop-top-icon a:last-of-type {
-        margin-right: 0;
-    }
+        .group-dashboard-home-desktop-top-icon a:last-of-type {
+            margin-right: 0;
+        }
 
     #filter-btn-Modal .modal-content {
         padding: 23px 8px;
@@ -2732,16 +2689,12 @@
 
 @media(max-width:430px) {
     .dashboard-mobile-version-nav-logo img {
-        width: 170px;
+        width: 100%;
     }
 
     .header-login-btn a {
         padding: 12px 26px;
         font-size: 17px;
-    }
-
-    .dashboard-mobile-version-nav-link-section-add-class {
-        top: 74px;
     }
 
     .view-bracket-button-section a,
@@ -2909,14 +2862,6 @@
         margin-right: 2px;
     }
 
-    .dashboard-mobile-version-nav-link-section-add-class {
-        top: 47px !important;
-    }
-
-    .dashboard-mobile-version-nav-link-section {
-        top: -53%;
-    }
-
     #filter-btn-Modal .modal-content {
         margin: 14px;
     }
@@ -2971,12 +2916,6 @@
     }
 }
 /* X-Large devices (large desktops, less than 1500px) */
-
-@media (max-width: 1700px) {
-    /*    .header .menu-link {
-        font-size: 16px;
-    }*/
-}
 
 @media (max-width: 1600px) {
     .header .menu-link {
@@ -3497,10 +3436,6 @@
         line-height: 37px;
     }
 
-    .main-banner-image img {
-        /*height: 250px;*/
-    }
-
     .tournament-challenge-destination-section .bracket-image img {
         height: 163px;
     }
@@ -3572,10 +3507,6 @@
         line-height: 32px;
     }
 
-    .tournament-challenge-destination-section {
-        margin: -24px 0px 30px 0px;
-    }
-
     .bracket-left-image-text-card-section .bracket-image {
         position: relative;
         top: inherit;
@@ -3633,10 +3564,6 @@
 
     .brand img {
         width: 140px;
-    }
-
-    .main-banner-image img {
-        /*height: 255px;*/
     }
 
     .banner-basketball-team-list ul li {
