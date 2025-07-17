@@ -35,7 +35,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             MessageData.AlertType = StatusMessage.AlertType.Information;
 
             var startDate = DateTime.Now;
-            var userValidation = await portal.ExecuteAsync(loginModel.Username, loginModel.Password);
+            var userValidation = await portal.ExecuteAsync(loginModel.Identifier, loginModel.Password);
             Logger.LogInformation("LOG05: Time to validate user: {TimeSpent}ms", (DateTime.Now - startDate).TotalMilliseconds);
 
             if (userValidation.IsValid)
@@ -44,7 +44,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 var identity = new ClaimsIdentity("custom");
                 var claims = new List<Claim>
                     {
-                        new Claim(ClaimTypes.Name, loginModel.Username, ClaimValueTypes.String),
+                        new Claim(ClaimTypes.Name, loginModel.Identifier, ClaimValueTypes.String),
                         new Claim(ClaimTypes.Email, userValidation.Email, ClaimValueTypes.Email),
                         new Claim(ClaimTypes.GivenName, userValidation.FirstName, ClaimValueTypes.String),
                         new Claim(ClaimTypes.Surname, userValidation.LastName, ClaimValueTypes.String),
@@ -106,7 +106,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             }
             else
             {
-                MessageData.Message = "Login failed. Wrong username or password.";
+                MessageData.Message = "Login failed. Wrong username/e-mail or password.";
                 MessageData.AlertType = StatusMessage.AlertType.Error;
                 TNS.ShowError("Login failed. Wrong username or password.");
             }
@@ -170,8 +170,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
         public class LoginModel
         {
-            [Required(ErrorMessage = "Username is required")]
-            public string Username { get; set; } = string.Empty;
+            [Required(ErrorMessage = "Username or e-mail is required")]
+            public string Identifier { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "Password is required.")]
             public string Password { get; set; } = string.Empty;

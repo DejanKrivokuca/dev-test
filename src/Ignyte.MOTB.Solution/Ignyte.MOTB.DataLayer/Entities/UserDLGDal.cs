@@ -69,47 +69,94 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return users.ToList();
             }
 
-        public async Task<ApplicationUser?> FetchAsync(string? username, string? password)
+        public async Task<ApplicationUser?> FetchAsync(string? identifier, string? password)
         {
             try
             {
-                var result = await _signInManager.PasswordSignInAsync(username, password, isPersistent: false,
-                    lockoutOnFailure: false);
-
-
-                if (result.Succeeded)
+                if (identifier != null)
                 {
-                    var user = await _userManager.FindByNameAsync(username);
-
-                    if (user != null)
+                    // check if identifier is valid email or username
+                    // We are using that email is Unique and Username is Unique in the database
+                    var isEmail = IsValidEmail(identifier);
+                    var user = isEmail
+                        ? await _userManager.FindByEmailAsync(identifier)
+                        : await _userManager.FindByNameAsync(identifier);
+                
+                    if (user == null)
                     {
-                        var activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
-                        user.ActiveRole = activeRole ?? string.Empty;
-                        user.IsNotAllowed = result.IsNotAllowed;
-                        user.IsLockedOut = result.IsLockedOut;
-                        user.RequiresTwoFactor = result.RequiresTwoFactor;
-                        user.Succeeded = result.Succeeded;
+                        _logger.LogError("User for {Identifier} doe not exist", identifier);
+                        return await Task.FromResult(new ApplicationUser());
                     }
 
-                    return user;
-                }
-                else
-                {
-                    return await Task.FromResult<ApplicationUser>(new ApplicationUser()
+                    if (password != null)
                     {
-                        IsNotAllowed = result.IsNotAllowed,
-                        IsLockedOut = result.IsLockedOut,
-                        RequiresTwoFactor = result.RequiresTwoFactor,
-                        Succeeded = result.Succeeded
-                    });
+                        var result = await _signInManager.PasswordSignInAsync(user.Username, password, isPersistent: false,
+                            lockoutOnFailure: false);
+                        
+                        if (result.Succeeded)
+                        {
+                            {
+                                var activeRole = (await _userManager.GetRolesAsync(user)).FirstOrDefault();
+                                user.ActiveRole = activeRole ?? string.Empty;
+                                user.IsNotAllowed = result.IsNotAllowed;
+                                user.IsLockedOut = result.IsLockedOut;
+                                user.RequiresTwoFactor = result.RequiresTwoFactor;
+                                user.Succeeded = result.Succeeded;
+                            }
+
+                            return await Task.FromResult(user);
+                        }
+
+                        return await Task.FromResult(new ApplicationUser()
+                        {
+                            IsNotAllowed = result.IsNotAllowed,
+                            IsLockedOut = result.IsLockedOut,
+                            RequiresTwoFactor = result.RequiresTwoFactor,
+                            Succeeded = result.Succeeded
+                        });
+                    }
+
+                    _logger.LogError("Value for password is null");
+                    return await Task.FromResult(new ApplicationUser());
                 }
+
+                _logger.LogError("Value for identifier is null");
+                return await Task.FromResult(new ApplicationUser());
             }
             catch (Exception ex)
             { 
-                _logger.LogError("Error on Fetch Async for {Username} and {Password}, with {ExceptionObject}", username, password, ex);
-                return await Task.FromResult<ApplicationUser>(null);
+                _logger.LogError("Error on Fetch Async for {Identifier} and {Password}, with {ExceptionObject}", identifier, password, ex);
+                return await Task.FromResult(new ApplicationUser());
             }
 
+
+
+        }
+
+        /// <summary>
+        /// Validates whether the provided email address is in a correct format.
+        /// </summary>
+        /// <param name="email">The email address to validate.</param>
+        /// <returns>
+        /// <c>true</c> if the email address is valid; otherwise, <c>false</c>.
+        /// </returns>
+        private static bool IsValidEmail(string email)
+        {
+            var trimmedEmail = email.Trim();
+
+            if (trimmedEmail.EndsWith("."))
+            {
+                return false; // suggested by @TK-421
+            }
+            try
+            {
+                var mailAddress = new System.Net.Mail.MailAddress(email);
+                return mailAddress.Address == trimmedEmail;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         /// <summary>
