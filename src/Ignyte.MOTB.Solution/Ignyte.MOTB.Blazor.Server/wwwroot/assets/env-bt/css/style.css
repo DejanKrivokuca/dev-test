@@ -39,6 +39,7 @@
     --col-gray-form-control-lighter-5: #414245;
     --col-gray-form-control-lighter-10: #4d4e52;
     --col-dark-gray: #3d4043;
+    --col-dark-gray-mid: #2d2f31;
     --col-darker-gray: #1d1e1f;
     --col-darkest-gray: #101113;
     --col-gray-blue-light: #8a8fb5;
@@ -278,6 +279,18 @@ body > .main-wrapper {
     height: 100%;
 }
 
+.main-banner-image::after {
+    display: block;
+    content:"";
+    position: absolute;
+    left:0;
+    top:0;
+    right:0;
+    bottom:0;
+    pointer-events: none;
+    box-shadow: inset 0 0 200px 0 rgba(0,0,0,0.5);
+}
+
     .main-banner-image img {
         width: 100%;
         background-repeat: no-repeat;
@@ -292,17 +305,26 @@ body > .main-wrapper {
     .main-banner-image img {
         object-position: 40% center;
     }
+    .main-banner-image::after {
+        box-shadow: inset 0 0 160px 0 rgba(0,0,0,0.45);
+    }
 }
 
 @media (max-width: 991.98px) {
     .main-banner-image img {
         object-position: 30% center;
     }
+    .main-banner-image::after {
+        box-shadow: inset 0 0 120px 0 rgba(0,0,0,0.4);
+    }
 }
 
 @media (max-width: 767.98px) {
     .main-banner-image img {
         object-position: 20% center;
+    }
+    .main-banner-image::after {
+        box-shadow: inset 0 0 80px 0 rgba(0,0,0,0.35);
     }
 }
 
@@ -346,6 +368,9 @@ body > .main-wrapper {
     position: relative;
     z-index: 9;
     height: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .home-page-banner-inner-section {
@@ -376,11 +401,12 @@ body > .main-wrapper {
         font-weight: 500;
     }
 
+
 /* wimbledon-banner start */
 .wimbledon-banner .main-banner-text h1 {
     color: #abdc65;
     margin-bottom: 9px;
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 800;
     line-height: 1;
     text-transform: none;
@@ -423,7 +449,7 @@ body > .main-wrapper {
     }
 
     .wimbledon-banner .main-banner-text h1 {
-        font-size: 30px;
+        font-size: 29px;
     }
 
     .wimbledon-banner .banner-basketball-team-list ul li {

@@ -257,22 +257,31 @@ body > .main-wrapper {
         width: 100%;
     }
 
-@media (max-width: 1199.98px) {
-    .main-banner-image img {
-        object-position: 40% center;
-    }
+.banner-slogans {
+    display: flex;
+    width: 100%;
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+    align-items: start;
+    position: absolute;
+    padding: 20px;
+    height: 100%;
+    pointer-events: none;
 }
 
-@media (max-width: 991.98px) {
-    .main-banner-image img {
-        object-position: 30% center;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .main-banner-image img {
-        object-position: 20% center;
-    }
+.banner-slogan {
+    display: inline-block;
+    border-radius: 10rem;
+    padding: 5px 20px;
+    background-color: gray;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 1px 30px;
+    font-size: 16px;
+    letter-spacing: 0.02em;
 }
 
 .main-banner-text h1 {
@@ -345,7 +354,86 @@ body > .main-wrapper {
         font-weight: 600;
     }
 
+@media (max-width: 1199.98px) {
+    .main-banner-image img {
+        object-position: 40% center;
+    }
 
+    .banner-slogans {
+        padding: 18px;
+    }
+
+    .banner-slogan {
+        padding: 4px 18px;
+        margin: 1px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .main-banner-image img {
+        object-position: 30% center;
+    }
+
+    .banner-slogans {
+        padding: 16px;
+    }
+
+    .banner-slogan {
+        padding: 3px 16px;
+        margin: 1px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .main-banner-image img {
+        object-position: 20% center;
+    }
+
+    .banner-slogans {
+        padding: 14px;
+    }
+
+    .banner-slogan {
+        padding: 2px 14px;
+        margin: 1px 10px;
+        font-size: 12px;
+    }
+
+    .main-banner-btn {
+        margin-top: 20px;
+    }
+
+    .main-banner-text {
+        padding-top: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .banner-slogans {
+        padding: 12px;
+    }
+
+    .bs-left {
+        display: none;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .banner-slogans {
+        padding: 10px;
+        justify-content: space-between;
+    }
+
+    .main-banner-btn {
+        margin-top: 15px;
+    }
+    .k-scrollview-nav-wrap {
+        display: none;
+    }
+}
 
 /* wimbledon-banner start */
 .wimbledon-banner .main-banner-text h1 {
@@ -385,6 +473,16 @@ body > .main-wrapper {
 
 .wimbledon-banner .banner-text-separator {
     display: none;
+}
+
+.wimbledon-banner .bs-left {
+    background: #569200;
+}
+.wimbledon-banner .bs-center {
+    background: #008cd6;
+}
+.wimbledon-banner .bs-right {
+    background: #7e5bc6;
 }
 
 @media (max-width: 1199.98px) {
@@ -435,6 +533,31 @@ body > .main-wrapper {
 /* wimbledon-banner end */
 
 
+/* NCAA 2025 Banner start */
+
+.ncaa2025 .bs-left {
+    background: #008cd6;
+}
+
+.ncaa2025 .bs-center {
+    background: #eb862c;
+}
+
+.ncaa2025 .bs-right {
+    background: #2c5f80;
+}
+
+@media (max-width: 575.98px) {
+    .ncaa2025 .banner-basketball-team-list ul li {
+        display: block;
+        margin-bottom: 5px;
+    }
+    .ncaa2025 .banner-basketball-team-list ul .banner-text-separator {
+        display: none;
+    }
+}
+
+/* NCAA 2025 Banner end */
 
 .main-banner-slider-section > .k-scrollview {
     height: 300px !important;

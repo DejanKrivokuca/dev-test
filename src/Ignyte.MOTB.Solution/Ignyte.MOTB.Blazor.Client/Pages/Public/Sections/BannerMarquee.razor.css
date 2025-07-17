@@ -1,0 +1,80 @@
+﻿/* Animated info track start */
+
+/* marquee continues concept start */
+.marquee {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+}
+
+.item-collection-1 {
+    position: relative;
+    left: 0%;
+    animation: swap 25s linear infinite;
+}
+
+@keyframes swap {
+    0%, 50% {
+        left: 0%;
+    }
+
+    50.01%, 100% {
+        left: 100%;
+    }
+}
+
+.marquee-content:hover {
+    animation-play-state: paused
+}
+
+/* Transition */
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0)
+    }
+
+    100% {
+        transform: translateX(-100%)
+    }
+}
+/* marquee continues concept end */
+
+.banner-marquee-info {
+    width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5px 0;
+    font-weight: 600;
+    font-size: 18px;
+    background: var(--col-white);
+    text-transform: uppercase;
+    background: #2c5f80;
+    text-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.tournament-type, .play-type, .ads-type {
+    margin-right: 20px;
+    display: inline-block;
+}
+
+.tournament-type {
+    color: #61c8ff;
+    font-style: italic;
+}
+
+.play-type {
+    color: #ffa858;
+}
+
+.ads-type {
+    color: #fff;
+}
+
+/* Animated info track end */
