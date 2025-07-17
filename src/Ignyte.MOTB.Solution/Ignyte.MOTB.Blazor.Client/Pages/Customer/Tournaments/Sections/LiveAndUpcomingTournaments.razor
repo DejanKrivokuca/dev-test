@@ -14,7 +14,9 @@
 @inject IDataPortal<BracketSizeList> bracketSizeListPortal
 @inject IDataPortal<ReadOnlyTournamentListTotalCount> tournamentListTotalCountPortal
 @inject ViewModel<TournamentList> vm
-@* @inject ILogger<ListTournament> Logger *@
+@inject ILogger<LiveAndUpcomingTournaments> Logger
+
+@inherits CustomComponentBase
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 @if (vm.Exception is not null)
@@ -128,30 +130,35 @@ else
                                     </div>
 
                                     <div class="tournament-card-timing-section">
+                                        
+                                        @if (tournament.Key != null)
+                                        {
+                                            @if (_tournamentStartsInList.TryGetValue(tournament.Key.Value, out var span))
+                                            {
 
-                                        @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
-                                        {
-                                            <div class="tournament-card-timing-icon-text-section">
-                                                <div class="tournament-card-timing-icon">
-                                                    <i class="fa-regular fa-clock"></i>
-                                                </div>
-                                                <div class="tournament-card-timing-text">
-                                                    <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
-                                                </div>
-                                            </div>
-                                        }
-                                        else
-                                        {
-                                            <div class="tournament-card-timing-icon-text-section">
-                                                <div class="tournament-card-timing-icon">
-                                                    <i class="fa-solid fa-futbol"></i>
-                                                </div>
-                                                <div class="tournament-card-progress-bar">
-                                                    <div class="progress">
-                                                        <div class="progress-value"></div>
+                                                <div class="tournament-card-timing-icon-text-section">
+                                                    <div class="tournament-card-timing-icon">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                    </div>
+                                                    <div class="tournament-card-timing-text">
+                                                        <h5>@($"{span.Days:00}:{span.Hours:00}:{span.Minutes:00}:{span.Seconds:00}")</h5>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="tournament-card-timing-icon-text-section">
+                                                    <div class="tournament-card-timing-icon">
+                                                        <i class="fa-solid fa-futbol"></i>
+                                                    </div>
+                                                    <div class="tournament-card-progress-bar">
+                                                        <div class="progress">
+                                                            <div class="progress-value"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+
                                         }
 
                                         <div class="tournament-card-timing-icon-text-section">

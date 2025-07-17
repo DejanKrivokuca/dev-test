@@ -12,37 +12,36 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 {
-    public partial class LiveAndUpcomingTournaments() : ComponentBase
+    public partial class LiveAndUpcomingTournaments() : CustomComponentBase, IDisposable
     {
         [Parameter]
         public string tournamentRedirectionRoute { get; set; } = UrlService.Customer.BracketViewTemplate;
-
-        private const int TimerValue = 300;
-
+        
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
-
+        private bool IsInteractive { get; set; }
+        private int? SelectedYear { get; set; }
+        private string? SelectedSport { get; set; }
+        private int? SelectedBracketSize { get; set; }
+        
         private string _renderMode = "unknown";
+        private readonly Dictionary<Guid, TimeSpan> _tournamentStartsInList = new Dictionary<Guid, TimeSpan>();
+        private readonly System.Timers.Timer _timer = new();
+        private const int TimerValue = 300;
 
-        List<Tournament> _tournaments = new List<Tournament>();
-        List<Tournament> _filteredTournaments = new List<Tournament>();
-
-        private List<Sport> _sportList = new List<Sport>();
-        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
-
-        private int? selectedYear { get; set; }
-        private string? selectedSport { get; set; }
-        private int? selectedBracketSize { get; set; }
+        private List<Tournament> _tournaments = [];
+        private List<Tournament> _filteredTournaments = [];
+        private List<Sport> _sportList = [];
+        private List<BracketSize> _bracketSizeList = [];
 
         private void YearFilterChanged(ChangeEventArgs e)
         {
             if (int.TryParse(e.Value?.ToString(), out var year))
             {
-                if (selectedYear == year) return;
+                if (SelectedYear == year) return;
 
-                selectedYear = year;
+                SelectedYear = year;
                 FilterTournaments();
             }
         }
@@ -53,9 +52,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 
             if (string.IsNullOrEmpty(sport)) return;
 
-            if (selectedSport == e.Value?.ToString()) return;
+            if (SelectedSport == e.Value?.ToString()) return;
 
-            selectedSport = sport;
+            SelectedSport = sport;
             FilterTournaments();
         }
 
@@ -63,9 +62,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
         {
             if (int.TryParse(e.Value?.ToString(), out var bracketSize))
             {
-                if (selectedBracketSize == bracketSize) return;
+                if (SelectedBracketSize == bracketSize) return;
                 {
-                    selectedBracketSize = bracketSize;
+                    SelectedBracketSize = bracketSize;
                     FilterTournaments();
                 }
             }
@@ -75,9 +74,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
         {
             _filteredTournaments = _tournaments
                 .Where(t =>
-                    (selectedYear == null || selectedYear == -1 || t.DateTimeStart.Year == selectedYear) &&
-                    (selectedBracketSize == null || selectedBracketSize == -1 || t.BracketSize == selectedBracketSize) &&
-                    (string.IsNullOrEmpty(selectedSport) || selectedSport == "-1" || t.SportName == selectedSport)
+                    (SelectedYear == null || SelectedYear == -1 || t.DateTimeStart.Year == SelectedYear) &&
+                    (SelectedBracketSize == null || SelectedBracketSize == -1 || t.BracketSize == SelectedBracketSize) &&
+                    (string.IsNullOrEmpty(SelectedSport) || SelectedSport == "-1" || t.SportName == SelectedSport)
                 )
                 .ToList();
         }
@@ -85,26 +84,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
         private IEnumerable<int> GetDistinctYears()
         {
             return _tournaments.Select(t => t.DateTimeStart.Year).Distinct();
-        }
-
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
         }
 
         protected override async Task OnInitializedAsync()
@@ -119,16 +98,40 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
-                await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
 
-                _sportList = (await sportListPortal.FetchAsync()).ToList();
-                _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
+                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
+                    await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
 
-                var currentDateTime = DateTime.UtcNow;
-                _tournaments = (await tournamentListPortal.FetchAsync()).Where(t => t.DateTimeEnd == null || t.DateTimeEnd >= currentDateTime).ToList();
-                _filteredTournaments = _tournaments;
+                    _sportList = (await sportListPortal.FetchAsync()).ToList();
+                    _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
+
+                    var currentDateTime = DateTime.UtcNow;
+                    _tournaments = (await tournamentListPortal.FetchAsync())
+                        .Where(t => t.DateTimeEnd == null || t.DateTimeEnd >= currentDateTime).ToList();
+                    _filteredTournaments = _tournaments;
+                    
+                    var timeNow = DateTime.Now;
+
+                    foreach (var filteredTournament in _filteredTournaments)
+                    {
+                        if (filteredTournament.DateTimeStart > timeNow)
+                        {
+                            if (filteredTournament.Key != null)
+                            {
+                                _tournamentStartsInList.Add((Guid)filteredTournament.Key,
+                                    filteredTournament.DateTimeStart - timeNow);
+                            }
+                        }
+                    }
+
+                    _timer.Interval = 1000;
+                    _timer.Elapsed += OnTimerTick;
+                    _timer.Start();
+                }
             }
             catch (Exception ex)
             {
@@ -136,7 +139,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             }
         }
 
-        private string TimeRemainingUntilStart(DateTime startTime)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="timeNow"></param>
+        /// <returns></returns>
+        private async Task UpdateClock()
+        {
+            var timeNow = DateTime.Now;
+            foreach (var tournamentPair in _tournamentStartsInList)
+            {
+                var currentTournament =  _filteredTournaments.FirstOrDefault(tournament => tournament.Key == tournamentPair.Key);
+                if (currentTournament != null)
+                {
+                    if (currentTournament.DateTimeStart > timeNow)
+                    {
+                        _tournamentStartsInList[tournamentPair.Key] = currentTournament.DateTimeStart - timeNow;
+                    }
+                    else
+                    {
+                        _tournamentStartsInList.Remove(tournamentPair.Key);
+                    }
+                }
+            }
+            await InvokeAsync(StateHasChanged);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void OnTimerTick(object? sender, System.Timers.ElapsedEventArgs e)
+        {
+            InvokeAsync(UpdateClock);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="startTime"></param>
+        /// <returns></returns>
+        private static string TimeRemainingUntilStart(DateTime startTime)
         {
             var remainingTime = startTime - DateTime.Now;
             if (remainingTime < TimeSpan.Zero)
@@ -145,6 +189,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             }
 
             return $"{remainingTime.Days:D2}:{remainingTime.Hours:D2}:{remainingTime.Minutes:D2}:{remainingTime.Seconds:D2}";
+        }
+
+        public void Dispose()
+        {
+            if (_timer == null) return;
+            
+            _timer.Stop();
+            _timer.Elapsed -= OnTimerTick;
+            _timer.Dispose();
         }
 
     }
