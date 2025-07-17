@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
 using System.Reflection;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Layout.Model
 {
-    public class FooterBase : ComponentBase
+    public class FooterBase : CustomComponentBase
     {
 
         public string ApplicationVersion = string.Empty;

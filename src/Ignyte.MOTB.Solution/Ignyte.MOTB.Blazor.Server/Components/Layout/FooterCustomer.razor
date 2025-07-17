@@ -2,67 +2,70 @@
 
 @inherits FooterBase
 
-<section class="footer for-desktop">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-5 col-md-12">
-                <div class="footer-copy-right-text">
-                    <p>© @ApplicationYear Master of the Bracket. All rights reserved. V: @ApplicationVersion</p>
-                </div>
-            </div>
-            <div class="col-lg-6 col-md-12">
-                <div class="footer-link">
-                    <ul>
-                        <li>
-                            <a href="/customer/termsandconditions">Terms and Conditions</a>
-                        </li>
-                        <span class="separator">|</span>
-                        <li>
-                            <a href="/customer/privacypolicy">Privacy Policy</a>
-                        </li>
-                        <span>|</span>
-                        <li>
-                            <a href="/customer/about">About</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-lg-1 col-md-12">
-                <div class="footer-social-media-link">
-                    <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="footer for-mobile">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-12">
-                <div class="footer-link">
-                    <ul>
-                        <li>
-                            <a href="/customer/termsandconditions">Terms and Conditions</a>
-                        </li>
-                        <span class="separator">|</span>
-                        <li>
-                            <a href="/customer/privacypolicy">Privacy Policy</a>
-                        </li>
-                        <span class="separator">|</span>
-                        <li><a href="/customer/about">About</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-12">
-                <div class="footer-copyright-social-media-section">
+@if (Environment == MOTBEnvironment.BracketTeam)
+{
+    <section class="footer for-desktop hide-footer-social-button">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 col-md-12 footer-copyright">
                     <div class="footer-copy-right-text">
-                        <p><span>© @ApplicationYear Master of the Bracket.</span> <span>All rights reserved.</span> <span>V: @ApplicationVersion</span></p>
+                        <p>© @ApplicationYear Master of the Bracket. All rights reserved. V: @ApplicationVersion</p>
                     </div>
+                </div>
+                <div class="col-lg-6 col-md-12 footer-links">
+                    <div class="footer-link">
+                        <ul>
+                            <li>
+                                <a href="/customer/termsandconditions">Terms and Conditions</a>
+                            </li>
+                            <span class="separator">|</span>
+                            <li>
+                                <a href="/customer/privacypolicy">Privacy Policy</a>
+                            </li>
+                            <span>|</span>
+                            <li>
+                                <a href="/customer/about">About</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-1 col-md-12 footer-social">
                     <div class="footer-social-media-link">
                         <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+    <section class="footer for-mobile hide-footer-social-button">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <div class="footer-link">
+                        <ul>
+                            <li>
+                                <a href="/customer/termsandconditions">Terms and Conditions</a>
+                            </li>
+                            <span class="separator">|</span>
+                            <li>
+                                <a href="/customer/privacypolicy">Privacy Policy</a>
+                            </li>
+                            <span class="separator">|</span>
+                            <li><a href="/customer/about">About</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="footer-copyright-social-media-section">
+                        <div class="footer-copy-right-text">
+                            <p><span>© @ApplicationYear Master of the Bracket.</span> <span>All rights reserved.</span> <span>V: @ApplicationVersion</span></p>
+                        </div>
+                        <div class="footer-social-media-link">
+                            <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
