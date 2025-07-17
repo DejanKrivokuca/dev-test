@@ -13,6 +13,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
             {
                 new BracketModel
                 {
+                    Id = 1,
                     Alignment = "left",
                     ImageUrl = $"/assets/{EnvironmentPath}images/bracket-image1.jpg",
                     Title = "Traditional Bracket",
@@ -22,6 +23,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                 },
                 new BracketModel
                 {
+                    Id = 2,
                     Alignment = "right",
                     ImageUrl = $"/assets/{EnvironmentPath}images/bracket-image2.jpg",
                     Title = "Fantasy Bracket",
@@ -31,6 +33,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                 },
                 new BracketModel
                 {
+                    Id = 3,
                     Alignment = "left",
                     ImageUrl = $"/assets/{EnvironmentPath}images/bracket-image3.jpg",
                     Title = "Random Pick Bracket",
@@ -44,6 +47,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
     public class BracketModel
     {
+        public required int Id { get; set; }
         public required string Alignment { get; set; } // "left" or "right"
         public required string ImageUrl { get; set; }
         public required string Title { get; set; }
