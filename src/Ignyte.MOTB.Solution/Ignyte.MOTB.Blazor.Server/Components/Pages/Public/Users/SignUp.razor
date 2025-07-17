@@ -38,9 +38,6 @@ else
                                     <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.Email)) UsePlaceholder=true />
                                 </div>
                                 <div class="login-form-input">
-                                    <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.PhoneNumber)) UsePlaceholder=true />
-                                </div>
-                                <div class="login-form-input">
                                     <MaskedInputWithPlaceholder Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password)) />
                                 </div>
                                 <div class="login-form-input">
@@ -57,6 +54,7 @@ else
                                 </div>
                                 <div class="sign-up-now-text-btn">
                                     <p>Already have an account? <a href="#" class="sign-up-text-button docs-creator" @onclick=GoToLogin>Login Now</a></p>
+                                    <p><span class="red-color">*A valid U.S. phone number will be required to receive a payout from this site. It must be tied to the name of the winner.</span></p>
                                 </div>
                             </div>
                         </div>
