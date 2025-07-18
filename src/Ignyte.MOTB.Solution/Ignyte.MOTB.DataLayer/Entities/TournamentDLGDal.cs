@@ -1,23 +1,18 @@
-﻿using System;
-using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
-using Ignyte.MOTB.DataAccess.SharedModels;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Models;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
-using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
-using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
     public class TournamentDLGDal : ITournamentDal
     {
-        private ILogger<TournamentDLGDal> _logger;
+        private readonly ILogger<TournamentDLGDal> _logger;
         public TournamentDLGDal(ILogger<TournamentDLGDal> logger)
         {
             _logger = logger;
@@ -82,7 +77,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(key));
             if (dbTournament == null)
-                throw new DataNotFoundException("Project");
+                throw new DataNotFoundException("TTournament");
             var result = CreateDTOForFetch(dbTournament);
 
             return result;
@@ -98,7 +93,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTournament = TTournament.SelectOne(new TTournamentPrimaryKey(key));
             if (dbTournament == null)
-                throw new DataNotFoundException("Project");
+                throw new DataNotFoundException("TTournament");
             var result = CreateDTOForFetch(dbTournament);
 
             return result;
@@ -293,7 +288,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Insert failed with {ex}");
+                _logger.LogError("Insert failed with {ExceptionObject}", ex);
                 throw;
             }
 
@@ -361,7 +356,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 // Rollback is automatic if scope.Complete() is not called
                 TransactionHelper.RollbackTransaction();
-                _logger.LogError($"Update failed with {ex}");
+                _logger.LogError("Update failed with {ExceptionObject}", ex);
                 throw;
             }
 
@@ -443,7 +438,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbSport = TSport.SelectOne(new TSportPrimaryKey(tournament.TSportKey));
             var dbBracketSize = TBracketSize.SelectOne(new TBracketSizePrimaryKey(tournament.TBracketSizeKey));
-            var dbTournamentToTeams = TTournamentToTeam.SelectByField("TTournamentKey", tournament.Key);
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", tournament.Key);
 
             var retVal = new TournamentDTO()
@@ -536,44 +530,73 @@ namespace Ignyte.MOTB.DataLayer.Entities
         };
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="predict"></param>
+        /// <param name="condition"></param>
+        /// <returns></returns>
+        private static string AppendCondition(string predict, string condition)
+        {
+            return string.IsNullOrEmpty(predict) ? $"({condition})" : $"{predict} AND ({condition})";
+        }
+
+        /// <summary>
         /// Create predict
         /// </summary>
-        /// <param name="tournamentListQueryPageObject"></param>
-        /// <returns></returns>
-        private static string CreatePredict(TournamentListQueryPageObject tournamentListQueryPageObject)
+        /// <param name = "queryPageObject" ></ param >
+        /// < returns ></ returns >
+        private static string CreatePredict(TournamentListQueryPageObject queryPageObject)
         {
+            var predict = "";
+            const string sqlDatePattern = "yyyy-MM-dd HH:mm:ss.fff";
+            var dateTimeNow = DateTime.Now.ToString(sqlDatePattern);
 
-            //select *
-            //    from TTournament
-            //where TSportKey in (select ts.[Key] from TSport ts where ts.[Name] like '%ll%') and TBracketSizeKey in (select tb.[Key] from TBracketSize tb where tb.[Size] in (12))
 
-            var dbSports = TSport.SelectByPredict($"[Name] LIKE '%{tournamentListQueryPageObject.SportSearchTerm}%'");
-
-            var dbBracketSizes = TBracketSize.SelectByPredict($"[Size] IN ({tournamentListQueryPageObject.BracketSizeSearchTerm})");
-
-            var dbSportsWhere = "";
-            if (dbSports is { Count: > 0 })
+            if (queryPageObject.SportSearchTerm.IsNullOrEmpty() == false &&
+                queryPageObject.SportSearchTerm != "-1")
             {
-                var dbSportsList = string.Join(", ", dbSports.Select(s => $"'{s.Key}'"));
-                dbSportsWhere = $" AND [TSportKey] IN ({dbSportsList})";
+                var dbWhere = $"{TTournamentFields.TSportKey} IN (SELECT [{TSportFields.Key}] FROM {TSport.TableName} WHERE [{TSportFields.Name}] LIKE '%{queryPageObject.SportSearchTerm}%')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var dbBracketSizesWhere = "";
-            if (dbBracketSizes is { Count: > 0 })
+            if (queryPageObject.BracketSizeSearchTerm != -1)
             {
-                var dbBracketSizesList = string.Join(", ", dbBracketSizes.Select(s => $"'{s.Key}'"));
-                dbBracketSizesWhere = $" AND [TBracketSizeKey] IN ({dbBracketSizesList})";
+                var dbWhere = $"{TTournamentFields.TBracketSizeKey} IN (SELECT [{TBracketSizeFields.Key}] FROM {TBracketSize.TableName} WHERE [{TBracketSizeFields.Size}] = {queryPageObject.BracketSizeSearchTerm})";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            var dbActiveTournamentsWhere = String.Empty;
-            if (tournamentListQueryPageObject.IsActive != null)
+            if (queryPageObject.NameSearchTerm.IsNullOrEmpty() == false)
             {
-                var sqlDatePattern = "yyyy-MM-dd HH:mm:ss.fff";
-                dbActiveTournamentsWhere = $" AND {TTournamentFields.DateTimeStart} < '{DateTime.Now.ToString(sqlDatePattern)}' AND  ({TTournamentFields.DateTimeEnd} > '{DateTime.Now.ToString(sqlDatePattern)}' OR  {TTournamentFields.DateTimeEnd} IS NULL)";
+                var dbWhere = $"{TTournamentFields.Name} LIKE '%{queryPageObject.NameSearchTerm}%'";
+                predict = AppendCondition(predict, dbWhere);
             }
 
-            //return $"[Name] LIKE '%{settingListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{settingListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{settingListQueryPageObject.DescriptionSearchTerm}%'";
-            return $"[Name] LIKE '%{tournamentListQueryPageObject.NameSearchTerm}%'{dbSportsWhere}{dbBracketSizesWhere}{dbActiveTournamentsWhere}";
+            if (queryPageObject.YearSearchTerm != -1)
+            {
+                var dbWhere =
+                    $"{TTournamentFields.DateTimeStart} >= DATEFROMPARTS({queryPageObject.YearSearchTerm}, 1, 1) AND {TTournamentFields.DateTimeStart} <  DATEFROMPARTS({queryPageObject.YearSearchTerm} + 1, 1, 1)";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (queryPageObject.IsActive != null && queryPageObject.IsActive.Value)
+            {
+                var dbWhere = $"'{dateTimeNow}' > {TTournamentFields.DateTimeStart} AND ({TTournamentFields.DateTimeEnd} > '{dateTimeNow}' OR  {TTournamentFields.DateTimeEnd} IS NULL)";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (queryPageObject.IsCurrentSearchTerm != null && queryPageObject.IsCurrentSearchTerm.Value)
+            {
+                var dbWhere = $"{TTournamentFields.DateTimeEnd} > '{dateTimeNow}' OR {TTournamentFields.DateTimeEnd} = '{dateTimeNow}' OR  {TTournamentFields.DateTimeEnd} IS NULL";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (queryPageObject.IsPastSearchTerm != null && queryPageObject.IsPastSearchTerm.Value)
+            {
+                var dbWhere = $"'{dateTimeNow}' > {TTournamentFields.DateTimeEnd} AND {TTournamentFields.DateTimeEnd} IS NOT NULL";
+                predict = AppendCondition(predict, dbWhere);
+            }
+            
+            return predict;
         }
     }
 }

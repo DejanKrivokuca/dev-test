@@ -10,8 +10,11 @@ namespace Ignyte.MOTB.DataAccess.Tournaments.Query
         public string SortBy { get; set; } = "Name";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public string NameSearchTerm { get; set; } = "";
-        public string SportSearchTerm { get; set; } = "";
-        public int BracketSizeSearchTerm { get; set; }
+        public string SportSearchTerm { get; set; } = "-1";
+        public int BracketSizeSearchTerm { get; set; } = -1;
+        public int YearSearchTerm { get; set; } = -1;
         public bool? IsActive { get; set; } = null;
+        public bool? IsCurrentSearchTerm { get; set; } = null;
+        public bool? IsPastSearchTerm { get; set; } = null;
     }
 }

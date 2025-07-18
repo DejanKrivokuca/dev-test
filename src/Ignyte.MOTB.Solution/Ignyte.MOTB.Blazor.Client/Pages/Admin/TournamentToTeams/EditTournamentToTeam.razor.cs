@@ -24,7 +24,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public EventCallback<TournamentToTeamDTO> OnSaveClick { get; set; }
 
         private string _renderMode = "unknown";
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
         private bool _showSelectTeam = false;
 

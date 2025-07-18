@@ -75,7 +75,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     LoadProperty(OfficialFantasyTournamentProperty, fantasyGameType.IsPlayableOfficially);
                     LoadProperty(GroupFantasyTournamentProperty, fantasyGameType!.IsPlayableByGroup);
                     LoadProperty(OfficialFantasyTournamentPrizepoolProperty, fantasyGameType!.Prizepool);
-                    LoadProperty(OfficialFantasyTournamentSalaryCupProperty, fantasyGameType!.FantasySalaryCup);
+                    LoadProperty(OfficialFantasyTournamentSalaryCapProperty, fantasyGameType!.FantasySalaryCup);
                     LoadProperty(FantasyGameTypeKeyProperty, fantasyGameType!.Key);
                 }
 
@@ -134,7 +134,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 IsPlayableOfficially = OfficialFantasyTournament,
                 IsPlayableByGroup = GroupFantasyTournament,
                 TGameTypeKey = EntityConstants.GameTypes.Fantasy,
-                FantasySalaryCup = OfficialFantasyTournamentSalaryCup,
+                FantasySalaryCup = OfficialFantasyTournamentSalaryCap,
                 Key = FantasyGameTypeKey
             });
             officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()

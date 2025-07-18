@@ -793,7 +793,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
-        public string CreatePredict(GroupListQueryPageObject groupListQueryPageObject)
+        private static string CreatePredict(GroupListQueryPageObject groupListQueryPageObject)
         {
             var predict = "";
 

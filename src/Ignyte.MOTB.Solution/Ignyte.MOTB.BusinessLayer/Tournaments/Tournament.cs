@@ -188,12 +188,12 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(OfficialFantasyTournamentPrizepoolProperty, value);
         }
 
-        public static readonly PropertyInfo<decimal> OfficialFantasyTournamentSalaryCupProperty = RegisterProperty<decimal>(c => c.OfficialFantasyTournamentSalaryCup, friendlyName: "Fantasy Salarycup");
+        public static readonly PropertyInfo<decimal> OfficialFantasyTournamentSalaryCapProperty = RegisterProperty<decimal>(c => c.OfficialFantasyTournamentSalaryCap, friendlyName: "Fantasy Salary Cap");
 
-        public decimal OfficialFantasyTournamentSalaryCup
+        public decimal OfficialFantasyTournamentSalaryCap
         {
-            get => GetProperty(OfficialFantasyTournamentSalaryCupProperty);
-            set => SetProperty(OfficialFantasyTournamentSalaryCupProperty, value);
+            get => GetProperty(OfficialFantasyTournamentSalaryCapProperty);
+            set => SetProperty(OfficialFantasyTournamentSalaryCapProperty, value);
         }
 
         public static readonly PropertyInfo<decimal> OfficialRandomPickTournamentPrizepoolProperty = RegisterProperty<decimal>(c => c.OfficialRandomPickTournamentPrizepool, friendlyName: "Randompick Prizepool");

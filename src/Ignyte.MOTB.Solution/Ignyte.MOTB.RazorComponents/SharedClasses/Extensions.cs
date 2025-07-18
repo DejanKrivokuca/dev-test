@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -58,5 +59,14 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
             return sb.ToString();
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tuple"></param>
+        /// <returns></returns>
+        public static TaskAwaiter GetAwaiter(this (Task, Task) tuple) =>
+            Task.WhenAll(tuple.Item1, tuple.Item2).GetAwaiter();
+
     }
 }
