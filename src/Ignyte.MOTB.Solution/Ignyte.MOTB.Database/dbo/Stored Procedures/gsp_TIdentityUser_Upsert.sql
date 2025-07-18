@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TIdentityUser_Upsert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-02-20 13:35:26
+DATE	:	2025-07-08 15:42:20
 
 INPUTS	: 
 		@Id uniqueidentifier  
@@ -12,6 +12,7 @@ INPUTS	:
 		@Username varchar (256)  
 		@Email varchar (256)  
 		@EmailConfirmed bit  
+		@TermsAccepted bit  
 		@FirstName nvarchar(50)  
 		@LastName nvarchar(50)  
 		@PasswordHash text  
@@ -49,6 +50,7 @@ CREATE PROCEDURE [dbo].[gsp_TIdentityUser_Upsert]
 @Username varchar (256) , 
 @Email varchar (256) , 
 @EmailConfirmed bit , 
+@TermsAccepted bit , 
 @FirstName nvarchar(50) , 
 @LastName nvarchar(50) , 
 @PasswordHash text , 
@@ -80,6 +82,7 @@ SET NOCOUNT ON
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @TermsAccepted = ISNULL(@TermsAccepted, ((0)));
 SET @AccessFailedCount = ISNULL(@AccessFailedCount, ((0)));
 SET @StreetAddress2 = ISNULL(@StreetAddress2, (''));
 SET @FakeUser = ISNULL(@FakeUser, ((0)));
@@ -92,12 +95,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Id IS NULL)
-	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@TermsAccepted,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TIdentityUser WHERE [Id] = @Id)
-	EXEC gsp_TIdentityUser_Update @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Update @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@TermsAccepted,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TIdentityUser_Insert @Id,@TStateProvinceKey,@TCountryKey,@Username,@Email,@EmailConfirmed,@TermsAccepted,@FirstName,@LastName,@PasswordHash,@SecurityStamp,@PhoneNumber,@PhoneNumberConfirmed,@TwoFactorEnabled,@LockoutEnd,@LockoutEnabled,@AccessFailedCount,@StreetAddress1,@StreetAddress2,@City,@ZipPostalCode,@FakeUser,@DateLastAccessed,@DateJoined,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

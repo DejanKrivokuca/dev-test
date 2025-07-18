@@ -1,7 +1,7 @@
 //
 // Class	:	TIdentityUser.cs
 // Author	:  	Dejan Krivokuca
-// Date		:	02-20-2025 01:30:00 PM
+// Date		:	07-08-2025 03:30:00 PM
 //
 
 using System;
@@ -54,7 +54,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-        /// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+        /// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -95,7 +95,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+		/// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -140,7 +140,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+		/// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -188,7 +188,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+		/// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -230,7 +230,7 @@ namespace Ignyte.MOTB.DataLayer
         /// 
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+        /// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -275,7 +275,7 @@ namespace Ignyte.MOTB.DataLayer
         /// 
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+        /// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -322,7 +322,7 @@ namespace Ignyte.MOTB.DataLayer
         /// 
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+        /// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 
@@ -369,7 +369,7 @@ namespace Ignyte.MOTB.DataLayer
         /// 
         /// <RevisionHistory>
         /// Author				Date			                    Description
-        /// Dejan Krivokuca		02-20-2025 01:30:00 PM				Created function
+        /// Dejan Krivokuca		07-08-2025 03:30:00 PM				Created function
         /// 
         /// </RevisionHistory>
         /// 

@@ -5,6 +5,7 @@
     [Username]             VARCHAR (256)    NOT NULL,
     [Email]                VARCHAR (256)    NOT NULL,
     [EmailConfirmed]       BIT              NOT NULL,
+    [TermsAccepted]        BIT              CONSTRAINT [DF_TIdentityUser_TermsAccepted] DEFAULT ((0)) NOT NULL,
     [FirstName]            NVARCHAR (50)    NOT NULL,
     [LastName]             NVARCHAR (50)    NOT NULL,
     [PasswordHash]         VARCHAR (MAX)    NOT NULL,

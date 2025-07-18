@@ -20,6 +20,7 @@ public class ApplicationUser : DlgIdentityUser
     public bool RequiresTwoFactor { get; set; } = false;
     public bool Succeeded { get; set; } = false;
     public bool FakeUser { get; set; } = false;
+    public bool TermsAccepted { get; set; } = false;
     public DateTime? DateLastAccessed { get; set; } = default;
     public DateTime? DateJoined { get; set; } = default;
     public DateTime? DateCreated { get; set; } = default;

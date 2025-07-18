@@ -29,7 +29,14 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             get => GetProperty(PhoneNumberProperty);
             set => SetProperty(PhoneNumberProperty, value);
         }
-        
+
+        public static readonly PropertyInfo<bool> TermsAcceptedProperty = RegisterProperty<bool>(c => c.TermsAccepted, friendlyName: "Terms accepted");
+        public bool TermsAccepted
+        {
+            get => GetProperty(TermsAcceptedProperty);
+            set => SetProperty(TermsAcceptedProperty, value);
+        }
+
         [RunLocal]
         [Create]
         internal void Create()

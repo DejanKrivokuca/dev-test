@@ -63,7 +63,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     DateJoined = user.DateJoined,
                     DateLastAccessed = user.DateLastAccessed,
                     TwoFactorEnabled = user.TwoFactorEnabled,
-                    IsLockedOut = user.LockoutEnd.HasValue
+                    IsLockedOut = user.LockoutEnd.HasValue,
+                    TermsAccepted = user.TermsAccepted ?? false,
                 };
 
             return users.ToList();
@@ -608,36 +609,35 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 activeRole = _userManager.GetRolesAsync(user).GetAwaiter().GetResult().FirstOrDefault();
             }
 
-            return new UserDTO
-            {
-                // Identity
-                Id = dbUser.Id,
-                Username = dbUser.Username,
-                Email = dbUser.Email,
-                EmailConfirmed = dbUser.EmailConfirmed,
-                PhoneNumber = dbUser.PhoneNumber,
-                PhoneNumberConfirmed = dbUser.PhoneNumberConfirmed,
-                TwoFactorEnabled = dbUser.TwoFactorEnabled,
-                ActiveRole = activeRole ?? string.Empty,
-
-                // CSLA
-                TStateProvinceKey = dbUser.TStateProvinceKey,
-                TCountryKey = dbUser.TCountryKey,
-                StreetAddress1 = dbUser.StreetAddress1,
-                StreetAddress2 = dbUser.StreetAddress2,
-                FirstName = dbUser.FirstName,
-                LastName = dbUser.LastName,
-                City = dbUser.City,
-                ZipPostalCode = dbUser.ZipPostalCode,
-                DateLastAccessed = dbUser.DateLastAccessed,
-                DateJoined = dbUser.DateJoined
-            };
+            var dto = new UserDTO();
+            // Identity
+            dto.Id = dbUser.Id;
+            dto.Username = dbUser.Username;
+            dto.Email = dbUser.Email;
+            dto.EmailConfirmed = dbUser.EmailConfirmed;
+            dto.PhoneNumber = dbUser.PhoneNumber ?? string.Empty;
+            dto.PhoneNumberConfirmed = dbUser.PhoneNumberConfirmed;
+            dto.TwoFactorEnabled = dbUser.TwoFactorEnabled;
+            dto.IsLockedOut = dbUser.LockoutEnd.HasValue;
+            dto.TermsAccepted = dbUser.TermsAccepted ?? false;
+            dto.ActiveRole = activeRole ?? string.Empty; // CSLA
+            dto.TStateProvinceKey = dbUser.TStateProvinceKey;
+            dto.TCountryKey = dbUser.TCountryKey;
+            dto.StreetAddress1 = dbUser.StreetAddress1;
+            dto.StreetAddress2 = dbUser.StreetAddress2 ?? string.Empty;
+            dto.FirstName = dbUser.FirstName;
+            dto.LastName = dbUser.LastName;
+            dto.City = dbUser.City;
+            dto.ZipPostalCode = dbUser.ZipPostalCode;
+            dto.DateLastAccessed = dbUser.DateLastAccessed;
+            dto.DateJoined = dbUser.DateJoined;
+            return dto;
         }
 
         /// <summary>
         /// Helper method to map SortDirection enum to SQL direction string
         /// </summary>
-        /// <param name="entryListQueryPageObject"></param>
+        /// <param name="userListQueryPageObject"></param>
         /// <returns></returns>
         private string GetSortByWithDirection(UserListQueryPageObject userListQueryPageObject)
         {

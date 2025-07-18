@@ -66,8 +66,22 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             set => SetProperty(ActiveRoleProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> FakeUserProperty = RegisterProperty<bool>(c => c.FakeUser, friendlyName: "Fake user");
+        public bool FakeUser
+        {
+            get => GetProperty(FakeUserProperty);
+            set => SetProperty(FakeUserProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> TermsAcceptedProperty = RegisterProperty<bool>(c => c.TermsAccepted, friendlyName: "Terms accepted");
+        public bool TermsAccepted
+        {
+            get => GetProperty(TermsAcceptedProperty);
+            set => SetProperty(TermsAcceptedProperty, value);
+        }
+
         #endregion
-        
+
         public static readonly PropertyInfo<Guid> TStateProvinceKeyProperty = RegisterProperty<Guid>(c => c.TStateProvinceKey);
         public Guid TStateProvinceKey
         {

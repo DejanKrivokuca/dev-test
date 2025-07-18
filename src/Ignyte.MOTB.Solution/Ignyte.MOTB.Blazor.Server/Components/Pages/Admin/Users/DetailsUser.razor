@@ -55,6 +55,10 @@ else
                             <td>@vm.Model.TwoFactorEnabled</td>
                         </tr>
                         <tr>
+                            <td>@vm.GetPropertyInfo(() => vm.Model.TermsAccepted).FriendlyName</td>
+                            <td>@vm.Model.TermsAccepted</td>
+                        </tr>
+                        <tr>
                             <td>@vm.GetPropertyInfo(() => vm.Model.FirstName).FriendlyName</td>
                             <td>@vm.Model.FirstName</td>
                         </tr>

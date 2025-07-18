@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TIdentityUser_SelectByUQ_TIdentityUser_Email
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-02-20 13:35:26
+DATE	:	2025-07-08 15:42:20
 
 INPUTS	: 
 		@Email varchar (256) 
@@ -22,7 +22,7 @@ AS
 SET NOCOUNT ON
 
 -- SELECT a row from the table
-SELECT	[Id],[TStateProvinceKey],[TCountryKey],[Username],[Email],[EmailConfirmed],[FirstName],[LastName],[PasswordHash],[SecurityStamp],[PhoneNumber],[PhoneNumberConfirmed],[TwoFactorEnabled],[LockoutEnd],[LockoutEnabled],[AccessFailedCount],[StreetAddress1],[StreetAddress2],[City],[ZipPostalCode],[FakeUser],[DateLastAccessed],[DateJoined],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source]
+SELECT	[Id],[TStateProvinceKey],[TCountryKey],[Username],[Email],[EmailConfirmed],[TermsAccepted],[FirstName],[LastName],[PasswordHash],[SecurityStamp],[PhoneNumber],[PhoneNumberConfirmed],[TwoFactorEnabled],[LockoutEnd],[LockoutEnabled],[AccessFailedCount],[StreetAddress1],[StreetAddress2],[City],[ZipPostalCode],[FakeUser],[DateLastAccessed],[DateJoined],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source]
 FROM	[dbo].[TIdentityUser]
 WHERE
 	[Email] = @Email

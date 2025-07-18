@@ -106,6 +106,7 @@ public partial class CreateFakeUser
             ZipPostalCode = fakeUser.ZipPostalCode,
             FakeUser = true,
             EmailConfirmed = true,
+            TermsAccepted = true,
             DateCreated = dateJoined,
             DateJoined = dateJoined,
             DateLastAccessed = dateLastAccessed,

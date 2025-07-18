@@ -19,7 +19,9 @@ namespace Ignyte.MOTB.DataAccess.Users
         public bool IsNotAllowed { get; set; } = false;
         public bool RequiresTwoFactor { get; set; } = false;
         public bool Succeeded { get; set; } = false;
-            
+        public bool FakeUser { get; set; } = false;
+        public bool TermsAccepted { get; set; } = false;
+
         // General data
         public Guid TStateProvinceKey { get; set; } = default;
         public Guid TCountryKey { get; set; } = default;

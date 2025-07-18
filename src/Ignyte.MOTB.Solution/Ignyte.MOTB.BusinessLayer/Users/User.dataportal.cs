@@ -44,6 +44,8 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     TwoFactorEnabled = user.TwoFactorEnabled;
                     ActiveRole = user.ActiveRole;
+                    FakeUser = user.FakeUser;
+                    TermsAccepted = user.TermsAccepted;
 
                     // General data
                     TStateProvinceKey = user.TStateProvinceKey;
@@ -83,6 +85,8 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     PhoneNumberConfirmed = user.PhoneNumberConfirmed;
                     TwoFactorEnabled = user.TwoFactorEnabled;
                     ActiveRole = user.ActiveRole;
+                    FakeUser = user.FakeUser;
+                    TermsAccepted = user.TermsAccepted;
 
                     // General data
                     TStateProvinceKey = user.TStateProvinceKey;
@@ -114,6 +118,19 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             Email = data.Email;
             FirstName = data.FirstName;
             LastName = data.LastName;
+            EmailConfirmed = data.EmailConfirmed;
+            PhoneNumber = data.PhoneNumber;
+            PhoneNumberConfirmed = data.PhoneNumberConfirmed;
+            TwoFactorEnabled = data.TwoFactorEnabled;
+            FakeUser = data.FakeUser;
+            TermsAccepted = data.TermsAccepted;
+            TStateProvinceKey = data.TStateProvinceKey;
+            TCountryKey = data.TCountryKey;
+            StreetAddress1 = data.StreetAddress1;
+            StreetAddress2 = data.StreetAddress2;
+            City = data.City;
+            ZipPostalCode = data.ZipPostalCode;
+            DateLastAccessed = data.DateLastAccessed;
             ActiveRole = data.ActiveRole;
             DateJoined = data.DateJoined;
         }

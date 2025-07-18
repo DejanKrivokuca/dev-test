@@ -155,6 +155,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 StreetAddress2 = userCreateIdentityValidator.Model.StreetAddress2,
                 City = userCreateIdentityValidator.Model.City,
                 ZipPostalCode = userCreateIdentityValidator.Model.ZipPostalCode,
+                TermsAccepted = true,
                 CreatedBy = await GetCurrentUser()
             };
 
@@ -189,6 +190,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 Username = userSignUpIdentityValidator.Model.Username,
                 Email = userSignUpIdentityValidator.Model.Email,
                 PhoneNumber = userSignUpIdentityValidator.Model.PhoneNumber,
+                TermsAccepted = userSignUpIdentityValidator.Model.TermsAccepted,
                 CreatedBy = await GetCurrentUser()
             };
 

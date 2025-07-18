@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TIdentityUser_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-02-20 13:35:26
+DATE	:	2025-07-08 15:42:20
 
 INPUTS	: 
 		@Id uniqueidentifier  
@@ -12,6 +12,7 @@ INPUTS	:
 		@Username varchar (256)  
 		@Email varchar (256)  
 		@EmailConfirmed bit  
+		@TermsAccepted bit  
 		@FirstName nvarchar(50)  
 		@LastName nvarchar(50)  
 		@PasswordHash text  
@@ -49,6 +50,7 @@ CREATE PROCEDURE [dbo].[gsp_TIdentityUser_Update]
 @Username varchar (256) , 
 @Email varchar (256) , 
 @EmailConfirmed bit , 
+@TermsAccepted bit , 
 @FirstName nvarchar(50) , 
 @LastName nvarchar(50) , 
 @PasswordHash text , 
@@ -80,6 +82,7 @@ SET NOCOUNT ON
 
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
+SET @TermsAccepted = ISNULL(@TermsAccepted, ((0)));
 SET @AccessFailedCount = ISNULL(@AccessFailedCount, ((0)));
 SET @StreetAddress2 = ISNULL(@StreetAddress2, (''));
 SET @FakeUser = ISNULL(@FakeUser, ((0)));
@@ -98,6 +101,7 @@ SET
 	[Username] = @Username ,
 	[Email] = @Email ,
 	[EmailConfirmed] = @EmailConfirmed ,
+	[TermsAccepted] = @TermsAccepted ,
 	[FirstName] = @FirstName ,
 	[LastName] = @LastName ,
 	[PasswordHash] = @PasswordHash ,

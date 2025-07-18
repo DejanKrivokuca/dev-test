@@ -1,7 +1,7 @@
 //
 // Class	:	TIdentityUserBase.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	2025-02-20 13:35:27
+// Date		:	2025-07-08 15:42:21
 //
 
 using System;
@@ -24,6 +24,7 @@ namespace Ignyte.MOTB.DataLayer
 		public const string Username                  = "Username";
 		public const string Email                     = "Email";
 		public const string EmailConfirmed            = "EmailConfirmed";
+		public const string TermsAccepted             = "TermsAccepted";
 		public const string FirstName                 = "FirstName";
 		public const string LastName                  = "LastName";
 		public const string PasswordHash              = "PasswordHash";
@@ -65,6 +66,7 @@ namespace Ignyte.MOTB.DataLayer
 		private string         	_username                	= string.Empty;
 		private string         	_email                   	= string.Empty;
 		private bool           	_emailConfirmed          	= false;
+		private bool?          	_termsAccepted           	= false;
 		private string         	_firstName               	= string.Empty;
 		private string         	_lastName                	= string.Empty;
 		private string         	_passwordHash            	= string.Empty;
@@ -251,6 +253,24 @@ namespace Ignyte.MOTB.DataLayer
 			{
 			
 				_emailConfirmed = value; 
+			}
+		}
+      
+
+		
+		/// <summary>
+		/// This property is mapped to the "TermsAccepted" field.  If null, the database will use the default value.
+		/// </summary>
+		public bool? TermsAccepted
+		{
+			get 
+			{ 
+				return _termsAccepted;
+			}
+			set 
+			{
+			
+				_termsAccepted = value; 
 			}
 		}
       
@@ -1028,7 +1048,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1106,7 +1126,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1182,7 +1202,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1236,7 +1256,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1298,7 +1318,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1377,7 +1397,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1452,7 +1472,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1514,7 +1534,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1579,7 +1599,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1645,7 +1665,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1712,7 +1732,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1776,7 +1796,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1839,7 +1859,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1893,7 +1913,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1946,7 +1966,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1989,7 +2009,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2034,7 +2054,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2091,7 +2111,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2148,7 +2168,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2174,7 +2194,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2202,7 +2222,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2263,7 +2283,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2323,7 +2343,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2372,7 +2392,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2426,7 +2446,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2487,7 +2507,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2540,7 +2560,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2582,7 +2602,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2627,7 +2647,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2676,7 +2696,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2724,7 +2744,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2778,7 +2798,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2831,7 +2851,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2856,7 +2876,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2881,7 +2901,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2906,7 +2926,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2931,7 +2951,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2956,7 +2976,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2982,7 +3002,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3038,7 +3058,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3094,7 +3114,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3150,7 +3170,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3206,7 +3226,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3262,7 +3282,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3318,7 +3338,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3374,7 +3394,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3430,7 +3450,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3486,7 +3506,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3542,7 +3562,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3598,7 +3618,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3654,7 +3674,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3710,7 +3730,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3766,7 +3786,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3822,7 +3842,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3878,7 +3898,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3934,7 +3954,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3990,7 +4010,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4046,7 +4066,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4102,7 +4122,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4158,7 +4178,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4214,7 +4234,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4270,7 +4290,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4326,7 +4346,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4351,7 +4371,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4376,7 +4396,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4401,7 +4421,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4426,7 +4446,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4451,7 +4471,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4476,7 +4496,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4501,7 +4521,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4526,7 +4546,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4551,7 +4571,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4576,7 +4596,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4601,7 +4621,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4626,7 +4646,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4651,7 +4671,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4676,7 +4696,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4701,7 +4721,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4726,7 +4746,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4751,7 +4771,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4776,7 +4796,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4801,7 +4821,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4826,7 +4846,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4851,7 +4871,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4876,7 +4896,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4901,7 +4921,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4925,7 +4945,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4978,7 +4998,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5031,7 +5051,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5084,7 +5104,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5137,7 +5157,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5178,7 +5198,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5219,7 +5239,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5260,7 +5280,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5297,7 +5317,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5373,7 +5393,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5449,7 +5469,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5524,7 +5544,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM		Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5603,7 +5623,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5650,7 +5670,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5697,7 +5717,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5743,7 +5763,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5790,7 +5810,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5805,6 +5825,7 @@ namespace Ignyte.MOTB.DataLayer
 			obj.Username = rdr.GetString(rdr.GetOrdinal(TIdentityUserFields.Username));
 			obj.Email = rdr.GetString(rdr.GetOrdinal(TIdentityUserFields.Email));
 			obj.EmailConfirmed = rdr.GetBoolean(rdr.GetOrdinal(TIdentityUserFields.EmailConfirmed));
+			obj.TermsAccepted = rdr.GetBoolean(rdr.GetOrdinal(TIdentityUserFields.TermsAccepted));
 			obj.FirstName = rdr.GetString(rdr.GetOrdinal(TIdentityUserFields.FirstName));
 			obj.LastName = rdr.GetString(rdr.GetOrdinal(TIdentityUserFields.LastName));
 			obj.PasswordHash = rdr.GetString(rdr.GetOrdinal(TIdentityUserFields.PasswordHash));
@@ -5859,7 +5880,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5892,7 +5913,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5935,7 +5956,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			02-20-2025 1:35:27 PM				Created function
+		/// DLGenerator			07-08-2025 3:42:21 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -5963,6 +5984,12 @@ namespace Ignyte.MOTB.DataLayer
 
 			// Pass the value of '_emailConfirmed' as parameter 'EmailConfirmed' of the stored procedure.
 			dh.AddParameter("@EmailConfirmed", _emailConfirmed);
+
+			// Pass the value of '_termsAccepted' as parameter 'TermsAccepted' of the stored procedure.
+			if(_termsAccepted is not null)
+			  dh.AddParameter("@TermsAccepted", _termsAccepted);
+			else
+			  dh.AddParameter("@TermsAccepted", DBNull.Value );
 
 			// Pass the value of '_firstName' as parameter 'FirstName' of the stored procedure.
 			dh.AddParameter("@FirstName", _firstName);
