@@ -4,7 +4,8 @@ using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-
+using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components;
+using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -40,7 +41,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private string _renderMode = "unknown";
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
         private bool _showAddTournamentToTeam = false;
         private bool _showEditTournamentToTeam = false;
@@ -59,10 +60,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{key}");
         }
 
-        private void GoToTournamentBracketTwo(Guid? key)
+        private void GoToTournamentBracketTwo(Guid? key, BracketMode bracketMode)
         {
             if (key == null) return;
-            NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/view/{key}");
+
+            switch (bracketMode)
+            {
+                case BracketMode.Create:
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/create/{key}");
+                    break;
+                case BracketMode.Edit:
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/edit/{key}");
+                    break;
+                case BracketMode.View:
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/view/{key}");
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(bracketMode), bracketMode, null);
+            }
         }
 
         /// <summary>

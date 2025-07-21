@@ -1,6 +1,9 @@
 ﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+@using Microsoft.Extensions.Logging
 
+@inject ILogger<BracketTeam> Logger
 
 @if (IsEmpty || Team is null)
 {
@@ -26,10 +29,11 @@ else
         <div class="bracket-win-loss">@Team.OverallRecord</div>
         <div class="bracket-team-score">@ScoreText</div>
     </div>
+
 }
 
 @code {
-    [Parameter] public TeamTwo? Team { get; set; }
+    [Parameter] public Team? Team { get; set; }
     [Parameter] public bool IsEmpty { get; set; }
     [Parameter] public bool IsInFinalGame { get; set; }
     [Parameter] public int? Score { get; set; }
@@ -47,7 +51,7 @@ else
     {
         get
         {
-            if (WinnerSelected is false) return String.Empty;
+            if (WinnerSelected is false) return string.Empty;
 
             if (IsWinner is false) return "game-loser";
 
@@ -59,9 +63,8 @@ else
 
     private string ScoreText => (Score is not null ? Score.ToString() : string.Empty) ?? string.Empty;
 
-    private string Logo(TeamTwo t)
+    private string Logo(Team t)
     {
-        return string.IsNullOrEmpty(t.Logo) ? Constants.TeamLogos.Default : $"{TeamsLogoPath}{t.Logo}";
+        return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{TeamsLogoPath}{t.Icon}";
     }
-
 }

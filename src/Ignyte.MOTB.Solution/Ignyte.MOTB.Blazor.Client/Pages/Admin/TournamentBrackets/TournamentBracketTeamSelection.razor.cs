@@ -1,17 +1,11 @@
 ﻿using Microsoft.AspNetCore.Components;
-using Telerik.Blazor.Components;
-
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.MOTB.Blazor.Client.Services;
-
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.BusinessLayer.Brackets;
-
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes;
-
 using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Csla.Blazor;
 using Ignyte.MOTB.RazorComponents;

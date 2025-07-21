@@ -5,8 +5,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 
 public class GameTwo: Game
 {
-    public TeamTwo? Top { get; init; }
-    public TeamTwo? Bottom { get; init; }
+    public Team? Top { get; init; }
+    public Team? Bottom { get; init; }
     public int? TopScore { get; init; }
     public int? BottomScore { get; init; }
     public bool TopIsWinner { get; set; } = false;

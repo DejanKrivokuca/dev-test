@@ -136,7 +136,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="GroupListQueryPageObject"></param>
+        /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
         public GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject groupListQueryPageObject)
@@ -182,7 +182,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="GroupListQueryPageObject"></param>
+        /// <param name="groupListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
         public async Task<GroupListWithTotalCountModel> FetchPagedAsync(GroupListQueryPageObject groupListQueryPageObject)

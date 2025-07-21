@@ -20,7 +20,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
         private readonly Dictionary<string, bool> _entryEditStates = new();
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
         private string _nameFilter = string.Empty;
         private string _typeFilter = string.Empty;

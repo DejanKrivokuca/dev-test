@@ -59,7 +59,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
         {
             GameDTO gameDTO = new GameDTO()
             {
-                Key = this.Key,
+                //Key = this.Key,
                 TBracketKey = this.TBracketKey,
                 Team1TTeamKey = this.Team1TTeamKey,
                 Team1PreviousTGameKey = this.Team1PreviousTGameKey,

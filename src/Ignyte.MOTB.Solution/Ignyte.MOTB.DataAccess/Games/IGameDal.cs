@@ -1,9 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.Users;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Ignyte.MOTB.DataAccess.Games.Model;
+using Ignyte.MOTB.DataAccess.Games.Query;
 
 namespace Ignyte.MOTB.DataAccess.Games
 {
@@ -13,10 +9,14 @@ namespace Ignyte.MOTB.DataAccess.Games
 
         public Task<List<GameDTO>> FetchListAsync(Guid bracketKey);
         
+        GameListWithTotalCountModel FetchPaged(GameListQueryPageObject gameListQueryPageObject);
+        Task<GameListWithTotalCountModel> FetchPagedAsync(GameListQueryPageObject gameListQueryPageObject);
+
+        int FetchPagedTotalCount(GameListQueryPageObject gameListQueryPageObject);
+        Task<int> FetchPagedTotalCountAsync(GameListQueryPageObject gameListQueryPageObject);
+        
         public Task<GameDTO> UpdateAsync(GameDTO gameDTO);
-
         public Task<GameDTO> InsertAsync(GameDTO gameDTO);
-
         public Task<bool> DeleteAsync(Guid key);
     }
 }

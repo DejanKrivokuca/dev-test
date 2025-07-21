@@ -7,40 +7,83 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 {
     public static class BracketTreeBuilder
     {
+        
         /// <summary>
         /// 
         /// </summary>
         /// <param name="bracketData"></param>
-        /// <param name="totalTeams"></param>
+        /// <param name="bracketSize"></param>
         /// <returns></returns>
-        public static List<RoundTwo> BuildFullBracketTree(BracketData bracketData, int totalTeams)
+        public static List<RoundTwo> BuildFullBracketTree(BracketData bracketData, int bracketSize)
         {
             // rounds = ceil(log2(totalTeams)) to handle non-power-of-two brackets
-            int totalRounds = (int)Math.Ceiling(Math.Log(totalTeams, 2));
+            var totalRounds = (int)Math.Ceiling(Math.Log(bracketSize, 2));
 
-            var teams = bracketData.Teams.ToDictionary(t => t.Key,
-                t => new TeamTwo(t.Name, t.ShortName, t.Icon, t.Seed, t.ConferenceRecord, t.OverallRecord));
+            var teams = bracketData.Teams.ToDictionary(t => t.Key, t => t);
 
-            var byRoundGame = bracketData.Games.ToDictionary(g => (g.RoundNumber, g.GameNumber), g => g);
-            var byKey = bracketData.Games.ToDictionary(g => g.Key, g => g);
+            var byRoundGameDictionary = bracketData.Games.ToDictionary(g => (g.RoundNumber, g.GameNumber), g => g);
+            var byKeyGameDictionary = bracketData.Games.ToDictionary(g => g.Key, g => g);
 
             // The root slot is always gameNumber=1 in the top round
             // Prefer a single expression to avoid nullable issues
             Game rootGame;
-            if (byRoundGame.TryGetValue((totalRounds, 1), out var found))
+            if (byRoundGameDictionary.TryGetValue((totalRounds, 1), out var found))
                 rootGame = found;
             else
                 rootGame = new Game
                 {
-                    Key = Guid.NewGuid(),
                     RoundNumber = totalRounds,
                     GameNumber = 1,
                     DateTimeStart = DateTime.MinValue
                 };
-            var bracketTree = BuildNode(teams,rootGame.ToGameTwo(teams, rootGame.GameNumber, false), totalRounds,
-                byRoundGame, byKey);
+            var fullBracketTree = BuildNode(teams,rootGame.ToGameTwo(teams, rootGame.GameNumber, false), byKeyGameDictionary);
+            AssignParents(fullBracketTree);
             
-            return GetRounds(bracketTree, teams, totalRounds);
+            return GetRounds(fullBracketTree, teams, totalRounds);
+        }
+
+
+        /// <summary>
+        /// Recursively builds the bracket tree.
+        /// </summary>
+        /// <param name="teams"></param>
+        /// <param name="gameTwo"></param>
+        /// <param name="byKeyGameDictionary"></param>
+        /// <returns></returns>
+        private static BracketNode BuildNode(
+            Dictionary<Guid, Team> teams, GameTwo gameTwo,
+            Dictionary<Guid, Game> byKeyGameDictionary)
+        {
+            var me = gameTwo;
+            var node = new BracketNode { Data = me };
+
+            var prevRound = gameTwo.RoundNumber - 1;
+
+            if (prevRound < 1) return node;
+
+
+            var baseVirtualGameNumber = (me.VirtualGameNumber - 1) * 2;
+            // left child
+            if (gameTwo.Team1PreviousTGameKey.HasValue && byKeyGameDictionary.TryGetValue(gameTwo.Team1PreviousTGameKey.Value, out var leftGame))
+            {
+                node.Left = BuildNode(teams, leftGame.ToGameTwo(teams, baseVirtualGameNumber + 1), byKeyGameDictionary);
+            }
+            else
+            {
+                node.Left = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 1);
+            }
+
+            // right child
+            if (gameTwo.Team2PreviousTGameKey.HasValue && byKeyGameDictionary.TryGetValue(gameTwo.Team2PreviousTGameKey.Value, out var rightGame))
+            {
+                node.Right = BuildNode(teams, rightGame.ToGameTwo(teams, baseVirtualGameNumber + 2), byKeyGameDictionary);
+            }
+            else
+            {
+                node.Right = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 2);
+            }
+
+            return node;
         }
 
         /// <summary>
@@ -50,7 +93,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
         /// <param name="teams"></param>
         /// <param name="totalRounds"></param>
         /// <returns></returns>
-        private static List<RoundTwo> GetRounds(BracketNode bracketTree, Dictionary<Guid, TeamTwo> teams, int totalRounds)
+        private static List<RoundTwo> GetRounds(BracketNode bracketTree, Dictionary<Guid, Team> teams, int totalRounds)
         {
             var gamesList = FlattenIterativeBFS(bracketTree);
 
@@ -94,47 +137,63 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bracketData"></param>
+        /// <param name="bracketSize"></param>
+        /// <returns></returns>
+        public static List<RoundTwo> BuildEmptyBracketTree(BracketData bracketData, int bracketSize)
+        {
+            // rounds = ceil(log2(totalTeams)) to handle non-power-of-two brackets
+            var totalRounds = (int)Math.Ceiling(Math.Log(bracketSize, 2));
+
+            var teams = bracketData.Teams.ToDictionary(t => t.Key, t => t);
+
+            // The root slot is always gameNumber=1 in the top round
+            // Prefer a single expression to avoid nullable issues
+
+            var rootGame = new GameTwo()
+            {
+                RoundNumber = totalRounds,
+                GameNumber = 1,
+                DateTimeStart = DateTime.MinValue,
+                VirtualGameNumber = 1,
+                IsVirtual = true,
+                Team1TTeamKey = null,
+                Team2TTeamKey = null,
+                Team1PreviousTGameKey = null,
+                Team2PreviousTGameKey = null,
+                WinnerTTeamKey = null,
+                Team1Score = null,
+                Team2Score = null,
+                IsBye = false
+            };
+            
+            var emptyBracketTree = BuildEmptyNode(rootGame);
+            AssignParents(emptyBracketTree);
+
+            return GetRounds(emptyBracketTree, teams, totalRounds);
+        }
+
+        /// <summary>
         /// Recursively builds the bracket tree.
         /// </summary>
-        /// <param name="teams"></param>
-        /// <param name="g"></param>
-        /// <param name="totalRounds"></param>
-        /// <param name="byRoundGame"></param>
-        /// <param name="byKey"></param>
+        /// <param name="gameTwo"></param>
         /// <returns></returns>
-        private static BracketNode BuildNode(
-        Dictionary<Guid, TeamTwo> teams, GameTwo g, int totalRounds,
-            Dictionary<(int round, int gameNum), Game> byRoundGame,
-            Dictionary<Guid, Game> byKey)
+        private static BracketNode BuildEmptyNode(GameTwo gameTwo)
         {
-            var me = g;
-            var node = new BracketNode { Data = me };
+            var node = new BracketNode { Data = gameTwo };
 
-            var prevRound = g.RoundNumber - 1;
+            var prevRound = gameTwo.RoundNumber - 1;
 
             if (prevRound < 1) return node;
 
-
-            var baseVirtualGameNumber = (me.VirtualGameNumber - 1) * 2;
+            var baseVirtualGameNumber = (gameTwo.VirtualGameNumber - 1) * 2;
             // left child
-            if (g.Team1PreviousTGameKey.HasValue && byKey.TryGetValue(g.Team1PreviousTGameKey.Value, out var leftGame))
-            {
-                node.Left = BuildNode(teams, leftGame.ToGameTwo(teams, baseVirtualGameNumber + 1), totalRounds, byRoundGame, byKey);
-            }
-            else
-            {
-                node.Left = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 1, totalRounds, byRoundGame, byKey);
-            }
+            node.Left = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 1);
 
             // right child
-            if (g.Team2PreviousTGameKey.HasValue && byKey.TryGetValue(g.Team2PreviousTGameKey.Value, out var rightGame))
-            {
-                node.Right = BuildNode(teams, rightGame.ToGameTwo(teams, baseVirtualGameNumber + 2), totalRounds, byRoundGame, byKey);
-            }
-            else
-            {
-                node.Right = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 2, totalRounds, byRoundGame, byKey);
-            }
+            node.Right = BuildVirtualSubtree(prevRound, baseVirtualGameNumber + 2);
 
             return node;
         }
@@ -144,13 +203,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
         /// </summary>
         /// <param name="round"></param>
         /// <param name="virtualNumber"></param>
-        /// <param name="totalRounds"></param>
-        /// <param name="byRoundGame"></param>
-        /// <param name="byKey"></param>
         /// <returns></returns>
-        private static BracketNode BuildVirtualSubtree(int round, int virtualNumber, int totalRounds,
-            Dictionary<(int round, int gameNum), Game> byRoundGame,
-            Dictionary<Guid, Game> byKey)
+        private static BracketNode BuildVirtualSubtree(int round, int virtualNumber)
         {
             var placeholder = new GameTwo
             {
@@ -161,13 +215,27 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
                 IsVirtual = true
             };
             var node = new BracketNode { Data = placeholder };
-            if (round > 1)
-            {
-                var baseVirtualGameNumber = (virtualNumber - 1) * 2;
-                node.Left = BuildVirtualSubtree(round - 1, baseVirtualGameNumber + 1, totalRounds, byRoundGame, byKey);
-                node.Right = BuildVirtualSubtree(round - 1, baseVirtualGameNumber + 2, totalRounds, byRoundGame, byKey);
-            }
+            if (round <= 1) return node;
+            
+            var baseVirtualGameNumber = (virtualNumber - 1) * 2;
+            node.Left = BuildVirtualSubtree(round - 1, baseVirtualGameNumber + 1);
+            node.Right = BuildVirtualSubtree(round - 1, baseVirtualGameNumber + 2);
             return node;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="node"></param>
+        /// <param name="parent"></param>
+        private static void AssignParents(BracketNode? node, BracketNode? parent = null)
+        {
+            if (node == null) return;
+
+            node.Parent = parent;
+
+            AssignParents(node.Left, node);
+            AssignParents(node.Right, node);
         }
 
         /// <summary>
@@ -208,7 +276,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
         /// </summary>
         /// <param name="root"></param>
         /// <returns></returns>
-        public static IEnumerable<GameTwo> FlattenIterativeBFS(BracketNode? root)
+        private static IEnumerable<GameTwo> FlattenIterativeBFS(BracketNode? root)
         {
             if (root is null)
                 return [];

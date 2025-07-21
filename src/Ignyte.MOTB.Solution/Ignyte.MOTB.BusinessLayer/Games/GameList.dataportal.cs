@@ -1,7 +1,7 @@
 ﻿using Csla;
-using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.Games;
-using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.Games.Query;
+using System.Text.Json;
 
 namespace Ignyte.MOTB.BusinessLayer.Games
 {
@@ -19,6 +19,23 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                 {
                     Add(await portal.FetchChildAsync(item));
                 }
+            }
+        }
+
+        [Fetch]
+        private void Fetch(string jsonData, string emptyElement, [Inject] IGameDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
+        {
+
+            using (LoadListMode)
+            {
+                var portal = childPortalFactory.GetPortal<Game>();
+                // Deserialize the JSON data
+                var myData = JsonSerializer.Deserialize<GameListQueryPageObject>(jsonData);
+                if (myData == null) return;
+                var entryListWithTotalCountModel = dal.FetchPaged(myData);
+
+                foreach (var item in entryListWithTotalCountModel.GameList)
+                    Add(portal.FetchChild(item));
             }
         }
 

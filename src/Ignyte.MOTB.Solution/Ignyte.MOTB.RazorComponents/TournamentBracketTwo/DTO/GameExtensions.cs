@@ -32,7 +32,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.DTO
 
         public static GameTwo ToGameTwo(
             this Game game,
-            Dictionary<Guid, TeamTwo> teams,
+            Dictionary<Guid, Team> teams,
             int virtualGameNumber = -1, // Default value or custom logic
             bool isVirtual = false // Default value or custom logic
         )
