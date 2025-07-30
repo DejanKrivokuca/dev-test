@@ -310,3 +310,25 @@ function letsSpin() {
     document.getElementById('wheel').style.transform = "rotate("+deg+"deg)";
   
 }
+
+// Tournament Challenge Modal Image Display Logic
+const tournamentChallengeModal = document.getElementById('tournamentChallengeModal');
+
+tournamentChallengeModal.addEventListener('show.bs.modal', function (event) {
+	const button = event.relatedTarget;
+	const idValue = button.getAttribute('data-bs-id');
+	const imageId = 'tournamentChallengeImage';
+	const imageIdToShow = imageId + idValue;
+	const modalBody = tournamentChallengeModal.querySelector('.modal-body');
+
+	const imageAllElements = modalBody.querySelectorAll('img[id^="' + imageId + '"]');
+	imageAllElements.forEach((imageItem) => {
+		console.log(imageItem.id)
+		if (imageItem.id == imageIdToShow) {
+			imageItem.style.display = 'block';
+		}
+		else {
+			imageItem.style.display = 'none'
+		}
+	})
+});

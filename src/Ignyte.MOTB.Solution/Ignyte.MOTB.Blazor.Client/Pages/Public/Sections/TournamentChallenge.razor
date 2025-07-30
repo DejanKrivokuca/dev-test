@@ -21,15 +21,11 @@
                                 {
                                     <div class="col-lg-4">
                                         <div class="bracket-image">
-                                            @if (bracket.Id == 1)
-                                            {
-                                                <img src="@bracket.ImageUrl" alt="Bracket Image" type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" />
-                                                <i class="icon-hover fa-regular fa-magnifying-glass"></i>
-                                            }
-                                            else
-                                            {
-                                                <img src="@bracket.ImageUrl" alt="Bracket Image" />
-                                            }
+                                            <img src="@bracket.ImageUrl" alt="Bracket Image" type="button"
+                                                 data-bs-toggle="modal"
+                                                 data-bs-id="@bracket.Id"
+                                                 data-bs-target="#tournamentChallengeModal" />
+                                            <i class="icon-hover fa-regular fa-magnifying-glass"></i>
                                         </div>
                                     </div>
                                     <div class="col-lg-8">
@@ -51,7 +47,11 @@
                                     </div>
                                     <div class="col-lg-4">
                                         <div class="bracket-image">
-                                            <img src="@bracket.ImageUrl" alt="Bracket Image" />
+                                            <img src="@bracket.ImageUrl" alt="Bracket Image" type="button"
+                                                 data-bs-toggle="modal"
+                                                 data-bs-id="@bracket.Id"
+                                                 data-bs-target="#tournamentChallengeModal" />
+                                            <i class="icon-hover fa-regular fa-magnifying-glass"></i>
                                         </div>
                                     </div>
                                 }
@@ -71,21 +71,22 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade modal-popup-image" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade modal-popup-image" id="tournamentChallengeModal" tabindex="-1" aria-labelledby="tournamentChallengeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <h1 class="modal-title fs-5" id="tournamentChallengeModalLabel">Modal title</h1>
                     <button type="button" class="btn-close fade-in-05" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center">
                     <div class="container-fluid">
-                        <img src="assets/images/bracket-image1-big.jpg" class="img-fluid mx-auto" alt="" />
+                        @foreach (var bracket in Brackets)
+                        {
+                            <img id="@GetImageId(bracket)" src="@bracket.ImageBigUrl" class="img-fluid mx-auto" alt="" style="display:none;" />
+                        }
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-
 </section>
