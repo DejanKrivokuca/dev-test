@@ -127,6 +127,24 @@ $(document).ready(function (e) {
 			}
 		}
 	});
+
+	// Tournament Challenge Modal Image Display Logic
+	const tournamentChallengeModal = document.getElementById('tournamentChallengeModal');
+	if (tournamentChallengeModal) {
+		tournamentChallengeModal.addEventListener('show.bs.modal', (event) => {
+			const button = event.relatedTarget;
+			const idValue = button?.getAttribute('data-bs-id');
+			const imagePrefix = 'tournamentChallengeImage';
+			const imageIdToShow = `${imagePrefix}${idValue}`;
+			const modalBody = tournamentChallengeModal.querySelector('.modal-body');
+
+			const imageElements = modalBody.querySelectorAll(`img[id^="${imagePrefix}"]`);
+
+			imageElements.forEach((img) => {
+				img.style.display = img.id === imageIdToShow ? 'block' : 'none';
+			});
+		});
+	}
 });
 
 
@@ -311,24 +329,4 @@ function letsSpin() {
   
 }
 
-// Tournament Challenge Modal Image Display Logic
-const tournamentChallengeModal = document.getElementById('tournamentChallengeModal');
 
-tournamentChallengeModal.addEventListener('show.bs.modal', function (event) {
-	const button = event.relatedTarget;
-	const idValue = button.getAttribute('data-bs-id');
-	const imageId = 'tournamentChallengeImage';
-	const imageIdToShow = imageId + idValue;
-	const modalBody = tournamentChallengeModal.querySelector('.modal-body');
-
-	const imageAllElements = modalBody.querySelectorAll('img[id^="' + imageId + '"]');
-	imageAllElements.forEach((imageItem) => {
-		console.log(imageItem.id)
-		if (imageItem.id == imageIdToShow) {
-			imageItem.style.display = 'block';
-		}
-		else {
-			imageItem.style.display = 'none'
-		}
-	})
-});

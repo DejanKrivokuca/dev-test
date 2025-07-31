@@ -3024,24 +3024,6 @@
         line-height: 30px;
     }
 
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 292px;
-        width: 459px;
-    }
-
-    .bracket-left-image-text-card-section .bracket-image {
-        left: 12%;
-    }
-
-    .bracket-right-image-text-card-section .bracket-image {
-        right: -27%;
-        margin-right: initial;
-    }
-
-    .bracket-left-image-text-card-total-section {
-        margin-bottom: 30px;
-    }
-
     .latest-scores-section {
         margin: 40px 0px;
     }
@@ -3081,10 +3063,6 @@
 
     .home-banner-slider .owl-prev {
         left: 5%;
-    }
-
-    .tournament-challenge-destination-section .bracket-image img {
-        width: 100%;
     }
 
     .interior-section {
@@ -3217,14 +3195,6 @@
         line-height: 27px;
     }
 
-    .bracket-left-image-text-card-section .bracket-image {
-        left: 12%;
-    }
-
-    .bracket-left-image-text-card-section {
-        padding: 56px 20px 49px 5%;
-    }
-
     .bracket-text h5 {
         font-size: 22px;
         margin-bottom: 7px;
@@ -3239,19 +3209,6 @@
         font-size: 15px;
         line-height: 27px;
     }
-
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 260px;
-    }
-
-    .bracket-right-image-text-card-section {
-        padding: 40px 8% 40px 40px;
-    }
-
-        .bracket-right-image-text-card-section .bracket-image {
-            right: -29%;
-            margin-right: initial;
-        }
 
     .latest-scores-inner-card-section {
         padding: 20px 12px;
@@ -3313,9 +3270,6 @@
 
 /* Medium devices (tablets, less than 992px) */
 @media (max-width: 991.98px) {
-    .main-banner-image img {
-        /*height: 330px;*/
-    }
 
     .banner-basketball-team-list {
         margin: 7px 0px;
@@ -3341,14 +3295,6 @@
         font-size: 21px;
     }
 
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 212px;
-    }
-
-    .bracket-left-image-text-card-section {
-        padding: 30px 20px 14px 35%;
-    }
-
     .bracket-text h5 {
         font-size: 19px;
     }
@@ -3368,10 +3314,6 @@
 
     .tournament-challenge-destination-section {
         margin: 30px 0px;
-    }
-
-    .bracket-right-image-text-card-section {
-        padding: 23px 35% 23px 28px;
     }
 
     .latest-scores-section {
@@ -3433,10 +3375,6 @@
     .main-banner-text h1 {
         font-size: 25px;
         line-height: 37px;
-    }
-
-    .tournament-challenge-destination-section .bracket-image img {
-        height: 163px;
     }
 
     .latest-scores-name h5 {
@@ -3504,57 +3442,6 @@
     .section-title-text h4 {
         font-size: 20px;
         line-height: 32px;
-    }
-
-    .bracket-left-image-text-card-section .bracket-image {
-        position: relative;
-        top: inherit;
-        left: inherit;
-        transform: inherit;
-        margin-bottom: 10px;
-    }
-
-    .bracket-left-image-text-card-section {
-        padding: 14px;
-        margin: 0px !important;
-    }
-
-    .bracket-image-text-total-section {
-        margin-top: 0px;
-    }
-
-    .bracket-right-image-text-card-section .bracket-image {
-        position: relative;
-        top: inherit;
-        right: inherit;
-        transform: inherit;
-        margin-bottom: 10px;
-    }
-
-    .bracket-right-image-text-card-section {
-        padding: 14px;
-        margin: 0px !important;
-    }
-
-        .bracket-left-image-text-card-section .bracket-image,
-        .bracket-right-image-text-card-section .bracket-image {
-            padding-top: 72%;
-        }
-
-            .bracket-left-image-text-card-section .bracket-image img,
-            .bracket-right-image-text-card-section .bracket-image img {
-                position: absolute;
-                left: 0;
-                top: 0;
-                height: 100%;
-            }
-
-        .bracket-right-image-text-card-section .row {
-            flex-direction: column-reverse;
-        }
-
-    .bracket-left-image-text-card-total-section {
-        margin-bottom: 22px !important;
     }
 
     .latest-scores-section {

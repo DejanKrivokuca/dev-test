@@ -810,6 +810,10 @@ body > .main-wrapper {
     font-weight: 400;
 }
 
+.bracket-text {
+    position: relative;
+}
+
 .bracket-text h5 {
     font-family: 'Conthrax Sb';
     font-weight: normal;
@@ -835,62 +839,113 @@ body > .main-wrapper {
     margin-bottom: 0px;
 }
 
-.bracket-left-image-text-card-section {
-    background: var(--col-darker-gray);
-    border-radius: 10px;
-    padding: 65px 40px 65px 2%;
+.bracket-left-image-text-card-section,
+.bracket-right-image-text-card-section {
+    margin-bottom: 60px;
     position: relative;
-    margin-left: 7%;
+}
+
+    .bracket-left-image-text-card-section:last-child,
+    .bracket-right-image-text-card-section:last-child {
+        margin-bottom: 40px;
+    }
+
+    .bracket-left-image-text-card-section::before,
+    .bracket-right-image-text-card-section::before {
+        display: block;
+        content: "";
+        position: absolute;
+        left: 5%;
+        right: 0;
+        top: -20px;
+        bottom: -20px;
+        background: var(--col-darker-gray);
+        border-radius: 10px;
+    }
+
+    .bracket-right-image-text-card-section::before {
+        left: 0;
+        right: 5%;
+    }
+
+.bracket-home-paragraph-with-image {
+    display: flex;
+    align-items: center;
 }
 
 .tournament-challenge-destination-section .bracket-image img {
-    width: 100%;
-    height: 354px;
+    width: auto;
+    height: auto;
+    max-width: 100%;
     border-radius: 10px;
     object-fit: cover;
-    object-position: top center;
+    object-position: center;
+    transition: all 0.2s ease-in-out;
 }
 
-.bracket-left-image-text-card-section .bracket-image {
-    position: absolute;
-    top: 50%;
-    left: 12%;
-    transform: translate(-50%, -50%);
-}
-
-    .bracket-left-image-text-card-section .bracket-image img {
-        object-fit: cover;
-        object-position: center;
-    }
-
-.bracket-right-image-text-card-section {
-    background: var(--col-darker-gray);
-    border-radius: 10px;
-    padding: 65px 5% 65px 40px;
+.bracket-left-image-text-card-section .bracket-image,
+.bracket-right-image-text-card-section .bracket-image {
+    flex-shrink: 0;
+    margin-right: 20px;
     position: relative;
-    margin-right: 7%;
 }
 
-    .bracket-right-image-text-card-section .bracket-image {
-        position: absolute;
-        top: 50%;
-        right: -28%;
-        transform: translate(-50%, -50%);
-    }
-
-.bracket-left-image-text-card-total-section {
-    margin-bottom: 44px;
+.bracket-right-image-text-card-section .bracket-image {
+    margin-right: 0;
+    margin-left: 20px;
 }
-
-    .bracket-left-image-text-card-total-section:last-child {
-        margin-bottom: 0px;
-    }
 
 .bracket-image-text-total-section {
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .tournament-challenge-destination-section .bracket-image {
+        max-width: 300px;
+    }
+}
+
+@media (min-width: 768px) {
+    .bracket-left-image-text-card-section {
+        padding-left: 0;
+        padding-right: 20px;
+    }
+
+    .bracket-right-image-text-card-section {
+        padding-left: 20px;
+        padding-right: 0;
+    }
+
+        .bracket-left-image-text-card-section:last-child,
+        .bracket-right-image-text-card-section:last-child {
+            margin-bottom: 20px;
+        }
+}
+
+@media (max-width: 767.98px) {
+    .bracket-home-paragraph-with-image {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bracket-right-image-text-card-section .bracket-text {
+        order: 2;
+    }
+
+    .bracket-left-image-text-card-section::before,
+    .bracket-right-image-text-card-section::before {
+        left: 0;
+        right: 0;
+    }
+
+    .bracket-left-image-text-card-section .bracket-image,
+    .bracket-right-image-text-card-section .bracket-image {
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
 /* tournament-challenge-destination-section css end*/
+
 /* latest-scores-section css start */
 .latest-scores-section {
     margin: 60px 0px;
@@ -1747,6 +1802,22 @@ body > .main-wrapper {
     transition: all 0.2s ease-in-out;
 }
 
+    .main-wrapper > .container,
+    .main-wrapper > [class*="container"],
+    .main-wrapper > section > [class*="container"],
+    .header > .container,
+    .tournament-challenge-destination-section > .container,
+    .bracket-image-text-total-section > .container,
+    .individual-group-table-section > .container,
+    .group-name-short-name-pricing-field-section > .container,
+    .official-tournament-dashboard-group-card-total-section > .container,
+    .official-tournament-dashboard-my-group-section > .container,
+    .select-view-bracket-section > .container,
+    .tournament-card-total-section > .container,
+    .official-tournament-dashboard-search-card-section > .container {
+        max-width: 1920px !important;
+    }
+
 .sticky {
     top: 0 !important;
     background-color: var(--col-black);
@@ -2206,7 +2277,7 @@ body > .main-wrapper {
             margin-top: 0.5rem;
         }
 
-@media (max-width: 1620px) {
+@media (max-width: 2200px) {
     .user-avatar .dropdown-menu {
         left: auto;
         transform: none;
@@ -3820,7 +3891,7 @@ select option:hover {
 
 .official-tournament-dashboard-group-card-section-two {
     width: 100%;
-    background: #fff;
+    background: var(--col-darker-gray);
     padding: 38px 25px;
     display: inline-block;
     border-radius: 6px;
@@ -3847,11 +3918,13 @@ select option:hover {
     border-radius: 9px;
     font-size: 20px;
     font-weight: 600;
+    background-color: var(--col-prussian-washed);
+    color: var(--col-white);
 }
 
     .official-tournament-card-bottom-btn a:hover {
-        background: #181E47;
-        color: #fff;
+        background-color: var(--col-prussian-washed-dark);
+        color: var(--col-white);
     }
 
 .view-entries-btn {
