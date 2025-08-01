@@ -4,10 +4,8 @@
 
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 
 @inherits CustomComponentBase
-@inject TournamentStateService StateInstance
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -15,43 +13,32 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group App...</p>
+            <p>Loading Bracket App...</p>
         </h4>
     </StaticText>
 }
-else if (gameListVM.Model == null || _tournament == null)
+else if (gameListVM.Model == null || _tournament == null || CurrentBracketData == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group Data...</p>
+            <p>Loading Bracket Data...</p>
         </h4>
     </StaticText>
 }
 else
 {
     <TelerikRootComponent>
-        @if (CurrentBracketData != null && _tournament != null)
-        {
-            <div class="container-fluid container-lg pt-3">
-                <FadeInUpTitle>Tournament@_tournament?.Name - Bracket first edit</FadeInUpTitle>
+        <div class="main-title container-fluid container-lg pt-3">
+            <FadeInUpTitle>Tournament @_tournament?.Name - Bracket create</FadeInUpTitle>
+        </div>
+        <Bracket @ref="@_bracketReference" BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.Create"></Bracket>
+        <div class="container-fluid container-lg">
+            <div class="group-create-cancel-create-btn mb-4">
+                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick="@(() => GoToTournamentBracketTwo(Key, BracketMode.View))">Go To View</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick="@(() => GoToTournamentBracketTwo(Key, BracketMode.ScoresWinners))">Go To Scores & Winners</button>
+                <button disabled="@_bracketSizeNotValid" class="create-btn my-1" @onclick=@SaveBracket>Save</button>
             </div>
-            <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData" Mode="BracketMode.Create"></Bracket>
-            <div class="container-fluid container-lg">
-                <div class="group-create-cancel-create-btn mb-4">
-                    <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
-                    <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick=@GoToPickWinners>Go to Pick winners</button>
-                    <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick="@(() => GoToTournamentBracketTwo(Key, BracketMode.View))">Go To View</button>
-                    <button disabled="@_bracketSizeNotValid" class="create-btn my-1" @onclick=@SaveBracket>Save initial teams position</button>
-                </div>
-            </div>
-        }
-        else
-        {
-            <div class="container-fluid container-lg pt-3">
-                <div class="row">
-                    <h2>Loading bracket...</h2>
-                </div>
-            </div>
-        }
+        </div>
     </TelerikRootComponent>
 }

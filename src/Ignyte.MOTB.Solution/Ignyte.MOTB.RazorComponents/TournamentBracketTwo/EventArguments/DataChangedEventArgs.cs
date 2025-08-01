@@ -1,4 +1,4 @@
-﻿namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services;
+﻿namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.EventArguments;
 
 public sealed class DataChangedEventArgs : EventArgs
 {
@@ -11,13 +11,13 @@ public sealed class DataChangedEventArgs : EventArgs
     public int SourceRoundNumber { get; }
 
 
-    public DataChangedEventArgs(string destinationId, int destinationVirtualGameNumber, int destinationRoundNumber, string sourceId, int sourceVirtualGameNumber, int sourceRoundNumber)
+    public DataChangedEventArgs(string destinationId, int destinationRoundNumber, int destinationVirtualGameNumber, string sourceId, int sourceRoundNumber, int sourceVirtualGameNumber)
     {
         DestinationId = destinationId;
-        DestinationVirtualGameNumber = destinationVirtualGameNumber;
         DestinationRoundNumber = destinationRoundNumber;
+        DestinationVirtualGameNumber = destinationVirtualGameNumber;
         SourceId = sourceId;
-        SourceVirtualGameNumber = sourceVirtualGameNumber;
         SourceRoundNumber = sourceRoundNumber;
+        SourceVirtualGameNumber = sourceVirtualGameNumber;
     }
 }

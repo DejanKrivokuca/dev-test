@@ -260,11 +260,11 @@ body > .main-wrapper {
     padding-top: 83px;
 }
 
-@media (max-width: 430px) {
+/*@media (max-width: 430px) {
     body > .main-wrapper {
         padding-top: 72px;
     }
-}
+}*/
 
 .main-wrapper {
     width: 100%;

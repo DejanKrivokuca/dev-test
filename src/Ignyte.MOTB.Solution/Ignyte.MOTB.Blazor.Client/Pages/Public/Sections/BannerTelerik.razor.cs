@@ -1,8 +1,12 @@
 ﻿using Csla.State;
+
 using Ignyte.MOTB.DataAccess.Banners.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
+
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
@@ -15,36 +19,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
         private DotNetObjectReference<BannerTelerik>? _objRef;
 
         private List<BannerModel> _banners = new List<BannerModel>();
-
-
+        
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
         protected override async Task OnInitializedAsync()
         {
+            await base.OnInitializedAsync();
+
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            await base.OnInitializedAsync();
-
-            var mainBannerListQueryPageObject = new BannerListQueryPageObject() { IsActiveSearchTerm = true };
-            var mainJsonData = JsonConvert.SerializeObject(mainBannerListQueryPageObject);
-            await vmBannerList.RefreshAsync(() => bannerListPortal.FetchAsync(mainJsonData, ""));
-            var activeBanners = vmBannerList.Model.OrderBy(b => b.ViewOrderIndex).ToList();
-
-            _banners = activeBanners.Select(b => new BannerModel
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                ImageUrl = $"/assets/{EnvironmentPath}images/tournaments/{b.ImageUrl ?? string.Empty}",
-                Title = b.Title,
-                DescriptionList = b.Description?.Split('|').ToList() ?? new List<string>(), // Convert array to List<string> and handle null
-                ButtonText = b.ButtonText ?? string.Empty,
-                ButtonLink = b.ButtonUrl ?? string.Empty,
-                CSSClass = b.CSSClass,
-                MainBannerBtnFadeInUpDelay = "1900ms",
-                BannerBasketballTeamListFadeInUpDelay = "1700ms",
-                FadeInUpDelay = "1500ms"
-            }).ToList();
+                IsInteractive = true;
+
+                var mainBannerListQueryPageObject = new BannerListQueryPageObject() { IsActiveSearchTerm = true };
+                var mainJsonData = JsonConvert.SerializeObject(mainBannerListQueryPageObject);
+                await vmBannerList.RefreshAsync(() => bannerListPortal.FetchAsync(mainJsonData, ""));
+
+                var activeBanners = new List<Ignyte.MOTB.BusinessLayer.Banners.Banner>();
+                if (vmBannerList.Model != null)
+                {
+                    activeBanners = vmBannerList.Model.OrderBy(b => b.ViewOrderIndex).ToList();
+                }
+
+                _banners = activeBanners.Select(b => new BannerModel
+                {
+                    ImageUrl = $"/assets/{EnvironmentPath}images/tournaments/{b.ImageUrl ?? string.Empty}",
+                    Title = b.Title,
+                    DescriptionList =
+                        b.Description?.Split('|').ToList() ??
+                        new List<string>(), // Convert array to List<string> and handle null
+                    ButtonText = b.ButtonText ?? string.Empty,
+                    ButtonLink = b.ButtonUrl ?? string.Empty,
+                    CSSClass = b.CSSClass,
+                    MainBannerBtnFadeInUpDelay = "1900ms",
+                    BannerBasketballTeamListFadeInUpDelay = "1700ms",
+                    FadeInUpDelay = "1500ms"
+                }).ToList();
+            }
         }
 
         /// <summary>

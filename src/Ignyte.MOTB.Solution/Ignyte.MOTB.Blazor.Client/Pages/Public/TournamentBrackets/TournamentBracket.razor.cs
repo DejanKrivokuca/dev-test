@@ -82,7 +82,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
             };
         }
 
-        string getCssUpdate(BracketDto.BracketData bracketData)
+        string GetCssUpdate(BracketDto.BracketData bracketData)
         {
             var result = string.Empty;
             switch (bracketData.BracketType)
@@ -100,7 +100,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
 
         private int GetBracketSize()
         {
-            return _tournament != null ? _tournament.BracketSize : 0;
+            return _tournament?.BracketSize ?? 0;
         }
     }
 }

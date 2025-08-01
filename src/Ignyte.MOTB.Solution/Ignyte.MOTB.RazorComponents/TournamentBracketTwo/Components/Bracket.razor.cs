@@ -2,7 +2,6 @@
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 using Microsoft.AspNetCore.Components;
-using System.ComponentModel.Design;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 {
@@ -14,9 +13,11 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [Parameter] public bool RightToLeft { get; set; }
 
         [Parameter] public BracketMode Mode { get; set; } = BracketMode.View;
+        [Parameter] public bool ForCustomer { get; set; } = false;
 
         protected override async Task OnInitializedAsync()
         {
+            StateInstance.CurrentBracketData = CurrentBracketData;
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
         }
@@ -35,6 +36,11 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
                 _ => "tournamentbracket-bracket-scrollable-down-lg"
             };
             return result;
+        }
+        
+        public void Refresh()
+        {
+            StateInstance.PopulateBracketData(CurrentBracketData);
         }
 
         string GetCssClassForBiggerBrackets(BracketData? bracketData)

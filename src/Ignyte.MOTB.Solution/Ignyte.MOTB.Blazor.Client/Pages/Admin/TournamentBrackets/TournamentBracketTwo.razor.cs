@@ -38,6 +38,7 @@ public partial class TournamentBracketTwo : CustomComponentBase
     private string _renderMode = "unknown";
 
     private BracketData? CurrentBracketData { get; set; }
+    private Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components.Bracket _bracketReference = new Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components.Bracket();
 
     protected override async Task OnInitializedAsync()
     {
@@ -118,11 +119,6 @@ public partial class TournamentBracketTwo : CustomComponentBase
     /// <returns></returns>
     private async Task SaveBracket()
     {
-        if (CurrentBracketData != null)
-        {
-            CurrentBracketData.Games = StateInstance.GetBracketData(CurrentBracketData);
-        }
-
         // ValueTuple
         var dict = new Dictionary<(int RoundNumber, int GameNumber), Guid?>();
         if (CurrentBracketData == null)
@@ -138,7 +134,7 @@ public partial class TournamentBracketTwo : CustomComponentBase
             {
                 dict[(game.RoundNumber, game.GameNumber)] = game.Key;
             }
-            var noGames = gameListVM.Model != null && (gameListVM.Model.Count == 0);
+            var noGames = gameListVM.Model is { Count: 0 };
 
             await InsertUpdateGamesInDB(dict, CurrentBracketData);
 
@@ -208,6 +204,11 @@ public partial class TournamentBracketTwo : CustomComponentBase
 
                 gameVM.Model.Team1TTeamKey = gameBracketData.Team1TTeamKey;
                 gameVM.Model.Team2TTeamKey = gameBracketData.Team2TTeamKey;
+                gameVM.Model.Team1PreviousTGameKey = gameBracketData.Team1PreviousTGameKey;
+                gameVM.Model.Team2PreviousTGameKey = gameBracketData.Team2PreviousTGameKey;
+                gameVM.Model.WinnerTTeamKey = gameBracketData.WinnerTTeamKey;
+                gameVM.Model.Team1Score = gameBracketData.Team1Score;
+                gameVM.Model.Team2Score = gameBracketData.Team2Score;
                 gameVM.Model.DateTimeStart = DateTime.Now;
 
                 await gameVM.SaveAsync();
@@ -264,6 +265,9 @@ public partial class TournamentBracketTwo : CustomComponentBase
                 break;
             case BracketMode.View:
                 NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/view/{key}");
+                break;
+            case BracketMode.ScoresWinners:
+                NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/scoreswinners/{key}");
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(bracketMode), bracketMode, null);

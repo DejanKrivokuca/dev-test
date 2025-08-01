@@ -3,7 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Brackets;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
-using Ignyte.MOTB.RazorComponents;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Microsoft.AspNetCore.Components;
@@ -26,49 +26,56 @@ public partial class TournamentBracketTwoView : CustomComponentBase
 
     private Tournament? _tournament;
 
+    private bool IsInteractive { get; set; }
+    private string _renderMode = "unknown";
+
     private BracketData? CurrentBracketData { get; set; }
+    private Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components.Bracket _bracketReference = new Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components.Bracket();
 
     protected override async Task OnInitializedAsync()
     {
         // Every page _must_ initialize the state manager
         await StateManagerInstance.InitializeAsync();
 
-        _tournament = await tournamentPortal.FetchAsync(Key);
+        var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+        _renderMode = localRenderMode.ToString();
 
-        //var filler = new BracketGameDBFiller(gameListPortal, gameListVM, gamePortal, gameVM);
-        //await filler.CheckAndAddNonexistentGamesInDb(_tournament.MasterTBracketKey,
-        //    BracketService.GetBracketType(_tournament.BracketSize));
-
-        await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(_tournament.MasterTBracketKey));
-        var tournamentTeams = await tournamentToTeamListPortal.FetchAsync(Key);
-
-        CurrentBracketData = new BracketData
+        if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
         {
-            BracketKey = _tournament.MasterTBracketKey,
-            BracketType = BracketService.GetBracketType(_tournament.BracketSize),
-            Games = gameListVM.Model.Select(g => new BracketDto.Game
+            IsInteractive = true;
+            _tournament = await tournamentPortal.FetchAsync(Key);
+
+            await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(_tournament.MasterTBracketKey));
+            var tournamentTeams = await tournamentToTeamListPortal.FetchAsync(Key);
+
+            CurrentBracketData = new BracketData
             {
-                Key = g.Key ?? Guid.Empty,
-                Team1TTeamKey = g.Team1TTeamKey,
-                Team2TTeamKey = g.Team2TTeamKey,
-                Team1PreviousTGameKey = g.Team1PreviousTGameKey,
-                Team2PreviousTGameKey = g.Team2PreviousTGameKey,
-                WinnerTTeamKey = g.WinnerTTeamKey,
-                Team1Score = g.Team1Score,
-                Team2Score = g.Team2Score,
-                RoundNumber = g.RoundNumber,
-                GameNumber = g.GameNumber
-            }).ToList(),
-            Teams = tournamentTeams.Select(tt => new Team
-            {
-                Key = tt.TTeamKey,
-                Name = tt.TeamName,
-                ShortName = tt.TeamShortName,
-                Seed = tt.Seed,
-                OverallRecord = tt.OverallRecord,
-                ConferenceRecord = tt.ConferenceRecord
-            }).ToList()
-        };
+                BracketKey = _tournament.MasterTBracketKey,
+                BracketType = BracketService.GetBracketType(_tournament.BracketSize),
+                Games = gameListVM.Model.Select(g => new BracketDto.Game
+                {
+                    Key = g.Key ?? Guid.Empty,
+                    Team1TTeamKey = g.Team1TTeamKey,
+                    Team2TTeamKey = g.Team2TTeamKey,
+                    Team1PreviousTGameKey = g.Team1PreviousTGameKey,
+                    Team2PreviousTGameKey = g.Team2PreviousTGameKey,
+                    WinnerTTeamKey = g.WinnerTTeamKey,
+                    Team1Score = g.Team1Score,
+                    Team2Score = g.Team2Score,
+                    RoundNumber = g.RoundNumber,
+                    GameNumber = g.GameNumber
+                }).ToList(),
+                Teams = tournamentTeams.Select(tt => new Team
+                {
+                    Key = tt.TTeamKey,
+                    Name = tt.TeamName,
+                    ShortName = tt.TeamShortName,
+                    Seed = tt.Seed,
+                    OverallRecord = tt.OverallRecord,
+                    ConferenceRecord = tt.ConferenceRecord
+                }).ToList()
+            };
+        }
     }
 
     private int GetBracketSize()
@@ -79,6 +86,6 @@ public partial class TournamentBracketTwoView : CustomComponentBase
     private void GoToTournament()
     {
         if (Key == Guid.Empty) return;
-        NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{Key}");
+        NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/create/{Key}");
     }
 }

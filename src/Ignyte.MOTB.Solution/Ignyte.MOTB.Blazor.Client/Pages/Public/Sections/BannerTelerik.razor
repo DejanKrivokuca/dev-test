@@ -4,49 +4,66 @@
 @inject IDataPortal<BannerList> bannerListPortal
 @inject ViewModel<BannerList> vmBannerList
 
-<section class="main-banner-slider-section">
-    <TelerikCarousel Data="@_banners" Height="@_bannerHeight" AutomaticPageChange="false" >
-        <Template>
-           @*  <div class="item"> *@
-            <div class="home-page-main-banner @context.CSSClass">
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Traditional Entry App...</p>
+    </StaticText>
+}
+else if (vmBannerList.Model == null)
+{
+    <StaticText>
+        <p>Loading Traditional Entry Data...</p>
+    </StaticText>
+}
+else
+{
+    <section class="main-banner-slider-section">
+        <TelerikCarousel Data="@_banners" Height="@_bannerHeight" AutomaticPageChange="false">
+            <Template>
+                @*  <div class="item"> *@
+                <div class="home-page-main-banner @context.CSSClass">
                     <div class="main-banner-image">
-                    <div class="banner-slogans d-none">
-                        <span class="banner-slogan bs-left">The Biggest Sports Tournaments</span>
-                        <span class="banner-slogan bs-center">Play for free</span>
-                        <span class="banner-slogan bs-right">No ads</span>
-                    </div>
-                        <img src="@context.ImageUrl" alt="Banner Image" />
+                        <div class="banner-slogans d-none">
+                            <span class="banner-slogan bs-left">The Biggest Sports Tournaments</span>
+                            <span class="banner-slogan bs-center">Play for free</span>
+                            <span class="banner-slogan bs-right">No ads</span>
+                        </div>
+                        <img src="@context.ImageUrl" alt="Banner Image"/>
                     </div>
                     <div class="home-page-banner-inner-section">
                         <div class="container">
-                            <div class="row px-4">           
-                                    <div class="col col-sm-6 offset-1 offset-xxl-0">
-                                        <div class="main-banner-text">
-                                            <h1 class="wow fadeInUp" data-wow-duration="@context.FadeInUpDelay">@context.Title</h1>
-                                            <div class="banner-basketball-team-list wow fadeInUp" data-wow-duration="@context.BannerBasketballTeamListFadeInUpDelay">
-                                                <ul>
-                                                    @foreach (var item in context.DescriptionList)
+                            <div class="row px-4">
+                                <div class="col col-sm-6 offset-1 offset-xxl-0">
+                                    <div class="main-banner-text">
+                                        <h1 class="wow fadeInUp" data-wow-duration="@context.FadeInUpDelay">@context.Title</h1>
+                                        <div class="banner-basketball-team-list wow fadeInUp" data-wow-duration="@context.BannerBasketballTeamListFadeInUpDelay">
+                                            <ul>
+                                                @foreach (var item in context.DescriptionList)
+                                                {
+                                                    <li>@item</li>
+                                                    @if (item != context.DescriptionList.Last())
                                                     {
-                                                        <li>@item</li>
-                                                         @if (item != context.DescriptionList.Last())
-                                                        {
-                                                            <span class="banner-text-separator">|</span>
-                                                        }
+                                                        <span class="banner-text-separator">|</span>
                                                     }
-                                                </ul>
-                                            </div>
-                                            <div class="main-banner-btn wow fadeInUp" data-wow-duration="@context.MainBannerBtnFadeInUpDelay">
-                                                <a class="solid-btn" href="@context.ButtonLink">@context.ButtonText</a>
-                                            </div>
+                                                }
+                                            </ul>
                                         </div>
+                                        <div class="main-banner-btn wow fadeInUp" data-wow-duration="@context.MainBannerBtnFadeInUpDelay">
+                                            <a class="solid-btn" href="@context.ButtonLink">@context.ButtonText</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            @* </div> *@
-        </Template>
-    </TelerikCarousel>
-</section>
+                @* </div> *@
+            </Template>
+        </TelerikCarousel>
+    </section>
 
-<BannerMarquee></BannerMarquee>
+    <BannerMarquee></BannerMarquee>
+}

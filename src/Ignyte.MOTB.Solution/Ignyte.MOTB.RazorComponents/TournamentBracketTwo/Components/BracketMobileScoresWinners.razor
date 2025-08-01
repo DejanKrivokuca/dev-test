@@ -1,0 +1,147 @@
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+
+@inject TournamentStateService StateInstance
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket Mobile Scores Winners App...</p>
+        </h4>
+    </StaticText>
+}
+else if (_loaded == false || Rounds == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket Mobile Scores Winners Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <div class="bracket-tournament-filter-section tournament-bracket-section">
+        <div class="container">
+
+            <div class="row flex-column tournament-bracket-section-wrap">
+
+                <div class="bracket-tournament-filter-button mx-auto">
+                    <button class="nav-arrow-left"
+                            disabled="@(_current == 0)"
+                            @onclick="() => ChangeRound(-1)">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    @* @if (RightToLeft)
+                        {
+                            @for (var roundCounter = Rounds.Count - 1; roundCounter >= 0; roundCounter--)
+                            {
+                                var currentRound = roundCounter;
+                                <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                                        @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
+                                    @Short(Rounds[roundCounter].Name)
+                                </button>
+                            }
+                        }
+                        else
+                        { *@
+                    @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
+                    {
+                        var currentRound = roundCounter;
+                        <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                                @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
+                            @Short(Rounds[roundCounter].Name)
+                        </button>
+                    }
+                    @* } *@
+                    <button class="nav-arrow-right"
+                            disabled="@(_current == Rounds.Count - 1)"
+                            @onclick="() => ChangeRound(+1)">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="bracket-tournament-filter-content overflow-hidden pt-3 px-0">
+                    <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
+                        <div class="faq-blocks">
+                            <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
+                                @foreach (var round in Rounds)
+                                {
+                                    <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first" : "")">
+                                        <h3>@round.Name</h3>
+
+                                        @foreach (var chunk in round.Games.Chunk(2).Select((pair, idx) => new { pair, idx }))
+                                        {
+                                            var offset = _roundOffsets[round.RoundNumber];
+                                            var baseIndex = offset + chunk.idx * 4;
+                                            var fullTop0 = $"slot{baseIndex}";
+                                            var fullBottom0 = $"slot{baseIndex + 1}";
+                                            var fullTop1 = $"slot{baseIndex + 2}";
+                                            var fullBottom1 = $"slot{baseIndex + 3}";
+
+                                            var chunkPair0 = chunk.pair[0];
+
+                                            var bracketKey = CurrentBracketData?.BracketKey;
+
+                                            <div class="bracket-row @RowSizeClass(round) @ShouldHide(chunk.pair)">
+                                                @if (round.Name == "Final")
+                                                {
+                                                    <BracketGameScoresWinners
+                                                        @ref="@_bracketGameReferences[(chunkPair0.RoundNumber, chunkPair0.VirtualGameNumber)]"
+                                                        Game="chunkPair0"
+                                                        RoundNumber="chunkPair0.RoundNumber"
+                                                        VirtualGameNumber="chunkPair0.VirtualGameNumber"
+                                                        TopSlot="@fullTop0"
+                                                        BottomSlot="@fullBottom0"
+                                                        CssClass="bracket-item-v-center"
+                                                        IsInFinalGame="true"
+                                                        ComponentViewMode="ViewMode.Mobile"
+                                                        OnGameUpdated="@GameUpdated"/>
+
+                                                    FillInData(chunkPair0, fullTop0, fullBottom0, bracketKey, false);
+                                                }
+                                                else
+                                                {
+                                                    var chunkPair1 = chunk.pair[1];
+
+                                                    <BracketGameScoresWinners
+                                                        @ref="@_bracketGameReferences[(chunkPair0.RoundNumber, chunkPair0.VirtualGameNumber)]"
+                                                        Game="chunkPair0"
+                                                        IsGameForParentTopTeam="true"
+                                                        RoundNumber="chunkPair0.RoundNumber"
+                                                        VirtualGameNumber="chunkPair0.VirtualGameNumber"
+                                                        TopSlot="@fullTop0"
+                                                        BottomSlot="@fullBottom0"
+                                                        CssClass="bracket-item-top"
+                                                        ComponentViewMode="ViewMode.Mobile"
+                                                        OnGameUpdated="@GameUpdated" />
+
+                                                    FillInData(chunkPair0, fullTop0, fullBottom0, bracketKey, true);
+
+                                                    <BracketGameScoresWinners
+                                                        @ref="@_bracketGameReferences[(chunkPair1.RoundNumber, chunkPair1.VirtualGameNumber)]"
+                                                        Game="chunkPair1"
+                                                        IsGameForParentTopTeam="false"
+                                                        RoundNumber="chunkPair1.RoundNumber"
+                                                        VirtualGameNumber="chunkPair1.VirtualGameNumber"
+                                                        TopSlot="@fullTop1"
+                                                        BottomSlot="@fullBottom1"
+                                                        CssClass="bracket-item-bottom"
+                                                        ComponentViewMode="ViewMode.Mobile"
+                                                        OnGameUpdated="@GameUpdated" />
+
+                                                    FillInData(chunkPair1, fullTop1, fullBottom1, bracketKey, false);
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

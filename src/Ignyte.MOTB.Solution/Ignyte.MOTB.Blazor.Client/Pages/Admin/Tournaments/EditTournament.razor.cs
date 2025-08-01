@@ -33,8 +33,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        private List<Sport> _sportList = new List<Sport>();
-        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
+        private List<Sport> _sportList = [];
+        private List<BracketSize> _bracketSizeList = [];
         private BracketSize? _selectedBracketSize = null;
 
 
@@ -74,6 +74,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                     break;
                 case BracketMode.View:
                     NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/view/{key}");
+                    break;
+                case BracketMode.ScoresWinners:
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/scoreswinners/{key}");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(bracketMode), bracketMode, null);

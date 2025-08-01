@@ -1,34 +1,34 @@
-﻿using Microsoft.AspNetCore.Components;
-
+﻿using Csla;
+using Csla.Blazor;
 using Ignyte.MOTB.BusinessLayer.Games;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-
+using Microsoft.AspNetCore.Components;
 using BracketDto = Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
-using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
 {
 
     public partial class TournamentBracket : CustomComponentBase
     {
-        [Inject]
-        protected Csla.IDataPortal<GameList> gameListPortal { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected IDataPortal<GameList> gameListPortal { get; set; } = default!;
 
-        [Inject]
-        protected Csla.Blazor.ViewModel<GameList> gameListVM { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected ViewModel<GameList> gameListVM { get; set; } = default!;
 
-        [Inject]
-        protected Csla.IDataPortal<BusinessLayer.Games.Game> gamePortal { get; set; } = default!;
-        [Inject]
-        protected Csla.Blazor.ViewModel<BusinessLayer.Games.Game> gameVM { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected IDataPortal<Game> gamePortal { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected ViewModel<Game> gameVM { get; set; } = default!;
 
-        [Inject]
-        protected Csla.IDataPortal<TournamentToTeamList> tournamentToTeamListPortal { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected IDataPortal<TournamentToTeamList> tournamentToTeamListPortal { get; set; } = default!;
 
-        [Inject]
-        protected Csla.IDataPortal<BusinessLayer.Tournaments.Tournament> tournamentPortal { get; set; } = default!;
+        [Microsoft.AspNetCore.Components.Inject]
+        protected IDataPortal<Tournament> tournamentPortal { get; set; } = default!;
 
         BracketDto.BracketData? CurrentBracketData;
 
@@ -36,6 +36,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
         public Guid? Key { get; set; }
 
         private string _renderMode = "unknown";
+
+        private Tournament? _tournament;
 
         protected override async Task OnInitializedAsync()
         {
@@ -47,19 +49,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
 
             await vm.RefreshAsync(() => groupJoinOfficialPortal.FetchAsync(Key));
 
-            var tournament = await tournamentPortal.FetchAsync(Key);
+            _tournament = await tournamentPortal.FetchAsync(Key);
 
             var filler = new BracketGameDBFiller(gameListPortal, gameListVM, gamePortal, gameVM);
-            await filler.CheckAndAddNonexistentGamesInDb(tournament.MasterTBracketKey, BracketService.GetBracketType(tournament.BracketSize));
+            await filler.CheckAndAddNonexistentGamesInDb(_tournament.MasterTBracketKey, BracketDto.BracketService.GetBracketType(_tournament.BracketSize));
 
-            var games = (await gameListPortal.FetchAsync(tournament.MasterTBracketKey)).ToList();
+            var games = (await gameListPortal.FetchAsync(_tournament.MasterTBracketKey)).ToList();
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(Key));
 
-            CurrentBracketData = new BracketDto.BracketData()
+            CurrentBracketData = new BracketDto.BracketData
             {
-                BracketKey = tournament.MasterTBracketKey,
-                BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
-                Games = games.Select(g => new BracketDto.Game()
+                BracketKey = _tournament.MasterTBracketKey,
+                BracketType = BracketDto.BracketService.GetBracketType(_tournament.BracketSize),
+                Games = games.Select(g => new BracketDto.Game
                 {
                     Key = g.Key ?? Guid.Empty,
                     Team1TTeamKey = g.Team1TTeamKey,
@@ -72,7 +74,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
                     RoundNumber = g.RoundNumber,
                     GameNumber = g.GameNumber
                 }).ToList(),
-                Teams = tournamentTeams.Select(tt => new BracketDto.Team()
+                Teams = tournamentTeams.Select(tt => new BracketDto.Team
                 {
                     Key = tt.TTeamKey,
                     Name = tt.TeamName,
@@ -88,7 +90,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
 
         }
 
-        string getCssUpdate(BracketDto.BracketData bracketData)
+        private string GetCssUpdate(BracketDto.BracketData bracketData)
         {
             var result = string.Empty;
             switch (bracketData.BracketType)
@@ -102,6 +104,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
                     break;
             }
             return result;
+        }
+
+        private int GetBracketSize()
+        {
+            return _tournament?.BracketSize ?? 0;
         }
     }
 }

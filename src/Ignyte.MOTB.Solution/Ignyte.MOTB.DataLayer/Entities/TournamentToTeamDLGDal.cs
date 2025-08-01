@@ -288,7 +288,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             catch (Exception ex)
             {
                 TransactionHelper.RollbackTransaction();
-                throw ex;
+                throw;
             }
 
 

@@ -37,10 +37,16 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public Guid? StripePlanStandardPerTournamentFee { get; set; }
 
         public MOTBEnvironment Environment { get; private set; }
+        public MOTBBracketGenerationMode BracketGenerationMode { get; private set; }
 
         public enum MOTBEnvironment
         {
             Motb, BracketTeam
+        }
+
+        public enum MOTBBracketGenerationMode
+        {
+            HTML, SVG
         }
 
         public string StripePlanCurrentCurrencySign { get; private set; } = Constants.StripeExtensions.Currency.SignNotAvailable;
@@ -114,10 +120,33 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 SetStripePlanStandardPerTournamentFee(settings);
 
                 SetStripePlanCurrentCurrency(settings);
+
+                SetBracketComonentMode(settings);
             }
             else
             {
                 CustomComponentBaseLogger.LogError($"Settings load error: {settingListViewModel.Exception.Message}");
+            }
+        }
+
+        private void SetBracketComonentMode(List<Setting> settings)
+        {
+            var bracketMode = settings.FirstOrDefault(s => s.Key == Constants.Settings.BracketModeKey);
+            if (bracketMode != null)
+            {
+                if (bracketMode.Value.ToUpper().Equals(Constants.Settings.SVG))
+                {
+                    BracketGenerationMode = MOTBBracketGenerationMode.SVG;
+                }
+                else
+                {
+                    BracketGenerationMode = MOTBBracketGenerationMode.HTML;
+                }
+            }
+            else
+            {
+                BracketGenerationMode = MOTBBracketGenerationMode.HTML;
+                CustomComponentBaseLogger.LogError("BracketModeKey: {SettingsKey} does not exist", Constants.Settings.BracketModeKey);
             }
         }
 

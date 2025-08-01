@@ -1,0 +1,152 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+
+@inject TournamentStateService StateInstance
+
+@if (!IsInteractive)
+{
+    <div class="bracket-item @CssClass">
+        <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo">
+            <div class="bracket-team team-unknown">
+                <div class="bracket-team-logo">
+                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
+                </div>
+                <div class="bracket-team-rank"></div>
+                <div class="bracket-team-name"></div>
+                <div class="bracket-win-loss"></div>
+                <div class="bracket-team-score"></div>
+            </div>
+
+            <div class="bracket-team team-unknown">
+                <div class="bracket-team-logo">
+                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo"/>
+                </div>
+                <div class="bracket-team-rank"></div>
+                <div class="bracket-team-name"></div>
+                <div class="bracket-win-loss"></div>
+                <div class="bracket-team-score"></div>
+            </div>
+        </div>
+    </div>
+}
+else if (_loaded == false)
+{
+    <div class="bracket-item @CssClass">
+        <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo">
+            <div class="bracket-team team-unknown">
+                <div class="bracket-team-logo">
+                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
+                </div>
+                <div class="bracket-team-rank"></div>
+                <div class="bracket-team-name"></div>
+                <div class="bracket-win-loss"></div>
+                <div class="bracket-team-score"></div>
+            </div>
+
+            <div class="bracket-team team-unknown">
+                <div class="bracket-team-logo">
+                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
+                </div>
+                <div class="bracket-team-rank"></div>
+                <div class="bracket-team-name"></div>
+                <div class="bracket-win-loss"></div>
+                <div class="bracket-team-score"></div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="bracket-item @CssClass">
+        <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo"
+             data-topname="@(Top?.Name ?? "N/A")"
+             data-topseed="@(Top?.Seed ?? 0)"
+             data-topconferencerecord="@(Top?.ConferenceRecord ?? "N/A")"
+             data-topoverallrecord="@(Top?.OverallRecord ?? "N/A")"
+             data-bottomname="@(Bottom?.Name ?? "N/A")"
+             data-bottomseed="@(Bottom?.Seed ?? 0)"
+             data-bottomconferencerecord="@(Bottom?.ConferenceRecord ?? "N/A")"
+             data-bottomoverallrecord="@(Bottom?.OverallRecord ?? "N/A")">
+
+            @if (Game.IsBye)
+            {
+                if (Top is null)
+                {
+                    <!-- Bottom team -->
+                    <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[BottomSlot]"
+                        Team="@Game.Bottom"
+                        TeamSlotId="@BottomSlot"
+                        Score="BottomScore"
+                        IsWinner="@Game.BottomIsWinner"
+                        WinnerSelected="@Game.WinnerSelected"
+                        IsInFinalGame="IsInFinalGame"
+                        ShowBigLogo="@(Game.Top is null)"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"/>
+                }
+
+                if (Bottom is null)
+                {
+                    <!-- Top team -->
+                    <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[TopSlot]"
+                        Team="@Game.Top"
+                        TeamSlotId="@TopSlot"
+                        Score="TopScore"
+                        IsWinner="@Game.TopIsWinner"
+                        WinnerSelected="@Game.WinnerSelected"
+                        IsInFinalGame="IsInFinalGame"
+                        ShowBigLogo="@(Game.Bottom is null)"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"/>
+                }
+            }
+            else
+            {
+                @if (Bottom is not null && Top is not null)
+                {
+                    if (Game.WinnerSelected)
+                    {
+                        <div class="bracket-series-header">Final</div>
+                    }
+                    else
+                    {
+                        <div class="bracket-series-header">TBD</div>
+                    }
+                }
+                else if (Bottom is not null || Top is not null)
+                {
+                    <div class="bracket-series-header">TBD</div>
+                }
+                else
+                {
+                    <div class="bracket-series-header">&nbsp;</div>
+                }
+
+                <BracketTeamScoresWinners
+                    @ref="@_bracketTeamReferences[TopSlot]"
+                    Team="@Game.Top"
+                    TeamSlotId="@TopSlot"
+                    Score="TopScore"
+                    IsWinner="@Game.TopIsWinner"
+                    IsInFinalGame="IsInFinalGame"
+                    WinnerSelected="@Game.WinnerSelected"
+                    OnWinnerSelected="WinnerSelected"
+                    OnScoreChanged="ScoreChanged"/>
+
+                <BracketTeamScoresWinners
+                    @ref="@_bracketTeamReferences[BottomSlot]"
+                    Team="@Game.Bottom"
+                    TeamSlotId="@BottomSlot"
+                    Score="BottomScore"
+                    IsWinner="@Game.BottomIsWinner"
+                    IsInFinalGame="IsInFinalGame"
+                    WinnerSelected="@Game.WinnerSelected"
+                    OnWinnerSelected="WinnerSelected"
+                    OnScoreChanged="ScoreChanged"/>
+
+            }
+        </div>
+    </div>
+}

@@ -114,7 +114,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert Async failed for {GroupToUserDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(groupToUser), ex);
-                throw ex;
+                throw;
             }
 
             return await Task.FromResult(groupToUser);

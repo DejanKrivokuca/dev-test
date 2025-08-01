@@ -78,8 +78,11 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static readonly Guid StripePlanStandardYearlySubscriptionKey = new Guid("4a1745ff-2025-f011-8821-9c6b008fd0fa");
             public static readonly Guid StripePlanStandardPerTournamentFeeKey = new Guid("7a2eb294-953f-f011-885b-2c9c5897fcd6");
             public static readonly Guid StripePlanCurrentCurrencyKey = new Guid("7E253EA1-612A-F011-882D-9C6B008FD0FA");
+            public static readonly Guid BracketModeKey = new Guid("44F717F7-7C40-46EA-A77A-EF68469753A6");
 
             public const string ON = "ON";
+            public const string HTML = "HTML";
+            public const string SVG = "SVG";
         }
 
         public static class StripeExtensions

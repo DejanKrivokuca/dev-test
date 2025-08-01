@@ -70,9 +70,9 @@
 
     @if (CurrentBracketData != null)
     {
-        <div class="container-fluid container-lg @getCssUpdate(CurrentBracketData)">
+        <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
             @* <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
-            <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData"></Bracket>
+            <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData"></Bracket>
         </div>
     }
     else

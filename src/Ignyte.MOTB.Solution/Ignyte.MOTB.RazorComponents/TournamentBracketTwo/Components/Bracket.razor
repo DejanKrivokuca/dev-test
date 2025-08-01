@@ -1,33 +1,47 @@
 ﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+
+@inject TournamentStateService StateInstance
+
 @inherits CustomComponentBase
 <TelerikRootComponent>
     <CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
         <CascadingValue Value="RightToLeft" Name="RightToLeftValue">
-            <div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
-                <section class="individual-group-table-section for-desktop individual-bracket-section">
-                    <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-                        <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData"  RightToLeft="@RightToLeft"/>
-                    </div>
-                </section>
-                @if (Mode == BracketMode.View)
-                {
-                    <section class="individual-group-table-section new-tournament-section for-mobile">
+            <CascadingValue Value="ForCustomer" Name="ForCustomerValue">
+                <div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
+              
+                    <section class="individual-group-table-section for-desktop individual-bracket-section">
                         <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-                            <BracketMobile BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            @if (Mode == BracketMode.View)
+                            {
+                                <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData"  RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.ScoresWinners)
+                            {
+                                <BracketDesktopScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData"  RightToLeft="@RightToLeft"/>
+                            }
                         </div>
                     </section>
-                }
-                
-                @if (Mode == BracketMode.Create)
-                {
+
                     <section class="individual-group-table-section new-tournament-section for-mobile">
                         <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-                            <BracketMobileCreate BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            @if (Mode == BracketMode.View)
+                            {
+                                <BracketMobile BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.Create)
+                            {
+                                <BracketMobileCreate BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" ScrollTopStickyHeader="83"/>
+                            }
+                            @if (Mode == BracketMode.ScoresWinners)
+                            {
+                                <BracketMobileScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
                         </div>
                     </section>
-                }
-            </div>
+                </div>
+            </CascadingValue>
         </CascadingValue>
     </CascadingValue>
 
@@ -37,20 +51,20 @@
                 var dataAttributes = context.DataAttributes;
                 <div class="bracket-tooltip">
 
-                    <h5>@dataAttributes[BracketGame.DataProperty.TopName]</h5>
+                    <h5>@dataAttributes[DataProperty.TopName]</h5>
                     <ul>
-                        <li>Seed: <span class="value">@dataAttributes[BracketGame.DataProperty.TopSeed]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[BracketGame.DataProperty.TopConferenceRecord]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[BracketGame.DataProperty.TopOverallRecord]</span></li>
+                        <li>Seed: <span class="value">@dataAttributes[DataProperty.TopSeed]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes[DataProperty.TopConferenceRecord]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes[DataProperty.TopOverallRecord]</span></li>
                     </ul>
 
                     <p class="separator"><span>vs</span></p>
 
-                    <h5>@dataAttributes[BracketGame.DataProperty.BottomName]</h5>
+                    <h5>@dataAttributes[DataProperty.BottomName]</h5>
                     <ul>
-                        <li>Seed: <span class="value">@dataAttributes[BracketGame.DataProperty.BottomSeed]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[BracketGame.DataProperty.BottomConferenceRecord]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[BracketGame.DataProperty.BottomOverallRecord]</span></li>
+                        <li>Seed: <span class="value">@dataAttributes[DataProperty.BottomSeed]</span></li>
+                        <li>Conference record: <span class="value">@dataAttributes[DataProperty.BottomConferenceRecord]</span></li>
+                        <li>Overall record: <span class="value">@dataAttributes[DataProperty.BottomOverallRecord]</span></li>
                     </ul>
                 </div>
             }

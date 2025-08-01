@@ -1,0 +1,89 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+@using Microsoft.Extensions.Logging
+
+@inject TournamentStateService StateInstance
+
+@inject ILogger<BracketTeamScoresWinners> Logger
+
+@if (Team is null)
+{
+    <div class="bracket-team team-unknown">
+        <div class="bracket-team-logo">
+            <img src="@Constants.TeamLogos.Default" alt="Team unknown logo"/>
+        </div>
+        <div class="bracket-team-rank"></div>
+        <div class="bracket-team-name"></div>
+        <div class="bracket-win-loss"></div>
+        <div class="bracket-team-score"></div>
+    </div>
+}
+else
+{
+    <div class="bracket-team @(ShowBigLogo ? "logo-big" : "") @(TeamWinnerCss)">
+        <div class="bracket-team-logo" @onclick="@(WinnerSelectedMethod)">
+                <img src="@Logo(Team)" alt="@Team.Name logo"/>
+            </div>
+
+        <div class="bracket-team-rank" @onclick="@(WinnerSelectedMethod)">@Team.Seed</div>
+        <div class="bracket-team-name" @onclick="@(WinnerSelectedMethod)">@Team.ShortName</div>
+        <div class="bracket-win-loss" @onclick="@(WinnerSelectedMethod)">@Team.OverallRecord</div>
+        
+        @if (ForCustomer)
+        {
+            <div class="bracket-team-score" @onclick="@(WinnerSelectedMethod)">@Score</div>
+        }
+        else
+        {
+            <div class="bracket-team-score-data">
+                <input style="width: 100%"
+                       @bind-value="@ScoreText"
+                       @bind-value:event="oninput"
+                       type="number"
+                       min="0"/>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .bracket-team-score-data {
+        width: 45px;
+        flex-shrink: 0;
+        justify-content: center;
+        color: #828a99;
+        font-weight: 600;
+        padding-right: 10px;
+        position: relative;
+        text-align: right;
+        justify-content: end;
+    }
+
+    .bracket-team.game-winner .bracket-team-score-data {
+        color: #0d0f1a;
+    }
+
+    .bracket-team.game-winner .bracket-team-score-data::after {
+        display: block;
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-right: 7px solid #67ccff;
+    }
+
+    .bracket-team.final-game-winner .bracket-team-score-data {
+        color: #fff;
+    }
+
+
+    .bracket-team.logo-big .bracket-team-score-data {
+        width: auto;
+        max-width: 32px;
+    }
+</style>

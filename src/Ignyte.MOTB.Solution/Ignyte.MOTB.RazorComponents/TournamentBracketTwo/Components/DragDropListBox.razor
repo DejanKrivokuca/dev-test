@@ -1,19 +1,20 @@
-﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
-@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 
-@inject TournamentStateService DragSvc
+@inject TournamentStateService StateInstance
+
+@implements IDisposable
 
 <TelerikListBox TItem="Team"
                 @ref="_listBox"
                 Data="@Items"
                 TextField="@nameof(Team.Name)"
-                Id="@ListBoxId"
+                Id="@TeamSlotId"
                 Class="@Class"
                 Width=@(UseForTeam ? "100%" : "100%")
-                Height=@(UseForTeam ? "24px" : "auto")
+                Height=@(UseForTeam ? "26px" : "auto")
                 Draggable="true"
-                DropSources="@DragSvc.DropSources"
+                DropSources="@StateInstance.DropSources"
                 OnDrop="@HandleDropEvent">
     <ListBoxToolBarSettings>
         <ListBoxToolBar Visible="false" />
@@ -47,130 +48,3 @@
         </div>
     </NoDataTemplate>
 </TelerikListBox>
-
-<style>
-    .k-list.k-list-md {
-        width: 100%;
-    }
-
-    .k-list-item.telerik-blazor {
-        display: block;
-        padding: 0;
-    }
-
-    .k-listbox .k-list-scroller .k-list {
-        width: 100%;
-    }
-
-    .k-list-md .k-list-item {
-        padding: 0;
-    }
-
-    .k-list-item:hover {
-        background: rgba(0,0,0,0);
-    }
-
-    .k-listbox .k-list-scroller {
-        background: rgba(0,0,0,0);
-        transition: all 0.2s ease-in-out;
-    }
-
-    .k-listbox .k-list-scroller:hover {
-            background: rgba(0,0,0,0.1);
-    }
-
-    .k-list-content {
-        align-items: center;
-        display: flex;
-        width: 100%;
-        overflow:hidden;
-    }
-
-    .k-list-ul {
-        width: 100%;
-    }
-
-    .bracket-game-wrap .bracket-team:last-of-type {
-        margin: 0;
-    }
-
-</style>
-
-
-@code {
-    [Parameter, EditorRequired] public string ListBoxId { get; set; } = default!;
-    [Parameter] public string Class { get; set; } = "bracket-dd-body";
-    [Parameter] public bool UseForTeam { get; set; }
-    [Parameter] public string ScoreText { get; set; } = string.Empty;
-    [Parameter] public string TeamWinnerCss { get; set; } = string.Empty;
-    [Parameter] public bool ShowBigLogo { get; set; } // BYE / single-team box
-
-    [CascadingParameter(Name = "TeamsLogoPathValue")]
-    public required string TeamsLogoPath { get; set; }
-
-    private TelerikListBox<Team> _listBox = default!;
-
-    private List<Team> Items => DragSvc.GetTeamData(ListBoxId);
-
-    protected override void OnInitialized()
-    {
-        DragSvc.OnAllDataChanged += Rebind;
-        DragSvc.OnDataChanged += DragSvcOnOnDataChanged;
-        DragSvc.OnAllDataReset += Rebind;
-    }
-
-    private void DragSvcOnOnDataChanged(object? sender, DataChangedEventArgs e)
-    {
-        Rebind();
-    }
-
-    private void HandleDropEvent(ListBoxDropEventArgs<Team> args)
-    {
-        if (ListBoxId == "teamListSelect")
-        {
-            DragSvc.HandleDropList(args, ListBoxId);
-        }
-        else
-        {
-            var sourceData = DragSvc.GetTeamSlotData(ListBoxId);
-            if (args.DestinationListBoxId != "teamListSelect")
-            {
-                var destinationData = DragSvc.GetTeamSlotData(args.DestinationListBoxId);
-                
-                if (destinationData != null && sourceData != null)
-                {
-                    DragSvc.HandleDropTeam(args, destinationData.VirtualGameNumber, destinationData.RoundNumber, ListBoxId, sourceData.VirtualGameNumber, sourceData.RoundNumber);
-                }
-            }
-            else
-            {
-                if (sourceData != null)
-                {
-                    DragSvc.HandleDropTeam(args, -1, -1, ListBoxId, sourceData.VirtualGameNumber, sourceData.RoundNumber);
-                }
-            }
-        }
-    }
-
-    private void Rebind()
-    {
-        InvokeAsync(() =>
-        {
-            _listBox?.Rebind();
-            StateHasChanged();
-        });
-    }
-
-
-    private string Logo(string logo)
-    {
-        return string.IsNullOrEmpty(logo) ? Constants.TeamLogos.Default : $"{TeamsLogoPath}{logo}";
-    }
-
-    public void Dispose()
-    {
-        DragSvc.OnAllDataChanged -= Rebind;
-        DragSvc.OnDataChanged -= DragSvcOnOnDataChanged;
-        DragSvc.OnAllDataReset -= Rebind;
-    }
-}

@@ -267,7 +267,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 TransactionHelper.RollbackTransaction();
                 _logger.LogError("Insert FakeUser failed with {ExceptionObject}", ex);
-                throw ex;
+                throw;
             }
             return await Task.FromResult(fakeUser);
         }

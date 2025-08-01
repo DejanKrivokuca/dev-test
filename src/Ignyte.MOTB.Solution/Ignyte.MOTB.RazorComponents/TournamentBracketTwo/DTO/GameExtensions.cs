@@ -34,7 +34,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.DTO
             this Game game,
             Dictionary<Guid, Team> teams,
             int virtualGameNumber = -1, // Default value or custom logic
-            bool isVirtual = false // Default value or custom logic
+            bool isVirtual = false, // Default value or custom logic
+            bool isGameForFirstParentTeam = false
         )
         {
 
@@ -82,7 +83,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.DTO
                 // Additional properties in GameWithVirtual
                 VirtualGameNumber = virtualGameNumber,
                 IsVirtual = isVirtual,
-                IsBye = isByeMatch
+                IsBye = isByeMatch,
+                IsGameForFirstParentTeam = isGameForFirstParentTeam
             };
         }
     }

@@ -212,7 +212,15 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
                 RoundNumber = round,
                 GameNumber = 0,
                 VirtualGameNumber = virtualNumber,
-                IsVirtual = true
+                IsVirtual = true,
+                Team1TTeamKey = null,
+                Team2TTeamKey = null,
+                Team1PreviousTGameKey = null,
+                Team2PreviousTGameKey = null,
+                WinnerTTeamKey = null,
+                Team1Score = null,
+                Team2Score = null,
+                IsBye = false
             };
             var node = new BracketNode { Data = placeholder };
             if (round <= 1) return node;

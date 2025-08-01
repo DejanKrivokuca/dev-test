@@ -101,6 +101,7 @@ textarea {
     background: transparent;
     min-width: 22px;
     text-align: center;
+    padding-top: 15px;
 }
 
     .bracket-tournament-filter-button .filter-button:hover {
@@ -131,7 +132,7 @@ textarea {
 .bracket-tournament-filter-button .nav-arrow-left,
 .bracket-tournament-filter-button .nav-arrow-right {
     position: absolute;
-    top: 0;
+    top: 15px;
     left: 0;
     font-size: 20px;
     color: #4bb8ef;
@@ -186,9 +187,13 @@ textarea {
         overflow-x: auto;
     }
 
-        .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
-            width: 990px;
-        }
+    .bracket-create-mode .tournamentbracket-bracket-scrollable-down-lg {
+        overflow-x: initial;
+    }
+
+    .tournamentbracket-bracket-scrollable-down-lg .tournamentbracket-container {
+        width: 990px;
+    }
 }
 
 .tournamentbracket-bracket-scrollable-64 {
@@ -1388,6 +1393,8 @@ textarea {
         }*/
         .bracket-game-wrap .bracket-team {
             margin-bottom: 3px;
+            align-items: center;
+            padding-left: 1px;
         }
         .bracket-game-wrap .bracket-team:last-of-type {
             margin-top: 3px;
@@ -1821,10 +1828,6 @@ textarea {
 
 /* Bracket Drag and Drop start */
 
-.bracket-drag-drop-wrap {
-
-}
-
 .bracket-drag-drop-panel {
     width: 210px;
     position: fixed;
@@ -1836,9 +1839,8 @@ textarea {
     transition: all 0.3s ease-in-out;
     display: flex;
     flex-direction: column;
-
     height: calc(100vh - 340px);
-    margin-top: 47px; /* height of nav buttons */
+    /*margin-top: 47px;*/ /* height of nav buttons */
 }
 
 .bracket-drag-drop-panel:hover {
@@ -1869,6 +1871,10 @@ textarea {
     align-items: center;
     padding-left: 10px;
     padding-top: 10px;
+}
+
+.btn-reset-assignment, btn-reset-assignment:focus {
+    box-shadow: none !important;
 }
 
 .btn-options {
@@ -2009,7 +2015,167 @@ textarea {
 
 /* Bracket Drag and Drop end */
 
+/* Drag-Drop list box start */
+.k-list.k-list-md {
+    width: 100%;
+}
 
+.k-list-item.telerik-blazor {
+    display: block;
+    padding: 0;
+}
+
+.k-listbox .k-list-scroller .k-list {
+    width: 100%;
+}
+
+.k-list-md .k-list-item {
+    padding: 0;
+}
+
+.k-list-item:hover {
+    background: rgba(0,0,0,0);
+}
+
+.k-listbox .k-list-scroller {
+    background: rgba(0,0,0,0);
+    transition: all 0.2s ease-in-out;
+}
+
+    .k-listbox .k-list-scroller:hover {
+        background: rgba(0,0,0,0.1);
+    }
+
+.k-list-content {
+    align-items: center;
+    display: flex;
+    width: 100%;
+    overflow: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+
+.k-list-ul {
+    width: 100%;
+}
+
+.bracket-game-wrap .bracket-team:last-of-type {
+    margin: 0;
+}
+
+.bracket-drag-drop-wrap .k-listbox .k-list-scroller {
+    border: 0;
+}
+
+    .bracket-drag-drop-wrap .k-listbox .k-list-scroller:hover {
+        background: transparent;
+    }
+
+.k-drag-clue {
+    background-color: #008cd5;
+    border: 0;
+    padding: 0;
+    min-width: 200px;
+}
+
+    .k-drag-clue > * {
+        width: 100%;
+    }
+
+    .bracket-drag-drop-wrap .k-list-item.k-selected,
+    .k-drag-clue .k-list-item.k-selected {
+        color: #fff;
+        background-color: #008cd5;
+        border-radius: 3px;
+    }
+
+.bracket-game-wrap .k-list-item.k-selected {
+    color: #fff;
+    background-color: #008cd5;
+}
+
+.bracket-game-wrap .k-listbox .k-list-scroller {
+    border-right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.bracket-drag-drop-wrap .k-list-item.k-selected:hover,
+.k-drag-clue .k-list-item.k-selected:hover,
+.bracket-game-wrap .k-list-item.k-selected:hover {
+    color: #fff;
+    background-color: #008cd5;
+}
+
+.bracket-drag-drop-wrap .k-list-item.k-selected div,
+.k-drag-clue .k-list-item.k-selected div,
+.k-drag-clue .k-list-item div,
+.bracket-game-wrap .k-list-item.k-selected div {
+    color: #fff !important;
+}
+
+.bracket-drag-drop-wrap .k-list-item {
+    margin-top: .25rem !important;
+}
+
+    .bracket-drag-drop-wrap .k-list-item .bracket-dd-team-item,
+    .k-drag-clue .k-list-item .bracket-dd-team-item {
+        margin: 0 !important;
+    }
+/* Drag-Drop list box end */
+
+/* Sticky nav start */
+
+html, body, .tournamentbracket-bracket-scrollable-64 {
+    overflow: initial;
+}
+
+.bracket-drag-drop-wrap {
+    position: sticky;
+    top: 93px;
+    left: 10px;
+    transition: all 0.2s ease-in-out;
+}
+
+@media (max-width: 991.98px) {
+    .bracket-drag-drop-wrap {
+        top: 217px;
+    }
+
+    .sticky-rounds-nav .bracket-drag-drop-wrap {
+        top: 153px;
+    }
+}
+
+.bracket-drag-drop-panel {
+    position: absolute;
+    margin-top: initial;
+}
+
+.bracket-tournament-filter-button {
+    position: sticky;
+    z-index: 65;
+    width: calc(100% - 10px);
+    margin: 0 !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.sticky-rounds-nav .bracket-tournament-filter-section .bracket-tournament-filter-button {
+    top: 83px;
+    z-index: 65;
+    box-shadow: 0 5px 5px 0 rgba(0,0,0,0.2);
+    margin: 0px !important;
+    background: white;
+    border-radius: 0 0 9px 9px;
+}
+
+@media (max-width: 991.98px) {
+    .sticky-rounds-nav .bracket-tournament-filter-section .bracket-tournament-filter-button {
+        width: 100%;
+        border-radius: 0;
+    }
+}
+
+/* Sticky nav end */
 
 
 /* Specific Bracket Breakpoints start */

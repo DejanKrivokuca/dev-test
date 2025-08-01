@@ -4,33 +4,40 @@
 
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 
 @inherits CustomComponentBase
-@inject TournamentStateService StateInstance
 
-<TelerikRootComponent>
-    @if (CurrentBracketData != null && _tournament != null)
-    {
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket App...</p>
+        </h4>
+    </StaticText>
+}
+else if (gameListVM.Model == null || _tournament == null || CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
         <div class="container-fluid container-lg pt-3">
-            <FadeInUpTitle>Tournament@_tournament?.Name - Bracket first edit</FadeInUpTitle>
+            <FadeInUpTitle>Tournament @_tournament?.Name - Bracket View</FadeInUpTitle>
         </div>
-    
-        <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData" Mode="BracketMode.View"></Bracket>
-        @* <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="CurrentBracketData" RightToLeft="true"></Bracket> *@
+
+        <Bracket @ref="_bracketReference" BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.View"></Bracket>
 
         <div class="container-fluid container-lg">
             <div class="group-create-cancel-create-btn mb-4">
-                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
+                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament Create</button>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="container-fluid container-lg pt-3">
-            <div class="row">
-                <h2>Loading bracket...</h2>
-            </div>
-        </div>
-    }
-</TelerikRootComponent>
+    </TelerikRootComponent>
+}
