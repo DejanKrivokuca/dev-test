@@ -3,7 +3,7 @@
         <label class="form-select-label" for="@ComponentId">
             @FilterHeader
         </label>
-        <input 
+        <input @bind-value="TextValue"
             type="search" 
             placeholder="Enter value.." 
             class="form-control" 
@@ -21,6 +21,8 @@
     [Parameter] public string? ComponentId { get; set; }
     [Parameter] public string? DataTestId { get; set; }
 
+    public string TextValue { get; set; } = string.Empty;
+
     protected override void OnParametersSet()
     {
         // Set default values
@@ -28,7 +30,7 @@
         {
             FilterHeader = FilterName;
         }
-        
+
         if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
         {
             DataTestId = $"filter{FilterName}";

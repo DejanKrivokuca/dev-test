@@ -17,19 +17,16 @@
 @inject ViewModel<LeaderboardList> vm
 @inject ILogger<ListLeaderboards> Logger
 
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-@if (vm.Model == null)
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Leaderboards App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
 {
     <StaticText>
         <h4>
@@ -66,7 +63,7 @@ else
                             <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader="Entry name"></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="Tournament name"></FilterInput>
+                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="Tournament name" @ref="tournamentNameFilter"></FilterInput>
                         </div>
                         <div class="col-md">
                             <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader="Player"></FilterInput>

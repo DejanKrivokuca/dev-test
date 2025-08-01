@@ -3,6 +3,7 @@ using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Leaderboards;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
+using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
@@ -13,6 +14,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 {
     public partial class IndividualViewLeaderboards : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public Guid? tournamentId { get; set; }
+
+        [Inject]
+        protected Csla.IDataPortal<BusinessLayer.Tournaments.Tournament> tournamentPortal { get; set; } = default!;
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
@@ -25,7 +33,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<BusinessLayer.Leaderboards.Leaderboard> _leaderboardListGrid = new();
-        private string _errorMessage = string.Empty;
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
         private List<GameType> _gameTypeList = new List<GameType>();
@@ -43,6 +50,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private string Sport => _sportKey.Equals(Guid.Empty) ? "Sport" : "Sport (F)";
 
         GridItemsProvider<Leaderboard>? _leaderboardListProvider;
+        private bool IsInteractive { get; set; }
+        private FilterInput? tournamentNameFilter;
+        private LoadStatus _loadStatus = new LoadStatus();
+        private class LoadStatus
+        {
+            public bool FirstInitIsDone = false;
+            public bool FirstFilterByNameIsApplied = false;
+        }
+
 
         public IndividualViewLeaderboards()
         {
@@ -187,7 +203,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -197,15 +213,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
-            if (firstRender)
+            
+            if (tournamentNameFilter != null && _loadStatus.FirstInitIsDone && !_loadStatus.FirstFilterByNameIsApplied)
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
+                // Step two - the tournament name filter set text value
+                _loadStatus.FirstFilterByNameIsApplied = true;
+                await FilterTournamentName();
+                StateHasChanged();
             }
-
-            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -222,22 +239,52 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    // Step one - filter data by tournament name if provided
+                    await FilterTournamentName();
+                    var mainPageObject = new LeaderboardListQueryPageObject()
+                    {
+                        TournamentNameSearchTerm = _tournamentNameDebounceString.Filter
+                    };
+                    string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
+                    await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
 
-                var mainPageObject = new LeaderboardListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
-                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
+                    _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
+                    _sportList = (await sportListPortal.FetchAsync()).ToList();
+                    _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
+                    
 
-                _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
-                _sportList = (await sportListPortal.FetchAsync()).ToList();
-                _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
+                    DefineItemsProviderLambda();
+                }
 
-                DefineItemsProviderLambda();
+
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
+            }
+
+            _loadStatus.FirstInitIsDone = true;
+        }
+
+        private async Task FilterTournamentName()
+        {
+            if (tournamentId != null && tournamentId != Guid.Empty)
+            {
+                // If a specific tournament is provided, filter the leaderboard by that tournament
+                var tournament = await tournamentPortal.FetchAsync(tournamentId);
+                if (tournament != null)
+                {
+                    _tournamentNameDebounceString.Filter = tournament.Name;
+                    if (tournamentNameFilter != null)
+                    {
+                        tournamentNameFilter!.TextValue = tournament.Name;
+                    }
+                }
             }
         }
 
@@ -289,7 +336,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Leaderboard>(
                         items: (List<Leaderboard>)[],
