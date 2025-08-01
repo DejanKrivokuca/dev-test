@@ -12,22 +12,32 @@
 }
 else
 {
-        <section class="individual-group-table-section tournament-page-tournament-inner-section tournaments-page-content">
-            <div class="tournament-card-total-section">
-                <div class="container">
-                    <div class="row g-xl-5 g-md-4">
+    <section class="individual-group-table-section tournament-page-tournament-inner-section tournaments-page-content">
+        <div class="tournament-card-total-section">
+            <div class="container">
+                <div class="row g-xl-5 g-md-4">
 
-                        <div class="col-md-12 mt-3">
-                            <div class="individual-group-section-title">
-                                <h4 class="wow fadeInUp" data-wow-duration="500ms">Past Tournaments</h4>
-                            </div>
+                    <div class="col-md-12 mt-3">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Past Tournaments</h4>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="tournament-card-total-section">
-                <div class="container">
-                    <div class="row g-xl-5 g-md-4">
+        </div>
+        <div class="tournament-card-total-section">
+            <div class="container">
+                <div class="row g-xl-5 g-md-4">
+                    @if (tournamestTotalCount == 0)
+                    {
+                        <div class="col-md-12">
+                            <div class="no-tournaments-found">
+                                <h4>There are no past tournaments.</h4>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
                         @foreach (var tournament in FilteredTournaments)
                         {
                             <div class="col-lg-4 col-md-6">
@@ -89,8 +99,9 @@ else
                                 </div>
                             </div>
                         }
-                    </div>
+                    }
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 }

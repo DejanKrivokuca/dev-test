@@ -141,5 +141,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
 
             FilterTournaments();
         }
+
+        private bool ShowFilters() 
+        {
+            return _currentTournaments.Any() || _pastTournaments.Any();
+        }
     }
 }

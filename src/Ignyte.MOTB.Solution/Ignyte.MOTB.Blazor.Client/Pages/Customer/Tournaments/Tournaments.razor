@@ -27,54 +27,56 @@ else
 {
     <TelerikRootComponent>
         <section class="individual-group-table-section tournament-page-tournament-inner-section tournaments-page-content">
-            <div class="select-view-bracket-section">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-md-12">
-                            <div class="all-select-section">
-                                <div class="row select-view-bracket-field-section justify-content-center">
+            @if (ShowFilters())
+            {
+                <div class="select-view-bracket-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-12">
+                                <div class="all-select-section">
+                                    <div class="row select-view-bracket-field-section justify-content-center">
 
-                                    <div class="col-md-3 mb-3">
-                                        <InputSelect TValue="int" name="year" id="sources" @bind-Value="@SelectedYear" class="form-select" placeholder="Select a Year">
-                                            <option value=-1>All years</option>
-                                            @foreach (var year in GetDistinctYears().OrderByDescending(y => y))
-                                            {
-                                                <option value="@year">@year</option>
-                                            }
-                                        </InputSelect>
+                                        <div class="col-md-3 mb-3">
+                                            <InputSelect TValue="int" name="year" id="sources" @bind-Value="@SelectedYear" class="form-select" placeholder="Select a Year">
+                                                <option value=-1>All years</option>
+                                                @foreach (var year in GetDistinctYears().OrderByDescending(y => y))
+                                                {
+                                                    <option value="@year">@year</option>
+                                                }
+                                            </InputSelect>
+                                        </div>
+
+                                        <div class="col-md-3 mb-3">
+                                            <InputSelect TValue="string" name="sport" id="sources" @bind-Value="@SelectedSport" class="form-select" placeholder="Select a Sport">
+                                                <option value="-1">All sports</option>
+                                                @foreach (var sport in _sportList.OrderBy(s => s.Name))
+                                                {
+                                                    <option value="@sport.Name">@sport.Name</option>
+                                                }
+                                            </InputSelect>
+                                        </div>
+
+                                        <div class="col-md-3 mb-3">
+                                            <InputSelect TValue="int" name="bracketSize" id="sources" @bind-Value="SelectedBracketSize" class="form-select" placeholder="Select a Bracket Size">
+                                                <option value="-1">All bracket sizes</option>
+                                                @foreach (var bracketSize in _bracketSizeList.OrderBy(bs => bs.Size))
+                                                {
+                                                    <option value="@bracketSize.Size">@bracketSize.Size</option>
+                                                }
+                                            </InputSelect>
+                                        </div>
+
+                                        <div class="col-auto mb-3 view-bracket-button-section">
+                                            <button type="button" class="btn-gray-hover-red btn-padd-sm fs-20px" @onclick="@ResetFilters"><i class="fa-regular fa-arrows-rotate"></i></button>
+                                        </div>
+
                                     </div>
-
-                                    <div class="col-md-3 mb-3">
-                                        <InputSelect TValue="string" name="sport" id="sources" @bind-Value="@SelectedSport" class="form-select" placeholder="Select a Sport">
-                                            <option value="-1">All sports</option>
-                                            @foreach (var sport in _sportList.OrderBy(s => s.Name))
-                                            {
-                                                <option value="@sport.Name">@sport.Name</option>
-                                            }
-                                        </InputSelect>
-                                    </div>
-
-                                    <div class="col-md-3 mb-3">
-                                        <InputSelect TValue="int" name="bracketSize" id="sources" @bind-Value="SelectedBracketSize" class="form-select" placeholder="Select a Bracket Size">
-                                            <option value="-1">All bracket sizes</option>
-                                            @foreach (var bracketSize in _bracketSizeList.OrderBy(bs => bs.Size))
-                                            {
-                                                <option value="@bracketSize.Size">@bracketSize.Size</option>
-                                            }
-                                        </InputSelect>
-                                    </div>
-
-                                    <div class="col-auto mb-3 view-bracket-button-section">
-                                        <button type="button" class="btn-gray-hover-red btn-padd-sm fs-20px" @onclick="@ResetFilters"><i class="fa-regular fa-arrows-rotate"></i></button>
-                                    </div>
-
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
+            }
             <LiveAndUpcomingTournaments FilteredTournaments="_filteredCurrentTournaments" />
             <PastTournaments FilteredTournaments="_filteredPastTournaments" />
         </section>

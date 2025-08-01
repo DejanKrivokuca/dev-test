@@ -17,6 +17,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+        private int tournamestTotalCount = 0;
 
         protected override async Task OnInitializedAsync()
         {
@@ -39,6 +40,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             {
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 Logger.LogError("Initialization failed: {ExceptionObject}", ex);
+            }
+        }
+
+        protected override async Task OnParametersSetAsync()
+        {
+            try
+            {
+                await base.OnParametersSetAsync();
+                tournamestTotalCount = FilteredTournaments.Count;
+            }
+            catch (Exception ex)
+            {
+                TNS.ShowError($"Error setting parameters: {ex.Message}");
+                Logger.LogError("Error setting parameters: {ExceptionObject}", ex);
             }
         }
 

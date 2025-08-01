@@ -19,6 +19,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 
         private string _renderMode = "unknown";
 
+        private int tournamestTotalCount = 0;
+
         // Tournamnet Time until start
         private readonly System.Timers.Timer _timer = new();
         private readonly int RefreshTiomeout = 1000;
@@ -48,6 +50,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             {
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 Logger.LogError("Initialization failed: {ExceptionObject}", ex);
+            }
+        }
+
+        protected override async Task OnParametersSetAsync()
+        {
+            try
+            {
+                await base.OnParametersSetAsync();
+                tournamestTotalCount = FilteredTournaments.Count;
+            }
+            catch (Exception ex)
+            {
+                _errorMessage = $"Error setting parameters: {ex.Message}";
+                Logger.LogError("Error setting parameters: {ExceptionObject}", ex);
             }
         }
 

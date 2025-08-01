@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
+﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections;
+using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
@@ -164,6 +165,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
             SelectedBracketSize = -1;
             
             await FilterTournamentsAsync();
+        }
+
+        private bool ShowFilters()
+        {
+            return vmCurrent.Model.Any() || vmPast.Model.Any();
         }
     }
 }
