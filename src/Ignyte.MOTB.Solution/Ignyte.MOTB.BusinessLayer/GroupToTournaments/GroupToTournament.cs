@@ -79,6 +79,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(TournamentDateTimeStartProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsTournamentStartedProperty = RegisterProperty<bool>(c => c.IsTournamentStarted);
+        public bool IsTournamentStarted
+        {
+            get => GetProperty(IsTournamentStartedProperty);
+            set => SetProperty(IsTournamentStartedProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
         public bool? IsPublic
         {

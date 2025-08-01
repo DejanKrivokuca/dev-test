@@ -98,30 +98,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             await _groupListGrid.RefreshDataAsync();
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _groupListGrid.RefreshDataAsync();
-                    }
-                }
-            }
-            return Task.CompletedTask;
-        }
-
 
         protected override async Task OnInitializedAsync()
         {
@@ -132,27 +108,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new GroupToTournamentListQueryPageObjectCriteria(new GroupToTournamentListQueryPageObject());
-            await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainCriteria));
-            await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
-
-            if (successSave)
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                TNS.ShowSuccessForServer("Successfully saved group");
+                IsInteractive = true;
+                var mainCriteria = new GroupToTournamentListQueryPageObjectCriteria(new GroupToTournamentListQueryPageObject()
+                {
+                    SortBy = DefaultSortOptions.SortBy,
+                    SortDirection = DefaultSortOptions.SortDirection
+                });
+                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainCriteria));
+                await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
+
+                if (successSave)
+                {
+                    TNS.ShowSuccessForServer("Successfully saved group");
+                }
+
+                if (joinGroupId != Guid.Empty)
+                {
+                    await JoinGroup(joinGroupId);
+                }
+
+                var currentUserId = await GetUserId();
+                listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
+                var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
+                listGameTypes.Insert(0, gameTypeAll);
+
+                GroupListProviderInit();
             }
-
-            if (joinGroupId != Guid.Empty)
-            {
-                await JoinGroup(joinGroupId);
-            }
-
-            var currentUserId = await GetUserId();
-            listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
-            listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
-            var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
-            listGameTypes.Insert(0, gameTypeAll);
-
-            GroupListProviderInit();
         }
 
         private async Task PublicFilterChanged(ChangeEventArgs e)
@@ -235,12 +219,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             _groupListProvider = async req =>
             {
+                var sortByProperty = req.GetSortByProperties().FirstOrDefault();
+
                 var groupListQueryPageObject = new GroupToTournamentListQueryPageObject()
                 {
                     Skip = req.StartIndex,
                     Take = req.Count,
-                    SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                    SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                    SortBy = !string.IsNullOrEmpty(sortByProperty.PropertyName) ? sortByProperty.PropertyName : DefaultSortOptions.SortBy,
+                    SortDirection = sortByProperty.Direction != SortDirection.Auto ? sortByProperty.Direction : DefaultSortOptions.SortDirection,
                     GroupNameSearchTerm = _groupNameFilter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
                     GameTypeKeySearchTerm = _gameTypeIdFilter
@@ -264,6 +250,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         totalItemCount: 0);
                 }
             };
+        }
+
+        private static class DefaultSortOptions
+        {
+            public static string SortBy = "DateCreated";
+            public static SortDirection SortDirection = SortDirection.Descending;
         }
     }
 }

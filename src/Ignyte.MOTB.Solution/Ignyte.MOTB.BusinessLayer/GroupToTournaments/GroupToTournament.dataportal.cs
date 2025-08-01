@@ -46,6 +46,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             Players = data.Players;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
             IsPublic = data.IsPublic;
+            IsTournamentStarted = data.IsTournamentStarted;
         }
 
         [Fetch]
@@ -75,7 +76,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
                     GroupLeaderId = GroupLeaderId.Equals(Guid.Empty) ? UserService.CurrentUserId(this.ApplicationContext) : GroupLeaderId,
-                    IsOfficial = IsOfficial ?? false
+                    IsOfficial = IsOfficial ?? false,
+                    IsTournamentStarted = IsTournamentStarted
                 };
 
                 var result = await dal.InsertAsync(data);

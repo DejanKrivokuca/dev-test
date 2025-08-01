@@ -45,5 +45,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 
         public bool IsOfficial { get; set; } = false;
         public Guid LeaderTIdentityUserId { get; set; }
+        public bool IsTournamentStarted { get; set; }
     }
 }

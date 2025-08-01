@@ -21,5 +21,6 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments.Query
         public Guid? CurrentUserIdSearchTerm { get; set; } = Guid.Empty;
 
         public bool? TournamentIsNotFinished { get; set; } = null;
+        public bool? TournamentIsNotStarted { get; set; } = null;
     }
 }

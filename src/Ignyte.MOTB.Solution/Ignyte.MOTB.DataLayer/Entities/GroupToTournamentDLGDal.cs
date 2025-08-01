@@ -62,7 +62,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              TournamentDateTimeStart = t.DateTimeStart,
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                             IsPublic = g.IsPublic ?? false
+                             IsPublic = g.IsPublic ?? false,
+                             IsTournamentStarted  = DateTime.Now > t.DateTimeStart
                          };
 
             return result.ToList();
@@ -112,7 +113,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              TournamentDateTimeStart = t.DateTimeStart,
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                             IsPublic = g.IsPublic ?? false
+                             IsPublic = g.IsPublic ?? false,
+                             IsTournamentStarted = DateTime.Now > t.DateTimeStart
                          };
 
             return result.ToList();
@@ -334,7 +336,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              TournamentDateTimeStart = t.DateTimeStart,
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
-                             IsPublic = g.IsPublic ?? false
+                             IsPublic = g.IsPublic ?? false,
+                             IsTournamentStarted = DateTime.Now > t.DateTimeStart
                          };
 
             return result.ToList();
@@ -468,7 +471,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             GameTypeName = combinedGameTypeNames,
                             Players = uniqueCreatedBy,
                             LeaderTIdentityUserId = group.First().Group.LeaderTIdentityUserId,
-                            IsPublic = group.First().Group.IsPublic ?? false
+                            IsPublic = group.First().Group.IsPublic ?? false,
+                            IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart
                         };
                     })
                     .ToList();
@@ -571,7 +575,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Name = string.Empty,
                         TournamentDateTimeStart = DateTime.Now,
                         GameTypeName = string.Empty,
-                        Players = 0
+                        Players = 0,
+                        IsTournamentStarted = false,
                     }).ToList();
 
 
@@ -617,6 +622,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     item.TournamentName = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).Name;
                     item.TournamentDateTimeStart = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).DateTimeStart;
+                    item.IsTournamentStarted = DateTime.Now > item.TournamentDateTimeStart;
                 }
 
                 // Game type name
@@ -703,7 +709,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TournamentDateTimeStart = dbTournament.DateTimeStart,
                 GameTypeName = dbGameType.Name,
                 LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
-                IsPublic = dbGroup.IsPublic ?? false
+                IsPublic = dbGroup.IsPublic ?? false,
+                IsTournamentStarted = DateTime.Now > dbTournament.DateTimeStart
             };
 
             return result;
@@ -854,7 +861,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TournamentDateTimeStart = tournament!.DateTimeStart,
                     GameTypeName = gameType?.Name ?? string.Empty,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId,
-                    IsPublic = group.IsPublic ?? false
+                    IsPublic = group.IsPublic ?? false,
+                    IsTournamentStarted = DateTime.Now > tournament!.DateTimeStart
                 };
             })
             .Where(dto => dto != null)
@@ -930,6 +938,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbWhere =
                     $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
                     $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            var isNotStartedOperator = queryPageObject.TournamentIsNotStarted.GetValueOrDefault() ? ">" : "<";
+            if (queryPageObject.TournamentIsNotStarted != null)
+            {
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                    $"WHERE [{TTournamentFields.DateTimeStart}] {isNotStartedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 

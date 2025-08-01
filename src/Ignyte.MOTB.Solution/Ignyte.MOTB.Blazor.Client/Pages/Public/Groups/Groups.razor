@@ -7,8 +7,8 @@
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveAuto *@
-@rendermode InteractiveServer
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
 
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject ViewModel<GroupToTournamentList> vm
@@ -33,10 +33,17 @@
 <p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-@if (vm.Model == null || !IsInteractive)
+
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Group List...</p>
+        <p>Loading Groups App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Group Data...</p>
     </StaticText>
 }
 else
@@ -93,16 +100,23 @@ else
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="individual-group-table-total-section">
                     <div class="table-responsive pb-2">
-                    <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                        <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="false" />
-                        <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="false" />
-                        <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="false" />
-                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="false" />
-                        <TemplateColumn Title="Join Group" Align="Align.Center" Context="group" class="text-center multi-button-rounded">
-                            <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(group.TGroupKey))">Join Group</div>
-                        </TemplateColumn>
-                    </QuickGrid>
-                    <Paginator State="@_pagination" />
+                        <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
+                            <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="false" />
+                            <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="false" />
+                            <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="false" />
+                            <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="false" />
+                            <TemplateColumn Title="Join Group" Align="Align.Center" Context="groupToTournament" class="text-center multi-button-rounded">
+                                @if (!groupToTournament.IsTournamentStarted)
+                                {
+                                    <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(groupToTournament.TGroupKey))">Join Group</div>
+                                }
+                                else
+                                {
+                                    <span>N/A</span>
+                                }
+                            </TemplateColumn>
+                        </QuickGrid>
+                        <Paginator State="@_pagination" />
                     </div>
                 </div>
             </div>

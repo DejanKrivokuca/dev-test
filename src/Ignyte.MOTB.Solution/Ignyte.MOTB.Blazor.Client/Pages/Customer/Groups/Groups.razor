@@ -16,7 +16,6 @@
 @inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupToTournamentList> vm
 @inject ViewModel<GroupToUser> groupToUserViewModel
-@* @inject ILogger<ListToTournamentGroup> Logger *@
 @inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
 @inject IDataPortal<GroupToUser> groupToUserPortal
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
@@ -37,8 +36,13 @@
         </div>
     </div>
 </div>
-
-@if (vm.Model == null || !IsInteractive)
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Groups App...</p>
+    </StaticText>
+}
+else if (vm.Model == null || groupToUserViewModel.Model == null)
 {
     <StaticText>
         <p>Loading Group List...</p>
@@ -101,10 +105,17 @@ else
                         <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="true" />
-                        <TemplateColumn Title="Join Group" Context="group" class="text-center multi-button-rounded">
-                            @if (!listGroupsForCurrentUser.Any(userGroup => userGroup.Key == group.TGroupKey))
+                        <TemplateColumn Title="Join Group" Context="groupToTournament" class="text-center multi-button-rounded">
+                            @if (!listGroupsForCurrentUser.Any(userGroup => userGroup.Key == groupToTournament.TGroupKey))
                             {
-                                <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(group.TGroupKey))">Join Group</div>
+                                @if (!groupToTournament.IsTournamentStarted)
+                                {
+                                    <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(groupToTournament.TGroupKey))">Join Group</div>
+                                } 
+                                else
+                                {
+                                    <span>N/A</span>
+                                }
                             }
                             else
                             {

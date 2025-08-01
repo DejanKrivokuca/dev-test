@@ -2,6 +2,7 @@
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -93,30 +94,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             await _groupListGrid.RefreshDataAsync();
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _groupListGrid.RefreshDataAsync();
-                    }
-                }
-            }
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
@@ -126,15 +103,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainCriteria = new GroupToTournamentListQueryPageObject() { SortBy = String.Empty };
-            string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
-            await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, "groupspublic"));
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            {
+                IsInteractive = true;
+                var mainCriteria = new GroupToTournamentListQueryPageObject()
+                {
+                    //SortBy = String.Empty,
+                    SortBy = DefaultSortOptions.SortBy,
+                    SortDirection = DefaultSortOptions.SortDirection
+                    //TournamentIsNotStarted = true
+                };
+                string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
+                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, "groupspublic"));
 
-            listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
-            var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
-            listGameTypes.Insert(0, gameTypeAll);
+                listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
+                var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
+                listGameTypes.Insert(0, gameTypeAll);
 
-            GroupListProviderInit();
+                GroupListProviderInit();
+            }
         }
 
         private async Task PublicFilterChanged(ChangeEventArgs e)
@@ -180,15 +167,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         {
             _groupListProvider = async req =>
             {
+                var sortByProperty = req.GetSortByProperties().FirstOrDefault();
+
                 var groupListQueryPageObject = new GroupToTournamentListQueryPageObject()
                 {
                     Skip = req.StartIndex,
                     Take = req.Count,
-                    SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                    SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                    SortBy = !string.IsNullOrEmpty(sortByProperty.PropertyName) ? sortByProperty.PropertyName : DefaultSortOptions.SortBy,
+                    SortDirection = sortByProperty.Direction != SortDirection.Auto ? sortByProperty.Direction : DefaultSortOptions.SortDirection,
                     GroupNameSearchTerm = _groupNameFilter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
-                    GameTypeKeySearchTerm = _gameTypeIdFilter
+                    GameTypeKeySearchTerm = _gameTypeIdFilter,
+                    //TournamentIsNotStarted = true,
                 };
 
                 string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
@@ -209,6 +199,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                         totalItemCount: 0);
                 }
             };
+        }
+
+        private static class DefaultSortOptions
+        {
+            public static string SortBy = "DateCreated";
+            public static SortDirection SortDirection = SortDirection.Descending;
         }
     }
 }
