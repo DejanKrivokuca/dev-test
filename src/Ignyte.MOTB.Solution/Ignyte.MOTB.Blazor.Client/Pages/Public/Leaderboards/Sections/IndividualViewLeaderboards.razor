@@ -38,20 +38,6 @@ else
 {
     <TelerikRootComponent>
         <div class="container-fluid mt-4 px-0">
-            <div class="row">
-                @if (areAllTournamentsSame)
-                {
-                    <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
-                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{vm.Model[0].TournamentKey}"))">View Bracket</button>
-                    </div>
-                }
-                else
-                {
-                    <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
-                        <button class="w-100 btn btn-secondary" disabled>View Bracket</button>
-                    </div>
-                }
-            </div>
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                 <div class="col-md-12 form-input-force-mt-2">
@@ -115,19 +101,22 @@ else
         <div class="row wow fadeInLeft" data-wow-delay="500ms">
             <div class="individual-group-table-total-section">
                 <div class="table-responsive pb-2">
-                <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
-                    <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Year)" Title="Year" class="align-middle text-start name-width" />
-                    <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                    <PropertyColumn Property="@(p => p.Position)" Title="Position" class="align-middle text-start phonecode-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
-                    <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
-                </QuickGrid>
-                <Paginator State="@_pagination" />
-            </div>
+                    <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
+                        <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Year)" Title="Year" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+                        <PropertyColumn Property="@(p => p.Position)" Title="Position" class="align-middle text-start phonecode-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
+                        <TemplateColumn Context="leaderboard" Title="Action" Align="Align.Center">
+                            <button class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{leaderboard.TournamentKey}"))">View Bracket</button>
+                        </TemplateColumn>
+                    </QuickGrid>
+                    <Paginator State="@_pagination" />
+                </div>
             </div>
         </div>
     </TelerikRootComponent>

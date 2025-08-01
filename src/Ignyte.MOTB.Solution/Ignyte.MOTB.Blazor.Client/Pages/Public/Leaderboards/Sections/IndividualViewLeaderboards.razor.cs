@@ -40,7 +40,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private List<LeaderboardTournamentYear> _tournamentYearList = new List<LeaderboardTournamentYear>();
         private string _renderMode = "unknown";
         private int _totalCount = 0;
-        private bool areAllTournamentsSame = true;
 
         private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
         private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "TournamentName" : "Tournament name (F)";
@@ -314,8 +313,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                     string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
                     await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
                     _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                    areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
 
                     StateHasChanged();
 
