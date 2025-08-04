@@ -158,7 +158,7 @@ else
                 <div class="container-fluid mt-3 px-0">
                     <div class="select-view-bracket-section group-dashboard-stats-desktop-section mt-0">
                         <div class="row align-items-center wow fadeInLeft" data-wow-delay="500ms">
-                            <div class="col-lg"><ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect></div>
+                            <div class="col-lg"><ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect></div>
 
                             <div class="col-lg">
                                 <div class="official-tournament-dashboard-search-field-section">

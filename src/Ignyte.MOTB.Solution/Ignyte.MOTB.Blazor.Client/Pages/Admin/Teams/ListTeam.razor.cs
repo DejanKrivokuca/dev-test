@@ -220,6 +220,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             };
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
+        
         private string Logo(Team t)
         {
             return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.Icon}";

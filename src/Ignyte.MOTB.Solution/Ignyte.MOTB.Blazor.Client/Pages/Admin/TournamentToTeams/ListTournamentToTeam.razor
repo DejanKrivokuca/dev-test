@@ -83,7 +83,7 @@ else
                     <div class="container-fluid mt-3">
                         <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
-                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                            <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
 
                             <FilterInput FilterName="Conference" ComponentId="conferenceFilterInput" OnChanged="ConferenceClicked"></FilterInput>
 
@@ -95,7 +95,6 @@ else
 
                     <div class="row wow fadeInLeft" data-wow-delay="500ms">
                         <div class="individual-group-table-total-section">
-                            @* <QuickGrid Items="@vm.Model.AsQueryable()" class="table table-striped" Pagination="@_pagination">  *@
                             <QuickGrid ItemsProvider="@_tournamentToTeamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_tournamentToTeamListGrid">
                                 <PropertyColumn Property="@(p => p.TeamIcon)" Title="Team icon" class="align-middle text-start name-width"/>
                                 <PropertyColumn Property="@(p => p.TeamName)" Title="Team name" class="align-middle text-start name-width" Sortable="true"/>

@@ -545,5 +545,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private async Task MyEntriesChecked() => await ToggleEntriesView(true);
 
         private async Task AllEntriesChecked() => await ToggleEntriesView(false);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
     }
 }

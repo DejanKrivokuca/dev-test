@@ -91,7 +91,7 @@ else
                     <div class="container-fluid mt-3">
                         <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
-                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                            <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
                             <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                             <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
 
@@ -103,7 +103,6 @@ else
 
                     <div class="row wow fadeInLeft" data-wow-delay="500ms">
                         <div class="individual-group-table-total-section">
-                            @* <QuickGrid Items="@vm.Model.AsQueryable()" class="table table-striped" Pagination="@_pagination">  *@
                             <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />

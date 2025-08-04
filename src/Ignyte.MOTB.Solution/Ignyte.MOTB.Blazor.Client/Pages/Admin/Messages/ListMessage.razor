@@ -1,22 +1,17 @@
 ﻿@page "/administrator/messages"
 @attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
 
 @using Ignyte.MOTB.BusinessLayer.Messages
 
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@rendermode InteractiveAuto
-@* @rendermode InteractiveServer *@
-
 @inject IDataPortal<MessageList> messageListPortal
 @inject ViewModel<MessageList> vm
-@inject ILogger<ListMessage> Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
+
+@inject ILogger<ListMessage> Logger
 
 <PageTitle>Message list</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
 
 @if (vm.Model == null || !IsInteractive)
 {
@@ -27,61 +22,42 @@
 else
 {
     <section class="individual-group-table-section group-create-section">
-    <div class="container">
+        <div class="container">
 
             <div class="row align-items-center">
-                    <div class="col-md-12">
-                        <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Message list</h4>
-                        </div>
+                <div class="col-md-12">
+                    <div class="individual-group-section-title">
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Message list</h4>
                     </div>
                 </div>
- 
-        <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-            <div class="col-md">
-                <div class="form-select-compact my-3">
-                    <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                    <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
-                        <option>5</option>
-                        <option selected>10</option>
-                        <option>20</option>
-                        <option>50</option>
-                    </select>
-                </div>
             </div>
-            <div class="col-md">
-                <div class=" my-3">
-                    <div class="input-group-prepend d-none">
-                        <span class="input-group-text" id="messageFilterInput">Message</span>
-                    </div>
-                    <input type="search" @oninput="MessageClicked" placeholder="Message" @oninput:preventDefault class="form-control" aria-describedby="messageFilterInput" />
-                </div>
-            </div>
-            <div class="col-md view-bracket-button-section">
-                <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createmessage"))">Add Message</button>
-            </div>
-        </div>
 
-        <div class="row wow fadeInLeft" data-wow-delay="500ms">
-            <div class="individual-group-table-total-section">
-                <QuickGrid ItemsProvider="@_messageListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_messageListGrid">
-                    <PropertyColumn Property="@(p => p.GroupName)" Title="Group Name" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.MessageText)" Title="Message" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.DateTimeSent)" Title="Created date" class="align-middle text-start name-width" Sortable="true" />
-                    <TemplateColumn Context="message" class="text-center multi-button-rounded">
+            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+
+                <ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect>
+
+                <FilterInput FilterName="Message" ComponentId="messageFilterInput" OnChanged="MessageClicked"></FilterInput>
+
+                <div class="col-md view-bracket-button-section">
+                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createmessage"))">Add Message</button>
+                </div>
+            </div>
+
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="individual-group-table-total-section">
+                    <QuickGrid ItemsProvider="@_messageListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_messageListGrid">
+                        <PropertyColumn Property="@(p => p.GroupName)" Title="Group Name" class="align-middle text-start name-width" Sortable="true"/>
+                        <PropertyColumn Property="@(p => p.MessageText)" Title="@MessageTitle" class="align-middle text-start name-width" Sortable="true"/>
+                        <PropertyColumn Property="@(p => p.DateTimeSent)" Title="Created date" class="align-middle text-start name-width" Sortable="true"/>
+                        <TemplateColumn Context="message" class="text-center multi-button-rounded">
                             <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editmessage/{message.Key}"))">Edit</div>
                             <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsmessage/{message.Key}"))">Details</div>
                             <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteMessage(message.Key))">Delete</div>
-                    </TemplateColumn>
-                </QuickGrid>
-                @* <Paginator State="@_pagination" /> *@
+                        </TemplateColumn>
+                    </QuickGrid>
+                    <Paginator State="@_pagination"/>
+                </div>
             </div>
         </div>
-
-    </div>
-</section>
-
-
-
-
+    </section>
 }

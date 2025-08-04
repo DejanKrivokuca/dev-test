@@ -229,27 +229,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="pageIndex"></param>
+        /// <param name="newPageSize"></param>
         /// <returns></returns>
-        private async Task GoToPageAsync(int pageIndex)
+        private async Task NewPageSize(int newPageSize)
         {
-            await _pagination.SetCurrentPageIndexAsync(pageIndex);
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pageIndex"></param>
-        /// <returns></returns>
-        private string? PageButtonClass(int pageIndex)
-            => _pagination.CurrentPageIndex == pageIndex ? "current" : null;
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pageIndex"></param>
-        /// <returns></returns>
-        private string? AriaCurrentValue(int pageIndex)
-            => _pagination.CurrentPageIndex == pageIndex ? "page" : null;
     }
 }

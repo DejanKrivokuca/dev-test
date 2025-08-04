@@ -185,6 +185,17 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 }
             };
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
     }
 }
 

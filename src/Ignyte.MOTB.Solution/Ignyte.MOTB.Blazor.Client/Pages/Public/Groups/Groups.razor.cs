@@ -201,6 +201,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             };
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="changeEventArgs"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(ChangeEventArgs changeEventArgs)
+        {
+            if (changeEventArgs.Value is not null)
+            {
+                var selectedValue = (int)Convert.ChangeType(changeEventArgs.Value, typeof(int));
+                await _pagination.SetCurrentPageIndexAsync(0);
+                _pagination.ItemsPerPage = selectedValue;
+            }
+        }
+
         private static class DefaultSortOptions
         {
             public static string SortBy = "DateCreated";

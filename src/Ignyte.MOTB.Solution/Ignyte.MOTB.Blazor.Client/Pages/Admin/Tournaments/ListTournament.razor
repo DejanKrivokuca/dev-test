@@ -34,7 +34,7 @@ else
             <div class="container">
                 <FadeInUpTitle>Tournaments</FadeInUpTitle>
                 <div class="row wow fadeInLeft mt-4 align-items-center" data-wow-delay="500ms">
-                    <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                    <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
                     <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                     <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked"></FilterInput>
                     <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked"></FilterInput>

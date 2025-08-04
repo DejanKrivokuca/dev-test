@@ -51,7 +51,7 @@ else
                 <div class="container-fluid mt-3 px-0">
                     <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
                         <div class="col-md-3">
-                        <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                        <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
                         </div>
                         <div class="col-md-3">
                         <FilterInput FilterName="Username" ComponentId="nameFilterInput" OnChanged="UsernameClicked"></FilterInput>

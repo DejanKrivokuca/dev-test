@@ -43,7 +43,7 @@ else
                 <div class="col-md-12 form-input-force-mt-2">
                     <div class="row">
                         <div class="col-md">
-                            <ItemsPerPageSelect @bind-Value="@_pagination.ItemsPerPage"></ItemsPerPageSelect>
+                            <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
                         </div>
                         <div class="col-md">
                             <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader="Entry name"></FilterInput>

@@ -172,5 +172,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 // Optionally log the error
             }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
     }
 }

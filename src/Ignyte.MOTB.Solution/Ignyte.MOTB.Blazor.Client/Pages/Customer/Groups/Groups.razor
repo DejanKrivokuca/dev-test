@@ -56,7 +56,7 @@ else
                 <div class="col-md">
                     <div class="form-select-compact my-3">
                         <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                        <select @bind="@_pagination.ItemsPerPage" id="selectPageSize" class="form-select" aria-label=".form-select">
+                        <select @onchange="@NewPageSize" id="selectPageSize" class="form-select" aria-label=".form-select">
                             <option>5</option>
                             <option selected>10</option>
                             <option>20</option>

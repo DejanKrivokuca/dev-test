@@ -19,26 +19,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
         //private Timer? _timerDateCreated;
         private int _totalCount;
 
-        string onlyOngoing = "All";
-
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
-        QuickGrid<Message> _messageListGrid = new();
+        private QuickGrid<Message> _messageListGrid = new();
 
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        string _messageFilter = string.Empty;
-        string _groupNameFilter = string.Empty;
+        private string _messageFilter = string.Empty;
+        private string _groupNameFilter = string.Empty;
 
         private string _renderMode = "unknown";
 
-        private string Name => string.IsNullOrEmpty(_messageFilter) ? "Name" : "Name (F)";
+        private string MessageTitle => string.IsNullOrEmpty(_messageFilter) ? "Message" : "Message (F)";
         private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
         //private string DateCreated => string.IsNullOrEmpty(_dateCreatedFilter) ? "GroupName" : "GroupName (F)";
 
-        GridItemsProvider<Message>? _messageListProvider;
+        private GridItemsProvider<Message>? _messageListProvider;
 
         public ListMessage()
         {
@@ -61,6 +59,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
+        
         /// <summary>
         /// 
         /// </summary>
@@ -80,20 +79,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        private async Task PublicFilterChanged(ChangeEventArgs e)
-        {
-            if (e.Value != null)
-            {
-                onlyOngoing = e.Value?.ToString() ?? string.Empty;
-            }
-            else
-            {
-                onlyOngoing = string.Empty;
-            }
-
-            await _messageListGrid.RefreshDataAsync();
-        }
-
         private async Task DeleteMessage(Guid? key)
         {
             if (key == null) return;
@@ -103,31 +88,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             await _messageListGrid.RefreshDataAsync();
         }
 
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                        _messageListGrid.RefreshDataAsync();
-                    }
-                }
-            }
-            return Task.CompletedTask;
-        }
-
-
         protected override async Task OnInitializedAsync()
         {
             // Every page _must_ initialize the state manager
@@ -136,21 +96,33 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            var mainMessageListQueryPageObject = new MessageListQueryPageObject();
-            string mainJsonData = JsonConvert.SerializeObject(mainMessageListQueryPageObject);
-            await vm.RefreshAsync(() => messageListPortal.FetchAsync(mainJsonData, ""));
-
-            if (successSave)
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
-                TNS.ShowSuccess("Successfully saved message");
-            }
+                IsInteractive = true;
+                var mainMessageListQueryPageObject = new MessageListQueryPageObject();
+                string mainJsonData = JsonConvert.SerializeObject(mainMessageListQueryPageObject);
+                await vm.RefreshAsync(() => messageListPortal.FetchAsync(mainJsonData, ""));
 
+                if (successSave)
+                {
+                    TNS.ShowSuccess("Successfully saved message");
+                }
+
+                DefineListProviderLambda();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineListProviderLambda()
+        {
             _messageListProvider = async req =>
             {
                 var messageListQueryPageObject = new MessageListQueryPageObject()
                 {
                     Skip = req.StartIndex,
-                    Take = req.Count,
+                    Take = req.Count ?? int.MaxValue,
                     SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                     SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                     MessageSearchTerm = _messageFilter.Trim(),
@@ -162,8 +134,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
                 await vm.RefreshAsync(() => messageListPortal.FetchAsync(jsonData, ""));
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                //var criteria = new MessageListQueryPageObjectCriteria(messageListQueryPageObject);
-                //await vm.RefreshAsync(() => messageListPortal.FetchAsync(criteria));
                 StateHasChanged();
                 if (vm.Model != null)
                 {
@@ -180,6 +150,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
             };
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
     }
 }

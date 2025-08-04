@@ -239,6 +239,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Countries
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="pageIndex"></param>
         /// <returns></returns>
         private async Task GoToPageAsync(int pageIndex)
