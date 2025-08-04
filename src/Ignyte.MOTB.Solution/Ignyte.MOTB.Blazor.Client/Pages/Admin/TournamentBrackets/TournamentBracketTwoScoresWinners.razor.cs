@@ -95,59 +95,56 @@ public partial class TournamentBracketTwoScoresWinners : CustomComponentBase
     /// <returns></returns>
     private async Task SaveBracket()
     {
-        // ValueTuple
-        var dict = new Dictionary<(int RoundNumber, int GameNumber), Guid?>();
         if (CurrentBracketData == null)
         {
             TNS.ShowError("Bracket data is null. Please ensure the bracket is properly initialized.");
             return;
         }
 
-        if (_tournament != null)
+        if (_tournament == null)
         {
-            await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(CurrentBracketData.BracketKey));
-            foreach (var game in gameListVM.Model)
-            {
-                dict[(game.RoundNumber, game.GameNumber)] = game.Key;
-            }
+            TNS.ShowError("Tournament data not found.");
+            return;
+        }
 
-            await UpdateGamesInDB(dict, CurrentBracketData);
+        // Save games
+        await gameListVM.RefreshAsync(() => gameListPortal.FetchAsync(CurrentBracketData.BracketKey));
 
-            TNS.ShowSuccess($"Bracket is saved.");
+        foreach (var dtoGame in CurrentBracketData.Games)
+        {
+            BusinessLayer.Games.Game blGame = gameListVM.Model.First(g => g.Key == dtoGame.Key);
+
+            blGame.Team1TTeamKey = dtoGame.Team1TTeamKey;
+            blGame.Team2TTeamKey = dtoGame.Team2TTeamKey;
+            blGame.Team1PreviousTGameKey = dtoGame.Team1PreviousTGameKey;
+            blGame.Team2PreviousTGameKey = dtoGame.Team2PreviousTGameKey;
+            blGame.WinnerTTeamKey = dtoGame.WinnerTTeamKey;
+            blGame.Team1Score = dtoGame.Team1Score;
+            blGame.Team2Score = dtoGame.Team2Score;
+            blGame.RoundNumber = dtoGame.RoundNumber;
+            blGame.GameNumber = dtoGame.GameNumber;
+        }
+
+        await gameListVM.SaveAsync();
+        if (gameListVM.Exception != null)
+        {
+            TNS.ShowError("Bracket save failed");
         }
         else
         {
-            TNS.ShowError("Tournament data not found.");
-        }
-    }
+            // Update master bracket - Calcuate points
+            Tournament tournament = await tournamentPortal.FetchAsync(Key);
+            var bracketKey = tournament.MasterTBracketKey;
+            await bracketViewModel.RefreshAsync(() => bracketPortal.FetchAsync(bracketKey));
+            await bracketViewModel.SaveAsync();
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="dict"></param>
-    /// <param name="currentBracketData"></param>
-    /// <returns></returns>
-    private async Task UpdateGamesInDB(Dictionary<(int RoundNumber, int GameNumber), Guid?> dict, BracketData currentBracketData)
-    {
-        foreach (var gameBracketData in currentBracketData.Games)
-        {
-            var existingGame = gameListVM.Model?.FirstOrDefault(game =>
-                game.TBracketKey == currentBracketData.BracketKey &&
-                game.GameNumber == gameBracketData.GameNumber &&
-                game.RoundNumber == gameBracketData.RoundNumber);
-
-            if (existingGame != null)
+            if (bracketViewModel.Exception == null)
             {
-                await gameVM.RefreshAsync(() => gamePortal.FetchAsync(existingGame.Key));
-
-                gameVM.Model.Team1TTeamKey = gameBracketData.Team1TTeamKey;
-                gameVM.Model.Team2TTeamKey = gameBracketData.Team2TTeamKey;
-                gameVM.Model.Team1Score = gameBracketData.Team1Score;
-                gameVM.Model.Team2Score = gameBracketData.Team2Score;
-                gameVM.Model.WinnerTTeamKey = gameBracketData.WinnerTTeamKey;
-                gameVM.Model.DateTimeStart = DateTime.Now;
-
-                await gameVM.SaveAsync();
+                TNS.ShowSuccess("Winners are saved");
+            }
+            else
+            {
+                TNS.ShowError("Master bracket calculate points failed");
             }
         }
     }
