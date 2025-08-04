@@ -38,5 +38,7 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
         public bool IsFinished { get; set; } = false;
         public bool IsStarted { get; set; } = false;
         public List<OfficialTournamentToGameTypeDTO> OfficialTournamentToGameTypeDTOList { get; set; }
+        public int GamesTotalCount { get; set; }
+        public int GamesFinishedCount { get; set; }
     }
 }

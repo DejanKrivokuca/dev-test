@@ -439,6 +439,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var dbSport = TSport.SelectOne(new TSportPrimaryKey(tournament.TSportKey));
             var dbBracketSize = TBracketSize.SelectOne(new TBracketSizePrimaryKey(tournament.TBracketSizeKey));
             var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", tournament.Key);
+            var dboGames = TGame.SelectByField(TGameFields.TBracketKey, tournament.MasterTBracketKey);
 
             var retVal = new TournamentDTO()
             {
@@ -455,6 +456,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer ?? 1,
                 IsStarted = tournament.IsStarted,
                 IsFinished = tournament.IsFinished,
+                GamesTotalCount = dboGames.Count,
+                GamesFinishedCount = dboGames.Count(g => g.WinnerTTeamKey != null),
                 OfficialTournamentToGameTypeDTOList = dbOfficialTournamentToGameTypes.Select(a => new OfficialTournamentToGameTypeDTO()
                 {
                     Key = a.Key,

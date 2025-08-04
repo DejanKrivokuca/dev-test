@@ -97,5 +97,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             _timer.Elapsed -= OnTimerTick;
             _timer.Dispose();
         }
+
+        private int GetPercenatageFinished(Tournament tournament)
+        {
+            var result = 0;
+            if (tournament.GamesTotalCount > 0)
+            {
+                result = (int)((double)tournament.GamesFinishedCount / tournament.GamesTotalCount * 100);
+            }
+            return result;
+        }
     }
 }

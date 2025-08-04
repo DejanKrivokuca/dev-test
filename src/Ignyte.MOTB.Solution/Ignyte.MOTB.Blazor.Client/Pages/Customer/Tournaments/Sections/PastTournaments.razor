@@ -12,7 +12,7 @@
 }
 else
 {
-    <section class="individual-group-table-section tournament-page-tournament-inner-section tournaments-page-content">
+    <section class="individual-group-table-section tournament-page-tournament-inner-section tournaments-page-content overflow-x-hidden">
         <div class="tournament-card-total-section">
             <div class="container">
                 <div class="row g-xl-5 g-md-4">
@@ -60,45 +60,58 @@ else
                                         <h5>@tournament.DateTimeStart.ToString("MMMM dd, yyyy")</h5>
                                     </div>
 
-                                    <div class="tournament-card-timing-section">
+                                <div class="tournament-card-timing-section">
 
-                                        @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
-                                        {
-                                            <div class="tournament-card-timing-icon-text-section">
-                                                <div class="tournament-card-timing-icon">
-                                                    <i class="fa-regular fa-clock"></i>
-                                                </div>
-                                                <div class="tournament-card-timing-text">
-                                                    <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
-                                                </div>
-                                            </div>
-                                        }
-                                        else
-                                        {
-                                            <div class="tournament-card-timing-icon-text-section">
-                                                <div class="tournament-card-timing-icon">
-                                                    <i class="fa-solid fa-futbol"></i>
-                                                </div>
-                                                <div class="tournament-card-progress-bar">
-                                                    <div class="progress">
-                                                        <div class="progress-value"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
-
+                                    @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
+                                    {
                                         <div class="tournament-card-timing-icon-text-section">
                                             <div class="tournament-card-timing-icon">
-                                                <i class="fa-solid fa-user-group"></i>
+                                                <i class="fa-regular fa-clock"></i>
                                             </div>
                                             <div class="tournament-card-timing-text">
-                                                <h5>@tournament.BracketSize Teams</h5>
+                                                <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
                                             </div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="tournament-card-timing-icon-text-section">
+                                            <div class="tournament-card-timing-icon">
+                                                <i class="fa-solid fa-futbol"></i>
+                                            </div>
+                                            <div class="tournament-card-progress-bar">
+                                                <div class="progress">
+                                                    <TelerikProgressBar Max="100" Value="@GetPercenatageFinished(tournament)" Class="tournament-progress-bar">
+                                                        <ProgressBarLabel Visible=true Position=ProgressBarLabelPosition.End>
+                                                            <Template>
+                                                                @if (GetPercenatageFinished(tournament) == 100)
+                                                                {
+                                                                    <span>Finished</span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>@GetPercenatageFinished(tournament)%</span>
+                                                                }
+                                                            </Template>
+                                                        </ProgressBarLabel>
+                                                    </TelerikProgressBar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <div class="tournament-card-timing-icon-text-section">
+                                        <div class="tournament-card-timing-icon">
+                                            <i class="fa-solid fa-user-group"></i>
+                                        </div>
+                                        <div class="tournament-card-timing-text">
+                                            <h5>@tournament.BracketSize Teams</h5>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        }
+                        </div>
+                    }
                     }
                 </div>
             </div>

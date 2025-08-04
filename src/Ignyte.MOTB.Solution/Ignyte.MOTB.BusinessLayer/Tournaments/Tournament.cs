@@ -266,6 +266,20 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(LastUpdatedByProperty, value);
         }
 
+        public static readonly PropertyInfo<int> GamesTotalCountProperty = RegisterProperty<int>(c => c.GamesTotalCount);
+        public int GamesTotalCount
+        {
+            get => GetProperty(GamesTotalCountProperty);
+            private set => LoadProperty(GamesTotalCountProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> GamesFinishedCountProperty = RegisterProperty<int>(c => c.GamesFinishedCount);
+        public int GamesFinishedCount
+        {
+            get => GetProperty(GamesFinishedCountProperty);
+            private set => LoadProperty(GamesFinishedCountProperty, value);
+        }
+
         // Game Type Section Parameters - end
 
 

@@ -21,6 +21,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
             IsStarted = data.IsStarted;
             IsFinished = data.IsFinished;
+            GamesFinishedCount = data.GamesFinishedCount;
+            GamesTotalCount = data.GamesTotalCount;
         }
     }
 }

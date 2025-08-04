@@ -274,6 +274,10 @@ body > .main-wrapper {
 /** Basic css end here **/
 
 /* home page css start */
+.banner-wrap {
+    overflow-x: hidden;
+}
+
 .main-banner-image {
     position: relative;
     height: 100%;
@@ -5453,7 +5457,7 @@ h6.group-subtitle {
     align-items: center;
     position: relative;
     display: flex;
-    height: 9px;
+    height: 13px;
     width: 180px;
 }
 
@@ -6397,7 +6401,7 @@ ul.blue-dot {
 }
 
 .overflow-x-hidden {
-    overflow-x: hidden;
+    overflow-x: hidden !important;
 }
 
 .body-page-color {
