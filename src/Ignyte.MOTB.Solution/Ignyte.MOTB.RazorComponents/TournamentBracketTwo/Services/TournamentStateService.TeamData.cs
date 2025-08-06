@@ -131,19 +131,114 @@ public partial class TournamentStateService
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="slotId"></param>
-    public BracketTeamScoresWinners? GetMobileTeamReference(string slotId)
+    /// <param name="teamSlotId"></param>
+    public BracketTeamScoresWinners? GetMobileTeamReference(string teamSlotId)
     {
-        return _mobileTeamReferences.TryGetValue(slotId, out var value) ? value : null;
+        return _mobileTeamReferences.TryGetValue(teamSlotId, out var value) ? value : null;
     }
 
     /// <summary>
     /// 
     /// </summary>
-    /// <param name="slotId"></param>
-    public BracketTeamScoresWinners? GetDesktopTeamReference(string slotId)
+    /// <param name="teamSlotId"></param>
+    public BracketTeamScoresWinners? GetDesktopTeamReference(string teamSlotId)
     {
-        return _desktopTeamReferences.TryGetValue(slotId, out var value) ? value : null;
+        return _desktopTeamReferences.TryGetValue(teamSlotId, out var value) ? value : null;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public async Task UpdateMobileTeamReference(string teamSlotId)
+    {
+        var teamReference = GetMobileTeamReference(teamSlotId);
+        if (teamReference != null) await teamReference.UpdateComponent();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public async Task UpdateDesktopTeamReference(string teamSlotId)
+    {
+        var teamReference = GetDesktopTeamReference(teamSlotId);
+        if (teamReference != null) await teamReference.UpdateComponent();
+    }
+
+    #endregion
+
+
+    #region Customer
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="dictionaryReferences"></param>
+    public void SetMobileCustomerTeamReferences(Dictionary<string, BracketTeamWinners> dictionaryReferences)
+    {
+        foreach (var teamReferencesKey in dictionaryReferences)
+        {
+            var teamSlotId = teamReferencesKey.Key;
+            if (dictionaryReferences.TryGetValue(teamSlotId, out var bracketTeamReference))
+            {
+                _mobileCustomerTeamReferences[teamSlotId] = bracketTeamReference;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="dictionaryReferences"></param>
+    public void SetDesktopCustomerTeamReferences(Dictionary<string, BracketTeamWinners> dictionaryReferences)
+    {
+        foreach (var teamReferencesKey in dictionaryReferences)
+        {
+            var teamSlotId = teamReferencesKey.Key;
+            if (dictionaryReferences.TryGetValue(teamSlotId, out var bracketTeamReference))
+            {
+                _desktopCustomerTeamReferences[teamSlotId] = bracketTeamReference;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public BracketTeamWinners? GetMobileCustomerTeamReference(string teamSlotId)
+    {
+        return _mobileCustomerTeamReferences.TryGetValue(teamSlotId, out var value) ? value : null;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public BracketTeamWinners? GetDesktopCustomerTeamReference(string teamSlotId)
+    {
+        return _desktopCustomerTeamReferences.TryGetValue(teamSlotId, out var value) ? value : null;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public async Task UpdateMobileCustomerTeamReference(string teamSlotId)
+    {
+        var teamReference = GetMobileCustomerTeamReference(teamSlotId);
+        if (teamReference != null) await teamReference.UpdateComponent();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="teamSlotId"></param>
+    public async Task UpdateDesktopCustomerTeamReference(string teamSlotId)
+    {
+        var teamReference = GetDesktopCustomerTeamReference(teamSlotId);
+        if (teamReference != null) await teamReference.UpdateComponent();
     }
 
     #endregion

@@ -9,8 +9,5 @@ window.registerWindowScrollListener = function (dotNetHelper) {
 			scrollTop: window.scrollY || document.documentElement.scrollTop,
 			scrollLeft: window.scrollX || document.documentElement.scrollLeft
 		});
-
-		/* TODO Remove log */
-        console.log("Window scrolled to:", window.scrollY || document.documentElement.scrollTop);
 	});
 };

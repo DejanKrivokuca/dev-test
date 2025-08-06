@@ -1,11 +1,7 @@
-﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
+﻿using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services;
-
 using Microsoft.AspNetCore.Components;
-
-using System.Runtime.CompilerServices;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 {
@@ -19,32 +15,14 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         // A dictionary: RoundNumber → how many games are in all previous rounds
         private readonly Dictionary<int, int> _roundOffsets = new();
 
+        private List<RoundTwo> _rounds = new();
+        private List<List<BracketRenderNode>> _renderNodesPerRound = new();
+
         private Dictionary<(int RoundNumber, int VirtualGameNumber), BracketGameScoresWinners> _bracketGameReferences =
             new();
 
-        private bool IsInteractive { get; set; }
-        private string _renderMode = "unknown";
         private bool _loaded;
         private bool _refsAssigned;
-        
-        public List<RoundTwo> Rounds
-        {
-            get
-            {
-                if (CurrentBracketData != null)
-                {
-                    return RightToLeft
-                        ? BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
-                            .OrderByDescending(r => r.RoundNumber).ToList() // finale levo
-                        : BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
-                            .OrderBy(r => r.RoundNumber).ToList();
-                }
-                else
-                {
-                    return [];
-                }
-            }
-        }
 
         protected override Task OnAfterRenderAsync(bool firstRender)
         {
@@ -58,43 +36,177 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 
             return base.OnAfterRenderAsync(firstRender);
         }
-        
+
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
-            await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
+            StateInstance.OnExternalDataChanged += StateInstance_OnExternalDataChanged;
 
-
-            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            if (CurrentBracketData is null)
             {
-                IsInteractive = true;
-                if (CurrentBracketData is null)
+                throw new ArgumentNullException(nameof(CurrentBracketData),
+                    "CurrentBracketData cannot be null or empty.");
+            }
+
+            // Prepare rounds list (cached, calculated only once)
+            _rounds = (RightToLeft
+                    ? BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderByDescending(r => r.RoundNumber)
+                    : BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderBy(r => r.RoundNumber))
+                .ToList();
+
+            StateInstance.ClearTeamSlotData();
+            StateInstance.LoadDataScoresWinners(CurrentBracketData, BracketSize);
+
+            // assume Rounds is already populated at this point
+            var cumulative = 0;
+            foreach (var r in _rounds.OrderBy(r => r.RoundNumber))
+            {
+                _roundOffsets[r.RoundNumber] = cumulative;
+                cumulative += r.Games.Count * 2;
+            }
+
+            PrepareRenderNodes();
+
+            _loaded = true;
+        }
+        
+        private void StateInstance_OnExternalDataChanged()
+        {
+            if (CurrentBracketData != null)
+            {
+                _rounds = (RightToLeft
+                    ? BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderByDescending(r => r.RoundNumber)
+                    : BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderBy(r => r.RoundNumber)).ToList();
+            }
+
+            StateHasChanged();
+        }
+
+        /// <summary>
+        /// Prepares the render nodes for each round in the bracket structure.
+        /// </summary>
+        /// <remarks>This method organizes and populates render nodes for all rounds in the bracket,
+        /// including final and non-final rounds. Each render node represents a visual slot for a game in the bracket,
+        /// with associated metadata such as team information, scores, and CSS styling. The method ensures that render
+        /// nodes are correctly structured and linked to their respective games and slots.</remarks>
+        private void PrepareRenderNodes()
+        {
+            // Fill render nodes in  advance
+            _renderNodesPerRound = new List<List<BracketRenderNode>>();
+            foreach (var round in _rounds)
+            {
+                var roundSlots = new List<BracketRenderNode>();
+                foreach (var chunk in round.Games.Chunk(2).Select((pair, idx) => new { pair, idx }))
                 {
-                    throw new ArgumentNullException(nameof(CurrentBracketData),
-                        "CurrentBracketData cannot be null or empty.");
+                    var offset = _roundOffsets[round.RoundNumber];
+                    var baseIndex = offset + chunk.idx * 4;
+                    var fullTop0 = $"slot{baseIndex}";
+                    var fullBottom0 = $"slot{baseIndex + 1}";
+                    var fullTop1 = $"slot{baseIndex + 2}";
+                    var fullBottom1 = $"slot{baseIndex + 3}";
+
+                    var chunkPair0 = chunk.pair[0];
+
+                    if (round.Name == "Final")
+                    {
+                        roundSlots.Add(new BracketRenderNode
+                        {
+                            Game = chunkPair0,
+                            TopSlot = fullTop0,
+                            BottomSlot = fullBottom0,
+                            IsGameForParentTopTeam = false,
+                            IsFinal = true,
+                            RoundNumber = chunkPair0.RoundNumber,
+                            VirtualGameNumber = chunkPair0.VirtualGameNumber,
+                            CssClass = "bracket-item-v-center",
+                            WinnerBigLogo = "",
+                            IsBye = chunkPair0.IsBye,
+                            Top = chunkPair0.Top,
+                            Bottom = chunkPair0.Bottom,
+                            TopScore = chunkPair0.TopScore,
+                            BottomScore = chunkPair0.BottomScore,
+                            TopIsWinner = chunkPair0.TopIsWinner,
+                            BottomIsWinner = chunkPair0.BottomIsWinner,
+                            WinnerSelected = chunkPair0.WinnerSelected
+                        });
+
+                        FillInData(chunkPair0, fullTop0, fullBottom0, CurrentBracketData?.BracketKey, false);
+                    }
+                    else
+                    {
+                        var chunkPair1 = chunk.pair[1];
+
+                        roundSlots.Add(new BracketRenderNode
+                        {
+                            Game = chunkPair0,
+                            TopSlot = fullTop0,
+                            BottomSlot = fullBottom0,
+                            IsGameForParentTopTeam = true,
+                            IsFinal = false,
+                            RoundNumber = chunkPair0.RoundNumber,
+                            VirtualGameNumber = chunkPair0.VirtualGameNumber,
+                            CssClass = "bracket-item-top",
+                            WinnerBigLogo = "",
+                            IsBye = chunkPair0.IsBye,
+                            Top = chunkPair0.Top,
+                            Bottom = chunkPair0.Bottom,
+                            TopScore = chunkPair0.TopScore,
+                            BottomScore = chunkPair0.BottomScore,
+                            TopIsWinner = chunkPair0.TopIsWinner,
+                            BottomIsWinner = chunkPair0.BottomIsWinner,
+                            WinnerSelected = chunkPair0.WinnerSelected
+                        });
+
+                        FillInData(chunkPair0, fullTop0, fullBottom0, CurrentBracketData?.BracketKey, true);
+
+                        roundSlots.Add(new BracketRenderNode
+                        {
+                            Game = chunkPair1,
+                            TopSlot = fullTop1,
+                            BottomSlot = fullBottom1,
+                            IsGameForParentTopTeam = false,
+                            IsFinal = false,
+                            RoundNumber = chunkPair1.RoundNumber,
+                            VirtualGameNumber = chunkPair1.VirtualGameNumber,
+                            CssClass = "bracket-item-bottom",
+                            WinnerBigLogo = "",
+                            IsBye = chunkPair1.IsBye,
+                            Top = chunkPair1.Top,
+                            Bottom = chunkPair1.Bottom,
+                            TopScore = chunkPair1.TopScore,
+                            BottomScore = chunkPair1.BottomScore,
+                            TopIsWinner = chunkPair1.TopIsWinner,
+                            BottomIsWinner = chunkPair1.BottomIsWinner,
+                            WinnerSelected = chunkPair1.WinnerSelected
+                        });
+
+                        FillInData(chunkPair1, fullTop1, fullBottom1, CurrentBracketData?.BracketKey, false);
+                    }
                 }
-                
-                StateInstance.ClearTeamSlotData();
-                StateInstance.LoadDataScoresWinners(CurrentBracketData, BracketSize);
-                
-                // assume Rounds is already populated at this point
-                var cumulative = 0;
-                foreach (var r in Rounds.OrderBy(r => r.RoundNumber))
-                {
-                    _roundOffsets[r.RoundNumber] = cumulative;
-                    cumulative += r.Games.Count * 2;
-                }
-                
-                _loaded = true;
+                _renderNodesPerRound.Add(roundSlots);
             }
         }
 
-        private void GameUpdated()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task GameUpdated()
         {
-            StateHasChanged();
+            if (CurrentBracketData != null)
+            {
+                _rounds = (RightToLeft
+                    ? BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderByDescending(r => r.RoundNumber)
+                    : BracketTreeBuilder.BuildFullBracketTree(CurrentBracketData, BracketSize)
+                        .OrderBy(r => r.RoundNumber)).ToList();
+            }
+            await InvokeAsync(StateHasChanged);
         }
 
         /// <summary>

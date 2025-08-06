@@ -1,48 +1,52 @@
-﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+﻿@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
 
 @inject TournamentStateService StateInstance
 
-@inherits CustomComponentBase
 <TelerikRootComponent>
-    <CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue">
-        <CascadingValue Value="RightToLeft" Name="RightToLeftValue">
-            <CascadingValue Value="ForCustomer" Name="ForCustomerValue">
-                <CascadingValue Value="@ShowTeamRecords()" Name="ShowTeamRecordsValue">
-                    <div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
+    <CascadingValue Value="TeamsLogoPath" Name="TeamsLogoPathValue" IsFixed>
+        <CascadingValue Value="RightToLeft" Name="RightToLeftValue" IsFixed>
+            <CascadingValue Value="@ShowTeamRecords()" Name="ShowTeamRecordsValue" IsFixed>        
 
-                        <section class="individual-group-table-section for-desktop individual-bracket-section">
-                            <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-                                @if (Mode == BracketMode.View)
-                                {
-                                    <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" />
-                                }
-                                @if (Mode == BracketMode.ScoresWinners)
-                                {
-                                    <BracketDesktopScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" />
-                                }
-                            </div>
-                        </section>
+                <div class="@GetCssClassForBiggerBrackets(CurrentBracketData)">
+                    <section class="individual-group-table-section for-desktop individual-bracket-section">
+                        <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+                            @if (Mode == BracketMode.View)
+                            {
+                                <BracketDesktop BracketSize="@BracketSize" TeamsLogoPath="@TeamsLogoPath" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.ScoresWinners)
+                            {
+                                <BracketDesktopScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.Winners)
+                            {
+                                <BracketDesktopWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                        </div>
+                    </section>
 
-                        <section class="individual-group-table-section new-tournament-section for-mobile">
-                            <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
-                                @if (Mode == BracketMode.View)
-                                {
-                                    <BracketMobile BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" />
-                                }
-                                @if (Mode == BracketMode.Create)
-                                {
-                                    <BracketMobileCreate BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" ScrollTopStickyHeader="83" />
-                                }
-                                @if (Mode == BracketMode.ScoresWinners)
-                                {
-                                    <BracketMobileScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" />
-                                }
-                            </div>
-                        </section>
-                    </div>
-                </CascadingValue>
+                    <section class="individual-group-table-section new-tournament-section for-mobile">
+                        <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg @GetCssUpdate(CurrentBracketData)">
+                            @if (Mode == BracketMode.View)
+                            {
+                                <BracketMobile BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.Create)
+                            {
+                                <BracketMobileCreate BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft" ScrollTopStickyHeader="83"/>
+                            }
+                            @if (Mode == BracketMode.ScoresWinners)
+                            {
+                                <BracketMobileScoresWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                            @if (Mode == BracketMode.Winners)
+                            {
+                                <BracketMobileWinners BracketSize="@BracketSize" CurrentBracketData="@CurrentBracketData" RightToLeft="@RightToLeft"/>
+                            }
+                        </div>
+                    </section>
+                </div>
             </CascadingValue>
         </CascadingValue>
     </CascadingValue>

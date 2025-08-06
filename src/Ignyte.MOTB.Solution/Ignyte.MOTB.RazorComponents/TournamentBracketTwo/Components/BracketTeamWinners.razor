@@ -1,0 +1,41 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services
+@using Microsoft.Extensions.Logging
+
+@inject TournamentStateService StateInstance
+
+@inject ILogger<BracketTeamWinners> Logger
+
+@if (Team is null)
+{
+    <div class="bracket-team team-unknown">
+        <div class="bracket-team-logo">
+            <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
+        </div>
+        <div class="bracket-team-rank"></div>
+        <div class="bracket-team-name"></div>
+        @if (ShowTeamRecords)
+        {
+            <div class="bracket-win-loss"></div>
+        }
+        <div class="bracket-team-score"></div>
+    </div>
+}
+else
+{
+    <div class="bracket-team @(ShowBigLogo ? "logo-big" : "") @(TeamWinnerCss)">
+        <div class="bracket-team-logo" @onclick="@(WinnerSelectedMethod)">
+            <img src="@Logo(Team)" alt="@Team.Name logo" />
+        </div>
+
+        <div class="bracket-team-rank" @onclick="@(WinnerSelectedMethod)">@Team.Seed</div>
+        <div class="bracket-team-name" @onclick="@(WinnerSelectedMethod)">
+            @Team.ShortName
+            @if (ShowTeamRecords)
+            {
+                <span class="ms-2">(@Team.OverallRecord)</span>
+            }
+        </div>
+        <div class="bracket-team-score" @onclick="@(WinnerSelectedMethod)">@Score</div>
+    </div>
+}

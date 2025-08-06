@@ -3,13 +3,13 @@
 
 @inject TournamentStateService StateInstance
 
-@if (!IsInteractive)
+@if (_loaded == false)
 {
     <div class="bracket-item @CssClass">
         <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo">
             <div class="bracket-team team-unknown">
                 <div class="bracket-team-logo">
-                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
+                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo"/>
                 </div>
                 <div class="bracket-team-rank"></div>
                 <div class="bracket-team-name"></div>
@@ -20,32 +20,6 @@
             <div class="bracket-team team-unknown">
                 <div class="bracket-team-logo">
                     <img src="@Constants.TeamLogos.Default" alt="Team unknown logo"/>
-                </div>
-                <div class="bracket-team-rank"></div>
-                <div class="bracket-team-name"></div>
-                <div class="bracket-win-loss"></div>
-                <div class="bracket-team-score"></div>
-            </div>
-        </div>
-    </div>
-}
-else if (_loaded == false)
-{
-    <div class="bracket-item @CssClass">
-        <div class="bracket-game-wrap game-box tooltip-target @WinnerBigLogo">
-            <div class="bracket-team team-unknown">
-                <div class="bracket-team-logo">
-                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
-                </div>
-                <div class="bracket-team-rank"></div>
-                <div class="bracket-team-name"></div>
-                <div class="bracket-win-loss"></div>
-                <div class="bracket-team-score"></div>
-            </div>
-
-            <div class="bracket-team team-unknown">
-                <div class="bracket-team-logo">
-                    <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
                 </div>
                 <div class="bracket-team-rank"></div>
                 <div class="bracket-team-name"></div>
@@ -68,84 +42,135 @@ else
              data-bottomconferencerecord="@(Bottom?.ConferenceRecord ?? "N/A")"
              data-bottomoverallrecord="@(Bottom?.OverallRecord ?? "N/A")">
 
-            @if (Game.IsBye)
+            @if (Game != null)
             {
-                if (Top is null)
+                @if (Game.IsBye)
                 {
-                    <!-- Bottom team -->
-                    <BracketTeamScoresWinners
-                        @ref="@_bracketTeamReferences[BottomSlot]"
-                        Team="@Game.Bottom"
-                        TeamSlotId="@BottomSlot"
-                        Score="BottomScore"
-                        IsWinner="@Game.BottomIsWinner"
-                        WinnerSelected="@Game.WinnerSelected"
-                        IsInFinalGame="IsInFinalGame"
-                        ShowBigLogo="@(Game.Top is null)"
-                        OnWinnerSelected="WinnerSelected"
-                        OnScoreChanged="ScoreChanged"/>
-                }
+                    if (Top is null)
+                    {
+                        <!-- Bottom team -->
+                        @*                         <BracketTeamScoresWinners
+                            @ref="@_bracketTeamReferences[BottomSlot]"
+                            Team="@Game.Bottom"
+                            TeamSlotId="@BottomSlot"
+                            Score="BottomScore"
+                            IsWinner="@Game.BottomIsWinner"
+                            WinnerSelected="@Game.WinnerSelected"
+                            IsInFinalGame="IsInFinalGame"
+                            ShowBigLogo="@(Game.Top is null)"
+                            OnWinnerSelected="WinnerSelected"
+                            OnScoreChanged="ScoreChanged"/> *@
 
-                if (Bottom is null)
-                {
-                    <!-- Top team -->
-                    <BracketTeamScoresWinners
-                        @ref="@_bracketTeamReferences[TopSlot]"
-                        Team="@Game.Top"
-                        TeamSlotId="@TopSlot"
-                        Score="TopScore"
-                        IsWinner="@Game.TopIsWinner"
-                        WinnerSelected="@Game.WinnerSelected"
-                        IsInFinalGame="IsInFinalGame"
-                        ShowBigLogo="@(Game.Bottom is null)"
-                        OnWinnerSelected="WinnerSelected"
-                        OnScoreChanged="ScoreChanged"/>
-                }
-            }
-            else
-            {
-                @if (Bottom is not null && Top is not null)
-                {
-                    if (Game.WinnerSelected)
-                    {
-                        <div class="bracket-series-header">Final</div>
+                        <BracketTeamScoresWinners
+                            @ref="@_bracketTeamReferences[BottomSlot]"
+                            @key="@Game.Bottom"
+                            TeamSlotId="@BottomSlot"
+                            Score="BottomScore"
+                            IsWinner="@Game.BottomIsWinner"
+                            WinnerSelected="@Game.WinnerSelected"
+                            IsInFinalGame="IsInFinalGame"
+                            ShowBigLogo="@(Game.Top is null)"
+                            OnWinnerSelected="WinnerSelected"
+                            OnScoreChanged="ScoreChanged"/>
                     }
-                    else
+
+                    if (Bottom is null)
                     {
-                        <div class="bracket-series-header">TBD</div>
+                        <!-- Top team -->
+                        @*                         <BracketTeamScoresWinners
+                            @ref="@_bracketTeamReferences[TopSlot]"
+                            Team="@Game.Top"
+                            TeamSlotId="@TopSlot"
+                            Score="TopScore"
+                            IsWinner="@Game.TopIsWinner"
+                            WinnerSelected="@Game.WinnerSelected"
+                            IsInFinalGame="IsInFinalGame"
+                            ShowBigLogo="@(Game.Bottom is null)"
+                            OnWinnerSelected="WinnerSelected"
+                            OnScoreChanged="ScoreChanged"/> *@
+
+                        <BracketTeamScoresWinners
+                            @ref="@_bracketTeamReferences[TopSlot]"
+                            @key="@Game.Top"
+                            TeamSlotId="@TopSlot"
+                            Score="TopScore"
+                            IsWinner="@Game.TopIsWinner"
+                            WinnerSelected="@Game.WinnerSelected"
+                            IsInFinalGame="IsInFinalGame"
+                            ShowBigLogo="@(Game.Bottom is null)"
+                            OnWinnerSelected="WinnerSelected"
+                            OnScoreChanged="ScoreChanged"
+                            OnTeamUpdated="OnGameUpdated"/>
                     }
-                }
-                else if (Bottom is not null || Top is not null)
-                {
-                    <div class="bracket-series-header">TBD</div>
                 }
                 else
                 {
-                    <div class="bracket-series-header">&nbsp;</div>
+                    @if (Bottom is not null && Top is not null)
+                    {
+                        if (Game is { WinnerSelected: true })
+                        {
+                            <div class="bracket-series-header">Final</div>
+                        }
+                        else
+                        {
+                            <div class="bracket-series-header">TBD</div>
+                        }
+                    }
+                    else if (Bottom is not null || Top is not null)
+                    {
+                        <div class="bracket-series-header">TBD</div>
+                    }
+                    else
+                    {
+                        <div class="bracket-series-header">&nbsp;</div>
+                    }
+
+                    @*                     <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[TopSlot]"
+                        Team="@Game!.Top"
+                        TeamSlotId="@TopSlot"
+                        Score="TopScore"
+                        IsWinner="@Game!.TopIsWinner"
+                        IsInFinalGame="IsInFinalGame"
+                        WinnerSelected="@Game!.WinnerSelected"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"/> *@
+
+                    <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[TopSlot]"
+                        @key="@Game.Top"
+                        TeamSlotId="@TopSlot"
+                        Score="TopScore"
+                        IsWinner="@Game!.TopIsWinner"
+                        IsInFinalGame="IsInFinalGame"
+                        WinnerSelected="@Game!.WinnerSelected"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"
+                        OnTeamUpdated="OnGameUpdated"/>
+
+                    @*                     <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[BottomSlot]"
+                        Team="@Game!.Bottom"
+                        TeamSlotId="@BottomSlot"
+                        Score="BottomScore"
+                        IsWinner="@Game.BottomIsWinner"
+                        IsInFinalGame="IsInFinalGame"
+                        WinnerSelected="@Game.WinnerSelected"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"/> *@
+
+                    <BracketTeamScoresWinners
+                        @ref="@_bracketTeamReferences[BottomSlot]"
+                        @key="@Game.Bottom"
+                        TeamSlotId="@BottomSlot"
+                        Score="BottomScore"
+                        IsWinner="@Game.BottomIsWinner"
+                        IsInFinalGame="IsInFinalGame"
+                        WinnerSelected="@Game.WinnerSelected"
+                        OnWinnerSelected="WinnerSelected"
+                        OnScoreChanged="ScoreChanged"
+                        OnTeamUpdated="OnGameUpdated"/>
                 }
-
-                <BracketTeamScoresWinners
-                    @ref="@_bracketTeamReferences[TopSlot]"
-                    Team="@Game.Top"
-                    TeamSlotId="@TopSlot"
-                    Score="TopScore"
-                    IsWinner="@Game.TopIsWinner"
-                    IsInFinalGame="IsInFinalGame"
-                    WinnerSelected="@Game.WinnerSelected"
-                    OnWinnerSelected="WinnerSelected"
-                    OnScoreChanged="ScoreChanged"/>
-
-                <BracketTeamScoresWinners
-                    @ref="@_bracketTeamReferences[BottomSlot]"
-                    Team="@Game.Bottom"
-                    TeamSlotId="@BottomSlot"
-                    Score="BottomScore"
-                    IsWinner="@Game.BottomIsWinner"
-                    IsInFinalGame="IsInFinalGame"
-                    WinnerSelected="@Game.WinnerSelected"
-                    OnWinnerSelected="WinnerSelected"
-                    OnScoreChanged="ScoreChanged"/>
-
             }
         </div>
     </div>

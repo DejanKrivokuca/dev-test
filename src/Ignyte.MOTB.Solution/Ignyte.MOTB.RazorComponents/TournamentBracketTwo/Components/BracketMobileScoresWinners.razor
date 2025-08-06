@@ -3,17 +3,7 @@
 
 @inject TournamentStateService StateInstance
 
-<RenderModeComponent>@_renderMode</RenderModeComponent>
-
-@if (!IsInteractive)
-{
-    <StaticText>
-        <h4>
-            <p>Loading Bracket Mobile Scores Winners App...</p>
-        </h4>
-    </StaticText>
-}
-else if (_loaded == false || Rounds == null)
+@if (_loaded == false || _rounds == null)
 {
     <StaticText>
         <h4>
@@ -36,28 +26,28 @@ else
                     </button>
                     @* @if (RightToLeft)
                         {
-                            @for (var roundCounter = Rounds.Count - 1; roundCounter >= 0; roundCounter--)
+                            @for (var roundCounter = _rounds.Count - 1; roundCounter >= 0; roundCounter--)
                             {
                                 var currentRound = roundCounter;
-                                <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
-                                        @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
-                                    @Short(Rounds[roundCounter].Name)
+                                <button class="btn-catch acc filter-button @(_rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                                        @onclick="() => SetPageParameters(_rounds[currentRound].RoundNumber)">
+                                    @Short(_rounds[roundCounter].Name)
                                 </button>
                             }
                         }
                         else
                         { *@
-                    @for (var roundCounter = 0; roundCounter < Rounds.Count; roundCounter++)
+                    @for (var roundCounter = 0; roundCounter < _rounds.Count; roundCounter++)
                     {
                         var currentRound = roundCounter;
-                        <button class="btn-catch acc filter-button @(Rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
-                                @onclick="() => SetPageParameters(Rounds[currentRound].RoundNumber)">
-                            @Short(Rounds[roundCounter].Name)
+                        <button class="btn-catch acc filter-button @(_rounds[currentRound].RoundNumber - 1 == _current ? "active-filter-btn" : "")"
+                                @onclick="() => SetPageParameters(_rounds[currentRound].RoundNumber)">
+                            @Short(_rounds[roundCounter].Name)
                         </button>
                     }
                     @* } *@
                     <button class="nav-arrow-right"
-                            disabled="@(_current == Rounds.Count - 1)"
+                            disabled="@(_current == _rounds.Count - 1)"
                             @onclick="() => ChangeRound(+1)">
                         <i class="fa-solid fa-chevron-right"></i>
                     </button>
@@ -66,7 +56,7 @@ else
                     <div class=@($"filter-section filter {_classForRound}") id="bracket-mobile-main">
                         <div class="faq-blocks">
                             <div class="bracket-main-wrap bracket-16-main-wrap bracket-item-w-220">
-                                @foreach (var round in Rounds)
+                                @foreach (var round in _rounds)
                                 {
                                     <div class="bracket-col @(round.RoundNumber == 1 ? "bracket-col-first" : "")">
                                         <h3>@round.Name</h3>
@@ -89,7 +79,7 @@ else
                                                 {
                                                     <BracketGameScoresWinners
                                                         @ref="@_bracketGameReferences[(chunkPair0.RoundNumber, chunkPair0.VirtualGameNumber)]"
-                                                        Game="chunkPair0"
+                                                        @key="chunkPair0"
                                                         RoundNumber="chunkPair0.RoundNumber"
                                                         VirtualGameNumber="chunkPair0.VirtualGameNumber"
                                                         TopSlot="@fullTop0"
@@ -107,7 +97,7 @@ else
 
                                                     <BracketGameScoresWinners
                                                         @ref="@_bracketGameReferences[(chunkPair0.RoundNumber, chunkPair0.VirtualGameNumber)]"
-                                                        Game="chunkPair0"
+                                                        @key="chunkPair0"
                                                         IsGameForParentTopTeam="true"
                                                         RoundNumber="chunkPair0.RoundNumber"
                                                         VirtualGameNumber="chunkPair0.VirtualGameNumber"
@@ -121,7 +111,7 @@ else
 
                                                     <BracketGameScoresWinners
                                                         @ref="@_bracketGameReferences[(chunkPair1.RoundNumber, chunkPair1.VirtualGameNumber)]"
-                                                        Game="chunkPair1"
+                                                        @key="chunkPair1"
                                                         IsGameForParentTopTeam="false"
                                                         RoundNumber="chunkPair1.RoundNumber"
                                                         VirtualGameNumber="chunkPair1.VirtualGameNumber"

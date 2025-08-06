@@ -32,12 +32,16 @@ public partial class TournamentStateService
 
     private readonly Dictionary<(int RoundNumber, int GameNumber), GameTwo> _gameData = new();
     private readonly Dictionary<(int RoundNumber, int GameNumber), BracketGameScoresWinners> _mobileGameReferences = new();
+    private readonly Dictionary<(int RoundNumber, int GameNumber), BracketGameWinners> _mobileCustomerGameReferences = new();
     private readonly Dictionary<(int RoundNumber, int GameNumber), BracketGameScoresWinners> _desktopGameReferences = new();
+    private readonly Dictionary<(int RoundNumber, int GameNumber), BracketGameWinners> _desktopCustomerGameReferences = new();
 
     // Team slot data for each team slot SlotId => (IsTopTeam, BracketKey, RoundNumber, GameNumber) => 
     private readonly Dictionary<string, TeamSlotData> _teamSlotData = new();
     private readonly Dictionary<string, BracketTeamScoresWinners> _mobileTeamReferences = new();
+    private readonly Dictionary<string, BracketTeamWinners> _mobileCustomerTeamReferences = new();
     private readonly Dictionary<string, BracketTeamScoresWinners> _desktopTeamReferences = new();
+    private readonly Dictionary<string, BracketTeamWinners> _desktopCustomerTeamReferences = new();
 
     // Inverse mapping for team slots to game data (RoundNumber, GameNumber) => SlotId
     private readonly Dictionary<(int RoundNumber, int GameNumber), TeamSlotInGameData> _inverseTeamSlotData = new();
@@ -452,7 +456,7 @@ public partial class TournamentStateService
     /// games and teams data to their respective slots and components. It ensures
     /// that the relevant UI components are updated accordingly.
     /// </remarks>
-    public void PopulateBracketData(BracketData? bracketData)
+    public async Task PopulateBracketData(BracketData? bracketData)
     {
         if (bracketData != null)
         {
@@ -472,16 +476,17 @@ public partial class TournamentStateService
                     
                     UpdateBracketObjectGameData(game.RoundNumber, game.GameNumber);
 
-                    GetDesktopGameReference(game.RoundNumber, game.GameNumber)?.UpdateComponent();
-                    GetMobileGameReference(game.RoundNumber, game.GameNumber)?.UpdateComponent();
+                    
+                    await UpdateDesktopGameReference(game.RoundNumber, game.GameNumber);
+                    await UpdateMobileGameReference(game.RoundNumber, game.GameNumber);
 
                     if (teamSlotInGameData.TopTeamSlot != null)
                     {
                         var teamDataListByKey = GetTeamDataListByKey(game.Team1TTeamKey);
                         AddTeamDataBySlot(teamSlotInGameData.TopTeamSlot,  teamDataListByKey);
 
-                        GetMobileTeamReference(teamSlotInGameData.TopTeamSlot)?.UpdateComponent();
-                        GetDesktopTeamReference(teamSlotInGameData.TopTeamSlot)?.UpdateComponent();
+                        await UpdateMobileTeamReference(teamSlotInGameData.TopTeamSlot);
+                        await UpdateDesktopTeamReference(teamSlotInGameData.TopTeamSlot);
                     }
 
                     if (teamSlotInGameData.BottomTeamSlot != null)
@@ -489,8 +494,8 @@ public partial class TournamentStateService
                         var teamDataListByKey = GetTeamDataListByKey(game.Team2TTeamKey);
                         AddTeamDataBySlot(teamSlotInGameData.BottomTeamSlot, teamDataListByKey);
 
-                        GetMobileTeamReference(teamSlotInGameData.BottomTeamSlot)?.UpdateComponent();
-                        GetDesktopTeamReference(teamSlotInGameData.BottomTeamSlot)?.UpdateComponent();
+                        await UpdateMobileTeamReference(teamSlotInGameData.BottomTeamSlot);
+                        await UpdateDesktopTeamReference(teamSlotInGameData.BottomTeamSlot);
                     }
                 }
             }

@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
+﻿using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.BracketDto;
 using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
 
 using Microsoft.AspNetCore.Components;
@@ -17,22 +16,20 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [Parameter] public int RoundNumber { get; set; }
         [Parameter] public int VirtualGameNumber { get; set; }
         [Parameter] public ViewMode ComponentViewMode { get; set; }
-        [Parameter] public required GameTwo Game { get; set; }
+        [Parameter] public required GameTwo? Game { get; set; }
 
-        private bool IsInteractive { get; set; }
-        private string _renderMode = "unknown";
         private bool _loaded;
         private bool _refsAssigned;
 
         private Dictionary<string, BracketTeamScoresWinners> _bracketTeamReferences = new();
 
-        private Team? Top => Game.Top;
-        private Team? Bottom => Game.Bottom;
-        private int? TopScore => Game.TopScore;
-        private int? BottomScore => Game.BottomScore;
-        private string WinnerBigLogo => Game.IsBye ? "winner-logo-big" : "";
+        private Team? Top => Game?.Top;
+        private Team? Bottom => Game?.Bottom;
+        private int? TopScore => Game?.TopScore;
+        private int? BottomScore => Game?.BottomScore;
+        private string WinnerBigLogo => Game?.IsBye is true ? "winner-logo-big" : "";
 
-
+        
         protected override Task OnAfterRenderAsync(bool firstRender)
         {
             if (!_refsAssigned && _loaded)
@@ -55,26 +52,15 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 
         protected override async Task OnInitializedAsync()
         {
+            Game = StateInstance.GetGameData(RoundNumber, VirtualGameNumber) ?? Game;
+            _loaded = true;
             await base.OnInitializedAsync();
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-
-            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-            {
-                IsInteractive = true;
-                _loaded = true;
-                await InvokeAsync(StateHasChanged);
-            }
         }
 
-        public void UpdateComponent()
+        public async Task  UpdateComponent()
         {
-            StateHasChanged();
+            await OnGameUpdated.InvokeAsync();
         }
-
 
         #region Helpers
 
@@ -95,7 +81,12 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             gameData.TopIsWinner = false;
             gameData.BottomIsWinner = false;
 
-            // Poništi IsWinner na oba TeamSlot-a ako postoje
+            gameData.TopScore = null;
+            gameData.BottomScore = null;
+            gameData.Team1Score = null;
+            gameData.Team2Score = null;
+
+            // Reset IsWinner on both TeamSlot if exist
             if (!string.IsNullOrEmpty(TopSlot) &&
                 StateInstance.TryGetTeamSlotData(TopSlot, out var tsdTop))
             {
@@ -143,27 +134,41 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         {
             // 1. Data preparation
             var inverseSlot = StateInstance.GetInverseTeamSlotData(RoundNumber, VirtualGameNumber);
-            var teamSlot = forParentTopTeamSlot ? inverseSlot?.TopTeamSlot : inverseSlot?.BottomTeamSlot;
-            if (teamSlot is null) return;
+            var teamSlotId = forParentTopTeamSlot ? inverseSlot?.TopTeamSlot : inverseSlot?.BottomTeamSlot;
+            if (teamSlotId is null)
+            {
+                return;
+            }
 
             var gameData = StateInstance.GetGameData(RoundNumber, VirtualGameNumber);
-            if (gameData is null) return;
-
+            if (gameData is null)
+            {
+                return;
+            }
+            
             // 2. Update TeamKey in the match
             if (forParentTopTeamSlot)
+            {
                 gameData.Team1TTeamKey = childTeamKeyForUpdate;
+                gameData.TopScore = null;
+                gameData.Team1Score = null;
+            }
             else
+            {
                 gameData.Team2TTeamKey = childTeamKeyForUpdate;
+                gameData.BottomScore = null;
+                gameData.Team2Score = null;
+            }
 
             // 3. Update team collections by slots
             if (childTeamKeyForUpdate is Guid key)
             {
                 var newTeam = StateInstance.GetTeamDataByKey(key);
-                StateInstance.AddTeamDataBySlot(teamSlot, [newTeam]);
+                StateInstance.AddTeamDataBySlot(teamSlotId, [newTeam]);
             }
             else
             {
-                StateInstance.DeleteTeamDataBySlot(teamSlot);
+                StateInstance.DeleteTeamDataBySlot(teamSlotId);
             }
 
             // 4. check if winner still valid
@@ -174,19 +179,21 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             StateInstance.UpdateGameWinnerData(RoundNumber, VirtualGameNumber, gameData);
             StateInstance.UpdateBracketObjectGameData(RoundNumber, VirtualGameNumber);
 
-            StateInstance.GetMobileTeamReference(teamSlot)?.UpdateComponent();
-            StateInstance.GetDesktopTeamReference(teamSlot)?.UpdateComponent();
-            StateInstance.GetMobileGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
-            StateInstance.GetDesktopGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
+            await StateInstance.UpdateMobileTeamReference(teamSlotId);
+            await StateInstance.UpdateDesktopTeamReference(teamSlotId);
+            await StateInstance.UpdateMobileGameReference(RoundNumber, VirtualGameNumber);
+            await StateInstance.UpdateDesktopGameReference(RoundNumber, VirtualGameNumber);
 
             // 6. Propagation to parent
             var (parentRound, parentGame) = GetParentIds(RoundNumber, VirtualGameNumber);
             if (ComponentViewMode == ViewMode.Mobile)
-                StateInstance.GetMobileGameReference(parentRound, parentGame)
-                             ?.ChildChanged(gameData.WinnerTTeamKey, IsGameForParentTopTeam);
+            {
+                await StateInstance.ChildChangedMobileGameReference(parentRound, parentGame, gameData.WinnerTTeamKey, IsGameForParentTopTeam);
+            }
             else
-                StateInstance.GetDesktopGameReference(parentRound, parentGame)
-                             ?.ChildChanged(gameData.WinnerTTeamKey, IsGameForParentTopTeam);
+            {
+                await StateInstance.ChildChangedDesktopGameReference(parentRound, parentGame, gameData.WinnerTTeamKey, IsGameForParentTopTeam);
+            }
 
             await OnGameUpdated.InvokeAsync();
         }
@@ -213,15 +220,18 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             // 2. Set winner / reset if the same team is clicked again
             if (alreadyWinner)
             {
-                ResetWinner(Game);
+                if (Game != null) ResetWinner(Game);
             }
             else
             {
                 // Set the new winner
-                Game.TopIsWinner = isTopTeam;
-                Game.BottomIsWinner = !isTopTeam;
-                Game.WinnerSelected = true;
-                Game.WinnerTTeamKey = winnerKey;
+                if (Game != null)
+                {
+                    Game.TopIsWinner = isTopTeam;
+                    Game.BottomIsWinner = !isTopTeam;
+                    Game.WinnerSelected = true;
+                    Game.WinnerTTeamKey = winnerKey;
+                }
 
                 // Mark slot as winner
                 slotData.IsWinner = true;
@@ -236,23 +246,24 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             }
 
             // 3. Save and refresh
-            StateInstance.UpdateGameWinnerData(RoundNumber, VirtualGameNumber, Game);
-            StateInstance.UpdateTeamSlotData(teamSlotId, slotData);
-            StateInstance.UpdateBracketObjectGameData(RoundNumber, VirtualGameNumber);
+            if (Game != null)
+            {
+                StateInstance.UpdateGameWinnerData(RoundNumber, VirtualGameNumber, Game);
+                StateInstance.UpdateTeamSlotData(teamSlotId, slotData);
+                StateInstance.UpdateBracketObjectGameData(RoundNumber, VirtualGameNumber);
 
-            StateInstance.GetMobileTeamReference(teamSlotId)?.UpdateComponent();
-            StateInstance.GetDesktopTeamReference(teamSlotId)?.UpdateComponent();
-            StateInstance.GetMobileGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
-            StateInstance.GetDesktopGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
+                await StateInstance.UpdateMobileTeamReference(teamSlotId);
+                await StateInstance.UpdateDesktopTeamReference(teamSlotId);
+                await StateInstance.UpdateMobileGameReference(RoundNumber, VirtualGameNumber);
+                await StateInstance.UpdateDesktopGameReference(RoundNumber, VirtualGameNumber);
 
-            // 4. Propagation to parent
-            var (parentRound, parentGame) = GetParentIds(RoundNumber, VirtualGameNumber);
-            if (ComponentViewMode == ViewMode.Mobile)
-                StateInstance.GetMobileGameReference(parentRound, parentGame)
-                             ?.ChildChanged(Game.WinnerTTeamKey, IsGameForParentTopTeam);
-            else
-                StateInstance.GetDesktopGameReference(parentRound, parentGame)
-                             ?.ChildChanged(Game.WinnerTTeamKey, IsGameForParentTopTeam);
+                // 4. Propagation to parent
+                var (parentRound, parentGame) = GetParentIds(RoundNumber, VirtualGameNumber);
+                if (ComponentViewMode == ViewMode.Mobile)
+                    await StateInstance.ChildChangedMobileGameReference(parentRound, parentGame,Game.WinnerTTeamKey, IsGameForParentTopTeam);
+                else
+                    await StateInstance.ChildChangedDesktopGameReference(parentRound, parentGame,Game.WinnerTTeamKey, IsGameForParentTopTeam);
+            }
 
             await OnGameUpdated.InvokeAsync();
         }
@@ -285,10 +296,10 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             StateInstance.UpdateGameWinnerData(RoundNumber, VirtualGameNumber, gameData);
             StateInstance.UpdateBracketObjectGameData(RoundNumber, VirtualGameNumber);
 
-            StateInstance.GetMobileTeamReference(teamSlotId)?.UpdateComponent();
-            StateInstance.GetDesktopTeamReference(teamSlotId)?.UpdateComponent();
-            StateInstance.GetMobileGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
-            StateInstance.GetDesktopGameReference(RoundNumber, VirtualGameNumber)?.UpdateComponent();
+            await StateInstance.UpdateMobileTeamReference(teamSlotId);
+            await StateInstance.UpdateDesktopTeamReference(teamSlotId);
+            await StateInstance.UpdateMobileGameReference(RoundNumber, VirtualGameNumber);
+            await StateInstance.UpdateDesktopGameReference(RoundNumber, VirtualGameNumber);
 
             await OnGameUpdated.InvokeAsync();
         }

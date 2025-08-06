@@ -11,6 +11,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
         Create = 0,
         View = 1,
         Edit = 2,
-        ScoresWinners = 3
+        ScoresWinners = 3,
+        Winners = 4
     }
 }

@@ -3,6 +3,7 @@
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@rendermode InteractiveAuto
 
 @if (BracketGenerationMode == MOTBBracketGenerationMode.SVG)
 {
@@ -12,7 +13,3 @@ else
 {
     <CreateTraditionalEntryHtml Key="Key"></CreateTraditionalEntryHtml>
 }
-
-
-
-

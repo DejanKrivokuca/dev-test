@@ -56,7 +56,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 {
                     _masterBracketKey = _listTournaments.FirstOrDefault(t => t.Key == _fakeUsersTournamentKey)?.MasterTBracketKey;
                 }
-                Console.WriteLine($"Izabrani turnir: {_fakeUsersTournamentKey}");
             }
         }
 

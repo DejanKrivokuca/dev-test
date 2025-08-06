@@ -1,6 +1,8 @@
 ﻿@page "/customer/traditionalEntryHtml/{Key:guid}"
 @page "/customer/traditionalEntryHtml"
 @attribute [Authorize(Roles = "Customer")]
+@rendermode InteractiveAuto
+
 @inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
@@ -14,10 +16,6 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
 @using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
-
-@* @attribute [StreamRendering] *@
-@rendermode InteractiveAuto
-@* @rendermode InteractiveServer *@
 
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject IDataPortal<Group> groupPortal
@@ -128,7 +126,7 @@ else
                                     @if (CurrentBracketData != null)
                                     {
                                         <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
-                                            <Bracket @ref="@tournamentBracket" BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.ScoresWinners" ForCustomer="true"></Bracket>
+                                            <Bracket @ref="@tournamentBracket" BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.Winners" ></Bracket>
                                         </div>
                                     }
                                     else

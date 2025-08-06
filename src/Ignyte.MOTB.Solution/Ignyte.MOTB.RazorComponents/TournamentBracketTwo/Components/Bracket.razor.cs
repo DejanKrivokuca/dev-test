@@ -5,21 +5,18 @@ using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
 {
-    public partial class Bracket : CustomComponentBase
+    public partial class Bracket : ComponentBase
     {
         [Parameter] public int BracketSize { get; set; } = 16;
         [Parameter] public string TeamsLogoPath { get; set; } = Constants.TeamLogos.Path;
         [Parameter] public BracketData? CurrentBracketData { get; set; }
         [Parameter] public bool RightToLeft { get; set; }
-
         [Parameter] public BracketMode Mode { get; set; } = BracketMode.View;
-        [Parameter] public bool ForCustomer { get; set; } = false;
 
-        protected override async Task OnInitializedAsync()
+        protected override Task OnInitializedAsync()
         {
             StateInstance.CurrentBracketData = CurrentBracketData;
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            return base.OnInitializedAsync();
         }
 
         string GetCssUpdate(BracketData? bracketData)
@@ -38,9 +35,10 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             return result;
         }
 
-        public void Refresh()
+        public async Task Refresh()
         {
-            StateInstance.PopulateBracketData(CurrentBracketData);
+            await StateInstance.PopulateBracketData(CurrentBracketData);
+            StateInstance.NotifyOnExternalDataChanged();
         }
 
         string GetCssClassForBiggerBrackets(BracketData? bracketData)

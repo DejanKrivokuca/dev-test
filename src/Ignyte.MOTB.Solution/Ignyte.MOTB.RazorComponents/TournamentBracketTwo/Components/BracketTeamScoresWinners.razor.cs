@@ -9,6 +9,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         //Send the selected winner SlotId to the parent component
         [Parameter] public EventCallback<string> OnWinnerSelected { get; set; }
         [Parameter] public EventCallback<(int Score, string TeamSlotId)> OnScoreChanged { get; set; }
+        [Parameter] public EventCallback OnTeamUpdated { get; set; }
 
         [Parameter] public bool IsInFinalGame { get; set; }
         [Parameter] public int? Score { get; set; }
@@ -24,15 +25,18 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [CascadingParameter(Name = "RightToLeftValue")]
         public required bool RightToLeft { get; set; }
 
-        [CascadingParameter(Name = "ForCustomerValue")]
-        public required bool ForCustomer { get; set; }
+        protected override async Task OnInitializedAsync()
+        {
+            Team = StateInstance.GetTeamDataBySlot(TeamSlotId)?.FirstOrDefault(Team);
+            await base.OnInitializedAsync();
+        }
 
         [CascadingParameter(Name = "ShowTeamRecordsValue")]
         public required bool ShowTeamRecords { get; set; }
 
-        public void UpdateComponent()
+        public async Task  UpdateComponent()
         {
-            StateHasChanged();
+            await OnTeamUpdated.InvokeAsync();
         }
 
         private string TeamWinnerCss
@@ -55,8 +59,9 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             }
         }
 
-        private string Logo(Team t)
+        private string Logo(Team? t)
         {
+            if (t == null) return Constants.TeamLogos.Default;
             return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{TeamsLogoPath}{t.Icon}";
         }
 

@@ -9,6 +9,7 @@ public partial class TournamentStateService
     public event EventHandler<GameChangedEventArgs>? OnGameChanged;
     public event Action? OnAllDataChanged;
     public event Action? OnAllDataReset;
+    public event Action? OnExternalDataChanged;
 
     /// <summary>
     /// Notifies subscribers about a change in the data state.
@@ -47,5 +48,11 @@ public partial class TournamentStateService
     public void NotifyOnAllDataStateReset()
     {
         OnAllDataReset?.Invoke();
+    }
+
+
+    public void NotifyOnExternalDataChanged()
+    {
+        OnExternalDataChanged?.Invoke();
     }
 }

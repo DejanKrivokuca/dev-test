@@ -66,7 +66,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
             get => _toDateTimePurchased;
             set
             {
-                Console.WriteLine($"Parent prima: {value}");
                 if (_toDateTimePurchased.Equals(value)) return;
 
                 _toDateTimePurchased = value;

@@ -91,6 +91,8 @@ public partial class TournamentStateService
         }
     }
 
+    #region Admin
+
     #region Mobile game references
 
     /// <summary>
@@ -116,6 +118,34 @@ public partial class TournamentStateService
     public BracketGameScoresWinners? GetMobileGameReference(int roundNumber, int virtualGameNumber)
     {
         return _mobileGameReferences.TryGetValue((roundNumber, virtualGameNumber),out var value) ? value : null;
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <returns></returns>
+
+    public async Task UpdateMobileGameReference(int roundNumber, int virtualGameNumber)
+    {
+        var gameReference = GetMobileGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.UpdateComponent();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <param name="childTeamKeyForUpdate"></param>
+    /// <param name="forParentTopTeamSlot"></param>
+    /// <returns></returns>
+    public async Task ChildChangedMobileGameReference(int roundNumber, int virtualGameNumber, Guid? childTeamKeyForUpdate, bool forParentTopTeamSlot)
+    {
+        var gameReference = GetMobileGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.ChildChanged(childTeamKeyForUpdate, forParentTopTeamSlot);
     }
 
     #endregion
@@ -148,6 +178,155 @@ public partial class TournamentStateService
         return returnValue;
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <returns></returns>
+
+    public async Task UpdateDesktopGameReference(int roundNumber, int virtualGameNumber)
+    {
+        var gameReference = GetDesktopGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.UpdateComponent();
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <param name="childTeamKeyForUpdate"></param>
+    /// <param name="forParentTopTeamSlot"></param>
+    /// <returns></returns>
+    public async Task ChildChangedDesktopGameReference(int roundNumber, int virtualGameNumber, Guid? childTeamKeyForUpdate, bool forParentTopTeamSlot)
+    {
+        var gameReference = GetDesktopGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.ChildChanged(childTeamKeyForUpdate, forParentTopTeamSlot);
+    }
+
+    #endregion
+
+    #endregion
+
+
+    #region Customer
+
+    #region Mobile game references
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="dictionaryReferences"></param>
+    public void SetMobileCustomerGameReferences(Dictionary<(int RoundNumber, int VirtualGameNumber), BracketGameWinners> dictionaryReferences)
+    {
+        foreach (var gameDataTuple in _gameData)
+        {
+            if (dictionaryReferences.TryGetValue(gameDataTuple.Key, out var bracketGameReference))
+            {
+                _mobileCustomerGameReferences[gameDataTuple.Key] = bracketGameReference;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    public BracketGameWinners? GetMobileCustomerGameReference(int roundNumber, int virtualGameNumber)
+    {
+        return _mobileCustomerGameReferences.TryGetValue((roundNumber, virtualGameNumber), out var value) ? value : null;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <returns></returns>
+
+    public async Task UpdateMobileCustomerGameReference(int roundNumber, int virtualGameNumber)
+    {
+        var gameReference = GetMobileCustomerGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.UpdateComponent();
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <param name="childTeamKeyForUpdate"></param>
+    /// <param name="forParentTopTeamSlot"></param>
+    /// <returns></returns>
+    public async Task ChildChangedMobileCustomerGameReference(int roundNumber, int virtualGameNumber, Guid? childTeamKeyForUpdate, bool forParentTopTeamSlot)
+    {
+        var gameReference = GetMobileCustomerGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.ChildChanged(childTeamKeyForUpdate, forParentTopTeamSlot);
+    }
+
+    #endregion
+
+    #region Desktop game references
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="dictionaryReferences"></param>
+    public void SetDesktopCustomerGameReferences(Dictionary<(int RoundNumber, int VirtualGameNumber), BracketGameWinners> dictionaryReferences)
+    {
+        foreach (var gameDataTuple in _gameData)
+        {
+            if (dictionaryReferences.TryGetValue(gameDataTuple.Key, out var bracketGameReference))
+            {
+                _desktopCustomerGameReferences[gameDataTuple.Key] = bracketGameReference;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    public BracketGameWinners? GetDesktopCustomerGameReference(int roundNumber, int virtualGameNumber)
+    {
+        var returnValue = _desktopCustomerGameReferences.TryGetValue((roundNumber, virtualGameNumber), out var value) ? value : null;
+        return returnValue;
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <returns></returns>
+
+    public async Task UpdateDesktopCustomerGameReference(int roundNumber, int virtualGameNumber)
+    {
+        var gameReference = GetDesktopCustomerGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.UpdateComponent();
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="roundNumber"></param>
+    /// <param name="virtualGameNumber"></param>
+    /// <param name="childTeamKeyForUpdate"></param>
+    /// <param name="forParentTopTeamSlot"></param>
+    /// <returns></returns>
+    public async Task ChildChangedDesktopCustomerGameReference(int roundNumber, int virtualGameNumber, Guid? childTeamKeyForUpdate, bool forParentTopTeamSlot)
+    {
+        var gameReference = GetDesktopCustomerGameReference(roundNumber, virtualGameNumber);
+        if (gameReference != null) await gameReference.ChildChanged(childTeamKeyForUpdate, forParentTopTeamSlot);
+    }
+
+    #endregion
+
     #endregion
 
     /// <summary>
@@ -174,7 +353,6 @@ public partial class TournamentStateService
         gameToUpdate.WinnerTTeamKey = game.WinnerTTeamKey;
 
         _gameData[(roundNumber, virtualGameNumber)] = gameToUpdate;
-        Console.WriteLine();
     }
 
     /// <summary>
@@ -203,6 +381,5 @@ public partial class TournamentStateService
         gameToUpdate.WinnerTTeamKey = null;
 
         _gameData[(roundNumber, virtualGameNumber)] = gameToUpdate;
-        Console.WriteLine();
     }
 }

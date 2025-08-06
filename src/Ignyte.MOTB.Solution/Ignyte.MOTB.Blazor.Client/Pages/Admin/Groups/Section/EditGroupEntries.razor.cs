@@ -99,8 +99,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         {
             _entryListProvider = async req =>
             {
-
-                Console.WriteLine("U DefineItemsProviderLambda za EditGroup");
                 try
                 {
                     var entryListQueryPageObject = new EntryListQueryPageObject()
@@ -120,16 +118,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
                     if (vmEntryList.Model != null)
                     {
-                        Console.WriteLine($"Model not null, Number of elements: {vmEntryList.Model.Count}");
-
                         _entryListResult = GridItemsProviderResult.From(
                             items: vmEntryList.Model.ToList(),
                             totalItemCount: _totalCount);
                     }
                     else
                     {
-                        Console.WriteLine($"Model IS NULL, Number of elements: 0");
-
                         _entryListResult = GridItemsProviderResult.From(
                             items: (List<Entry>)[],
                             totalItemCount: 0);
@@ -140,8 +134,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"EXCEPTION, Number of elements: 0");
-
                     Logger.LogError(ex, "Data fetch failed.");
                     // Optionally log the error
                     _entryListResult = GridItemsProviderResult.From<Entry>(

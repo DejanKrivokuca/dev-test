@@ -409,8 +409,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
                 .Select(pr => pr.TTournamentKey).Distinct().ToList();
 
-            Console.WriteLine($"list of tournament keys: {JsonConvert.SerializeObject(paidTournamentList)}");
-
             var allTournamentsPaid = false;
             if (paidTournamentList is { Count: > 0 })
             {

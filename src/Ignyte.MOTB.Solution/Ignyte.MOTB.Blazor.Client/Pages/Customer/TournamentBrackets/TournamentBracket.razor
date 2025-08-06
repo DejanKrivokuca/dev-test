@@ -15,37 +15,27 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-<TelerikRootComponent>
-@*     <TelerikTooltip TargetSelector=".tooltip-target">
-        <Template>
-            @{
-                var dataAttributes = context.DataAttributes;
-                <div class="bracket-tooltip">
 
-                    <h5>@dataAttributes[GameBox.DataProperty.NameOne]</h5>
-                    <ul>
-                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
-                    </ul>
-
-                    <p class="separator"><span>vs</span></p>
-
-                    <h5>@dataAttributes[GameBox.DataProperty.NameTwo]</h5>
-                    <ul>
-                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
-                    </ul>
-
-                </div>
-            }
-        </Template>
-
-    </TelerikTooltip> *@
-    <section class="individual-group-table-section individual-bracket-section">
-        @if (vm.Model != null)
-        {
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Tournament Bracket App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null || CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Tournament Bracket Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section individual-bracket-section">
             <div class="container-fluid container-lg">
                 <div class="row align-items-center mb-5">
                     <div class="col-md-7">
@@ -61,31 +51,10 @@
                     </div>
                 </div>
             </div>
-        }
-        else
-        {
-            <div class="container-fluid container-lg">
-                <div class="row">
-                    <h2>Loading groupJoinOfficial...</h2>
-                </div>
-            </div>
-        }
-
-        @if (CurrentBracketData != null)
-        {
-
             <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
-@*                 <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
-                <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.View" ForCustomer="true"></Bracket>
+                @*<TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
+                <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.View"></Bracket>
             </div>
-        }
-        else
-        {
-            <div class="container-fluid container-lg">
-                <div class="row">
-                    <h2>Loading bracket...</h2>
-                </div>
-            </div>
-        }
     </section>
-</TelerikRootComponent>
+    </TelerikRootComponent>
+}

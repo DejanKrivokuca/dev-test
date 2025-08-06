@@ -36,22 +36,13 @@ else
                 <span class="ms-2">(@Team.OverallRecord)</span>
             }
         </div>
-        @* <div class="bracket-win-loss" @onclick="@(WinnerSelectedMethod)">@Team.OverallRecord</div> *@
-
-        @if (ForCustomer)
-        {
-            <div class="bracket-team-score" @onclick="@(WinnerSelectedMethod)">@Score</div>
-        }
-        else
-        {
-            <div class="bracket-team-score-data">
-                <input style="width: 100%"
-                       @bind-value="@ScoreText"
-                       @bind-value:event="oninput"
-                       type="number"
-                       min="0" />
-            </div>
-        }
+        <div class="bracket-team-score-data">
+            <input style="width: 100%"
+                   @bind-value="@ScoreText"
+                   @bind-value:event="oninput"
+                   type="number"
+                   min="0"/>
+        </div>
     </div>
 }
 

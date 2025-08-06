@@ -262,7 +262,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
 
             setGamesToBracket(currentGames);
-            tournamentBracket.Refresh();
+            await tournamentBracket.Refresh();
             TNS.ShowInfo("Existing Traditional Entry loaded");
         }
 
@@ -295,7 +295,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
             }
         }
-
 
         /// <summary>
         /// Determines whether the group is considered “subscription–active”.
@@ -341,7 +340,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// in which the team with the better seed will win. For example, weightFactor = 70 means
         /// that in 70% of the matches the team with the lower numerical seed value will win.
         /// </param>
-        public void PickForMeWeightedByRound(int weightFactor)
+        public async Task PickForMeWeightedByRound(int weightFactor)
         {
             if (weightFactor is < 0 or > 100)
             {
@@ -445,7 +444,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
 
                 setGamesToBracket(currentGames);
-                tournamentBracket.Refresh();
+                await tournamentBracket.Refresh();
             }
             catch (Exception ex)
             {
@@ -461,7 +460,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <summary>
         /// 
         /// </summary>
-        public void PickForMeRandom()
+        public async Task PickForMeRandom()
         {
             var currentGames = getGamesFromBracket(traditionalEntryViewModel.Model);
 
@@ -502,7 +501,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
 
             setGamesToBracket(currentGames);
-            tournamentBracket.Refresh();
+            await tournamentBracket.Refresh();
         }
 
         #endregion

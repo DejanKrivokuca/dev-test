@@ -23,8 +23,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 _renderMode = localRenderMode.ToString();
 
                 await vmTournamentListForGroup.RefreshAsync(() => tournamentListForGroupPortal.FetchAsync(GroupKey));
-
-                Console.WriteLine("Break");
             }
             catch (Exception ex)
             {
