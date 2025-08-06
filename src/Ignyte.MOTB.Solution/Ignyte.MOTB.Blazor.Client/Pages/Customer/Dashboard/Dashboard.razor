@@ -45,7 +45,7 @@ else
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
+    <section class="individual-group-table-section official-tournament-dashboard-desktop-section dashboard-2-col">
         <div class="container">
             <div class="row mt-4">
                 <div class="col-md-7 mb-4 mb-md-0">
@@ -54,148 +54,164 @@ else
                     </div>
                 </div>
                 <div class="col-md-5 mb-2 mb-md-0">
-                    <div class="view-bracket-button-section">
+                    <div class="view-bracket-button-section text-right">
                         <a href="/customer/myentries">View My Entries</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="official-tournament-dashboard-my-group-section">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="official-tournament-dashboard-inner-title-section">
-                            <h5>My Groups</h5>
-
-                        </div>
-                    </div>
+        <div class="container pe-xl-4">
+            <div class="row">
+                <div class="col-xl-9">
+                    <OfficialTournaments></OfficialTournaments>
                 </div>
-            </div>
-            <div class="official-tournament-dashboard-group-card-total-section">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        @foreach (var group in vm.Model)
-                        {
-                            <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
-                                <div class="official-tournament-dashboard-group-card">
-                                    <a href="/customer/editgroup/@group.Key">
-                                        <div class="official-tournament-dashboard-group-card-title-section">
-                                            <div class="official-tournament-dashboard-group-card-title-rocket-icon">
-                                                <div class="official-tournament-dashboard-group-card-title">
-                                                    <h4>@group.Name</h4>
-                                                </div>
-                                                @if (group.LeaderTIdentityUserId.Equals(currentUserId))
-                                                {
-                                                    <div class="official-tournament-dashboard-group-card-rocket-icon">
-                                                        <i class="fa-solid fa-rocket"></i>
-                                                    </div>
-                                                }
-                                            </div>
-                                        </div>
-                                        <div class="official-tournament-dashboard-icon-number-section">
-                                            <div class="row g-2">
-                                                <div class="col-6">
-                                                    <div class="official-tournament-dashboard-icon-number">
-                                                        <div class="official-tournament-dashboard-icon">
-                                                            <i class="fa-solid fa-user"></i>
-                                                        </div>
-                                                        <div class="official-tournament-dashboard-number">
-                                                            <h5>@group.NumberOfMembers</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                @if (group.NumberOfTournaments > 0)
-                                                {
-                                                    <div class="col-6">
-                                                        <div class="official-tournament-dashboard-icon-number">
-                                                            <div class="official-tournament-dashboard-icon">
-                                                                <img src="assets/images/chart-column-icon-image.png" alt="">
-                                                            </div>
-                                                            <div class="official-tournament-dashboard-number">
-                                                                <h5>@GetOrdinal(group.Place)</h5>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                }
-                                                @if (group.IsPublic.HasValue && !group.IsPublic.Value)
-                                                {
-                                                    @if (group.NumberOfTournaments == 1)
-                                                    {
-                                                        <div class="col-6">
-                                                            <div class="official-tournament-dashboard-icon-number">
-                                                                <div class="official-tournament-dashboard-icon">
-                                                                    <img src="assets/images/dolar-icon-image.png" alt="">
-                                                                </div>
-                                                                <div class="official-tournament-dashboard-number">
-                                                                    <h5>@group.TournamentEntryPrice</h5>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    }
-                                                }
-                                                <div class="col-6">
-                                                    @* <div class="official-tournament-dashboard-icon-number">
-                                            <div class="official-tournament-dashboard-icon">
-                                            <img src="assets/images/star-icon-image.png" alt="">
-                                            </div>
-                                            <div class="official-tournament-dashboard-number">
-                                            <h5>2 / 3</h5>
-                                            </div>
-                                            </div> *@
-                                                </div>
-                                            </div>
-                                            <div class="row mt-auto">
-                                                <div class="col-md-12">
-                                                    <div class="official-tournament-card-team-name-icon">
-                                                        <div class="official-tournament-card-team-name-text">
-                                                            @if (group.NumberOfTournaments == 1)
-                                                            {
-                                                                <h5>@group.TournamentName</h5>
-                                                            }
-                                                            else
-                                                            {
-                                                                <h5>@group.NumberOfTournaments Active Tournaments</h5>
-                                                            }
-                                                        </div>
-                                                        <div class="official-tournament-card-team-icon">
-                                                            @if (group.IsPublic == true)
-                                                            {
-                                                                <i class="fa-solid fa-lock-open"></i>
-                                                            }
-                                                            else
-                                                            {
-                                                                <i class="fa-solid fa-lock-keyhole"></i>
-                                                            }
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </a>
+                <div class="col-xl-3 my-group-side-panel px-xl-0">
+                    <div class="official-tournament-dashboard-my-group-section">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="official-tournament-dashboard-inner-title-section">
+                                        <h5>My Groups</h5>
+
+                                    </div>
                                 </div>
                             </div>
-                        }
-
-                        <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
-                            <div class="create-new-group">
-                                <a href="/customer/creategroup">
-                                    <div class="create-new-group-plus-icon-text-section">
-                                        <div class="create-new-group-plus-icon">
-                                            <i class="fa-solid fa-circle-plus"></i>
-                                        </div>
-                                        <div class="create-new-group-text">
-                                            <h5>Create A New Group</h5>
+                        </div>
+                        <div class="official-tournament-dashboard-group-card-total-section">
+                            <div class="container">
+                                <div class="row create-or-search-section">
+                                    <div>
+                                        <div class="col-md-6 mx-md-auto col-xl-12">
+                                            <a class="btn btn-primary btn-lg btn-create-group" href="/customer/creategroup"><i class="fa-solid fa-circle-plus me-2"></i> Create Group</a>
                                         </div>
                                     </div>
-                                </a>
+                                    <div class="col-md-6 col-xl-12 mx-md-auto separator-or-white-bg mt-1 mb-2 mt-xl-1=0 mb-xl-1"><div class="central-label">or</div></div>
+                                    <div>
+                                        <div class="col-md-6 mx-md-auto col-xl-12 mb-4">
+                                            <div class="official-tournament-dashboard-search-field-section">
+                                                <div class="search-icon">
+                                                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                                </div>
+                                                <input type="search" @oninput="GroupSearchByNameClicked" placeholder="Search For Groups" class="form-control" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-center my-group-row">
+                                    @foreach (var group in vm.Model)
+                                    {
+                                        <div class="col-xl-12 col-lg-4 col-md-6 mb-3">
+                                            <div class="official-tournament-dashboard-group-card">
+                                                <a href="/customer/editgroup/@group.Key">
+                                                    <div class="official-tournament-dashboard-group-card-title-section">
+                                                        <div class="official-tournament-dashboard-group-card-title-rocket-icon">
+                                                            <div class="official-tournament-dashboard-group-card-title">
+                                                                <h4>@group.Name</h4>
+                                                            </div>
+                                                            <div>
+                                                            @if (group.LeaderTIdentityUserId.Equals(currentUserId))
+                                                            {
+                                                                    <div class="official-tournament-dashboard-group-card-rocket-icon  d-inline-block me-3">
+                                                                    <i class="fa-solid fa-rocket"></i>
+                                                                </div>
+                                                            }
+                                                            <div class="official-tournament-card-team-icon d-inline-block">
+                                                                @if (group.IsPublic == true)
+                                                                {
+                                                                    <i class="fa-solid fa-lock-open"></i>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <i class="fa-solid fa-lock-keyhole"></i>
+                                                                }
+                                                            </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="official-tournament-dashboard-icon-number-section">
+                                                        <div class="row g-2">
+                                                            <div class="col-6">
+                                                                <div class="official-tournament-dashboard-icon-number">
+                                                                    <div class="official-tournament-dashboard-icon">
+                                                                        <i class="fa-solid fa-user"></i>
+                                                                    </div>
+                                                                    <div class="official-tournament-dashboard-number">
+                                                                        <h5>@group.NumberOfMembers</h5>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            @if (group.NumberOfTournaments > 0)
+                                                            {
+                                                                <div class="col-6">
+                                                                    <div class="official-tournament-dashboard-icon-number">
+                                                                        <div class="official-tournament-dashboard-icon">
+                                                                            <img src="assets/images/chart-column-icon-image.png" alt="">
+                                                                        </div>
+                                                                        <div class="official-tournament-dashboard-number">
+                                                                            <h5>@GetOrdinal(group.Place)</h5>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            @if (group.IsPublic.HasValue && !group.IsPublic.Value)
+                                                            {
+                                                                @if (group.NumberOfTournaments == 1)
+                                                                {
+                                                                    <div class="col-6">
+                                                                        <div class="official-tournament-dashboard-icon-number">
+                                                                            <div class="official-tournament-dashboard-icon">
+                                                                                <img src="assets/images/dolar-icon-image.png" alt="">
+                                                                            </div>
+                                                                            <div class="official-tournament-dashboard-number">
+                                                                                <h5>@group.TournamentEntryPrice</h5>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                }
+                                                            }
+                                                            <div class="col-6">
+                                                                @* <div class="official-tournament-dashboard-icon-number">
+                                                        <div class="official-tournament-dashboard-icon">
+                                                        <img src="assets/images/star-icon-image.png" alt="">
+                                                        </div>
+                                                        <div class="official-tournament-dashboard-number">
+                                                        <h5>2 / 3</h5>
+                                                        </div>
+                                                       </div> *@
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mt-2">
+                                                            <div class="col-md-12">
+                                                                <div class="official-tournament-card-team-name-icon justify-content-end">
+                                                                    <div class="official-tournament-card-team-name-text">
+                                                                        @if (group.NumberOfTournaments == 1)
+                                                                        {
+                                                                            <h5>@group.TournamentName</h5>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <h5>@group.NumberOfTournaments Active Tournaments</h5>
+                                                                        }
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    }
+
+                                </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-        <OfficialTournaments></OfficialTournaments>
+
+
     </section>
 }

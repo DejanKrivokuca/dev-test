@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Components;
-using System.Security.Claims;
+﻿using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Microsoft.AspNetCore.Components.Authorization;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
+using Newtonsoft.Json;
+using System.Security.Claims;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 {
@@ -68,13 +70,30 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
 
                 currentUserId = await GetUserId();
                 Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
-                await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
+                await LoadGroups(string.Empty);
             }
 
             if (successSave)
             {
                 TNS.ShowSuccess("Successfully saved group");
             }
+        }
+
+        private async Task LoadGroups(string searchTerm)
+        {
+            var currentUserId = await GetUserId();
+            var mainCriteria = new GroupListQueryPageObject()
+            {
+                Take = Int32.MaxValue,
+                Skip = 0,
+                NameSearchTerm = searchTerm,
+                UserIdSearchTerm = currentUserId
+            };
+
+            string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
+            await vm.RefreshAsync(() => groupListPortal.FetchAsync(mainJsonData, ""));
+
+            //await vm.RefreshAsync(() => groupListPortal.FetchAsync(currentUserId));
         }
 
         public static string GetOrdinal(int number)
@@ -96,6 +115,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
                 3 => $"{number}rd",
                 _ => $"{number}th"
             };
+        }
+
+        private const int TimerValue = 300;
+        private Timer? timerGroupSearchByName;
+
+        private void GroupSearchByNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            timerGroupSearchByName?.Dispose();
+            timerGroupSearchByName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    await LoadGroups((string)e.Value);
+                    StateHasChanged();
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
     }

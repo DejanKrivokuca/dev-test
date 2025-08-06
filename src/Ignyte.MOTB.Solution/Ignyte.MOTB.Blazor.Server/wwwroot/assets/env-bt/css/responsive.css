@@ -349,7 +349,7 @@
     }
 
     .view-bracket-button-section {
-        text-align: left;
+        /*text-align: left;*/
     }
 
         .view-bracket-button-section a,
@@ -1690,7 +1690,6 @@
 
     .official-tournament-dashboard-group-card-section-two {
         width: 100%;
-        background: #fff;
         padding: 38px 25px;
         display: inline-block;
         border-radius: 6px;

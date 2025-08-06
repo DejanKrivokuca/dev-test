@@ -835,8 +835,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     var dbWhere = $"({TGroupFields.IsOfficial} = 0)";
                     predict = AppendCondition(predict, dbWhere);
-
                 }
+            }
+
+            if (groupListQueryPageObject.UserIdSearchTerm.HasValue)
+            {
+                var dbWhere = $"[{TGroupFields.Key}] IN (SELECT [{TGroupToUserFields.TGroupKey}] FROM {TGroupToUser.TableName} WHERE [{TGroupToUserFields.TIdentityUserId}] = '{groupListQueryPageObject.UserIdSearchTerm.Value}')";
+                predict = AppendCondition(predict, dbWhere);
             }
 
             return predict;

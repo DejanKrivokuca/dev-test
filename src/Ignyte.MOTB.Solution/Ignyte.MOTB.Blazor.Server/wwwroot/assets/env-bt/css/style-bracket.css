@@ -212,6 +212,13 @@ textarea {
 }
 
 /* bracket scrollable container start */
+
+.bracket-create-mode  {
+    max-width: 1920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 @media (max-width: 991.98px) {
     .tournamentbracket-bracket-scrollable-down-lg {
         overflow-x: auto;
@@ -2108,7 +2115,7 @@ textarea {
     }
 
 .k-list-content {
-    align-items: center;
+    align-items: start;
     display: flex;
     width: 100%;
     overflow: auto;

@@ -3941,6 +3941,122 @@ select option:hover {
     color: #fff;
 }
 
+.my-group-side-panel .official-tournament-dashboard-group-card-total-section {
+    background-color: var(--col-gray-form-control);
+    border-radius: 6px;
+}
+
+.my-group-row {
+    margin: 0;
+}
+
+    .my-group-row .official-tournament-dashboard-icon-number-section {
+        min-height: initial;
+    }
+
+.my-group-side-panel .official-tournament-dashboard-group-card-total-section > .container {
+    padding: 15px;
+}
+
+.my-group-side-panel .official-tournament-dashboard-group-card a {
+    border: 1px solid var(--col-gray-form-control-lighter-5);
+    padding: 20px;
+    border-radius: 9px;
+}
+
+    .my-group-side-panel .official-tournament-dashboard-group-card a:hover {
+        border-color: var(--col-basic-secondary-lighter);
+    }
+
+.create-or-search-section .btn-create-group {
+    padding: 1rem;
+    width: 100%;
+}
+
+.create-or-search-section .official-tournament-dashboard-search-field-section .form-control {
+    background-color: var(--col-darker-gray);
+    box-shadow: none !important;
+    transition: all 0.2s ease-in-out;
+    box-shadow: none !important;
+}
+
+    .create-or-search-section .official-tournament-dashboard-search-field-section .form-control:focus {
+        background-color: var(--col-darkest-gray);
+        box-shadow: none !important;
+    }
+
+.separator-or-white-bg {
+    position: relative;
+    height: 27px;
+    background-color: var(--col-gray-form-control);
+}
+
+    .separator-or-white-bg::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        right: 11px;
+        top: 13px;
+        height: 1px;
+        background-color: var(--col-gray);
+    }
+
+    .separator-or-white-bg .central-label {
+        display: inline-block;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        padding: 1px 10px;
+        background-color: var(--col-gray-form-control);
+        color: var(--col-gray);
+    }
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .separator-or-white-bg::before {
+        left: 7px;
+        right: 7px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .my-group-side-panel .official-tournament-dashboard-group-card-total-section .my-group-row > [class*="col"] {
+        padding: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .my-group-side-panel .official-tournament-dashboard-group-card-total-section .my-group-row > [class*="col"] {
+        padding: 0;
+    }
+
+    .my-group-row {
+        margin: 0 -8px;
+        height: calc(100vh - 550px);
+        padding: 10px;
+        scrollbar-width: thin;
+        border: 1px solid var(--col-darker-gray);
+        border-radius: 9px;
+        overflow: auto;
+        overflow-x: hidden;
+        background-color: var(--col-dark-gray-mid);
+    }
+
+    .official-tournament-scroller {
+        height: calc(100vh - 360px);
+        overflow: auto;
+        overflow-x: hidden;
+        border: 1px solid var(--col-dark-gray-mid);
+        padding-top: 10px;
+        border-radius: 9px;
+        scrollbar-width: thin;
+    }
+
+    .dashboard-2-col {
+        margin: 0 !important;
+    }
+}
+
 /* official-tournament-dashboard-desktop css end*/
 
 /* group-dashboard-home-desktop css start */
@@ -6302,6 +6418,12 @@ ul.blue-dot {
     width: calc(100% - 20px);
     margin-left: auto;
     margin-right: auto;
+}
+
+.title-m-p-fix {
+    padding-top: 6px !important;
+    margin-top: 0;
+    margin-bottom: 20px;
 }
 
 @media (min-width: 1200px) {

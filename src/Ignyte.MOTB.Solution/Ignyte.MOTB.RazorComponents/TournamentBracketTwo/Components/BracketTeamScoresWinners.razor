@@ -26,8 +26,8 @@ else
             </div>
 
         <div class="bracket-team-rank" @onclick="@(WinnerSelectedMethod)">@Team.Seed</div>
-        <div class="bracket-team-name" @onclick="@(WinnerSelectedMethod)">@Team.ShortName</div>
-        <div class="bracket-win-loss" @onclick="@(WinnerSelectedMethod)">@Team.OverallRecord</div>
+        <div class="bracket-team-name" @onclick="@(WinnerSelectedMethod)">@Team.ShortName <span class="ms-2">(@Team.OverallRecord)</span></div>
+        @* <div class="bracket-win-loss" @onclick="@(WinnerSelectedMethod)">@Team.OverallRecord</div> *@
         
         @if (ForCustomer)
         {
