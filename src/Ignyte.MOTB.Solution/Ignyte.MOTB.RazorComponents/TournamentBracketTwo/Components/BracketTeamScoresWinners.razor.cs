@@ -27,6 +27,9 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [CascadingParameter(Name = "ForCustomerValue")]
         public required bool ForCustomer { get; set; }
 
+        [CascadingParameter(Name = "ShowTeamRecordsValue")]
+        public required bool ShowTeamRecords { get; set; }
+
         public void UpdateComponent()
         {
             StateHasChanged();

@@ -7,11 +7,14 @@
 {
     <div class="bracket-team team-unknown">
         <div class="bracket-team-logo">
-            <img src="@Constants.TeamLogos.Default" alt="Team unknown logo"/>
+            <img src="@Constants.TeamLogos.Default" alt="Team unknown logo" />
         </div>
         <div class="bracket-team-rank"></div>
         <div class="bracket-team-name"></div>
-        <div class="bracket-win-loss"></div>
+        @if (ShowTeamRecords)
+        {
+            <div class="bracket-win-loss"></div>
+        }
         <div class="bracket-team-score"></div>
     </div>
 }
@@ -19,12 +22,17 @@ else
 {
     <div class="bracket-team @(ShowBigLogo ? "logo-big" : "") @(TeamWinnerCss)">
         <div class="bracket-team-logo">
-            <img src="@Logo(Team)" alt="@Team.Name logo"/>
+            <img src="@Logo(Team)" alt="@Team.Name logo" />
         </div>
 
         <div class="bracket-team-rank">@Team.Seed</div>
-        <div class="bracket-team-name">@Team.ShortName <span class="ms-2">(@Team.OverallRecord)</span></div>
-        @* <div class="bracket-win-loss">@Team.OverallRecord</div> *@
+        <div class="bracket-team-name">
+            @Team.ShortName
+            @if (ShowTeamRecords)
+            {
+                <span class="ms-2">(@Team.OverallRecord)</span>
+            }
+        </div>
         <div class="bracket-team-score">@ScoreText</div>
     </div>
 

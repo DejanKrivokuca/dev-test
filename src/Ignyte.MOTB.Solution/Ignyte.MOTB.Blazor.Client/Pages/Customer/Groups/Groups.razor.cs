@@ -175,30 +175,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                                     }));
 
             }
-
-            // Add user to group
-            try
+            else
             {
-                
-                var currentUsername = await GetUserName();
-                groupToUserViewModel.Model.TGroupKey = groupId;
-                groupToUserViewModel.Model.TIdentityUserId = currentUserId;
-                groupToUserViewModel.Model.CreatedBy = currentUsername;
+                // Add user to group
+                try
+                {
 
-                await groupToUserViewModel.SaveAsync();
-                NavigationManagerInstance
-                        .NavigateTo(
-                            NavigationManagerInstance
-                                .GetUriWithQueryParameters($"/customer/editgroup/{groupId}",
-                                    new Dictionary<string, object?>
-                                    {
-                                        ["successSave"] = true
-                                    }));
-            }
-            catch(Exception ex)
-            {
-                Logger.LogError(ex, "Failed to join group");
-                TNS.ShowErrorForServer(" Failed to join group");
+                    var currentUsername = await GetUserName();
+                    groupToUserViewModel.Model.TGroupKey = groupId;
+                    groupToUserViewModel.Model.TIdentityUserId = currentUserId;
+                    groupToUserViewModel.Model.CreatedBy = currentUsername;
+
+                    await groupToUserViewModel.SaveAsync();
+                    NavigationManagerInstance
+                            .NavigateTo(
+                                NavigationManagerInstance
+                                    .GetUriWithQueryParameters($"/customer/editgroup/{groupId}",
+                                        new Dictionary<string, object?>
+                                        {
+                                            ["successSave"] = true
+                                        }));
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Failed to join group");
+                    TNS.ShowErrorForServer(" Failed to join group");
+                }
             }
         }
 

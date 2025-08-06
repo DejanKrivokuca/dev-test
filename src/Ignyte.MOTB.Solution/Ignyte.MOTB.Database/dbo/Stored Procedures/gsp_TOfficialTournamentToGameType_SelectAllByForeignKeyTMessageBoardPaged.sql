@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TOfficialTournamentToGameType_SelectAllByForeignKeyTMessageBoardPaged
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	04/12/2024 13:41:18
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	05/08/2025 17:01:13
 
 INPUTS	:
 		@PageSize int

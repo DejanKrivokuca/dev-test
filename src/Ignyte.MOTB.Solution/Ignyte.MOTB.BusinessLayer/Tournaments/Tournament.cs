@@ -180,6 +180,14 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(OfficialTraditionalTournamentPrizepoolProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> OfficialTraditionalTournamentShowTeamRecordsProperty = RegisterProperty<bool>(c => c.OfficialTraditionalTournamentShowTeamRecords, friendlyName: "Show Team Records");
+
+        public bool OfficialTraditionalTournamentShowTeamRecords
+        {
+            get => GetProperty(OfficialTraditionalTournamentShowTeamRecordsProperty);
+            set => SetProperty(OfficialTraditionalTournamentShowTeamRecordsProperty, value);
+        }
+
         public static readonly PropertyInfo<decimal> OfficialFantasyTournamentPrizepoolProperty = RegisterProperty<decimal>(c => c.OfficialFantasyTournamentPrizepool, friendlyName: "Fantasy Prizepool");
 
         public decimal OfficialFantasyTournamentPrizepool

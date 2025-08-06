@@ -20,6 +20,9 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
         [CascadingParameter(Name = "RightToLeftValue")]
         public required bool RightToLeft { get; set; }
 
+        [CascadingParameter(Name = "ShowTeamRecordsValue")]
+        public required bool ShowTeamRecords { get; set; }
+        
         private string TeamWinnerCss
         {
             get

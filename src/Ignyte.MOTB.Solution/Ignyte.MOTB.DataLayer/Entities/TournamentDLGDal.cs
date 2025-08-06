@@ -1,5 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using Ignyte.MOTB.DataAccess;
+﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Models;
@@ -7,6 +6,7 @@ using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -252,7 +252,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         MasterTBracketKey = dbBracket.Key!.Value,
                         TBracketSizeKey = tournament.TBracketSizeKey,
                         MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
-                        CreatedBy = tournament.CreatedBy
+                        CreatedBy = tournament.CreatedBy,
                     };
 
                 await dbTournament.InsertAsync(true);
@@ -276,7 +276,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         IsPlayableByGroup = item.IsPlayableByGroup,
                         FantasySalaryCup = item.FantasySalaryCup,
                         Prizepool = item.Prizepool,
-                        CreatedBy = tournament.CreatedBy
+                        CreatedBy = tournament.CreatedBy,
+                        ShowTeamRecords = item.ShowTeamRecords
                     };
 
                     await dbTOfficialTournamentToGameType.InsertAsync(true);
@@ -344,6 +345,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                 {
                                     dbOfficialTournamentToGameType.FantasySalaryCup = item.FantasySalaryCup;
                                 }
+                                dbOfficialTournamentToGameType.ShowTeamRecords = item.ShowTeamRecords;
                                 await dbOfficialTournamentToGameType.UpdateAsync();
                             }
                         }
@@ -465,7 +467,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPlayableByGroup = a.IsPlayableByGroup,
                     IsPlayableOfficially = a.IsPlayableOfficially,
                     Prizepool = a.Prizepool,
-                    FantasySalaryCup = a.FantasySalaryCup
+                    FantasySalaryCup = a.FantasySalaryCup,
+                    ShowTeamRecords = a.ShowTeamRecords ?? true
+
                 }).ToList()
             };
 
@@ -598,7 +602,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbWhere = $"'{dateTimeNow}' > {TTournamentFields.DateTimeEnd} AND {TTournamentFields.DateTimeEnd} IS NOT NULL";
                 predict = AppendCondition(predict, dbWhere);
             }
-            
+
             return predict;
         }
     }

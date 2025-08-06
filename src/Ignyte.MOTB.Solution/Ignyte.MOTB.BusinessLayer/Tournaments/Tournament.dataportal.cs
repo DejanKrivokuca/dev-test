@@ -5,8 +5,9 @@ using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
-using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.SharedConstants;
+using Ignyte.MOTB.DataAccess.Tournaments;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ignyte.MOTB.BusinessLayer.Tournaments
 {
@@ -69,6 +70,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     LoadProperty(GroupTraditionalTournamentProperty, traditionalGameType!.IsPlayableByGroup);
                     LoadProperty(OfficialTraditionalTournamentPrizepoolProperty, traditionalGameType!.Prizepool);
                     LoadProperty(TraditionalGameTypeKeyProperty, traditionalGameType!.Key);
+                    LoadProperty(OfficialTraditionalTournamentShowTeamRecordsProperty, traditionalGameType!.ShowTeamRecords);
                 }
 
                 var fantasyGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Fantasy);
@@ -128,7 +130,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 IsPlayableOfficially = OfficialTraditionalTournament,
                 IsPlayableByGroup = GroupTraditionalTournament,
                 TGameTypeKey = EntityConstants.GameTypes.Traditional,
-                Key = TraditionalGameTypeKey
+                Key = TraditionalGameTypeKey,
+                ShowTeamRecords = OfficialTraditionalTournamentShowTeamRecords
             });
             officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()
             {
@@ -137,7 +140,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 IsPlayableByGroup = GroupFantasyTournament,
                 TGameTypeKey = EntityConstants.GameTypes.Fantasy,
                 FantasySalaryCup = OfficialFantasyTournamentSalaryCap,
-                Key = FantasyGameTypeKey
+                Key = FantasyGameTypeKey,
+                ShowTeamRecords = false
             });
             officialTournamentToGameTypeDTOs.Add(new OfficialTournamentToGameTypeDTO()
             {
@@ -145,7 +149,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 IsPlayableOfficially = OfficialRandomPickTournament,
                 IsPlayableByGroup = GroupRandomPickTournament,
                 TGameTypeKey = EntityConstants.GameTypes.RandomPick,
-                Key = RandomPickGameTypeKey
+                Key = RandomPickGameTypeKey,
+                ShowTeamRecords = false
             });
             return officialTournamentToGameTypeDTOs;
         }

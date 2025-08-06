@@ -10,79 +10,50 @@
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 @using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
+@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
 
-<TelerikRootComponent>
-@* <TelerikTooltip TargetSelector=".tooltip-target">
-    <Template>
-        @{
-            var dataAttributes = context.DataAttributes;
-            <div class="bracket-tooltip">
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
-                <h5>@dataAttributes[GameBox.DataProperty.NameOne]</h5>
-                <ul>
-                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
-                </ul>
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Tournament Bracket App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null || CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Tournament Bracket Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
 
-                <p class="separator"><span>vs</span></p>
-
-                    <h5>@dataAttributes[GameBox.DataProperty.NameTwo]</h5>
-                <ul>
-                        <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
-                        <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
-                        <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
-                </ul>
-
-            </div>
-        }
-    </Template>
-</TelerikTooltip> *@
-
-<section class="individual-group-table-section individual-bracket-section">
-
-    @if (vm.Model != null)
-    {
-        <div class="container-fluid container-lg">
-            <div class="row align-items-center mb-5">
-                <div class="col-md-7">
-                    <div class="individual-group-section-title">
-                        <h4>@vm.Model.TournamentName</h4>
+        <section class="individual-group-table-section individual-bracket-section">
+            <div class="container-fluid container-lg">
+                <div class="row align-items-center mb-5">
+                    <div class="col-md-7">
+                        <div class="individual-group-section-title">
+                            <h4>@vm.Model.TournamentName</h4>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-5">
-                    <div class="view-bracket-button-section">
-                        <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
+                    <div class="col-md-5">
+                        <div class="view-bracket-button-section">
+                            <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
                             <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">View Leaderboard</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    }
-    else
-    {
-        <div class="container-fluid container-lg">
-            <div class="row">
-                <h2>Loading Group...</h2>
+            <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
+                @* <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
+                <Bracket BracketSize="@GetBracketSize()" Mode="BracketMode.View" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData"></Bracket>
             </div>
-        </div>
-    }
-
-    @if (CurrentBracketData != null)
-    {
-        <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
-            @* <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
-            <Bracket BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData"></Bracket>
-        </div>
-    }
-    else
-    {
-           <div class="container-fluid container-lg">
-            <div class="row">
-               <h2>Loading Bracket...</h2>
-            </div>
-        </div>
-    }
- 
-</section>
-</TelerikRootComponent>
+        </section>
+    </TelerikRootComponent>
+}

@@ -137,6 +137,8 @@ else
                                             <div class="group-name-short-name-field-input-label group-label-small">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialTraditionalTournamentPrizepool))"></DecimalInputRow>
                                             </div>
+                                            <label for="traditional-showteamrecords-checkbox">Show Team Records</label>
+                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-showteamrecords-checkbox" @bind="@vm.Model.OfficialTraditionalTournamentShowTeamRecords">
                                         </div>
 
                                         <div class="col-lg-4">

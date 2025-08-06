@@ -7,6 +7,8 @@
         public List<Team> Teams { get; set; }
         public List<Game> Games { get; set; }
 
+        public bool ShowTeamRecords { get; set; } = true;
+
         public BracketData()
         {
             Teams = new List<Team>();

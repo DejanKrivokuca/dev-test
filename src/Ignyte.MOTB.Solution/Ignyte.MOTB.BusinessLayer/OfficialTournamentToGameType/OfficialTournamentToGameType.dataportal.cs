@@ -28,6 +28,7 @@ namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
             IsPlayableByGroup = data.IsPlayableByGroup;
             CreatedBy = data.CreatedBy;
             LastUpdatedBy = data.LastUpdatedBy;
+            ShowTeamRecords = data.ShowTeamRecords;
         }
 
         [Fetch]

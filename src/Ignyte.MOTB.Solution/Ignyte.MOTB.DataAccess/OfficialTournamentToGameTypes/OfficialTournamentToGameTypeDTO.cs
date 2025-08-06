@@ -14,6 +14,7 @@ namespace Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes
         [Required] public decimal? FantasySalaryCup { get; set; }
         [Required] public bool IsPlayableOfficially { get; set; }
         [Required] public bool IsPlayableByGroup { get; set; }
+        [Required] public bool ShowTeamRecords { get; set; }
     }
 }
 

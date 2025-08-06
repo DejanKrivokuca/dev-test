@@ -85,6 +85,11 @@ namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
             set => SetProperty(LastUpdatedByProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> ShowTeamRecordsProperty = RegisterProperty<bool>(c => c.ShowTeamRecords, friendlyName: "ShowTeamRecords");
+        public bool ShowTeamRecords
+        {
+            get => GetProperty(ShowTeamRecordsProperty);
+            set => SetProperty(ShowTeamRecordsProperty, value);
+        }
     }
-
 }

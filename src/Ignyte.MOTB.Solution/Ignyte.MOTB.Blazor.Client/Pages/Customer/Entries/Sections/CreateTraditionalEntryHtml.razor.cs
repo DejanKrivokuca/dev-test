@@ -634,6 +634,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             {
                 BracketKey = tournament.MasterTBracketKey,
                 BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
+                ShowTeamRecords = tournament.OfficialTraditionalTournamentShowTeamRecords,
                 Games = games.Select(g => new BracketDto.Game()
                 {
                     Key = g.Key ?? Guid.Empty,

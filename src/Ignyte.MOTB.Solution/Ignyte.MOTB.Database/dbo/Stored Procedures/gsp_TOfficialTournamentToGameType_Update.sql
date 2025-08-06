@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TOfficialTournamentToGameType_Update
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	04/12/2024 13:41:18
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	05/08/2025 17:01:13
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -19,6 +19,7 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
+		@ShowTeamRecords bit  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -41,6 +42,7 @@ CREATE PROCEDURE [dbo].[gsp_TOfficialTournamentToGameType_Update]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
+@ShowTeamRecords bit , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -56,6 +58,7 @@ SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
 SET @Source = ISNULL(@Source, (app_name()));
+SET @ShowTeamRecords = ISNULL(@ShowTeamRecords, ((1)));
 -- UPDATE a row in the table
 UPDATE [dbo].[TOfficialTournamentToGameType]
 SET
@@ -71,7 +74,8 @@ SET
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,
 	[LastUpdatedBy] = @LastUpdatedBy ,
-	[Source] = @Source
+	[Source] = @Source ,
+	[ShowTeamRecords] = @ShowTeamRecords
 WHERE
 [Key] = @Key
 

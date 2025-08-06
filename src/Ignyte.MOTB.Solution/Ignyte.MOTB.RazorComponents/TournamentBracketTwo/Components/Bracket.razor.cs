@@ -37,7 +37,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
             };
             return result;
         }
-        
+
         public void Refresh()
         {
             StateInstance.PopulateBracketData(CurrentBracketData);
@@ -60,6 +60,12 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
                 result = string.Empty;
             }
 
+            return result;
+        }
+
+        private bool ShowTeamRecords()
+        {
+            var result = CurrentBracketData?.ShowTeamRecords ?? true;
             return result;
         }
     }
