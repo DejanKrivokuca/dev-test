@@ -603,6 +603,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.IsOpenForNewEntries != null && queryPageObject.IsOpenForNewEntries.Value)
+            {
+                var dbWhere = $"'{dateTimeNow}' < {TTournamentFields.DateTimeStart}";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             return predict;
         }
     }

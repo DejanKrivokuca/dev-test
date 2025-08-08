@@ -13,8 +13,15 @@ namespace Ignyte.MOTB.DataAccess.Tournaments.Query
         public string SportSearchTerm { get; set; } = "-1";
         public int BracketSizeSearchTerm { get; set; } = -1;
         public int YearSearchTerm { get; set; } = -1;
+        /// <summary>
+        /// Tournament is active (in progress) IF current date/time is between tournament start date/time and tournament end date/time
+        /// </summary>
         public bool? IsActive { get; set; } = null;
         public bool? IsCurrentSearchTerm { get; set; } = null;
         public bool? IsPastSearchTerm { get; set; } = null;
+        /// <summary>
+        /// Tournament is open for new entries IF current date/time is less than tournament start date/time
+        /// </summary>
+        public bool? IsOpenForNewEntries { get; set; } = null;
     }
 }

@@ -131,6 +131,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 vm.Model.TSportKey = Guid.Empty;
                 vm.Model.TBracketSizeKey = Guid.Empty;
                 vm.Model.MaxEntriesPerPlayer = 1;
+                vm.Model.OfficialTraditionalTournament = true;
+                vm.Model.OfficialFantasyTournament = true;
+                vm.Model.OfficialRandomPickTournament = true;
+                vm.Model.GroupTraditionalTournament = true;
+                vm.Model.GroupFantasyTournament = true;
+                vm.Model.GroupRandomPickTournament = false;
                 _selectedBracketSize = null;
                 _currentOperation = PageOperation.Add;
             }

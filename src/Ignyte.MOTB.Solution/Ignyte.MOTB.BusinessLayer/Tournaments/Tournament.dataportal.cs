@@ -50,6 +50,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             IsFinished = data.IsFinished;
             GamesFinishedCount = data.GamesFinishedCount;
             GamesTotalCount = data.GamesTotalCount;
+            LoadOfficialAndGroupProperites(data);
         }
 
         [Fetch]
@@ -62,36 +63,39 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
 
                 var childDataPortal = childPortalFactory.GetPortal<TournamentToTeamList>();
                 LoadProperty(TournamentToTeamItemsProperty, childDataPortal.FetchChild(data.Key));
+                LoadOfficialAndGroupProperites(data);
+            }
+        }
 
-                var traditionalGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Traditional);
-                if (traditionalGameType != null)
-                {
-                    LoadProperty(OfficialTraditionalTournamentProperty, traditionalGameType!.IsPlayableOfficially);
-                    LoadProperty(GroupTraditionalTournamentProperty, traditionalGameType!.IsPlayableByGroup);
-                    LoadProperty(OfficialTraditionalTournamentPrizepoolProperty, traditionalGameType!.Prizepool);
-                    LoadProperty(TraditionalGameTypeKeyProperty, traditionalGameType!.Key);
-                    LoadProperty(OfficialTraditionalTournamentShowTeamRecordsProperty, traditionalGameType!.ShowTeamRecords);
-                }
+        private void LoadOfficialAndGroupProperites(TournamentDTO data)
+        {
+            var traditionalGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Traditional);
+            if (traditionalGameType != null)
+            {
+                LoadProperty(OfficialTraditionalTournamentProperty, traditionalGameType!.IsPlayableOfficially);
+                LoadProperty(GroupTraditionalTournamentProperty, traditionalGameType!.IsPlayableByGroup);
+                LoadProperty(OfficialTraditionalTournamentPrizepoolProperty, traditionalGameType!.Prizepool);
+                LoadProperty(TraditionalGameTypeKeyProperty, traditionalGameType!.Key);
+                LoadProperty(OfficialTraditionalTournamentShowTeamRecordsProperty, traditionalGameType!.ShowTeamRecords);
+            }
 
-                var fantasyGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Fantasy);
-                if (fantasyGameType != null)
-                {
-                    LoadProperty(OfficialFantasyTournamentProperty, fantasyGameType.IsPlayableOfficially);
-                    LoadProperty(GroupFantasyTournamentProperty, fantasyGameType!.IsPlayableByGroup);
-                    LoadProperty(OfficialFantasyTournamentPrizepoolProperty, fantasyGameType!.Prizepool);
-                    LoadProperty(OfficialFantasyTournamentSalaryCapProperty, fantasyGameType!.FantasySalaryCup);
-                    LoadProperty(FantasyGameTypeKeyProperty, fantasyGameType!.Key);
-                }
+            var fantasyGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.Fantasy);
+            if (fantasyGameType != null)
+            {
+                LoadProperty(OfficialFantasyTournamentProperty, fantasyGameType.IsPlayableOfficially);
+                LoadProperty(GroupFantasyTournamentProperty, fantasyGameType!.IsPlayableByGroup);
+                LoadProperty(OfficialFantasyTournamentPrizepoolProperty, fantasyGameType!.Prizepool);
+                LoadProperty(OfficialFantasyTournamentSalaryCapProperty, fantasyGameType!.FantasySalaryCup);
+                LoadProperty(FantasyGameTypeKeyProperty, fantasyGameType!.Key);
+            }
 
-                var randomPickGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.RandomPick);
-                if (randomPickGameType != null)
-                {
-                    LoadProperty(OfficialRandomPickTournamentProperty, randomPickGameType!.IsPlayableOfficially);
-                    LoadProperty(GroupRandomPickTournamentProperty, randomPickGameType!.IsPlayableByGroup);
-                    LoadProperty(OfficialRandomPickTournamentPrizepoolProperty, randomPickGameType!.Prizepool);
-                    LoadProperty(RandomPickGameTypeKeyProperty, randomPickGameType!.Key);
-                }
-
+            var randomPickGameType = data.OfficialTournamentToGameTypeDTOList.FirstOrDefault(a => a.TGameTypeKey == EntityConstants.GameTypes.RandomPick);
+            if (randomPickGameType != null)
+            {
+                LoadProperty(OfficialRandomPickTournamentProperty, randomPickGameType!.IsPlayableOfficially);
+                LoadProperty(GroupRandomPickTournamentProperty, randomPickGameType!.IsPlayableByGroup);
+                LoadProperty(OfficialRandomPickTournamentPrizepoolProperty, randomPickGameType!.Prizepool);
+                LoadProperty(RandomPickGameTypeKeyProperty, randomPickGameType!.Key);
             }
         }
 

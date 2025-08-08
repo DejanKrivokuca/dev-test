@@ -2,16 +2,15 @@
 using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.BusinessLayer.PaymentRecords;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
-using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
 using Newtonsoft.Json;
 
@@ -24,7 +23,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     {
         [Parameter] public Guid? GroupKey { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
-        [Parameter] [SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
+        [Parameter][SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
 
         private string WarningMessage { get; set; } = "";
         private Guid? SelectedTournamentKey { get; set; }
@@ -40,31 +39,86 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private List<Tournament> _listTournaments = [];
         private List<GameType> _listGameTypes = [];
+        private List<GameType> _listGameTypesAll = [];
         private List<BracketSize> _bracketSizeList = [];
         private List<Guid> _paidTournamentList = [];
         private List<Guid> _joinedTournamentList = [];
         private List<TournamentIdWithPurchaseDate> _paidTournamentListWithDate = [];
         private List<TournamentPaid> _tournamentListWithPaymentStatus = [];
-        
-        private Guid SelectedTournament
+
+        private void TournamentChanged(ChangeEventArgs args)
         {
-            get => vmGroupJoinToTournament.Model.TTournamentKey;
-            set
+            if (args.Value != null)
             {
-                if (vmGroupJoinToTournament.Model.TTournamentKey == value) return;
-                
-                vmGroupJoinToTournament.Model.TTournamentKey = value;
-                var selectedTournament = _listTournaments.FirstOrDefault(tour => tour.Key == value);
-                _selectedBracketSize =
-                    _bracketSizeList.FirstOrDefault(bs => bs.Key == selectedTournament?.TBracketSizeKey);
-                
-                _feePaid = _tournamentListWithPaymentStatus.Any(x => x.Tournament?.Key == value && x.Paid);
-                
-                _showWarningForPayment =
-                    _paidTournamentList.Contains(vmGroupJoinToTournament.Model.TTournamentKey) is false &&
-                    (IsOneTimeFee() || (GroupHasNoTournaments() && vmGroup.Model.NumberOfMembers > GroupMaxFreeMembers))&& 
-                    IsSubscriptionFree() is false &&
-                    IsSubscriptionStandard() is false;
+                var tournamentKey = Guid.TryParse(args.Value.ToString(), out var key) ? key : (Guid?)null;
+
+                if (tournamentKey.HasValue)
+                {
+                    var selectedTournament = _listTournaments.FirstOrDefault(t => t.Key == tournamentKey.Value);
+                    if (selectedTournament != null)
+                    {
+                        vmGroupJoinToTournament.Model.TTournamentKey = tournamentKey.Value;
+                        // Update tournamepay paid fee status
+                        _feePaid = _tournamentListWithPaymentStatus.Any(x => x.Tournament?.Key == tournamentKey && x.Paid);
+                        _showWarningForPayment =
+                                    _paidTournamentList.Contains(vmGroupJoinToTournament.Model.TTournamentKey) is false &&
+                                    (IsOneTimeFee() || (GroupHasNoTournaments() && vmGroup.Model.NumberOfMembers > GroupMaxFreeMembers)) &&
+                                    IsSubscriptionFree() is false &&
+                                    IsSubscriptionStandard() is false;
+                        // Update bracket size in order to recalculate scoring
+                        _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == selectedTournament.TBracketSizeKey);
+                        // Update game type list based on selected tournament
+                        _listGameTypes = GroupGameTypesForTournament(selectedTournament, _listGameTypesAll);
+                        StateHasChanged();
+                    }
+                }
+            }
+        }
+
+        private List<GameType> GroupGameTypesForTournament(Tournament tournament, List<GameType> gameTypesAllList)
+        {
+            var gameTypes = new List<GameType>();
+            if (tournament.GroupTraditionalTournament)
+            {
+                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Traditional).First());
+            }
+            if (tournament.GroupFantasyTournament)
+            {
+                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Fantasy).First());
+            }
+            if (tournament.GroupRandomPickTournament)
+            {
+                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.RandomPick).First());
+            }
+            return gameTypes;
+        }
+
+        private async Task<bool> IsAlreadyJoined(GroupJoinToTournament joinGroupToTournament)
+        {
+            var groupToTournamentCriteria = new GroupToTournamentListQueryPageObject()
+            {
+                SortBy = String.Empty,
+                Take = Int32.MaxValue,
+                Skip = 0,
+                GroupKeySearchTerm = vmGroupJoinToTournament.Model.TGroupKey,
+                TournamentKeySearchTerm = vmGroupJoinToTournament.Model.TTournamentKey,
+                GameTypeKeySearchTerm = vmGroupJoinToTournament.Model.TGameTypeKey
+            };
+            string mainJsonData = JsonConvert.SerializeObject(groupToTournamentCriteria);
+            var totalCount = (await readOnlyGroupToTournamentListTotalCountPortal.FetchAsync(mainJsonData)).TotalCount;
+
+            return totalCount > 0;
+        }
+
+        private void SetModelDefaultValues(Group? group)
+        {
+            if (group != null)
+            {
+                vmGroupJoinToTournament.Model.TGroupKey = group.Key.HasValue ? group.Key.Value : Guid.Empty;
+                vmGroupJoinToTournament.Model.EntryPaymentMethod = "None";
+                vmGroupJoinToTournament.Model.EntryPrice = 0;
+                vmGroupJoinToTournament.Model.IncludesPrizePool = false;
+                vmGroupJoinToTournament.Model.Name = group.Name ?? string.Empty;
             }
         }
 
@@ -97,120 +151,116 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
-            vmGroupJoinToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
+                vmGroupJoinToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
                 await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(GroupKey));
+                _listGameTypesAll = (await gameTypeListPortal.FetchAsync()).ToList();
+                
+                var tournamentListQueryPageObject = new TournamentListQueryPageObject()
+                {
+                    IsOpenForNewEntries = true
+                };
+                var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
+                _listTournaments = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
+                // Remove tournaments that has no Group game type allowed
+                _listTournaments.RemoveAll(t => GroupGameTypesForTournament(t, _listGameTypesAll).Count == 0);
+                _listTournaments.OrderBy(t => t.Name);
 
-                _listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
+
                 _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
                 _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
-                await vmGroupToTournamentListForGroup.RefreshAsync(() =>
-                    groupToTournamentListForGroupPortal.FetchAsync(GroupKey));
+                var groupToTournamentCriteria = new GroupToTournamentListQueryPageObject()
+                {
+                    SortBy = String.Empty,
+                    Take = Int32.MaxValue,
+                    Skip = 0,
+                    GroupKeySearchTerm = GroupKey,
+                };
+                string mainJsonData = JsonConvert.SerializeObject(groupToTournamentCriteria);
+                await vmGroupToTournamentList.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));
 
                 await vmGroupJoinToTournament.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
 
-                await vmPaymentRecordListForGroup.RefreshAsync(() =>
-                    paymentRecordListForGroupPortal.FetchAsync(GroupKey));
-                
-                _joinedTournamentList = vmGroupToTournamentListForGroup.Model
-                    .Select(gtt => gtt.TTournamentKey).Distinct().ToList();
+                SetModelDefaultValues(vmGroup.Model);
 
-                _paidTournamentList = vmPaymentRecordListForGroup.Model
-                    .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
-                    .Select(pr => pr.TTournamentKey!.Value).Distinct().ToList();
+                await PaymentsInitialSetup();
 
-                _paidTournamentListWithDate = vmPaymentRecordListForGroup.Model
-                    .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
-                    .Select(pr => new TournamentIdWithPurchaseDate(pr.TTournamentKey!.Value, pr.DateTimePurchased))
-                    .OrderByDescending(element => element.PurchaseDate)
-                    .ToList();
+                await NotifyWithNavigate();
+            }
+        }
 
-                await GetSubscriptionValidTo();
+        private async Task PaymentsInitialSetup()
+        {
+            await vmPaymentRecordListForGroup.RefreshAsync(() =>
+                                paymentRecordListForGroupPortal.FetchAsync(GroupKey));
 
-                if (vmGroup.Model.IsPublic is false)
+            _joinedTournamentList = vmGroupToTournamentList.Model.Select(gtt => gtt.TTournamentKey).Distinct().ToList();
+
+            _paidTournamentList = vmPaymentRecordListForGroup.Model
+                .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
+                .Select(pr => pr.TTournamentKey!.Value).Distinct().ToList();
+
+            _paidTournamentListWithDate = vmPaymentRecordListForGroup.Model
+                .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
+                .Select(pr => new TournamentIdWithPurchaseDate(pr.TTournamentKey!.Value, pr.DateTimePurchased))
+                .OrderByDescending(element => element.PurchaseDate)
+                .ToList();
+
+            await GetSubscriptionValidTo();
+
+            if (vmGroup.Model.IsPublic is false)
+            {
+                if (IsOneTimeFee())
                 {
-                    if (IsOneTimeFee())
-                    {
-                        _tournamentListWithPaymentStatus = _listTournaments
-                            .Select(t => new TournamentPaid(t,
-                                vmPaymentRecordListForGroup.Model.Any(pr =>
-                                    pr.TTournamentKey == t.Key && pr.PaymentType == PaymentType.OneTimeFee)
-                            ))
-                            .ToList();
-                    }
-
-                    if (IsSubscriptionStandard())
-                    {
-                        _tournamentListWithPaymentStatus = _listTournaments
-                            .Select(t => new TournamentPaid(t, true))
-                            .ToList();
-                    }
-
-                    if (IsSubscriptionFree())
-                    {
-                        _tournamentListWithPaymentStatus = _listTournaments
-                            .Select(t => new TournamentPaid(t, false))
-                            .ToList();
-                    }
-
-                    if (GroupHasNoTournaments())
-                    {
-                        _tournamentListWithPaymentStatus = _listTournaments
-                            .Select(t => new TournamentPaid(t,
-                                vmPaymentRecordListForGroup.Model.Any(pr =>
-                                    pr.TTournamentKey == t.Key && pr.PaymentType == PaymentType.OneTimeFee)
-                            ))
-                            .ToList();
-                    }
+                    _tournamentListWithPaymentStatus = _listTournaments
+                        .Select(t => new TournamentPaid(t,
+                            vmPaymentRecordListForGroup.Model.Any(pr =>
+                                pr.TTournamentKey == t.Key && pr.PaymentType == PaymentType.OneTimeFee)
+                        ))
+                        .ToList();
                 }
-                else
+
+                if (IsSubscriptionStandard())
+                {
+                    _tournamentListWithPaymentStatus = _listTournaments
+                        .Select(t => new TournamentPaid(t, true))
+                        .ToList();
+                }
+
+                if (IsSubscriptionFree())
                 {
                     _tournamentListWithPaymentStatus = _listTournaments
                         .Select(t => new TournamentPaid(t, false))
                         .ToList();
                 }
 
-
-                await NotifyWithNavigate();
-            }
-        }
-
-        protected override async Task OnParametersSetAsync()
-        {
-            if (GroupKey.HasValue)
-            {
-                if (vmGroupJoinToTournament.Model != null)
+                if (GroupHasNoTournaments())
                 {
-                    vmGroupJoinToTournament.Model.TGroupKey = GroupKey.Value;
-
-                    if (vmGroup.Model != null)
-                    {
-                        vmGroupJoinToTournament.Model.EntryPaymentMethod = "None";
-                        vmGroupJoinToTournament.Model.EntryPrice = 0;
-                        vmGroupJoinToTournament.Model.IncludesPrizePool = false;
-                        vmGroupJoinToTournament.Model.Name = vmGroup.Model.Name;
-                    }
+                    _tournamentListWithPaymentStatus = _listTournaments
+                        .Select(t => new TournamentPaid(t,
+                            vmPaymentRecordListForGroup.Model.Any(pr =>
+                                pr.TTournamentKey == t.Key && pr.PaymentType == PaymentType.OneTimeFee)
+                        ))
+                        .ToList();
                 }
             }
-            await base.OnParametersSetAsync();
+            else
+            {
+                _tournamentListWithPaymentStatus = _listTournaments
+                    .Select(t => new TournamentPaid(t, false))
+                    .ToList();
+            }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         private async Task ClickJoin()
         {
-            if (vmGroupToTournamentListForGroup.Model.Any(group =>
-                    group.TTournamentKey == vmGroupJoinToTournament.Model.TTournamentKey &&
-                    group.TGameTypeKey == vmGroupJoinToTournament.Model.TGameTypeKey)
-               )
+            if (await IsAlreadyJoined(vmGroupJoinToTournament.Model))
             {
-                WarningMessage = $"The Tournament already exists.";
+                WarningMessage = $"The tournament/game type is already joined.";
                 TNS.ShowError(WarningMessage);
                 Logger.LogError("Error: {ErrorMessage}", WarningMessage);
                 return;
@@ -308,7 +358,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     NavigationManagerInstance.Uri.Split('?')[0]);
             }
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -360,7 +410,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             return tournamentKey.HasValue &&
                    tournamentKey.Value != Guid.Empty &&
-                   _paidTournamentList.Count > 0 && 
+                   _paidTournamentList.Count > 0 &&
                    _paidTournamentList.Contains(tournamentKey.Value);
         }
 
@@ -381,7 +431,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private bool GroupHasNoTournaments()
         {
-            return vmGroupToTournamentListForGroup.Model.Count < 1;
+            return vmGroupToTournamentList.Model.Count < 1;
         }
 
         /// <summary>
@@ -410,21 +460,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private Task GetSubscriptionValidTo()
         {
-            if (vmPaymentRecordListForGroup.Model == null || 
+            if (vmPaymentRecordListForGroup.Model == null ||
                 vmPaymentRecordListForGroup.Model.All(pr => pr.PaymentType != PaymentType.Subscription)) return Task.CompletedTask;
 
             var subscriptionValidTo = vmPaymentRecordListForGroup?.Model
                 .OrderByDescending(pr => pr.DateTimePurchased)
                 .First(pr => pr.PaymentType == PaymentType.Subscription)
                 .SubscriptionValidTo;
-            
+
             Logger.LogInformation("----------------------------SubscriptionValidTo: {SubscriptionValidTo}",
                 subscriptionValidTo);
             if (subscriptionValidTo != null)
             {
                 _validToDays = (subscriptionValidTo.Value - DateTime.Now).Days;
             }
-            
+
             return Task.CompletedTask;
         }
     }

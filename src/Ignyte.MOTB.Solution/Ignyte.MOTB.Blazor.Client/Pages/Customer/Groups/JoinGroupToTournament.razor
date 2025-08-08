@@ -21,12 +21,12 @@
 @inject IDataPortal<BracketSizeList> bracketSizeListPortal
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<GameTypeList> gameTypeListPortal
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject ViewModel<GroupToTournamentList> vmGroupToTournamentList
+@inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
 
 @inject IDataPortal<GroupJoinToTournament> groupJoinToTournamentPortal
 @inject ViewModel<GroupJoinToTournament> vmGroupJoinToTournament
-
-@inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
-@inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
 
 @inject IDataPortal<PaymentRecordListForGroup> paymentRecordListForGroupPortal
 @inject ViewModel<PaymentRecordListForGroup> vmPaymentRecordListForGroup
@@ -41,18 +41,18 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group To Tournament App...</p>
+            <p>Loading Join Group To Tournament App...</p>
         </h4>
     </StaticText>
 }
 else if (vmGroupJoinToTournament.Model == null || 
          vmPaymentRecordListForGroup.Model == null || 
          vmGroup.Model == null || 
-         vmGroupToTournamentListForGroup.Model == null)
+         vmGroupToTournamentList.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group To Tournament Data...</p>
+            <p>Loading Join Group To Tournament Data...</p>
         </h4>
     </StaticText>
 }
@@ -74,10 +74,9 @@ else
                     <div class="row">
                         <div class="col-md-6 mb-4">
                             <div class="tournament-names-section">
-                                <h5>Select Tournament: <span class="red-color">*</span></h5>
-                                @* <select class="form-select mt-3" aria-label="Select a tournament" @bind="vm.Model.TTournamentKey"> *@
-                                <select class="form-select mt-3" aria-label="Select a tournament" @bind="SelectedTournament">
-                                    <option selected disabled>Select a tournament</option>
+                                <h5>Tournament: <span class="red-color">*</span></h5>
+                                <select class="form-select mt-3" aria-label="Select a tournament" @onchange="TournamentChanged">
+                                    <option selected value="@(Guid.Empty)" disabled>Select a tournament</option>
                                     @if (vmGroup.Model.IsPublic is false)
                                     {
                                         @if (IsOneTimeFee())
@@ -173,9 +172,9 @@ else
 
                         <div class="col-md-6 mb-4">
                             <div class="dropdown-section">
-                                <h5>Select a Game Type: <span class="red-color">*</span></h5>
-                                <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupJoinToTournament.Model.TGameTypeKey">
-                                    <option selected disabled>Select a game type</option>
+                                <h5>Game Type: <span class="red-color">*</span></h5>
+                                <select class="form-select mt-3" @bind="vmGroupJoinToTournament.Model.TGameTypeKey">
+                                    <option selected value="@(Guid.Empty)" disabled>Select a game type</option>
                                     @foreach (var gameType in _listGameTypes)
                                     {
                                         <option value="@gameType.Key">@gameType.Name</option>
