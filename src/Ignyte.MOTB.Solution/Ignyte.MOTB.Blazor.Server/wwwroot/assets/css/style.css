@@ -2814,6 +2814,31 @@ body > .main-wrapper {
         background: #008cd6;
     }
 
+.btn-generate {
+    border: 0;
+    background: #F38A29;
+    color: #fff;
+    border-radius: 7px;
+    box-shadow: none;
+    font-weight: 600;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+    .btn-generate:hover,
+    .btn-generate:active,
+    .btn-generate:focus {
+        color: #fff;
+        background: #3A4178;
+        box-shadow: none;
+    }
+
+.pick-for-me-dropdown {
+    width: 300px;
+    height: 100%;
+    background-color: #fff;
+}
+
 .group-create-cancel-create-btn {
     margin-top: 40px;
 }
@@ -5718,6 +5743,7 @@ body > .main-wrapper {
         display: flex;
         align-items: center;
         white-space: normal;
+        line-height:1.3;
     }
 
     .quickgrid[theme="default"] .col-title:hover,
@@ -5778,13 +5804,21 @@ body > .main-wrapper {
             }
     }
 
+.is-public-col .fa-check {
+    color: #00983d;
+}
 
-    /* quickgrid table end */
+.is-public-col .fa-ban {
+    color: #d7dcde;
+}
 
-    /* smaller table start */
-    .individual-group-table-sm {
-        box-shadow: 0 4px 16px 0 rgba(100, 100, 111, 0.2);
-    }
+/* quickgrid table end */
+
+
+/* smaller table start */
+.individual-group-table-sm {
+    box-shadow: 0 4px 16px 0 rgba(100, 100, 111, 0.2);
+}
 
         .individual-group-table-sm thead {
             background: #DFE1ED !important;

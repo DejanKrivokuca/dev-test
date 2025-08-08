@@ -17,24 +17,16 @@
 @inject ViewModel<LeaderboardList> vm
 @inject ILogger<ListLeaderboards> Logger
 
-
-@* <PageTitle>Leaderboards</PageTitle> *@
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
+@if (!IsInteractive)
 {
-    <p class="alert-danger">@vm.Exception.ToString()</p>
+    <StaticText>
+        <h4>
+            <p>Loading Leaderboards App...</p>
+        </h4>
+    </StaticText>
 }
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
-
-
-
-@if (vm.Model == null)
+else if (vm.Model == null)
 {
     <StaticText>
         <h4>
@@ -47,20 +39,7 @@ else
     <TelerikRootComponent>
 
         <div class="container-fluid mt-4 px-0">
-            <div class="row">
-                @if (areAllTournamentsSame)
-                {
-                    <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
-                        <button class="w-100" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{vm.Model[0].TournamentKey}"))">View Bracket</button>
-                    </div>
-                }
-                else
-                {
-                    <div class="col-md-4 col-lg-3 offset-md-8 offset-lg-9 view-bracket-button-section mt-n-70px-md-up">
-                        <button class="w-100 btn btn-secondary" disabled>View Bracket</button>
-                    </div>
-                }
-            </div>
+      
 
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
@@ -134,6 +113,9 @@ else
                     <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
                     <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
+                    <TemplateColumn Context="leaderboard" Title="Action" Align="Align.Center">
+                        <button class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{leaderboard.TournamentKey}"))">View Bracket</button>
+                    </TemplateColumn>
                 </QuickGrid>
                 <Paginator State="@_pagination" />
             </div>

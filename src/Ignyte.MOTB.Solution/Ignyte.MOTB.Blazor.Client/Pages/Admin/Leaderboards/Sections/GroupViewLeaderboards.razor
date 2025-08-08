@@ -63,8 +63,16 @@ else
                         <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
-                        <PropertyColumn Property="@(p => p.IsPublic)" Title="Is public" class="align-middle text-start" Sortable="true">
-                        </PropertyColumn>
+                        <TemplateColumn Title="Public Group?" Align="Align.Center" Context="groupLeaderboard" class="align-middle text-center is-public-col" Sortable="true">
+                            @if (groupLeaderboard.IsPublic != null && groupLeaderboard.IsPublic.Value)
+                            {
+                                <i class="fa-solid fa-xl fa-check"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-xl fa-ban"></i>
+                            }
+                        </TemplateColumn>
                     </QuickGrid>
                     <Paginator State="@_pagination" />
                 </div>

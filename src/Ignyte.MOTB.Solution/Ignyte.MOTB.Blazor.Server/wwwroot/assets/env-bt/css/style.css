@@ -2846,6 +2846,32 @@ body > .main-wrapper {
         background: var(--col-basic-secondary);
     }
 
+.btn-generate {
+    border: 0;
+    background: var(--col-orange-washed);
+    color: #fff;
+    border-radius: 7px;
+    box-shadow: none;
+    font-weight: 600;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+    .btn-generate:hover,
+    .btn-generate:active,
+    .btn-generate:focus {
+        color: #fff;
+        background: var(--col-orange-washed-dark);
+        box-shadow: none;
+    }
+
+.pick-for-me-dropdown {
+    width: 300px;
+    height: 100%;
+    background-color: var(--col-gray-form-control);
+    color: var(--col-lighter-gray);
+}
+
 .group-create-cancel-create-btn {
     margin-top: 40px;
 }
@@ -5825,6 +5851,7 @@ h6.group-subtitle {
     display: flex;
     align-items: center;
     white-space: normal;
+    line-height: 1.3;
 }
 
 .quickgrid[theme="default"] .col-title:hover,
@@ -5935,7 +5962,19 @@ h6.group-subtitle {
             margin: 0 2px;
         }
 }
+
+.is-public-col .fa-check {
+    color: #00983d;
+}
+
+.is-public-col .fa-ban {
+    color: var(--col-dark-gray);
+}
+
 /* quickgrid table end */
+
+
+
 /* smaller table start */
 .individual-group-table-sm {
     box-shadow: 0 4px 16px 0 rgba(100, 100, 111, 0.2);

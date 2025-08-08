@@ -1,6 +1,6 @@
 ﻿@using Microsoft.AspNetCore.Components
 
-<div class="shadow p-4 position-relative" style="width:300px; height: 100%; background-color:#fff;">
+<div class="shadow p-4 position-relative pick-for-me-dropdown">
     <!-- Close button -->
     <button class="btn-close position-absolute" style="top: 10px; right: 10px;" @onclick="CloseComponent">
     </button>
@@ -16,7 +16,7 @@
     </div>
 
     <div class="d-flex justify-content-end mt-4">
-        <button class="btn btn-warning" @onclick="Generate">Generate</button>
+        <button class="btn btn-warning btn-lg btn-generate" @onclick="Generate">Generate</button>
     </div>
 </div>
 

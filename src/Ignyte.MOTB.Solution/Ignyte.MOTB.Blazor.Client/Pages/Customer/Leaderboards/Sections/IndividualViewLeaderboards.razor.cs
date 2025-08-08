@@ -44,6 +44,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         private string Sport => _sportKey.Equals(Guid.Empty) ? "Sport" : "Sport (F)";
 
         GridItemsProvider<Leaderboard>? _leaderboardListProvider;
+        private bool IsInteractive { get; set; }
 
         public IndividualViewLeaderboards()
         {
@@ -220,20 +221,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                 await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
-                _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
-
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainPageObject = new LeaderboardListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
-                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
 
-                _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
-                _sportList = (await sportListPortal.FetchAsync()).ToList();
-                _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
+                    _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
 
-                DefineItemsProviderLambda();
+                    var mainPageObject = new LeaderboardListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
+                    await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
+
+                    _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
+                    _sportList = (await sportListPortal.FetchAsync()).ToList();
+                    _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
+
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
