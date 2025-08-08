@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.GroupToTournamentViews;
 using Ignyte.MOTB.DataAccess.GroupToTournamentViews.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -13,8 +14,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
     public partial class Groups : ComponentBase
     {
         private const int TimerValue = 300;
-        private Timer? _timerGroupName;
-        private Timer? _timerTournamentName;
+        private readonly DebounceFilterString _groupNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _tournamentNameDebounceString = new DebounceFilterString();
+        
         private List<GameTypeFilter> _listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
 
@@ -28,14 +30,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
 
         public bool IsInteractive { get; set; }
 
-        private string _groupNameFilter = string.Empty;
-        private string _tournamentNameFilter = string.Empty;
+
         private Guid _gameTypeIdFilter = Guid.Empty;
 
         private string _renderMode = "unknown";
 
-        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "Group name" : "Group name (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? "Tournament name" : "Tournament name (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? "GroupName" : "GroupName (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "Tournament name" : "Tournament name (F)";
         private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? "Game type" : "Game type (F)";
 
         private GridItemsProvider<GroupToTournamentView>? _groupViewListProvider;
@@ -54,13 +55,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         private void GroupNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_groupNameFilter == (string)e.Value) return;
-            _timerGroupName?.Dispose();
-            _timerGroupName = new Timer(async _ =>
+            if (_groupNameDebounceString.Filter == (string)e.Value) return;
+            _groupNameDebounceString.Timer?.Dispose();
+            _groupNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _groupNameFilter = (string)e.Value;
+                    _groupNameDebounceString.Filter = (string)e.Value;
                     await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -73,13 +74,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         private void TournamentNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_tournamentNameFilter == (string)e.Value) return;
-            _timerTournamentName?.Dispose();
-            _timerTournamentName = new Timer(async _ =>
+            if (_tournamentNameDebounceString.Filter == (string)e.Value) return;
+            _tournamentNameDebounceString.Timer?.Dispose();
+            _tournamentNameDebounceString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _tournamentNameFilter = (string)e.Value;
+                    _tournamentNameDebounceString.Filter = (string)e.Value;
                     await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -138,8 +139,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                     Take = req.Count,
                     SortBy = sortByProperty.PropertyName,
                     SortDirection = sortByProperty.Direction,
-                    GroupNameSearchTerm = _groupNameFilter.Trim(),
-                    TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
+                    GroupNameSearchTerm = _groupNameDebounceString.Filter.Trim(),
+                    TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
                 };
 

@@ -3,29 +3,32 @@
 @inherits CustomComponentBase;
 
 @using Ignyte.MOTB.BusinessLayer.GameTypes
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupToTournamentViews
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
 @* @rendermode InteractiveAuto *@
 @rendermode InteractiveServer
 
-@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject IDataPortal<GroupList> groupListPortal
-@inject ViewModel<GroupToTournamentList> vm
-@inject ViewModel<GroupToUser> groupToUserViewModel
-@inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
+
 @inject IDataPortal<GroupToUser> groupToUserPortal
+@inject ViewModel<GroupToUser> groupToUserViewModel
+
 @inject IDataPortal<GroupToUserList> groupToUserListPortal
+
+@inject IDataPortal<GroupToTournamentViewList> groupToTournamentViewListPortal
+@inject ViewModel<GroupToTournamentViewList> vmView
+@inject IDataPortal<ReadOnlyGroupToTournamentViewListTotalCount> readOnlyGroupToTournamentViewListTotalCountPortal
+
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject ILogger<Groups> Logger
 
 <PageTitle>Group list</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <div class="container">
     <div class="row mt-4">
@@ -42,7 +45,7 @@
         <p>Loading Groups App...</p>
     </StaticText>
 }
-else if (vm.Model == null || groupToUserViewModel.Model == null)
+else if (vmView.Model == null || groupToUserViewModel.Model == null)
 {
     <StaticText>
         <p>Loading Group List...</p>
@@ -53,40 +56,17 @@ else
     <section class="individual-group-table-section group-create-section">
         <div class="container">
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect>
+
+                <FilterInput FilterName="GroupName" FilterHeader="Group Name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+
+                <FilterInput FilterName="TournamentName" FilterHeader="Tournament Name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+
                 <div class="col-md">
                     <div class="form-select-compact my-3">
-                        <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                        <select @onchange="@NewPageSize" id="selectPageSize" class="form-select" aria-label=".form-select">
-                            <option>5</option>
-                            <option selected>10</option>
-                            <option>20</option>
-                            <option>50</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-md">
-                    <div class=" my-3">
-                        <div class="input-group-prepend d-none">
-                            <span class="input-group-text" id="groupNameFilterInput">Name</span>
-                        </div>
-                        <input type="search" @oninput="GroupNameClicked" placeholder="Group Name..." @oninput:preventDefault class="form-control" aria-describedby="GroupNameFilterInput" />
-                    </div>
-                </div>
-                <div class="col-md">
-                    <div class="my-3">
-                        <div class="input-group-prepend d-none">
-                            <span class="input-group-text" id="tournamentNameFilterInput">Short name</span>
-                        </div>
-                        <input type="search" @oninput="TournamentNameClicked" placeholder="Tournament name..." @oninput:preventDefault class="form-control" aria-describedby="TournamentNameFilterInput" />
-                    </div>
-                </div>
-                <div class="col-md">
-                    <div class="my-3">
-                        <div class="input-group-prepend d-none">
-                            <label class="input-group-text" for="groupVisibilityFilter">Game types</label>
-                        </div>
-                        <select @onchange="GameTypeFilterChanged" class="form-select">
-                            @foreach (var gameType in listGameTypes.OrderBy(gt => gt.Name))
+                        <label for="selectGameType" class="form-select-label text-truncate">Game Type</label>
+                        <select id="selectGameType" @onchange="GameTypeFilterChanged" class="form-select" data-testid="gameType" aria-label="Select game type">
+                            @foreach (var gameType in _listGameTypes.OrderBy(gt => gt.Name))
                             {
                                 <option value="@gameType.Key">@gameType.Name</option>
                             }
@@ -100,26 +80,26 @@ else
 
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="individual-group-table-total-section">
-                    <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                        <PropertyColumn Property="@(p => p.Name)" Title="Group Name" class="align-middle text-start name-width" Sortable="true" />
+                    <QuickGrid ItemsProvider="@_groupViewListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupViewListGrid">
+                        <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="Game Type" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.GameTypeName)" Title="@GameTypeName" class="align-middle text-start name-width" Sortable="true" />
                         <TemplateColumn Title="Join Group" Context="groupToTournament" class="text-center multi-button-rounded">
-                            @if (!listGroupsForCurrentUser.Any(userGroup => userGroup.Key == groupToTournament.TGroupKey))
+                            @if (_listGroupsForCurrentUser.All(userGroup => userGroup.Key != groupToTournament.TGroupKey))
                             {
-                                @if (!groupToTournament.IsTournamentStarted)
+                                @if (groupToTournament.IsTournamentStarted != null && !groupToTournament.IsTournamentStarted.Value)
                                 {
-                                    <div type="button" class="btn btn-info text-white m-1" @onclick="@(() => clickJoin(groupToTournament.TGroupKey))">Join Group</div>
+                                    <div type="button" class="btn btn-info text-white m-1 @(groupToTournament.IsOfficial ? "group-is-official" : "")" @onclick="@(() => JoinGroup(groupToTournament.TGroupKey))">Join Group</div>
                                 } 
                                 else
                                 {
-                                    <span>N/A</span>
+                                    <span class="@(groupToTournament.IsOfficial ? "group-is-official" : "")">N/A</span>
                                 }
                             }
                             else
                             {
-                                <span class="text-info fw-semibold">Joined</span>
+                                <span class="text-info fw-semibold @(groupToTournament.IsOfficial ? "group-is-official" : "")">Joined</span>
                             }
                         </TemplateColumn>
                     </QuickGrid>
