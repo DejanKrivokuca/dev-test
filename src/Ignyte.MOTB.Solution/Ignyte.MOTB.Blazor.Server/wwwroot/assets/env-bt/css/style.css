@@ -107,6 +107,22 @@ body {
         margin-top: auto;
     }
 
+/* Scrollbar custom color start */
+html, body {
+    scrollbar-color: var(--col-gray-form-control-lighter-10) var(--col-darker-gray);
+}
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track {
+        background: var(--col-gray-form-control-lighter-10);
+    }
+
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb {
+        background-color: var(--col-dark-gray);
+        border-radius: 5px;
+    }
+/* Scrollbar custom color end */
+
 p {
     font-size: 15px;
     color: var(--col-lighter-gray);
@@ -6340,6 +6356,158 @@ h6.group-subtitle {
     z-index: 1;
 }
 /* table responsive end */
+
+/* privacy start */
+.privacypolicy-content h5 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 25px;
+    color: var(--col-basic-secondary-lighter);
+}
+
+.privacypolicy-content h4 {
+    color: var(--col-white);
+    padding-top: 30px;
+    margin-bottom: 1em;
+}
+
+    .privacypolicy-content h4 i {
+        font-size: 18px;
+        color: var(--col-basic);
+        padding-right: 12px;
+    }
+
+.privacy-content {
+    margin: 0;
+}
+
+    .privacy-content i {
+        font-size: 14px;
+        color: var(--col-basic-secondary-lighter);
+        margin-right: 5px;
+    }
+
+.contactbox-top {
+    margin-top: 45px;
+}
+
+.ppcontactbox {
+    display: block;
+    width: 100%;
+    max-width: calc(100% - 34px);
+    height: 90px;
+    background-color: var(--col-gray-form-control);
+    transform: skewX(-15deg);
+    margin: auto;
+}
+
+    .ppcontactbox h4 {
+        font-size: 20px;
+        font-weight: normal;
+        color: var(--col-white);
+        transform: skewX(15deg);
+        line-height: 90px;
+        text-align: center;
+    }
+
+.button-contactbox {
+    text-align: center;
+    position: relative;
+    bottom: 13px;
+    z-index: 1;
+}
+
+    .button-contactbox .btn {
+        padding: 0;
+        min-width: 230px;
+        height: 44px;
+        font-size: 15px;
+        font-weight: 600;
+        font-style: normal;
+        text-transform: uppercase;
+        text-align: center;
+        border-radius: 0;
+        letter-spacing: 1.40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .button-contactbox .btn p {
+            color: #ffffff;
+            font-weight: 600;
+            transform: skewX(15deg);
+            margin: 0;
+        }
+
+    .button-contactbox .btn-default {
+        background-color: #76c045;
+        border: none;
+        outline: none;
+        transform: skewX(-15deg);
+        margin-right: 74px;
+    }
+
+    .button-contactbox .btn-danger {
+        background-color: #ff6600;
+        border: none;
+        outline: none;
+        transform: skewX(-15deg);
+    }
+
+.privacy-img img {
+    object-fit: contain;
+    height: auto;
+    width: 100%;
+    margin: auto;
+    max-width: 400px;
+    display: block;
+    border-radius: 9px;
+}
+
+.orcall {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--col-gray-blue-light);
+    text-align: center;
+    position: relative;
+    bottom: 43px;
+}
+
+@media (max-width: 767.98px) {
+    .ppcontactbox {
+        width: initial;
+        max-width: initial;
+        height: auto;
+        transform: none;
+        padding: 20px;
+    }
+
+        .ppcontactbox h4 {
+            transform: none;
+            line-height: 1.3;
+        }
+
+    .button-contactbox .btn {
+        margin-top: 40px;
+    }
+
+    .button-contactbox .btn {
+        display: flex;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .button-contactbox .btn-default {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .orcall {
+        bottom: 90px;
+    }
+}
+/* privacy end */
 
 /* global and helpers start */
 
