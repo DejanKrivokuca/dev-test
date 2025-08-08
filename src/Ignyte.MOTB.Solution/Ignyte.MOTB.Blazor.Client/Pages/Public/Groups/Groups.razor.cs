@@ -1,15 +1,12 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.BusinessLayer.Users;
-using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.BusinessLayer.GroupToTournamentViews;
+using Ignyte.MOTB.DataAccess.GroupToTournamentViews.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
 {
@@ -18,12 +15,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         private const int TimerValue = 300;
         private Timer? _timerGroupName;
         private Timer? _timerTournamentName;
-        public List<Group> listGroupsToUser = new List<Group>();
-        public List<GameTypeFilter> listGameTypes = new List<GameTypeFilter>();
+        private List<GameTypeFilter> _listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
 
         public Groups()
         {
+        }
+
+        // Paging
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<GroupToTournamentView> _groupViewListGrid = new();
+
+        public bool IsInteractive { get; set; }
+
+        private string _groupNameFilter = string.Empty;
+        private string _tournamentNameFilter = string.Empty;
+        private Guid _gameTypeIdFilter = Guid.Empty;
+
+        private string _renderMode = "unknown";
+
+        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "Group name" : "Group name (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? "Tournament name" : "Tournament name (F)";
+        private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? "Game type" : "Game type (F)";
+
+        private GridItemsProvider<GroupToTournamentView>? _groupViewListProvider;
+
+        private string _quickGridCss = string.Empty;
+        private string QuickGridCss
+        {
+            get { return _quickGridCss; }
+            set { _quickGridCss = value; }
         }
 
         /// <summary>
@@ -40,7 +61,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 await InvokeAsync(async () =>
                 {
                     _groupNameFilter = (string)e.Value;
-                    await _groupListGrid.RefreshDataAsync().ConfigureAwait(false);
+                    await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
@@ -59,39 +80,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 await InvokeAsync(async () =>
                 {
                     _tournamentNameFilter = (string)e.Value;
-                    await _groupListGrid.RefreshDataAsync().ConfigureAwait(false);
+                    await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        string onlyOngoing = "All";
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<GroupToTournament> _groupListGrid = new();
-
-        private string _errorMessage = string.Empty;
-        public bool IsInteractive { get; set; }
-
-        string _groupNameFilter = string.Empty;
-        string _tournamentNameFilter = string.Empty;
-        Guid _gameTypeIdFilter = Guid.Empty;
-
-        private string _renderMode = "unknown";
-
-        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? "Tournament name" : "Tournament name (F)";
-
-        GridItemsProvider<GroupToTournament>? _groupListProvider;
-
-        private async Task DeleteGroup(Guid? key)
+        private async Task GameTypeFilterChanged(ChangeEventArgs e)
         {
-            if (key == null) return;
-            vm.Model.Remove(vm.Model.First(p => p.Key == key));
-            await vm.Model.SaveAndMergeAsync();
-            StateHasChanged();
-            await _groupListGrid.RefreshDataAsync();
+            if (e.Value != null)
+            {
+                Guid.TryParse(e.Value.ToString(), out _gameTypeIdFilter);
+            }
+            else
+            {
+                _gameTypeIdFilter = Guid.Empty;
+            }
+            await _groupViewListGrid.RefreshDataAsync();
         }
 
         protected override async Task OnInitializedAsync()
@@ -106,39 +110,60 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
-                var mainCriteria = new GroupToTournamentListQueryPageObject()
+                var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
-                    //SortBy = String.Empty,
-                    SortBy = DefaultSortOptions.SortBy,
-                    SortDirection = DefaultSortOptions.SortDirection
-                    //TournamentIsNotStarted = true
+                    SortBy = string.Empty
                 };
-                string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
-                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, "groupspublic"));
 
-                listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
+                string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);
+                await vmView.RefreshAsync(() => groupToTournamentViewListPortal.FetchAsync(mainViewJsonData, "groupspublic"));
+
+                _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
                 var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
-                listGameTypes.Insert(0, gameTypeAll);
+                _listGameTypes.Insert(0, gameTypeAll);
 
-                GroupListProviderInit();
+                GroupViewListProviderInit();
             }
         }
 
-        private async Task PublicFilterChanged(ChangeEventArgs e)
+        private void GroupViewListProviderInit()
         {
-            if (e.Value != null)
+            _groupViewListProvider = async req =>
             {
-                onlyOngoing = e.Value?.ToString() ?? string.Empty;
-            }
-            else
-            {
-                onlyOngoing = string.Empty;
-            }
+                var sortByProperty = req.GetSortByProperties().FirstOrDefault();
 
-            await _groupListGrid.RefreshDataAsync();
+                var groupViewListQueryPageObject = new GroupToTournamentViewListQueryPageObject()
+                {
+                    Skip = req.StartIndex,
+                    Take = req.Count,
+                    SortBy = sortByProperty.PropertyName,
+                    SortDirection = sortByProperty.Direction,
+                    GroupNameSearchTerm = _groupNameFilter.Trim(),
+                    TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
+                    GameTypeKeySearchTerm = _gameTypeIdFilter,
+                };
+
+                string jsonData = JsonConvert.SerializeObject(groupViewListQueryPageObject);
+                await vmView.RefreshAsync(() => groupToTournamentViewListPortal.FetchAsync(jsonData, "groupspublic"));
+                _totalCount = (await readOnlyGroupToTournamentViewListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+
+                StateHasChanged();
+                if (vmView.Model != null)
+                {
+                    return GridItemsProviderResult.From(
+                        items: vmView.Model.ToList(),
+                        totalItemCount: _totalCount);
+                }
+                else
+                {
+                    return GridItemsProviderResult.From<GroupToTournamentView>(
+                        items: [],
+                        totalItemCount: 0);
+                }
+            };
         }
 
-        public void clickJoin(Guid groupId)
+        public void ClickJoin(Guid groupId)
         {
             try
             {
@@ -147,79 +172,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             catch
             {
                 TNS.ShowError($"Join to group error occurred.");
+                Logger.LogError("Join to group error occurred.");
             }
-        }
-
-        private async Task GameTypeFilterChanged(ChangeEventArgs e)
-        {
-            if (e.Value != null)
-            {
-                Guid.TryParse(e.Value.ToString(), out _gameTypeIdFilter);
-            }
-            else
-            {
-                _gameTypeIdFilter = Guid.Empty;
-            }
-            await _groupListGrid.RefreshDataAsync();
-        }
-
-        private void GroupListProviderInit()
-        {
-            _groupListProvider = async req =>
-            {
-                var sortByProperty = req.GetSortByProperties().FirstOrDefault();
-
-                var groupListQueryPageObject = new GroupToTournamentListQueryPageObject()
-                {
-                    Skip = req.StartIndex,
-                    Take = req.Count,
-                    SortBy = !string.IsNullOrEmpty(sortByProperty.PropertyName) ? sortByProperty.PropertyName : DefaultSortOptions.SortBy,
-                    SortDirection = sortByProperty.Direction != SortDirection.Auto ? sortByProperty.Direction : DefaultSortOptions.SortDirection,
-                    GroupNameSearchTerm = _groupNameFilter.Trim(),
-                    TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
-                    GameTypeKeySearchTerm = _gameTypeIdFilter,
-                    //TournamentIsNotStarted = true,
-                };
-
-                string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
-                await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(jsonData, "groupspublic"));
-                _totalCount = (await readOnlyGroupToTournamentListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
-
-                StateHasChanged();
-                if (vm.Model != null)
-                {
-                    return GridItemsProviderResult.From(
-                        items: vm.Model.ToList(),
-                        totalItemCount: _totalCount);
-                }
-                else
-                {
-                    return GridItemsProviderResult.From<GroupToTournament>(
-                        items: [],
-                        totalItemCount: 0);
-                }
-            };
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="changeEventArgs"></param>
+        /// <param name="newPageSize"></param>
         /// <returns></returns>
-        private async Task NewPageSize(ChangeEventArgs changeEventArgs)
+        private async Task NewPageSize(int newPageSize)
         {
-            if (changeEventArgs.Value is not null)
-            {
-                var selectedValue = (int)Convert.ChangeType(changeEventArgs.Value, typeof(int));
-                await _pagination.SetCurrentPageIndexAsync(0);
-                _pagination.ItemsPerPage = selectedValue;
-            }
-        }
-
-        private static class DefaultSortOptions
-        {
-            public static string SortBy = "DateCreated";
-            public static SortDirection SortDirection = SortDirection.Descending;
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
         }
     }
 }

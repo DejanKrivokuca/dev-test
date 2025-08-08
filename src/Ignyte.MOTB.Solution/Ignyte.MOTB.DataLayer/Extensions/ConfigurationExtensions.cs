@@ -14,6 +14,7 @@ using Ignyte.MOTB.DataAccess.GroupLeaderboards;
 using Ignyte.MOTB.DataAccess.GroupLeaderboardUsers;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.GroupToTournamentViews;
 using Ignyte.MOTB.DataAccess.GroupToUsers;
 using Ignyte.MOTB.DataAccess.GroupUserInvites;
 using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds;
@@ -83,6 +84,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IAdministratorDashboardDal, AdministratorDashboardDLGDal>();
             services.AddTransient<IRandomPickEntryDal, RandomPickEntryDLGDal>();
             services.AddTransient<IBannerDal, BannerDLGDal>();
+            services.AddTransient<IGroupToTournamentViewDal, GroupToTournamentViewDLGDal>();
         }
     }
 }

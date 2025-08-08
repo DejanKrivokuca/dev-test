@@ -1067,6 +1067,19 @@
     <Build Include="dbo\Stored Procedures\usp_TGame_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGame_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TGame_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Views\VGroupToTournamentView.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectByFieldPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectByField.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectAllPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectAllCount.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_SelectAll.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_ExistsByPrimaryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_VGroupToTournamentView_ExistsByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectByPredictPaged.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

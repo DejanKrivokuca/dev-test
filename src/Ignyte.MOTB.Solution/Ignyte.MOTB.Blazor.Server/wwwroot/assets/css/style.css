@@ -7297,3 +7297,8 @@ body > .main-wrapper {
 
     /* telerik tab strip end */
     /* telerik mod end ------------------------------- */
+
+/* Group list, official group row for public view */
+tr:has(.group-is-official), tr:has(.group-is-official) td {
+    background-color: #c1f7d0 !important;
+}
