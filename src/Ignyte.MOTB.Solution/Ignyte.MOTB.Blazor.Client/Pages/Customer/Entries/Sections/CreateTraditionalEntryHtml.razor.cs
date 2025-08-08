@@ -216,13 +216,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             {
                 traditionalEntries =
                     (await traditionalEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey))
-                    .Where(entry => entry.Key != Key).OrderBy(entry => entry.Name).ToList();
+                    .Where(entry => entry.Key != Key)
+                    .OrderBy(entry => entry.Name)
+                    .ToList();
             }
             else
             {
                 traditionalEntries =
                     (await traditionalEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey))
-                    .OrderBy(entry => entry.Name).ToList();
+                    .OrderBy(entry => entry.Name)
+                    .ToList();
             }
 
             IsModalLoading = false;

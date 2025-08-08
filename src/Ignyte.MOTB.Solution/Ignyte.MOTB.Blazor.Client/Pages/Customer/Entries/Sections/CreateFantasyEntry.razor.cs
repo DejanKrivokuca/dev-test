@@ -546,7 +546,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private async Task CopyExistingEntry(MouseEventArgs arg)
         {
             IsModalLoading = true;
-            fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey)).OrderBy(entry => entry.Name).ToList();
+
+            if (Key != null)
+            {
+                fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey))
+                    .Where(entry => entry.Key != Key)
+                    .OrderBy(entry => entry.Name)
+                    .ToList();
+            }
+            else
+            {
+                fantasyEntries = (await fantasyEntryListPortal.FetchAsync(_userId, officialTournamentToGameTypeKey))
+                    .OrderBy(entry => entry.Name)
+                    .ToList();
+            }
+
 
             IsModalLoading = false;
             StateHasChanged();
