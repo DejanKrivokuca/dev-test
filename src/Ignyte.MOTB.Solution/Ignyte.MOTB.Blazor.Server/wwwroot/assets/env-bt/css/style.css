@@ -2218,6 +2218,20 @@ body > .main-wrapper {
         margin-right: 0;
     }
 
+.pick-for-me-popup .k-popup {
+    border: 0 !important;
+    border-radius: 9px !important;
+    background-color: var(--col-darkest-gray);
+}
+
+    .pick-for-me-popup .k-popup .pick-for-me-dropdown {
+        border-radius: 9px;
+    }
+
+.pick-for-me-popup .btn-close {
+    background-color: rgba(255,255,255,0.4);
+}
+
 @media only screen and (min-width: 991px) {
     .header .menu-link {
         padding: -0.5rem 19px;
