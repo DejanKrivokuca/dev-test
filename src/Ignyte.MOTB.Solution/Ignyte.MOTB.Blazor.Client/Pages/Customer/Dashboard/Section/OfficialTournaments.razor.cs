@@ -118,11 +118,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
             if (groupToTournament.TGameTypeKey == Constants.GameTypes.RandomPick)
             {
-                result = "Spinns used vs avaialable";
+                result = "Spinns used vs available";
             }
             else
             {
-                result = "Entries created vs avaialable";
+                result = "Entries created vs available";
             }
 
             return result;
