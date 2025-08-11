@@ -81,7 +81,7 @@ else
                                     <div class="official-tournament-dashboard-icon-number-section">
                                         <div class="row g-2">
                                             <div class="col-6">
-                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon-number" title="Number of players">
                                                     <div class="official-tournament-dashboard-icon">
                                                         <i class="fa-solid fa-user"></i>
                                                     </div>
@@ -93,8 +93,7 @@ else
                                             @if (@TimeLeft(groupToTournament.TournamentDateTimeStart) > 0) 
                                             {
                                                 <div class="col-6">
-                                                    <div class="official-tournament-dashboard-icon-number">
-                                                        <div class="official-tournament-dashboard-icon">
+                                                        <div class="official-tournament-dashboard-icon-number" title="Tournament starts in">                                                        <div class="official-tournament-dashboard-icon">
                                                             <i class="fa-regular fa-clock"></i>
                                                         </div>
                                                         <div class="official-tournament-dashboard-number">
@@ -111,7 +110,7 @@ else
                                                 </div>
                                             }
                                             <div class="col-6">
-                                                <div class="official-tournament-dashboard-icon-number">
+                                                    <div class="official-tournament-dashboard-icon-number" title="Entry price">
                                                     <div class="official-tournament-dashboard-icon">
                                                         <img src="assets/images/dolar-icon-image.png" alt="">
                                                     </div>
@@ -121,9 +120,16 @@ else
                                                 </div>
                                             </div>
                                             <div class="col-6">
-                                                <div class="official-tournament-dashboard-icon-number">
-                                                    <div class="official-tournament-dashboard-icon">
-                                                        <img src="assets/images/star-icon-image.png" alt="">
+                                                    <div class="official-tournament-dashboard-icon-number" title="@GetIconTitle(groupToTournament)">
+                                                        <div class="official-tournament-dashboard-icon">
+                                                            @if (groupToTournament.TGameTypeKey == Constants.GameTypes.RandomPick)
+                                                            {
+                                                                <img src="assets/images/spinning-wheel-white-24.png" alt="Spinning icon">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="assets/images/star-icon-image.png" alt="Star Icon">    
+                                                            }
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
                                                         <h5>@groupToTournament.CreatedEntriesPerPlayer / @groupToTournament.MaxEntriesPerPlayer</h5>

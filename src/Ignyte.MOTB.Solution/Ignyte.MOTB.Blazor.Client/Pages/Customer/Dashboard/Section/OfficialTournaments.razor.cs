@@ -111,6 +111,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
             return timeLeft.Days;
         }
+
+        private string GetIconTitle(GroupToTournament groupToTournament)
+        {
+            var result = string.Empty;
+
+            if (groupToTournament.TGameTypeKey == Constants.GameTypes.RandomPick)
+            {
+                result = "Spinns used vs avaialable";
+            }
+            else
+            {
+                result = "Entries created vs avaialable";
+            }
+
+            return result;
+        }
     }
 
     public class OfficialTournament
