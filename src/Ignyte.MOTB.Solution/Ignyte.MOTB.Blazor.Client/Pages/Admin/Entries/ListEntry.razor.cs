@@ -379,13 +379,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                         UsernameSearchTerm = _userNameFilter.Trim(),
                         GroupNameSearchTerm = _groupNameFilter.Trim(),
                         TournamentNameSearchTerm = _tournamentNameFilter.Trim(),
-                        FromDateTimeEntered = _fromDateTimeEntered,
-                        ToDateTimeEntered = _toDateTimeEntered,
-                        FromDateTimeUpdated = _fromDateTimeUpdated,
-                        ToDateTimeUpdated = _toDateTimeUpdated,
+                        FromDateTimeEnteredSearchTerm = _fromDateTimeEntered,
+                        ToDateTimeEnteredSearchTerm = _toDateTimeEntered,
+                        FromDateTimeUpdatedSearchTerm = _fromDateTimeUpdated,
+                        ToDateTimeUpdatedSearchTerm = _toDateTimeUpdated,
                         UserIdSearchTerm = Guid.Empty,
-                        NameOrUsername = "",
-                        UseNameOrUsername = false
+                        NameOrUsernameSearchTerm = "",
+                        UseNameOrUsernameSearchTerm = false
                     };
 
                     string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);

@@ -340,8 +340,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         TypeSearchTerm = _typeFilter.Trim(),
                         TGroupToTournamentKeySearchTerm = Key ?? Guid.Empty,
                         UserIdSearchTerm = UserOnly ? await GetUserId() : Guid.Empty,
-                        NameOrUsername = _nameOrUsernameDebounceString.Filter,
-                        UseNameOrUsername = true
+                        NameOrUsernameSearchTerm = _nameOrUsernameDebounceString.Filter,
+                        UseNameOrUsernameSearchTerm = true
                     };
 
                     string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);

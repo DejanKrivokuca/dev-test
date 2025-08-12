@@ -454,7 +454,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string AppendCondition(string predict, string condition)
         {
-            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+            return string.IsNullOrEmpty(predict) ? $"({condition})" : $"{predict} AND ({condition})";
         }
 
         /// <summary>
@@ -492,7 +492,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (!entryListQueryPageObject.UsernameSearchTerm.IsNullOrEmpty())
             {
-                var dbUsersWhere = $"{VEntryFields.TIdentityUserId} IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.UsernameSearchTerm}%')";
+                var dbUsersWhere = $"{VEntryFields.TIdentityUserId} IN ( SELECT [{TIdentityUserFields.Id}] FROM {TIdentityUser.TableName} WHERE [{TIdentityUserFields.Username}] LIKE '%{entryListQueryPageObject.UsernameSearchTerm}%')";
                 predict = AppendCondition(predict, dbUsersWhere);
             }
 
@@ -502,22 +502,22 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbIdentityUserId);
             }
 
-            if (entryListQueryPageObject is { FromDateTimeEntered: not null, ToDateTimeEntered: not null })
+            if (entryListQueryPageObject is { FromDateTimeEnteredSearchTerm: not null, ToDateTimeEnteredSearchTerm: not null })
             {
-                if (entryListQueryPageObject.ToDateTimeEntered > entryListQueryPageObject.FromDateTimeEntered)
+                if (entryListQueryPageObject.ToDateTimeEnteredSearchTerm > entryListQueryPageObject.FromDateTimeEnteredSearchTerm)
                 {
                     var dbDateTimeEntered =
-                        $"{VEntryFields.DateTimeEntered} BETWEEN '{entryListQueryPageObject.FromDateTimeEntered.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeEntered.Value.ToString("O")}'";
+                        $"{VEntryFields.DateTimeEntered} BETWEEN '{entryListQueryPageObject.FromDateTimeEnteredSearchTerm.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeEnteredSearchTerm.Value.ToString("O")}'";
                     predict = AppendCondition(predict, dbDateTimeEntered);
                 }
             }
 
-            if (entryListQueryPageObject is { FromDateTimeUpdated: not null, ToDateTimeUpdated: not null })
+            if (entryListQueryPageObject is { FromDateTimeUpdatedSearchTerm: not null, ToDateTimeUpdatedSearchTerm: not null })
             {
-                if (entryListQueryPageObject.ToDateTimeUpdated > entryListQueryPageObject.FromDateTimeUpdated)
+                if (entryListQueryPageObject.ToDateTimeUpdatedSearchTerm > entryListQueryPageObject.FromDateTimeUpdatedSearchTerm)
                 {
                     var dbDateTimeUpdated =
-                        $"{VEntryFields.DateTimeUpdated} BETWEEN '{entryListQueryPageObject.FromDateTimeUpdated.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeUpdated.Value.ToString("O")}'";
+                        $"{VEntryFields.DateTimeUpdated} BETWEEN '{entryListQueryPageObject.FromDateTimeUpdatedSearchTerm.Value.ToString("O")}' AND '{entryListQueryPageObject.ToDateTimeUpdatedSearchTerm.Value.ToString("O")}'";
                     predict = AppendCondition(predict, dbDateTimeUpdated);
                 }
             }
@@ -534,15 +534,21 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbType);
             }
 
-            if (!entryListQueryPageObject.NameOrUsername.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrUsername)
+            if (!entryListQueryPageObject.NameOrUsernameSearchTerm.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrUsernameSearchTerm)
             {
-                var dbNameOrUsername = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrUsername}%' OR [Name] IS NULL) OR ({VEntryFields.TIdentityUserId} IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.NameOrUsername}%')))";
+                var dbNameOrUsername = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrUsernameSearchTerm}%' OR [Name] IS NULL) OR ({VEntryFields.TIdentityUserId} IN ( select [Id] from TIdentityUser where [Username] LIKE '%{entryListQueryPageObject.NameOrUsernameSearchTerm}%')))";
                 predict = AppendCondition(predict, dbNameOrUsername);
             }
 
-            if (!entryListQueryPageObject.NameOrTournamentName.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrTournamentName)
+            if (!entryListQueryPageObject.NameOrTournamentNameSearchTerm.IsNullOrEmpty() && entryListQueryPageObject.UseNameOrTournamentNameSearchTerm)
             {
-                var dbNameOrTournamentName = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrTournamentName}%' OR {VEntryFields.Name} IS NULL) OR ({VEntryFields.TOfficialTournamentToGameTypeKey} IN (select ot.[Key] from TOfficialTournamentToGameType ot where ot.TTournamentKey in (select t.[Key] from TTournament t where t.[Name] LIKE '%{entryListQueryPageObject.NameOrTournamentName}%'))))";
+                var dbNameOrTournamentName = $"(({VEntryFields.Name} LIKE '%{entryListQueryPageObject.NameOrTournamentNameSearchTerm}%' OR {VEntryFields.Name} IS NULL) OR ({VEntryFields.TOfficialTournamentToGameTypeKey} IN (select ot.[Key] from TOfficialTournamentToGameType ot where ot.TTournamentKey in (select t.[Key] from TTournament t where t.[Name] LIKE '%{entryListQueryPageObject.NameOrTournamentNameSearchTerm}%'))))";
+                predict = AppendCondition(predict, dbNameOrTournamentName);
+            }
+
+            if (entryListQueryPageObject.ShowOnlyCurrentEntrySearchTerm)
+            {
+                var dbNameOrTournamentName = $"{VEntryFields.TGroupToTournamentKey}  IN (SELECT GTT.[Key] FROM {TGroupToTournament.TableName} GTT LEFT JOIN {TTournament.TableName} TT ON TT.[Key] = GTT.TTournamentKey WHERE TT.DateTimeEnd IS NULL OR TT.DateTimeEnd  > GETDATE())";
                 predict = AppendCondition(predict, dbNameOrTournamentName);
             }
 

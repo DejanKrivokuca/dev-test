@@ -59,11 +59,12 @@ else
                     </div>
                 </div>
 
-                <div class="container-fluid mt-3 px-0">
+                <div class="container mt-3 px-0">
                     <div class="row wow fadeInLeft mt-3 align-items-center form-input-force-mt-2" data-wow-delay="500ms">
                         <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
 
                         <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        
                         <div class="col-md">
                             <div class="form-select-compact my-3">
                                 <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
@@ -73,6 +74,12 @@ else
                                     <option value=@Constants.Entry.Type.RandomPick>@Constants.Entry.Name.RandomPick</option>
                                     <option value=@Constants.Entry.Type.Traditional>@Constants.Entry.Name.Traditional</option>
                                 </select>
+                            </div>
+                        </div>
+                        <div class="col-md text-center">
+                            <div class="d-inline-block mb-2">
+                                <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox">Show Completed Entries</label>
+                                <input type="checkbox" class="form-check-input form-check-input-lg m-1" id="traditional-showteamrecords-checkbox" @bind:after="ShowCompletedEntriesClicked" @bind="@_showCompletedEntries">
                             </div>
                         </div>
                     </div>

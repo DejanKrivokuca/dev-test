@@ -13,26 +13,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
     public partial class ListEntry : CustomComponentBase
     {
         private const int TimerValue = 300;
-        private Timer? _timerName;
-        private Timer? _timerType;
-
+        private readonly DebounceFilterString _nameDebounceFilterString = new DebounceFilterString();
+        private readonly DebounceFilterString _typeDebounceFilterString = new DebounceFilterString();
+        
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
         public bool IsInteractive { get; set; }
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        private string _nameFilter = string.Empty;
-        private string _typeFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
+        private string Name => string.IsNullOrEmpty(_nameDebounceFilterString.Filter) ? "Name" : "Name (F)";
+        private string Type => string.IsNullOrEmpty(_typeDebounceFilterString.Filter) ? "Game type" : "Game type (F)";
 
-        GridItemsProvider<Entry>? _entryListProvider;
+        private GridItemsProvider<Entry>? _entryListProvider;
         private readonly Dictionary<string, bool> _entryEditStates = new();
-
+        private bool _showCompletedEntries = false;
 
         public ListEntry()
         {
@@ -46,14 +44,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private void NameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_nameFilter == (string)e.Value) return;
+            if (_nameDebounceFilterString.Filter == (string)e.Value) return;
 
-            _timerName?.Dispose();
-            _timerName = new Timer(async _ =>
+            _nameDebounceFilterString.Timer?.Dispose();
+            _nameDebounceFilterString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _nameFilter = (string)e.Value;
+                    _nameDebounceFilterString.Filter = (string)e.Value;
                     await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -66,19 +64,52 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private void TypeClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_typeFilter == (string)e.Value) return;
+            if (_typeDebounceFilterString.Filter == (string)e.Value) return;
 
-            _timerType?.Dispose();
-            _timerType = new Timer(async _ =>
+            _typeDebounceFilterString.Timer?.Dispose();
+            _typeDebounceFilterString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _typeFilter = (string)e.Value;
+                    _typeDebounceFilterString.Filter = (string)e.Value;
                     await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private async Task EntryTypeFilterChanged(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                var selectedType = e.Value?.ToString() ?? string.Empty;
+                switch (selectedType)
+                {
+                    case Constants.Entry.Type.Traditional:
+                    case Constants.Entry.Type.Fantasy:
+                    case Constants.Entry.Type.RandomPick:
+                        _typeDebounceFilterString.Filter = selectedType;
+                        break;
+                    default:
+                        _typeDebounceFilterString.Filter = string.Empty;
+                        break;
+                }
+            }
+            else
+            {
+                _typeDebounceFilterString.Filter = string.Empty;
+            }
+
+            await InvokeAsync(async () =>
+            {
+                await _entryListGrid.RefreshDataAsync();
+            });
+        }
 
         /// <summary>
         /// 
@@ -150,7 +181,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                     IsInteractive = true;
                     var mainEntryListQueryPageObject = new EntryListQueryPageObject()
                     {
-                        UserIdSearchTerm = await GetUserId()
+                        UserIdSearchTerm = await GetUserId(),
+                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
                     };
 
                     string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
@@ -182,9 +214,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                         Take = req.Count,
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                        NameSearchTerm = _nameFilter.Trim(),
-                        TypeSearchTerm = _typeFilter.Trim(),
-                        UserIdSearchTerm = await GetUserId()
+                        NameSearchTerm = _nameDebounceFilterString.Filter.Trim(),
+                        TypeSearchTerm = _typeDebounceFilterString.Filter.Trim(),
+                        UserIdSearchTerm = await GetUserId(),
+                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
                     };
 
                     string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
@@ -316,45 +349,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="e"></param>
-        /// <returns></returns>
-        private async Task EntryTypeFilterChanged(ChangeEventArgs e)
-        {
-            if (e.Value != null)
-            {
-                var selectedType = e.Value?.ToString() ?? string.Empty;
-                switch (selectedType)
-                {
-                    case Constants.Entry.Type.Traditional:
-                    case Constants.Entry.Type.Fantasy:
-                    case Constants.Entry.Type.RandomPick:
-                        _typeFilter = selectedType;
-                        break;
-                    default:
-                        _typeFilter = string.Empty;
-                        break;
-                }
-            }
-            else
-            {
-                _typeFilter = string.Empty;
-            }
-
-            await InvokeAsync(async () =>
-            {
-                await _entryListGrid.RefreshDataAsync();
-            });
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <param name="newPageSize"></param>
         /// <returns></returns>
         private async Task NewPageSize(int newPageSize)
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task ShowCompletedEntriesClicked()
+        {
+            await _entryListGrid.RefreshDataAsync();
+            await InvokeAsync(StateHasChanged);
+            
         }
     }
 }

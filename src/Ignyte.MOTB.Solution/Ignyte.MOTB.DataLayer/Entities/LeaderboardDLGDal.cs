@@ -678,7 +678,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string AppendCondition(string predict, string condition)
         {
-            return string.IsNullOrEmpty(predict) ? condition : $"{predict} AND {condition}";
+            return string.IsNullOrEmpty(predict) ? $"({condition})" : $"{predict} AND ({condition})";
         }
 
         /// <summary>

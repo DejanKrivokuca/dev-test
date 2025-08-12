@@ -76,8 +76,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     UserIdSearchTerm = await GetUserId(),
                     GroupKeySearchTerm = GroupKey,
-                    NameOrTournamentName = _nameOrTournamentNameDebounceString.Filter,
-                    UseNameOrTournamentName = true
+                    NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
+                    UseNameOrTournamentNameSearchTerm = true
                 };
                 string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
                 await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
@@ -110,8 +110,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                         GroupKeySearchTerm = GroupKey,
                         UserIdSearchTerm = await GetUserId(),
-                        NameOrTournamentName = _nameOrTournamentNameDebounceString.Filter,
-                        UseNameOrTournamentName = true
+                        NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
+                        UseNameOrTournamentNameSearchTerm = true
                     };
 
                     string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
