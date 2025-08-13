@@ -534,7 +534,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
             // Get Teams
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
-            LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+            
+            // Prepare bracket data
+            CurrentBracketData = LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
 
             // Validate if create action is allowed            
             var ea = await entryActionPortal.CreateAsync();
@@ -572,7 +574,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 // Get Teams
                 var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
-                LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+
+
+                // Prepare bracket data
+                CurrentBracketData = LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+                // Get master bracket game winners
+                var masterBracketGames = (await gameListPortal.FetchAsync(CurrentTournament.MasterTBracketKey)).ToList();
+                foreach (var game in CurrentBracketData.Games)
+                {
+                    var masterGame = masterBracketGames.FirstOrDefault(g => g.RoundNumber == game.RoundNumber && g.GameNumber == game.GameNumber);
+                    game.MasterBracketWinnerTTeamKey = masterGame?.WinnerTTeamKey ?? Guid.Empty;
+                }
             }
         }
 
@@ -630,9 +642,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <param name="tournament"></param>
         /// <param name="games"></param>
         /// <param name="tournamentTeams"></param>
-        private void LoadDataToTheBracket(Tournament tournament, List<Game> games, TournamentToTeamList tournamentTeams)
+        private BracketDto.BracketData LoadDataToTheBracket(Tournament tournament, List<Game> games, TournamentToTeamList tournamentTeams)
         {
-            CurrentBracketData = new BracketDto.BracketData()
+            return new BracketDto.BracketData()
             {
                 BracketKey = tournament.MasterTBracketKey,
                 BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),

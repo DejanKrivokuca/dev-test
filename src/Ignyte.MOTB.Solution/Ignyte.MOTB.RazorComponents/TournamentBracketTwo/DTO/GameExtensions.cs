@@ -25,7 +25,8 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.DTO
                 Team2Score = gameWithVirtual.Team2Score,
                 RoundNumber = gameWithVirtual.RoundNumber,
                 GameNumber = gameWithVirtual.GameNumber,
-                DateTimeStart = gameWithVirtual.DateTimeStart
+                DateTimeStart = gameWithVirtual.DateTimeStart,
+                MasterBracketWinnerTTeamKey = gameWithVirtual.MasterBracketWinnerTTeamKey
             };
         }
 
@@ -71,6 +72,7 @@ namespace Ignyte.MOTB.RazorComponents.TournamentBracketTwo.DTO
                 RoundNumber = game.RoundNumber,
                 GameNumber = virtualGameNumber,
                 DateTimeStart = game.DateTimeStart,
+                MasterBracketWinnerTTeamKey = game.MasterBracketWinnerTTeamKey,
 
                 Top = topTeam,
                 Bottom = bottomTeam,

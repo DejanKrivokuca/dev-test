@@ -23,7 +23,7 @@
 }
 else
 {
-    <div class="bracket-team @(ShowBigLogo ? "logo-big" : "") @(TeamWinnerCss)">
+    <div class="bracket-team @(ShowBigLogo ? "logo-big" : "") @(GetTeamCssClass())">
         <div class="bracket-team-logo" @onclick="@(WinnerSelectedMethod)">
             <img src="@Logo(Team)" alt="@Team.Name logo" />
         </div>

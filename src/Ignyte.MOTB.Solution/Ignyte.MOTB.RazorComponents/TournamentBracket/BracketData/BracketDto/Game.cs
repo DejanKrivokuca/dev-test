@@ -8,6 +8,7 @@
         public Guid? Team1PreviousTGameKey { get; set; }
         public Guid? Team2PreviousTGameKey { get; set; }
         public Guid? WinnerTTeamKey { get; set; }
+        public Guid? MasterBracketWinnerTTeamKey { get; set; }
         public int? Team1Score { get; set; }
         public int? Team2Score { get; set; }
         public int RoundNumber { get; set; }

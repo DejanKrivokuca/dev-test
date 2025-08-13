@@ -122,6 +122,7 @@ textarea {
     .bracket-tournament-filter-button {
         width: 100%;
     }
+
         .bracket-tournament-filter-button .filter-button {
             margin-right: 10px;
             min-width: 15px;
@@ -1384,40 +1385,64 @@ textarea {
             margin-top: -1px;
         }
 
-        .bracket-desktop-rtl .bracket-team.final-game-winner::after {
-            left: -30px;
-        }
+.bracket-desktop-rtl .bracket-team.final-game-winner::after {
+    left: -30px;
+}
 
-        .bracket-team.final-game-winner .bracket-team-rank,
-        .bracket-team.final-game-winner .bracket-win-loss,
-        .bracket-team.final-game-winner .bracket-team-name,
-        .bracket-team.final-game-winner .bracket-team-score {
-            color: #fff;
-        }
+.bracket-team.final-game-winner .bracket-team-rank,
+.bracket-team.final-game-winner .bracket-win-loss,
+.bracket-team.final-game-winner .bracket-team-name,
+.bracket-team.final-game-winner .bracket-team-score {
+    color: #fff;
+}
 
-        /*.bracket-team:first-child {
-              padding-bottom: 6px;
-        }*/
-        .bracket-game-wrap .bracket-team {
-            margin-bottom: 3px;
-            align-items: center;
-            padding-left: 1px;
-        }
-        .bracket-game-wrap .bracket-team:last-of-type {
-            margin-top: 3px;
-            margin-bottom: 0;
-        }
 
-    .bracket-team > * {
-        display: flex;
-        align-items: center;
+/* correctly-wrong winner chosen start */
+
+.bracket-team.winner-correct-choice,
+.bracket-team.winner-wrong-choice {
+    border-radius: 3px 0 0 3px;
+}
+
+.bracket-team.winner-correct-choice {
+    background-color: #b8f2c1;
+}
+
+.bracket-team.winner-wrong-choice {
+    background-color: #ffcccc;
+}
+
+    .bracket-team.winner-wrong-choice .bracket-team-logo img,
+    .bracket-team.winner-correct-choice .bracket-team-logo img {
+        object-fit: initial;
+        background: #fff;
+        border-radius: 2px;
     }
 
-    .bracket-team-logo {
-        height: var(--bracket-team-logo-size);
-        width: var(--bracket-team-logo-size);
-        flex-shrink: 0;
+/* correctly-wrong winner chosen end */
+
+
+.bracket-game-wrap .bracket-team {
+    margin-bottom: 3px;
+    align-items: center;
+    padding-left: 1px;
+}
+
+    .bracket-game-wrap .bracket-team:last-of-type {
+        margin-top: 3px;
+        margin-bottom: 0;
     }
+
+.bracket-team > * {
+    display: flex;
+    align-items: center;
+}
+
+.bracket-team-logo {
+    height: var(--bracket-team-logo-size);
+    width: var(--bracket-team-logo-size);
+    flex-shrink: 0;
+}
 
 .bracket-game-wrap.winner-logo-big .bracket-team {
     padding-bottom: 2px;
@@ -1850,9 +1875,9 @@ textarea {
     /*margin-top: 47px;*/ /* height of nav buttons */
 }
 
-.bracket-drag-drop-panel:hover {
-    box-shadow: 1px 1px 8px 0 rgba(0,0,0,0.16);
-}
+    .bracket-drag-drop-panel:hover {
+        box-shadow: 1px 1px 8px 0 rgba(0,0,0,0.16);
+    }
 
 .bracket-dd-header {
     border-bottom: solid 1px #e6e7e8;
@@ -1974,13 +1999,15 @@ textarea {
     background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23e6e7e8' stroke-width='3' stroke-dasharray='0' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
-.bracket-dd-team-item:last-of-type {
-    margin-bottom: 0;
-}
+    .bracket-dd-team-item:last-of-type {
+        margin-bottom: 0;
+    }
+
     .bracket-dd-team-item:hover {
         background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23bdbebf' stroke-width='3' stroke-dasharray='5%2c 5' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
         cursor: move;
     }
+
     .bracket-dd-team-item:active {
         background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%233a8dd6' stroke-width='3' stroke-dasharray='5%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
         cursor: grabbing;
@@ -1996,12 +2023,13 @@ textarea {
     border-radius: 2px;
 }
 
-.bracket-dd-team-logo img {
-    object-fit: contain;
-    object-position: center;
-    height:100%;
-    width:100%;
-}
+    .bracket-dd-team-logo img {
+        object-fit: contain;
+        object-position: center;
+        height: 100%;
+        width: 100%;
+    }
+
 .bracket-dd-team-name {
     flex: 1;
     font-weight: 600;
@@ -2009,12 +2037,14 @@ textarea {
     line-height: 1;
     color: #2b2e33;
 }
+
 .bracket-dd-team-rank {
     width: 20px;
     flex-shrink: 0;
     text-align: center;
     color: #575966;
 }
+
 .bracket-dd-footer {
     height: 12px;
     border-top: solid 1px #e6e7e8;
@@ -2193,6 +2223,7 @@ html, body, .tournamentbracket-bracket-scrollable-64 {
 .for-desktop {
     display: block;
 }
+
 @media (max-width: 1199.98px) {
     .for-mobile {
         display: block;
@@ -2235,18 +2266,18 @@ html, body, .tournamentbracket-bracket-scrollable-64 {
     max-width: 100%;
 }
 
-    .bracket-create-mode .bracket-tournament-filter-content {
-        max-width: calc(100% - 240px);
-        margin-left:230px;
-        border: solid 1px #c2c7cc;
-        border-radius: 9px;
-        box-shadow: inset 0 0 10px 0 rgba(0,0,0,0.05);
-        background-color: rgba(0,0,0,0.01);
-    }
+.bracket-create-mode .bracket-tournament-filter-content {
+    max-width: calc(100% - 240px);
+    margin-left: 230px;
+    border: solid 1px #c2c7cc;
+    border-radius: 9px;
+    box-shadow: inset 0 0 10px 0 rgba(0,0,0,0.05);
+    background-color: rgba(0,0,0,0.01);
+}
 
-    .bracket-create-mode .bracket-tournament-filter-button {
-        border-bottom-color: transparent;
-    }
+.bracket-create-mode .bracket-tournament-filter-button {
+    border-bottom-color: transparent;
+}
 
 
 @media (min-width: 992px) {
@@ -2262,10 +2293,10 @@ html, body, .tournamentbracket-bracket-scrollable-64 {
 }
 
 
-    .bracket-256-showing {
-        /*TODO*/
-    }
-    /* Specific Bracket Breakpoints end */
+.bracket-256-showing {
+    /*TODO*/
+}
+/* Specific Bracket Breakpoints end */
 
 
 /* Helpers start */
@@ -2274,14 +2305,14 @@ html, body, .tournamentbracket-bracket-scrollable-64 {
     overflow-y: hidden;
 }
 
-    .overflow-x-hidden {
-        overflow-x: hidden !important;
-    }
+.overflow-x-hidden {
+    overflow-x: hidden !important;
+}
 
-    .max-w-45px {
-        max-width: 45px !important;
-    }
+.max-w-45px {
+    max-width: 45px !important;
+}
 
-    /* Helpers end */
+/* Helpers end */
 
-    /* xxxxxxxxxxxxxxxxxxxxxxxxxxxx Tournament Bracket section css end xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
+/* xxxxxxxxxxxxxxxxxxxxxxxxxxxx Tournament Bracket section css end xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
