@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
@@ -17,27 +18,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private Timer? _timerName;
         private Timer? _timerShortName;
         private int _totalCount;
-        
-        string onlyOngoing = "All";
-        string onlyOfficial = "All";
+
+        private string onlyOngoing = "All";
+        private string onlyOfficial = "All";
 
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
-        QuickGrid<Group> _groupListGrid = new();
+        private QuickGrid<Group> _groupListGrid = new();
 
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
 
-        string _nameFilter = string.Empty;
-        string _shortNameFilter = string.Empty;
+        private string _nameFilter = string.Empty;
+        private string _shortNameFilter = string.Empty;
 
         private string _renderMode = "unknown";
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
 
-        GridItemsProvider<Group>? _groupListProvider;
+        private GridItemsProvider<Group>? _groupListProvider;
         
         public ListGroup()
         {
@@ -80,6 +80,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                     await _groupListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupType"></param>
+        /// <returns></returns>
+
+        private async Task GroupTypeChanged(string? groupType)
+        {
+            onlyOngoing = groupType ?? Constants.Group.Type.All;
+            await InvokeAsync(async () =>
+            {
+                await _groupListGrid.RefreshDataAsync();
+            });
         }
 
         #endregion

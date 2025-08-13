@@ -46,7 +46,7 @@ else
     <section class="individual-group-table-section group-create-section">
         <div class="container">
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                <ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect>
+                <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
 
                 <FilterInput FilterName="GroupName" FilterHeader="Group Name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
 

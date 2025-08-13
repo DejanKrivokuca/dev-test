@@ -3,9 +3,13 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
@@ -13,9 +17,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
     public partial class ListEntry : CustomComponentBase
     {
         private const int TimerValue = 300;
-        private readonly DebounceFilterString _nameDebounceFilterString = new DebounceFilterString();
-        private readonly DebounceFilterString _typeDebounceFilterString = new DebounceFilterString();
-        
+
+        private DebounceFilterString _nameDebounceFilterString = new DebounceFilterString();
+        private DebounceFilterString _groupNameDebounceFilterString = new DebounceFilterString();
+        private DebounceFilterString _tournamentNameDebounceFilterString = new DebounceFilterString();
+
+        private string _typeFilter = string.Empty;
+
+        string onlyOngoing = "All";
+
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
@@ -26,7 +36,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private int _totalCount = 0;
 
         private string Name => string.IsNullOrEmpty(_nameDebounceFilterString.Filter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeDebounceFilterString.Filter) ? "Game type" : "Game type (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceFilterString.Filter) ? "Group name" : "Group name (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceFilterString.Filter) ? "Tournament name" : "Tournament name (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
 
         private GridItemsProvider<Entry>? _entryListProvider;
         private readonly Dictionary<string, bool> _entryEditStates = new();
@@ -61,22 +73,41 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// 
         /// </summary>
         /// <param name="e"></param>
-        private void TypeClicked(ChangeEventArgs e)
+        private void GroupNameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
-            if (_typeDebounceFilterString.Filter == (string)e.Value) return;
+            if (_groupNameDebounceFilterString.Filter == (string)e.Value) return;
 
-            _typeDebounceFilterString.Timer?.Dispose();
-            _typeDebounceFilterString.Timer = new Timer(async _ =>
+            _groupNameDebounceFilterString.Timer?.Dispose();
+            _groupNameDebounceFilterString.Timer = new Timer(async _ =>
             {
                 await InvokeAsync(async () =>
                 {
-                    _typeDebounceFilterString.Filter = (string)e.Value;
+                    _groupNameDebounceFilterString.Filter = (string)e.Value;
                     await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void TournamentNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_tournamentNameDebounceFilterString.Filter == (string)e.Value) return;
+
+            _tournamentNameDebounceFilterString.Timer?.Dispose();
+            _tournamentNameDebounceFilterString.Timer = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _tournamentNameDebounceFilterString.Filter = (string)e.Value;
+                    await (_entryListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
 
         /// <summary>
         /// 
@@ -93,22 +124,97 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                     case Constants.Entry.Type.Traditional:
                     case Constants.Entry.Type.Fantasy:
                     case Constants.Entry.Type.RandomPick:
-                        _typeDebounceFilterString.Filter = selectedType;
+                        _typeFilter = selectedType;
                         break;
                     default:
-                        _typeDebounceFilterString.Filter = string.Empty;
+                        _typeFilter = string.Empty;
                         break;
                 }
             }
             else
             {
-                _typeDebounceFilterString.Filter = string.Empty;
+                _typeFilter = string.Empty;
             }
 
             await InvokeAsync(async () =>
             {
                 await _entryListGrid.RefreshDataAsync();
             });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private async Task PublicFilterChanged(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                onlyOngoing = e.Value?.ToString() ?? string.Empty;
+            }
+            else
+            {
+                onlyOngoing = string.Empty;
+            }
+
+            await InvokeAsync(async () =>
+            {
+                await _entryListGrid.RefreshDataAsync();
+            });
+        }
+        
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="groupType"></param>
+        /// <returns></returns>
+
+        private async Task GroupTypeChanged(string? groupType)
+        {
+            onlyOngoing = groupType ?? Constants.Group.Type.All;
+            await InvokeAsync(async () =>
+            {
+                await _entryListGrid.RefreshDataAsync();
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="gameType"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private async Task GameTypeChanged(string? gameType)
+        {
+            _typeFilter = gameType ?? string.Empty;
+            await InvokeAsync(async () =>
+            {
+                await _entryListGrid.RefreshDataAsync();
+            });
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task ShowCompletedEntriesClicked()
+        {
+            await _entryListGrid.RefreshDataAsync();
+            await InvokeAsync(StateHasChanged);
+            
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="newPageSize"></param>
+        /// <returns></returns>
+        private async Task NewPageSize(int newPageSize)
+        {
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
         }
 
         /// <summary>
@@ -215,7 +321,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                         NameSearchTerm = _nameDebounceFilterString.Filter.Trim(),
-                        TypeSearchTerm = _typeDebounceFilterString.Filter.Trim(),
+                        GroupNameSearchTerm = _groupNameDebounceFilterString.Filter.Trim(),
+                        TournamentNameSearchTerm = _tournamentNameDebounceFilterString.Filter.Trim(),
+                        IsPublicSearchTerm = onlyOngoing,
+                        TypeSearchTerm = _typeFilter.Trim(),
                         UserIdSearchTerm = await GetUserId(),
                         ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
                     };
@@ -295,9 +404,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private bool IsEditAllowed(Entry? entry)
         {
             var retVal = entry is { IsEntryValidForEdit: not null } && entry.IsEntryValidForEdit.Value;
-            if (entry != null)
-                Logger.LogInformation("Group name: {GroupName}, members count: {GroupMembersCount}", entry.GroupName,
-                    entry.GroupMembersCount);
+            //if (entry != null) Logger.LogInformation("Group name: {GroupName}, members count: {GroupMembersCount}", entry.GroupName, entry.GroupMembersCount);
             return retVal;
         }
 
@@ -344,28 +451,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
             }
 
             return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="newPageSize"></param>
-        /// <returns></returns>
-        private async Task NewPageSize(int newPageSize)
-        {
-            await _pagination.SetCurrentPageIndexAsync(0);
-            _pagination.ItemsPerPage = newPageSize;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private async Task ShowCompletedEntriesClicked()
-        {
-            await _entryListGrid.RefreshDataAsync();
-            await InvokeAsync(StateHasChanged);
-            
         }
     }
 }

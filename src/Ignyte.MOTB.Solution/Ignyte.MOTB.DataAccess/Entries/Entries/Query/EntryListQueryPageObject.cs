@@ -26,6 +26,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.Query
         public string NameOrTournamentNameSearchTerm { get; set; } = "";
         public bool UseNameOrTournamentNameSearchTerm { get; set; } = false;
         public bool ShowOnlyCurrentEntrySearchTerm { get; set; } = true;
+        public string IsPublicSearchTerm { get; set; } = "All";
     }
 }
 

@@ -1,0 +1,29 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+<div class="col-md">
+    <div class="form-select-compact my-3">
+        <label class="form-select-label text-truncate fw-bold" for="selectPublicPrivateAll">Group Type</label>
+        <select @onchange="OnSelectedValueChanged" value="@_value" id="selectPublicPrivateAll" class="form-select" data-testid="groupType" aria-label="Select group type">
+            <option value="@Constants.Group.Type.All">@Constants.Group.Type.All</option>
+            <option value="@Constants.Group.Type.Private">@Constants.Group.Type.Private</option>
+            <option value="@Constants.Group.Type.Public">@Constants.Group.Type.Public</option>
+        </select>
+    </div>
+</div>
+
+@code
+{
+    private string _value = Constants.Group.Type.All;
+
+    // Event callback to notify the parent of changes
+    [Parameter] public EventCallback<string> SelectionChanged { get; set; }
+
+    private async Task OnSelectedValueChanged(ChangeEventArgs e)
+    {
+        _value = e.Value?.ToString() ?? Constants.Group.Type.All;
+        await SelectionChanged.InvokeAsync(_value);
+    }
+}
+
+
+
+

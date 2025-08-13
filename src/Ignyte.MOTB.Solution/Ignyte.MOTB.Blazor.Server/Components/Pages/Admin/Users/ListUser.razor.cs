@@ -27,8 +27,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private Timer? _timerLastName;
 
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.Users.User> _userListGrid = new();
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<BusinessLayer.Users.User> _userListGrid = new();
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -44,9 +44,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private string Email => string.IsNullOrEmpty(_emailFilter) ? "Email" : "Email (F)";
         private string FistName => string.IsNullOrEmpty(_firstNameFilter) ? "First name" : "First name (F)";
         private string LastName => string.IsNullOrEmpty(_lastNameFilter) ? "Last name" : "Last name (F)";
-        public string ActiveRole =>  "Active role";
+        private string ActiveRole =>  "Active role";
 
-        GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
+        private GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
 
         /// <summary>
         /// 
@@ -132,26 +132,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
+        /// <param name="newPageSize"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        private async Task NewPageSize(int newPageSize)
         {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
+            await _pagination.SetCurrentPageIndexAsync(0);
+            _pagination.ItemsPerPage = newPageSize;
         }
 
         /// <summary>
@@ -165,112 +151,107 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 
-                Console.WriteLine($"OperationState: {OperationState}");
-
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
                 _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
 
-                var mainUserListQueryPageObject = new UserListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainUserListQueryPageObject);
-                await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(mainJsonData));
-
-                if (successSave)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    TNS.ShowSuccess($"User successfully saved");
-                }
+                    IsInteractive = true;
+                    var mainUserListQueryPageObject = new UserListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainUserListQueryPageObject);
+                    await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(mainJsonData));
 
-                if (successCreate)
-                {
-                    TNS.ShowSuccess($"User successfully created");
-                }
-
-                _userListProvider = async req =>
-                {
-                    try
+                    if (successSave)
                     {
-                        var userListQueryPageObject = new UserListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            UsernameSearchTerm = _usernameFilter.Trim(),
-                            EmailSearchTerm = _emailFilter.Trim(),
-                            FirstNameSearchTerm = _firstNameFilter.Trim(),
-                            LastNameSearchTerm = _lastNameFilter.Trim()
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
-                        await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (userListVm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: userListVm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<BusinessLayer.Users.User>) [],
-                                totalItemCount: 0);
-                        }
+                        TNS.ShowSuccess($"User successfully saved");
                     }
-                    catch (Exception ex)
+
+                    if (successCreate)
                     {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError($"Data fetch failed: {ex.Message}");
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<BusinessLayer.Users.User>(
-                            items: (List<BusinessLayer.Users.User>) [],
-                            totalItemCount: 0);
+                        TNS.ShowSuccess($"User successfully created");
                     }
-                };
+
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
                 TNS.ShowError($"Initialization failed: {ex.Message}");
-
-                // Optionally log the error
             }
+
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="id"></param>
+        private void DefineItemsProviderLambda()
+        {
+            _userListProvider = async req =>
+            {
+                try
+                {
+                    var userListQueryPageObject = new UserListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        UsernameSearchTerm = _usernameFilter.Trim(),
+                        EmailSearchTerm = _emailFilter.Trim(),
+                        FirstNameSearchTerm = _firstNameFilter.Trim(),
+                        LastNameSearchTerm = _lastNameFilter.Trim()
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
+                    await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (userListVm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: userListVm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<BusinessLayer.Users.User>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<BusinessLayer.Users.User>(
+                        items: (List<BusinessLayer.Users.User>)[],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        private async Task DeleteUserAsync(Guid? UserId)
+        private async Task DeleteUserAsync(Guid? userId)
         {
-            if (UserId != null)
+            if (userId != null)
             {
-                await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(UserId));
+                await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
 
-                await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)UserId!);
+                await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)userId!);
 
                 await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="changeEventArgs"></param>
-        /// <returns></returns>
-        private async Task NewPageSize(ChangeEventArgs changeEventArgs)
-        {
-            if (changeEventArgs.Value is not null)
-            {
-                var selectedValue = (int)Convert.ChangeType(changeEventArgs.Value, typeof(int));
-                await _pagination.SetCurrentPageIndexAsync(0);
-                _pagination.ItemsPerPage = selectedValue;
             }
         }
     }

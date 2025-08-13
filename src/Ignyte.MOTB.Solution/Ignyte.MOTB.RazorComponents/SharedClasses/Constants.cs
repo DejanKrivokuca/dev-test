@@ -7,6 +7,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static class Type
             {
 
+                public const string All = "All";
                 public const string Traditional = "TraditionalEntry";
                 public const string Fantasy = "FantasyEntry";
                 public const string RandomPick = "RandomPickEntry";
@@ -16,6 +17,17 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string Traditional = "Traditional";
                 public const string Fantasy = "Fantasy";
                 public const string RandomPick = "Random pick";
+            }
+        }
+
+        public static class Group
+        {
+            public static class Type
+            {
+
+                public const string All = "All";
+                public const string Public = "Public";
+                public const string Private = "Private";
             }
         }
 

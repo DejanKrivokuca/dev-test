@@ -59,7 +59,7 @@ else
 
                     <div class="row align-items-center">
                         <div class="col-md col-md-4-768-992">
-                            <ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect>
+                            <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
                         </div>
                         <div class="col-md col-md-4-768-992">
                             <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>

@@ -1,13 +1,16 @@
-using System.Data.Common;
 using Ignyte.MOTB.DataAccess;
-using System.Data.Odbc;
-using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Model;
 using Ignyte.MOTB.DataAccess.Entries.Query;
+using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
+
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.IdentityModel.Tokens;
-using Ignyte.MOTB.DataAccess.Tournaments.Query;
+
+using System.Data.Common;
+using System.Data.Odbc;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -550,6 +553,26 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbNameOrTournamentName = $"{VEntryFields.TGroupToTournamentKey}  IN (SELECT GTT.[Key] FROM {TGroupToTournament.TableName} GTT LEFT JOIN {TTournament.TableName} TT ON TT.[Key] = GTT.TTournamentKey WHERE TT.DateTimeEnd IS NULL OR TT.DateTimeEnd  > GETDATE())";
                 predict = AppendCondition(predict, dbNameOrTournamentName);
+            }
+
+
+            if (entryListQueryPageObject.IsPublicSearchTerm.IsNullOrEmpty() is false)
+            {
+                switch (entryListQueryPageObject.IsPublicSearchTerm)
+                {
+                    case "Public":
+                    {
+                        var dbWhere = $"{VEntryFields.TGroupToTournamentKey} IN (SELECT gtt.[Key] FROM {TGroupToTournament.TableName} gtt WHERE gtt.TGroupKey in (select g.[Key] from {TGroup.TableName} g where g.[IsPublic] = 1 ))";
+                        predict = AppendCondition(predict, dbWhere);
+                        break;
+                    }
+                    case "Private":
+                    {
+                        var dbWhere = $"{VEntryFields.TGroupToTournamentKey} IN (SELECT gtt.[Key] FROM {TGroupToTournament.TableName} gtt WHERE gtt.TGroupKey in (select g.[Key] from {TGroup.TableName} g where g.[IsPublic] = 0 ))";
+                        predict = AppendCondition(predict, dbWhere);
+                        break;
+                    }
+                }
             }
 
             return predict;

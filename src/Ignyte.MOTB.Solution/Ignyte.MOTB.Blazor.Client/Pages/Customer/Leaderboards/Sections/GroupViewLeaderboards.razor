@@ -10,11 +10,18 @@
 @inject ILogger<GroupViewLeaderboards> Logger
 @inject IDataPortal<ReadOnlyGroupListLeaderboardTotalCount> readOnlyGroupListLeaderboardsTotalCountPortal
 
-<p class="alert-danger">@vm.ViewModelErrorText</p>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vm.Model == null)
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Leaderboard App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
 {
     <StaticText>
         <p>Loading Group Leaderboard View...</p>
@@ -22,64 +29,34 @@
 }
 else
 {
-    <TelerikRootComponent>
-        <section class="individual-group-table-section group-create-section">
-            <div class="container">
-                <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
-                    <div class="col-md">
-                        <div class="form-select-compact my-3">
-                            <label for="selectPageSize" class="form-select-label">Items per page:</label>
-                            <select @onchange="@NewPageSize" id="selectPageSize" class="form-select" aria-label=".form-select">
-                                <option>5</option>
-                                <option selected>10</option>
-                                <option>20</option>
-                                <option>50</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md">
-                        <div class=" my-3">
-                            <div class="input-group-prepend d-none">
-                                <span class="input-group-text" id="nameFilterInput">Name</span>
-                            </div>
-                            <input type="search" @oninput="NameClicked" placeholder="Name..." @oninput:preventDefault class="form-control" aria-describedby="nameFilterInput" />
-                        </div>
-                    </div>
-                    <div class="col-md">
-                        <div class="my-3">
-                            <div class="input-group-prepend d-none">
-                                <label class="input-group-text" for="groupVisibilityFilter">Public/Private</label>
-                            </div>
-                            <select @onchange="PublicFilterChanged" class="form-select">
-                                <option value="All">All</option>
-                                <option value="Private">Private</option>
-                                <option value="Public">Public</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
+                <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
+            </div>
 
-                <div class="row wow fadeInLeft" data-wow-delay="500ms">
-                    <div class="individual-group-table-total-section">
-                        <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
-                            <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
-                            <TemplateColumn Title="Public Group?" Align="Align.Center" Context="groupLeaderboard" class="align-middle text-center is-public-col" Sortable="true">
-                                @if (groupLeaderboard.IsPublic != null && groupLeaderboard.IsPublic.Value)
-                                {
-                                    <i class="fa-solid fa-xl fa-check"></i>
-                                }
-                                else
-                                {
-                                    <i class="fa-solid fa-xl fa-ban"></i>
-                                }
-                            </TemplateColumn>
-                        </QuickGrid>
-                        <Paginator State="@_pagination" />
-                    </div>
+            <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                <div class="individual-group-table-total-section">
+                    <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
+                        <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
+                        <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width"/>
+                        <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
+                        <TemplateColumn Title="Public Group?" Align="Align.Center" Context="groupLeaderboard" class="align-middle text-center is-public-col" Sortable="true">
+                            @if (groupLeaderboard.IsPublic != null && groupLeaderboard.IsPublic.Value)
+                            {
+                                <i class="fa-solid fa-xl fa-check"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-xl fa-ban"></i>
+                            }
+                        </TemplateColumn>
+                    </QuickGrid>
+                    <Paginator State="@_pagination"/>
                 </div>
             </div>
-        </section>
-    </TelerikRootComponent>
+        </div>
+    </section>
 }

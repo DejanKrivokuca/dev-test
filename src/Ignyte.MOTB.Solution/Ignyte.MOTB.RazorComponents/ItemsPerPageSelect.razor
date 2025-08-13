@@ -1,9 +1,9 @@
 ﻿<div class="col-md">
     <div class="form-select-compact my-3">
-        <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
-        <select @onchange="OnSelectedValueChanged" id="selectPageSize" class="form-select" data-testid="pageSize" aria-label="Select number of items per table page">
+        <label for="selectPageSize" class="form-select-label text-truncate fw-bold">Items per page</label>
+        <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="Select number of items per table page">
             <option>5</option>
-            <option selected>10</option>
+            <option>10</option>
             <option>20</option>
             <option>50</option>
         </select>
@@ -12,18 +12,19 @@
 
 @code
 {
-    [Parameter] public int Value { get; set; }
+    private int _value = 10;
 
     // Event callback to notify the parent of changes
-    [Parameter] public EventCallback<int> ValueChanged { get; set; }
+    [Parameter] public EventCallback<int> SelectionChanged { get; set; }
 
     private async Task OnSelectedValueChanged(ChangeEventArgs e)
+    // private void OnSelectedValueChanged(ChangeEventArgs e)
     {
         if (e.Value is not null)
         {
             var selectedValue = (int)Convert.ChangeType(e.Value, typeof(int));
-            Value = selectedValue;
-            await ValueChanged.InvokeAsync(Value);
+            _value = selectedValue;
+            await SelectionChanged.InvokeAsync(_value);
         }
     }
 }

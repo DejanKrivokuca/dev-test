@@ -9,23 +9,18 @@
 @inject IDataPortal<UserList> userListDataPortal
 @inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCountDataPortal
 @inject ViewModel<UserList> userListVm
-@inject ILogger<ListUser> Logger
 
 @inject UserManager<ApplicationUser> UserManager
 
 @inject IDataPortal<UserRole> userRoleDataPortal
 @inject ViewModel<UserRole> userRoleVm
 
+@inject ILogger<ListUser> Logger
+
 <PageTitle>Users</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<p class="alert-danger">@userListVm.ViewModelErrorText</p>
-@if (userListVm.Exception is not null)
-{
-    <p class="alert-danger">@userListVm.Exception.ToString()</p>
-}
-
-@if (!IsInteractive || userListVm.Model == null)
+@if (!IsInteractive)
 {
         <section class="individual-group-table-section group-create-section">
             <div class="container">
@@ -59,6 +54,40 @@
             </div>
         </section>
 }
+else if (userListVm.Model == null)
+{
+    <section class="individual-group-table-section group-create-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <div class="individual-group-section-title">
+                        <h4>Users</h4>
+                    </div>
+                </div>
+            </div>
+                
+            <div class="row mt-3 align-items-center">
+                <div class="col-md">
+                    <div class="form-select-compact my-3">
+                        <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
+                        <select id="selectPageSize" class="form-select" aria-label=".form-select-sm">
+                            <option selected>10</option>
+                        </select>
+                    </div>
+                </div>
+                    
+                <FilterInput FilterName="Username" ComponentId="usernameFilterInput"/>
+                <FilterInput FilterName="Email" ComponentId="emailFilterInput"/>
+                <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput"/>
+                <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
+                    
+                <div class="col-md view-bracket-button-section">
+                    <button >Add User</button>
+                </div>
+            </div>
+        </div>
+    </section>
+}
 else
 {
     <TelerikRootComponent>
@@ -73,18 +102,7 @@ else
                 </div>
                 
                 <div class="row mt-3 align-items-center">
-                    <div class="col-md">
-                        <div class="form-select-compact my-3">
-                            <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
-                            <select @onchange="@NewPageSize" id="selectPageSize" class="form-select" aria-label=".form-select">
-                                <option>5</option>
-                                <option selected>10</option>
-                                <option>20</option>
-                                <option>50</option>
-                            </select>
-                        </div>
-                    </div>
-                    
+                    <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
                     <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged=@UsernameClicked/>
                     <FilterInput FilterName="Email" ComponentId="emailFilterInput" OnChanged=@EmailClicked/>
                     <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />

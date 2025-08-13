@@ -51,20 +51,11 @@ else
                 </div>
                 <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
-                    <ItemsPerPageSelect ValueChanged="@NewPageSize"></ItemsPerPageSelect>
+                    <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
                     <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                     <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+                    <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
 
-                    <div class="col-md">
-                        <div class="form-select-compact my-3">
-                            <label class="form-select-label" for="selectPublicPrivateAll">Public/Private</label>
-                            <select @onchange="PublicFilterChanged" id="selectPublicPrivateAll" class="form-select">
-                                <option selected value="All">All</option>
-                                <option value="Private">Private</option>
-                                <option value="Public">Public</option>
-                            </select>
-                        </div>
-                    </div>
                     <div class="col-md">
                         <div class="form-select-compact my-3">
                             <label class="form-select-label" for="selectIfOfficial">Official</label>

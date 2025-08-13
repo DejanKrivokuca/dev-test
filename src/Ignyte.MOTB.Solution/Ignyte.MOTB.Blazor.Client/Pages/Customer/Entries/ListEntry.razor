@@ -59,23 +59,17 @@ else
                     </div>
                 </div>
 
-                <div class="container mt-3 px-0">
+                <div class="container-fluid mt-3 px-0">
                     <div class="row wow fadeInLeft mt-3 align-items-center form-input-force-mt-2" data-wow-delay="500ms">
-                        <ItemsPerPageSelect ValueChanged="@NewPageSize" ></ItemsPerPageSelect>
+                        <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
 
-                        <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        <FilterInput FilterName="EntryName" FilterHeader="Entry name" ComponentId="entryNameFilterInput" OnChanged="NameClicked"></FilterInput>
+                            <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                        <FilterInput FilterName="TournamentName" FilterHeader="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
                         
-                        <div class="col-md">
-                            <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
-                                <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
-                                    <option value="All">All</option>
-                                    <option value=@Constants.Entry.Type.Fantasy>@Constants.Entry.Name.Fantasy</option>
-                                    <option value=@Constants.Entry.Type.RandomPick>@Constants.Entry.Name.RandomPick</option>
-                                    <option value=@Constants.Entry.Type.Traditional>@Constants.Entry.Name.Traditional</option>
-                                </select>
-                            </div>
-                        </div>
+                        <GameTypeSelect SelectionChanged="@GameTypeChanged"></GameTypeSelect>
+                        <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
+
                         <div class="col-md text-center">
                             <div class="d-inline-block mb-2">
                                 <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox">Show Completed Entries</label>
@@ -90,7 +84,7 @@ else
                         <div class="individual-group-table-total-section table-responsive">
                             <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="Group">
+                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="@GroupName">
                                     @if (entry.IsGroupPublic != null && entry.TGroupToTournamentKey != null)
                                     {
                                         @if (entry.IsGroupPublic.Value)
@@ -108,7 +102,7 @@ else
                                         <div>@entry.GroupName</div>
                                     }
                                 </TemplateColumn>
-                                <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"  />

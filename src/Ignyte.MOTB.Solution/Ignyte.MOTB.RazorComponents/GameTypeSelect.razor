@@ -1,0 +1,45 @@
+﻿@using Ignyte.MOTB.RazorComponents.SharedClasses
+<div class="col-md">
+    <div class="form-select-compact my-3">
+        <label class="form-select-label text-truncate fw-bold" for="entryTypeFilter">Game type</label>
+        <select @onchange="OnSelectedValueChanged" value="@_valueToShow" id="entryTypeFilter" class="form-select" aria-label="Select entry type">
+            <option value="@Constants.Entry.Type.All">@Constants.Entry.Type.All</option>
+            <option value="@Constants.Entry.Type.Fantasy">@Constants.Entry.Name.Fantasy</option>
+            <option value="@Constants.Entry.Type.RandomPick">@Constants.Entry.Name.RandomPick</option>
+            <option value="@Constants.Entry.Type.Traditional">@Constants.Entry.Name.Traditional</option>
+        </select>
+    </div>
+</div>
+
+@code
+{
+    private string _valueToShow = Constants.Entry.Type.All;
+    private string _valueToSend = string.Empty;
+
+    // Event callback to notify the parent of changes
+    [Parameter] public EventCallback<string> SelectionChanged { get; set; }
+
+    private async Task OnSelectedValueChanged(ChangeEventArgs e)
+    {
+        var selectedType = e.Value?.ToString() ?? Constants.Entry.Type.All;
+
+        switch (selectedType)
+        {
+            case Constants.Entry.Type.Traditional:
+            case Constants.Entry.Type.Fantasy:
+            case Constants.Entry.Type.RandomPick:
+                _valueToShow = selectedType;
+                _valueToSend = selectedType;
+                break;
+            default:
+                _valueToShow = Constants.Entry.Type.All;
+                _valueToSend = string.Empty;
+                break;
+        }
+        await SelectionChanged.InvokeAsync(_valueToSend);
+    }
+}
+
+
+
+
