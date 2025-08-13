@@ -4641,9 +4641,9 @@ h6.group-subtitle {
 
 /* create entry start */
 .group-create-entry-right-section {
-    background: #fff;
+    background: var(--col-darker-gray);
     border-radius: 9px;
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    box-shadow: rgba(0,0,0,0.2) 0px 7px 29px 0px;
 }
 
 .create-entry-title-section {
@@ -4663,7 +4663,7 @@ h6.group-subtitle {
 }
 
 .group-create-entry-left-side-title h4, .create-entry-title-section h4 {
-    color: #3A4178;
+    color: var(--col-basic);
 }
 
 .group-create-entry-list {
@@ -6364,6 +6364,29 @@ h6.group-subtitle {
 }
 
 /* motb message end */
+
+
+/* Random pick spinning wheel start */
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .random-pick-spinning-wheel .create-entry-title-section h4 {
+        font-size: 1.275rem;
+    }
+}
+
+@media (min-width: 1400px) {
+    .random-pick-spinning-wheel .containerDiv {
+        transform: scale(1.1) !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .random-pick-spinning-wheel .containerDiv {
+        transform: scale(1.2) !important;
+    }
+}
+
+/* Random pick spinning wheel end */
 
 
 /* table responsive start */

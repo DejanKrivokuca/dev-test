@@ -6217,16 +6217,40 @@ body > .main-wrapper {
     /* motb message end */
 
 
-    /* table responsive start */
-    /* Fix height and enable scrolling */
-    .grid-responsive-v-h {
-        max-height: 25rem;
-        overflow-y: auto;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        margin-bottom: 1rem;
+/* Random pick spinning wheel start */
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .random-pick-spinning-wheel .create-entry-title-section h4 {
+        font-size: 1.275rem;
     }
+}
+
+@media (min-width: 1400px) {
+    .random-pick-spinning-wheel .containerDiv {
+        transform: scale(1.1) !important;
+    }
+}
+
+@media (min-width: 1600px) {
+    .random-pick-spinning-wheel .containerDiv {
+        transform: scale(1.2) !important;
+    }
+}
+
+
+/* Random pick spinning wheel end */
+
+
+/* table responsive start */
+/* Fix height and enable scrolling */
+.grid-responsive-v-h {
+    max-height: 25rem;
+    overflow-y: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    margin-bottom: 1rem;
+}
 
     .grid-shadow {
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
