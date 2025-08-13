@@ -270,6 +270,28 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public List<(Guid WinnerTeamKey, string WinnerTeamName)> FetchWinnersForEntry(Guid key)
+        {
+            var dbWinners = TTraditionalEntry.SelectWinnersForEntry(key);
+            return dbWinners;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
+        public async Task<List<(Guid WinnerTeamKey, string WinnerTeamName)>> FetchWinnersForEntryAsync(Guid key)
+        {
+            var dbWinners = await TTraditionalEntry.SelectWinnersForEntryAsync(key);
+            return dbWinners;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="entry"></param>
         /// <returns></returns>
         public async Task<TraditionalEntryDTO> InsertAsync(TraditionalEntryDTO entry)

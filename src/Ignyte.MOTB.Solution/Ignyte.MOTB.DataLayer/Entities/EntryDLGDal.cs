@@ -6,6 +6,7 @@ using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.IdentityModel.Tokens;
 
 using System.Data.Common;
@@ -413,7 +414,24 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     isCompleted = dbBracket.IsCompleted;
                 }
             }
-
+            
+            var dbPackedWinners = string.Empty;
+            switch (item.Type)
+            {
+                case "FantasyEntry":
+                {
+                    var dbWinners = TFantasyEntry.SelectWinnersForEntry(item.Key);
+                    dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
+                    break;
+                }
+                case "TraditionalEntry":
+                {
+                    var dbWinners = TTraditionalEntry.SelectWinnersForEntry(item.Key);
+                    dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
+                    break;
+                }
+            }
+            
             return new EntryDTO
             {
                 Key = item.Key,
@@ -436,7 +454,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Points = 0,
                 PossiblePoints = 0,
                 IsCompleted = isCompleted,
-                IsEntryValidForEdit = isEntryValidForEdit
+                IsEntryValidForEdit = isEntryValidForEdit,
+                PackedWinnerList = dbPackedWinners
             };
         }
 

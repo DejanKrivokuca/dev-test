@@ -1080,6 +1080,8 @@
     <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectByPredictPaged.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_GetWinnerTeamsUnique.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_GetWinnerTeamsUnique.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

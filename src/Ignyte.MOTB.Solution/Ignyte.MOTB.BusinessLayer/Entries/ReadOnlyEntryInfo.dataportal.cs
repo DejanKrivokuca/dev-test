@@ -29,5 +29,6 @@ public partial class ReadOnlyEntryInfo
         PossiblePoints = data.PossiblePoints;
         IsCompleted = data.IsCompleted;
         IsEntryValidForEdit = data.IsEntryValidForEdit;
+        PackedWinnerList = data.PackedWinnerList;
     }
 }

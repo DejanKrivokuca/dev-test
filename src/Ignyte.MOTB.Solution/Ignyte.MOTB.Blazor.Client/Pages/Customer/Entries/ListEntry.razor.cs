@@ -1,4 +1,5 @@
 using Ignyte.MOTB.BusinessLayer.Entries;
+using Ignyte.MOTB.BusinessLayer.FantasyEntries;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -18,13 +19,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
     {
         private const int TimerValue = 300;
 
-        private DebounceFilterString _nameDebounceFilterString = new DebounceFilterString();
-        private DebounceFilterString _groupNameDebounceFilterString = new DebounceFilterString();
-        private DebounceFilterString _tournamentNameDebounceFilterString = new DebounceFilterString();
+        private readonly DebounceFilterString _nameDebounceFilterString = new DebounceFilterString();
+        private readonly DebounceFilterString _groupNameDebounceFilterString = new DebounceFilterString();
+        private readonly DebounceFilterString _tournamentNameDebounceFilterString = new DebounceFilterString();
 
         private string _typeFilter = string.Empty;
 
-        string onlyOngoing = "All";
+        private string _onlyOngoing = "All";
 
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -42,7 +43,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
 
         private GridItemsProvider<Entry>? _entryListProvider;
         private readonly Dictionary<string, bool> _entryEditStates = new();
+        private readonly Dictionary<Guid, List<string>> _winnerListDictionary = new();
+
         private bool _showCompletedEntries = false;
+
+        // For winners modal
+        private bool _isWinnersModalVisible;
+        private string? _modalEntryName;
+        private List<string> _modalExtraWinners = new();
+
 
         public ListEntry()
         {
@@ -151,11 +160,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         {
             if (e.Value != null)
             {
-                onlyOngoing = e.Value?.ToString() ?? string.Empty;
+                _onlyOngoing = e.Value?.ToString() ?? string.Empty;
             }
             else
             {
-                onlyOngoing = string.Empty;
+                _onlyOngoing = string.Empty;
             }
 
             await InvokeAsync(async () =>
@@ -173,7 +182,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
 
         private async Task GroupTypeChanged(string? groupType)
         {
-            onlyOngoing = groupType ?? Constants.Group.Type.All;
+            _onlyOngoing = groupType ?? Constants.Group.Type.All;
             await InvokeAsync(async () =>
             {
                 await _entryListGrid.RefreshDataAsync();
@@ -199,11 +208,140 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// 
         /// </summary>
         /// <returns></returns>
+        protected override async Task OnInitializedAsync()
+        {
+            try
+            {
+                await base.OnInitializedAsync();
+
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+                _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
+
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        UserIdSearchTerm = await GetUserId(),
+                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
+                    };
+
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    
+                    DefineItemsProviderLambda();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void DefineItemsProviderLambda()
+        {
+            _entryListProvider = async req =>
+            {
+                try
+                {
+                    var entryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameDebounceFilterString.Filter.Trim(),
+                        GroupNameSearchTerm = _groupNameDebounceFilterString.Filter.Trim(),
+                        TournamentNameSearchTerm = _tournamentNameDebounceFilterString.Filter.Trim(),
+                        IsPublicSearchTerm = _onlyOngoing,
+                        TypeSearchTerm = _typeFilter.Trim(),
+                        UserIdSearchTerm = await GetUserId(),
+                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+                    await PrecomputeEditStates();
+
+                    if (vmEntryList.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vmEntryList.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Entry>) [],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Entry>(
+                        items: (List<Entry>) [],
+                        totalItemCount: 0);
+                }
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         private async Task ShowCompletedEntriesClicked()
         {
             await _entryListGrid.RefreshDataAsync();
             await InvokeAsync(StateHasChanged);
             
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entryName"></param>
+        /// <param name="winnerList"></param>
+        private void OpenWinnersModal(string? entryName, string[] winnerList)
+        {
+                
+            if (winnerList.Length > 1)
+            {
+                _modalEntryName = entryName;
+                _modalExtraWinners = winnerList.Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
+            }
+            else
+            {
+                _modalEntryName = entryName;
+                _modalExtraWinners = new();
+            }
+
+            _isWinnersModalVisible = true;
+            StateHasChanged();
+
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void CloseWinnersModal()
+        {
+            _isWinnersModalVisible = false;
         }
 
         /// <summary>
@@ -262,103 +400,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                 StateHasChanged();
                 await _entryListGrid.RefreshDataAsync();
             }
-        }
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        protected override async Task OnInitializedAsync()
-        {
-            try
-            {
-                await base.OnInitializedAsync();
-
-                // Every page _must_ initialize the state manager
-                await StateManagerInstance.InitializeAsync();
-                _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
-
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    var mainEntryListQueryPageObject = new EntryListQueryPageObject()
-                    {
-                        UserIdSearchTerm = await GetUserId(),
-                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
-                    };
-
-                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
-
-                    DefineItemsProviderLambda();
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
-                // Optionally log the error
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private void DefineItemsProviderLambda()
-        {
-            _entryListProvider = async req =>
-            {
-                try
-                {
-                    var entryListQueryPageObject = new EntryListQueryPageObject()
-                    {
-                        Skip = req.StartIndex,
-                        Take = req.Count,
-                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                        NameSearchTerm = _nameDebounceFilterString.Filter.Trim(),
-                        GroupNameSearchTerm = _groupNameDebounceFilterString.Filter.Trim(),
-                        TournamentNameSearchTerm = _tournamentNameDebounceFilterString.Filter.Trim(),
-                        IsPublicSearchTerm = onlyOngoing,
-                        TypeSearchTerm = _typeFilter.Trim(),
-                        UserIdSearchTerm = await GetUserId(),
-                        ShowOnlyCurrentEntrySearchTerm = !_showCompletedEntries
-                    };
-
-                    string jsonData = JsonConvert.SerializeObject(entryListQueryPageObject);
-                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(jsonData, ""));
-                    _totalCount = (await readOnlyEntryListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                    StateHasChanged();
-                    await PrecomputeEditStates();
-
-                    if (vmEntryList.Model != null)
-                    {
-                        return GridItemsProviderResult.From(
-                            items: vmEntryList.Model.ToList(),
-                            totalItemCount: _totalCount);
-                    }
-                    else
-                    {
-                        return GridItemsProviderResult.From(
-                            items: (List<Entry>) [],
-                            totalItemCount: 0);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
-                    // Optionally log the error
-                    return GridItemsProviderResult.From<Entry>(
-                        items: (List<Entry>) [],
-                        totalItemCount: 0);
-                }
-            };
         }
 
         /// <summary>

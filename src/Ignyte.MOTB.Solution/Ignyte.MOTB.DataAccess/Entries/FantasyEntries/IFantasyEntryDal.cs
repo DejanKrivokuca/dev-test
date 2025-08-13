@@ -15,7 +15,6 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
 
         FantasyEntryDTO Fetch(Guid key);
 
-
         Task<List<FantasyEntryDTO>> FetchAsync(string nameFilter);
         List<FantasyEntryDTO> Fetch(string nameFilter);
 
@@ -33,5 +32,8 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
 
         Task<FantasyEntryDTO> FetchAsync(Guid key);
         EntryActionModel InsertIsAllowed(Guid identityUserId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
+
+        List<(Guid WinnerTeamKey, string WinnerTeamName)> FetchWinnersForEntry(Guid key);
+        Task<List<(Guid WinnerTeamKey, string WinnerTeamName)>> FetchWinnersForEntryAsync(Guid key);
     }
 }

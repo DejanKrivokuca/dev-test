@@ -42,6 +42,7 @@ public partial class Entry
         PossiblePoints = data.PossiblePoints;
         IsCompleted = data.IsCompleted;
         IsEntryValidForEdit = data.IsEntryValidForEdit;
+        PackedWinnerList = data.PackedWinnerList;
     }
 
     [Fetch]

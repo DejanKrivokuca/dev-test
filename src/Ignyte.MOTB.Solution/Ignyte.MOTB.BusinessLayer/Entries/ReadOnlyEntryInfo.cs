@@ -158,6 +158,14 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             get => GetProperty(IsEntryValidForEditProperty);
             private set => LoadProperty(IsEntryValidForEditProperty, value);
         }
+
+
+        public static readonly PropertyInfo<string?> PackedWinnerListProperty = RegisterProperty<string?>(c => c.PackedWinnerList);
+        public string? PackedWinnerList
+        {
+            get => GetProperty(PackedWinnerListProperty);
+            private set => LoadProperty(PackedWinnerListProperty, value);
+        }
     }
 }
 

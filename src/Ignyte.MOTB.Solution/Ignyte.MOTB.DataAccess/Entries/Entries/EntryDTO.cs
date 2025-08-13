@@ -40,6 +40,7 @@ namespace Ignyte.MOTB.DataAccess.Entries
         public int PossiblePoints { get; set; } = 0;
 
         public bool IsCompleted { get; set; } = false;
+        public string PackedWinnerList { get; set; } = string.Empty;
     }
 }
 

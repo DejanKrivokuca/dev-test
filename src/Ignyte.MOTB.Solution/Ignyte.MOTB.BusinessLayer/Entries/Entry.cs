@@ -159,6 +159,13 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             set => SetProperty(IsEntryValidForEditProperty, value);
         }
 
+        public static readonly PropertyInfo<string?> PackedWinnerListProperty = RegisterProperty<string?>(c => c.PackedWinnerList);
+        public string? PackedWinnerList
+        {
+            get => GetProperty(PackedWinnerListProperty);
+            set => SetProperty(PackedWinnerListProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy

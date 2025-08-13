@@ -64,7 +64,7 @@ else
                         <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
 
                         <FilterInput FilterName="EntryName" FilterHeader="Entry name" ComponentId="entryNameFilterInput" OnChanged="NameClicked"></FilterInput>
-                            <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                        <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
                         <FilterInput FilterName="TournamentName" FilterHeader="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
                         
                         <GameTypeSelect SelectionChanged="@GameTypeChanged"></GameTypeSelect>
@@ -104,7 +104,30 @@ else
                                 </TemplateColumn>
                                 <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                                <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
+                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="Winners">
+                                    @if (entry is { Type: Constants.Entry.Name.Fantasy or Constants.Entry.Name.Traditional })
+                                    {
+                                        var winnerList = entry.PackedWinnerList?.Split("|");
+                                        @if (winnerList != null)
+                                        {
+                                            @if (winnerList.Length > 1)
+                                            {
+                                                    @string.Join(", ", winnerList, 0, 1)
+                                                    <TelerikButton Class="popup-target ms-2"
+                                                                   ButtonType="ButtonType.Button"
+                                                                   OnClick="@(() => OpenWinnersModal(entry.Name, winnerList))">...</TelerikButton>
+                                            }
+                                            else
+                                            {
+                                                @string.Join(", ", winnerList)
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        @entry.TeamName
+                                    }
+                                </TemplateColumn>
                                 <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"  />
                                 <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
                                 <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width"  />
@@ -128,12 +151,39 @@ else
                                         }
                                     }
                                 </TemplateColumn> 
-                                </QuickGrid>
-                                <Paginator State="@_pagination"/>
-                            </div>
+                            </QuickGrid>
+                            <Paginator State="@_pagination"/>
+                            
+                            
+                            <TelerikDialog @bind-Visible="@_isWinnersModalVisible" CloseOnOverlayClick="true" ShowCloseButton="false">
+                                <DialogTitle>
+                                    @(_modalEntryName is not null ? $"Winners for entry: {_modalEntryName}" : "Entry")
+                                </DialogTitle>
+
+                                <DialogContent>
+                                    @if (_modalExtraWinners?.Count > 0)
+                                    {
+                                        <ul class="mb-2">
+                                            @foreach (var team in _modalExtraWinners)
+                                            {
+                                                <li>@team</li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <em>No additional teams.</em>
+                                    }
+                                </DialogContent>
+            
+                                <DialogButtons>
+                                    <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@CloseWinnersModal">Close</TelerikButton>
+                                </DialogButtons>
+                            </TelerikDialog>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
     </TelerikRootComponent>
 }

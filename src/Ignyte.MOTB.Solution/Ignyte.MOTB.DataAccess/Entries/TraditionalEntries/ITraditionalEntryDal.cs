@@ -31,5 +31,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
 
         EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
 
+        List<(Guid WinnerTeamKey, string WinnerTeamName)> FetchWinnersForEntry(Guid key);
+        Task<List<(Guid WinnerTeamKey, string WinnerTeamName)>> FetchWinnersForEntryAsync(Guid key);
     }
 }
