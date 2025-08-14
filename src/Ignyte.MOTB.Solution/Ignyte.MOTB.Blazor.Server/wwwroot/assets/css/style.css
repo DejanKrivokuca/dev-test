@@ -234,12 +234,6 @@ body > .main-wrapper {
     padding-top: 83px;
 }
 
-/*@media (max-width: 430px) {
-    body > .main-wrapper {
-        padding-top: 72px;
-    }
-}*/
-
 .main-wrapper {
     width: 100%;
     height: auto;
@@ -760,6 +754,133 @@ body > .main-wrapper {
 }
 
 /* banner css end */
+
+
+/* pricing-options-section css start */
+
+.pricing-options-section {
+    margin: 60px 0px;
+}
+
+    .pricing-options-section .section-title-text h4 {
+        font-family: 'Tw Cen MT', sans-serif;
+        font-weight: bold;
+        font-size: 36px;
+        color: #000;
+        margin-bottom: 20px;
+    }
+    .pricing-options-section .section-title-text h5 {
+        color: #2a2a2a;
+        font-size: 21px;
+        font-weight: 600;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+
+.pricing-option-card {
+    border-radius: 20px;
+    border: solid 1px #c9cad2;
+    padding: 25px;
+    background: #fff;
+    height: 100%;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+    .pricing-option-card h3,
+    .pricing-option-card h4,
+    .pricing-option-card h5 {
+        margin-bottom: 30px;
+    }
+
+    .pricing-option-card h3 > .badge {
+        margin-bottom: 30px;
+        font-size:14px;
+        font-weight:400;
+    }
+    .pricing-option-card h4 {
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+    .pricing-option-card h5 {
+        color: #2a2a2a;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+        .pricing-option-card h5 > span {
+            color: #555;
+            font-size: 16px;
+            font-weight: 400;
+            display: inline-block;
+            letter-spacing: 0.02em;
+            padding: 0 3px;
+        }
+
+    .pricing-option-card ul {
+        display: block;
+        margin: 20px 0 40px 0;
+    }
+
+    .pricing-option-card ul li {
+        margin-bottom: 20px;
+        display: block;
+        position: relative;
+        padding-left: 28px;
+        line-height: 1.2;
+    }
+
+        .pricing-option-card ul li::before {
+            position: absolute;
+            content: "";
+            left: 0;
+            top: 3px;
+            font-family: 'Font Awesome 6 Pro';
+            font-size: 14px;
+            font-variant: normal;
+            line-height: 1;
+            display: inline-block;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            content: "\f00c";
+            font-weight: 900;
+            color: #008cd6;
+        }
+
+@media (min-width: 992px) {
+
+    .pricing-option-card {
+        border-radius: 30px;
+        box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pricing-option-card.poc-unlimited {
+        position: relative;
+        z-index: 5;
+    }
+
+    .pricing-option-cards-row [class*="col"] .pricing-option-card {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:first-child .pricing-option-card {
+        border-top-right-radius: 0;
+        border-right: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:last-child .pricing-option-card {
+        border-top-left-radius: 0;
+        border-left: 0;
+    }
+}
+
+/* pricing-options-section css end */
+
 
 /* player-score-section css start */
 .player-score-section {
@@ -1863,6 +1984,10 @@ body > .main-wrapper {
     .official-tournament-dashboard-search-card-section > .container {
         max-width: 1920px !important;
     }
+
+.main-wrapper > section > .container.container-max-w-1400 {
+    max-width: 1400px !important;
+}
 
 .sticky {
     top: 0 !important;
@@ -6621,9 +6746,9 @@ body > .main-wrapper {
         letter-spacing: 0.05em;
     }
 
-.overflow-x-hidden {
-    overflow-x: hidden !important;
-}
+    .overflow-x-hidden {
+        overflow-x: hidden !important;
+    }
 
     .overflow-x-auto {
         overflow-x: auto;
@@ -6668,6 +6793,19 @@ body > .main-wrapper {
         border: 2px solid transparent !important;
         transition: all 0.2s ease-in-out;
     }
+
+.fa-check-pseudo::before {
+    content: "";
+    font-family: 'Font Awesome 6 Pro';
+    font-size: 14px;
+    font-variant: normal;
+    line-height: 1;
+    display: inline-block;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    content: "\f00c"
+}
 
     .rounded-4 {
         border-radius: .5rem !important
@@ -6900,10 +7038,15 @@ body > .main-wrapper {
         color: #008cd6 !important;
     }
 
-    .form-check-input-lg {
-        width: 1.25rem;
-        height: 1.25rem;
+    .text-bg-primary,
+    .bg-primary {
+        background-color: #008cd6 !important;
     }
+
+.form-check-input-lg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
 
     .form-check-input:checked {
         background-color: #008cd6;
