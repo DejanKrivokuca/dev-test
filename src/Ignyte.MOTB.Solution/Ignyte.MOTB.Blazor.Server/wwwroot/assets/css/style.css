@@ -755,6 +755,68 @@ body > .main-wrapper {
 
 /* banner css end */
 
+/* Banner BS start */
+.home-page-main-banner .carousel-item > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    height: 32rem;
+}
+.home-page-main-banner .carousel-control-next,
+.home-page-main-banner .carousel-control-prev {
+    z-index: 100;
+}
+
+.home-page-main-banner .carousel-item {
+    height: 300px;
+}
+
+.home-page-main-banner .carousel-control-next-icon,
+.home-page-main-banner .carousel-control-prev-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    transition: all 0.2s ease-in-out;
+    background-size: 75%;
+    background-position: 60% 50%;
+}
+
+    .home-page-main-banner .carousel-control-next-icon:hover,
+    .home-page-main-banner .carousel-control-prev-icon:hover {
+        background-color: rgba(0,140,214,1);
+    }
+
+.home-page-main-banner .carousel-control-prev-icon {
+    background-position: 30% 50%;
+}
+
+.home-page-main-banner .carousel-control-next-icon {
+    background-position: 70% 50%;
+}
+
+@media (max-width: 575.98px) {
+    .home-page-main-banner .carousel-control-next-icon,
+    .home-page-main-banner .carousel-control-prev-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (min-width: 768px) {
+    .home-page-main-banner .carousel-item {
+        height: 400px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .home-page-main-banner .carousel-item {
+        height: 495px;
+    }
+}
+/* Banner BS end */
+
 
 /* pricing-options-section css start */
 

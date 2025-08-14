@@ -88,38 +88,6 @@ $(document).ready(function (e) {
 			input.attr("type", "password");
 		}
 	});
-	$(".home-banner-slider").owlCarousel({
-		loop: true,
-		nav: true,
-		navText: ["<i class='fa fa-chevron-left'></i>", "<i class='fa fa-chevron-right'></i>"],
-		// autoplay: true,
-		autoPlaySpeed: 5000,
-		autoplayTimeout: 5000,
-		// smartSpeed: 3000,
-		singleItem: true,
-		items: 1,
-		itemsDesktop: false,
-		itemsDesktopSmall: false,
-		itemsTablet: false,
-		itemsMobile: false,
-		responsive: {
-			0: {
-				items: 1,
-				nav: false,
-				dots: true
-			},
-			600: {
-				items: 1,
-				nav: false,
-				dots: true
-			},
-			1000: {
-				items: 1,
-				nav: true,
-				dots: false
-			}
-		}
-	});
 });
 
 

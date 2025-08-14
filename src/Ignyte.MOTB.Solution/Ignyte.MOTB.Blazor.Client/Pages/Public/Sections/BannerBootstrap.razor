@@ -1,0 +1,68 @@
+﻿@using Ignyte.MOTB.BusinessLayer.Banners
+
+@inherits CustomComponentBase
+@inject IDataPortal<BannerList> bannerListPortal
+@inject ViewModel<BannerList> vmBannerList
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+<div id="myCarousel" class="home-page-main-banner carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        @for (int i = 0; i < _banners.Count; i++)
+        {
+            if (_banners[i].IsActive)
+            {
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" class="active" aria-current="true" aria-label="Slide @(i + 1)"></button>
+            }
+            else
+            {
+                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" aria-label="Slide @(i + 1)"></button>
+            }
+
+        }
+    </div>
+    <div class="carousel-inner">
+        @foreach (var banner in _banners)
+        {
+            <div class="carousel-item @banner.CSSClass @(banner.IsActive ? " active" : string.Empty)">
+                <div class="main-banner-image">
+                    <img src="@banner.ImageUrl" alt="Banner Image" />
+                </div>
+                <div class="home-page-banner-inner-section">
+                    <div class="container">
+                        <div class="row px-4">
+                            <div class="col col-sm-6 offset-1 offset-xxl-0">
+                                <div class="main-banner-text">
+                                    <h1 class="wow fadeInUp" data-wow-duration="@banner.FadeInUpDelay">@banner.Title</h1>
+                                    <div class="banner-basketball-team-list wow fadeInUp" data-wow-duration="1700ms">
+                                        <ul>
+                                            @foreach (var item in banner.DescriptionList)
+                                            {
+                                                <li>@item</li>
+                                                @if (item != banner.DescriptionList.Last())
+                                                {
+                                                    <span class="banner-text-separator">|</span>
+                                                }
+                                            }
+                                        </ul>
+                                    </div>
+                                    <div class="main-banner-btn wow fadeInUp" data-wow-duration="@banner.MainBannerBtnFadeInUpDelay">
+                                        <a class="solid-btn" href="@banner.ButtonLink">@banner.ButtonText</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
