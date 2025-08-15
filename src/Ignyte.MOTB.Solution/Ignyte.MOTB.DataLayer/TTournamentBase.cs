@@ -1,7 +1,7 @@
 //
 // Class	:	TTournamentBase.cs
-// Author	:  	Ignyte Software © 2011 (DLG 5.0.12.0)
-// Date		:	11/15/2024 1:58:19 PM
+// Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
+// Date		:	13/08/2025 14:14:54
 //
 
 using System;
@@ -32,6 +32,8 @@ namespace Ignyte.MOTB.DataLayer
 		public const string LastUpdatedBy             = "LastUpdatedBy";
 		public const string Source                    = "Source";
 		public const string DateTimeEnd               = "DateTimeEnd";
+		public const string EntryStartDateTime        = "EntryStartDateTime";
+		public const string EntryEndDateTime          = "EntryEndDateTime";
 	}
 	
 	/// <summary>
@@ -59,9 +61,12 @@ namespace Ignyte.MOTB.DataLayer
 		private string?        	_lastUpdatedBy           	= null;
 		private string?        	_source                  	= null;
 		private DateTime?      	_dateTimeEnd             	= null;
+		private DateTime?      	_entryStartDateTime      	= null;
+		private DateTime?      	_entryEndDateTime        	= null;
 
 		private TGroupToTournaments? _tGroupToTournamentsTTournamentKey = null;
 		private TOfficialTournamentToGameTypes? _tOfficialTournamentToGameTypesTTournamentKey = null;
+		private TPaymentRecords? _tPaymentRecordsTTournamentKey = null;
 		private TTournamentToTeams? _tTournamentToTeamsTTournamentKey = null;
 		
 		#endregion
@@ -383,6 +388,42 @@ namespace Ignyte.MOTB.DataLayer
 		}
       
 
+		
+		/// <summary>
+		/// This property is mapped to the "EntryStartDateTime" field.  If null, the database will use the default value.
+		/// </summary>
+		public DateTime? EntryStartDateTime
+		{
+			get 
+			{ 
+				return _entryStartDateTime;
+			}
+			set 
+			{
+			
+				_entryStartDateTime = value; 
+			}
+		}
+      
+
+		
+		/// <summary>
+		/// This property is mapped to the "EntryEndDateTime" field.  If null, the database will use the default value.
+		/// </summary>
+		public DateTime? EntryEndDateTime
+		{
+			get 
+			{ 
+				return _entryEndDateTime;
+			}
+			set 
+			{
+			
+				_entryEndDateTime = value; 
+			}
+		}
+      
+
 		/// <summary>
 		/// Provides access to the related table 'TGroupToTournament'
 		/// </summary>
@@ -420,6 +461,26 @@ namespace Ignyte.MOTB.DataLayer
 			set 
 			{
 				  _tOfficialTournamentToGameTypesTTournamentKey = value;
+			}
+		}
+
+		/// <summary>
+		/// Provides access to the related table 'TPaymentRecord'
+		/// </summary>
+		public TPaymentRecords? TPaymentRecordsUsingTTournamentKey
+		{
+			get 
+			{
+				if (_tPaymentRecordsTTournamentKey is null && Key is not null)
+				{
+					_tPaymentRecordsTTournamentKey = new TPaymentRecords();
+					_tPaymentRecordsTTournamentKey = TPaymentRecord.SelectAllByForeignKeyTTournamentKey(new TTournamentPrimaryKey(Key), _databaseHelper);
+				}                
+				return _tPaymentRecordsTTournamentKey; 
+			}
+			set 
+			{
+				  _tPaymentRecordsTTournamentKey = value;
 			}
 		}
 
@@ -466,7 +527,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -544,7 +605,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -620,7 +681,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -674,7 +735,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -736,7 +797,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -815,7 +876,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -890,7 +951,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -952,7 +1013,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1017,7 +1078,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1083,7 +1144,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1150,7 +1211,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1214,7 +1275,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1277,7 +1338,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1331,7 +1392,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1384,7 +1445,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1427,7 +1488,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1472,7 +1533,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1529,7 +1590,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1586,7 +1647,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1612,7 +1673,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1640,7 +1701,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1701,7 +1762,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1761,7 +1822,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1810,7 +1871,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1864,7 +1925,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1925,7 +1986,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -1978,7 +2039,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2020,7 +2081,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2065,7 +2126,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2114,7 +2175,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2162,7 +2223,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2216,7 +2277,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2257,6 +2318,156 @@ namespace Ignyte.MOTB.DataLayer
 		}
 
 		/// <summary>
+		/// This method will return an object representing the record matching the primary key information specified.
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOne(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectOne(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will asynchronously return an object representing the record matching the primary key information specified.
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectOneAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will Delete one row from the database using the primary key information
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>True if succeeded</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool Delete(Guid? key, DatabaseHelper? databaseHelper = null) 
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return Delete(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will asynchronously Delete one row from the database using the primary key information
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>True if succeeded</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAsync(Guid? key, DatabaseHelper? databaseHelper = null) 
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await DeleteAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will check if a row exists in the table using the value of the primary key
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>True if succeeded</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool Exists(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return Exists(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will asynchronously check if a row exists in the table using the value of the primary key
+		/// </summary>
+		///
+		/// <param name="key" type="Guid?">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>True if succeeded</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> ExistsAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await ExistsAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
 		/// This method will get row(s) from the database using the value of the field specified 
 		/// along with the details of the child table.
 		/// </summary>
@@ -2270,7 +2481,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2326,7 +2537,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2382,7 +2593,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2438,7 +2649,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2494,7 +2705,119 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTPaymentRecordsUsingTTournamentKey(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = dh.ExecuteReader("gsp_TTournament_SelectOneWithTPaymentRecordsUsingTTournamentKey");
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TPaymentRecordsUsingTTournamentKey = TPaymentRecord.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTPaymentRecordsUsingTTournamentKeyAsync(TTournamentPrimaryKey pk, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+			TTournament? obj = null;
+			
+			// Pass the values of all key parameters to the stored procedure.
+			System.Collections.Specialized.NameValueCollection nvc = pk.GetKeysAndValues();
+			foreach (string nvcKey in nvc.Keys)
+			{
+				dh.AddParameter("@" + nvcKey,nvc[nvcKey] );			
+			}
+			
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+			
+			var executionResult = await dh.ExecuteReaderAsync("gsp_TTournament_SelectOneWithTPaymentRecordsUsingTTournamentKey");			
+			var dr = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			if (dr.Read())
+			{
+				obj = new TTournament(databaseHelper);
+				PopulateObjectFromReader(obj,dr);
+				
+				dr.NextResult();
+				
+				//Get the child records.
+				obj.TPaymentRecordsUsingTTournamentKey = TPaymentRecord.PopulateObjectsFromReader(dr, databaseHelper);
+			}
+			dr.Close();
+			dh.Dispose();
+			return obj;
+			
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="pk" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2550,7 +2873,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2593,6 +2916,206 @@ namespace Ignyte.MOTB.DataLayer
 		}
 
 		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTGroupToTournamentsUsingTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectOneWithTGroupToTournamentsUsingTTournamentKey(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTGroupToTournamentsUsingTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectOneWithTGroupToTournamentsUsingTTournamentKeyAsync(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKey(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectOneWithTOfficialTournamentToGameTypesUsingTTournamentKeyAsync(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTPaymentRecordsUsingTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectOneWithTPaymentRecordsUsingTTournamentKey(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTPaymentRecordsUsingTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectOneWithTPaymentRecordsUsingTTournamentKeyAsync(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournament? SelectOneWithTTournamentToTeamsUsingTTournamentKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return SelectOneWithTTournamentToTeamsUsingTTournamentKey(pk, databaseHelper);
+		}
+		/// <summary>
+		/// This method will asynchronously get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TTournamentPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournament</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournament?> SelectOneWithTTournamentToTeamsUsingTTournamentKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TTournamentPrimaryKey(key);
+			return await SelectOneWithTTournamentToTeamsUsingTTournamentKeyAsync(pk, databaseHelper);
+		}
+		/// <summary>
 		/// This method will select record based on the unique key value
 		/// </summary>
 		///
@@ -2606,7 +3129,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2663,7 +3186,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2720,7 +3243,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2765,7 +3288,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2805,7 +3328,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2881,7 +3404,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM		Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM		Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -2960,7 +3483,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3010,7 +3533,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3060,7 +3583,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3109,7 +3632,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3158,7 +3681,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3209,7 +3732,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3263,7 +3786,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3318,7 +3841,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3371,7 +3894,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3442,7 +3965,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3515,7 +4038,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3564,7 +4087,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3613,7 +4136,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3664,7 +4187,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3718,7 +4241,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3773,7 +4296,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3826,7 +4349,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3897,7 +4420,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -3970,7 +4493,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4019,7 +4542,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4068,7 +4591,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4119,7 +4642,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4173,7 +4696,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4228,7 +4751,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4281,7 +4804,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4352,7 +4875,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4409,6 +4932,652 @@ namespace Ignyte.MOTB.DataLayer
 			
 		}
 
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyMasterTBracketKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return SelectAllByForeignKeyMasterTBracketKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyMasterTBracketKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return await SelectAllByForeignKeyMasterTBracketKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static int SelectAllCountByForeignKeyMasterTBracketKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return SelectAllCountByForeignKeyMasterTBracketKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<int> SelectAllCountByForeignKeyMasterTBracketKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return await SelectAllCountByForeignKeyMasterTBracketKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyMasterTBracketKeyPaged(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return SelectAllByForeignKeyMasterTBracketKeyPaged(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyMasterTBracketKeyPagedAsync(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return await SelectAllByForeignKeyMasterTBracketKeyPagedAsync(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool DeleteAllByForeignKeyMasterTBracketKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return DeleteAllByForeignKeyMasterTBracketKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAllByForeignKeyMasterTBracketKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketPrimaryKey(key);
+			return await DeleteAllByForeignKeyMasterTBracketKeyAsync(pk, databaseHelper);
+		}
+
+
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyTBracketSizeKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return SelectAllByForeignKeyTBracketSizeKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyTBracketSizeKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return await SelectAllByForeignKeyTBracketSizeKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static int SelectAllCountByForeignKeyTBracketSizeKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return SelectAllCountByForeignKeyTBracketSizeKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<int> SelectAllCountByForeignKeyTBracketSizeKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return await SelectAllCountByForeignKeyTBracketSizeKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyTBracketSizeKeyPaged(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return SelectAllByForeignKeyTBracketSizeKeyPaged(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyTBracketSizeKeyPagedAsync(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return await SelectAllByForeignKeyTBracketSizeKeyPagedAsync(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool DeleteAllByForeignKeyTBracketSizeKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return DeleteAllByForeignKeyTBracketSizeKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TBracketSizePrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAllByForeignKeyTBracketSizeKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TBracketSizePrimaryKey(key);
+			return await DeleteAllByForeignKeyTBracketSizeKeyAsync(pk, databaseHelper);
+		}
+
+
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyTSportKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return SelectAllByForeignKeyTSportKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyTSportKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return await SelectAllByForeignKeyTSportKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static int SelectAllCountByForeignKeyTSportKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return SelectAllCountByForeignKeyTSportKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will count row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class Task<TTournaments></returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<int> SelectAllCountByForeignKeyTSportKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return await SelectAllCountByForeignKeyTSportKeyAsync(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static TTournaments SelectAllByForeignKeyTSportKeyPaged(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return SelectAllByForeignKeyTSportKeyPaged(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will get row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be fetched.</param>
+		/// <param name="pageSize" type="int">Number of records returned.</param>
+		/// <param name="pageNumber" type="int">The page number returned.</param>
+		/// <param name="orderByStatement" type="string">The field value to number</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of class TTournaments</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<TTournaments> SelectAllByForeignKeyTSportKeyPagedAsync(Guid? key, int pageNumber, int pageSize, string orderByStatement, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return await SelectAllByForeignKeyTSportKeyPagedAsync(pk, pageNumber, pageSize, orderByStatement, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static bool DeleteAllByForeignKeyTSportKey(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return DeleteAllByForeignKeyTSportKey(pk, databaseHelper);
+		}
+
+		/// <summary>
+		/// This method will delete row(s) asynchronously from the database using the value of the field specified 
+		/// along with the details of the child table.
+		/// </summary>
+		///
+		/// <param name="key" type="TSportPrimaryKey">Primary Key information based on which data is to be deleted.</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>object of boolean type as an indicator for operation success .</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
+		/// 
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<bool> DeleteAllByForeignKeyTSportKeyAsync(Guid? key, DatabaseHelper? databaseHelper = null)
+		{
+			var pk = new TSportPrimaryKey(key);
+			return await DeleteAllByForeignKeyTSportKeyAsync(pk, databaseHelper);
+		}
+
 		#endregion	
 		
 		#region Methods (Private)
@@ -4423,7 +5592,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4454,6 +5623,16 @@ namespace Ignyte.MOTB.DataLayer
 				obj.DateTimeEnd = rdr.GetDateTime(rdr.GetOrdinal(TTournamentFields.DateTimeEnd));
 			}
 			
+			if (!rdr.IsDBNull(rdr.GetOrdinal(TTournamentFields.EntryStartDateTime)))
+			{
+				obj.EntryStartDateTime = rdr.GetDateTime(rdr.GetOrdinal(TTournamentFields.EntryStartDateTime));
+			}
+			
+			if (!rdr.IsDBNull(rdr.GetOrdinal(TTournamentFields.EntryEndDateTime)))
+			{
+				obj.EntryEndDateTime = rdr.GetDateTime(rdr.GetOrdinal(TTournamentFields.EntryEndDateTime));
+			}
+			
 
 		}
 
@@ -4470,7 +5649,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4503,7 +5682,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4546,7 +5725,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			11/15/2024 1:58:19 PM				Created function
+		/// DLGenerator			08/13/2025 2:14:54 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///
@@ -4619,6 +5798,18 @@ namespace Ignyte.MOTB.DataLayer
 			  dh.AddParameter("@DateTimeEnd", _dateTimeEnd);
 			else
 			  dh.AddParameter("@DateTimeEnd", DBNull.Value );
+
+			// Pass the value of '_entryStartDateTime' as parameter 'EntryStartDateTime' of the stored procedure.
+			if(_entryStartDateTime is not null)
+			  dh.AddParameter("@EntryStartDateTime", _entryStartDateTime);
+			else
+			  dh.AddParameter("@EntryStartDateTime", DBNull.Value );
+
+			// Pass the value of '_entryEndDateTime' as parameter 'EntryEndDateTime' of the stored procedure.
+			if(_entryEndDateTime is not null)
+			  dh.AddParameter("@EntryEndDateTime", _entryEndDateTime);
+			else
+			  dh.AddParameter("@EntryEndDateTime", DBNull.Value );
 
 			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
 			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);

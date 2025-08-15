@@ -44,7 +44,7 @@
         <p>Loading Fantasy Entry App...</p>
     </StaticText>
 }
-else if (vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null || vmGroup.Model == null)
+else if (vm.Model == null || CurrentTournament == null || isSaveEntryActionAllowed == null || vmGroup.Model == null)
 {
     <StaticText>
         <p>Loading Fantasy Entry Data...</p>
@@ -65,7 +65,7 @@ else
                                     <div class="individual-group-section-title">
                                         <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())"
                                                                Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</TelerikButton>
@@ -104,7 +104,7 @@ else
                                     <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                         <div class="view-bracket-button-section">
                                             <span class="d-block">&nbsp;</span>
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
                                             }
@@ -159,7 +159,7 @@ else
                                                             </div>
 
                                                             <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
-                                                                @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                                                @if (EnabledForNewEntry())
                                                                 {
                                                                     <button type="button" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
                                                                         <i class=@IsTeamSelectedIClass(team)></i>
@@ -190,7 +190,7 @@ else
                                                 <h4>$@TotalFantasyValue/ @fantasyTournamentSalaryCap </h4>
                                             </div>
                                             <div class="col-2">
-                                                @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                                @if (EnabledForNewEntry())
                                                 {
                                                     <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="Remove all teams">
                                                         <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
@@ -214,7 +214,7 @@ else
                                                 </div>
                                                 <div class="col-2 px-0">$@team.FantasyValue</div>
                                                 <div class="col-2">
-                                                    @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                                    @if (EnabledForNewEntry())
                                                     {
                                                         <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
                                                             <i class="fa-sharp fa-solid fa-minus fa-xl"></i>

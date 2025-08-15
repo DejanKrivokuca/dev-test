@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.Entries.Model;
+﻿using Ignyte.MOTB.DataAccess.Entries.Entries.Model;
+using Ignyte.MOTB.DataAccess.Entries.Model;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Model;
 using Ignyte.MOTB.DataAccess.FantasyEntries.Query;
 
@@ -31,7 +32,8 @@ namespace Ignyte.MOTB.DataAccess.Entries.FantasyEntries
         int FetchPagedTotalCount(FantasyEntryListQueryPageObject fantasyEntryListQueryPageObject);
 
         Task<FantasyEntryDTO> FetchAsync(Guid key);
-        EntryActionModel InsertIsAllowed(Guid identityUserId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
+        EntryActionModel InsertIsAllowed(EntryActionCheck enntryActionCheck);
+        EntryActionModel UpdateIsAllowed(EntryActionCheck enntryActionCheck);
 
         List<(Guid WinnerTeamKey, string WinnerTeamName)> FetchWinnersForEntry(Guid key);
         Task<List<(Guid WinnerTeamKey, string WinnerTeamName)>> FetchWinnersForEntryAsync(Guid key);

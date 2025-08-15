@@ -4,6 +4,7 @@ using Csla.Rules.CommonRules;
 using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Tournaments;
@@ -42,6 +43,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             TBracketSizeKey = data.TBracketSizeKey;
             BracketSize = data.BracketSize;
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+            EntryStartDateTime = data.EntryStartDateTime;
+            EntryEndDateTime = data.EntryEndDateTime;
             LoadProperty(TournamentToTeamItemsProperty, childDataPortal.FetchChild(data.Key));
             GameType = data.GameType;
             TotalEntryCount = data.TotalEntryCount;
@@ -110,6 +113,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     Name = Name,
                     DateTimeStart = DateTimeStart,
                     DateTimeEnd = DateTimeEnd,
+                    EntryStartDateTime = EntryStartDateTime,
+                    EntryEndDateTime = EntryEndDateTime,
                     Year = Year,
                     TSportKey = TSportKey,
                     TBracketSizeKey = TBracketSizeKey,
@@ -172,6 +177,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     Name = Name,
                     DateTimeStart = DateTimeStart,
                     DateTimeEnd = DateTimeEnd,
+                    EntryStartDateTime = EntryStartDateTime,
+                    EntryEndDateTime = EntryEndDateTime,
                     Year = Year,
                     TSportKey = TSportKey,
                     MasterTBracketKey = MasterTBracketKey,
@@ -224,6 +231,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     Name = Name,
                     DateTimeStart = DateTimeStart,
                     DateTimeEnd = DateTimeEnd,
+                    EntryStartDateTime = EntryStartDateTime,
+                    EntryEndDateTime = EntryEndDateTime,
                     Year = Year,
                     TSportKey = TSportKey,
                     MasterTBracketKey = MasterTBracketKey,

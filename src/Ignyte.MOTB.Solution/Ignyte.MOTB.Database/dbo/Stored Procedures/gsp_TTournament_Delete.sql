@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_Delete
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	17/12/2024 10:33:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	13/08/2025 14:14:54
 
 INPUTS	: 
 		@Key uniqueidentifier  

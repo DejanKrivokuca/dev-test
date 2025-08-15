@@ -13,10 +13,27 @@
     [LastUpdatedBy]       VARCHAR (50)     NULL,
     [Source]              VARCHAR (50)     CONSTRAINT [DF_TTournament_Source] DEFAULT (app_name()) NOT NULL,
     [DateTimeEnd]         DATETIME2 (7)    NULL,
-    CONSTRAINT [PK_TTournament] PRIMARY KEY CLUSTERED ([Key] ASC),
+    [EntryStartDateTime]  DATETIME2 (7)    NULL,
+    [EntryEndDateTime]    DATETIME2 (7)    NULL,
+    CONSTRAINT [PK_TTournament] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TTournament_TBracket] FOREIGN KEY ([MasterTBracketKey]) REFERENCES [dbo].[TBracket] ([Key]),
     CONSTRAINT [FK_TTournament_TBracketSize] FOREIGN KEY ([TBracketSizeKey]) REFERENCES [dbo].[TBracketSize] ([Key]),
     CONSTRAINT [FK_TTournament_TSport] FOREIGN KEY ([TSportKey]) REFERENCES [dbo].[TSport] ([Key]),
     CONSTRAINT [UQ_TTournament_YearName] UNIQUE NONCLUSTERED ([Year] ASC, [Name] ASC)
 );
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TTournament_TSportKey]
+    ON [dbo].[TTournament]([TSportKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TTournament_TBracketSizeKey]
+    ON [dbo].[TTournament]([TBracketSizeKey] ASC);
+
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TTournament_MasterTBracketKey]
+    ON [dbo].[TTournament]([MasterTBracketKey] ASC);
 

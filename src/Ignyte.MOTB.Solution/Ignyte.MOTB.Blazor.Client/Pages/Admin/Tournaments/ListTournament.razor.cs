@@ -29,8 +29,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
         private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
         public string? Year => "Year";
-        public string? DateTimeStart => "DateTime start";
-        public string? DateTimeEnd => "DateTime end";
+        public string? DateTimeStart => "Start";
+        public string? DateTimeEnd => "End";
+
+        public string? EntryStartDateTime => "Entry Start";
+        public string? EntryEndDateTime => "Entry End";
+        
 
         public string? MaxEntriesPerPlayer => "Max entries per player";
 

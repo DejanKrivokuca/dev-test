@@ -50,6 +50,8 @@ else
                         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
                         <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>
                         <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeEnd))" IsRequiredField="false"></DateInputRow>
+                        <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.EntryStartDateTime))" IsRequiredField="false"></DateInputRow>
+                        <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.EntryEndDateTime))" IsRequiredField="false"></DateInputRow>
                         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></IntegerInputRow>
 
                         <div class="col-md-6 mb-4">

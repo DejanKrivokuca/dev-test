@@ -372,7 +372,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     if (dbTournament != null)
                     {
                         tournamentName = dbTournament.Name;
-                        isEntryValidForEdit = dbTournament is { IsStarted: false, IsFinished: false };
+                        isEntryValidForEdit = dbTournament.IsEntryCRUDAllowed;
                     }
                 }
             }

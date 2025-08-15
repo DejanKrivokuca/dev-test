@@ -111,5 +111,19 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             get => GetProperty(GamesFinishedCountProperty);
             private set => LoadProperty(GamesFinishedCountProperty, value);
         }
+
+        public static readonly PropertyInfo<DateTime> EntryStartDateTimeProperty = RegisterProperty<DateTime>(c => c.EntryStartDateTime);
+        public DateTime? EntryStartDateTime
+        {
+            get => GetProperty(EntryStartDateTimeProperty);
+            private set => LoadProperty(EntryStartDateTimeProperty, value);
+        }
+
+        public static readonly PropertyInfo<DateTime> EntryEndDateTimeProperty = RegisterProperty<DateTime>(c => c.EntryEndDateTime);
+        public DateTime? EntryEndDateTime
+        {
+            get => GetProperty(EntryEndDateTimeProperty);
+            private set => LoadProperty(EntryEndDateTimeProperty, value);
+        }
     }
 }

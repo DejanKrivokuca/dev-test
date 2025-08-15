@@ -46,7 +46,7 @@
         <p>Loading Traditional Entry App...</p>
     </StaticText>
 }
-else if (traditionalEntryViewModel.Model == null || CurrentTournament == null || isCreateActionAllowed == null || vmGroup.Model == null)
+else if (traditionalEntryViewModel.Model == null || CurrentTournament == null || isSaveEntryActionAllowed == null || vmGroup.Model == null)
 {
     <StaticText>
         <p>Loading Traditional Entry Data...</p>
@@ -67,7 +67,7 @@ else
                                     <div class="individual-group-section-title">
                                         <h4 class="mb-3">@CurrentTournament?.Name Traditional Tournament Entry</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())">Pick For Me</TelerikButton>
                                                 <TelerikPopup @ref="@PopupRef"
@@ -107,7 +107,7 @@ else
                                     <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                         <div class="view-bracket-button-section">
                                             <span class="d-block">&nbsp;</span>
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <button class="create-btn" @onclick="SaveEntry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
                                             }

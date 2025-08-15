@@ -41,7 +41,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         private Guid _userId;
 
-        private bool? isCreateActionAllowed { get; set; }
+        private bool? isSaveEntryActionAllowed { get; set; }
 
         private bool? IsEntryOwner { get; set; } = true;
         private TelerikPopup? PopupRef { get; set; }
@@ -82,9 +82,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     if (groupToTournamentId != null)
                     {
                         await DataLoadForAddOperation();
-                        if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                        if (!(isSaveEntryActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
                         {
-                            TNS.ShowError("Maximum number of entries is already created");
+                            TNS.ShowError("Entry creation is not allowed.");
                         }
                     }
                 }
@@ -94,7 +94,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     await vm.RefreshAsync(() => randomPickEntryPortal.FetchAsync(Key));
                     _currentOperation = PageOperation.Edit;
                     await DataLoadForEditOperation(vm.Model);
-                    isCreateActionAllowed = true;
                 }
             }
         }
@@ -298,7 +297,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
             ea.ActionName = ActionService.Customer.RandomPickEntry.CreateAction;
             var randomPickEntryAction = await entryActionPortal.FetchAsync(ea);
-            this.isCreateActionAllowed = randomPickEntryAction.IsAllowed;
+            this.isSaveEntryActionAllowed = randomPickEntryAction.IsAllowed;
         }
 
         /// <summary>
@@ -320,6 +319,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 // Get all teams
                 tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
                 SelectedTeam = tournamentToTeams.FirstOrDefault(t => t.TTeamKey == randomPickEntry.TTeamKey);
+
+                // Validate if update action is allowed            
+                var ea = await entryActionPortal.CreateAsync();
+                ea.TIdentityUserId = await GetUserId();
+                ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+                ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey ?? Guid.Empty;
+                ea.ActionName = ActionService.Customer.RandomPickEntry.UpdateAction;
+                var randomPickUpdateEntryAction = await entryActionPortal.FetchAsync(ea);
+                this.isSaveEntryActionAllowed = randomPickUpdateEntryAction.IsAllowed;
             }
         }
 
@@ -330,9 +338,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="checkedTournament"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
+        private bool EnabledForNewEntry()
         {
-            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
+            return isSaveEntryActionAllowed ?? false;
         }
 
         private List<TournamentToTeam> ReorderTeams(List<TournamentToTeam> teams)

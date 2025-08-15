@@ -288,7 +288,19 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             private set => LoadProperty(GamesFinishedCountProperty, value);
         }
 
-        // Game Type Section Parameters - end
+        public static readonly PropertyInfo<DateTime?> EntryStartDateTimeProperty = RegisterProperty<DateTime?>(c => c.EntryStartDateTime, friendlyName: "Entry start date and time");
+        public DateTime? EntryStartDateTime
+        {
+            get => GetProperty(EntryStartDateTimeProperty);
+            set => SetProperty(EntryStartDateTimeProperty, value);
+        }
+
+        public static readonly PropertyInfo<DateTime?> EntryEndDateTimeProperty = RegisterProperty<DateTime?>(c => c.EntryEndDateTime, friendlyName: "Entry end date and time");
+        public DateTime? EntryEndDateTime
+        {
+            get => GetProperty(EntryEndDateTimeProperty);
+            set => SetProperty(EntryEndDateTimeProperty, value);
+        }
 
 
         [Create, RunLocal]

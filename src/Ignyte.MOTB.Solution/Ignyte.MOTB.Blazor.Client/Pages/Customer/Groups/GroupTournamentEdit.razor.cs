@@ -64,6 +64,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
+        private bool? isEntryEditActionAllowed { get; set; }
 
         private BracketSize? _selectedBracketSize = null;
 
@@ -123,7 +124,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
                         await vmGroup.RefreshAsync(() => groupDataPortal.FetchAsync(groupToTournament.TGroupKey));
 
-                        await IsCreateActionAllowed(groupToTournament);
+                        await AreCreateAndEditActionsAllowed(groupToTournament);
                     }
 
                     var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
@@ -171,13 +172,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <param name="groupToTournament"></param>
         /// <returns></returns>
         /// <exception cref="InvalidOperationException"></exception>
-        private async Task IsCreateActionAllowed(GroupToTournament groupToTournament)
+        private async Task AreCreateAndEditActionsAllowed(GroupToTournament groupToTournament)
         {
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
 
-            // Validate if create action is allowed            
+            this.isNewEntryCreateActionAllowed = await IsCreateActionAllowed(groupToTournament, gameTypeKey, officialTournamentToGameType);
+            this.isEntryEditActionAllowed = await IsEditActionAllowed(groupToTournament, gameTypeKey, officialTournamentToGameType);
+        }
+
+        private async Task<bool> IsCreateActionAllowed(GroupToTournament groupToTournament, Guid gameTypeKey, BusinessLayer.OfficialTournamentToGameType.OfficialTournamentToGameType officialTournamentToGameType)
+        {
+            // Validate if create acttion is allowed            
             var ea = await entryActionPortal.CreateAsync();
             ea.TIdentityUserId = await GetUserId();
             ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
@@ -201,7 +208,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
-            this.isNewEntryCreateActionAllowed = traditionalEntryAction.IsAllowed;
+            return traditionalEntryAction.IsAllowed;
+        }
+
+        private async Task<bool> IsEditActionAllowed(GroupToTournament groupToTournament, Guid gameTypeKey, BusinessLayer.OfficialTournamentToGameType.OfficialTournamentToGameType officialTournamentToGameType)
+        {
+            // Validate if create acttion is allowed            
+            var ea = await entryActionPortal.CreateAsync();
+            ea.TIdentityUserId = await GetUserId();
+            ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+            ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
+
+            if (gameTypeKey == EntityConstants.GameTypes.Traditional)
+            {
+                ea.ActionName = ActionService.Customer.TraditionalEntry.UpdateAction;
+            }
+            else if (gameTypeKey == EntityConstants.GameTypes.Fantasy)
+            {
+                ea.ActionName = ActionService.Customer.FantasyEntry.UpdateAction;
+            }
+            else if (gameTypeKey == EntityConstants.GameTypes.RandomPick)
+            {
+                ea.ActionName = ActionService.Customer.RandomPickEntry.UpdateAction;
+            }
+            else
+            {
+                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+            }
+
+            var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
+            return traditionalEntryAction.IsAllowed;
         }
 
         /// <summary>
@@ -485,7 +521,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     TNS.ShowSuccess($"{groupToTournamentTitle} successfully saved");
 
-                    await IsCreateActionAllowed(groupToTournamentViewModel.Model);
+                    await AreCreateAndEditActionsAllowed(groupToTournamentViewModel.Model);
                     StateHasChanged();
                 }
                 else
@@ -507,9 +543,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <param name="checkedTournament"></param>
         /// <param name="isAllowed"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
+        private bool EnabledForNewEntry()
         {
-            return checkedTournament is { IsStarted: false, IsFinished: false } && (isAllowed ?? false);
+            return isNewEntryCreateActionAllowed ?? false;
+        }
+
+        private bool EnabledEditForEntry()
+        {
+            return isEntryEditActionAllowed ?? false;
         }
 
         /// <summary>

@@ -97,7 +97,7 @@ else
                         </div>
                         <div class="col-xl">
                             <div class="view-bracket-button-section">
-                                @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                @if (EnabledForNewEntry())
                                 {
                                     @if (gameTypeName == "Traditional")
                                     {
@@ -210,7 +210,7 @@ else
                                                     }
                                                     else
                                                     {
-                                                        @if (EnabledForNewEntry(CurrentTournament, isNewEntryCreateActionAllowed))
+                                                        @if (EnabledEditForEntry())
                                                         {
                                                             <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
                                                             <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>

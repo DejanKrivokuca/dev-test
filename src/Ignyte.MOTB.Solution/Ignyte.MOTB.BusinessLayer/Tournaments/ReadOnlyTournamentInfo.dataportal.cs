@@ -23,6 +23,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             IsFinished = data.IsFinished;
             GamesFinishedCount = data.GamesFinishedCount;
             GamesTotalCount = data.GamesTotalCount;
+            EntryStartDateTime = data.EntryStartDateTime;
+            EntryEndDateTime = data.EntryEndDateTime;
         }
     }
 }

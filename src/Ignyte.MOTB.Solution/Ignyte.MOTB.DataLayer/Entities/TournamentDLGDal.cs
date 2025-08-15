@@ -247,6 +247,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Name = tournament.Name,
                         DateTimeStart = tournament.DateTimeStart,
                         DateTimeEnd = tournament.DateTimeEnd,
+                        EntryStartDateTime = tournament.EntryStartDateTime,
+                        EntryEndDateTime = tournament.EntryEndDateTime,
                         Year = tournament.Year,
                         TSportKey = tournament.TSportKey,
                         MasterTBracketKey = dbBracket.Key!.Value,
@@ -321,6 +323,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbTournament.TBracketSizeKey = tournament.TBracketSizeKey;
                         dbTournament.MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer;
                         dbTournament.LastUpdatedBy = tournament.LastUpdatedBy;
+                        dbTournament.EntryStartDateTime = tournament.EntryStartDateTime;
+                        dbTournament.EntryEndDateTime = tournament.EntryEndDateTime;
 
                         await dbTournament.UpdateAsync();
                     }
@@ -449,6 +453,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Name = tournament.Name,
                 DateTimeStart = tournament.DateTimeStart,
                 DateTimeEnd = tournament.DateTimeEnd,
+                EntryStartDateTime = tournament.EntryStartDateTime,
+                EntryEndDateTime = tournament.EntryEndDateTime,
                 Year = tournament.Year,
                 TSportKey = tournament.TSportKey,
                 SportName = dbSport?.Name ?? "",

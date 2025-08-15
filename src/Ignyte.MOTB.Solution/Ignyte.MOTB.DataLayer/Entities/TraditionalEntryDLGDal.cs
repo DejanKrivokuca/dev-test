@@ -8,6 +8,7 @@ using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Model;
 using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Query;
 using Ignyte.MOTB.DataAccess.Entries.Model;
+using Ignyte.MOTB.DataAccess.Entries.Entries.Model;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -300,7 +301,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
             try
             {
                 // Validate
-                var entryAction = this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty);
+                var entryActionCheck = new EntryActionCheck()
+                {
+                    ActionType = EntryActionType.Create,
+                    UserId = entry.TIdentityUserId,
+                    GroupToTournamentKey = entry.TGroupToTournamentKey ?? Guid.Empty,
+                    OfficialTournamentToGameTypeKey = entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty
+                };
+                var entryAction = this.InsertIsAllowed(entryActionCheck);
+
+                //var entryAction = this.InsertIsAllowed(entry.TIdentityUserId, entry.TGroupToTournamentKey ?? Guid.Empty, entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty);
                 if (!entryAction.IsAllowed)
                 {
                     throw new Exception("Maximum number of entries is already created");
@@ -459,7 +469,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             if (entry.TIdentityUserId.Equals(entry.AccessUserId) is false)
             {
-                    throw new Exception("User is not an owner of the entry!!!");
+                throw new Exception("User is not an owner of the entry!!!");
             }
 
             return Task.CompletedTask;
@@ -686,20 +696,52 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return string.Empty;
         }
 
-        public EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey)
+        public EntryActionModel InsertIsAllowed(EntryActionCheck entryActionCheck)
         {
-            var isInsertAllowed = false;
             // Validate
             // Current number of entries for user can not be bigger than it is set within group to tournament.
-            var dbGroupToTournament = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(groupToTournamentKey));
-            var predict = $"[{TTraditionalEntryFields.TIdentityUserId}]='{userId}' " +
-                $"AND [{TTraditionalEntryFields.TGroupToTournamentKey}]='{groupToTournamentKey}' " +
-                $"AND [{TTraditionalEntryFields.TOfficialTournamentToGameTypeKey}]='{officialTournamentToGameTypeKey}'";
+            return IsAllowed(entryActionCheck);
+        }
+
+        public EntryActionModel UpdateIsAllowed(EntryActionCheck entryActionCheck)
+        {
+            // Validate
+            // Update is only allowed within tournament entry CRUD time window
+            // Check for max entris is also done,current number of entries for user can not be bigger than it is set within group to tournament.
+            return IsAllowed(entryActionCheck);
+        }
+
+        private EntryActionModel IsAllowed(EntryActionCheck entryActionCheck)
+        {
+            var isAllowed = false;
+            var dbGroupToTournament = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(entryActionCheck.GroupToTournamentKey));
+            var predict = $"[{TTraditionalEntryFields.TIdentityUserId}]='{entryActionCheck.UserId}' " +
+                $"AND [{TTraditionalEntryFields.TGroupToTournamentKey}]='{entryActionCheck.GroupToTournamentKey}' " +
+                $"AND [{TTraditionalEntryFields.TOfficialTournamentToGameTypeKey}]='{entryActionCheck.OfficialTournamentToGameTypeKey}'";
             var totalEntries = VEntry.SelectAllCountByPredict(predict);
 
-            isInsertAllowed = totalEntries < dbGroupToTournament?.MaxEntriesPerPlayer;
+            var dbTournament = TTournament.SelectOne(new TTournamentPrimaryKey(dbGroupToTournament?.TTournamentKey ?? Guid.Empty));
 
-            return new EntryActionModel() { IsAllowed = isInsertAllowed, CreatedEntries = totalEntries, MaxEntries = dbGroupToTournament?.MaxEntriesPerPlayer ?? 0 };
+            switch (entryActionCheck.ActionType)
+            {
+                case EntryActionType.Create:
+                    isAllowed = (totalEntries < dbGroupToTournament?.MaxEntriesPerPlayer) && dbTournament.IsEntryCRUDAllowed;
+                    break;
+                case EntryActionType.Read:
+                    isAllowed = true;
+                    break;
+                case EntryActionType.Update:
+                    isAllowed = (totalEntries <= dbGroupToTournament?.MaxEntriesPerPlayer) && dbTournament.IsEntryCRUDAllowed;
+                    break;
+                case EntryActionType.Delete:
+                    isAllowed = false;
+                    break;
+                default:
+                    break;
+            }
+
+
+            return new EntryActionModel() { IsAllowed = isAllowed, CreatedEntries = totalEntries, MaxEntries = dbGroupToTournament?.MaxEntriesPerPlayer ?? 0 };
         }
     }
 }

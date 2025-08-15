@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private List<TraditionalEntry> traditionalEntries = new List<TraditionalEntry>();
         private bool IsModalLoading;
         private Guid _userId;
-        private bool? isCreateActionAllowed { get; set; }
+        private bool? isSaveEntryActionAllowed { get; set; }
 
         public bool? IsEntryOwner { get; set; } = true;
         private int _validToDays = -1;
@@ -96,9 +96,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     if (groupToTournamentId != null)
                     {
                         await DataLoadForAddOperation(groupToTournamentId);
-                        if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                        if (!(isSaveEntryActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
                         {
-                            TNS.ShowError("Maximum number of entries is already created");
+                            TNS.ShowError("Entry creation is not allowed.");
                         }
                     }
                 }
@@ -108,7 +108,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     _currentOperation = PageOperation.Edit;
                     await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(Key));
                     await DataLoadForEditOperation(traditionalEntryViewModel.Model);
-                    isCreateActionAllowed = true;
                 }
             }
         }
@@ -533,7 +532,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
             ea.ActionName = ActionService.Customer.TraditionalEntry.CreateAction;
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
-            this.isCreateActionAllowed = traditionalEntryAction.IsAllowed;
+            this.isSaveEntryActionAllowed = traditionalEntryAction.IsAllowed;
         }
 
         /// <summary>
@@ -563,6 +562,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 // Get Teams
                 var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
                 LoadDataTotheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+
+                // Validate if update action is allowed            
+                var ea = await entryActionPortal.CreateAsync();
+                ea.TIdentityUserId = await GetUserId();
+                ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+                ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey ?? Guid.Empty;
+                ea.ActionName = ActionService.Customer.TraditionalEntry.UpdateAction;
+                var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
+                this.isSaveEntryActionAllowed = traditionalEntryAction.IsAllowed;
             }
         }
 
@@ -729,9 +737,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="checkedTournament"></param>
         /// /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
+        private bool EnabledForNewEntry()
         {
-            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
+            return isSaveEntryActionAllowed ?? false;
         }
 
         string getCssUpdate(BracketDto.BracketData bracketData)

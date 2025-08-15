@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_Update
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	17/12/2024 10:33:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	13/08/2025 14:14:54
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -20,6 +20,8 @@ INPUTS	:
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
 		@DateTimeEnd datetime = null  
+		@EntryStartDateTime datetime = null  
+		@EntryEndDateTime datetime = null  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -43,6 +45,8 @@ CREATE PROCEDURE [dbo].[gsp_TTournament_Update]
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
 @DateTimeEnd datetime = null , 
+@EntryStartDateTime datetime = null , 
+@EntryEndDateTime datetime = null , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -73,7 +77,9 @@ SET
 	[CreatedBy] = @CreatedBy ,
 	[LastUpdatedBy] = @LastUpdatedBy ,
 	[Source] = @Source ,
-	[DateTimeEnd] = @DateTimeEnd
+	[DateTimeEnd] = @DateTimeEnd ,
+	[EntryStartDateTime] = @EntryStartDateTime ,
+	[EntryEndDateTime] = @EntryEndDateTime
 WHERE
 [Key] = @Key
 

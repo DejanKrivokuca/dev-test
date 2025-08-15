@@ -1,7 +1,7 @@
 //
 // Class	:	TTournament.cs
-// Author	:  	Ignyte Software © 2011 (DLG 5.0.12.0)
-// Date		:	11/15/2024 1:58:19 PM
+// Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
+// Date		:	13/08/2025 14:14:54
 //
 
 using System.Text.Json.Serialization;
@@ -43,6 +43,12 @@ namespace Ignyte.MOTB.DataLayer
 
         [JsonIgnore]
         public bool IsFinished => DateTimeEnd != null && DateTime.Now > DateTimeEnd;
+
+        [JsonIgnore]
+        public bool IsEntryCRUDAllowed =>
+                    EntryStartDateTime <= DateTime.Now &&
+                    EntryEndDateTime >= DateTime.Now &&
+                    DateTimeStart > DateTime.Now;
 
         #endregion
 

@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournament_Insert
 						
-AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.12.0)
-DATE	:	17/12/2024 10:33:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	13/08/2025 14:14:54
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -20,6 +20,8 @@ INPUTS	:
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
 		@DateTimeEnd datetime = null  
+		@EntryStartDateTime datetime = null  
+		@EntryEndDateTime datetime = null  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -43,6 +45,8 @@ CREATE PROCEDURE [dbo].[gsp_TTournament_Insert]
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
 @DateTimeEnd datetime = null , 
+@EntryStartDateTime datetime = null , 
+@EntryEndDateTime datetime = null , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -73,16 +77,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd] )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd],[EntryStartDateTime],[EntryEndDateTime] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd )
+	VALUES ( DEFAULT,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@EntryStartDateTime,@EntryEndDateTime )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd] )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd],[EntryStartDateTime],[EntryEndDateTime] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd )
+	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@EntryStartDateTime,@EntryEndDateTime )
 ELSE
-	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd] )
-	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd )
+	INSERT INTO [dbo].[TTournament]( [Key],[TSportKey],[MasterTBracketKey],[TBracketSizeKey],[Name],[Year],[DateTimeStart],[MaxEntriesPerPlayer],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[DateTimeEnd],[EntryStartDateTime],[EntryEndDateTime] )
+	VALUES ( @Key,@TSportKey,@MasterTBracketKey,@TBracketSizeKey,@Name,@Year,@DateTimeStart,@MaxEntriesPerPlayer,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateTimeEnd,@EntryStartDateTime,@EntryEndDateTime )
 
 
 -- Get the Error Code for the statment just executed

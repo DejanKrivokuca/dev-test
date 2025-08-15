@@ -1,3 +1,4 @@
+using Ignyte.MOTB.DataAccess.Entries.Entries.Model;
 using Ignyte.MOTB.DataAccess.Entries.FantasyEntries;
 using Ignyte.MOTB.DataAccess.Entries.Model;
 using Ignyte.MOTB.DataAccess.RandomPickEntries.Model;
@@ -26,7 +27,8 @@ namespace Ignyte.MOTB.DataAccess.RandomPickEntries
         Task<RandomPickEntryDTO> UpdateAsync(RandomPickEntryDTO randomPickEntry);
         Task<bool> DeleteAsync(Guid key);
         Task<bool> DeleteAsync(RandomPickEntryDTO entry);
-        EntryActionModel InsertIsAllowed(Guid userId, Guid groupToTournamentKey, Guid officialTournamentToGameTypeKey);
+        EntryActionModel InsertIsAllowed(EntryActionCheck enntryActionCheck);
+        EntryActionModel UpdateIsAllowed(EntryActionCheck enntryActionCheck);
     }
 }
 

@@ -40,5 +40,8 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
         public List<OfficialTournamentToGameTypeDTO> OfficialTournamentToGameTypeDTOList { get; set; }
         public int GamesTotalCount { get; set; }
         public int GamesFinishedCount { get; set; }
+
+        public DateTime? EntryStartDateTime { get; set; }
+        public DateTime? EntryEndDateTime { get; set; }
     }
 }

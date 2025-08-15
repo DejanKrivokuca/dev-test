@@ -1,20 +1,21 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.FantasyEntries;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType;
+using Ignyte.MOTB.BusinessLayer.Service;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
+using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
-using Telerik.Blazor.Components;
-using Ignyte.MOTB.BusinessLayer.FantasyEntries;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Microsoft.AspNetCore.Components.Web;
-using Ignyte.MOTB.BusinessLayer.Service;
-using Microsoft.Extensions.Logging;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
@@ -55,7 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private int _validToDays = -1;
 
         private Guid _userId;
-        private bool? isCreateActionAllowed { get; set; }
+        private bool? isSaveEntryActionAllowed { get; set; }
 
         public bool? IsEntryOwner { get; set; } = true;
         private TelerikPopup? PopupRef { get; set; }
@@ -91,9 +92,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     if (groupToTournamentId != null)
                     {
                         await DataLoadForAddOperation();
-                        if (!(isCreateActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
+                        if (!(isSaveEntryActionAllowed ?? false) && (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive))
                         {
-                            TNS.ShowError("Maximum number of entries is already created");
+                            TNS.ShowError("Entry creation is not allowed.");
                         }
                     }
                 }
@@ -103,7 +104,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     await vm.RefreshAsync(() => fantasyEntryPortal.FetchAsync(Key));
                     _currentOperation = PageOperation.Edit;
                     await DataLoadForEditOperation(vm.Model);
-                    isCreateActionAllowed = true;
                 }
             }
         }
@@ -638,8 +638,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
             ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameType.Key ?? Guid.Empty;
             ea.ActionName = ActionService.Customer.FantasyEntry.CreateAction;
-            var fantasyEntryAction = await entryActionPortal.FetchAsync(ea);
-            this.isCreateActionAllowed = fantasyEntryAction.IsAllowed;
+            var fantasyCreateEntryAction = await entryActionPortal.FetchAsync(ea);
+            this.isSaveEntryActionAllowed = fantasyCreateEntryAction.IsAllowed;
         }
 
         /// <summary>
@@ -669,6 +669,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 fantasyTournamentSalaryCap =
                     (await officialTournamentToGameTypePortal.FetchAsync(vm.Model.TOfficialTournamentToGameTypeKey))
                     .FantasySalaryCup ?? -1;
+
+                // Validate if update action is allowed            
+                var ea = await entryActionPortal.CreateAsync();
+                ea.TIdentityUserId = await GetUserId();
+                ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
+                ea.TOfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey ?? Guid.Empty;
+                ea.ActionName = ActionService.Customer.FantasyEntry.UpdateAction;
+                var fantasyUpdateEntryAction = await entryActionPortal.FetchAsync(ea);
+                this.isSaveEntryActionAllowed = fantasyUpdateEntryAction.IsAllowed;
             }
 
         }
@@ -754,9 +763,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// </summary>
         /// <param name="checkedTournament"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(Tournament? checkedTournament, bool? isAllowed)
+        private bool EnabledForNewEntry()
         {
-            return (checkedTournament is { IsStarted: false, IsFinished: false }) && (isAllowed ?? false);
+            return isSaveEntryActionAllowed ?? false;
         }
 
         private List<TournamentToTeam> ReorderTeams(List<TournamentToTeam> teams)

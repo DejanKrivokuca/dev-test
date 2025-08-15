@@ -43,7 +43,7 @@
         <p>Loading Random Pick Entry App...</p>
     </StaticText>
 }
-else if (vm.Model == null || CurrentTournament == null || isCreateActionAllowed == null || vmGroup.Model == null)
+else if (vm.Model == null || CurrentTournament == null || isSaveEntryActionAllowed == null || vmGroup.Model == null)
 {
     <StaticText>
         <p>Loading Random Pick Entry Entry Data...</p>
@@ -64,7 +64,7 @@ else
                                     <div class="individual-group-section-title">
                                         <h4 class="mb-3">@CurrentTournament.Name Random Pick Tournament Entry</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction"
                                                                Title="Randomly select team">Pick For Me</TelerikButton>
@@ -90,7 +90,7 @@ else
                                     <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                         <div class="view-bracket-button-section">
                                             <span class="d-block">&nbsp;</span>
-                                            @if (EnabledForNewEntry(CurrentTournament, isCreateActionAllowed))
+                                            @if (EnabledForNewEntry())
                                             {
                                                 <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
                                             }
