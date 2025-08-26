@@ -588,6 +588,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 {
                     var masterGame = masterBracketGames.FirstOrDefault(g => g.RoundNumber == game.RoundNumber && g.GameNumber == game.GameNumber);
                     game.MasterBracketWinnerTTeamKey = masterGame?.WinnerTTeamKey ?? Guid.Empty;
+                    game.Team1Score = masterGame?.Team1Score;
+                    game.Team2Score = masterGame?.Team2Score;
                 }
 
                 // Validate if update action is allowed            
