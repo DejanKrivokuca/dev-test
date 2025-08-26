@@ -1,35 +1,32 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Csla.Blazor;
+
+using Ignyte.MOTB.Blazor.Client.Components;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 
 using Newtonsoft.Json;
-using Stripe;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class EditGroupPrivate : CustomComponentBase
     {
+        [Parameter] public EventCallback<string> PricingChanged { get; set; }
+
         public string WarningMessage { get; set; } = "";
 
         private string _renderMode = "unknown";
 
-        [Parameter]
-        public List<Group> Groups { get; set; } = new List<Group>();
-
         private PageOperation _currentOperation = PageOperation.Edit;
-
-        public HttpClient Http { get; set; }
+        private bool _validSelection;
 
         private string SelectedPricing { get; set; } = "free";
-
-
-        private List<SubscriptionOption> _subscriptionOptions;
+        public PricingOptionsComponent? PricingRef { get; set; }
 
         public EditGroupPrivate()
         {
-            _subscriptionOptions = [];
-
-            this.Http = new HttpClient();
         }
 
         protected override async Task OnInitializedAsync()
@@ -37,115 +34,59 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await base.OnInitializedAsync();
             await StateManagerInstance.InitializeAsync();
 
-            _subscriptionOptions = new List<SubscriptionOption>
-            {
-                new SubscriptionOption
-                {
-                    SubscriptionType = Constants.StripeExtensions.Type.Free,
-                    MembersUpTo = GroupMaxFreeMembers,
-                    Price = await GetPriceForStripePlan()
-                },
-                new SubscriptionOption
-                {
-                    SubscriptionType = Constants.StripeExtensions.Type.Standard,
-                    MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                    Price =  await GetPriceForStripePlan(StripePlanStandardYearlySubscription)
-                }
-            };
-
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vmGroupPrivate.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+            vmGroupPrivate.ModelPropertyChanged += async (s, e) =>
+            {
+                await InvokeAsync(StateHasChanged);
+            };
+            
+            vmGroupPrivateJoinToTournament.ModelPropertyChanged += async (s, e) =>
+            {
+                await InvokeAsync(StateHasChanged);
+            };
 
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
+            await vmGroupPrivateJoinToTournament.RefreshAsync(() => groupPrivateJoinToTournamentPortal.CreateAsync());
             _currentOperation = PageOperation.Add;
         }
 
         /// <summary>
-        /// Get the price for the subscription plan
+        /// 
         /// </summary>
-        /// <param name="stripePlanKey"></param>
         /// <returns></returns>
-        /// <exception cref="ApplicationException"></exception>
-        private async Task<MarkupString> GetPriceForStripePlan(Guid? stripePlanKey = null)
-        {
-            try
-            {
-                if (stripePlanKey == null)
-                {
-                    return
-                        $"<h5>{Constants.StripeExtensions.Type.Free.ToPascalCase()}</h5>".AsMarkup();
-                }
-
-                Price? stripePlanPrice = null;
-                var stripePlan = await stripePlanPortal.FetchAsync(stripePlanKey);
-
-                if (stripePlan == null)
-                {
-                    Logger.LogError("Failed to fetch stripe plan data");
-                    TNS.ShowError($"Failed to fetch stripe plan data");
-                    return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
-                }
-
-                await InvokeAsync(async () =>
-                {
-                    var response =
-                        await Http.GetAsync(
-                            $"{NavigationManagerInstance.BaseUri}api/stripe/price/{stripePlan.StripeKey}");
-
-                    if (response.IsSuccessStatusCode)
-                    {
-                        stripePlanPrice =
-                            JsonConvert.DeserializeObject<Price>(await response.Content.ReadAsStringAsync());
-                    }
-                    else
-                    {
-                        // Handle failure (e.g., show an error message)
-                        var error = await response.Content.ReadAsStringAsync();
-                        throw new ApplicationException($"Error sending invite: {error}");
-                    }
-
-                });
-
-                if (stripePlanPrice == null) return Constants.StripeExtensions.Type.Free.ToPascalCase().AsMarkup();
-
-
-                // use your new extension here:
-                var currencySign = stripePlanPrice.Currency.ToCurrencySign();
-                var amountDecimal = stripePlanPrice.UnitAmountDecimal / 100;
-
-                if (stripePlanKey == StripePlanStandardPerTournamentFee)
-                {
-                    return
-                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Tournament</span></sub></h5>".AsMarkup();
-
-                }
-                else
-                {
-                    return
-                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Year</span></sub></h5>".AsMarkup();
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError("Failed to fetch group data.{ExceptionObject}", ex);
-                TNS.ShowError($"Failed to fetch stripe plan data {ex.Message}");
-                return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
-            }
-        }
-
         public async Task ClickSave()
         {
-            vmGroupPrivate.Model.IsPublic = false;
-
-            if (Groups.Any(group => group.ShortName == vmGroupPrivate.Model.ShortName))
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
             {
-                WarningMessage = $"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.";
-                TNS.ShowError(WarningMessage);
-                Logger.LogError("The ShortName '{ExceptionObject}' already exists.", vmGroupPrivate.Model.ShortName);
-                return;
+                var shortNameExist = await CheckIfShortNameExist(vmGroupPrivateJoinToTournament.Model.ShortName ?? string.Empty);
+
+                vmGroupPrivateJoinToTournament.Model.IsPublic = false;
+                if (shortNameExist)
+                {
+                    WarningMessage =
+                        $"The ShortName '{vmGroupPrivateJoinToTournament.Model.ShortName}' already exists.";
+                    TNS.ShowError(WarningMessage);
+                    Logger.LogError("The ShortName '{ExceptionObject}' already exists.",
+                        vmGroupPrivateJoinToTournament.Model.ShortName);
+                    return;
+                }
+            }
+            else
+            {
+                var shortNameExist = await CheckIfShortNameExist(vmGroupPrivate.Model.ShortName ?? string.Empty);
+                
+                vmGroupPrivate.Model.IsPublic = false;
+
+                if (shortNameExist)
+                {
+                    WarningMessage = $"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.";
+                    TNS.ShowError(WarningMessage);
+                    Logger.LogError("The ShortName '{ExceptionObject}' already exists.",
+                        vmGroupPrivate.Model.ShortName);
+                    return;
+                }
             }
 
             try
@@ -155,8 +96,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmGroupPrivate.Model.CreatedBy = await GetUserName();
-                        await vmGroupPrivate.SaveAsync();
+                        if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+                        {
+                            vmGroupPrivateJoinToTournament.Model.CreatedBy = await GetUserName();
+                            await vmGroupPrivateJoinToTournament.SaveAsync();
+                        }
+                        else
+                        {
+                            vmGroupPrivate.Model.CreatedBy = await GetUserName();
+                            await vmGroupPrivate.SaveAsync();
+                        }
+
                         break;
                     case PageOperation.Edit:
                         vmGroupPrivate.Model.LastUpdatedBy = await GetUserName();
@@ -166,24 +116,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         break;
                 }
 
-                if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Add)
+                if ((vmGroupPrivate.Exception == null || vmGroupPrivateJoinToTournament.Exception == null) &&
+                    _currentOperation == PageOperation.Add)
                 {
                     NavigateOnGroupCreate();
-                } 
-                else if (vmGroupPrivate.Exception == null && _currentOperation == PageOperation.Edit)
+                }
+                else if ((vmGroupPrivate.Exception == null || vmGroupPrivateJoinToTournament.Exception == null) &&
+                         _currentOperation == PageOperation.Edit)
                 {
                     NavigationManagerInstance
-                    .NavigateTo(
-                        NavigationManagerInstance
-                            .GetUriWithQueryParameters($"/customer/dashboard",
-                                new Dictionary<string, object?>
-                                {
-                                    ["successSave"] = true
-                                }));
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/customer/dashboard",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successSave"] = true
+                                    }));
                 }
                 else
                 {
-                    Logger.LogError("Private Group save failed: '{ExceptionObject}'", vmGroupPrivate.ViewModelErrorText);
+                    Logger.LogError("Private Group save failed: '{ExceptionObject}'",
+                        vmGroupPrivate.ViewModelErrorText);
                     TNS.ShowError($"Private Group save failed: {vmGroupPrivate.ViewModelErrorText}");
                 }
 
@@ -195,6 +148,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 WarningMessage = "An error occurred while saving. Please try again.";
                 TNS.ShowError(WarningMessage);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortName"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfShortNameExist(string shortName)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                ShortNameSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
         }
 
         /// <summary>
@@ -218,34 +190,152 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                 case Constants.StripeExtensions.Type.PerTournamentFee:
                     // standard → tournament‐level checkout
-                    NavigationManagerInstance
-                        .NavigateTo($"/customer/stripePaymentStandardPerTournament/{vmGroupPrivate.Model.Key}");
+                    NavigationManagerInstance.NavigateTo(
+                        $"/customer/stripePaymentStandardPerTournament/{vmGroupPrivateJoinToTournament.Model.Key}");
                     break;
 
                 case Constants.StripeExtensions.Type.Standard:
                     // standard → tournament‐level checkout
-                    NavigationManagerInstance
-                        .NavigateTo($"/customer/stripePaymentStandard/{vmGroupPrivate.Model.Key}");
+                    NavigationManagerInstance.NavigateTo($"/customer/stripePaymentStandard/{vmGroupPrivate.Model.Key}");
                     break;
 
                 case Constants.StripeExtensions.Type.Extended:
                     // extended → yearly checkout
-                    NavigationManagerInstance
-                        .NavigateTo($"/customer/stripePaymentExtended/{vmGroupPrivate.Model.Key}");
+                    NavigationManagerInstance.NavigateTo($"/customer/stripePaymentExtended/{vmGroupPrivate.Model.Key}");
                     break;
             }
         }
 
-        private void CheckSelected()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="pricingModel"></param>
+        /// <returns></returns>
+        private async Task OnPricingChanged(string pricingModel)
         {
-            Console.WriteLine(SelectedPricing);
+            SelectedPricing = pricingModel;
+            await PricingChanged.InvokeAsync(pricingModel);
         }
-    }
 
-    public class SubscriptionOption
-    {
-        public string? SubscriptionType { get; set; }
-        public int MembersUpTo { get; set; }
-        public MarkupString? Price { get; set; }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="validSelectionState"></param>
+        private void OnValidSelectionChanged(bool validSelectionState)
+        {
+            _validSelection = validSelectionState;
+            if (validSelectionState)
+            {
+                vmGroupPrivateJoinToTournament.Model.TTournamentKey = PricingRef?.SelectedTournamentKey ?? Guid.Empty;
+                vmGroupPrivateJoinToTournament.Model.TGameTypeKey = PricingRef?.SelectedGameTypeKey ?? Guid.Empty;
+                vmGroupPrivateJoinToTournament.Model.MaxEntriesPerPlayer = PricingRef?.MaxEntriesPerPlayer ?? 1;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private bool ClickSaveDisabled()
+        {
+            var isDisabled = true;
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            {
+                isDisabled = !(_validSelection && vmGroupPrivateJoinToTournament.Model.IsSavable);
+            }
+            else
+            {
+                isDisabled = !(_validSelection && vmGroupPrivate.Model.IsSavable);
+            }
+
+            return isDisabled;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private IPropertyInfo GetGroupNameParameter()
+        {
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            {
+                return vmGroupPrivateJoinToTournament.GetPropertyInfo(() => vmGroupPrivateJoinToTournament.Model.Name);
+            }
+            else
+            {
+                return vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.Name);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private IPropertyInfo GetGroupShortNameParameter()
+        {
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            {
+                return vmGroupPrivateJoinToTournament.GetPropertyInfo(() => vmGroupPrivateJoinToTournament.Model.ShortName);
+            }
+            else
+            {
+                return vmGroupPrivate.GetPropertyInfo(() => vmGroupPrivate.Model.ShortName);
+            }
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private string GetGroupShortName()
+        {
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            {
+                return vmGroupPrivateJoinToTournament.Model.ShortName ?? string.Empty;
+            }
+            else
+            {
+                return vmGroupPrivate.Model.ShortName ?? string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private string GetCancelButtonName()
+        {
+            string returnValue;
+            if (SelectedPricing == Constants.StripeExtensions.Type.Free)
+            {
+                returnValue = "Back to Groups";
+            }
+            else
+            {
+                returnValue = "Cancel";
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private string GetPayButtonName()
+        {
+            string returnValue;
+            if (SelectedPricing == Constants.StripeExtensions.Type.Free)
+            {
+                returnValue = "Save group";
+            }
+            else
+            {
+                returnValue = "Pay";
+            }
+
+            return returnValue;
+        }
     }
 }

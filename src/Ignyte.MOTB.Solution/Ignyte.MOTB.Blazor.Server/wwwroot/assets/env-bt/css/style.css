@@ -54,12 +54,15 @@
     --col-prussian-washed-dark: #1e4259;
     --col-basic: var(--col-red-light-washed);
     --col-basic-dark: var(--col-red-light-washed-dark);
+    --col-basic-darker: #661b17;
+    --col-basic-darkest: #260a09;
     --col-body-bg: var(--col-darkest-gray);
     --col-basic-secondary-lightest: #00a7cc;
     --col-basic-secondary-lighter: #008aa8;
     --col-basic-secondary-light: var(--col-prussian-washed-light);
     --col-basic-secondary: var(--col-prussian-washed);
     --col-basic-secondary-dark: var(--col-prussian-washed-dark);
+    --col-basic-secondary-darker: #112633;
     --col-table-bg-dark-gray: #303133;
     --col-table-head-gray: #606366;
     --col-table-td: #cfd1e5;
@@ -149,7 +152,7 @@ ol {
 a {
     text-decoration: none;
     outline: none;
-    color: #4b5460;
+    color: var(--col-basic-secondary-lighter);
 }
 
     a:focus {
@@ -715,6 +718,295 @@ body > .main-wrapper {
 }
 
 /* banner css end */
+
+/* Banner BS start */
+.home-page-main-banner .carousel-item > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    height: 32rem;
+}
+
+.home-page-main-banner .carousel-control-next,
+.home-page-main-banner .carousel-control-prev {
+    z-index: 100;
+}
+
+.home-page-main-banner .carousel-item {
+    height: 300px;
+}
+
+.home-page-main-banner .carousel-control-next-icon,
+.home-page-main-banner .carousel-control-prev-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    transition: all 0.2s ease-in-out;
+    background-size: 75%;
+    background-position: 60% 50%;
+}
+
+    .home-page-main-banner .carousel-control-next-icon:hover,
+    .home-page-main-banner .carousel-control-prev-icon:hover {
+        background-color: rgba(0,140,214,1);
+    }
+
+.home-page-main-banner .carousel-control-prev-icon {
+    background-position: 30% 50%;
+}
+
+.home-page-main-banner .carousel-control-next-icon {
+    background-position: 70% 50%;
+}
+
+@media (max-width: 575.98px) {
+    .home-page-main-banner .carousel-control-next-icon,
+    .home-page-main-banner .carousel-control-prev-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (min-width: 768px) {
+    .home-page-main-banner .carousel-item {
+        height: 400px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .home-page-main-banner .carousel-item {
+        height: 495px;
+    }
+}
+/* Banner BS end */
+
+
+/* pricing-options-section css start */
+
+.pricing-options-section {
+    margin: 60px 0px;
+}
+
+    .pricing-options-section .section-title-text h4 {
+        font-family: 'Tw Cen MT', sans-serif;
+        font-weight: bold;
+        font-size: 36px;
+        color: var(--col-white);
+        margin-bottom: 20px;
+    }
+
+    .pricing-options-section .section-title-text h5 {
+        color: var(--col-white);
+        font-size: 21px;
+        font-weight: 600;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+
+.pricing-option-card {
+    border-radius: 20px;
+    border: solid 1px var(--col-dark-gray);
+    padding: 25px;
+    background: var(--col-darker-gray);
+    height: 100%;
+    box-shadow: 0px 3px 8px 0 rgba(0, 0, 0, 0.7);
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+    .pricing-option-card h3,
+    .pricing-option-card h4,
+    .pricing-option-card h5 {
+        margin-bottom: 30px;
+    }
+
+        .pricing-option-card h3 > .badge {
+            margin-bottom: 30px;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .pricing-option-card h3 .badge.text-primary,
+        .pricing-option-card h3 .badge.border-primary {
+            color: var(--col-basic-secondary-lighter) !important;
+            border-color: var(--col-basic-secondary-lighter) !important;
+        }
+
+    .pricing-option-card h4 {
+        font-size: 16px;
+        font-weight: 400;
+        color: var(--col-lighter-gray);
+    }
+
+    .pricing-option-card h5 {
+        color: var(--col-white);
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+        .pricing-option-card h5 > span {
+            color: var(--col-light-gray);
+            font-size: 16px;
+            font-weight: 400;
+            display: inline-block;
+            letter-spacing: 0.02em;
+            padding: 0 3px;
+        }
+
+    .pricing-option-card ul {
+        display: block;
+        margin: 20px 0 40px 0;
+    }
+
+        .pricing-option-card ul li {
+            margin-bottom: 20px;
+            display: block;
+            position: relative;
+            padding-left: 28px;
+            line-height: 1.2;
+        }
+
+            .pricing-option-card ul li::before {
+                position: absolute;
+                content: "";
+                left: 0;
+                top: 3px;
+                font-family: 'Font Awesome 6 Pro';
+                font-size: 14px;
+                font-variant: normal;
+                line-height: 1;
+                display: inline-block;
+                text-rendering: auto;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                content: "\f00c";
+                font-weight: 900;
+                color: var(--col-basic);
+            }
+
+/* Customer Group Pricing */
+
+.group-pricing.pricing-options-section {
+    margin-top:0;
+}
+
+.group-pricing .pricing-option-card {
+    cursor: pointer;
+    position: relative;
+}
+
+    .group-pricing .pricing-option-card::before {
+        cursor: pointer;
+        content: "";
+        display: inline-block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        height: 26px;
+        width: 26px;
+        border-radius: 50%;
+        background-color: var(--col-darkest-gray);
+        box-shadow: inset 0 0 0 4px var(--col-darkest-gray);
+        border: solid 2px #627079;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .group-pricing .pricing-option-card:hover,
+    .group-pricing .pricing-option-card:active,
+    .group-pricing .pricing-option-card.poc-active {
+        box-shadow: 0px 3px 8px 0 rgba(0, 0, 0, 0.2), inset 0 0 0 2px var(--col-basic-secondary-light);
+    }
+
+    .group-pricing .pricing-option-card:active,
+    .group-pricing .pricing-option-card.poc-active {
+        box-shadow: 0px 3px 10px 0 rgba(0, 0, 0, 1), inset 0 0 0 2px var(--col-basic-secondary-lightest);
+    }
+
+        .group-pricing .pricing-option-card:hover::before {
+            border-color: var(--col-basic-secondary);
+            background-color: var(--col-basic-secondary-darker);
+        }
+
+        .group-pricing .pricing-option-card:active::before,
+        .group-pricing .pricing-option-card.poc-active::before {
+            border-color: var(--col-basic-secondary-light);
+            background-color: var(--col-basic-secondary-lightest);
+        }
+
+    .group-pricing .pricing-option-card.poc-active {
+        cursor: default;
+        z-index: 6 !important;
+    }
+
+.group-pricing .pricing-option-cards-row > div {
+    padding-top: 0 !important;
+}
+
+.group-pricing.pricing-option-card ul {
+    margin-bottom: 10px;
+}
+
+.group-pricing .pricing-option-card h3 {
+    color: var(--col-white);
+}
+
+.group-pricing .pricing-option-card.poc-active h3 {
+    color: var(--col-basic);
+}
+
+
+@media (min-width: 992px) {
+    .pricing-option-card {
+        border-radius: 30px;
+        box-shadow: 0px 3px 20px 0 rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+    }
+
+        .pricing-option-card.poc-unlimited,
+        .pricing-option-card.poc-center-card {
+            position: relative;
+            z-index: 5;
+        }
+
+    .pricing-option-cards-row [class*="col"] .pricing-option-card {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:first-child .pricing-option-card.poc-active {
+        margin-right: -3px;
+    }
+
+    .group-pricing .pricing-option-card.poc-center-card.poc-active {
+        margin-left: -2px;
+        margin-right: -2px;
+    }
+
+    .pricing-option-cards-row [class*="col"]:last-child .pricing-option-card.poc-active {
+        margin-left: -3px;
+    }
+
+    .group-pricing .pricing-option-card.poc-unlimited,
+    .group-pricing .pricing-option-card.poc-center-card {
+        border-radius: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:first-child .pricing-option-card {
+        border-top-right-radius: 0;
+        border-right: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:last-child .pricing-option-card {
+        border-top-left-radius: 0;
+        border-left: 0;
+    }
+}
+
+/* pricing-options-section css end */
 
 /* player-score-section css start */
 .player-score-section {
@@ -1838,6 +2130,10 @@ body > .main-wrapper {
         max-width: 1920px !important;
     }
 
+.main-wrapper > section > .container.container-max-w-1400 {
+    max-width: 1400px !important;
+}
+
 .sticky {
     top: 0 !important;
     background-color: var(--col-black);
@@ -2896,7 +3192,7 @@ body > .main-wrapper {
 }
 
     .url-text h5 {
-        color: #181E47;
+        color: var(--col-basic-secondary-light);
         font-size: 16px;
         font-weight: 400;
     }
@@ -6603,6 +6899,20 @@ html body .check-blue, html body div .check-blue, .check-blue {
     bottom: initial;
 }
 
+.motb-danger-note {
+    color: var(--col-white);
+    background-color: var(--col-basic-darkest);
+    border-color: var(--col-basic-dark);
+}
+
+.c-red-dark {
+    color: var(--col-basic-dark) !important;
+}
+
+.motb-danger-note .c-red-dark {
+    color: var(--col-basic) !important;
+}
+
 .motb-rounded-btn {
     border-radius: 9px !important;
 }
@@ -7037,6 +7347,15 @@ ul.blue-dot {
     border-color: var(--col-basic);
 }
 
+.text-primary {
+    color: var(--col-basic) !important;
+}
+
+.text-bg-primary,
+.bg-primary {
+    background-color: var(--col-basic) !important;
+}
+
 .form-check-input-lg {
     width: 1.25rem;
     height: 1.25rem;
@@ -7066,9 +7385,9 @@ ul.blue-dot {
     height: 1.5rem;
 }
 
-.btn-primary:active, .btn-primary:hover {
-    background: var(--col-basic-dark);
-    border-color: var(--col-basic-dark);
+.btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+    background: var(--col-basic-dark) !important;
+    border-color: var(--col-basic-dark) !important;
 }
 
 .btn-primary:focus {

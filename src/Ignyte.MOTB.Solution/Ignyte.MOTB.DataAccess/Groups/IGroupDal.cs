@@ -17,15 +17,16 @@ namespace Ignyte.MOTB.DataAccess.Groups
 
         GroupDTO Fetch(Guid key);
         Task<GroupDTO> FetchAsync(Guid key);
-        GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject GroupListQueryPageObject);
-        Task<GroupListWithTotalCountModel> FetchPagedAsync(GroupListQueryPageObject GroupListQueryPageObject);
+        GroupListWithTotalCountModel FetchPaged(GroupListQueryPageObject groupListQueryPageObject);
+        Task<GroupListWithTotalCountModel> FetchPagedAsync(GroupListQueryPageObject groupListQueryPageObject);
         List<GroupDTO> FetchByUserId(Guid userIdFilter);
         List<TournamentForGroupDTO> FetchTournamentsByGroupId(Guid groupId);
 
         Task<GroupDTO> InsertAsync(GroupDTO Group);
         Task<Guid> InsertGroupToUserAsync(Guid groupId, Guid userId);
-        Task<GroupDTO> InsertPrivateGroupAsync(GroupDTO Group);
-        Task<GroupDTO> UpdateAsync(GroupDTO Group);
+        Task<GroupDTO> InsertPrivateGroupAsync(GroupDTO group);
+        Task<GroupDTO> InsertPrivateGroupJoinToTournamentAsync(GroupDTO group);
+        Task<GroupDTO> UpdateAsync(GroupDTO group);
         Task<bool> DeleteAsync(Guid key);
 
         int FetchPagedTotalCount(GroupListQueryPageObject groupListQueryPageObject);

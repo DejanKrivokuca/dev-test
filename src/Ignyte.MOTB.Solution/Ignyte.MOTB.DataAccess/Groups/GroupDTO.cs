@@ -22,5 +22,8 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public bool IsSubscriptionExpireNotificationActive { get; set; } = false;
         public DateTime DateCreated { get; set; }
         public int Place { get; set; } = 0;
+        public Guid? TTournamentKey { get; set; }
+        public Guid? TGameTypeKey { get; set; }
+        public int MaxEntriesPerPlayer { get; set; } = 1;
     }
 }

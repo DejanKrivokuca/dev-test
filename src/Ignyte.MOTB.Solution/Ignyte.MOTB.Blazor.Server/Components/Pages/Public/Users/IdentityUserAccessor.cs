@@ -1,8 +1,7 @@
-using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Microsoft.AspNetCore.Identity;
 
-namespace BlazorAppWithIdentity.Components.Account
+namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
     internal sealed class IdentityUserAccessor(UserManager<ApplicationUser> userManager, IdentityRedirectManager redirectManager)
     {

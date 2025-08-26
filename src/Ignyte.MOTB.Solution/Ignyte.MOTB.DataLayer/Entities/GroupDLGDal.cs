@@ -542,6 +542,82 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(group);
         }
 
+        public async Task<GroupDTO> InsertPrivateGroupJoinToTournamentAsync(GroupDTO group)
+        {
+            TransactionHelper.BeginTransaction();
+            _logger.LogInformation("groupToTournament: {GroupDTO}", JsonConvert.SerializeObject(group));
+
+            try
+            {
+                var dbGroupMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = group.CreatedBy
+                };
+                await dbGroupMessageBoard.InsertAsync(true);
+
+                var dbGroup = new TGroup()
+                {
+                    Name = group.Name,
+                    IsPublic = group.IsPublic,
+                    ShortName = group.ShortName,
+                    LeaderTIdentityUserId = group.LeaderTIdentityUserId,
+                    TMessageBoardKey = dbGroupMessageBoard.Key!.Value,
+                    CreatedBy = group.CreatedBy,
+                    IsOfficial = group.IsOfficial
+                };
+                await dbGroup.InsertAsync(true);
+
+                var dbGroupToTournamentMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = group.CreatedBy
+                };
+                await dbGroupToTournamentMessageBoard.InsertAsync(true);
+                group.MessageBoardKey = dbGroupToTournamentMessageBoard.Key!.Value;
+
+                var dbGroupToTournament = new TGroupToTournament()
+                {
+                    TGroupKey = dbGroup.Key!.Value,
+                    TTournamentKey = group.TTournamentKey ?? Guid.Empty,
+                    TGameTypeKey = group.TGameTypeKey ?? Guid.Empty,
+                    TMessageBoard = dbGroupToTournamentMessageBoard.Key!.Value,
+                    MaxEntriesPerPlayer = group.MaxEntriesPerPlayer,
+                    IncludesPrizePool = false,
+                    EntryPaymentMethod = string.Empty,
+                    EntryPrice = 0,
+                    TStamp = DateTime.UtcNow,
+                    DateCreated = DateTime.UtcNow,
+                    CreatedBy = group.CreatedBy,
+                    LastUpdatedBy = null,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+                await dbGroupToTournament.InsertAsync(true);
+
+                // Insert new row into TGroupToUser table
+                var dbGroupToUser = new TGroupToUser()
+                {
+                    TGroupKey = dbGroup.Key.Value,
+                    TIdentityUserId = dbGroup.LeaderTIdentityUserId,
+                    TStamp = DateTime.UtcNow,
+                    DateCreated = DateTime.UtcNow,
+                    CreatedBy = group.CreatedBy,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+                await dbGroupToUser.InsertAsync(true);
+
+                group.Key = dbGroup.Key;
+
+                TransactionHelper.CommitTransaction();
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("Insert Async failed for {GroupDTO} with: {ExceptionObject}", JsonConvert.SerializeObject(group), ex);
+                throw;
+            }
+
+            return await Task.FromResult(group);
+        }
+
 
         /// <summary>
         /// 

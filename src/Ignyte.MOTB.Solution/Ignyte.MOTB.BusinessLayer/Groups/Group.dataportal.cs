@@ -47,7 +47,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
-                Csla.Data.DataMapper.Map(data, this);
+                Csla.Data.DataMapper.Map(data, this, ignoreList: ["TTournamentKey", "TGameTypeKey", "MaxEntriesPerPlayer"]);
             BusinessRules.CheckRules();
         }
 

@@ -846,7 +846,9 @@ body > .main-wrapper {
     padding: 25px;
     background: #fff;
     height: 100%;
-    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 3px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease-in-out;
+    position: relative;
 }
 
     .pricing-option-card h3,
@@ -911,23 +913,101 @@ body > .main-wrapper {
             color: #008cd6;
         }
 
-@media (min-width: 992px) {
+/* Customer Group Pricing */
+.group-pricing .pricing-option-card {
+    cursor: pointer;
+    position: relative;
+}
 
+    .group-pricing .pricing-option-card::before {
+        cursor: pointer;
+        content: "";
+        display: inline-block;
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        height: 26px;
+        width: 26px;
+        border-radius: 50%;
+        background-color: #fff;
+        box-shadow: inset 0 0 0 4px #fff;
+        border: solid 2px #627079;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .group-pricing .pricing-option-card:hover,
+    .group-pricing .pricing-option-card:active,
+    .group-pricing .pricing-option-card.poc-active {
+        box-shadow: 0px 3px 8px 0 rgba(0, 0, 0, 0.2), inset 0 0 0 2px #00BAF2;
+    }
+
+        .group-pricing .pricing-option-card:hover::before {
+            border-color: #2d5f80;
+            background-color: #a5dcf7;
+        }
+
+        .group-pricing .pricing-option-card:active::before,
+        .group-pricing .pricing-option-card.poc-active::before {
+            border-color: #2d5f80;
+            background-color: #2d5f80;
+        }
+
+    .group-pricing .pricing-option-card.poc-active {
+        cursor: default;
+        z-index: 6 !important;
+    }
+
+.group-pricing .pricing-option-cards-row > div {
+    padding-top: 0 !important;
+}
+.group-pricing.pricing-option-card ul {
+    margin-bottom: 10px;
+}
+
+.group-pricing .pricing-option-card h3 {
+    color: #3A4178;
+}
+
+.group-pricing .pricing-option-card.poc-active h3 {
+    color: #008cd6;
+}
+
+
+@media (min-width: 992px) {
     .pricing-option-card {
         border-radius: 30px;
-        box-shadow: 0px 3px 20px rgba(0, 0, 0, 0.15);
+        box-shadow: 0px 3px 20px 0 rgba(0, 0, 0, 0.15);
         display: flex;
         flex-direction: column;
     }
 
-    .pricing-option-card.poc-unlimited {
-        position: relative;
-        z-index: 5;
-    }
+        .pricing-option-card.poc-unlimited,
+        .pricing-option-card.poc-center-card {
+            position: relative;
+            z-index: 5;
+        }
 
     .pricing-option-cards-row [class*="col"] .pricing-option-card {
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
+    }
+
+    .pricing-option-cards-row [class*="col"]:first-child .pricing-option-card.poc-active {
+        margin-right: -3px;
+    }
+
+    .group-pricing .pricing-option-card.poc-center-card.poc-active {
+        margin-left: -2px;
+        margin-right: -2px;
+    }
+
+    .pricing-option-cards-row [class*="col"]:last-child .pricing-option-card.poc-active {
+        margin-left: -3px;
+    }
+
+    .group-pricing .pricing-option-card.poc-unlimited,
+    .group-pricing .pricing-option-card.poc-center-card {
+        border-radius: 0;
     }
 
     .pricing-option-cards-row [class*="col"]:first-child .pricing-option-card {
@@ -6642,9 +6722,17 @@ body > .main-wrapper {
         bottom: initial;
     }
 
-    .mixed-icons {
-        position: relative;
-    }
+.motb-danger-note {
+    color: #262626;
+}
+
+.c-red-dark {
+    color: #b32424 !important;
+}
+
+.mixed-icons {
+    position: relative;
+}
 
         .mixed-icons .mixed-icon-1 {
         }
@@ -6866,7 +6954,7 @@ body > .main-wrapper {
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    content: "\f00c"
+    content: "\f00c";
 }
 
     .rounded-4 {
@@ -7120,15 +7208,15 @@ body > .main-wrapper {
         height: 1.5rem;
     }
 
-    .btn-primary:active, .btn-primary:hover {
-        background: #2c5f80;
-        border-color: #2c5f80;
-    }
+.btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+    background: #2c5f80;
+    border-color: #2c5f80;
+}
 
-    .btn-primary:focus {
-        background: #0074b3;
-        border-color: #0074b3;
-    }
+.btn-primary:focus {
+    box-shadow: 0 0 0 .25rem rgba(0, 136, 255, .2) !important;
+}
+
 
     .btn-primary:disabled {
         background: #008cd6;

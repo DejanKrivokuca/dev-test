@@ -137,7 +137,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 Mode = Constants.StripeExtensions.Mode.Payment,
                 SuccessUrl = domain +
                              NavigationManagerInstance
-                                 .GetUriWithQueryParameters($"customer/jointournament/{GroupKey}",
+                                 .GetUriWithQueryParameters($"customer/editgroup/{GroupKey}",
                                      new Dictionary<string, object?>
                                      {
                                          ["oneTimeFeePaid"] = true

@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
+﻿using Ignyte.MOTB.Blazor.Client.Components;
+using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -15,7 +16,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter] public List<Group> Groups { get; set; } = new List<Group>();
         [Parameter][SupplyParameterFromQuery(Name = "tournament")] public Guid TournamentKey { get; set; }
 
-
         private string _renderMode = "unknown";
 
         public HttpClient Http { get; set; }
@@ -30,7 +30,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public UpgradeSubscriptionFromFree()
         {
             _subscriptionOptions = [];
-
             this.Http = new HttpClient();
         }
 

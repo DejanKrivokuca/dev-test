@@ -8,7 +8,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
-
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
 using Telerik.DataSource;
 
@@ -56,7 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (firstRender)
             {
-                NotifyWithNavigate();
+                await NotifyWithNavigate();
             }
 
             await base.OnAfterRenderAsync(firstRender);
@@ -81,7 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 {
                     IsInteractive = true;
 
-                    NotifyWithNavigate();
+                    await NotifyWithNavigate();
 
                     await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
 
@@ -110,16 +110,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <summary>
         /// 
         /// </summary>
-        private void NotifyWithNavigate()
+        private async Task NotifyWithNavigate()
         {
             // Check all relevant flags at once
             if (SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success)
             {
                 ShowNotifications();
 
-                var uri = NavigationManagerInstance.Uri;
-                var uriWithoutQuery = uri.Split('?')[0];
-                NavigationManagerInstance.NavigateTo(uriWithoutQuery, replace: true);
+                await JSRuntime.InvokeVoidAsync(
+                    "window.history.replaceState", null, "",
+                    NavigationManagerInstance.Uri.Split('?')[0]);
             }
         }
 

@@ -1,4 +1,3 @@
-using BlazorAppWithIdentity.Components.Account;
 using Csla.Configuration;
 using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.Blazor.Server;

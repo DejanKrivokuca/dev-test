@@ -10,7 +10,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
 {
     public partial class StripePaymentStandardSubscription : CustomComponentBase
     {
-        [Parameter] public Guid? Key { get; set; }
+        [Parameter] public Guid? GroupKey { get; set; }
         private Price SubscriptionPrice { get; set; } = default!;
 
         protected override async Task OnInitializedAsync()
@@ -21,7 +21,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
 
-                await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(Key));
+                await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(GroupKey));
                 if (vmGroup.Exception != null)
                 {
                     Logger.LogError(vmGroup.Exception, "Failed to fetch group data.");
@@ -75,7 +75,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 },
                 Metadata = new Dictionary<string, string>
                 {
-                    [Constants.StripeExtensions.Metadata.GroupIDKey] = $"{Key}",
+                    [Constants.StripeExtensions.Metadata.GroupIDKey] = $"{GroupKey}",
                     [Constants.StripeExtensions.Metadata.UserIDKey] = $"{vmGroup.Model.LeaderTIdentityUserId}",
                     [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.Standard,
                     [Constants.StripeExtensions.Metadata.TournamentIDListKey] = "",
@@ -84,7 +84,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 Mode = Constants.StripeExtensions.Mode.Subscription,
                 SuccessUrl = domain +
                              NavigationManagerInstance
-                                 .GetUriWithQueryParameters($"customer/editgroup/{Key}",
+                                 .GetUriWithQueryParameters($"customer/editgroup/{GroupKey}",
                                      new Dictionary<string, object?>
                                      {
                                          ["subscribed"] = true
