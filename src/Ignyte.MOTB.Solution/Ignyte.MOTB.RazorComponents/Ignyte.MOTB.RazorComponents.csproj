@@ -17,6 +17,7 @@
     <PackageReference Include="Ignyte.TournamentBracket" Version="6.0.7" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="6.0.7" />
     <PackageReference Include="Ignyte.TournamentBracket.Blazor.View" Version="6.0.7" />
+    <PackageReference Include="iSolutions.TournamentBracket" Version="1.0.0.12" />
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.6" />
     <PackageReference Include="System.Text.Json" Version="9.0.6" />
     <PackageReference Include="Telerik.UI.for.Blazor" Version="9.0.0" PrivateAssets="none" />

@@ -523,7 +523,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
             // Get Teams
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
-            LoadDataTotheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+            LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
 
             // Validate if create acttion is allowed            
             var ea = await entryActionPortal.CreateAsync();
@@ -561,7 +561,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 // Get Teams
                 var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
-                LoadDataTotheBracket(CurrentTournament, tournamentGames, tournamentTeams);
+                LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
 
                 // Validate if update action is allowed            
                 var ea = await entryActionPortal.CreateAsync();
@@ -618,12 +618,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
-        private void LoadDataTotheBracket(Tournament tournament, List<Game> games, TournamentToTeamList tournamentTeams)
+        private void LoadDataToTheBracket(Tournament tournament, List<Game> games, TournamentToTeamList tournamentTeams)
         {
             CurrentBracketData = new BracketDto.BracketData()
             {
                 BracketKey = tournament.MasterTBracketKey,
                 BracketType = BracketDto.BracketService.GetBracketType(tournament.BracketSize),
+                ShowTeamRecords = tournament.OfficialTraditionalTournamentShowTeamRecords,
                 Games = games.Select(g => new BracketDto.Game()
                 {
                     Key = g.Key ?? Guid.Empty,

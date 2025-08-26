@@ -5,17 +5,18 @@
 
 @inherits CustomComponentBase
 
+@using Game = Ignyte.MOTB.BusinessLayer.Games.Game
+@using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
+@using Ignyte.MOTB.BusinessLayer.Entries
+@using Ignyte.MOTB.BusinessLayer.Games
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments
-@using Ignyte.MOTB.BusinessLayer.Games
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
-@using Ignyte.MOTB.BusinessLayer.Entries
-@using Ignyte.MOTB.BusinessLayer.PaymentRecords
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
-@using Group = Ignyte.MOTB.BusinessLayer.Groups.Group
+@using iSolutions.TournamentBracket.SharedClasses
+@using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
 
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject IDataPortal<Group> groupPortal
@@ -127,7 +128,14 @@ else
                                     @if (CurrentBracketData != null)
                                     {
                                         <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
-                                            <Bracket @ref="@tournamentBracket" BracketSize="@GetBracketSize()" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData" Mode="BracketMode.Winners" ></Bracket>
+                                            <Bracket
+                                                @ref="@tournamentBracket"
+                                                @bind-CurrentBracketData="@CurrentBracketData"
+                                                BracketSize="@GetBracketSize()"
+                                                TeamsLogoPath="@Constants.TeamLogos.Path"
+                                                TeamsLogoDefault="@Constants.TeamLogos.Default"
+                                                Mode="BracketMode.Winners">
+                                            </Bracket>
                                         </div>
                                     }
                                     else

@@ -2,6 +2,7 @@
 @attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.BusinessLayer.Teams
+@using Team = Ignyte.MOTB.BusinessLayer.Teams.Team
 
 @inject IDataPortal<TeamList> teamListPortal
 @inject ViewModel<TeamList> vm

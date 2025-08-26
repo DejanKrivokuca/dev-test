@@ -4,11 +4,13 @@ using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components;
-using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models;
+
+using iSolutions.TournamentBracket.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
@@ -60,23 +62,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{key}");
         }
 
-        private void GoToTournamentBracketTwo(Guid? key, BracketMode bracketMode)
+        private void GoToTournamentBracketHTML(Guid? key, BracketMode bracketMode)
         {
             if (key == null) return;
 
             switch (bracketMode)
             {
                 case BracketMode.Create:
-                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/create/{key}");
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackethtml/create/{key}");
                     break;
                 case BracketMode.Edit:
-                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/edit/{key}");
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackethtml/create/{key}");
                     break;
                 case BracketMode.View:
-                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/view/{key}");
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackethtml/create/{key}");
                     break;
                 case BracketMode.ScoresWinners:
-                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackettwo/scoreswinners/{key}");
+                    NavigationManagerInstance.NavigateTo($"/administrator/tournamentbrackethtml/create/{key}");
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(bracketMode), bracketMode, null);

@@ -1,0 +1,49 @@
+﻿@page "/administrator/tournamentbrackethtml/view/{Key:guid}"
+@using iSolutions.TournamentBracket.SharedClasses
+@using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
+@attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
+
+@inherits CustomComponentBase
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket App...</p>
+        </h4>
+    </StaticText>
+}
+else if (gameListVM.Model == null || _tournament == null || CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Bracket Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <div class="container-fluid container-lg pt-3">
+            <FadeInUpTitle>Tournament @_tournament?.Name - Bracket View</FadeInUpTitle>
+        </div>
+
+        <Bracket
+            @ref="_bracketReference"
+            @bind-CurrentBracketData="CurrentBracketData"
+            BracketSize="@GetBracketSize()"
+            TeamsLogoPath="@Constants.TeamLogos.Path"
+            TeamsLogoDefault="@Constants.TeamLogos.Default"
+            Mode="BracketMode.View">
+        </Bracket>
+
+        <div class="container-fluid container-lg">
+            <div class="group-create-cancel-create-btn mb-4">
+                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament Create</button>
+            </div>
+        </div>
+    </TelerikRootComponent>
+}

@@ -3,11 +3,11 @@
     const passwordInput = document.getElementById('passwordInput');
 
     togglePassword.addEventListener('click', function () {
-        // Provera trenutnog tipa input polja
+        // Check current input field type
         const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
         passwordInput.setAttribute('type', type);
 
-        // Promena ikone
+        // Icon change
         this.classList.toggle('fa-eye');
         this.classList.toggle('fa-eye-slash');
     });

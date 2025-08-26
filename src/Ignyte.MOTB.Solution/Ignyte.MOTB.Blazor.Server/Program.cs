@@ -25,7 +25,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Builder;
 using Stripe;
-using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Services;
+using iSolutions.TournamentBracket.Services;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -50,7 +50,7 @@ builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
 builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
 builder.Services.AddScoped<TelerikNotificationService>();
-builder.Services.AddScoped<TournamentStateService>();
+builder.Services.AddScoped<BracketStateService>();
 
 builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment>();
 

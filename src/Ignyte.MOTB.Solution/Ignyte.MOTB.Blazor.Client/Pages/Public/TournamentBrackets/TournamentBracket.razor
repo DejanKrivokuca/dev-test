@@ -2,58 +2,14 @@
 @inherits CustomComponentBase
 
 @* @rendermode InteractiveWebAssembly *@
+
 @rendermode InteractiveAuto
-@inject IDataPortal<GroupJoinOfficial> groupJoinOfficialPortal
-@inject ViewModel<GroupJoinOfficial> vm
 
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.RazorComponents.TournamentBracket
-@using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Components
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
-
-<RenderModeComponent>@_renderMode</RenderModeComponent>
-
-@if (!IsInteractive)
+@if (BracketGenerationMode == MOTBBracketGenerationMode.SVG)
 {
-    <StaticText>
-        <h4>
-            <p>Loading Tournament Bracket App...</p>
-        </h4>
-    </StaticText>
-}
-else if (vm.Model == null || CurrentBracketData == null)
-{
-    <StaticText>
-        <h4>
-            <p>Loading Tournament Bracket Data...</p>
-        </h4>
-    </StaticText>
+    <TournamentBracketSVG Key="Key"></TournamentBracketSVG>
 }
 else
 {
-    <TelerikRootComponent>
-
-        <section class="individual-group-table-section individual-bracket-section">
-            <div class="container-fluid container-lg">
-                <div class="row align-items-center mb-5">
-                    <div class="col-md-7">
-                        <div class="individual-group-section-title">
-                            <h4>@vm.Model.TournamentName</h4>
-                        </div>
-                    </div>
-                    <div class="col-md-5">
-                        <div class="view-bracket-button-section">
-                            <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                            <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">View Leaderboard</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
-                @* <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" /> *@
-                <Bracket BracketSize="@GetBracketSize()" Mode="BracketMode.View" TeamsLogoPath="@Constants.TeamLogos.Path" CurrentBracketData="@CurrentBracketData"></Bracket>
-            </div>
-        </section>
-    </TelerikRootComponent>
+    <TournamentBracketHTML Key="Key"></TournamentBracketHTML>
 }

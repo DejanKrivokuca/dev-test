@@ -3,12 +3,12 @@
 @attribute [Authorize(Roles = "Administrator")]
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
-@using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.Sports
 @using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
-@using Ignyte.MOTB.RazorComponents.TournamentBracketTwo.Models
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using iSolutions.TournamentBracket.SharedClasses
 
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
@@ -208,7 +208,7 @@ else
                             <BackDeleteSaveGroup>
                                 <a class="back-btn mb-3" href="/administrator/tournaments">Go To Tournaments</a>
                                 <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go To Bracket SVG</a>
-                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracketTwo(Key, BracketMode.Create))">Go To Bracket HTML</a>
+                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracketHTML(Key, BracketMode.Create))">Go To Bracket HTML</a>
                                 <a class="cancel-btn mb-3" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
                                 <button class="create-btn mb-3" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                             </BackDeleteSaveGroup>
