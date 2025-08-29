@@ -45,7 +45,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         private bool IsInteractive { get; set; }
         private HttpClient Http { get; set; }
-        private PricingOptionsComponent? PricingRef { get; set; }
+        private PricingOptionsCreateEditComponent? PricingRef { get; set; }
 
         private List<Guid> _paidTournamentList = [];
 

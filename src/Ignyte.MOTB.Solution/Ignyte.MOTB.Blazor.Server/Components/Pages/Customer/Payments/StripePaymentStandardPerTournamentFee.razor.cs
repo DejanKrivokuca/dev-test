@@ -68,9 +68,16 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
                     .Select(pr => pr.TTournamentKey!.Value).ToList();
 
+                _unpaidActiveTournamentList = activeTournamentList
+                    .Where(tid => paidTournamentList.Contains(tid) is false)
+                    .ToList();
+
                 if (!TournamentKey.Equals(Guid.Empty))
                 {
-                    activeTournamentList.Add(TournamentKey); // Ensure the new tournament is included
+                    if (!_unpaidActiveTournamentList.Contains(TournamentKey))
+                    {
+                        activeTournamentList.Add(TournamentKey);
+                    }
                     await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(TournamentKey));
                     if (vmTournament.Exception != null)
                     {
@@ -82,10 +89,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         _newTournamentName = vmTournament.Model.Name;
                     }
                 }
-
-                _unpaidActiveTournamentList = activeTournamentList
-                    .Where(tid => paidTournamentList.Contains(tid) is false)
-                    .ToList();
 
                 _paidActiveTournamentList = activeTournamentList
                     .Where(tid => paidTournamentList.Contains(tid))
@@ -119,7 +122,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
             StringBuilder markupBuilder = new StringBuilder();
             markupBuilder.Append("<ul class=\"list-group\">");
 
-            if (!TournamentKey.Equals(Guid.Empty))
+            if (!TournamentKey.Equals(Guid.Empty) && !_unpaidActiveTournamentList.Contains(TournamentKey))
             {
                 markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName}</li>");
             }

@@ -22,7 +22,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private bool _validSelection;
 
         private string SelectedPricing { get; set; } = "free";
-        private PricingOptionsComponent? PricingRef { get; set; }
+        private PricingOptionsCreateEditComponent? PricingRef { get; set; }
 
         public EditGroupPrivate()
         {

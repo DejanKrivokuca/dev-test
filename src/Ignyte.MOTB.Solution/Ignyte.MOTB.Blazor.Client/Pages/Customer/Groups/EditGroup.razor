@@ -1,16 +1,17 @@
-﻿@page "/customer/editgroup/{Key:guid}"
+﻿@page "/customer/editgroup/{GroupKey:guid}"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
+
+@using Ignyte.MOTB.Blazor.Client.Components
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @* @attribute [StreamRendering] *@
 @* @rendermode InteractiveAuto *@
 @rendermode @(new InteractiveAutoRenderMode(prerender: false))
 @* @rendermode InteractiveServer *@
-
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
-@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @inject IDataPortal<Group> groupEditPortal
 @inject ViewModel<Group> vmGroup
@@ -20,8 +21,17 @@
 
 @inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
 @inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
+@inject ViewModel<GroupToTournamentListForGroup> vmActiveTournamentListForGroup
+
+@inject IDataPortal<GroupJoinToTournament> groupJoinToTournamentPortal
+@inject ViewModel<GroupJoinToTournament> vmGroupJoinToTournament
+
+@inject IDataPortal<GroupPrivate> groupPrivateEditPortal
+@inject ViewModel<GroupPrivate> vmGroupPrivate
 
 @inject IDataPortal<GroupList> groupListPortal
+
+@inject IDataPortal<ReadOnlyGroupToTournamentListTotalCount> readOnlyGroupToTournamentListTotalCountPortal
 
 @inject IJSRuntime JSRuntime
 
@@ -41,7 +51,8 @@
 }
 else if (vmGroup.Model == null || 
          vmPaymentRecordList.Model == null ||
-         vmGroupToTournamentListForGroup.Model == null)
+         vmGroupToTournamentListForGroup.Model == null ||
+         vmActiveTournamentListForGroup.Model == null)
 {
     <StaticText>
         <h4>
@@ -97,7 +108,14 @@ else
                             @if (_isLeader)
                             {
                                 <div class="view-bracket-button-section">
-                                    <a class=" my-2" href="/customer/jointournament/@Key">Join A Tournament</a>
+                                    @if (vmGroup.Model.IsPublic is false)
+                                    {
+                                        <a class=" my-2" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember" href="#">Join A Tournament</a>
+                                    }
+                                    else
+                                    {
+                                        <a class=" my-2" href="/customer/jointournament/@GroupKey">Join A Tournament</a>
+                                    }
                                 </div>
                             }
                         </div>
@@ -119,13 +137,13 @@ else
                                         <div class="row">
                                             <div class="col-12 col-xl-9">
                                                 <div class="group-dashboard-home-desktop-table-total-section">
-                                                    <ActiveTournaments GroupKey="Key" @ref="@_activeTournamentsRef" ></ActiveTournaments>
-                                                    <EditGroupEntries OnDeleteClick="@OnDeleteClickHandler" GroupKey="Key" ></EditGroupEntries>
+                                                    <ActiveTournaments GroupKey="GroupKey" @ref="@_activeTournamentsRef" ></ActiveTournaments>
+                                                    <EditGroupEntries OnDeleteClick="@OnDeleteClickHandler" GroupKey="GroupKey" ></EditGroupEntries>
                                                 </div>
                                             </div>
                                             <div class="col-md px-4-down-xl">
                                                 <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
-                                                    <GroupLeaderboard GroupKey="Key"></GroupLeaderboard>
+                                                    <GroupLeaderboard GroupKey="GroupKey"></GroupLeaderboard>
                                                     <div class="tabstrip-chat-sm-up-xl">
                                                         <Social CurrentGroup="vmGroup.Model"></Social>
                                                     </div>
@@ -143,7 +161,7 @@ else
                         </TabStripTab>
 
                         <TabStripTab Title="Members">
-                            <Members GroupKey="Key" GroupMembersCount="@_numberOfMembers"></Members>
+                            <Members GroupKey="GroupKey" GroupMembersCount="@_numberOfMembers"></Members>
                         </TabStripTab>
 
                         <TabStripTab Title="Social">
@@ -208,13 +226,63 @@ else
                     </TelerikTabStrip>
                 </div>
             </section>
+
+
+    @if (_isLeader)
+    {
+        <!-- Modal -->
+                <div class="modal modal-create-new-entry subscription-free-pricing-options-modal fade" id="callJoinTournamentModal" tabindex="-1" role="dialog" aria-labelledby="callJoinTournamentModal" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-blue">
+                        <div class="modal-title" id="callJoinTournamentModal">
+                            <h5>Join group to tournament</h5>
+                            <h4>@vmGroup.Model?.Name</h4>
+                        </div>
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">
+                                <i class="fa fa-times fa-2x"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="modal-body body-page-color">
+                        <div class="group-create-entry-list">
+                            <div class="group-dashboard-chatbox-contact-user-btn">
+                                @if (_isModalLoading)
+                                {
+                                    <p>Loading...</p>
+                                }
+                                else
+                                {
+                                    <PricingOptionsJoinTournamentComponent
+                                        @ref="@PricingRef"
+                                        GroupKey="@vmGroup.Model?.Key"
+                                        IsFreeOption="true"
+                                        PricingChanged="OnPricingChanged"
+                                        ValidSelectionChanged="OnValidSelectionChanged">
+                                    </PricingOptionsJoinTournamentComponent>
+
+                                    <div class="col-md-12">
+                                        <div class="group-create-cancel-create-btn">
+                                            <button class="create-btn mb-3" @onclick="ClickPay" disabled="@ClickPayDisabled()">@GetPayButtonName()</button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal -->
+    }
         </TelerikRootComponent>
     }
     else
     {
         @if (_isLeader)
         {
-            NavigationManagerInstance.NavigateTo($"/customer/stripePaymentStandard/{Key}");
+            NavigationManagerInstance.NavigateTo($"/customer/stripePaymentStandard/{GroupKey}");
         }
         else
         {

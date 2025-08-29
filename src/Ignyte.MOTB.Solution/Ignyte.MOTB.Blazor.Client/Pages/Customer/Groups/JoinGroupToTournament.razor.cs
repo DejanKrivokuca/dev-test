@@ -193,6 +193,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         private async Task PaymentsInitialSetup()
         {
             await vmPaymentRecordListForGroup.RefreshAsync(() =>
@@ -256,6 +260,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         private async Task ClickJoin()
         {
             if (await IsAlreadyJoined(vmGroupJoinToTournament.Model))
