@@ -1,12 +1,15 @@
 ﻿@* <h3>EditGroupPrivate</h3> *@
-@using Ignyte.MOTB.BusinessLayer.Groups
-@inject ViewModel<Group> vmGroup
-@inject ViewModel<GroupPrivate> vmGroupPrivate
-@inject ILogger<EditGroupPrivate> Logger
-@inject IDataPortal<Group> groupEditPortal
-@inject IDataPortal<GroupPrivate> groupPrivateEditPortal
-
 @inherits CustomComponentBase
+
+@using Ignyte.MOTB.BusinessLayer.Groups
+
+@inject IDataPortal<GroupPrivate> groupPrivateEditPortal
+@inject ViewModel<GroupPrivate> vmGroupPrivate
+
+@inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
+
+@inject ILogger<EditGroupPrivate> Logger
+
 
 @if (vmGroupPrivate.Model == null)
 {

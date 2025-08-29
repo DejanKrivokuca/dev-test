@@ -1,27 +1,25 @@
 ﻿@page "/administrator/creategroup"
 @attribute [Authorize(Roles = "Administrator")]
-
-@* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.Tournaments
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
-@using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
-@using Ignyte.MOTB.BusinessLayer.GameTypes
+@inherits CustomComponentBase
 
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
 
-@inject IDataPortal<Group> groupEditPortal
+@* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
+
 @inject IDataPortal<GroupList> groupListPortal
-@inject IDataPortal<TournamentList> tournamentListPortal
-@inject IDataPortal<GameTypeList> gameTypeListPortal
+
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject ViewModel<GroupToTournament> vmGroupToTournament
-@inject ViewModel<Group> vmGroup
-@inject ILogger<CreateGroup> Logger
 
-@inherits CustomComponentBase
+@inject IDataPortal<Group> groupEditPortal
+@inject ViewModel<Group> vmGroup
+
+@inject ILogger<CreateGroup> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -70,11 +68,11 @@ else
                         <div class="row">
                             @if (CurrentGroupState == GroupState.Public)
                             {
-                                <EditGroupPublic Groups="listGroups"></EditGroupPublic>
+                                <EditGroupPublic></EditGroupPublic>
                             }
                             else if (CurrentGroupState == GroupState.Private)
                             {
-                                <EditGroupPrivate Groups="listGroups"></EditGroupPrivate>
+                                <EditGroupPrivate></EditGroupPrivate>
                             }
                         
                         </div>

@@ -1,19 +1,20 @@
 ﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
-using Microsoft.AspNetCore.Components;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.TournamentBracket.Blazor;
+
+using Microsoft.AspNetCore.Components;
+
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class EditGroupPublic : CustomComponentBase
     {
-        [Parameter]
-        public List<Group> Groups { get; set; } = new List<Group>();
-
         public string WarningMessage { get; set; } = "";
 
         public List<Tournament> listTournaments = new List<Tournament>();
@@ -72,8 +73,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         public async Task ClickSave()
         {
+            var shortNameExist = await CheckIfShortNameExist(vmGroupToTournament.Model.ShortName ?? string.Empty);
+
             vmGroupToTournament.Model.IsPublic = true;
-            if (Groups.Any(group => group.ShortName == vmGroupToTournament.Model.ShortName))
+            if (shortNameExist)
             {
                 WarningMessage = $"The '{vmGroupToTournament.Model.ShortName}' already exists.";
                 TNS.ShowError(WarningMessage);
@@ -126,6 +129,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 WarningMessage = "An error occurred while saving. Please try again.";
                 TNS.ShowError(WarningMessage);
             }
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortName"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfShortNameExist(string shortName)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                ShortNameExactSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
         }
     }
 }

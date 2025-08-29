@@ -1,5 +1,8 @@
 ﻿@* <h3>EditGroupPublic</h3> *@
+@inherits CustomComponentBase
+
 @using Ignyte.MOTB.BusinessLayer.GameTypes
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
@@ -8,7 +11,8 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject ILogger<EditGroupPublic> Logger
 
-@inherits CustomComponentBase
+@inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
+
 
 @inject ViewModel<GroupToTournament> vmGroupToTournament
 

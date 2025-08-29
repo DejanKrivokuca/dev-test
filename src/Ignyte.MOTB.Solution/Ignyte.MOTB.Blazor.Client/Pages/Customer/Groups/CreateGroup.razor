@@ -2,21 +2,25 @@
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
-@* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
-@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
-
 @* @attribute [StreamRendering] *@
 @* @rendermode InteractiveAuto *@
 @rendermode @(new InteractiveAutoRenderMode(prerender: false))
 @* @rendermode InteractiveServer *@
 
-@inject IDataPortal<Group> groupCreatePortal
+@* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+
+
 @inject IDataPortal<GroupList> groupListPortal
+
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject ViewModel<GroupToTournament> vmGroupToTournament
+
+@inject IDataPortal<Group> groupCreatePortal
 @inject ViewModel<Group> vmGroup
+
 @inject ILogger<CreateGroup> Logger
 
 <PageTitle>Create group</PageTitle>
@@ -76,7 +80,7 @@ else
                         @switch (CurrentGroupState)
                         {
                             case GroupState.Public:
-                                <EditGroupPublic Groups="listGroups"></EditGroupPublic>
+                                <EditGroupPublic></EditGroupPublic>
                                 break;
                             case GroupState.Private:
                                 <EditGroupPrivate  PricingChanged="OnPricingChanged" ></EditGroupPrivate>

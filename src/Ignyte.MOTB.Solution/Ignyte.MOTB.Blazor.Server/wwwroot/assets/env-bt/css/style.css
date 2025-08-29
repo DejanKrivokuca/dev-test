@@ -3421,7 +3421,7 @@ select option:hover {
 }
 
 .bill-description {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
     color: #7d7f80;
     display: block;
     font-weight: 500;
@@ -3430,30 +3430,59 @@ select option:hover {
     align-items: center;
 }
 
+    .bill-description.bd-total {
+        font-size: 1.75rem;
+        color: var(--col-basic-secondary-lightest-almost-white);
+    }
+
 .bill-label {
     margin-right: 20px;
     flex: 1;
 }
 
 .bill-value {
-    font-size: 30px;
+    font-size: 24px;
     font-weight: 600;
     flex-shrink: 0;
     min-width: 90px;
 }
 
+.bd-total .bill-value {
+    font-size: 30px;
+}
+
+.fee-tournament-list {
+    font-size: 18px;
+    margin-bottom: 1.75rem;
+}
+
+    .fee-tournament-list .list-group-item {
+        padding: 0.75rem 1rem;
+        background-color: var(--col-gray-form-control);
+        border-color: var(--col-gray-form-control-lighter-10);
+        color: var(--col-white);
+    }
+
 @media (max-width: 767.98px) {
     .bill-description {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
+
+        .bill-description.bd-total {
+            font-size: 1.1rem;
+        }
 
     .bill-label {
         margin-right: 10px;
     }
 
     .bill-value {
-        font-size: 22px;
+        font-size: 20px;
         min-width: 60px;
+    }
+
+    .bd-total .bill-value {
+        font-size: 22px;
     }
 }
 
@@ -6994,6 +7023,11 @@ ul.blue-dot {
     border-radius: 6px;
     background-color: var(--col-darker-gray);
     box-shadow: rgba(0, 0, 0, 0.2) 0px 5px 20px 0px;
+}
+
+.hr-panel-root-w100 {
+    margin-left: -35px !important;
+    margin-right: -35px !important;
 }
 
 .border-root-panel {

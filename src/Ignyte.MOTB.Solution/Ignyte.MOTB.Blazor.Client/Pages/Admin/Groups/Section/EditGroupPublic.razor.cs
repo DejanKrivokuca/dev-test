@@ -1,26 +1,16 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
-using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.GameTypes;
-using Telerik.Blazor.Components;
-using Telerik.Blazor;
+using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Components;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class EditGroupPublic : CustomComponentBase
     {
-
-        [Parameter]
-        public List<Group> Groups { get; set; } = new List<Group>();
-        
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GameType> listGameTypes = new List<GameType>();
-        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-        
-        public string WarningMessage { get; set; } = "";
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
@@ -44,8 +34,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         public async Task ClickSave()
         {
+            var shortNameExist = await CheckIfShortNameExist(vmGroupToTournament.Model.ShortName ?? string.Empty);
+
             vmGroupToTournament.Model.IsPublic = true;
-            if (Groups.Any(group => group.ShortName == vmGroupToTournament.Model.ShortName))
+            if (shortNameExist)
             {
                 Logger.LogError("The ShortName: {ExceptionObject}", vmGroupToTournament.Model.ShortName);
                 TNS.ShowError($"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.");
@@ -54,8 +46,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
             try
             {
-                WarningMessage = string.Empty;
-
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
@@ -94,6 +84,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 TNS.ShowError("An error occurred while saving. Please try again.");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortName"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfShortNameExist(string shortName)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                ShortNameExactSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
         }
     }
 }

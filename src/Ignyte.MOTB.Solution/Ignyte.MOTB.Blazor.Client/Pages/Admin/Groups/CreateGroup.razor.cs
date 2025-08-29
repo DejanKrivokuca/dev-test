@@ -5,7 +5,6 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
@@ -18,10 +17,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         private Guid? SelectedTournamentKey { get; set; }
         private Guid? SelectedGameTypeKey { get; set; }
-
-        [Parameter]
-        public Guid? Key { get; set; }
-
+        
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 

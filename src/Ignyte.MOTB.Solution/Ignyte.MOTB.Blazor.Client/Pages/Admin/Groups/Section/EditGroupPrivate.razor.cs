@@ -1,19 +1,12 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Groups;
+﻿using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Telerik.Blazor;
-using Telerik.Blazor.Components;
+using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class EditGroupPrivate : CustomComponentBase
     {
-        [Parameter]
-        public List<Group> Groups { get; set; } = new List<Group>();
-
-        public string WarningMessage { get; set; } = "";
-        
         private PageOperation _currentOperation = PageOperation.Edit;
 
         protected override async Task OnInitializedAsync()
@@ -25,11 +18,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
             _currentOperation = PageOperation.Add;
         }
+        
         public async Task ClickSave()
         {
+            var shortNameExist = await CheckIfShortNameExist(vmGroupPrivate.Model.ShortName ?? string.Empty);
+
             vmGroupPrivate.Model.IsPublic = false;
 
-            if (Groups.Any(group => group.ShortName == vmGroupPrivate.Model.ShortName))
+            if (shortNameExist)
             {
                 Logger.LogError("The ShortName: {ExceptionObject}", vmGroupPrivate.Model.ShortName);
                 TNS.ShowError($"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.");
@@ -38,8 +34,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
             try
             {
-                WarningMessage = string.Empty;
-
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
@@ -76,9 +70,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
-                WarningMessage = "An error occurred while saving. Please try again.";
-                TNS.ShowError(WarningMessage);
+                TNS.ShowError("An error occurred while saving. Please try again.");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="shortName"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfShortNameExist(string shortName)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                ShortNameExactSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
         }
     }
 }

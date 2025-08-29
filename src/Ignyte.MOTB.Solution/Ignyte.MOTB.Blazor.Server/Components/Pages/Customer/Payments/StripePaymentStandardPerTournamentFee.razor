@@ -53,25 +53,30 @@
                         <p class="bill-description mb-4"><span class="bill-label">One time fee per tournament:</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
                         <p class="bill-description mb-4"><span class="bill-label">Number of tournaments:</span> <b class="bill-value c-motb-dark">@quantity</b></p>
 
-                        <div>Payment covers following active tournaments:</div>
+                        <div class="mb-2">Payment covers following active tournaments:</div>
+                        <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                         @PrepareUnpaidActiveMarkup()
-                        <hr />
+                        </div>
 
                         @if (_paidActiveTournamentList.Count > 0)
                         {
-                            <div>Already paid active tournaments:</div>
+                            <div class="mb-2">Already paid active tournaments:</div>
+                            <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PreparePaidActiveMarkup()
-                            <hr/>
+                            </div>
                         }
 
                         @if (_inactiveTournamentList.Count > 0)
                         {
-                            <div>Inactive tournaments:</div>
+                            <div class="mb-2">Inactive tournaments will not be charged:</div>
+                            <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PrepareInactiveMarkup()
-                            <hr/>
+                            </div>
                         }
 
-                        <p class="bill-description mb-4"><span class="bill-label">Total amount to pay:</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
+                        <hr class="mt-5 hr-panel-root-w100" />
+
+                        <p class="bill-description bd-total mb-4 pt-4"><span class="bill-label">Total amount to pay:</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
                         <div class="row mt-5">
                             <div class="col-md-12 mb-1">
                             <form method="post" @formname="checkout" @onsubmit="Checkout" class="py-1">

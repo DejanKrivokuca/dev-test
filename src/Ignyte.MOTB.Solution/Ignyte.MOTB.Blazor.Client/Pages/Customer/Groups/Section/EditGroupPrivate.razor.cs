@@ -14,8 +14,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
     public partial class EditGroupPrivate : CustomComponentBase
     {
         [Parameter] public EventCallback<string> PricingChanged { get; set; }
-
-        private string WarningMessage { get; set; } = "";
+        public string WarningMessage { get; set; } = "";
 
         private string _renderMode = "unknown";
 

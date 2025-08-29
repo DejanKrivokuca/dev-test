@@ -3349,7 +3349,7 @@ body > .main-wrapper {
     }
 
     .bill-description {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
         color: #7d7f80;
         display: block;
         font-weight: 500;
@@ -3358,20 +3358,41 @@ body > .main-wrapper {
         align-items: center;
     }
 
+        .bill-description.bd-total {
+            font-size: 1.75rem;
+            color: #181E47;
+        }
+
     .bill-label {
         margin-right: 20px;
         flex: 1;
     }
 
     .bill-value {
-        font-size: 30px;
+        font-size: 24px;
         font-weight: 600;
         flex-shrink: 0;
         min-width: 90px;
     }
 
-    @media (max-width: 767.98px) {
-        .bill-description {
+.bd-total .bill-value {
+    font-size: 30px;
+}
+.fee-tournament-list {
+    font-size: 18px;
+    margin-bottom: 1.75rem;
+}
+
+    .fee-tournament-list .list-group-item {
+        padding: 0.75rem 1rem;
+    }
+
+@media (max-width: 767.98px) {
+    .bill-description {
+        font-size: 1rem;
+    }
+
+        .bill-description.bd-total {
             font-size: 1.1rem;
         }
 
@@ -3379,10 +3400,14 @@ body > .main-wrapper {
             margin-right: 10px;
         }
 
-        .bill-value {
-            font-size: 22px;
-            min-width: 60px;
-        }
+    .bill-value {
+        font-size: 20px;
+        min-width: 60px;
+    }
+
+    .bd-total .bill-value {
+        font-size: 22px;
+    }
     }
 
     .payment-message .fa-stack {
@@ -6827,9 +6852,14 @@ body > .main-wrapper {
         box-shadow: rgba(100, 100, 111, 0.1) 0px 5px 20px 0px;
     }
 
-    .border-root-panel {
-        border: solid 1px #dae3e5 !important;
-    }
+.hr-panel-root-w100 {
+    margin-left: -35px !important;
+    margin-right: -35px !important;
+}
+
+.border-root-panel {
+    border: solid 1px #dae3e5 !important;
+}
 
     .bg-root-panel {
         background-color: #f5fbff !important;
