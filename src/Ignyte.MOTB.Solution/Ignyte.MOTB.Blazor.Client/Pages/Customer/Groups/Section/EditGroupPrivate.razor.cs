@@ -15,7 +15,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
     {
         [Parameter] public EventCallback<string> PricingChanged { get; set; }
 
-        public string WarningMessage { get; set; } = "";
+        private string WarningMessage { get; set; } = "";
 
         private string _renderMode = "unknown";
 
@@ -23,7 +23,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private bool _validSelection;
 
         private string SelectedPricing { get; set; } = "free";
-        public PricingOptionsComponent? PricingRef { get; set; }
+        private PricingOptionsComponent? PricingRef { get; set; }
 
         public EditGroupPrivate()
         {
@@ -52,6 +52,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             _currentOperation = PageOperation.Add;
         }
 
+
+
+        
         /// <summary>
         /// 
         /// </summary>
@@ -161,7 +164,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 Skip = 0,
                 Take = int.MaxValue,
-                ShortNameSearchTerm = shortName,
+                ShortNameExactSearchTerm = shortName,
             };
 
             string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);

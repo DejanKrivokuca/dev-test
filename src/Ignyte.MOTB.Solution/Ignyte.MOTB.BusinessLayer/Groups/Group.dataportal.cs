@@ -40,6 +40,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;
             DateCreated = data.DateCreated;
             Place = data.Place;
+            AllActiveTournamentsPaid = data.AllActiveTournamentsPaid;
+            NumberOfActiveTournaments = data.NumberOfActiveTournaments;
         }
 
         [Fetch]

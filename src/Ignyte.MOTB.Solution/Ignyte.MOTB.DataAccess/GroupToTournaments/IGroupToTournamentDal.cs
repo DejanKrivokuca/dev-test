@@ -19,7 +19,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         Task<GroupToTournamentListWithTotalCountModel> FetchPaged(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject);
         GroupToTournamentDTO Fetch(Guid key);
         int FetchPagedTotalCount(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject);
-        Task<int> FetchAsyncPagedTotalCount(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject);
+        Task<int> FetchPagedTotalCountAsync(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject);
 
 
     }

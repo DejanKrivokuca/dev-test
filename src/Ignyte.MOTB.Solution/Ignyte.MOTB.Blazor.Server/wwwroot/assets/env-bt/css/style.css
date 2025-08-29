@@ -57,6 +57,7 @@
     --col-basic-darker: #661b17;
     --col-basic-darkest: #260a09;
     --col-body-bg: var(--col-darkest-gray);
+    --col-basic-secondary-lightest-almost-white: #33daff;
     --col-basic-secondary-lightest: #00a7cc;
     --col-basic-secondary-lighter: #008aa8;
     --col-basic-secondary-light: var(--col-prussian-washed-light);
@@ -867,6 +868,7 @@ body > .main-wrapper {
             position: relative;
             padding-left: 28px;
             line-height: 1.2;
+            color: var(--col-white);
         }
 
             .pricing-option-card ul li::before {
@@ -957,8 +959,43 @@ body > .main-wrapper {
     color: var(--col-basic);
 }
 
+.subscription-free-pricing-options-modal .group-pricing .container-max-w-1400 {
+    max-width: 800px;
+}
 
+.subscription-free-pricing-options-modal .group-create-entry-list {
+    max-height: initial;
+}
+
+.subscription-free-pricing-options-modal .modal-body .group-create-entry-list {
+    padding: 10px 30px !important;
+}
+
+.subscription-free-pricing-options-modal .pricing-options-section {
+    margin: 20px 0 0 0;
+}
+
+.subscription-free-pricing-options-modal .group-name-short-name-field-input-label label,
+.subscription-free-pricing-options-modal .h5-label-style {
+    font-size: 16px;
+}
+
+.subscription-free-pricing-options-modal .input-group > .btn {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+@media (max-width:991.98px) {
+    .subscription-free-pricing-options-modal .modal-dialog.modal-xl {
+        max-width: calc(100% - 30px);
+    }
+}
 @media (min-width: 992px) {
+    .subscription-free-pricing-options-modal .pricing-option-cards-row .col-lg-4 {
+        flex: 0 0 auto;
+        width: 50%
+    }
+
     .pricing-option-card {
         border-radius: 30px;
         box-shadow: 0px 3px 20px 0 rgba(0, 0, 0, 0.5);
@@ -4865,6 +4902,10 @@ h6.group-subtitle {
     padding: 22px 22px;
 }
 
+.group-dashboard-chatbox-contact-user-btn {
+    color: var(--col-light-gray-mid);
+}
+
 .group-dashboard-chatbox-contact-user-btn a {
     display: block;
     padding: 12px 15px;
@@ -7080,8 +7121,12 @@ ul.blue-dot {
     overflow-x: hidden !important;
 }
 
+.overflow-x-auto {
+    overflow-x: auto;
+}
+
 .body-page-color {
-    background-color: #F1F2F9 !important;
+    background-color: var(--col-body-bg) !important;
 }
 
 .view-toggle .form-check-label > input {
@@ -7477,6 +7522,10 @@ ul.blue-dot {
     z-index: 10010;
 }
 
+.modal-body {
+    background-color: var(--col-body-bg);
+}
+
 .modal-content {
     background-color: #F1F2F9;
     border-radius: 0.75rem;
@@ -7485,6 +7534,11 @@ ul.blue-dot {
 .modal-header {
     border-top-left-radius: calc(0.75rem - 2px);
     border-top-right-radius: calc(0.75rem - 2px);
+    border:0;
+}
+
+.modal-footer {
+    border-top-color: var(--col-darker-gray);
 }
 
 .modal-create-new-entry .modal-content {
@@ -7531,6 +7585,10 @@ ul.blue-dot {
         background-color: transparent;
         color: #fff;
     }
+
+        .modal-header-blue .close:hover {
+            color: var(--col-basic-secondary-lightest-almost-white);
+        }
 
 .modal-create-new-entry .modal-body {
     padding: 0;

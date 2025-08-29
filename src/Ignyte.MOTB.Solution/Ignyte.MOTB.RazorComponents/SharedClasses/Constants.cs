@@ -128,6 +128,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
             public static class Type
             {
+                public const string None = "none";
                 public const string Free = "free";
                 public const string Standard = "standard";
                 public const string Extended = "extended";

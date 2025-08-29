@@ -1,10 +1,7 @@
-﻿using Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments;
-using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups;
-using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
+﻿using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups;
 using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
@@ -19,16 +16,21 @@ using Newtonsoft.Json;
 
 using Stripe;
 
+using System.Collections.Generic;
+using System.Net.WebSockets;
+
 namespace Ignyte.MOTB.Blazor.Client.Components
 {
     public partial class PricingOptionsComponent : CustomComponentBase
     {
         [Parameter] public Guid? GroupKey { get; set; }
-        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Free;
+        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.None;
         [Parameter][SupplyParameterFromQuery(Name = "tournament")] public Guid TournamentKey { get; set; }
         [Parameter][SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
         [Parameter] public EventCallback<string> PricingChanged { get; set; }
         [Parameter] public EventCallback<bool> ValidSelectionChanged { get; set; }
+        [Parameter] public bool IsFreeOption { get; set; } = false;
+        [Parameter] public bool GroupInTournament { get; set; } = false;
         private string WarningMessage { get; set; } = "";
         public Guid? SelectedTournamentKey { get; set; }
         public Guid? SelectedGameTypeKey { get; set; }
@@ -36,26 +38,18 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         public HttpClient Http { get; set; }
         public bool IsInteractive { get; set; }
 
-        private Guid? GroupToTournamentKey => vmGroupJoinToTournament.Model?.Key;
-        private BracketSize? _selectedBracketSize = null;
         private List<SubscriptionOption> _subscriptionOptions;
         private List<Tournament> _listTournaments = [];
         private List<GameType> _listGameTypes = [];
         private List<GameType> _listGameTypesAll = [];
-        private List<BracketSize> _bracketSizeList = [];
-        private List<Guid> _paidTournamentList = [];
-        private List<Guid> _joinedTournamentList = [];
-        private List<TournamentIdWithPurchaseDate> _paidTournamentListWithDate = [];
         private List<TournamentPaid> _tournamentListWithPaymentStatus = [];
         
-        private string _renderMode = "unknown";
         private bool _tournamentSelected = false;
         private bool _gameTypeSelected = false;
         private bool _maxEntriesPerPlayerSelected = false;
-        private bool _showWarningForPayment;
-        private bool _feePaid;
         private int _validToDays = -1;
-        
+        private string _renderMode = "unknown";
+
         public PricingOptionsComponent()
         {
             _subscriptionOptions = [];
@@ -79,15 +73,6 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                     if (selectedTournament != null)
                     {
                         vmGroupJoinToTournament.Model.TTournamentKey = tournamentKey.Value;
-                        // Update tournament paid fee status
-                        _feePaid = _tournamentListWithPaymentStatus.Any(x => x.Tournament?.Key == tournamentKey && x.Paid);
-                        _showWarningForPayment =
-                                    _paidTournamentList.Contains(vmGroupJoinToTournament.Model.TTournamentKey) is false &&
-                                    (IsOneTimeFee() || (GroupHasNoTournaments() && vmGroup.Model.NumberOfMembers > GroupMaxFreeMembers)) &&
-                                    IsSubscriptionFree() is false &&
-                                    IsSubscriptionStandard() is false;
-                        // Update bracket size in order to recalculate scoring
-                        _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == selectedTournament.TBracketSizeKey);
                         // Update game type list based on selected tournament
                         _listGameTypes = GroupGameTypesForTournament(selectedTournament, _listGameTypesAll);
                         StateHasChanged();
@@ -113,13 +98,13 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             _gameTypeSelected = false;
             _maxEntriesPerPlayerSelected = false;
 
-            if (subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee)
+            if (subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee && GroupHasNoTournaments())
             {
                 await ValidSelectionChanged.InvokeAsync(GetValidSelectionState());
             }
             else
             {
-                await ValidSelectionChanged.InvokeAsync(true);
+                await ValidSelectionChanged.InvokeAsync(SelectedPricing != Constants.StripeExtensions.Type.None);
             }
             
             await PricingChanged.InvokeAsync(SelectedPricing);
@@ -139,7 +124,6 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             await ValidSelectionChanged.InvokeAsync(GetValidSelectionState());
         }
 
-
         /// <summary>
         /// 
         /// </summary>
@@ -154,21 +138,6 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             await ValidSelectionChanged.InvokeAsync(GetValidSelectionState());
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        private bool GetValidSelectionState()
-        {
-            if (GroupKey != null)
-            {
-                return vmGroupJoinToTournament.Model.IsSavable;
-            }
-            else
-            {
-                return _tournamentSelected && _gameTypeSelected && _maxEntriesPerPlayerSelected;
-            }
-        }
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
@@ -181,65 +150,30 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
-                _subscriptionOptions =
-            [
-                new SubscriptionOption
-                {
-                    PaymentOptionName = "Free",
-                    Description = $"Play for free in Official tournaments and public groups. Free private groups up to {GroupMaxFreeMembers} members",
-                    SubscriptionType = Constants.StripeExtensions.Type.Free,
-                    MembersUpTo = GroupMaxFreeMembers,
-                    Price = await GetPriceForSubscription(),
-                    ActiveOptions =
-                        ["All Sports", "All Tournaments", "All Game Mode", $"Up to {GroupMaxFreeMembers} members"]
-                },
-                new SubscriptionOption
-                {
-                    PaymentOptionName = "Single Tournament",
-                    Description =
-                        $"Purchase unlimited access per Tournament for a private group",
-                    SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
-                    MembersUpTo = -1,
-                    Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
-                    ActiveOptions =
-                        ["One Sport", "One Tournament", "One Game Mode", $"Unlimited Members"]
-                },
-
-                new SubscriptionOption
-                {
-                    PaymentOptionName = "Unlimited",
-                    Description = "Unlimited Everything",
-                    SubscriptionType = Constants.StripeExtensions.Type.Standard,
-                    MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                    Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
-                    ActiveOptions =
-                        ["All Sports", "Unlimited Tournaments", "All Game Types", $"Unlimited Members"]
-                }
-            ];
+                _subscriptionOptions = await GetSubscriptionOptions(IsFreeOption);
 
                 vmGroupJoinToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-                await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync());
+                await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(GroupKey));
+                
                 _listGameTypesAll = (await gameTypeListPortal.FetchAsync()).ToList();
                 _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
-                _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
                 var groupToTournamentCriteria = new GroupToTournamentListQueryPageObject()
                 {
                     SortBy = string.Empty,
                     Take = int.MaxValue,
                     Skip = 0,
+                    GroupKeySearchTerm = GroupKey ?? Guid.Empty
                 };
                 string mainJsonData = JsonConvert.SerializeObject(groupToTournamentCriteria);
-                await vmGroupToTournamentList.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));
 
                 await vmGroupJoinToTournament.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
 
                 SetModelDefaultValues(vmGroup.Model);
 
-
                 var tournamentListQueryPageObject = new TournamentListQueryPageObject()
                 {
-                    IsOpenForNewEntries = true
+                    IsOpenForNewEntriesSearchTerm = true
                 };
                 var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
                 _listTournaments = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
@@ -252,12 +186,101 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 {
                     await PaymentsInitialSetup();
                 }
-
-                await NotifyWithNavigate();
                 
-                //Initially free option is selected
-                await ValidSelectionChanged.InvokeAsync(true);
+                //Initially none option is selected
+                await ValidSelectionChanged.InvokeAsync(false);
             }
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private bool GetValidSelectionState()
+        {
+                return _tournamentSelected && _gameTypeSelected && _maxEntriesPerPlayerSelected;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="isFreeOption"></param>
+        /// <returns></returns>
+        private async Task<List<SubscriptionOption>> GetSubscriptionOptions(bool isFreeOption)
+        {
+            List<SubscriptionOption> returnValue;
+            
+            if (isFreeOption)
+            {
+                returnValue =
+                [
+                    new SubscriptionOption
+                    {
+                        PaymentOptionName = "Single Tournament",
+                        Description =
+                            $"Purchase unlimited access per Tournament for a private group",
+                        SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
+                        MembersUpTo = -1,
+                        Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
+                        ActiveOptions =
+                            ["One Sport", "One Tournament", "One Game Mode", $"Unlimited Members"]
+                    },
+
+                    new SubscriptionOption
+                    {
+                        PaymentOptionName = "Unlimited",
+                        Description = "Unlimited Everything",
+                        SubscriptionType = Constants.StripeExtensions.Type.Standard,
+                        MembersUpTo = GroupMaxStandardSubscriptionMembers,
+                        Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
+                        ActiveOptions =
+                            ["All Sports", "Unlimited Tournaments", "All Game Types", $"Unlimited Members"]
+                    }
+                ];
+            }
+            else
+            {
+                returnValue =
+                [
+                    new SubscriptionOption
+                    {
+                        PaymentOptionName = "Free",
+                        Description =
+                            $"Play for free in Official tournaments and public groups. Free private groups up to {GroupMaxFreeMembers} members",
+                        SubscriptionType = Constants.StripeExtensions.Type.Free,
+                        MembersUpTo = GroupMaxFreeMembers,
+                        Price = await GetPriceForSubscription(),
+                        ActiveOptions =
+                            ["All Sports", "All Tournaments", "All Game Mode", $"Up to {GroupMaxFreeMembers} members"]
+                    },
+                    new SubscriptionOption
+                    {
+                        PaymentOptionName = "Single Tournament",
+                        Description =
+                            $"Purchase unlimited access per Tournament for a private group",
+                        SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
+                        MembersUpTo = -1,
+                        Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
+                        ActiveOptions =
+                            ["One Sport", "One Tournament", "One Game Mode", $"Unlimited Members"]
+                    },
+
+                    new SubscriptionOption
+                    {
+                        PaymentOptionName = "Unlimited",
+                        Description = "Unlimited Everything",
+                        SubscriptionType = Constants.StripeExtensions.Type.Standard,
+                        MembersUpTo = GroupMaxStandardSubscriptionMembers,
+                        Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
+                        ActiveOptions =
+                            ["All Sports", "Unlimited Tournaments", "All Game Types", $"Unlimited Members"]
+                    }
+                ];
+            }
+
+            return returnValue;
         }
 
 
@@ -382,18 +405,6 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             await vmPaymentRecordListForGroup.RefreshAsync(() =>
                                 paymentRecordListForGroupPortal.FetchAsync(GroupKey));
 
-            _joinedTournamentList = vmGroupToTournamentList.Model.Select(gtt => gtt.TTournamentKey).Distinct().ToList();
-
-            _paidTournamentList = vmPaymentRecordListForGroup.Model
-                .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
-                .Select(pr => pr.TTournamentKey!.Value).Distinct().ToList();
-
-            _paidTournamentListWithDate = vmPaymentRecordListForGroup.Model
-                .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
-                .Select(pr => new TournamentIdWithPurchaseDate(pr.TTournamentKey!.Value, pr.DateTimePurchased))
-                .OrderByDescending(element => element.PurchaseDate)
-                .ToList();
-
             await GetSubscriptionValidTo();
 
             if (vmGroup.Model.IsPublic is false)
@@ -441,47 +452,12 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        private async Task NotifyWithNavigate()
-        {
-            // Check all relevant flags at once
-            if (OneTimeFeePaid)
-            {
-                _feePaid = true;
-                var firstPaid = _paidTournamentListWithDate.FirstOrDefault();
-                if (firstPaid != null && firstPaid.TournamentId != Guid.Empty)
-                {
-                    vmGroupJoinToTournament.Model.TTournamentKey = firstPaid.TournamentId;
-                }
-
-                ShowNotifications();
-
-                await JSRuntime.InvokeVoidAsync(
-                    "window.history.replaceState", null, "",
-                    NavigationManagerInstance.Uri.Split('?')[0]);
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private void ShowNotifications()
-        {
-            if (OneTimeFeePaid)
-            {
-                TNS.ShowSuccess("Successfully paid one time fee. Please select game type");
-            }
-        }
-
-        /// <summary>
         /// Returns true if the group is a private group with free subscription.
         /// </summary>
         /// <returns></returns>
         private bool IsSubscriptionFree()
         {
-            var hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
-            return hasOneTimeFeeTournaments is false &&
+            return vmGroup.Model.AllActiveTournamentsPaid is false &&
                    vmGroup.Model is
                    {
                        IsSubscriptionActive: false,
@@ -490,8 +466,6 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
         }
 
-
-
         /// <summary>
         /// 
         /// </summary>
@@ -499,8 +473,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         private bool IsOneTimeFee()
         {
 
-            bool hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
-            return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+            return vmGroup.Model.AllActiveTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
         }
 
         /// <summary>
@@ -509,7 +482,36 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         /// <returns></returns>
         private bool GroupHasNoTournaments()
         {
-            return vmGroupToTournamentList.Model.Count < 1;
+            var hasNoTournaments = true;
+
+            if (vmGroup.Model != null)
+            {
+                hasNoTournaments = vmGroup.Model.NumberOfTournaments < 1;
+            }
+            else
+            {
+                hasNoTournaments = true;
+            }
+
+            return hasNoTournaments;
+        }
+
+        /// <summary>
+        /// Returns true if the group is a private group with free subscription.
+        /// </summary>
+        /// <returns></returns>
+        private bool GroupHasNoActiveTournaments()
+        {
+            var hasNoActiveTournaments = true;
+            if (vmGroup.Model != null)
+            {
+                hasNoActiveTournaments = vmGroup.Model.NumberOfActiveTournaments < 1;
+            }
+            else
+            {
+                hasNoActiveTournaments = true;
+            }
+            return hasNoActiveTournaments;
         }
 
         /// <summary>

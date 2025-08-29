@@ -21,6 +21,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             IsSubscriptionActive = data.IsSubscriptionActive;
             IsExtendedSubscriptionActive = data.IsExtendedSubscriptionActive;
             IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;
+            AllActiveTournamentsPaid = data.AllActiveTournamentsPaid;
+            NumberOfActiveTournaments = data.NumberOfActiveTournaments;
         }
     }
 }

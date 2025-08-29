@@ -2,16 +2,15 @@
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToUsers
-@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
-@using Ignyte.MOTB.BusinessLayer.PaymentRecords
-
 @* @attribute [StreamRendering] *@
 @* @rendermode InteractiveAuto *@
 @rendermode @(new InteractiveAutoRenderMode(prerender: false))
 @* @rendermode InteractiveServer *@
+
+@using Ignyte.MOTB.BusinessLayer.Groups
+@using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @inject IDataPortal<Group> groupEditPortal
 @inject ViewModel<Group> vmGroup
@@ -23,10 +22,8 @@
 @inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
 
 @inject IDataPortal<GroupList> groupListPortal
-@inject IDataPortal<GroupToUserList> groupToUserListPortal
 
 @inject IJSRuntime JSRuntime
-
 
 @inject ILogger<EditGroup> Logger
 
@@ -100,16 +97,6 @@ else
                             @if (_isLeader)
                             {
                                 <div class="view-bracket-button-section">
-                                    @if (vmGroup.Model.IsPublic is false)
-                                    {
-                                        @if ((IsSubscriptionExtended() == false && ExtendedSubscriptionAvailable) ||
-                                             IsOneTimeFeePaid() ||
-                                             IsSubscriptionFree() ||
-                                             GroupHasNoTournaments())
-                                        {
-                                            <button type="button" class="btn-sky-blue my-2 me-3" @onclick="UpgradeSubscription">Upgrade subscription</button>
-                                        }
-                                    }
                                     <a class=" my-2" href="/customer/jointournament/@Key">Join A Tournament</a>
                                 </div>
                             }
@@ -125,11 +112,8 @@ else
                     </div>
 
                     <TelerikTabStrip Class="motb-tab-strip">
-
                         <TabStripTab Title="Home" Class="">
-
                             <div class="d-flex flex-column">
-
                                 <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
                                     <div class="container px-0">
                                         <div class="row">
@@ -165,6 +149,7 @@ else
                         <TabStripTab Title="Social">
                             <Social CurrentGroup="vmGroup.Model"></Social>
                         </TabStripTab>
+
                         @if (_isLeader)
                         {
                             <TabStripTab Title="Settings">

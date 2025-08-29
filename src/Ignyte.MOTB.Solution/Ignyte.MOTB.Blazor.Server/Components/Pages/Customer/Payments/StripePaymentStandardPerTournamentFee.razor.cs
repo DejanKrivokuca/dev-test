@@ -12,6 +12,8 @@ using Newtonsoft.Json;
 using Stripe;
 using Stripe.Checkout;
 
+using System.Text;
+
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
 {
     public partial class StripePaymentStandardPerTournamentFee : CustomComponentBase
@@ -24,7 +26,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         private decimal? totalAmount = 0m;
 
         private IEnumerable<GroupToTournament> _listOfElements = default!;
-        private List<Guid> _unpaidTournamentList = [];
+        private List<Guid> _unpaidActiveTournamentList = [];
+        private List<Guid> _paidActiveTournamentList = [];
+        private List<Guid> _inactiveTournamentList = [];
+        private string _newTournamentName = string.Empty;
 
         protected override async Task OnInitializedAsync()
         {
@@ -41,24 +46,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     TNS.ShowError($"Failed to fetch group data: {vmGroup.Exception.Message}");
                     return;
                 }
-                var queryPageObject = new PaymentRecordListQueryPageObject()
-                {
-                    Skip = 0,
-                    Take = int.MaxValue,
-                    SortBy = "DateTimePurchased",
-                    SortDirection = SortDirection.Descending,
-                    UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
-                    GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty,
-                    PaymentTypeSearchTerm = string.Empty
-                };
+                await FetchPaymentRecordList();
+                await FetchActiveTournamentsForGroup();
+                await FetchInactiveTournamentsForGroup();
 
-                var jsonData = JsonConvert.SerializeObject(queryPageObject);
-                await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
-
-
-                await vmGroupToTournamentListForGroup.RefreshAsync(() =>
-                    groupToTournamentListForGroupPortal.FetchAsync(GroupKey));
-                
                 await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanStandardPerTournamentFee));
                 if (vmStripePlan.Exception != null)
                 {
@@ -67,30 +58,46 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     return;
                 }
 
-                // Initialize the Stripe API with your secret key
-                StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
-                var service = new PriceService();
-                OneTimeFeePrice = await service.GetAsync(vmStripePlan.Model.StripeKey);
+                await FetchOneTimeFeePrice();
 
-                _listOfElements =
-                    vmGroupToTournamentListForGroup.Model.Where(element => element.TTournamentKey != Guid.Empty).ToList();
+               _listOfElements =
+                    vmActiveTournamentListForGroup.Model.Where(element => element.TTournamentKey != Guid.Empty).ToList();
+                var activeTournamentList = _listOfElements.Select(x => x.TTournamentKey).Distinct().ToList();
 
                 var paidTournamentList = vmPaymentRecordList.Model
                     .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
                     .Select(pr => pr.TTournamentKey!.Value).ToList();
 
-                var tournamentList = _listOfElements.Select(x => x.TTournamentKey).Distinct().ToList();
-
-                if (TournamentKey.Equals(Guid.Empty) is false)
+                if (!TournamentKey.Equals(Guid.Empty))
                 {
-                    tournamentList.Add(TournamentKey); // Ensure the new tournament is included
+                    activeTournamentList.Add(TournamentKey); // Ensure the new tournament is included
+                    await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(TournamentKey));
+                    if (vmTournament.Exception != null)
+                    {
+                        Logger.LogError(vmTournament.Exception, "Failed to fetch tournament data.");
+                        TNS.ShowError($"Failed to fetch tournament {vmTournament.Exception.Message}");
+                    }
+                    else
+                    {
+                        _newTournamentName = vmTournament.Model.Name;
+                    }
                 }
 
-                _unpaidTournamentList = tournamentList
+                _unpaidActiveTournamentList = activeTournamentList
                     .Where(tid => paidTournamentList.Contains(tid) is false)
                     .ToList();
 
-                quantity = _unpaidTournamentList.Distinct().Count();
+                _paidActiveTournamentList = activeTournamentList
+                    .Where(tid => paidTournamentList.Contains(tid))
+                    .ToList();
+                
+                _inactiveTournamentList = vmInactiveTournamentListForGroup.Model
+                    .Where(element => element.TTournamentKey != Guid.Empty)
+                    .Select(x => x.TTournamentKey)
+                    .Distinct()
+                    .ToList();
+
+                quantity = _unpaidActiveTournamentList.Distinct().Count();
                 totalAmount = (OneTimeFeePrice.UnitAmountDecimal * quantity)/100;
 
                 StateHasChanged();
@@ -107,11 +114,151 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         /// 
         /// </summary>
         /// <returns></returns>
+        private MarkupString PrepareUnpaidActiveMarkup()
+        {
+            StringBuilder markupBuilder = new StringBuilder();
+            markupBuilder.Append("<ul class=\"list-group\">");
+
+            if (!TournamentKey.Equals(Guid.Empty))
+            {
+                markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName}</li>");
+            }
+
+            foreach (var tournamentKey in _unpaidActiveTournamentList)
+            {
+                var tournament = vmActiveTournamentListForGroup.Model.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
+                if (tournament != null)
+                {
+                    markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                }
+            }
+            
+            markupBuilder.Append("</ul>");
+            return markupBuilder.ToString().AsMarkup();
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private MarkupString PreparePaidActiveMarkup()
+        {
+            StringBuilder markupBuilder = new StringBuilder();
+            markupBuilder.Append("<ul class=\"list-group\">");
+            foreach (var tournamentKey in _paidActiveTournamentList)
+            {
+                var tournament = vmActiveTournamentListForGroup.Model.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
+                if (tournament != null)
+                {
+                    markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                }
+            }
+            markupBuilder.Append("</ul>");
+            return markupBuilder.ToString().AsMarkup();
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private MarkupString PrepareInactiveMarkup()
+        {
+            StringBuilder markupBuilder = new StringBuilder();
+            markupBuilder.Append("<ul class=\"list-group\">");
+            foreach (var tournamentKey in _inactiveTournamentList)
+            {
+                var tournament = vmInactiveTournamentListForGroup.Model.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
+                if (tournament != null)
+                {
+                    markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                }
+            }
+            markupBuilder.Append("</ul>");
+            return markupBuilder.ToString().AsMarkup();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task FetchOneTimeFeePrice()
+        {
+            // Initialize the Stripe API with your secret key
+            StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
+            var service = new PriceService();
+            OneTimeFeePrice = await service.GetAsync(vmStripePlan.Model.StripeKey);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task FetchPaymentRecordList()
+        {
+            var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                SortBy = "DateTimePurchased",
+                SortDirection = SortDirection.Descending,
+                UserIdSearchTerm = vmGroup.Model?.LeaderTIdentityUserId ?? Guid.Empty,
+                GroupIdSearchTerm = vmGroup.Model?.Key ?? Guid.Empty,
+                PaymentTypeSearchTerm = string.Empty
+            };
+
+            var jsonData = JsonConvert.SerializeObject(paymentRecordListQueryPageObject);
+            await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task FetchInactiveTournamentsForGroup()
+        {
+            var inactiveTournamentListForGroupQueryPageObject = new GroupToTournamentListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                GroupKeySearchTerm = GroupKey,
+                EntryInputActiveSearchTerm = false
+            };
+            var jsonDatInactiveTournamentForGroup = JsonConvert.SerializeObject(inactiveTournamentListForGroupQueryPageObject);
+
+            await vmInactiveTournamentListForGroup.RefreshAsync(() =>
+                groupToTournamentListForGroupPortal.FetchAsync(jsonDatInactiveTournamentForGroup, ""));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private async Task FetchActiveTournamentsForGroup()
+        {
+            var activeTournamentListForGroupQueryPageObject = new GroupToTournamentListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                GroupKeySearchTerm = GroupKey,
+                EntryInputActiveSearchTerm = true
+            };
+            var jsonDatActiveTournamentForGroup = JsonConvert.SerializeObject(activeTournamentListForGroupQueryPageObject);
+
+            await vmActiveTournamentListForGroup.RefreshAsync(() =>
+                groupToTournamentListForGroupPortal.FetchAsync(jsonDatActiveTournamentForGroup, ""));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         private async Task Checkout()
         {
             Logger.LogInformation("checking out!");
 
-            var tournamentListJson = JsonConvert.SerializeObject(_unpaidTournamentList);
+            var tournamentListJson = JsonConvert.SerializeObject(_unpaidActiveTournamentList);
 
             var domain = NavigationManagerInstance.BaseUri;
             var options = new SessionCreateOptions

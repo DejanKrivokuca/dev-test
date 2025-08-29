@@ -47,6 +47,9 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
             IsPublic = data.IsPublic;
             IsTournamentStarted = data.IsTournamentStarted;
+            IsEntryInputActive = data.IsEntryInputActive;
+            IsOfficial = data.IsOfficial;
+            LeaderTIdentityUserId = data.LeaderTIdentityUserId;
         }
 
         [Fetch]

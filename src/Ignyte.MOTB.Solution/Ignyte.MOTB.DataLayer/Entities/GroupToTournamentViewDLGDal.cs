@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 
 using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataLayer.Extensions;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -457,7 +458,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbWhere =
                     $"[{VGroupToTournamentViewFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
-                    $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                    $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToSqlString()}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 
@@ -466,7 +467,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbWhere =
                     $"[{VGroupToTournamentViewFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
-                    $"WHERE [{TTournamentFields.DateTimeStart}] {isNotStartedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                    $"WHERE [{TTournamentFields.DateTimeStart}] {isNotStartedOperator} '{DateTime.Now.ToSqlString()}')";
                 predict = AppendCondition(predict, dbWhere);
             }
             return predict;

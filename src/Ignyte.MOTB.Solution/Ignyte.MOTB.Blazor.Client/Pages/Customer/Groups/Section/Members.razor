@@ -1,4 +1,5 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Groups
+﻿@using Ignyte.MOTB.Blazor.Client.Components
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupUserInvites
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
@@ -23,9 +24,13 @@
 @inject IDataPortal<PaymentRecordListForGroup> paymentRecordListForGroupPortal
 @inject ViewModel<PaymentRecordListForGroup> vmPaymentRecordListForGroup
 
-@inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
-@inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
+@inject IDataPortal<GroupPrivate> groupPrivateEditPortal
+@inject ViewModel<GroupPrivate> vmGroupPrivate
 
+@inject IDataPortal<GroupJoinToTournament> groupJoinToTournamentPortal
+@inject ViewModel<GroupJoinToTournament> vmGroupJoinToTournament
+
+@inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
 @inject ILogger<Members> Logger
 @inject AuthenticationStateProvider AuthenticationStateProvider
@@ -52,10 +57,8 @@
 }
 else if (vmGroupUserInviteList.Model == null ||
          vmPaymentRecordListForGroup.Model == null ||
-         vmGroupToTournamentListForGroup == null ||
          vmGroup.Model == null ||
-         listUsersByGroupId == null ||
-         _currentGroup == null)
+         vmUserList.Model == null )
 {
     <StaticText>
         <h4>
@@ -84,7 +87,7 @@ else
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach (var user in listUsersByGroupId)
+                                @foreach (var user in vmUserList.Model)
                                 {
                                     <tr style="vertical-align: middle;">
                                         <td>@user.Username</td>
@@ -103,40 +106,7 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    @if (CanInviteNewMembers())
-                                    {
-                                        <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
-                                    }
-                                    else
-                                    {
-                                        @if (GroupMembersCount >= GroupMaxFreeMembers && GroupMembersCount < GroupMaxStandardSubscriptionMembers)
-                                        {
-                                            <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeOptions">Upgrade options</button>
-                                            <TelerikTooltip TargetSelector=".tooltip-target">
-                                                <Template>
-                                                    @{
-                                                        <div class="bracket-tooltip">
-                                                            Upgrade options to enable more members
-                                                        </div>
-                                                    }
-                                                </Template>
-                                            </TelerikTooltip>
-                                        }
-
-                                        @if (GroupMembersCount >= GroupMaxStandardSubscriptionMembers)
-                                        {
-                                            <button type="button" class="btn btn-primary tooltip-target-max">Maximum reached</button>
-                                            <TelerikTooltip TargetSelector=".tooltip-target-max">
-                                                <Template>
-                                                    @{
-                                                        <div class="bracket-tooltip">
-                                                            Maximum number of members reached
-                                                        </div>
-                                                    }
-                                                </Template>
-                                            </TelerikTooltip>
-                                        }
-                                    }
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
                                 </div>
                             </div>
 
@@ -186,13 +156,13 @@ else
     @if (_isLeader)
     {
         <!-- Modal -->
-        <div class="modal modal-create-new-entry fade" id="callMemberWithEmailModal" tabindex="-1" role="dialog" aria-labelledby="callMemberWithEmailModallLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+        <div class="modal modal-create-new-entry subscription-free-pricing-options-modal fade" id="callMemberWithEmailModal" tabindex="-1" role="dialog" aria-labelledby="callMemberWithEmailModallLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
                 <div class="modal-content">
                     <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="callMemberWithEmailModalLabel">
                             <h5>Send invitation for group</h5>
-                            <h4>@_currentGroup?.Name</h4>
+                            <h4>@vmGroup.Model?.Name</h4>
                         </div>
                         <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">
@@ -200,42 +170,121 @@ else
                             </span>
                         </button>
                     </div>
-                    <div class="modal-body body-page-color">
-                        <div class="group-create-entry-list">
-                            <div class="group-dashboard-chatbox-contact-user-btn">
-                                @if (_isModalLoading)
-                                {
-                                    <p>Loading...</p>
-                                }
-                                else
-                                {
-                                    <div class="col-md">
+                    @if (IsSubscriptionFree())
+                    {
+                        <div class="modal-body body-page-color">
+                            <div class="group-create-entry-list">
+                                <div class="group-dashboard-chatbox-contact-user-btn">
+                                    @if (_isModalLoading)
+                                    {
+                                        <p>Loading...</p>
+                                    }
+                                    else
+                                    {
+                                        <div class="col-md-12 mt-3">
+                                            @if (GroupMembersCount < GroupMaxFreeMembers)
+                                            {
+                                                <div class="alert alert-danger motb-danger-note">
+                                                    <span class="c-red-dark fw-semi-bold">Note:</span> This group is in the free tier with a limit of @(GroupMaxFreeMembers) members. You currently have @(GroupMembersCount).
+                                                    Optionally upgrade to PerTournament on Unlimited plan for unlimited members.
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="alert alert-danger motb-danger-note">
+                                                    <span class="c-red-dark fw-semi-bold">Note:</span> This group is in the free tier with a limit of @(GroupMaxFreeMembers) members. You currently have @(GroupMembersCount).
+                                                    To add new members pay for PerTournament or Unlimited plan.
+                                                </div>
+                                            }
+                                        </div>
+                                        <PricingOptionsComponent
+                                            @ref="@PricingRef"
+                                            GroupKey="@GroupKey"
+                                            IsFreeOption="true"
+                                            PricingChanged="OnPricingChanged"
+                                            ValidSelectionChanged="OnValidSelectionChanged">
+                                        </PricingOptionsComponent>
+                                        <div>*Optional Until Member Limit is reached</div>
+                                        <div class="col-md-12">
+                                            <div class="group-create-cancel-create-btn">
+                                                <button class="create-btn mb-3" @onclick="ClickPay" disabled="@ClickSaveDisabled()">@GetPayButtonName()</button>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer body-page-color">
+                            @if (!_isModalLoading)
+                            {
+                                <div class="row align-content-center w-100">
+                                    <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
                                         <div class="group-name-short-name-field-input-label">
                                             <label for="">Email<span class="red-color">*</span></label>
-                                            <input @bind="vmGroupUserInvite.Model.Email"
-                                                   @bind:event="oninput"
-                                                   @bind:after="CheckIfButtonEnabled"
-                                                   disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite)"
-                                                   type="email"
-                                                   label="Member email"/>
+                                            <div class="input-group">
+                                                <input @bind="vmGroupUserInvite.Model.Email"
+                                                       @bind:event="oninput"
+                                                       @bind:after="CheckIfButtonEnabled"
+                                                       disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite || !(GroupMembersCount < GroupMaxFreeMembers))"
+                                                       type="email"
+                                                       class="form-control"
+                                                       label="Member email" />
+                                                <button 
+                                                    type="button" 
+                                                    class="btn btn-primary btn-lg px-3 px-md-4" 
+                                                    @onclick="@SendInvite" 
+                                                    data-bs-dismiss="modal" 
+                                                    title="Invite member" 
+                                                    disabled="@(!_isButtonEnabled || !(GroupMembersCount < GroupMaxFreeMembers))">
+                                                    Invite
+                                                </button>
+                                            </div>
                                         </div>
                                         <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
                                     </div>
-                                }
-                            </div>
+                                </div>
+                            }
                         </div>
-                    </div>
-                    <div class="modal-footer body-page-color">
-                        @if (!_isModalLoading)
-                        {
-                            <button type="button" class="btn btn-primary btn-lg" @onclick="() => SendInvite()" data-bs-dismiss="modal" title="Invite member" disabled="@(!_isButtonEnabled)">
-                                Invite
-                            </button>
-                        }
-                    </div>
+                    }
+                    else
+                    {
+                        <div class="modal-footer body-page-color">
+                            @if (!_isModalLoading)
+                            {
+                                <div class="row align-content-center w-100">
+                                    <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
+                                        <div class="group-name-short-name-field-input-label">
+                                            <label for="">Email<span class="red-color">*</span></label>
+                                            <div class="input-group">
+                                                <input @bind="vmGroupUserInvite.Model.Email"
+                                                       @bind:event="oninput"
+                                                       @bind:after="CheckIfButtonEnabled"
+                                                       disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite)"
+                                                       type="email"
+                                                       class="form-control"
+                                                       label="Member email" />
+                                                <button 
+                                                    type="button" 
+                                                    class="btn btn-primary btn-lg px-3 px-md-4" 
+                                                    @onclick="@SendInvite" 
+                                                    data-bs-dismiss="modal" 
+                                                    title="Invite member" 
+                                                    disabled="@(!_isButtonEnabled)">
+                                                    Invite
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
                 </div>
             </div>
         </div>
+        <!-- Modal -->
     }
 
     <div class="for-mobile">
@@ -245,7 +294,7 @@ else
                     <div class="col-12">
                         <div class="faq-blocks">
                             <ul class="faq-tab my-entries-mobile-faq-tab">
-                                @foreach (var user in listUsersByGroupId)
+                                @foreach (var user in vmUserList.Model)
                                 {
                                     <li>
                                         <a href="javascript:void(0);">
@@ -330,23 +379,7 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    @if (CanInviteNewMembers())
-                                    {
-                                        <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
-                                    }
-                                    else
-                                    {
-                                        <button type="button" class="btn btn-primary tooltip-target" @onclick="UpgradeOptions">Upgrade subscription</button>
-                                        <TelerikTooltip TargetSelector=".tooltip-target">
-                                            <Template>
-                                                @{
-                                                    <div class="bracket-tooltip">
-                                                        Upgrade subscription to enable more members
-                                                    </div>
-                                                }
-                                            </Template>
-                                        </TelerikTooltip>
-                                    }
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
                                 </div>
                             </div>
                             <div class="faq-blocks">

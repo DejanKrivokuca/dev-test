@@ -4,6 +4,7 @@
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.BusinessLayer.StripePlans
+@using Ignyte.MOTB.BusinessLayer.Tournaments
 @inherits CustomComponentBase;
 
 @inject IDataPortal<MOTB.BusinessLayer.Groups.Group> groupEditPortal
@@ -12,12 +13,15 @@
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject ViewModel<GroupToTournamentList> vmGroupToTournamentList
 
-
 @inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
-@inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
+@inject ViewModel<GroupToTournamentListForGroup> vmActiveTournamentListForGroup
+@inject ViewModel<GroupToTournamentListForGroup> vmInactiveTournamentListForGroup
 
 @inject IDataPortal<PaymentRecordList> paymentRecordListPortal
 @inject ViewModel<PaymentRecordList> vmPaymentRecordList
+
+@inject IDataPortal<Tournament> tournamentPortal
+@inject ViewModel<Tournament> vmTournament
 
 @inject IDataPortal<StripePlan> stripePlanPortal
 @inject ViewModel<StripePlan> vmStripePlan
@@ -25,7 +29,12 @@
 @inject IConfiguration Configuration
 @inject ILogger<StripePaymentStandardPerTournamentFee> Logger
 
-@if (OneTimeFeePrice != null && vmGroup.Model != null && vmStripePlan.Model != null && vmGroupToTournamentList != null && vmGroupToTournamentListForGroup != null)
+@if (OneTimeFeePrice != null && 
+     vmGroup.Model != null && 
+     vmStripePlan.Model != null && 
+     vmGroupToTournamentList != null && 
+     vmActiveTournamentListForGroup != null && 
+     vmInactiveTournamentListForGroup != null)
 {
     <TelerikRootComponent>
         <section class="individual-group-table-section">
@@ -41,16 +50,28 @@
                 </div>
                 <div class="row px-2-05">
                     <div class="col-md-12 panel-root">
-@*                         <h3 class="mb-4"><span class="title-subtext-inline py-2 opacity-05-bt">One time fee per tournament:</span> <b class="c-motb-dark fs-30px fw-semi-bold me-4 pe-2">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></h3>
- *@
                         <p class="bill-description mb-4"><span class="bill-label">One time fee per tournament:</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
-
                         <p class="bill-description mb-4"><span class="bill-label">Number of tournaments:</span> <b class="bill-value c-motb-dark">@quantity</b></p>
 
+                        <div>Payment covers following active tournaments:</div>
+                        @PrepareUnpaidActiveMarkup()
                         <hr />
 
-                        <p class="bill-description mb-4"><span class="bill-label">Total amount to pay:</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
+                        @if (_paidActiveTournamentList.Count > 0)
+                        {
+                            <div>Already paid active tournaments:</div>
+                            @PreparePaidActiveMarkup()
+                            <hr/>
+                        }
 
+                        @if (_inactiveTournamentList.Count > 0)
+                        {
+                            <div>Inactive tournaments:</div>
+                            @PrepareInactiveMarkup()
+                            <hr/>
+                        }
+
+                        <p class="bill-description mb-4"><span class="bill-label">Total amount to pay:</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
                         <div class="row mt-5">
                             <div class="col-md-12 mb-1">
                             <form method="post" @formname="checkout" @onsubmit="Checkout" class="py-1">

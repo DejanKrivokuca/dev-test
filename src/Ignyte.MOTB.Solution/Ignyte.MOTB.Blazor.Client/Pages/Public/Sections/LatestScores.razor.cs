@@ -69,7 +69,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
             var tournamentListQueryPageObject = new TournamentListQueryPageObject();
 
-            tournamentListQueryPageObject.IsActive = true;
+            tournamentListQueryPageObject.IsActiveSearchTerm = true;
 
             string jsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
             result = (await tournamentListPortal.FetchAsync(jsonData, "")).ToList();

@@ -1,16 +1,21 @@
 ﻿using Ignyte.MOTB.DataAccess;
-using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.IdentityModel.Tokens;
+using Ignyte.MOTB.DataAccess.FakeUsers.Query;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Models;
 using Ignyte.MOTB.DataAccess.Groups.Query;
-using Ignyte.MOTB.DataAccess.Groups;
-using Microsoft.Extensions.Logging;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.Tournaments;
+
+using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.Extensions.Logging;
+using Microsoft.IdentityModel.Tokens;
+
 using Newtonsoft.Json;
+
 using System.Diagnostics.CodeAnalysis;
 using System.Net.WebSockets;
-using Ignyte.MOTB.DataAccess.FakeUsers.Query;
 using System.Xml.Linq;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -327,6 +332,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 })
                 .ToDictionary(x => x.TGroupKey, x => x.Place);
 
+
+
+
             var dbGroups = from gu in dbGroupsToUser
                 join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
                 where gu.TIdentityUserId == userIdFilter
@@ -349,10 +357,92 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         ? groupTournamentData[(Guid)g.Key].TournamentName
                         : null,
                     TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m,
-                    Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0
+                    Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0,
+                    AllActiveTournamentsPaid = AllActiveTournamentsPaid(g),
+                    NumberOfActiveTournaments = GetNumberOfActiveTournaments(g)
                 };
 
             return dbGroups.ToList();
+        }
+
+
+
+        private int GetNumberOfActiveTournaments(TGroup group)
+        {
+            var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key));
+
+            TTournaments allActiveTournamentsForGroup = [];
+
+            foreach (var element in groupToTournaments)
+            {
+                var tournament = TTournament.SelectOne(element.TTournamentKey);
+                if (tournament != null &&
+                    tournament.EntryStartDateTime <= DateTime.Now &&
+                    tournament.EntryEndDateTime >= DateTime.Now)
+                {
+                    allActiveTournamentsForGroup.Add(tournament);
+                }
+            }
+
+            return allActiveTournamentsForGroup.Count;
+            
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private bool AllActiveTournamentsPaid(TGroup group)
+        {
+            var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key));
+
+            TTournaments allActiveTournamentsForGroup = [];
+           
+            foreach (var element in groupToTournaments)
+            {
+                var tournament = TTournament.SelectOne(element.TTournamentKey);
+                if (tournament != null && 
+                    tournament.EntryStartDateTime <= DateTime.Now &&
+                    tournament.EntryEndDateTime >= DateTime.Now)
+                {
+                    allActiveTournamentsForGroup.Add(tournament);
+                }
+            }
+
+            var paidTournamentList = TPaymentRecord.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key))
+                .Where(pr => pr.TTournamentKey is not null && IsPaymentTypeOneTimeFee(pr.PaymentType))
+                .Select(pr => pr.TTournamentKey).Distinct().ToList();
+
+            var allTournamentsPaid = false;
+            if (paidTournamentList is { Count: > 0 })
+            {
+                // 5. If all tournaments in the group are paid, we can invite new members.
+                allTournamentsPaid = allActiveTournamentsForGroup
+                    .All(gtt => paidTournamentList.Contains(gtt.Key));
+            }
+
+            return allTournamentsPaid && group is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentTypeDb"></param>
+        /// <returns></returns>
+        private bool IsPaymentTypeOneTimeFee(string? paymentTypeDb)
+        {
+            return GetPaymentType(paymentTypeDb) == PaymentType.OneTimeFee;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="paymentTypeDb"></param>
+        /// <returns></returns>
+        private PaymentType GetPaymentType(string? paymentTypeDb)
+        {
+            return Enum.TryParse<PaymentType>(paymentTypeDb, out var paymentType) ? paymentType : PaymentType.Unknown;
         }
 
         /// <summary>
@@ -750,7 +840,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="pageSize"></param>
         /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        private static List<GroupDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+        private List<GroupDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
             if (predict.IsNullOrEmpty())
@@ -775,7 +865,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="pageSize"></param>
         /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        private static async Task<List<GroupDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+        private async Task<List<GroupDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
             if (predict.IsNullOrEmpty())
@@ -797,7 +887,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="element"></param>
         /// <returns></returns>
-        private static GroupDTO CreateDTO(TGroup element)
+        private GroupDTO CreateDTO(TGroup element)
         {
 
             var dbGroupToTournaments = TGroupToTournament.SelectAll();
@@ -840,6 +930,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 NumberOfTournaments = numberOfTournaments,
                 TournamentName = tournamentName,
                 TournamentEntryPrice = tournamentEntryPrice,
+                AllActiveTournamentsPaid = AllActiveTournamentsPaid(element),
+                NumberOfActiveTournaments = GetNumberOfActiveTournaments(element),
             };
         }
 
@@ -882,6 +974,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (groupListQueryPageObject.ShortNameSearchTerm.IsNullOrEmpty() is false)
             {
                 var dbWhere = $"({TGroupFields.ShortName} LIKE '%{groupListQueryPageObject.ShortNameSearchTerm}%')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+
+            if (groupListQueryPageObject.ShortNameExactSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbWhere = $"({TGroupFields.ShortName} = '{groupListQueryPageObject.ShortNameExactSearchTerm}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 

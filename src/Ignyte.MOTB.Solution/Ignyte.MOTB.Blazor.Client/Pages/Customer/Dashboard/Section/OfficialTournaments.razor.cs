@@ -64,7 +64,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
                 Skip = 0,
                 TournamentNameSearchTerm = tournamentNameSearcTerm,
                 CurrentUserIdSearchTerm = currentUserId,
-                TournamentIsNotFinished = true
+                TournamentIsNotFinishedSearchTerm = true
             };
 
             string mainJsonData = JsonConvert.SerializeObject(mainCriteria);

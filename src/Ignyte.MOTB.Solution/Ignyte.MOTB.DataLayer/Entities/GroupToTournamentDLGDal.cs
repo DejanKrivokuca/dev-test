@@ -12,6 +12,7 @@ using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 
 using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataLayer.Extensions;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -63,7 +64,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
-                             IsTournamentStarted  = DateTime.Now > t.DateTimeStart
+                             IsTournamentStarted  = DateTime.Now > t.DateTimeStart,
+                             IsEntryInputActive =
+                                 t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
                          };
 
             return result.ToList();
@@ -114,7 +117,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
-                             IsTournamentStarted = DateTime.Now > t.DateTimeStart
+                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
+                             IsEntryInputActive =
+                             t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
                          };
 
             return result.ToList();
@@ -337,7 +342,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
-                             IsTournamentStarted = DateTime.Now > t.DateTimeStart
+                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
+                             IsEntryInputActive =
+                             t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
                          };
 
             return result.ToList();
@@ -472,7 +479,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             Players = uniqueCreatedBy,
                             LeaderTIdentityUserId = group.First().Group.LeaderTIdentityUserId,
                             IsPublic = group.First().Group.IsPublic ?? false,
-                            IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart
+                            IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart,
+                            IsEntryInputActive =
+                                group.First().Tournament.EntryStartDateTime <= DateTime.Now && group.First().Tournament.EntryEndDateTime >= DateTime.Now
                         };
                     })
                     .ToList();
@@ -623,6 +632,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     item.TournamentName = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).Name;
                     item.TournamentDateTimeStart = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).DateTimeStart;
                     item.IsTournamentStarted = DateTime.Now > item.TournamentDateTimeStart;
+                    item.IsEntryInputActive = item.TournamentDateTimeStart <= DateTime.Now &&
+                                              item.TournamentDateTimeStart >= DateTime.Now;
                 }
 
                 // Game type name
@@ -710,7 +721,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 GameTypeName = dbGameType.Name,
                 LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
                 IsPublic = dbGroup.IsPublic ?? false,
-                IsTournamentStarted = DateTime.Now > dbTournament.DateTimeStart
+                IsTournamentStarted = DateTime.Now > dbTournament.DateTimeStart,
+                IsEntryInputActive = dbTournament!.EntryStartDateTime <= DateTime.Now &&
+                                     dbTournament.EntryEndDateTime >= DateTime.Now
+
             };
 
             return result;
@@ -722,7 +736,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="GroupToTournamentListQueryPageObject"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<int> FetchAsyncPagedTotalCount(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
+        public async Task<int> FetchPagedTotalCountAsync(GroupToTournamentListQueryPageObject GroupToTournamentListQueryPageObject)
         {
             if (GroupToTournamentListQueryPageObject is { Take: >= 0, Skip: >= 0 })
             {
@@ -862,7 +876,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     GameTypeName = gameType?.Name ?? string.Empty,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId,
                     IsPublic = group.IsPublic ?? false,
-                    IsTournamentStarted = DateTime.Now > tournament!.DateTimeStart
+                    IsTournamentStarted = DateTime.Now > tournament!.DateTimeStart,
+                    IsEntryInputActive = tournament!.EntryStartDateTime <= DateTime.Now &&
+                                         tournament.EntryEndDateTime >= DateTime.Now
                 };
             })
             .Where(dto => dto != null)
@@ -932,21 +948,41 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
 
-            var isNotFinishedOperator = queryPageObject.TournamentIsNotFinished.GetValueOrDefault() ? ">" : "<";
-            if (queryPageObject.TournamentIsNotFinished != null)
+            var isNotFinishedOperator = queryPageObject.TournamentIsNotFinishedSearchTerm.GetValueOrDefault() ? ">" : "<";
+            if (queryPageObject.TournamentIsNotFinishedSearchTerm != null)
             {
                 var dbWhere =
                     $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
-                    $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                    $"WHERE [{TTournamentFields.DateTimeEnd}] {isNotFinishedOperator} '{DateTime.Now.ToSqlString()}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 
-            var isNotStartedOperator = queryPageObject.TournamentIsNotStarted.GetValueOrDefault() ? ">" : "<";
-            if (queryPageObject.TournamentIsNotStarted != null)
+            var isNotStartedOperator = queryPageObject.TournamentIsNotStartedSearchTerm.GetValueOrDefault() ? ">" : "<";
+            if (queryPageObject.TournamentIsNotStartedSearchTerm != null)
             {
                 var dbWhere =
                     $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
-                    $"WHERE [{TTournamentFields.DateTimeStart}] {isNotStartedOperator} '{DateTime.Now.ToString(SQLConstants.DateTimePattern)}')";
+                    $"WHERE [{TTournamentFields.DateTimeStart}] {isNotStartedOperator} '{DateTime.Now.ToSqlString()}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            //IsEntryInputActive = t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
+
+            // For active tournaments
+            if (queryPageObject.EntryInputActiveSearchTerm != null && queryPageObject.EntryInputActiveSearchTerm.Value)
+            {
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                    $"WHERE [{TTournamentFields.EntryStartDateTime}] <= '{DateTime.Now.ToSqlString()}' AND [{TTournamentFields.EntryEndDateTime}] >= '{DateTime.Now.ToSqlString()}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            // For inactive tournaments
+            if (queryPageObject.EntryInputActiveSearchTerm != null && !queryPageObject.EntryInputActiveSearchTerm.Value)
+            {
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                    $"WHERE [{TTournamentFields.EntryStartDateTime}] > '{DateTime.Now.ToSqlString()}' OR [{TTournamentFields.EntryEndDateTime}] < '{DateTime.Now.ToSqlString()}')";
                 predict = AppendCondition(predict, dbWhere);
             }
 

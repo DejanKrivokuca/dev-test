@@ -116,6 +116,21 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(IsSubscriptionExpireNotificationActiveProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> AllActiveTournamentsPaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPaid);
+        public bool AllActiveTournamentsPaid
+        {
+            get => GetProperty(AllActiveTournamentsPaidProperty);
+            set => SetProperty(AllActiveTournamentsPaidProperty, value);
+        }
+
+        public static readonly PropertyInfo<int> NumberOfActiveTournamentsProperty = RegisterProperty<int>(c => c.NumberOfActiveTournaments);
+
+        public int NumberOfActiveTournaments
+        {
+            get => GetProperty(NumberOfActiveTournamentsProperty);
+            set => SetProperty(NumberOfActiveTournamentsProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy

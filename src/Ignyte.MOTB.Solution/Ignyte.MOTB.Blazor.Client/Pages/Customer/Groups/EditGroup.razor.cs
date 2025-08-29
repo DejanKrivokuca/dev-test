@@ -341,26 +341,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (vmGroup.Model!.NumberOfMembers > GroupMaxFreeMembers &&
                 vmGroup.Model!.NumberOfMembers <= GroupMaxStandardSubscriptionMembers &&
                 vmGroup.Model!.IsSubscriptionActive is false &&
-                vmGroup.Model!.IsExtendedSubscriptionActive is false
+                vmGroup.Model!.IsExtendedSubscriptionActive is false &&
+                vmGroup.Model!.AllActiveTournamentsPaid
                )
             {
-                var paidTournamentList = vmPaymentRecordList.Model
-                    .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
-                    .Select(pr => pr.TTournamentKey).Distinct().ToList();
-
-                var allTournamentsPaid = false;
-
-                if (paidTournamentList is { Count: > 0 })
-                {
-                    if (vmGroupToTournamentListForGroup.Model.Count > 0)
-                    {
-                        // 5. If all tournaments in the group are paid, we can invite new members.
-                        allTournamentsPaid = vmGroupToTournamentListForGroup.Model
-                            .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
-                    }
-                }
-
-                if (allTournamentsPaid) return true;
+                return true;
             }
 
             // If group did not join any tournaments and did not hit hard limit on member numbers 
@@ -377,19 +362,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private bool IsSubscriptionFree()
         {
-            var paidTournamentList = vmPaymentRecordList.Model
-                .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
-                .Select(pr => pr.TTournamentKey).Distinct().ToList();
-
-            var allTournamentsPaid = false;
-            if (paidTournamentList is { Count: > 0 })
-            {
-                // 5. If all tournaments in the group are paid, we can invite new members.
-                allTournamentsPaid = vmGroupToTournamentListForGroup.Model
-                    .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
-            }
-
-            return allTournamentsPaid is false &&
+            return vmGroup.Model.AllActiveTournamentsPaid is false &&
                    vmGroup.Model is
                    {
                        IsSubscriptionActive: false,
@@ -405,19 +378,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private bool IsOneTimeFeePaid()
         {
-            var paidTournamentList = vmPaymentRecordList.Model
-                .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)
-                .Select(pr => pr.TTournamentKey).Distinct().ToList();
-
-            var allTournamentsPaid = false;
-            if (paidTournamentList is { Count: > 0 })
-            {
-                // 5. If all tournaments in the group are paid, we can invite new members.
-                allTournamentsPaid = vmGroupToTournamentListForGroup.Model
-                    .All(gtt => paidTournamentList.Contains(gtt.TTournamentKey));
-            }
-
-            return allTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } ;
+            return vmGroup.Model.AllActiveTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } ;
         }
 
         /// <summary>
