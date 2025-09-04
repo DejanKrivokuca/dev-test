@@ -3,6 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
@@ -165,12 +166,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
                     if (successSave)
                     {
-                        TNS.ShowSuccess($"User successfully saved");
+                        TNS.ShowSuccess($"User successfully saved", NotificationTarget.Server);
                     }
 
                     if (successCreate)
                     {
-                        TNS.ShowSuccess($"User successfully created");
+                        TNS.ShowSuccess($"User successfully created", NotificationTarget.Server);
                     }
 
                     DefineItemsProviderLambda();
@@ -179,7 +180,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"Initialization failed: {ex.Message}", NotificationTarget.Server);
             }
 
         }
@@ -227,7 +228,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}", NotificationTarget.Server);
                     // Optionally log the error
                     return GridItemsProviderResult.From<BusinessLayer.Users.User>(
                         items: (List<BusinessLayer.Users.User>)[],

@@ -136,7 +136,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 if (SuccessSave)
                 {
-                    TNS.ShowSuccessForServer("Successfully saved group");
+                    TNS.ShowSuccess("Successfully saved group");
                 }
 
                 if (JoinGroupId != Guid.Empty)
@@ -200,7 +200,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Failed to join group");
-                    TNS.ShowErrorForServer(" Failed to join group");
+                    TNS.ShowError(" Failed to join group");
                 }
             }
         }

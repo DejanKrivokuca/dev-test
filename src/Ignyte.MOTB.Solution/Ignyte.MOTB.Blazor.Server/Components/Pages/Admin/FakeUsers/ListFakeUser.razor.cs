@@ -1,6 +1,7 @@
 using Ignyte.MOTB.BusinessLayer.FakeUsers;
 using Ignyte.MOTB.DataAccess.FakeUsers.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Newtonsoft.Json;
@@ -123,7 +124,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
                 if (successSave)
                 {
-                    TNS.ShowSuccess("Successfully saved fakeUsers");
+                    TNS.ShowSuccess("Successfully saved fakeUsers", NotificationTarget.Server);
                 }
 
                 DefineListProviderLambda();
@@ -131,7 +132,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed. {ex.Message}");
+                TNS.ShowError($"Initialization failed. {ex.Message}", NotificationTarget.Server);
                 // Optionally log the error
             }
         }
@@ -177,7 +178,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed. {ex.Message}");
+                    TNS.ShowError($"Data fetch failed. {ex.Message}", NotificationTarget.Server);
                     // Optionally log the error
                     return GridItemsProviderResult.From<FakeUser>(
                         items: (List<FakeUser>)[],

@@ -119,7 +119,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                             IconURL = $"{NavigationManager.BaseUri}assets/{EnvironmentPath}images/logo.png",
                         });
 
-                    TNS?.ShowErrorForServer($"Email sent to {user.Email}");
+                    TNS?.ShowInfo($"Email sent to {user.Email}", NotificationTarget.Server);
                     Logger?.LogInformation($"Email sent to {user.Email}");
 
                     // Navigate to the specified URL
@@ -130,13 +130,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     foreach (var error in userResult.Errors)
                     {
                         Logger?.LogError(error.Description);
-                        TNS?.ShowErrorForServer(error.Description);
+                        TNS?.ShowError(error.Description, NotificationTarget.Server);
                     }
                 }
             }
             catch (Exception ex)
             {
-                TNS?.ShowErrorForServer($"Email not sent to user {ex.Message}");
+                TNS?.ShowError($"Email not sent to user {ex.Message}", NotificationTarget.Server);
                 Logger?.LogError(ex.Message, "Email not sent to user");
                 throw;
             }

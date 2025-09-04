@@ -1,4 +1,5 @@
-﻿using Telerik.Blazor;
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Telerik.Blazor;
 using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.RazorComponents.SharedServices
@@ -9,97 +10,79 @@ namespace Ignyte.MOTB.RazorComponents.SharedServices
         public event Action<NotificationModel>? OnNotification;
         public event Action<NotificationModel>? OnNotificationForServer;
 
-        private void ShowNotification(string text, string theme = "primary")
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="text"></param>
+        /// <param name="notificationTarget"></param>
+        /// <param name="notificationTheme"></param>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        private void ShowNotification(string text, NotificationTarget notificationTarget, string notificationTheme = ThemeConstants.Notification.ThemeColor.Primary)
         {
             var notification = new NotificationModel
             {
                 Text = text,
-                ThemeColor = theme
+                ThemeColor = notificationTheme
             };
-            OnNotification?.Invoke(notification);
-        }
 
-        private void ShowNotificationForServer(string text, string theme = "primary")
-        {
-            var notification = new NotificationModel
+            switch (notificationTarget)
             {
-                Text = text,
-                ThemeColor = theme
-            };
-            OnNotificationForServer?.Invoke(notification);
+                case NotificationTarget.Auto:
+                    OnNotification?.Invoke(notification);
+                    break;
+                case NotificationTarget.Server:
+                    OnNotificationForServer?.Invoke(notification);
+                    break;
+
+                case NotificationTarget.WASM:
+                    break;
+
+                case NotificationTarget.Static:
+                    break;
+
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(notificationTarget), notificationTarget, null);
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="text"></param>
-        public void ShowSuccess(string text)
+        /// <param name="notificationTarget"></param>
+        public void ShowSuccess(string text, NotificationTarget notificationTarget = NotificationTarget.Auto)
         {
-            ShowNotification(text, ThemeConstants.Notification.ThemeColor.Success);
+            ShowNotification(text, notificationTarget, ThemeConstants.Notification.ThemeColor.Success);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="text"></param>
-        public void ShowError(string text)
+        /// <param name="notificationTarget"></param>
+        public void ShowError(string text, NotificationTarget notificationTarget = NotificationTarget.Auto)
         {
-            ShowNotification(text, ThemeConstants.Notification.ThemeColor.Error);
+            ShowNotification(text, notificationTarget, ThemeConstants.Notification.ThemeColor.Error);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="text"></param>
-        public void ShowInfo(string text)
+        /// <param name="notificationTarget"></param>
+        public void ShowInfo(string text, NotificationTarget notificationTarget = NotificationTarget.Auto)
         {
-            ShowNotification(text, ThemeConstants.Notification.ThemeColor.Info);
+            ShowNotification(text, notificationTarget, ThemeConstants.Notification.ThemeColor.Info);
         }
 
         /// <summary>
         /// 
         /// </summary>
         /// <param name="text"></param>
-        public void ShowWarning(string text)
+        /// <param name="notificationTarget"></param>
+        public void ShowWarning(string text, NotificationTarget notificationTarget = NotificationTarget.Auto)
         {
-            ShowNotification(text, ThemeConstants.Notification.ThemeColor.Warning);
+            ShowNotification(text, notificationTarget, ThemeConstants.Notification.ThemeColor.Warning);
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="text"></param>
-        public void ShowSuccessForServer(string text)
-        {
-            ShowNotificationForServer(text, ThemeConstants.Notification.ThemeColor.Success);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="text"></param>
-        public void ShowErrorForServer(string text)
-        {
-            ShowNotificationForServer(text, ThemeConstants.Notification.ThemeColor.Error);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="text"></param>
-        public void ShowInfoForServer(string text)
-        {
-            ShowNotificationForServer(text, ThemeConstants.Notification.ThemeColor.Info);
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="text"></param>
-        public void ShowWarningForServer(string text)
-        {
-            ShowNotificationForServer(text, ThemeConstants.Notification.ThemeColor.Warning);
-        }
-
     }
 }

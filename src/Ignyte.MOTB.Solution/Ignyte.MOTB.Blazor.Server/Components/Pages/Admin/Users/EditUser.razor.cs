@@ -43,7 +43,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch(Exception ex)
             {
                 Logger.LogError("Failed user save: {ExceptionObject}", ex.Message);
-                TNS.ShowError($"Failed user save {ex.Message}");
+                TNS.ShowError($"Failed user save {ex.Message}", NotificationTarget.Server);
                 StateHasChanged();
             }
         }

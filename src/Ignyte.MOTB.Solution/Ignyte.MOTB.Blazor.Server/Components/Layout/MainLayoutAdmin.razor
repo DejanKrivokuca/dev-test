@@ -1,17 +1,10 @@
 ﻿@inherits LayoutComponentBase
 
-@* <TelerikRootComponent> *@
 <div class="main-wrapper">
+    <HeaderAdmin></HeaderAdmin>
+    <Toast></Toast>
+    <ToastForServer></ToastForServer>
+    @Body
+</div>
 
-        <!-- <-----------------header section start--------------->
-        <HeaderAdmin></HeaderAdmin>
-        <Toast></Toast>
-        <!-- <-----------------header section End--------------->
-        @Body
-    </div>
-
-    <!-- <-----------------footer section start--------------->
-    <FooterAdmin></FooterAdmin>
-
-    <!-- <-----------------footer section End--------------->
-@* </TelerikRootComponent> *@
+<FooterAdmin></FooterAdmin>
