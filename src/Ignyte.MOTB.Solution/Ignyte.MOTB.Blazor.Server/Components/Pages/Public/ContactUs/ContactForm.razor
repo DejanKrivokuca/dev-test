@@ -1,0 +1,91 @@
+﻿@using Ignyte.MOTB.Blazor.Server.Services
+@using Ignyte.MOTB.Blazor.Server.Services.ContactUs
+@inject IContactUsService EmailService
+
+@rendermode InteractiveServer
+
+@if (!string.IsNullOrEmpty(_submitMessage))
+{
+    <div class="alert @(_isSuccess ? "alert-success" : "alert-error")">
+        @_submitMessage
+    </div>
+}
+
+<EditForm Model="@ContactModelData" OnValidSubmit="@HandleSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name">Name *</label>
+            <InputText @bind-Value="ContactModelData.Name" id="name" class="form-control" />
+            <ValidationMessage For="() => ContactModelData.Name" />
+        </div>
+        <div class="form-group">
+            <label for="organization">Organization</label>
+            <InputText @bind-Value="ContactModelData.Organization" id="organization" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="address">Address</label>
+            <InputText @bind-Value="ContactModelData.Address" id="address" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="city">City</label>
+            <InputText @bind-Value="ContactModelData.City" id="city" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="state">State</label>
+            <InputSelect id="state" class="form-control" @bind-Value="ContactModelData.State">
+                <option value="">Select State...</option>
+                @foreach (var state in EmailService.GetStates())
+                {
+                    <option value="@state.Value">@state.Text</option>
+                }
+            </InputSelect>
+        </div>
+        <div class="form-group">
+            <label for="zip">Zip</label>
+            <InputText @bind-Value="ContactModelData.Zip" id="zip" class="form-control" />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <InputText @bind-Value="ContactModelData.Phone" id="phone" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="email">Email *</label>
+            <InputText @bind-Value="ContactModelData.Email" id="email" class="form-control" />
+            <ValidationMessage For="() => ContactModelData.Email" />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group full-width">
+            <label for="message">Message *</label>
+            <InputTextArea @bind-Value="ContactModelData.Message" id="message" class="form-control" />
+            <ValidationMessage For="() => ContactModelData.Message" />
+        </div>
+    </div>
+
+    <div class="form-row">
+        <button type="submit" class="btn btn-primary" disabled="@_isSubmitting">
+            @if (_isSubmitting)
+            {
+                <span class="spinner"></span>
+                <span>SENDING...</span>
+            }
+            else
+            {
+                <span>SEND</span>
+            }
+        </button>
+    </div>
+</EditForm>

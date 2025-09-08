@@ -1,0 +1,7 @@
+﻿@rendermode InteractiveServer
+@using Ignyte.MOTB.Blazor.Server.Services.ContactUs
+
+@inject IJSRuntime JS
+@inject IMapService MapService
+
+<div id="@_mapId" style="width:100%; height:@($"{Height}px");"></div>

@@ -25,6 +25,7 @@ using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Builder;
 using Stripe;
 using iSolutions.TournamentBracket.Services;
+using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -132,6 +133,9 @@ builder.Services.AddTransient<CookieEvents>();
 
 //builder.Services.AddSingleton<IEmailSender<ApplicationUser>, DlgNoOpEmailSender<ApplicationUser>>();
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+builder.Services.AddScoped<IContactUsService, ContactUsService>();
+builder.Services.AddScoped<IMapService, MapService>();
+builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
 
 
 builder.Services.Configure<PasswordHasherOptions>(options =>

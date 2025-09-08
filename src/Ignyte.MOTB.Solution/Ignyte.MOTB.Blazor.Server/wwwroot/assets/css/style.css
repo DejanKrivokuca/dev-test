@@ -6768,6 +6768,277 @@ body > .main-wrapper {
     }
     /* privacy end */
 
+    /* Contact Us start */
+    .contact-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    .intro-text {
+        margin-bottom: 30px;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .content-wrapper {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .form-section {
+        flex: 1;
+        min-width: 500px;
+    }
+
+    .office-section {
+        flex: 0 0 350px;
+        min-width: 350px;
+    }
+
+    .section-title {
+        font-size: 18px;
+        color: #333;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #ff6600;
+        padding-bottom: 5px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+    .form-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .form-group.full-width {
+            flex: 1;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+    .send-button {
+        background-color: #ff6600 !important;
+        border: none;
+        padding: 12px 30px;
+        font-weight: bold;
+        font-size: 14px;
+        margin-top: 10px;
+        width: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .send-button:hover:not(:disabled) {
+            background-color: #e55a00 !important;
+        }
+
+        .send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+    .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .alert {
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .contact-info {
+        margin-bottom: 20px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+        gap: 15px;
+    }
+
+    .contact-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .contact-details {
+        flex: 1;
+    }
+
+    .contact-label {
+        font-weight: bold;
+        color: #ff6600;
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+
+    .contact-value {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .map-container {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    /* Validation styles */
+    .validation-message {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .field-validation-error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .content-wrapper {
+            flex-direction: column;
+        }
+
+        .form-section, .office-section {
+            min-width: auto;
+            flex: none;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+
+    /* Contact Us end */
+
+    /* Contact Us Map start */
+    .gm-view-larger a {
+        display: inline-block;
+        background: #fff;
+        color: #1a73e8;
+        border: 1px solid #dadce0;
+        border-radius: 2px;
+        padding: 6px 8px;
+        font: 500 12px Roboto,Arial,sans-serif;
+        text-decoration: none;
+        box-shadow: 0 1px 4px rgba(0,0,0,.3);
+        margin: 10px;
+    }
+
+    .gm-view-larger a:hover {
+        background: #f8f9fa;
+    }
+
+    /* Map container styling */
+    #map {
+        width: 100%;
+        height: 300px;
+        border-radius: 4px;
+    }
+
+    /* Custom info window styling for Google Maps */
+    .gm-style-iw {
+        border-radius: 8px;
+    }
+
+    .gm-style-iw-d {
+        overflow: hidden !important;
+    }
+
+    /* Leaflet popup styling */
+    .leaflet-popup-content-wrapper {
+        border-radius: 8px;
+    }
+
+    /* Loading state for map */
+    .map-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 300px;
+        background-color: #f5f5f5;
+        color: #666;
+        font-family: Arial, sans-serif;
+    }
+
+    .map-loading::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border: 2px solid #ddd;
+        border-top: 2px solid #ff6600;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-right: 10px;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Contact Us Map end */
+
     /* global and helpers start */
 
     html body .check-red, html body div .check-red, .check-red {
