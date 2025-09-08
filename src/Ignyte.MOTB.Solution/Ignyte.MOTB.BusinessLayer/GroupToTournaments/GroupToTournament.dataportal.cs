@@ -50,6 +50,9 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             IsEntryInputActive = data.IsEntryInputActive;
             IsOfficial = data.IsOfficial;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
+            ShortName = data.ShortName;
+            OfficialTournamentPrizePool = data.OfficialTournamentPrizePool;
+            GroupLeaderId = data.GroupLeaderId;
         }
 
         [Fetch]

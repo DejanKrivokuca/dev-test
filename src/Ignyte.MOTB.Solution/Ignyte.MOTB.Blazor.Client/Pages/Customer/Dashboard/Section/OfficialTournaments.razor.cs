@@ -10,7 +10,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 {
     public partial class OfficialTournaments : CustomComponentBase
     {
-        public List<GroupToTournament> groupToTournamentList = new List<GroupToTournament>();
+        //public List<GroupToTournament> groupToTournamentList = new List<GroupToTournament>();
 
         public OfficialTournaments()
         {
@@ -18,8 +18,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
         private string _errorMessage = string.Empty;
         private string _renderMode = "unknown";
+        private const int TimerValue = 300;
+        private Timer? _timerTournamentSearchByName;
 
         #region Razor Events
+
+        private void TournamentSearchByNameClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            _timerTournamentSearchByName?.Dispose();
+            _timerTournamentSearchByName = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    await LoadGroupToTournamentData((string)e.Value);
+                    StateHasChanged();
+                });
+            }, null, TimerValue, Timeout.Infinite); // 300ms delay
+        }
+        
         protected override async Task OnInitializedAsync()
         {
             await base.OnInitializedAsync();
@@ -33,23 +50,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
                 await LoadGroupToTournamentData(string.Empty);
             }
         }
-
-        private const int TimerValue = 300;
-        private Timer? timerTournamentSearchByName;
-
-        private void TournamentSearchByNameClicked(ChangeEventArgs e)
-        {
-            if (e.Value == null) return;
-            timerTournamentSearchByName?.Dispose();
-            timerTournamentSearchByName = new Timer(async _ =>
-            {
-                await InvokeAsync(async () =>
-                {
-                    await LoadGroupToTournamentData((string)e.Value);
-                    StateHasChanged();
-                });
-            }, null, TimerValue, Timeout.Infinite); // 300ms delay
-        }
         #endregion
 
         #region Official Tournaments data
@@ -59,8 +59,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
             var mainCriteria = new GroupToTournamentListQueryPageObject()
             {
                 GroupIsOfficialSearchTerm = true,
-                SortBy = String.Empty,
-                Take = Int32.MaxValue,
+                SortBy = string.Empty,
+                Take = int.MaxValue,
                 Skip = 0,
                 TournamentNameSearchTerm = tournamentNameSearcTerm,
                 CurrentUserIdSearchTerm = currentUserId,
@@ -69,17 +69,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
 
             string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
             await vm.RefreshAsync(() => groupToTournamentListPortal.FetchAsync(mainJsonData, ""));
-
-            groupToTournamentList = (await groupToTournamentListPortal.FetchAsync(mainJsonData, "")).ToList();
         }
 
         public List<OfficialTournament> getOfficialTournaments()
         {
             var result = new List<OfficialTournament>();
             // groupToTournament list
-            foreach (var groupToTournament in groupToTournamentList)
+            foreach (var groupToTournament in vm.Model)
             {
-                if (!result.Any(ot => ot.TournamentKey == groupToTournament.TTournamentKey))
+                if (result.All(ot => ot.TournamentKey != groupToTournament.TTournamentKey))
                 {
                     result.Add(new OfficialTournament()
                     {

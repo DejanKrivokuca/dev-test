@@ -456,6 +456,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             .Distinct()
                             .Count();
 
+                        var officialTournamentPrizePool =  TOfficialTournamentToGameType
+                            .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
+                                group.First().GroupToTournament.TGameTypeKey, group.Key.TTournamentKey);
+
                         return new GroupToTournamentDTO
                         {
                             Key = group.First().GroupToTournament.Key,
@@ -481,7 +485,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             IsPublic = group.First().Group.IsPublic ?? false,
                             IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart,
                             IsEntryInputActive =
-                                group.First().Tournament.EntryStartDateTime <= DateTime.Now && group.First().Tournament.EntryEndDateTime >= DateTime.Now
+                                group.First().Tournament.EntryStartDateTime <= DateTime.Now && group.First().Tournament.EntryEndDateTime >= DateTime.Now,
+                            OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m
                         };
                     })
                     .ToList();
@@ -629,11 +634,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 });
                 foreach (var item in dbGroupToTournamentDTOList)
                 {
+                    var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", item.TTournamentKey);
+
+                    var officialTournamentPrizePool = TOfficialTournamentToGameType
+                        .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
+                            item.TGameTypeKey, item.TTournamentKey);
+
                     item.TournamentName = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).Name;
                     item.TournamentDateTimeStart = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).DateTimeStart;
                     item.IsTournamentStarted = DateTime.Now > item.TournamentDateTimeStart;
                     item.IsEntryInputActive = item.TournamentDateTimeStart <= DateTime.Now &&
                                               item.TournamentDateTimeStart >= DateTime.Now;
+                    item.OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m;
                 }
 
                 // Game type name
