@@ -20,6 +20,7 @@ using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
 using Game = Ignyte.MOTB.BusinessLayer.Games.Game;
+using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
@@ -685,7 +686,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     ShortName = tt.TeamShortName,
                     Seed = tt.Seed,
                     OverallRecord = tt.OverallRecord,
-                    ConferenceRecord = tt.ConferenceRecord
+                    ConferenceRecord = tt.ConferenceRecord,
+                    Icon = tt.TeamIcon ?? Constants.TeamLogos.Default
                 }).ToList()
             };
         }

@@ -8,6 +8,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using iSolutions.TournamentBracket.SharedClasses;
 using Microsoft.AspNetCore.Components;
+using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets;
 
@@ -73,7 +74,8 @@ public partial class TournamentBracketHTMLScoresWinners : CustomComponentBase
                     ShortName = tt.TeamShortName,
                     Seed = tt.Seed,
                     OverallRecord = tt.OverallRecord,
-                    ConferenceRecord = tt.ConferenceRecord
+                    ConferenceRecord = tt.ConferenceRecord,
+                    Icon = tt.TeamIcon ?? Constants.TeamLogos.Default
                 }).ToList()
             };
         }

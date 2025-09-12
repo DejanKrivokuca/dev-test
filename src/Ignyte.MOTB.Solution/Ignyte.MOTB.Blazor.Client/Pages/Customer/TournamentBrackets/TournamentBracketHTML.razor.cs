@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Components;
 using Game = Ignyte.MOTB.BusinessLayer.Games.Game;
 using iSolSharedClasses = iSolutions.TournamentBracket.SharedClasses;
 using iSolModels = iSolutions.TournamentBracket.Models;
+using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants;
 
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
@@ -95,7 +96,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
                         ShortName = tt.TeamShortName,
                         Seed = tt.Seed,
                         OverallRecord = tt.OverallRecord,
-                        ConferenceRecord = tt.ConferenceRecord
+                        ConferenceRecord = tt.ConferenceRecord,
+                        Icon = tt.TeamIcon ?? Constants.TeamLogos.Default
                     }).ToList()
                 };
             }
