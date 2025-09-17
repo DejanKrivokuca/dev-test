@@ -194,16 +194,16 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         }
 
         [DeleteSelf]
-        private void DeleteSelf([Inject] ITournamentDal dal)
+        private async Task DeleteSelf([Inject] ITournamentDal dal)
         {
-            Delete(ReadProperty(KeyProperty), dal);
+            await Delete(ReadProperty(KeyProperty), dal);
         }
 
         [Delete]
-        private void Delete(Guid key, [Inject] ITournamentDal dal)
+        private async Task Delete(Guid key, [Inject] ITournamentDal dal)
         {
-            FieldManager.UpdateChildren(this);
-            dal.DeleteAsync(key);
+            await FieldManager.UpdateChildrenAsync(this);
+            await dal.DeleteAsync(key);
         }
 
         [DeleteSelfChild]

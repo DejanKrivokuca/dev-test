@@ -48,20 +48,77 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private bool _showAddTournamentToTeam = false;
         private bool _showEditTournamentToTeam = false;
         private TournamentToTeam? _tournamentToTeamForEdit;
+        
+        private string _tournamentNameForDelete = string.Empty;
+        private Guid? _tournamentKeyForDelete;
 
+        private bool _deleteDisabled = true;
+        private bool _confirmDelete = false;
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
         private async Task DeleteTournament(Guid? key)
         {
-            if (key == null) return;
-            vm.Model.Delete();
-            await vm.SaveAsync();
+            try
+            {
+                if (key == null) return;
+                if (vm.Model != null)
+                {
+                    vm.Model.Delete();
+                    await vm.SaveAsync();
+
+                    if (vm.Exception == null)
+                    {
+                        NavigationManagerInstance
+                            .NavigateTo(
+                                NavigationManagerInstance
+                                    .GetUriWithQueryParameters($"/administrator/tournaments",
+                                        new Dictionary<string, object?>
+                                        {
+                                            ["successDelete"] = true
+                                        }));
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vm.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vm.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete failed.");
+                TNS.ShowError("Delete failed");
+            }
+
+            _deleteDisabled = true;
+            _confirmDelete = false;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
         private void GoToTournamentBracket(Guid? key)
         {
             if (key == null) return;
             NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/teamselection/{key}");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="key"></param>
+        /// <param name="bracketMode"></param>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
         private void GoToTournamentBracketHTML(Guid? key, BracketMode bracketMode)
         {
             if (key == null) return;
@@ -82,6 +139,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(bracketMode), bracketMode, null);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void OnRadioChange(ChangeEventArgs e)
+        {
+            if (bool.TryParse(e.Value?.ToString(), out bool value))
+            {
+                _confirmDelete = value;
+                _deleteDisabled = !_confirmDelete;
+                StateHasChanged(); // Eksplicitno osvežavanje
             }
         }
 
@@ -303,6 +374,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private string Logo(TournamentToTeam t)
         {
             return string.IsNullOrEmpty(t.TeamIcon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.TeamIcon}";
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentName"></param>
+        /// <param name="tournamentKey"></param>
+        private void ConfirmForDelete(string tournamentName, Guid? tournamentKey)
+        {
+            _tournamentNameForDelete = tournamentName;
+            _tournamentKeyForDelete = tournamentKey;
         }
     }
 }

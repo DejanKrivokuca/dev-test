@@ -109,7 +109,7 @@ else
                                                 <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
                                             </TemplateColumn>
                                         </QuickGrid>
-                                    <Paginator State="@_pagination" />
+                                        <Paginator State="@_pagination" />
                                     </div>
                                 </div>
 
@@ -180,7 +180,7 @@ else
                                 </div>
 
                                 <!-- Right Column: Scoring Table -->
-@*                                 <div class="col-md-5 col-lg-4 ps-md-4">
+                                @*                                 <div class="col-md-5 col-lg-4 ps-md-4">
                                     <h5 class="group-subtitle mb-3">Scoring</h5>
                                     <table class="table-default table individual-group-table-sm">
                                         <thead>
@@ -209,7 +209,13 @@ else
                                 <a class="back-btn mb-3" href="/administrator/tournaments">Go To Tournaments</a>
                                 <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go To Bracket SVG</a>
                                 <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracketHTML(Key, BracketMode.Create))">Go To Bracket HTML</a>
-                                <a class="cancel-btn mb-3" href="#" @onclick="@(async () => await DeleteTournament(Key))">Delete</a>
+                                <div type="button"
+                                     class="cancel-btn mb-3"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#confirmDeleteModal"
+                                     @onclick="@(() => ConfirmForDelete(vm.Model.Name, Key))">
+                                    Delete
+                                </div>
                                 <button class="create-btn mb-3" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                             </BackDeleteSaveGroup>
                         </div>
@@ -218,4 +224,52 @@ else
             </section>
         </MainContainer>
     </TelerikRootComponent>
+
+    <div class="modal confirm-delete-modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
+                        <div class="d-inline-block py-3 form-check-group">
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label" for="delete">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label" for="notDelete">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-dismiss="modal"
+                        disabled="@_deleteDisabled"
+                        @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
+                        Delete
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 }

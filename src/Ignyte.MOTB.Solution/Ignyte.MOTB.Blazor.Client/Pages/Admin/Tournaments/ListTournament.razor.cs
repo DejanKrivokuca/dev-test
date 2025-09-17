@@ -1,9 +1,12 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
+using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
@@ -39,10 +42,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         public string? MaxEntriesPerPlayer => "Max entries per player";
 
         [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "successDelete")]
+        public bool SuccessDelete { get; set; } = false;
 
         GridItemsProvider<Tournament>? _tournamentListProvider;
+        private string _tournamentNameForDelete = string.Empty;
+        private Guid? _tournamentKeyForDelete;
+
+        private bool _deleteDisabled = true;
+        private bool _confirmDelete = false;
 
         /// <summary>
         /// 
@@ -134,16 +146,37 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             try
             {
                 if (key == null) return;
-                vm.Model.Remove(vm.Model.First(p => p.Key == key));
-                await vm.Model.SaveAndMergeAsync();
-                StateHasChanged();
-                await _tournamentListGrid.RefreshDataAsync();
+                await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(key));
+                if (vmTournament.Model != null)
+                {
+                    vmTournament.Model.Delete();
+                    await vmTournament.SaveAsync();
+
+                    if (vmTournament.Exception == null)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted tournament");
+                        await _tournamentListGrid.RefreshDataAsync();
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmTournament.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmTournament.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
                 TNS.ShowError("Delete failed");
             }
+
+            _deleteDisabled = true;
+            _confirmDelete = false;
         }
 
         /// <summary>
@@ -151,7 +184,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// </summary>
         /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
@@ -167,13 +200,54 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                     }
                 }
 
-                if (successSave)
-                {
-                    TNS.ShowSuccess("Successfully saved tournament");
-                }
+                await NotifyWithNavigate();
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private async Task NotifyWithNavigate()
+        {
+            // Check all relevant flags at once
+            if (SuccessSave || SuccessDelete)
+            {
+                ShowNotifications();
+
+                await JSRuntime.InvokeVoidAsync(
+                    "window.history.replaceState", null, "",
+                    NavigationManagerInstance.Uri.Split('?')[0]);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void ShowNotifications()
+        {
+            if (SuccessSave)
+            {
+                TNS.ShowSuccess("Successfully saved tournament");
             }
 
-            return Task.CompletedTask;
+            if (SuccessDelete)
+            {
+                TNS.ShowSuccess("Successfully deleted tournament");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void OnRadioChange(ChangeEventArgs e)
+        {
+            if (bool.TryParse(e.Value?.ToString(), out bool value))
+            {
+                _confirmDelete = value;
+                _deleteDisabled = !_confirmDelete;
+                StateHasChanged(); // Eksplicitno osvežavanje
+            }
         }
 
         /// <summary>
@@ -254,6 +328,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="tournamentName"></param>
+        /// <param name="tournamentKey"></param>
+        private void ConfirmForDelete(string tournamentName, Guid? tournamentKey)
+        {
+            _tournamentNameForDelete = tournamentName;
+            _tournamentKeyForDelete = tournamentKey;
         }
     }
 }

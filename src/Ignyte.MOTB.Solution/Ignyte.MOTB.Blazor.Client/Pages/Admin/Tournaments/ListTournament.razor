@@ -13,6 +13,13 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<ReadOnlyTournamentListTotalCount> tournamentListTotalCountPortal
 @inject ViewModel<TournamentList> vm
+
+    
+@inject IDataPortal<Tournament> tournamentPortal
+@inject ViewModel<Tournament> vmTournament
+
+@inject IJSRuntime JSRuntime
+
 @inject ILogger<ListTournament> Logger
 
 <PageTitle>Tournaments</PageTitle>
@@ -57,10 +64,17 @@ else
                                 <PropertyColumn Property="@(p => p.MaxEntriesPerPlayer)" Title="@MaxEntriesPerPlayer" class="align-middle text-start name-width" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.EntryStartDateTime)" Title="@EntryStartDateTime" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.EntryEndDateTime)" Title="@EntryEndDateTime" class="align-middle text-start name-width" Sortable="true" />
-                                <TemplateColumn Context="tournament" class="text-center multi-button-rounded">
+                                <TemplateColumn Context="tournament" class="text-center multi-button-rounded popup-target">
                                     <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
                                     <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
-                                    <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTournament(tournament.Key))">Delete</div>
+                                    <div type="button"
+                                         class="btn btn-outline-danger m-1 rounded-3"
+                                         data-bs-toggle="modal"
+                                         data-bs-target="#confirmDeleteModal"
+                                         @onclick="@(() => ConfirmForDelete(tournament.Name, tournament.Key))">
+                                        Delete
+                                    </div>
+
                                 </TemplateColumn>
                             </QuickGrid>
                             <Paginator State="@_pagination" />
@@ -70,4 +84,52 @@ else
             </div>
         </section>
     </TelerikRootComponent>
+
+    <div class="modal confirm-delete-modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
+                        <div class="d-inline-block py-3 form-check-group">
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label" for="delete">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label" for="notDelete">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-dismiss="modal"
+                        disabled="@_deleteDisabled"
+                        @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
+                        Delete
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 }

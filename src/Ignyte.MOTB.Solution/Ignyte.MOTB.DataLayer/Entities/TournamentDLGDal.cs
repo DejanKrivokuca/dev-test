@@ -374,19 +374,224 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return await Task.FromResult(tournament);
         }
 
+        ///// <summary>
+        ///// Async delete
+        ///// </summary>
+        ///// <param name="key"></param>
+        ///// <returns></returns>
+        //public async Task<bool> DeleteAsync(Guid key)
+        //{
+        //    if (await TTournament.ExistsAsync(new TTournamentPrimaryKey(key)))
+        //    {
+        //        return await TTournament.DeleteAsync(new TTournamentPrimaryKey(key));
+        //    }
+
+        //    return await Task.FromResult(false);
+        //}
+
         /// <summary>
-        /// Async delete
+        /// Async deep delete - deletes tournament and all related data
         /// </summary>
-        /// <param name="key"></param>
-        /// <returns></returns>
+        /// <param name="key">Tournament key to delete</param>
+        /// <returns>True if successful, false if tournament doesn't exist</returns>
         public async Task<bool> DeleteAsync(Guid key)
         {
-            if (await TTournament.ExistsAsync(new TTournamentPrimaryKey(key)))
+            // Check if tournament exists
+            if (!await TTournament.ExistsAsync(new TTournamentPrimaryKey(key)))
             {
-                return await TTournament.DeleteAsync(new TTournamentPrimaryKey(key));
+                return false;
             }
 
-            return await Task.FromResult(false);
+            // Begin transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                _logger.LogInformation("Starting deep deletion of tournament {TournamentKey}", key);
+
+                // Get tournament data before deletion
+                var tournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(key));
+                if (tournament == null)
+                {
+                    TransactionHelper.RollbackTransaction();
+                    return false;
+                }
+
+                // Store master bracket key for later cleanup
+                var masterBracketKey = tournament.MasterTBracketKey;
+
+                // 1. Delete TPaymentRecord entries
+                var paymentRecordsCount = await TPaymentRecord.SelectAllCountByForeignKeyTTournamentKeyAsync(new TTournamentPrimaryKey(key));
+                await TPaymentRecord.DeleteAllByForeignKeyTTournamentKeyAsync(new TTournamentPrimaryKey(key));
+                _logger.LogDebug("Deleted {Count} payment records for tournament {TournamentKey}", paymentRecordsCount, key);
+
+                // 2. Get TOfficialTournamentToGameType records
+                var officialGameTypes = await TOfficialTournamentToGameType.SelectByFieldAsync("TTournamentKey", key);
+                var officialMessageBoardKeys = officialGameTypes.Select(otgt => otgt.TMessageBoard).ToList();
+
+                // 3. Get TGroupToTournament records  
+                var groupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTTournamentKeyAsync(new TTournamentPrimaryKey(key));
+                var groupMessageBoardKeys = groupToTournaments.Select(g2t => g2t.TMessageBoard).ToList();
+
+                // 4. Collect all entry keys and their brackets
+                var allTraditionalEntryKeys = new List<Guid>();
+                var allFantasyEntryKeys = new List<Guid>();
+                var allRandomPickEntryKeys = new List<Guid>();
+                var allEntryBracketKeys = new List<Guid>();
+
+                // Traditional entries from official game types
+                foreach (var otgt in officialGameTypes)
+                {
+                    var traditionalEntries = await TTraditionalEntry.SelectByFieldAsync("TOfficialTournamentToGameTypeKey", otgt.Key);
+                    foreach (var entry in traditionalEntries)
+                    {
+                        allTraditionalEntryKeys.Add(entry.Key!.Value);
+                        allEntryBracketKeys.Add(entry.TBracketKey);
+                    }
+
+                    var fantasyEntries = await TFantasyEntry.SelectByFieldAsync("TOfficialTournamentToGameTypeKey", otgt.Key);
+                    allFantasyEntryKeys.AddRange(fantasyEntries.Select(fe => fe.Key!.Value));
+
+                    var randomPickEntries = await TRandomPickEntry.SelectByFieldAsync("TOfficialTournamentToGameTypeKey", otgt.Key);
+                    allRandomPickEntryKeys.AddRange(randomPickEntries.Select(rpe => rpe.Key!.Value));
+                }
+
+                // Traditional entries from group tournaments
+                foreach (var g2t in groupToTournaments)
+                {
+                    var traditionalEntries = await TTraditionalEntry. SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                    foreach (var entry in traditionalEntries)
+                    {
+                        allTraditionalEntryKeys.Add(entry.Key!.Value);
+                        allEntryBracketKeys.Add(entry.TBracketKey);
+                    }
+
+                    var fantasyEntries = await TFantasyEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                    allFantasyEntryKeys.AddRange(fantasyEntries.Select(fe => fe.Key!.Value));
+
+                    var randomPickEntries = await TRandomPickEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                    allRandomPickEntryKeys.AddRange(randomPickEntries.Select(rpe => rpe.Key!.Value));
+                }
+
+                // 5. Delete TLeaderboardRecordPerRound and TLeaderboardRecord
+                var allLeaderboardRecordKeys = new List<Guid>();
+
+                // Get leaderboard records for traditional entries
+                foreach (var entryKey in allTraditionalEntryKeys)
+                {
+                    var leaderboardRecords = await TLeaderboardRecord.SelectByFieldAsync("TTraditionalEntryKey", entryKey);
+                    allLeaderboardRecordKeys.AddRange(leaderboardRecords.Select(lr => lr.Key!.Value));
+                }
+
+                // Get leaderboard records for fantasy entries
+                foreach (var entryKey in allFantasyEntryKeys)
+                {
+                    var leaderboardRecords = await TLeaderboardRecord.SelectByFieldAsync("TFantasyEntryKey", entryKey);
+                    allLeaderboardRecordKeys.AddRange(leaderboardRecords.Select(lr => lr.Key!.Value));
+                }
+
+                // Get leaderboard records for official game types
+                foreach (var otgt in officialGameTypes)
+                {
+                    var leaderboardRecords = await TLeaderboardRecord.SelectByFieldAsync("TOfficialTournamentToGameTypeKey", otgt.Key);
+                    allLeaderboardRecordKeys.AddRange(leaderboardRecords.Select(lr => lr.Key!.Value));
+                }
+
+                // Delete TLeaderboardRecordPerRound
+                foreach (var leaderboardKey in allLeaderboardRecordKeys)
+                {
+                    await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(
+                        new TLeaderboardRecordPrimaryKey(leaderboardKey)); }
+
+                // Delete TLeaderboardRecord
+                foreach (var leaderboardKey in allLeaderboardRecordKeys)
+                {
+                    await TLeaderboardRecord.DeleteAsync(new TLeaderboardRecordPrimaryKey(leaderboardKey));
+                }
+                _logger.LogDebug("Deleted {Count} leaderboard records for tournament {TournamentKey}", allLeaderboardRecordKeys.Count, key);
+
+                // 6. Delete TFantasyDraftedTeam
+                foreach (var fantasyEntryKey in allFantasyEntryKeys)
+                {
+                    await TFantasyDraftedTeam.DeleteAllByForeignKeyTFantasyEntryKeyAsync(
+                        new TFantasyEntryPrimaryKey(fantasyEntryKey));
+                }
+
+                // 7. Delete message board items (but not boards yet)
+                foreach (var messageBoardKey in officialMessageBoardKeys.Concat(groupMessageBoardKeys))
+                {
+                    await TMessageBoardItem.DeleteAllByForeignKeyTMessageBoardKeyAsync(
+                        new TMessageBoardPrimaryKey(messageBoardKey));
+                }
+                _logger.LogDebug("Deleted message board items for tournament {TournamentKey}", key);
+
+                // 8. Delete entries
+                foreach (var entryKey in allFantasyEntryKeys)
+                {
+                    await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(entryKey));
+                }
+
+                foreach (var entryKey in allTraditionalEntryKeys)
+                {
+                    await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(entryKey));
+                }
+
+                foreach (var entryKey in allRandomPickEntryKeys)
+                {
+                    await TRandomPickEntry.DeleteAsync(new TRandomPickEntryPrimaryKey(entryKey));
+                }
+                _logger.LogDebug("Deleted all entry records for tournament {TournamentKey}", key);
+
+                // 9. Delete TTournamentToTeam
+                await TTournamentToTeam.DeleteAllByForeignKeyTTournamentKeyAsync(new TTournamentPrimaryKey(key));
+
+                // 10. Delete TGroupToTournament and TOfficialTournamentToGameType
+                foreach (var g2t in groupToTournaments)
+                {
+                    await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey(g2t.Key!.Value));
+                }
+
+                foreach (var otgt in officialGameTypes)
+                {
+                    await TOfficialTournamentToGameType.DeleteAsync(new TOfficialTournamentToGameTypePrimaryKey(otgt.Key!.Value));
+                }
+
+                // 11. Delete message boards
+                foreach (var messageBoardKey in officialMessageBoardKeys.Concat(groupMessageBoardKeys))
+                {
+                    await TMessageBoard.DeleteAsync(new TMessageBoardPrimaryKey(messageBoardKey));
+                }
+
+                // 12. Delete entry brackets (games and brackets)
+                foreach (var bracketKey in allEntryBracketKeys.Distinct())
+                {
+                    await TGame.DeleteAllByForeignKeyTBracketKeyAsync(new TBracketPrimaryKey(bracketKey));
+                    await TBracket.DeleteAsync(new TBracketPrimaryKey(bracketKey));
+                }
+                _logger.LogDebug("Deleted {Count} entry brackets for tournament {TournamentKey}", allEntryBracketKeys.Distinct().Count(), key);
+
+                // 13. Delete the tournament itself
+                await TTournament.DeleteAsync(new TTournamentPrimaryKey(key));
+                _logger.LogDebug("Deleted tournament record {TournamentKey}", key);
+
+                // 14. Delete master bracket tree
+                if (masterBracketKey != Guid.Empty)
+                {
+                    await TGame.DeleteAllByForeignKeyTBracketKeyAsync(new TBracketPrimaryKey(masterBracketKey));
+                    await TBracket.DeleteAsync(new TBracketPrimaryKey(masterBracketKey));
+                    _logger.LogDebug("Deleted master bracket {MasterBracketKey} for tournament {TournamentKey}", masterBracketKey, key);
+                }
+
+                TransactionHelper.CommitTransaction();
+                _logger.LogInformation("Successfully completed deep deletion of tournament {TournamentKey}", key);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                // Rollback is automatic if scope.Complete() is not called
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError(ex, "Deep deletion failed for tournament {TournamentKey}", key);
+                throw;
+            }
         }
 
         /// <summary>
