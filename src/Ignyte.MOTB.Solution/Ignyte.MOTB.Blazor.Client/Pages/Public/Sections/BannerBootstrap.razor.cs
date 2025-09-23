@@ -38,16 +38,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                 activeBanners = vmBannerList.Model.OrderBy(b => b.ViewOrderIndex).ToList();
             }
 
+
             var restult = activeBanners.Select(b => new BannerModel
             {
-                ImageUrl = $"/assets/{EnvironmentPath}images/tournaments/{b.ImageUrl ?? string.Empty}",
+                ImageUrl = $"/assets/{EnvironmentPath}images/tournaments/{ (!string.IsNullOrEmpty(b.ImageUrl) ? b.ImageUrl : Constants.Banners.DefaultBannerImage)}",
                 Title = b.Title,
                 DescriptionList =
                     b.Description?.Split('|').ToList() ??
                     new List<string>(), // Convert array to List<string> and handle null
                 ButtonText = b.ButtonText ?? string.Empty,
                 ButtonLink = b.ButtonUrl ?? string.Empty,
-                CSSClass = b.CSSClass,
+                CSSClass = (!string.IsNullOrEmpty(b.ImageUrl) ? b.CSSClass : Constants.Banners.DefaultBannerCSSClass),
                 MainBannerBtnFadeInUpDelay = "1900ms",
                 BannerBasketballTeamListFadeInUpDelay = "1700ms",
                 FadeInUpDelay = "1500ms"

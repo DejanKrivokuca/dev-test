@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public static class Constants
@@ -156,6 +158,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             {
                 public const string Complete = "complete";
             }
+        }
+
+        public struct Banners 
+        {
+            public static string DefaultBannerImage = "default/Default-Banner.jpg";
+            public static string DefaultBannerCSSClass = "default-banner";
         }
     }
 }

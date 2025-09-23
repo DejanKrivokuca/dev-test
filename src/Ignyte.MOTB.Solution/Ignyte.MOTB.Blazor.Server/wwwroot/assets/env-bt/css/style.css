@@ -432,6 +432,106 @@ body > .main-wrapper {
     }
 
 
+/* default-banner start */
+.default-banner .main-banner-text h1 {
+    margin-bottom: 9px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    color: #c8f3a1;
+    text-shadow: 2px 2px #175e7f;
+}
+
+.default-banner .banner-basketball-team-list ul li {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--col-white);
+    font-weight: normal;
+    font-size: 18px;
+    text-shadow: 2px 2px rgba(0, 42, 69, 0.4);
+}
+
+    .default-banner .banner-basketball-team-list ul li:first-of-type {
+        font-size: 22px;
+        font-weight: 700;
+        color: #164056;
+        text-shadow: none;
+    }
+
+    .default-banner .banner-basketball-team-list ul li:last-of-type {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+.default-banner .solid-btn {
+    background: #175e7f;
+}
+
+    .default-banner .solid-btn:hover {
+        background: #0a4966;
+    }
+
+.default-banner .banner-text-separator {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+
+    .banner-basketball-team-list {
+        margin: 10px 0px;
+    }
+
+    .default-banner .main-banner-text h1 {
+        font-size: 29px;
+    }
+
+    .default-banner .banner-basketball-team-list ul li {
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+        .default-banner .banner-basketball-team-list ul li:first-of-type {
+            font-size: 19px;
+        }
+
+        .default-banner .banner-basketball-team-list ul li:last-of-type {
+            font-size: 16px;
+        }
+
+    .default-banner .solid-btn {
+        padding: 12px 22px;
+    }
+
+    .main-banner-btn {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .default-banner .main-banner-text h1 {
+        font-size: 22px;
+    }
+
+    .default-banner .banner-basketball-team-list ul li {
+        margin-bottom: 5px;
+        font-size: 13px;
+    }
+
+        .default-banner .banner-basketball-team-list ul li:first-of-type {
+            font-size: 15px;
+        }
+
+        .default-banner .banner-basketball-team-list ul li:last-of-type {
+            font-size: 13px;
+        }
+
+    .default-banner .solid-btn {
+        padding: 8px 18px;
+    }
+}
+/* default-banner end */
+
 /* wimbledon-banner start */
 .wimbledon-banner .main-banner-text h1 {
     color: #abdc65;
