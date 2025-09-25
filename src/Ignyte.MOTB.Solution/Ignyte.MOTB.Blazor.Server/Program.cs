@@ -1,34 +1,42 @@
 using Csla.Configuration;
-using Ignyte.MOTB.DataLayer.Extensions;
+
 using Ignyte.MOTB.Blazor.Server;
-using Ignyte.MOTB.Blazor.Server.RenderModeElements;
-using Ignyte.MOTB.DataLayer.Authentication.Extensions;
-using Ignyte.Testplanr.Blazor;
-using Microsoft.AspNetCore.Components.Server.Circuits;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Ignyte.MOTB.Blazor.Server.Components;
 using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
-using Ignyte.MOTB.DataAccess.Users;
-using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.Blazor.Server.Services;
-using Ignyte.TournamentBracket.Blazor;
-using Serilog.Sinks.MSSqlServer;
-using Serilog;
-using System.Collections.ObjectModel;
-using System.Data;
 using Ignyte.MOTB.Blazor.Server.Hubs;
+using Ignyte.MOTB.Blazor.Server.RenderModeElements;
+using Ignyte.MOTB.Blazor.Server.Services;
+using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
+using Ignyte.MOTB.DataAccess.Users;
+using Ignyte.MOTB.DataLayer.Authentication.Extensions;
+using Ignyte.MOTB.DataLayer.Extensions;
+using Ignyte.MOTB.DataLayer.Scripts;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.SharedServices;
-using Microsoft.AspNetCore.Builder;
-using Stripe;
+using Ignyte.Testplanr.Blazor;
+using Ignyte.TournamentBracket.Blazor;
+
 using iSolutions.TournamentBracket.Services;
-using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
-using Ignyte.MOTB.DataLayer.Scripts;
+
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Components.Server.Circuits;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+using Serilog;
+using Serilog.Sinks.MSSqlServer;
+
+using Stripe;
+
+using System.Collections.ObjectModel;
+using System.Data;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
+
+var enableDatabaseSeeding = false;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -211,10 +219,21 @@ app.MapRazorComponents<App>()
     .AddInteractiveWebAssemblyRenderMode()
     .AddAdditionalAssemblies(typeof(Ignyte.MOTB.Blazor.Client._Imports).Assembly);
 
-//  Adding and verification user roles to database
-DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
-DatabaseTIdentityUsersController.ForcePushUsersToDataBase(app.Logger);
-DatabaseTGroupsController.ForcePushGroupsToDataBase(app.Logger);
+
+if (enableDatabaseSeeding)
+{
+    //  Adding and verification user roles to database
+    DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
+    DatabaseTIdentityUsersController.ForcePushUsersToDataBase(app.Logger);
+    DatabaseTGroupsController.ForcePushGroupsToDataBase(app.Logger);
+
+    // Adding system tables seed data
+    DatabaseTGameTypesController.ForcePushTGameTypesToDataBase(app.Logger);
+    DatabaseTSportsController.ForcePushTSportsToDataBase(app.Logger);
+    DatabaseTBracketSizesController.ForcePushTBracketSizesToDataBase(app.Logger);
+    DatabaseTStripePlansController.ForcePushTStripePlansToDataBase(app.Logger);
+    DatabaseTSettingsController.ForcePushTSettingsToDataBase(app.Logger);
+}
 
 app.MapHub<SocialGroupChatHub>(SocialGroupChatClient.HubURL);
 app.MapHub<SocialGroupToTournamentChatHub>(SocialGroupToTournamentChatClient.HubURL);
