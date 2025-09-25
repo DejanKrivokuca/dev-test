@@ -30,6 +30,7 @@ public partial class GroupToTournamentView
         TournamentName = data.TournamentName;
         Players = data.Players;
         IsOfficial = data.IsOfficial;
+        IsSystem = data.IsSystem;
         IsPublic = data.IsPublic;
         TournamentDateTimeStart = data.TournamentDateTimeStart;
         LeaderTIdentityUserId = data.LeaderTIdentityUserId;

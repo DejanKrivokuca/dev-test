@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TGroup_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-09 14:04:13
+DATE	:	2025-09-19 12:12:53
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -17,6 +17,8 @@ INPUTS	:
 		@IsSubscriptionActive bit  
 		@IsExtendedSubscriptionActive bit  
 		@IsSubscriptionExpireNotificationActive bit  
+		@IsOfficial bit  
+		@IsSystem bit  
 		@IsActive bit  
 		@DateTimeLastViewed datetime  
 		@TStamp datetime  
@@ -24,7 +26,6 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
-		@IsOfficial bit  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -45,6 +46,8 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_Update]
 @IsSubscriptionActive bit , 
 @IsExtendedSubscriptionActive bit , 
 @IsSubscriptionExpireNotificationActive bit , 
+@IsOfficial bit , 
+@IsSystem bit , 
 @IsActive bit , 
 @DateTimeLastViewed datetime , 
 @TStamp datetime , 
@@ -52,7 +55,6 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_Update]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
-@IsOfficial bit , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -67,13 +69,14 @@ SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
 SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
 SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
 SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
+SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
+SET @IsSystem = ISNULL(@IsSystem, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
 SET @DateTimeLastViewed = ISNULL(@DateTimeLastViewed, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
 SET @Source = ISNULL(@Source, (app_name()));
-SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
 -- UPDATE a row in the table
 UPDATE [dbo].[TGroup]
 SET
@@ -88,14 +91,15 @@ SET
 	[IsSubscriptionActive] = @IsSubscriptionActive ,
 	[IsExtendedSubscriptionActive] = @IsExtendedSubscriptionActive ,
 	[IsSubscriptionExpireNotificationActive] = @IsSubscriptionExpireNotificationActive ,
+	[IsOfficial] = @IsOfficial ,
+	[IsSystem] = @IsSystem ,
 	[IsActive] = @IsActive ,
 	[DateTimeLastViewed] = @DateTimeLastViewed ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,
 	[LastUpdatedBy] = @LastUpdatedBy ,
-	[Source] = @Source ,
-	[IsOfficial] = @IsOfficial
+	[Source] = @Source
 WHERE
 [Key] = @Key
 

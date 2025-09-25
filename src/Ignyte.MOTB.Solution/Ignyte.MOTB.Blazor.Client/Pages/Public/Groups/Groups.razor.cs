@@ -141,6 +141,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                     SortDirection = sortByProperty.Direction,
                     GroupNameSearchTerm = _groupNameDebounceString.Filter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
+                    GroupIsSystemSearchTerm = false,
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
                 };
 

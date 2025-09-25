@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.DataAccess.UserRoles;
+﻿using Ignyte.MOTB.DataAccess.SharedConstants;
+using Ignyte.MOTB.DataAccess.UserRoles;
 using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.DataLayer.Scripts
@@ -10,8 +11,8 @@ namespace Ignyte.MOTB.DataLayer.Scripts
         /// </summary>
         public static readonly Dictionary<RoleKeys, Role> Roles = new Dictionary<RoleKeys, Role>
         {
-            { RoleKeys.Customer, new Role("Customer", new Guid("00000000-0000-0000-0000-000000000001")) },
-            { RoleKeys.Administrator, new Role("Administrator", new Guid("00000000-0000-0000-0000-000000000002")) }
+            { RoleKeys.Customer, new Role("Customer", EntityConstants.DefaultUserRoles.DefaultCustomerRole) },
+            { RoleKeys.Administrator, new Role("Administrator", EntityConstants.DefaultUserRoles.DefaultAdminRole) }
         };
 
         static string logName = "DatabaseUserRolesController:";

@@ -26,6 +26,7 @@ using Microsoft.AspNetCore.Builder;
 using Stripe;
 using iSolutions.TournamentBracket.Services;
 using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
+using Ignyte.MOTB.DataLayer.Scripts;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -211,7 +212,9 @@ app.MapRazorComponents<App>()
     .AddAdditionalAssemblies(typeof(Ignyte.MOTB.Blazor.Client._Imports).Assembly);
 
 //  Adding and verification user roles to database
-Ignyte.MOTB.DataLayer.Scripts.DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
+DatabaseUserRolesController.ForcePushRolesToDataBase(app.Logger);
+DatabaseTIdentityUsersController.ForcePushUsersToDataBase(app.Logger);
+DatabaseTGroupsController.ForcePushGroupsToDataBase(app.Logger);
 
 app.MapHub<SocialGroupChatHub>(SocialGroupChatClient.HubURL);
 app.MapHub<SocialGroupToTournamentChatHub>(SocialGroupToTournamentChatClient.HubURL);

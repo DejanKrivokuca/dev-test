@@ -125,6 +125,14 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournamentViews
             private set => LoadProperty(IsOfficialProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsSystemProperty = RegisterProperty<bool>(c => c.IsSystem);
+        [Required]
+        public bool IsSystem
+        {
+            get => GetProperty(IsSystemProperty);
+            private set => LoadProperty(IsSystemProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
         [Required]
         public bool IsPublic

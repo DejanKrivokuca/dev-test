@@ -128,6 +128,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(IsOfficialProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsSystemProperty = RegisterProperty<bool>(c => c.IsSystem);
+        public bool IsSystem
+        {
+            get => GetProperty(IsSystemProperty);
+            set => SetProperty(IsSystemProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionActive);
         public bool IsSubscriptionActive
         {

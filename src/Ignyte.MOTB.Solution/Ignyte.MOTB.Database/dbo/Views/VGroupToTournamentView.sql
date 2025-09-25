@@ -27,6 +27,7 @@ SELECT
     tgt.[Name] AS GameTypeName,
     tg.IsOfficial,
     tg.IsPublic,
+    tg.IsSystem,
     tt.DateTimeStart AS TournamentDateTimeStart,
     CAST(CASE
         WHEN GETDATE() > tt.DateTimeStart THEN 1

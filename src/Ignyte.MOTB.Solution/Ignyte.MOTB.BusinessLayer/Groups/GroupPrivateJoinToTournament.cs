@@ -55,6 +55,20 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(IsPublicProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsOfficialProperty = RegisterProperty<bool>(c => c.IsOfficial);
+        public bool IsOfficial
+        {
+            get => GetProperty(IsOfficialProperty);
+            set => SetProperty(IsOfficialProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsSystemProperty = RegisterProperty<bool>(c => c.IsSystem);
+        public bool IsSystem
+        {
+            get => GetProperty(IsSystemProperty);
+            set => SetProperty(IsSystemProperty, value);
+        }
+
         public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName, friendlyName: "Short Name");
 
         [Required]

@@ -35,6 +35,7 @@ public class GroupToTournamentViewDTO : BaseDTO
     [StringLength(50)] public string GameTypeName { get; set; } = string.Empty;
 
     [Required] public bool IsOfficial { get; set; }
+    [Required] public bool IsSystem { get; set; } = false;
 
     [Required] public bool IsPublic { get; set; }
 

@@ -346,6 +346,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPublic = g.IsPublic,
                     ShortName = g.ShortName,
                     IsOfficial = g.IsOfficial ?? false,
+                    IsSystem = g.IsSystem ?? false,
                     IsSubscriptionActive = g.IsSubscriptionActive ?? false,
                     IsExtendedSubscriptionActive = g.IsExtendedSubscriptionActive ?? false,
                     IsSubscriptionExpireNotificationActive = g.IsSubscriptionExpireNotificationActive ?? false,
@@ -524,6 +525,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
                     IsOfficial = group.IsOfficial,
+                    IsSystem = group.IsSystem,
                     IsSubscriptionActive = group.IsSubscriptionActive,
                     IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive ,
                     IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive
@@ -599,6 +601,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey.Equals(Guid.Empty) ? null : group.SubscriptionTStripePlanKey,
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     IsOfficial = group.IsOfficial,
+                    IsSystem = group.IsSystem,
                     CreatedBy = group.CreatedBy,
                     IsSubscriptionActive = group.IsSubscriptionActive,
                     IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive,
@@ -653,7 +656,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId,
                     TMessageBoardKey = dbGroupMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
-                    IsOfficial = group.IsOfficial
+                    IsOfficial = group.IsOfficial,
+                    IsSystem = group.IsSystem
                 };
                 await dbGroup.InsertAsync(true);
 
@@ -730,6 +734,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.ShortName = group.ShortName;
                         dbGroup.LastUpdatedBy = group.LastUpdatedBy;
                         dbGroup.IsOfficial = group.IsOfficial;
+                        dbGroup.IsSystem = group.IsSystem;
                         dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
                         dbGroup.IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive;
                         dbGroup.IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive;
@@ -920,6 +925,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 IsPublic = element.IsPublic,
                 ShortName = element.ShortName,
                 IsOfficial = element.IsOfficial ?? false,
+                IsSystem = element.IsSystem ?? false,
                 LeaderTIdentityUserId = element.LeaderTIdentityUserId,
                 SubscriptionTStripePlanKey = element.SubscrptionTStripePlanKey,
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
@@ -1011,6 +1017,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     var dbWhere = $"({TGroupFields.IsOfficial} = 0)";
                     predict = AppendCondition(predict, dbWhere);
                 }
+            }
+
+            if (groupListQueryPageObject.GroupIsSystemSearchTerm != null)
+            {
+                var dbWhere =
+                    $"[{TGroupFields.IsSystem}] = '{groupListQueryPageObject.GroupIsSystemSearchTerm}'";
+                predict = AppendCondition(predict, dbWhere);
             }
 
             if (groupListQueryPageObject.UserIdSearchTerm.HasValue)

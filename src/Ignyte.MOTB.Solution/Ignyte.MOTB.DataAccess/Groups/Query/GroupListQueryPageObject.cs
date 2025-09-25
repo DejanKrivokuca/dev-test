@@ -16,7 +16,6 @@ namespace Ignyte.MOTB.DataAccess.Groups.Query
         //public bool IsPublicSearchTerm { get; set; }
         public string IsPublicSearchTerm { get; set; } = "All";
         public string IsOfficialSearchTerm { get; set; } = "All";
-
-
+        public bool? GroupIsSystemSearchTerm { get; set; } = null;
     }
 }

@@ -40,6 +40,22 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             private set => LoadProperty(IsPublicProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsOfficialProperty = RegisterProperty<bool>(c => c.IsOfficial);
+
+        public bool? IsOfficial
+        {
+            get => GetProperty(IsOfficialProperty);
+            private set => LoadProperty(IsOfficialProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> IsSystemProperty = RegisterProperty<bool>(c => c.IsSystem);
+
+        public bool? IsSystem
+        {
+            get => GetProperty(IsSystemProperty);
+            private set => LoadProperty(IsSystemProperty, value);
+        }
+
         public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName);
 
         public string? ShortName

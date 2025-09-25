@@ -1,5 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Models;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
@@ -288,6 +290,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                     await dbTOfficialTournamentToGameType.InsertAsync(true);
                 }
+
+                // Automatically connect tournament to System Group for all 3 GameTypes
+                await CreateSystemGroupToTournamentEntries(dbTournament.Key!.Value, tournament);
 
                 TransactionHelper.CommitTransaction();
             }
@@ -826,6 +831,107 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return predict;
+        }
+
+        /// <summary>
+        /// Creates GroupToTournament entries for system group for all 3 GameTypes
+        /// </summary>
+        /// <param name="tournamentKey">Tournament key</param>
+        /// <param name="tournament">Tournament DTO with game type settings</param>
+        /// <returns></returns>
+        private async Task CreateSystemGroupToTournamentEntries(Guid tournamentKey, TournamentDTO tournament)
+        {
+            // System Group Key from EntityConstants
+            var systemGroupKey = EntityConstants.SystemGroups.SystemGroup;
+            var currentUser = tournament.CreatedBy;
+
+            // Find the corresponding game type settings from OfficialTournamentToGameTypeDTOList
+            var traditionalGameType = tournament.OfficialTournamentToGameTypeDTOList.FirstOrDefault(g => g.TGameTypeKey == EntityConstants.GameTypes.Traditional);
+            var fantasyGameType = tournament.OfficialTournamentToGameTypeDTOList.FirstOrDefault(g => g.TGameTypeKey == EntityConstants.GameTypes.Fantasy);
+            var randomPickGameType = tournament.OfficialTournamentToGameTypeDTOList.FirstOrDefault(g => g.TGameTypeKey == EntityConstants.GameTypes.RandomPick);
+
+            // Create GroupToTournament entry for Traditional GameType
+            if (traditionalGameType != null)
+            {
+                // Create message board for this group-tournament connection
+                var traditionalMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = currentUser
+                };
+                await traditionalMessageBoard.InsertAsync(true);
+
+                var traditionalEntry = new TGroupToTournament
+                {
+                    TGroupKey = systemGroupKey,
+                    TTournamentKey = tournamentKey,
+                    TGameTypeKey = EntityConstants.GameTypes.Traditional,
+                    TMessageBoard = traditionalMessageBoard.Key!.Value,
+                    MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
+                    IncludesPrizePool = traditionalGameType.IsPlayableOfficially,
+                    EntryPaymentMethod = "Official",
+                    EntryPrice = 0.00m,
+                    CreatedBy = currentUser,
+                    LastUpdatedBy = currentUser,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+
+                await traditionalEntry.InsertAsync(true);
+            }
+
+            // Create GroupToTournament entry for Fantasy GameType
+            if (fantasyGameType != null)
+            {
+                // Create message board for this group-tournament connection
+                var fantasyMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = currentUser
+                };
+                await fantasyMessageBoard.InsertAsync(true);
+                
+                var fantasyEntry = new TGroupToTournament
+                {
+                    TGroupKey = systemGroupKey,
+                    TTournamentKey = tournamentKey,
+                    TGameTypeKey = EntityConstants.GameTypes.Fantasy,
+                    TMessageBoard = fantasyMessageBoard.Key!.Value,
+                    MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
+                    IncludesPrizePool = fantasyGameType.IsPlayableOfficially,
+                    EntryPaymentMethod = "Official",
+                    EntryPrice = 0.00m,
+                    CreatedBy = currentUser,
+                    LastUpdatedBy = currentUser,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+                await fantasyEntry.InsertAsync(true);
+            }
+
+            // Create GroupToTournament entry for RandomPick GameType
+            if (randomPickGameType != null)
+            {
+                // Create message board for this group-tournament connection
+                var randomPickMessageBoard = new TMessageBoard()
+                {
+                    CreatedBy = currentUser
+                };
+                await randomPickMessageBoard.InsertAsync(true);
+                
+                var randomPickEntry = new TGroupToTournament
+                {
+                    TGroupKey = systemGroupKey,
+                    TTournamentKey = tournamentKey,
+                    TGameTypeKey = EntityConstants.GameTypes.RandomPick,
+                    TMessageBoard = randomPickMessageBoard.Key!.Value,
+                    MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
+                    IncludesPrizePool = randomPickGameType.IsPlayableOfficially,
+                    EntryPaymentMethod = "Official",
+                    EntryPrice = 0.00m,
+                    CreatedBy = currentUser,
+                    LastUpdatedBy = currentUser,
+                    Source = AppDomain.CurrentDomain.FriendlyName
+                };
+
+                await randomPickEntry.InsertAsync(true);
+            }
         }
     }
 }

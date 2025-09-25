@@ -367,6 +367,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Players = r.Players,
                 IsOfficial = r.IsOfficial,
                 IsPublic = r.IsPublic,
+                IsSystem = r.IsSystem,
                 TournamentDateTimeStart = r.TournamentDateTimeStart,
                 TGroupKey = r.TGroupKey,
                 TTournamentKey = r.TTournamentKey,
@@ -436,6 +437,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 var dbWhere =
                     $"[{VGroupToTournamentViewFields.IsOfficial}] = '{queryPageObject.GroupIsOfficialSearchTerm}'";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
+            if (queryPageObject.GroupIsSystemSearchTerm!= null)
+            {
+                var dbWhere =
+                    $"[{VGroupToTournamentViewFields.IsSystem}] = '{queryPageObject.GroupIsSystemSearchTerm}'";
                 predict = AppendCondition(predict, dbWhere);
             }
 

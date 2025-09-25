@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TGroup_Insert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-04-09 14:04:13
+DATE	:	2025-09-19 12:12:53
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -17,6 +17,8 @@ INPUTS	:
 		@IsSubscriptionActive bit  
 		@IsExtendedSubscriptionActive bit  
 		@IsSubscriptionExpireNotificationActive bit  
+		@IsOfficial bit  
+		@IsSystem bit  
 		@IsActive bit  
 		@DateTimeLastViewed datetime  
 		@TStamp datetime  
@@ -24,7 +26,6 @@ INPUTS	:
 		@CreatedBy varchar (50)  
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
-		@IsOfficial bit  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -45,6 +46,8 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_Insert]
 @IsSubscriptionActive bit , 
 @IsExtendedSubscriptionActive bit , 
 @IsSubscriptionExpireNotificationActive bit , 
+@IsOfficial bit , 
+@IsSystem bit , 
 @IsActive bit , 
 @DateTimeLastViewed datetime , 
 @TStamp datetime , 
@@ -52,7 +55,6 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_Insert]
 @CreatedBy varchar (50) , 
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
-@IsOfficial bit , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -69,13 +71,14 @@ IF (@Key IS NULL OR
 @IsSubscriptionActive IS NULL OR
 @IsExtendedSubscriptionActive IS NULL OR
 @IsSubscriptionExpireNotificationActive IS NULL OR
+@IsOfficial IS NULL OR
+@IsSystem IS NULL OR
 @IsActive IS NULL OR
 @DateTimeLastViewed IS NULL OR
 @TStamp IS NULL OR
 @DateCreated IS NULL OR
 @CreatedBy IS NULL OR
-@Source IS NULL OR
-@IsOfficial IS NULL)
+@Source IS NULL)
 	SET @ShouldReturnValues = 1
 
 
@@ -86,27 +89,28 @@ SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
 SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
 SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
 SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
+SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
+SET @IsSystem = ISNULL(@IsSystem, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
 SET @DateTimeLastViewed = ISNULL(@DateTimeLastViewed, (getdate()));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
 SET @Source = ISNULL(@Source, (app_name()));
-SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
 
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[IsOfficial] )
+	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsOfficial],[IsSystem],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@IsOfficial )
+	VALUES ( DEFAULT,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[IsOfficial] )
+	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsOfficial],[IsSystem],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@IsOfficial )
+	VALUES ( @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[IsOfficial] )
-	VALUES ( @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@IsOfficial )
+	INSERT INTO [dbo].[TGroup]( [Key],[LeaderTIdentityUserId],[SubscrptionTStripePlanKey],[TMessageBoardKey],[Name],[ShortName],[IsPublic],[TournamentCredits],[IsSubscriptionActive],[IsExtendedSubscriptionActive],[IsSubscriptionExpireNotificationActive],[IsOfficial],[IsSystem],[IsActive],[DateTimeLastViewed],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

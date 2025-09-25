@@ -1082,6 +1082,10 @@
     <Build Include="dbo\Stored Procedures\usp_VGroupToTournamentView_SelectByPredictPaged.sql" />
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_GetWinnerTeamsUnique.sql" />
     <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_GetWinnerTeamsUnique.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_UpsertUsingUQ_TGroup_IsSystem_One.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_IsSystem_One.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_ExistsByUQ_TGroup_IsSystem_One.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByUQ_TGroup_IsSystem_One.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

@@ -10,6 +10,8 @@
     [IsSubscriptionActive]      BIT              CONSTRAINT [DF_TGroup_IsSubscriptionActive] DEFAULT ((0)) NOT NULL,
     [IsExtendedSubscriptionActive]      BIT      CONSTRAINT [DF_TGroup_IsExtendedSubscriptionActive] DEFAULT ((0)) NOT NULL,
     [IsSubscriptionExpireNotificationActive]      BIT              CONSTRAINT [DF_TGroup_IsSubscriptionExpireNotificationActive] DEFAULT ((0)) NOT NULL,
+    [IsOfficial]                BIT              CONSTRAINT [DF_TGroup_IsOfficial] DEFAULT ((0)) NOT NULL,
+    [IsSystem]                  BIT              CONSTRAINT [DF_TGroup_IsSystem] DEFAULT ((0)) NOT NULL,
     [IsActive]                  BIT              CONSTRAINT [DF_TGroup_IsActive] DEFAULT ((1)) NOT NULL,
     [DateTimeLastViewed]        DATETIME2 (7)    CONSTRAINT [DF_TGroup_DateTimeLastLogin] DEFAULT (getdate()) NOT NULL,
     [TStamp]                    DATETIME2 (7)    CONSTRAINT [DF_TGroup_TStamp] DEFAULT (getdate()) NOT NULL,
@@ -17,7 +19,6 @@
     [CreatedBy]                 VARCHAR (50)     CONSTRAINT [DF_TGroup_CreatedBy] DEFAULT (suser_sname()) NOT NULL,
     [LastUpdatedBy]             VARCHAR (50)     NULL,
     [Source]                    VARCHAR (50)     CONSTRAINT [DF_TGroup_Source] DEFAULT (app_name()) NOT NULL,
-    [IsOfficial]                BIT              DEFAULT ((0)) NOT NULL,
     CONSTRAINT [PK_TGroup] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TGroup_TIdentityUser] FOREIGN KEY ([LeaderTIdentityUserId]) REFERENCES [dbo].[TIdentityUser] ([Id]),
     CONSTRAINT [FK_TGroup_TMessageBoard] FOREIGN KEY ([TMessageBoardKey]) REFERENCES [dbo].[TMessageBoard] ([Key]),
@@ -41,3 +42,8 @@ GO
 CREATE NONCLUSTERED INDEX [IDX_TGroup_LeaderTIdentityUserId]
     ON [dbo].[TGroup]([LeaderTIdentityUserId] ASC);
 
+
+GO
+CREATE UNIQUE INDEX [UQ_TGroup_IsSystem_One]
+    ON [dbo].[TGroup]([IsSystem])
+    WHERE [IsSystem] = 1;

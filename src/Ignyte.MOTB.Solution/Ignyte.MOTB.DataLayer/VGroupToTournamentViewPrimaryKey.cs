@@ -1,7 +1,7 @@
 //
 // Class	:	VGroupToTournamentViewPrimaryKey.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	2025-08-07 21:18:38
+// Date		:	2025-09-19 21:49:36
 //
 
 using System;
@@ -78,7 +78,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			2025-08-07 21:18:38				Created function
+		/// DLGenerator			2025-09-19 21:49:36				Created function
 		/// 
 		/// </RevisionHistory>
 		///

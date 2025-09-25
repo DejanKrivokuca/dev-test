@@ -32,6 +32,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                 {
                     Name = Name,
                     IsPublic = IsPublic ?? false,
+                    IsOfficial = IsOfficial,
+                    IsSystem = IsSystem,
                     ShortName = ShortName ?? string.Empty,
                     CreatedBy = CreatedBy,
                     IsSubscriptionActive = IsSubscriptionActive,

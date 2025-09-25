@@ -35,6 +35,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             TournamentName = data.TournamentName;
             TournamentEntryPrice = data.TournamentEntryPrice;
             IsOfficial = data.IsOfficial;
+            IsSystem = data.IsSystem;
             IsSubscriptionActive = data.IsSubscriptionActive;
             IsExtendedSubscriptionActive = data.IsExtendedSubscriptionActive;
             IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;
@@ -64,6 +65,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
                     IsOfficial = IsOfficial,
+                    IsSystem = IsSystem,
                     CreatedBy = CreatedBy,
                     IsSubscriptionActive = IsSubscriptionActive,
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
@@ -89,6 +91,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     ShortName = ShortName ?? string.Empty,
                     LastUpdatedBy = LastUpdatedBy,
                     IsOfficial = IsOfficial,
+                    IsSystem = IsSystem,
                     IsSubscriptionActive = IsSubscriptionActive,
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
                     SubscriptionTStripePlanKey = SubscriptionTStripePlanKey,
@@ -131,6 +134,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsPublic = IsPublic,
                     ShortName = ShortName ?? string.Empty,
                     IsOfficial = IsOfficial,
+                    IsSystem = IsSystem,
                     LastUpdatedBy = LastUpdatedBy,
                     IsSubscriptionActive = IsSubscriptionActive,
                     IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
