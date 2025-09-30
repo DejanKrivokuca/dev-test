@@ -14,6 +14,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
         private void Create()
         {
             Key = Guid.Empty;
+            LoadProperty(AllowAdminOverrideProperty, false);
             base.Child_Create();
         }
 
@@ -56,6 +57,8 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                 {
                     TIdentityUserId = TIdentityUserId,
                     AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                    AllowAdminOverride = AllowAdminOverride,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,
@@ -85,6 +88,8 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
                     AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                    AllowAdminOverride = AllowAdminOverride,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,
@@ -129,6 +134,8 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                     Key = Key,
                     TIdentityUserId = TIdentityUserId,
                     AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                    AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                    AllowAdminOverride = AllowAdminOverride,
                     TOfficialTournamentToGameTypeKey = TOfficialTournamentToGameTypeKey,
                     TGroupToTournamentKey = TGroupToTournamentKey,
                     Name = Name,

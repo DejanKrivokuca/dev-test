@@ -20,6 +20,10 @@ namespace Ignyte.MOTB.DataAccess.Entries.TraditionalEntries
         public DateTime DateTimeEntered { get; set; }
         public DateTime? DateTimeUpdated { get; set; }
         public string AccessUserRole { get; set; } = string.Empty;
+        /// <summary>
+        /// When true the DAL will allow an administrator (AccessUserRole == Administrator) to bypass normal ownership checks.
+        /// </summary>
+        public bool AllowAdminOverride { get; set; }
         public List<GameDTO> GameList { get; set; }
     }
 }

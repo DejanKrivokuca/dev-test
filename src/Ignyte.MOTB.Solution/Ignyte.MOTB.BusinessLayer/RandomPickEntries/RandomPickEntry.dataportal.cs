@@ -52,6 +52,8 @@ public partial class RandomPickEntry
                 Name = Name,
                 TGroupToTournamentKey = TGroupToTournamentKey,
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
+                AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                AllowAdminOverride = AllowAdminOverride,
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -75,7 +77,8 @@ public partial class RandomPickEntry
                 TGroupToTournamentKey = TGroupToTournamentKey,
                 LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
-                AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                AllowAdminOverride = AllowAdminOverride
             };
             dal.UpdateAsync(data);
         }
@@ -119,7 +122,8 @@ public partial class RandomPickEntry
                 Name = Name,
                 LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
-                AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
+                AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
+                AllowAdminOverride = AllowAdminOverride
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

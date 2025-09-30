@@ -465,14 +465,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="entry"></param>
         /// <returns></returns>
         /// <exception cref="NotImplementedException"></exception>
+        /// <summary>
+        /// Enforces that only the entry owner or (when explicitly allowed) an administrator may continue.
+        /// </summary>
         private Task CheckIfEntryOwner(TraditionalEntryDTO entry)
         {
-            if (entry.TIdentityUserId.Equals(entry.AccessUserId) is false)
+            if (HasOwnershipPrivileges(entry))
             {
-                throw new Exception("User is not an owner of the entry!!!");
+                return Task.CompletedTask;
             }
 
-            return Task.CompletedTask;
+            throw new Exception("User is not an owner of the entry!!!");
         }
 
         /// <summary>
@@ -481,15 +484,41 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="entry"></param>
         /// <returns></returns>
         /// <exception cref="NotImplementedException"></exception>
+        /// <summary>
+        /// Owner/admin validation used on update/delete paths.
+        /// </summary>
         private Task CheckIfEntryOwnerOrAdmin(TraditionalEntryDTO entry)
         {
-            if (entry.TIdentityUserId.Equals(entry.AccessUserId)
-                || entry.AccessUserRole.Equals("Administrator"))
+            if (HasOwnershipPrivileges(entry))
             {
                 return Task.CompletedTask;
             }
+
             throw new Exception("User is not an owner of the entry!!!");
 
+        }
+
+        /// <summary>
+        /// Determines whether the current user may act on the supplied traditional entry either by owning it or by using an administrator override.
+        /// </summary>
+        private static bool HasOwnershipPrivileges(TraditionalEntryDTO entry)
+        {
+            if (entry.AccessUserId == null || entry.AccessUserId.Equals(Guid.Empty))
+            {
+                return true;
+            }
+
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId))
+            {
+                return true;
+            }
+
+            if (entry.AllowAdminOverride && string.Equals(entry.AccessUserRole, "Administrator", System.StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         /// <summary>

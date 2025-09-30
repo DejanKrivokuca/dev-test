@@ -300,7 +300,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     GroupToTournamentKey = entry.TGroupToTournamentKey ?? Guid.Empty,
                     OfficialTournamentToGameTypeKey = entry.TOfficialTournamentToGameTypeKey ?? Guid.Empty
                 };
-                var entryAction = this.InsertIsAllowed(entryActionCheck);
+                var entryAction = InsertIsAllowed(entryActionCheck);
                 if (!entryAction.IsAllowed)
                 {
                     throw new Exception("Fantasy entry insert is not allowed");
@@ -472,37 +472,63 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
         }
 
+
         /// <summary>
-        /// 
+        /// Verifies if the current user is the owner of the specified fantasy entry or has the necessary permissions to access it.
         /// </summary>
-        /// <param name="entry"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
+        /// <param name="entry">The fantasy entry to check ownership for.</param>
+        /// <returns>A completed <see cref="Task"/> if the user is the owner or has the required permissions; otherwise, throws an exception.</returns>
+        /// <exception cref="Exception">Thrown when the user is not the owner of the entry and lacks the required permissions.</exception>
         private Task CheckIfEntryOwner(FantasyEntryDTO entry)
         {
-            if (entry.TIdentityUserId.Equals(entry.AccessUserId) is false)
-            {
-                throw new Exception("User is not an owner of the entry!!!");
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="entry"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        private Task CheckIfEntryOwnerOrAdmin(FantasyEntryDTO entry)
-        {
-            if (entry.TIdentityUserId.Equals(entry.AccessUserId)
-                || entry.AccessUserRole.Equals("Administrator"))
+            if (HasOwnershipPrivileges(entry))
             {
                 return Task.CompletedTask;
             }
-            throw new Exception("User is not an owner of the entry!!!");
 
+            throw new Exception("User is not an owner of the entry!!!");
+        }
+
+
+        /// <summary>
+        /// Validates whether the current user is either the owner of the fantasy entry or an administrator with override permissions.
+        /// </summary>
+        /// <param name="entry">The <see cref="FantasyEntryDTO"/> object representing the fantasy entry to be validated.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        /// <exception cref="Exception">
+        /// Thrown when the user is neither the owner of the entry nor an administrator with override permissions.
+        /// </exception>
+        private Task CheckIfEntryOwnerOrAdmin(FantasyEntryDTO entry)
+        {
+            if (HasOwnershipPrivileges(entry))
+            {
+                return Task.CompletedTask;
+            }
+
+            throw new Exception("User is not an owner of the entry!!!");
+        }
+
+        /// <summary>
+        /// Determines whether the current user may act on the supplied fantasy entry either by owning it or by using an administrator override.
+        /// </summary>
+        private static bool HasOwnershipPrivileges(FantasyEntryDTO entry)
+        {
+            if (entry.AccessUserId == null || entry.AccessUserId.Equals(Guid.Empty))
+            {
+                return true;
+            }
+
+            if (entry.TIdentityUserId.Equals(entry.AccessUserId))
+            {
+                return true;
+            }
+
+            if (entry.AllowAdminOverride && string.Equals(entry.AccessUserRole, "Administrator", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            return false;
         }
 
         /// <summary>

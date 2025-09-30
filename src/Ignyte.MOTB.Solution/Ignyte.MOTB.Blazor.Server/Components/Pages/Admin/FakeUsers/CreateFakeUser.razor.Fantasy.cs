@@ -9,12 +9,32 @@ public partial class CreateFakeUser
     #region Fantasy entry
 
     /// <summary>
-    /// 
+    /// Asynchronously creates fantasy entries for the specified groups of users.
     /// </summary>
-    /// <param name="groups"></param>
-    /// <returns></returns>
+    /// <param name="groups">
+    /// A list of <see cref="GroupTournamentWithUsers"/> representing the groups of users 
+    /// for which fantasy entries need to be created.
+    /// </param>
+    /// <returns>
+    /// A <see cref="Task"/> representing the asynchronous operation.
+    /// </returns>
+    /// <remarks>
+    /// This method processes each group to calculate the total number of fantasy entries 
+    /// and groups. It then iterates through the groups and users to create the fantasy entries.
+    /// Progress is updated throughout the process, and the total time spent is recorded.
+    /// </remarks>
+    /// <exception cref="Exception">
+    /// An exception may be thrown during the creation of fantasy entries if an error occurs.
+    /// </exception>
     private async Task CreateFantasyEntriesAsync(List<GroupTournamentWithUsers> groups)
     {
+        if (TournamentToFantasyGameTypeKey == null)
+        {
+            Logger.LogWarning(
+                "Fantasy entries generation skipped because tournament lacks a fantasy game type mapping.");
+            return;
+        }
+
         _totalNumberOfFantasyEntries = 0;
         _numberOfFantasyEntriesCreated = 0;
         _numberOfFantasyEntriesNotCreated = 0;
@@ -57,6 +77,16 @@ public partial class CreateFakeUser
             {
                 for (int i = 0; i < elementGroup.MaxNumberOfEntriesPerUser; i++)
                 {
+                    if (TryReserveEntry(elementUserId, TournamentToFantasyGameTypeKey) is false)
+                    {
+                        var remainingSlots = Math.Max(0, elementGroup.MaxNumberOfEntriesPerUser - i);
+                        _numberOfFantasyEntriesNotCreated += remainingSlots;
+                        Logger.LogInformation(
+                            "Skipped creating fantasy entries for user {UserId} due to tournament entry cap {Cap}.",
+                            elementUserId, _tournamentMaxEntriesPerPlayer);
+                        break;
+                    }
+
                     entryCounter++;
 
                     try
@@ -73,16 +103,19 @@ public partial class CreateFakeUser
                         {
                             if (stopwatchModel.Elapsed > timeout)
                             {
-                                Logger.LogError("The vmFantasyEntry did not initialize within the expected time frame.");
+                                Logger.LogError(
+                                    "The vmFantasyEntry did not initialize within the expected time frame.");
                                 shouldContinueInFor = true;
                                 stopwatchModel.Stop();
                                 break;
                             }
+
                             await Task.Delay(50); // short wait before the next check
                         }
 
                         if (shouldContinueInFor)
                         {
+                            ReleaseEntryReservation(elementUserId, TournamentToFantasyGameTypeKey);
                             _numberOfFantasyEntriesNotCreated++;
                             continue;
                         }
@@ -93,6 +126,7 @@ public partial class CreateFakeUser
                         vmFantasyEntry.Model.TGroupToTournamentKey = elementGroup.GroupToTournamentKey;
                         vmFantasyEntry.Model.TIdentityUserId = elementUserId;
                         vmFantasyEntry.Model.CreatedBy = await GetUserName();
+                        vmFantasyEntry.Model.AllowAdminOverride = true;
                         foreach (var team in listOfTeams)
                         {
                             var dtoElement = new FantasyDraftedTeamDTO()
@@ -111,6 +145,7 @@ public partial class CreateFakeUser
                                 "Fantasy entry not created for GroupID: {GroupId}, index: {FantasyGroupCount} with entryCounter: {EntryCounter}. Reason: {ModelError}",
                                 elementGroup.GroupKey, groupCounter, entryCounter, vmFantasyEntry.ViewModelErrorText);
                             _numberOfFantasyEntriesNotCreated++;
+                            ReleaseEntryReservation(elementUserId, TournamentToFantasyGameTypeKey);
                         }
                         else
                         {
@@ -123,6 +158,7 @@ public partial class CreateFakeUser
                     }
                     catch (Exception ex)
                     {
+                        ReleaseEntryReservation(elementUserId, TournamentToFantasyGameTypeKey);
                         Logger.LogError(ex, "Error adding FantasyEntry");
                     }
                 }
@@ -177,14 +213,14 @@ public partial class CreateFakeUser
     }
 
     /// <summary>
-    ///
+    /// Populates the selected list with random elements from the remaining list while adhering to the specified fantasy salary cap.
     /// </summary>
-    /// <param name="fantasySalaryCup"></param>
-    /// <param name="canAddMore"></param>
-    /// <param name="remaining"></param>
-    /// <param name="rand"></param>
-    /// <param name="total"></param>
-    /// <param name="selected"></param>
+    /// <param name="fantasySalaryCup">The maximum allowable total fantasy value for the selected elements.</param>
+    /// <param name="canAddMore">A flag indicating whether more elements can be added to the selected list.</param>
+    /// <param name="remaining">The list of elements available for selection.</param>
+    /// <param name="rand">An instance of <see cref="Random"/> used for shuffling and random selection.</param>
+    /// <param name="total">The current total fantasy value of the selected elements.</param>
+    /// <param name="selected">The list to which elements are added based on the selection criteria.</param>
     private static void CreateListPickForMe(decimal fantasySalaryCup, bool canAddMore, List<TournamentToTeam> remaining,
         Random rand,
         decimal total, List<TournamentToTeam> selected)

@@ -101,5 +101,16 @@ namespace Ignyte.MOTB.BusinessLayer.TraditionalEntries
                 LazyGetProperty(GameListProperty,
                     () => ApplicationContext.GetRequiredService<IChildDataPortal<GameList>>().CreateChild());
         }
+
+        public static readonly PropertyInfo<bool> AllowAdminOverrideProperty = RegisterProperty<bool>(c => c.AllowAdminOverride);
+
+        /// <summary>
+        /// Signals to the DAL that an administrator is intentionally bypassing the usual entry ownership restriction.
+        /// </summary>
+        public bool AllowAdminOverride
+        {
+            get => GetProperty(AllowAdminOverrideProperty);
+            set => SetProperty(AllowAdminOverrideProperty, value);
+        }
     }
 }

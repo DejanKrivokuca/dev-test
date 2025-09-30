@@ -100,7 +100,19 @@ namespace Ignyte.MOTB.BusinessLayer.RandomPickEntries
         private void Create()
         {
             Key = Guid.Empty;
+            LoadProperty(AllowAdminOverrideProperty, false);
             base.Child_Create();
+        }
+
+        public static readonly PropertyInfo<bool> AllowAdminOverrideProperty = RegisterProperty<bool>(c => c.AllowAdminOverride);
+
+        /// <summary>
+        /// Signals to the DAL that an administrator is intentionally bypassing the usual entry ownership restriction.
+        /// </summary>
+        public bool AllowAdminOverride
+        {
+            get => GetProperty(AllowAdminOverrideProperty);
+            set => SetProperty(AllowAdminOverrideProperty, value);
         }
     }
 }
