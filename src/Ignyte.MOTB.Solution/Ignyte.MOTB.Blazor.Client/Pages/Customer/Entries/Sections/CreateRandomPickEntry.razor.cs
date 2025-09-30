@@ -32,7 +32,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private Guid? officialTournamentToGameTypeKey { get; set; }
         private Tournament? CurrentTournament { get; set; }
         private List<TournamentToTeam> tournamentToTeams { get; set; } = new List<TournamentToTeam>();
-        private RandomPickSpinner? randomPickSpinner = new RandomPickSpinner();
+        private RandomPickSpinner randomPickSpinner = new RandomPickSpinner();
         private PageOperation _currentOperation = PageOperation.Edit;
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -161,9 +161,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
-        public void PickForMeAction()
+        public async Task PickForMeAction()
         {
-            randomPickSpinner?.PickForMe();
+            await randomPickSpinner.PickForMeAsync();
         }
         /// <summary>
         /// 

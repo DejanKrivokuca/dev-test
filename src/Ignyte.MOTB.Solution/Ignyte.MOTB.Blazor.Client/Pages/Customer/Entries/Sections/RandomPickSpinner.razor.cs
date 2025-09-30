@@ -8,6 +8,8 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using System;
+using Telerik.Windows.Documents.Fixed.Model.Annotations;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 {
@@ -22,10 +24,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         public bool IsInteractive { get; set; }
 
         RandomWheel wheel = new();
+        RandomTape tape = new();
+
         string selected = "";
+
+        string tapeSelected = "";
+        string tapePick = "";
+        readonly int TAPE_SPINNG = 1;
+        readonly int WHEEL_SPINNG = 5;
+        string tapeRandomSelectedTeam = string.Empty;
+
         List<string> colors = new List<string> { "#EF2300", "#F7C200", "#2AE707", "#0059DE", "#A52BBD", "#EF2300", "#F7C200", "#2AE707", "#0059DE", "#0059DE" };
 
         List<Slot> slots = new List<Slot>();
+
+
 
         /// <summary>
         /// 
@@ -70,15 +83,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         Color = colors[i % colors.Count] // Cycle through colors
                     });
                 }
+
+
             }
         }
 
         [Parameter]
         public EventCallback OnTeamASelected { get; set; }
 
-        public void PickForMe()
+        public bool UseWheelSpinner()
         {
-            wheel.Spin(5);
+            return slots.Count <= 32;
+        }
+
+        public async Task PickForMeAsync()
+        {
+            if (UseWheelSpinner())
+            {
+                wheel.Spin(WHEEL_SPINNG);
+            }
+            else
+            {
+                await TapeSpinAsync();
+            }
         }
 
         void OnSpinCompleted(string val)
@@ -111,6 +138,73 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             wheel.Cancel();
         }
+
+        #region Tape events
+
+        async Task TapeSpinAsync()
+        {
+            Random random = new Random();
+            int index = random.Next(slots.Count);
+            string randomValue = slots[index].Name ?? string.Empty;
+            tapeRandomSelectedTeam = randomValue;
+
+            var dict = new Dictionary<string, object?>
+            {
+                [nameof(tape.Pick)] = tapeRandomSelectedTeam,
+            };
+            ParameterView parameters = ParameterView.FromDictionary(dict);
+            await tape.SetParametersAsync(parameters);
+
+            await tape.Spin(TAPE_SPINNG);
+        }
+
+        async Task TapeStopAsync()
+        {
+            await tape.Stop();
+            tapeSelected = tapeRandomSelectedTeam;
+            SelectedTeam = TournamentToTeams.FirstOrDefault(tt => tt.TeamName == tapeSelected);
+            await OnTeamASelected.InvokeAsync();
+        }
+
+        async Task TapeOnSpinCompleted(string val)
+        {
+            tapeSelected = val;
+            SelectedTeam = TournamentToTeams.First(tt => tt.TeamName == val);
+            await OnTeamASelected.InvokeAsync();
+        }
+
+        void TapeOnSpinStopped()
+        {
+            tapeSelected = "Spin Stopped";
+        }
+
+        void TapeOnSpinStarted()
+        {
+
+            tapeSelected = "Spinning...";
+        }
+
+        void TapeOnSpinStarting()
+        {
+            tapeSelected = "Spin Starting...";
+        }
+
+        public async ValueTask DisposeAsync()
+        {
+            try
+            {
+                if (tape != null)
+                    await tape.DisposeAsync();
+            }
+            catch (Exception ex)
+            {
+
+                Console.WriteLine(ex.ToString());
+            }
+
+        }
+
+        #endregion
 
     };
 

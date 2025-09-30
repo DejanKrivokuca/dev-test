@@ -2644,6 +2644,13 @@ body > .main-wrapper {
     margin-left: 0;
 }
 
+.btn-base.btn-in-flex {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
 
 @media (max-width: 767.98px) {
     .btn-group-responsive-max-768 {
