@@ -2393,6 +2393,10 @@ textarea {
     padding: 5px;
 }
 
+.bracket-drag-drop-panel .listbox-container {
+    scrollbar-width: thin;
+}
+
     .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
         margin-bottom: 3px;
     }
@@ -2640,10 +2644,4 @@ html, body, .tournamentbracket-bracket-scrollable-64 {
 /* Helpers end */
 
 /* xxxxxxxxxxxxxxxxxxxxxxxxxxxx Tournament Bracket section css end xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
-
-/* TODO */
-
-body > .main-wrapper {
-    padding-top: 100px;
-}
 

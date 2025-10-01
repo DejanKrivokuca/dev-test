@@ -48,7 +48,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     new List<string>(), // Convert array to List<string> and handle null
                 ButtonText = b.ButtonText ?? string.Empty,
                 ButtonLink = b.ButtonUrl ?? string.Empty,
-                CSSClass = (!string.IsNullOrEmpty(b.ImageUrl) ? b.CSSClass : Constants.Banners.DefaultBannerCSSClass),
+                CSSClass = (!string.IsNullOrEmpty(b.CSSClass) ? b.CSSClass : Constants.Banners.DefaultBannerCSSClass),
                 MainBannerBtnFadeInUpDelay = "1900ms",
                 BannerBasketballTeamListFadeInUpDelay = "1700ms",
                 FadeInUpDelay = "1500ms"
