@@ -113,7 +113,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 IsInteractive = true;
                 var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
-                    SortBy = string.Empty
+                    SortBy = string.Empty,
+                    GroupIsSystemSearchTerm = false
                 };
 
                 string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);

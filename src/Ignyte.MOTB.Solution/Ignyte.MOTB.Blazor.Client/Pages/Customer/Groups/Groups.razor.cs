@@ -125,13 +125,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 IsInteractive = true;
                 var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
-                    SortBy = string.Empty
+                    SortBy = string.Empty,
+                    GroupIsSystemSearchTerm = false,
                 };
 
                 string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);
                 await vmView.RefreshAsync(() => groupToTournamentViewListPortal.FetchAsync(mainViewJsonData, "groupspublic"));
-
-
+                
                 await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
 
                 if (SuccessSave)
@@ -161,7 +161,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private async Task JoinGroup(Guid groupId)
         {
-            // Validate if user is already group memeber
+            // Validate if user is already group member
             var currentUserId = await GetUserId();
             var listGroupsToUser = (await groupToUserListPortal.FetchAsync(currentUserId)).ToList();
             if (listGroupsToUser.Any(userGroup => userGroup.TGroupKey == groupId))
@@ -174,7 +174,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                                     {
                                         ["alreadyJoined"] = true
                                     }));
-
             }
             else
             {
@@ -222,7 +221,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     SortDirection = sortByProperty.Direction,
                     GroupNameSearchTerm = _groupNameDebounceString.Filter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
-                    GameTypeKeySearchTerm = _gameTypeIdFilter
+                    GameTypeKeySearchTerm = _gameTypeIdFilter,
+                    GroupIsSystemSearchTerm = false
                 };
 
                 string jsonData = JsonConvert.SerializeObject(queryPageObject);
