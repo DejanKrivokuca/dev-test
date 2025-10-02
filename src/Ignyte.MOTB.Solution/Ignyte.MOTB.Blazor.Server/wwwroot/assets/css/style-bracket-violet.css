@@ -286,23 +286,46 @@ input, select, textarea {
     }
 }
 
-.tournamentbracket-bracket-scrollable-64 {
+.tournamentbracket-bracket-scrollable-32,
+.tournamentbracket-bracket-scrollable-64,
+.tournamentbracket-bracket-scrollable-128 {
     overflow-x: auto;
     width: 100%;
     max-width: initial;
 }
 
-    .tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
-        width: 1840px;
-        max-width: initial;
-        margin: auto auto;
-    }
-
-    .tournamentbracket-bracket-scrollable-64 .container {
+    .tournamentbracket-bracket-scrollable-32 .container,
+    .tournamentbracket-bracket-scrollable-64 .container,
+    .tournamentbracket-bracket-scrollable-128 .container {
         width: 100%;
         max-width: initial;
     }
+
+@media (min-width: 1200px) {
+    .tournamentbracket-bracket-scrollable-32 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 5) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tournamentbracket-bracket-scrollable-64 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 6) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tournamentbracket-bracket-scrollable-128 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 7) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
 /* bracket scrollable container end */
+
+
+
+
 .bracket-main-wrap {
     display: flex;
     justify-content: center;

@@ -303,24 +303,40 @@ textarea {
     }
 }
 
-.tournamentbracket-bracket-scrollable-64 {
+.tournamentbracket-bracket-scrollable-32,
+.tournamentbracket-bracket-scrollable-64,
+.tournamentbracket-bracket-scrollable-128 {
     overflow-x: auto;
     width: 100%;
     max-width: initial;
 }
 
-    .tournamentbracket-bracket-scrollable-64 .tournamentbracket-container {
-        width: 1840px;
-        max-width: initial;
-        margin: auto auto;
-    }
-
-
-
-    .tournamentbracket-bracket-scrollable-64 .container {
+    .tournamentbracket-bracket-scrollable-32 .container,
+    .tournamentbracket-bracket-scrollable-64 .container,
+    .tournamentbracket-bracket-scrollable-128 .container {
         width: 100%;
         max-width: initial;
     }
+
+@media (min-width: 1200px) {
+    .tournamentbracket-bracket-scrollable-32 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 5) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tournamentbracket-bracket-scrollable-64 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 6) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tournamentbracket-bracket-scrollable-128 .tournament-bracket-section.for-desktop .bracket-main-wrap {
+        width: calc(((var(--bracket-item-w-220) + var(--bracket-col-64-margin-right)) * 7) + (var(--bracket-col-64-margin-right) * 3));
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
 
 /* bracket scrollable container end */
 
@@ -1454,23 +1470,23 @@ textarea {
     font-size: 11px;
 }
 
-    .bracket-team.game-winner .bracket-team-score {
-        color: var(--col-bracket-game-winner-text);
-    }
+.bracket-team.game-winner .bracket-team-score {
+    color: var(--col-bracket-game-winner-text);
+}
 
-        .bracket-team.game-winner .bracket-team-score::after {
-            display: block;
-            content: "";
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 0;
-            border-top: 7px solid transparent;
-            border-bottom: 7px solid transparent;
-            border-right: 7px solid var(--col-game-winner-arrow);
-        }
+    .bracket-team.game-winner .bracket-team-score::after {
+        display: block;
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-right: 7px solid var(--col-game-winner-arrow);
+    }
 
 .bracket-team-score-data {
     width: 45px;
@@ -1511,32 +1527,32 @@ textarea {
     max-width: 32px;
 }
 
-    .bracket-team.final-game-winner {
-        background-color: var(--col-basic);
-        border-radius: 3px 0 0 3px;
+.bracket-team.final-game-winner {
+    background-color: var(--col-basic);
+    border-radius: 3px 0 0 3px;
+}
+
+    .bracket-team.final-game-winner .bracket-team-logo img {
+        object-fit: initial;
+        background: var(--col-white);
+        border-radius: 2px;
     }
 
-        .bracket-team.final-game-winner .bracket-team-logo img {
-            object-fit: initial;
-            background: var(--col-white);
-            border-radius: 2px;
-        }
-
-        .bracket-team.final-game-winner::after {
-            content: "";
-            display: block;
-            background-image: url("../images/favicon.png");
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: 100%;
-            height: 20px;
-            width: 20px;
-            position: absolute;
-            left: calc(100% + 4px);
-            top: 50%;
-            transform: translateY(-50%);
-            margin-top: -1px;
-        }
+    .bracket-team.final-game-winner::after {
+        content: "";
+        display: block;
+        background-image: url("../images/favicon.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 20px;
+        width: 20px;
+        position: absolute;
+        left: calc(100% + 4px);
+        top: 50%;
+        transform: translateY(-50%);
+        margin-top: -1px;
+    }
 
 .bracket-desktop-rtl .bracket-team.final-game-winner::after {
     left: -30px;
@@ -2050,11 +2066,11 @@ textarea {
         flex: 1;
     }
 
-    @media (max-width: 767.98px) {
-        .bracket-dd-title h3 {
-            font-size: 12px;
-        }
+@media (max-width: 767.98px) {
+    .bracket-dd-title h3 {
+        font-size: 12px;
     }
+}
 
 .bracket-dd-btn-area {
     display: flex;
@@ -2382,22 +2398,22 @@ textarea {
     scrollbar-width: thin;
 }
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
-        margin-bottom: 3px;
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
+    margin-bottom: 3px;
+}
+
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    border: solid 1px var(--col-bracket-create-team-border);
+    border-radius: var(--col-bracket-create-team-radius);
+}
+
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    background-color: rgba(0,0,0,0.05);
+}
+
+    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
+        background: rgba(0,0,0,0.1);
     }
-
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-        border: solid 1px var(--col-bracket-create-team-border);
-        border-radius: var(--col-bracket-create-team-radius);
-    }
-
-        .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-            background-color: rgba(0,0,0,0.05);
-        }
-
-            .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
-                background: rgba(0,0,0,0.1);
-            }
 
 /* Bracket Create - Team border, Bg, Corner radius - end */
 
