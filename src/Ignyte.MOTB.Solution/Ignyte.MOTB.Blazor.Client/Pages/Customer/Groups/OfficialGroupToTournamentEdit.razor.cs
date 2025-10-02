@@ -84,26 +84,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -115,39 +95,42 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
-                tournamentKey = groupToTournament?.TTournamentKey;
-                gameTypeKey = groupToTournament?.TGameTypeKey;
-
-                if (groupToTournament != null)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    CurrentGroupToTournament = groupToTournament;
-                    CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
-                    groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+                    IsInteractive = true;
+                    var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
+                    tournamentKey = groupToTournament?.TTournamentKey;
+                    gameTypeKey = groupToTournament?.TGameTypeKey;
 
-                    await AreCreateAndEditActionsAllowed(groupToTournament);
+                    if (groupToTournament != null)
+                    {
+                        CurrentGroupToTournament = groupToTournament;
+                        CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                        groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+
+                        await AreCreateAndEditActionsAllowed(groupToTournament);
+                    }
+
+                    var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
+                    gameTypeName = gameTypeItem.Name;
+
+                    groupToTournamentViewModel.Saved +=
+                        () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
+                    groupToTournamentViewModel.ModelPropertyChanged +=
+                        async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    if (success == "true")
+                    {
+                        TNS.ShowSuccess("Successfully added Group to Tournament");
+                    }
+
+                    UserOnly = false;
+
+                    await LoadEntries(0, 10, "Name", SortDirection.Ascending);
+                    OnGridEntriesChanged();
+
+                    await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
                 }
-
-                var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
-                gameTypeName = gameTypeItem.Name;
-
-                groupToTournamentViewModel.Saved +=
-                    () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
-                groupToTournamentViewModel.ModelPropertyChanged +=
-                    async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-                if (success == "true")
-                {
-                    TNS.ShowSuccess("Successfully added Group to Tournament");
-                }
-
-                UserOnly = false;
-
-                await LoadEntries(0, 10, "Name", SortDirection.Ascending);
-                OnGridEntriesChanged();
-
-                await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
-
             }
             catch (Exception ex)
             {
@@ -257,7 +240,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private async Task<bool> IsEditActionAllowed(GroupToTournament groupToTournament, Guid gameTypeKey, BusinessLayer.OfficialTournamentToGameType.OfficialTournamentToGameType officialTournamentToGameType)
         {
-            // Validate if create acttion is allowed            
+            // Validate if create action is allowed            
             var ea = await entryActionPortal.CreateAsync();
             ea.TIdentityUserId = await GetUserId();
             ea.TGroupToTournamentKey = groupToTournament.Key ?? Guid.Empty;
