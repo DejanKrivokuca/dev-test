@@ -33,9 +33,22 @@
     @* <link rel="stylesheet" href="@Assets["app.css"]" /> *@
     <link rel="stylesheet" href="@Assets["Ignyte.MOTB.Blazor.Server.styles.css"]" />
     
-    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/style.css?v=1"]" />
-    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/responsive.css?v=1"]" />
-    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/style-bracket.css?v=1"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/style.css?v={CSSVersion}"]" />
+    <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/{EnvironmentPath}css/responsive.css?v={CSSVersion}"]" />
+
+    @* Load bracket theme CSS  *@
+    @switch (Environment)
+    {
+        case MOTBEnvironment.BracketTeam:
+            <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/css/bracket/style-bracket-dark.css?v={CSSVersion}"]" />
+            break;
+        case MOTBEnvironment.Motb:
+        default:
+            <link type="text/css" rel="stylesheet" href="@Assets[$"/assets/css/bracket/style-bracket.css?v={CSSVersion}"]" />
+            break;
+    }
+   
+
 
     <ImportMap />
     <HeadOutlet />

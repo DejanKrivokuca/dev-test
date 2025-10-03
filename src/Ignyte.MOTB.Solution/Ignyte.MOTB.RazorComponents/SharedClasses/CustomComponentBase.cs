@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
+using System.Reflection;
 using System.Security.Claims;
 
 namespace Ignyte.MOTB.RazorComponents.SharedClasses
@@ -55,6 +56,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public string EnvironmentPath { get; private set; }
         public string EnvironmentTitle { get; private set; } = string.Empty;
 
+        public string CSSVersion = string.Empty;
+
         public CustomComponentBase()
         {
             Environment = MOTBEnvironment.Motb;
@@ -82,6 +85,15 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             await StateManagerInstance.InitializeAsync();
 
             await LoadDataSettingsAsync();
+
+            CSSVersionSetup();
+        }
+
+        private void CSSVersionSetup()
+        {
+            var assembly = Assembly.GetEntryAssembly();
+            var versionAttribute = assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>();
+            CSSVersion = (versionAttribute?.Version ?? "Unknown").Replace(".",string.Empty);
         }
 
         /// <summary>
