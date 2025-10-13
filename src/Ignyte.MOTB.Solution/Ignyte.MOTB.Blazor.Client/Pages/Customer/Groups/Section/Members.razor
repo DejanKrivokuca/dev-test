@@ -106,7 +106,7 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
+                                    <a data-bs-toggle="modal" title="Invite Members" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">Invite Members</a>
                                 </div>
                             </div>
 
@@ -124,13 +124,13 @@ else
                                         @if (CanInviteNewMembers())
                                         {
                                             <div class="join-group-table-btn">
-                                                <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
+                                                <button type="button" title="Re Invite" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
                                             </div>
                                         }
                                         else
                                         {
                                             <div class="official-tournament-card-team-icon icon-child-reset tooltip-target">
-                                                <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                <i class="fa-solid fa-lock-keyhole fa-2x" title="Invite Memebers Is Not Allowed"></i>
                                             </div>
                                             <TelerikTooltip TargetSelector=".tooltip-target">
                                                 <Template>
@@ -207,7 +207,7 @@ else
                                         <div>*Optional Until Member Limit is reached</div>
                                         <div class="col-md-12">
                                             <div class="group-create-cancel-create-btn">
-                                                <button class="create-btn mb-3" @onclick="ClickPay" disabled="@ClickSaveDisabled()">@GetPayButtonName()</button>
+                                                <button class="create-btn mb-3" title="@GetPayButtonName()" @onclick="ClickPay" disabled="@ClickSaveDisabled()">@GetPayButtonName()</button>
                                             </div>
                                         </div>
                                     }
@@ -297,7 +297,7 @@ else
                                 @foreach (var user in vmUserList.Model)
                                 {
                                     <li>
-                                        <a href="javascript:void(0);">
+                                        <a href="javascript:void(0);" title="Show Member">
                                             <div class="team-name-pts-number-section">
                                                 <div class="team-name">
                                                     <h5>@user.Username</h5>
@@ -379,7 +379,7 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" href="#">Invite Members</a>
+                                    <a data-bs-toggle="modal" title="Invite Members" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">Invite Members</a>
                                 </div>
                             </div>
                             <div class="faq-blocks">
@@ -392,7 +392,7 @@ else
                                         @foreach (var user in _groupUserInviteListResult.Items)
                                         {
                                             <li>
-                                                <a href="javascript:void(0);">
+                                                <a href="javascript:void(0);" title="Email">
                                                     <div class="team-name-pts-number-section">
                                                         <div class="team-name">
                                                             <h5>@user.Email</h5>
@@ -437,13 +437,13 @@ else
                                                                 @if (CanInviteNewMembers())
                                                                 {
                                                                     <div class="join-group-table-btn">
-                                                                        <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
+                                                                        <button type="button" title="Re Invite" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
                                                                     </div>
                                                                 }
                                                                 else
                                                                 {
                                                                     <div class="official-tournament-card-team-icon icon-child-reset tooltip-target">
-                                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Re Invite Is Not Allowed"></i>
                                                                     </div>
                                                                     <TelerikTooltip TargetSelector=".tooltip-target">
                                                                         <Template>

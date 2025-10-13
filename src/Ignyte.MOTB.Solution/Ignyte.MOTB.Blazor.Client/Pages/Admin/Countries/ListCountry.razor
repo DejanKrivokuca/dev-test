@@ -56,7 +56,7 @@ else
                         <FilterInput FilterName="PhoneCode" ComponentId="phoneCodeFilterInput" OnChanged="PhoneCodeClicked"></FilterInput>
 
                         <div class="col-md view-bracket-button-section">
-                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createcountry"))">Add country</button>
+                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createcountry"))" title="Add country">Add country</button>
                         </div>
                     </div>
                 </div>
@@ -71,9 +71,9 @@ else
                             <PropertyColumn Property="@(p => p.PhoneCode)" Title="@PhoneCode" class="align-middle text-start phonecode-width" Sortable="true" />
 
                             <TemplateColumn Context="country" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editcountry/{country.Key}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailscountry/{country.Key}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteCountry(country.Key))">Delete</div>
+                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editcountry/{country.Key}"))">Edit</div>
+                                <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailscountry/{country.Key}"))">Details</div>
+                                <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteCountry(country.Key))">Delete</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination" />

@@ -62,7 +62,7 @@ else
                             <div class="individual-group-section-title">
                                 <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
                                 <div class="below-title-btn-container btn-group-responsive-max-768">
-                                    <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                    <button type="button" title="To All Entries" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
                                 </div>
                             </div>
 
@@ -86,7 +86,7 @@ else
                                     <h4>Draft Your Teams</h4>
                                 </div>
                                 <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                                    <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                    <button class="c-sky-blue" title="Info"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
                                 </div>
                             </div>
                             <div class="group-create-entry-list">

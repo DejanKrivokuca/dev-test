@@ -8,11 +8,11 @@
             <header class="header">
                 <div class="container">
                     <nav class="navbar">
-                        <NavLink class="brand" href="/customer">
+                        <NavLink class="brand" href="/customer" title="Logo">
                             <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                         </NavLink>
                         <div class="burger-phone-icon-section">
-                            <button type="button" class="burger" id="burger">
+                            <button type="button" title="Menu" class="burger" id="burger">
                                 <span class="burger-line"></span>
                                 <span class="burger-line"></span>
                                 <span class="burger-line"></span>
@@ -42,7 +42,7 @@
                             </ul>
                             <div class="header-user-avatar-section">
                                 <div class="dropdown user-avatar">
-                                    <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button title="Account" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         @* <span class="avatar">VS</span> *@
 
                                         @* Avatar image version *@
@@ -52,14 +52,14 @@
                                     </button>
                                     <div class="dropdown-menu">
 
-                                        <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
+                                        <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                         <span class="avatar-big">
                                             <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                         </span>
                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                         <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
                                         <div class="user-avatar-dropdown-links btn-block-vertical">
-                                            <a class="btn-base btn-logout" href="/logout">Sign Out</a>
+                                            <a class="btn-base btn-logout" title="Sign Out" href="/logout">Sign Out</a>
                                         </div>
                                     </div>
                                 </div>
@@ -76,7 +76,7 @@
                         <div class="row align-items-center">
                             <div class="col-sm-6 col-5">
                                 <div class="dashboard-mobile-version-nav-logo">
-                                    <NavLink href="/customer">
+                                    <NavLink href="/customer" title="Logo">
                                         <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                                     </NavLink>
                                 </div>
@@ -88,29 +88,29 @@
                                             <div class="col-10 navbar justify-content-end">
 
                                                 <div class="dropdown user-avatar">
-                                                    <button class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <button title="Account" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <span class="avatar">
                                                             <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                                         </span>
                                                     </button>
                                                     <div class="dropdown-menu">
 
-                                                        <a href="#" class="avatar-email text-break">@GetClaim(ClaimTypes.Email)</a>
+                                                        <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                                         <span class="avatar-big">
                                                             <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
                                                         </span>
                                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                                         <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
                                                         <div class="user-avatar-dropdown-links btn-block-vertical">
-                                                            <a class="btn-base btn-logout" href="/logout">Sign Out</a>
+                                                            <a class="btn-base btn-logout" title="Sign Out" href="/logout">Sign Out</a>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-2">
                                                 <div class="dashboard-mobile-version-bars-icon">
-                                                    <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
-                                                    <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                                    <a class="menu-open-btn" title="Menu Expand" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                                    <a class="menu-close-btn" title="Menu Collapse" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
                                                 </div>
                                             </div>
                                         </div>

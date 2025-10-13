@@ -110,11 +110,11 @@ else
                                 <div class="view-bracket-button-section">
                                     @if (vmGroup.Model.IsPublic is false)
                                     {
-                                        <a class=" my-2" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember" href="#">Join A Tournament</a>
+                                        <a class=" my-2 cursor-pointer" title="Join A Tournament" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember">Join A Tournament</a>
                                     }
                                     else
                                     {
-                                        <a class=" my-2" href="/customer/jointournament/@GroupKey">Join A Tournament</a>
+                                        <a class=" my-2" title="Join A Tournament" href="/customer/jointournament/@GroupKey">Join A Tournament</a>
                                     }
                                 </div>
                             }
@@ -203,17 +203,17 @@ else
                                                             <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
                                                             <div class="individual-group-select-section">
                                                                 <div class="individual-group-radio-input-section">
-                                                                    <input checked type="radio" id="individual" name="select">
-                                                                    <label for="individual">Delete</label>
-                                                                    <input type="radio" id="group" name="select">
-                                                                    <label for="group" class="select-group-label">Randomly Complete</label>
+                                                                    <input checked type="radio" title="Delete Incomplete Brackets" id="individual" name="select">
+                                                                    <label for="individual" title="Delete Incomplete Brackets">Delete</label>
+                                                                    <input type="radio" title="Randomly Complete Brackets" id="group" name="select">
+                                                                    <label for="group" title="Randomly Complete Brackets" class="select-group-label">Randomly Complete</label>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">Save Group</button>
+                                                            <button class="create-btn" title="Save Group" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">Save Group</button>
                                                         </div>
                                                     </div>
                                                 </div>

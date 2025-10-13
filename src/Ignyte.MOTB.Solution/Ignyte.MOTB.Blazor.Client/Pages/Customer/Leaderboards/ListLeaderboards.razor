@@ -26,11 +26,11 @@
                 </div>
                 <div class="view-toggle">
                     <label class="form-check-label me-3">
-                        <input type="radio" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
+                <input type="radio" name="viewOption" title="Show Individaul Leaderboard" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
                         <span>Individual</span>
                     </label>
                     <label class="form-check-label">
-                        <input type="radio" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
+                <input type="radio" title="Show Group Leaderboard" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
                         <span>Group</span>
                     </label>
                 </div>

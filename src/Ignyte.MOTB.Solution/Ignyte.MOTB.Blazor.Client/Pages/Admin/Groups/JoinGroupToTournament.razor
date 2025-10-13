@@ -128,7 +128,7 @@ else
 
                             <div class="col-md-12 mb-4">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" @bind="vm.Model.IncludesPrizePool" id="includesPrizePool">
+                                    <input type="checkbox" title="Include Prize Pool Management?:" class="form-check-input" @bind="vm.Model.IncludesPrizePool" id="includesPrizePool">
                                     <label class="form-check-label" for="includesPrizePool">
                                         Include Prize Pool Management?:
                                     </label>
@@ -144,8 +144,8 @@ else
                         <ScoringTable SelectedBracketSize="_selectedBracketSize"></ScoringTable>
                         <div class="col-md-12">
                             <div class="group-create-cancel-create-btn">
-                                <a class="back-btn" href="/administrator/editgroup/@Key">Cancel</a>
-                                <button class="create-btn" @onclick="ClickJoin" disabled="@(!vm.Model.IsSavable)">Join</button>
+                                <a class="back-btn" title="Cancel" href="/administrator/editgroup/@Key">Cancel</a>
+                                <button class="create-btn" title="Join" @onclick="ClickJoin" disabled="@(!vm.Model.IsSavable)">Join</button>
                             </div>
                         </div>
 

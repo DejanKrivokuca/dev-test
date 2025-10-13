@@ -70,7 +70,7 @@ else
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
-                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())">Pick For Me</TelerikButton>
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())" title="Pick For Me">Pick For Me</TelerikButton>
                                                 <TelerikPopup @ref="@PopupRef"
                                                               AnchorSelector=".popup-target"
                                                               AnimationType="@AnimationType.SlideDown"
@@ -83,14 +83,14 @@ else
                                                     <RandomizePicks OnGenerateClicked="PickForMeWeightedByRound" OnClose="@(() => PopupRef?.Hide())"></RandomizePicks>
                                                 </TelerikPopup>
 
-                                                <a class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" @onclick="CopyExistingEntry" href="#">Copy Existing Entry</a>
+                                                <a class="btn-base btn-default cursor-pointer" data-bs-toggle="modal" data-bs-target="#existingTraditionalEntriesModal" title="Copy Existing Entry" @onclick="CopyExistingEntry">Copy Existing Entry</a>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Pick For Me</button>
-                                                <button type="button" class="btn-base btn-secondary" disabled>Copy Existing Entry</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Pick For Me Is Now Allowe" disabled>Pick For Me</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Copy Existing Entry Is Now Allowe" disabled>Copy Existing Entry</button>
                                             }
-                                            <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                            <button type="button" class="btn-base btn-turquoise" title="Go To My Entries" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
 
                                         </div>
                                     </div>
@@ -110,11 +110,11 @@ else
                                             <span class="d-block">&nbsp;</span>
                                             @if (EnabledForNewEntry())
                                             {
-                                                <button class="create-btn" @onclick="SaveEntry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
+                                                <button class="create-btn" @onclick="SaveEntry" title="Save Entry" disabled="@(!traditionalEntryViewModel.Model.IsSavable)">Save</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Save</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Save Entry Is Now Allowed" disabled>Save</button>
                                             }
                                         </div>
                                     </div>

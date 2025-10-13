@@ -42,10 +42,10 @@ else
 
         <div class="container-fluid container-lg">
             <div class="group-create-cancel-create-btn mb-4">
-                <button class="back-btn my-1" @onclick=@GoToTournament>Back to Tournament</button>
-                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.View))">Go To View</button>
-                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.ScoresWinners))">Go To Scores & Winners</button>
-                <button disabled="@_bracketSizeNotValid" class="create-btn my-1" @onclick=@SaveBracket>Save</button>
+                <button class="back-btn my-1" title="Back to Tournament" @onclick=@GoToTournament>Back to Tournament</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="Go To View" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.View))">Go To View</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="Go To Scores & Winners" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.ScoresWinners))">Go To Scores & Winners</button>
+                <button disabled="@_bracketSizeNotValid" class="create-btn my-1" title="Save" @onclick=@SaveBracket>Save</button>
             </div>
         </div>
     </TelerikRootComponent>

@@ -66,14 +66,13 @@ else
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
-                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction"
-                                                               Title="Randomly select team">Pick For Me</TelerikButton>
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction" Title="Randomly Select Team">Pick For Me</TelerikButton>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Pick For Me</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Pick For Me Is Not Allowed" disabled>Pick For Me</button>
                                             }
-                                            <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                            <button type="button" class="btn-base btn-turquoise" title="Go To My Entries" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
                                         </div>
                                     </div>
 
@@ -92,11 +91,11 @@ else
                                             <span class="d-block">&nbsp;</span>
                                             @if (EnabledForNewEntry())
                                             {
-                                                <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                                <button class="create-btn" title="Save Random Pick Entry" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Save</button>
+                                                <button type="button" title="Random Pick Entry Save Is Not Allowed" class="btn-base btn-secondary" disabled>Save</button>
                                             }
                                         </div>
                                     </div>

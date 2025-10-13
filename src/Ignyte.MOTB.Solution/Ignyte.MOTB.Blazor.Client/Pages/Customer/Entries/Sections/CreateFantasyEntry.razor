@@ -67,8 +67,7 @@ else
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
-                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())"
-                                                               Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</TelerikButton>
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())" Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</TelerikButton>
                                                 <TelerikPopup @ref="@PopupRef"
                                                               AnchorSelector=".popup-target"
                                                               AnimationType="@AnimationType.SlideDown"
@@ -81,14 +80,14 @@ else
                                                     <RandomizePicks OnGenerateClicked="PickForMe" OnClose="@(() => PopupRef?.Hide())"></RandomizePicks>
                                                 </TelerikPopup>
 
-                                                <button type="button" class="btn-base btn-default" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
+                                                <button type="button" class="btn-base btn-default" title="Copy Existing Entry" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Pick For Me</button>
-                                                <button type="button" class="btn-base btn-secondary" disabled>Copy Existing Entry</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Pick For Me Is Not Allowed TOOLTIP" disabled>Pick For Me</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Copy Existing Entry Is Not Allowed" disabled>Copy Existing Entry</button>
                                             }
-                                            <button type="button" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                            <button type="button" class="btn-base btn-turquoise" title="Go To My Entries" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
                                         </div>
                                     </div>
 
@@ -106,11 +105,11 @@ else
                                             <span class="d-block">&nbsp;</span>
                                             @if (EnabledForNewEntry())
                                             {
-                                                <button class="create-btn" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                                <button class="create-btn" @onclick="SaveEntry" title="Save Entry" disabled="@(!vm.Model.IsSavable)">Save</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" disabled>Save</button>
+                                                <button type="button" class="btn-base btn-secondary" title="Save Entry Is Now Allowed" disabled>Save</button>
                                             }
                                         </div>
                                     </div>
@@ -125,7 +124,7 @@ else
                                             <h4>Draft Your Teams</h4>
                                         </div>
                                         <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                                            <button class="c-sky-blue"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                            <button class="c-sky-blue" title="Select Teams Up To Allowed Budget"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
                                         </div>
                                     </div>
                                     <div class="group-create-entry-list">
@@ -161,14 +160,14 @@ else
                                                             <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
                                                                 @if (EnabledForNewEntry())
                                                                 {
-                                                                    <button type="button" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
-                                                                        <i class=@IsTeamSelectedIClass(team)></i>
+                                                                    <button type="button" title="Add Team" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
+                                                                        <i class=@IsTeamSelectedIClass(team) title="Add Team"></i>
                                                                     </button>
                                                                 }
                                                                 else
                                                                 {
                                                                     <div class="official-tournament-card-team-icon">
-                                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Add Team Is Not Allowed"></i>
                                                                     </div>
                                                                 }
                                                             </div>
@@ -193,13 +192,13 @@ else
                                                 @if (EnabledForNewEntry())
                                                 {
                                                     <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="Remove all teams">
-                                                        <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
+                                                        <i class="fa-sharp fa-solid fa-minus fa-xl" title="Remove all teams"></i>
                                                     </button>
                                                 }
                                                 else
                                                 {
                                                     <div class="official-tournament-card-team-icon">
-                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Remove All Teams Is Not Allowed"></i>
                                                     </div>
                                                 }
                                             </div>
@@ -216,14 +215,14 @@ else
                                                 <div class="col-2">
                                                     @if (EnabledForNewEntry())
                                                     {
-                                                        <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
-                                                            <i class="fa-sharp fa-solid fa-minus fa-xl"></i>
+                                                        <button type="button" title="Remove Team" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
+                                                            <i class="fa-sharp fa-solid fa-minus fa-xl" title="Remove Team"></i>
                                                         </button>
                                                     }
                                                     else
                                                     {
                                                         <div class="official-tournament-card-team-icon">
-                                                            <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="Remove Team Is Not Allowed"></i>
                                                         </div>
                                                     }
                                                 </div>
@@ -245,7 +244,7 @@ else
                                     <h5>Fantasy entries for tournament</h5>
                                     <h4>@CurrentTournament?.Name</h4>
                                 </div>
-                                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                <button type="button" title="Close" class="close" data-bs-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">
                                         <i class="fa fa-times fa-2x"></i>
                                     </span>
@@ -277,8 +276,8 @@ else
                                                             @fantasyEntry.Name (@teamsCount @teamText, value: @teamsValue)
                                                         </td>
                                                         <td class="text-center">
-                                                            <button type="button" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
-                                                                <i class="fa-sharp fa-solid fa-plus"></i>
+                                                                <button type="button" title="Select Fantasy Entry" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
+                                                                <i class="fa-sharp fa-solid fa-plus" title="Select Fantasy Entry"></i>
                                                             </button>
                                                         </td>
                                                     </tr>

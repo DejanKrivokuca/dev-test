@@ -114,7 +114,7 @@ else
                     <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
                     <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
                     <TemplateColumn Context="leaderboard" Title="Action" Align="Align.Center">
-                            <button class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/tournamentbracket/view/{leaderboard.TournamentKey}"))">View Bracket</button>
+                            <button title="View Bracket" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/tournamentbracket/view/{leaderboard.TournamentKey}"))">View Bracket</button>
                     </TemplateColumn>
                 </QuickGrid>
                 <Paginator State="@_pagination" />

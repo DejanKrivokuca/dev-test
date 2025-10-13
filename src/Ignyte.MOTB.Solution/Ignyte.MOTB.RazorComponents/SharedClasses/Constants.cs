@@ -18,7 +18,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             {
                 public const string Traditional = "Traditional";
                 public const string Fantasy = "Fantasy";
-                public const string RandomPick = "Random pick";
+                public const string RandomPick = "Random Pick";
             }
         }
 

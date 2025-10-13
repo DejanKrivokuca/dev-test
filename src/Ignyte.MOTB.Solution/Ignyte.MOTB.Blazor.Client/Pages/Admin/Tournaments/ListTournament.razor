@@ -46,7 +46,7 @@ else
                     <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked"></FilterInput>
                     <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked"></FilterInput>
                     <div class="col-md view-bracket-button-section">
-                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createtournament"))">Add Tournament</button>
+                        <button title="Add Tournament" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createtournament"))">Add Tournament</button>
                     </div>
                 </div>
 
@@ -65,9 +65,9 @@ else
                                 <PropertyColumn Property="@(p => p.EntryStartDateTime)" Title="@EntryStartDateTime" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.EntryEndDateTime)" Title="@EntryEndDateTime" class="align-middle text-start name-width" Sortable="true" />
                                 <TemplateColumn Context="tournament" class="text-center multi-button-rounded popup-target">
-                                    <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
-                                    <div type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
-                                    <div type="button"
+                                    <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
+                                    <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
+                                    <div type="button" title="Delete"
                                          class="btn btn-outline-danger m-1 rounded-3"
                                          data-bs-toggle="modal"
                                          data-bs-target="#confirmDeleteModal"
@@ -103,27 +103,25 @@ else
                         <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
                         <div class="d-inline-block py-3 form-check-group">
                             <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <input class="form-check-input-lg" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
                                 <label class="form-check-label" for="delete">Yes</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <input class="form-check-input-lg" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
                                 <label class="form-check-label" for="notDelete">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
-                    <button
-                        type="button"
+                    <button type="button" title="Delete"
                         class="btn btn-danger"
                         data-bs-dismiss="modal"
                         disabled="@_deleteDisabled"
                         @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
                         Delete
                     </button>
-                    <button
-                        type="button"
+                    <button type="button" title="Cancel"
                         class="btn btn-primary"
                         data-bs-dismiss="modal">
                         Cancel

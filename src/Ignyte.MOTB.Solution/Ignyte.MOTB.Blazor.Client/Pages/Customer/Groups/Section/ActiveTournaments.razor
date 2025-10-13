@@ -41,7 +41,7 @@
                                 @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
                                 {
                                     <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
-                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-primary">
+                                        <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="Create New Entry" class="btn btn-primary">
                                             New Entry
                                         </a>
                                     </div>
@@ -49,7 +49,7 @@
                                 else
                                 {
                                     <div class="official-tournament-card-team-icon icon-child-reset">
-                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Create New Entry Is Not Allowed"></i>
                                     </div>
                                 }
                             </td>
@@ -74,7 +74,7 @@
                             @foreach (var tournament in listTournaments)
                             {
                                 <li>
-                                    <a href="javascript:void(0);">
+                                    <a href="javascript:void(0);" title="Show Tournament">
                                         <div class="team-name-pts-number-section">
                                             <div class="team-name">
                                                 <h5>@tournament.Name</h5>
@@ -141,7 +141,7 @@
                                                         @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
                                                         {
                                                             <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
-                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" class="btn btn-lg btn-primary px-sm-4 px-md-5">
+                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="Create New Entry" class="btn btn-lg btn-primary px-sm-4 px-md-5">
                                                                     New Entry
                                                                 </a>
                                                             </div>
@@ -149,7 +149,7 @@
                                                         else
                                                         {
                                                             <div class="official-tournament-card-team-icon icon-child-reset">
-                                                                <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                                <i class="fa-solid fa-lock-keyhole fa-2x" title="Create New Entry Is Now Allowed"></i>
                                                             </div>
                                                         }
                                                     </div>

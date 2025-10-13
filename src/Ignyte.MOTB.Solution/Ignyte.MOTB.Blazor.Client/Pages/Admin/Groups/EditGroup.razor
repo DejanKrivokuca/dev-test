@@ -54,24 +54,24 @@ else
                                     </h4>
                                 </div>
                                 <div class="group-dashboard-home-desktop-top-icon">
-                                    <a href="#">
-                                        <i class="fa-solid fa-rocket"></i>
+                                <a class="cursor-pointer">
+                                    <i class="fa-solid fa-rocket" title="Rocket"></i>
                                     </a>
 
                                     @if (vm.Model.IsPublic == true)
 
                                     {
-                                        <a href="#">
-                                            <i class="fa-solid fa-lock-open"></i>
+                                    <a class="cursor-pointer">
+                                        <i class="fa-solid fa-lock-open" title="Lock Open"></i>
                                         </a>
                                     }
 
                                     else
 
                                     {
-                                        <a href="#"><i class="fa-solid fa-lock-keyhole"></i></a>
+                                    <a class="cursor-pointer"><i class="fa-solid fa-lock-keyhole" title="Lock Keyhole"></i></a>
                                     }
-                                    <a href="#"><i class="fa-solid fa-user"></i></a>
+                                <a class="cursor-pointer"><i class="fa-solid fa-user" title="User"></i></a>
                                     <h4>@_numberOfMembers</h4>
                                 </div>
                             </div>
@@ -80,7 +80,7 @@ else
                         {
                             <div class="col-md-4">
                                 <div class="view-bracket-button-section">
-                                    <a href="/administrator/jointournament/@Key">Join A Tournament</a>
+                                <a href="/administrator/jointournament/@Key" title="Join A Tournament">Join A Tournament</a>
                                 </div>
                             </div>
                         }
@@ -160,7 +160,7 @@ else
                                                 {
                                                     <div class="col-md-12 mb-4">
                                                         <div class="form-check">
-                                                            <input type="checkbox" class="form-check-input" @bind="vm.Model.IsOfficial" id="isOfficial">
+                                                        <input type="checkbox" title="Is Official Group?" class="form-check-input" @bind="vm.Model.IsOfficial" id="isOfficial">
                                                             <label class="form-check-label">
                                                                 Is Official Group?
                                                             </label>
@@ -173,18 +173,18 @@ else
                                                         <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
                                                         <div class="individual-group-select-section">
                                                             <div class="individual-group-radio-input-section">
-                                                                <input checked type="radio" id="individual" name="select">
-                                                                <label for="individual">Delete</label>
-                                                                <input type="radio" id="group" name="select">
-                                                                <label for="group" class="select-group-label">Randomly Complete</label>
+                                                            <input checked type="radio" title="Delete" id="individual" name="select">
+                                                            <label for="individual" title="Delete">Delete</label>
+                                                            <input type="radio" title="Randomly Complete" id="group" name="select">
+                                                            <label for="group" title="Randomly Complete" class="select-group-label">Randomly Complete</label>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="group-create-cancel-create-btn">
-                                                        @* <a class="group-dashboard-settig-save-btn" href="#">Save</a> *@
-                                                        <button class="create-btn" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+                                                    @* <a class="group-dashboard-settig-save-btn cursor-pointer">Save</a> *@
+                                                    <button class="create-btn cursor-pointer" title="Save Group" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
                                                     </div>
                                                 </div>
                                             </div>

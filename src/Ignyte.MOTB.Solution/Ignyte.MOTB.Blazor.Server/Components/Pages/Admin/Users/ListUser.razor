@@ -48,7 +48,7 @@
                     <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
                     
                     <div class="col-md view-bracket-button-section">
-                        <button >Add User</button>
+                    <button title="Add User">Add User</button>
                     </div>
                 </div>
             </div>
@@ -82,7 +82,7 @@ else if (userListVm.Model == null)
                 <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
                     
                 <div class="col-md view-bracket-button-section">
-                    <button >Add User</button>
+                    <button title="Add User">Add User</button>
                 </div>
             </div>
         </div>
@@ -109,7 +109,7 @@ else
                     <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
                     
                     <div class="col-md view-bracket-button-section">
-                        <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add User</button>
+                        <button title="Add User" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add User</button>
                     </div>
                 </div>
                 

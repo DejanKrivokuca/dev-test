@@ -89,7 +89,7 @@ else
             </div>
             <div class="row">
                 <div class="group-create-cancel-create-btn">
-                    <button class="create-btn" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
+                    <button class="create-btn" title="Save" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
                     @* <button class="edit-btn" @onclick=GoToSecureEdit>Edit secure data</button> *@
                 </div>
             </div>

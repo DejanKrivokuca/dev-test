@@ -64,7 +64,7 @@ else
                     </div>
                 </div>
                 <div class="col-md view-bracket-button-section">
-                    <button type="button" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/creategroup"))">Create Group</button>
+                    <button type="button" title="Create Group" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/creategroup"))">Create Group</button>
                 </div>
             </div>
 
@@ -79,7 +79,7 @@ else
                             <TemplateColumn Title="Join Group" Align="Align.Center" Context="groupToTournament" class="text-center multi-button-rounded">
                                 @if (groupToTournament.IsTournamentStarted != null && !groupToTournament.IsTournamentStarted.Value)
                                 {
-                                    <div type="button" class="btn btn-info text-white m-1 @(groupToTournament.IsOfficial ? "group-is-official" : "")" @onclick="@(() => ClickJoin(groupToTournament.TGroupKey))">Join Group</div>
+                                    <div type="button" title="Join Group" class="btn btn-info text-white m-1 @(groupToTournament.IsOfficial ? "group-is-official" : "")" @onclick="@(() => ClickJoin(groupToTournament.TGroupKey))">Join Group</div>
                                 }
                                 else
                                 {

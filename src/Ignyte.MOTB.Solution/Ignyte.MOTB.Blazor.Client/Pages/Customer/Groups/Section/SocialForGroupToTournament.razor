@@ -61,10 +61,10 @@ else
         <div class="chat-type-section">
             <div class="chat-type-section-input">
                 <div class="chat-type-emoji-icon">
-                    <a href="#"><i class="fa-regular fa-face-laugh"></i></a>
+                    <a><i class="fa-regular fa-face-laugh"></i></a>
                 </div>
                 <div class="chat-type-send-icon">
-                    <button @onclick="ClickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                    <button @onclick="ClickSaveAsync" title="Send Message"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
                 </div>
                 <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
             </div>

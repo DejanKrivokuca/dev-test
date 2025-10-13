@@ -42,10 +42,10 @@ else
                     <div class="col-md-12">
                         <div class="individual-group-select-section">
                             <div class="individual-group-radio-input-section">
-                                <input type="radio" id="public" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" />
-                                <label for="public">Public</label>
-                                <input type="radio" id="private" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" />
-                                <label for="private" class="select-group-label">Private</label>
+                                <input type="radio" id="public" title="Public" name="IsPublic" value="true" @onchange="() => vm.Model.IsPublic = true" checked="@vm.Model.IsPublic" />
+                                <label for="public" title="Public">Public</label>
+                                <input type="radio" title="Private" id="private" name="IsPublic" value="false" @onchange="() => vm.Model.IsPublic = false" checked="@(vm.Model.IsPublic == false)" />
+                                <label for="private" title="Private" class="select-group-label">Private</label>
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" href="/administrator/groups">Back to Groups</a>
+                            <a class="back-btn" title="Back to Groups" href="/administrator/groups">Back to Groups</a>
                         </div>
                     </div>
                 </div>

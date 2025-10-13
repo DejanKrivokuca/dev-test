@@ -72,8 +72,8 @@ else
 
                         <div class="col-md text-center">
                             <div class="d-inline-block mb-2">
-                                <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox">Show Completed Entries</label>
-                                <input type="checkbox" class="form-check-input form-check-input-lg m-1" id="traditional-showteamrecords-checkbox" @bind:after="ShowCompletedEntriesClicked" @bind="@_showCompletedEntries">
+                                <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox" title="Show Completed Entries">Show Completed Entries</label>
+                                <input type="checkbox" class="form-check-input form-check-input-lg m-1" id="traditional-showteamrecords-checkbox" @bind:after="ShowCompletedEntriesClicked" @bind="@_showCompletedEntries" title="Show Completed Entries">
                             </div>
                         </div>
                     </div>
@@ -135,19 +135,19 @@ else
                                     @if (IsEditLocked(entry))
                                     {
                                         <div class="official-tournament-card-team-icon">
-                                            <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="Entry View Is Not Allowed"></i>
                                         </div>
                                     }
                                     else
                                     {
                                         @if (IsEditAllowed(entry))
                                         {
-                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))">Edit</button>
-                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))" title="Edit Entry">Edit</button>
+                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))" title="Delete Entry">Delete</button>
                                         }
                                         else
                                         {
-                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))">Details</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))" title="View Entry Details">Details</button>
                                         }
                                     }
                                 </TemplateColumn> 

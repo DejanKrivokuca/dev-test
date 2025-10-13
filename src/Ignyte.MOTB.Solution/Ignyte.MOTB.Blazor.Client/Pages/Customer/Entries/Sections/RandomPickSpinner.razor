@@ -21,8 +21,8 @@
     else
     {
         <div class="mb-3">
-            <button class="btn-base btn-default btn-in-flex" @onclick="TapeSpinAsync">Spin <i class="fa-regular fa-play fa-lg ms-1"></i> @* <i class="fa-regular fa-arrows-spin fa-lg"></i> *@ @* <i class="fa-solid fa-arrows-rotate fa-lg"></i> *@</button>
-            <button class="btn-base btn-default btn-in-flex ms-2" @onclick="TapeStopAsync">Stop <i class="fa-regular fa-stop fa-lg ms-1"></i></button>
+            <button class="btn-base btn-default btn-in-flex" @onclick="TapeSpinAsync" title="Click Here To Start Spinning">Spin <i class="fa-regular fa-play fa-lg ms-1"></i> @* <i class="fa-regular fa-arrows-spin fa-lg"></i> *@ @* <i class="fa-solid fa-arrows-rotate fa-lg"></i> *@</button>
+            <button class="btn-base btn-default btn-in-flex ms-2" @onclick="TapeStopAsync" title="Click Here To Stop Spinning">Stop <i class="fa-regular fa-stop fa-lg ms-1"></i></button>
         </div>
 
         <RandomTape @ref="tape"

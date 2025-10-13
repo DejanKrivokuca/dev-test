@@ -55,8 +55,8 @@ else
             </div>
         </div>
         <BackDeleteSaveGroup>
-            <a class="cancel-btn" @onclick="OnCancelClickMethod">Cancel</a>
-            <a class="create-btn" @onclick="OnSaveClickMethod" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
+            <a class="cancel-btn" title="Cancel" @onclick="OnCancelClickMethod">Cancel</a>
+            <a class="create-btn" title="Save" @onclick="OnSaveClickMethod" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
         </BackDeleteSaveGroup>
     }
     else
@@ -76,9 +76,9 @@ else
                         </div>
 
                         <BackDeleteSaveGroup>
-                            <a class="back-btn mb-2" href="/administrator/teams">Back to Teams</a>
-                            <a class="cancel-btn mb-2" @onclick="@(async () => await DeleteTeam())">Delete</a>
-                            <a class="create-btn mb-2" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
+                            <a class="back-btn mb-2" title="Back to Team" href="/administrator/teams">Back to Teams</a>
+                            <a class="cancel-btn mb-2" title="Delete" @onclick="@(async () => await DeleteTeam())">Delete</a>
+                            <a class="create-btn mb-2" title="Save" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
                         </BackDeleteSaveGroup>
                     </div>
                 </div>

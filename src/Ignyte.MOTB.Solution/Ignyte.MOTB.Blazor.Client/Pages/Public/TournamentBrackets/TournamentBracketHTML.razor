@@ -42,8 +42,8 @@ else
                     </div>
                     <div class="col-md-5">
                         <div class="view-bracket-button-section">
-                            <button class="w-auto my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                            <button class="w-auto ms-1 my-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">View Leaderboard</button>
+                            <button class="w-auto my-1" title="Join Now" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
+                            <button class="w-auto ms-1 my-1" title="View Leaderboard" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">View Leaderboard</button>
                         </div>
                     </div>
                 </div>

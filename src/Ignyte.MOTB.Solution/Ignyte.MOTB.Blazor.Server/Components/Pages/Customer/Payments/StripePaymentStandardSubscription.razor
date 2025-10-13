@@ -35,7 +35,7 @@
                         <div class="row mt-4">
                             <div class="col-md-12 mb-4">
                             <form method="post" @formname="checkout" @onsubmit="Checkout" class="py-1">
-                                    <button type="submit" class="btn btn-lg btn-primary motb-rounded-btn px-4-05 w-100-down-md">
+                                    <button type="submit" title="Place Order" class="btn btn-lg btn-primary motb-rounded-btn px-4-05 w-100-down-md">
                                     Place Order
                                    </button>
                                 <AntiforgeryToken />
@@ -46,7 +46,7 @@
                             </div>
                             <div class="col-md-12 mb-1">
                                 <div class="group-create-cancel-create-btn mt-4-025">
-                                    <a class="cancel-btn mx-0 w-100-down-md" href="/customer/dashboard">Cancel</a>
+                                    <a class="cancel-btn mx-0 w-100-down-md" title="Cancel" href="/customer/dashboard">Cancel</a>
                                 </div>
                             </div>
 

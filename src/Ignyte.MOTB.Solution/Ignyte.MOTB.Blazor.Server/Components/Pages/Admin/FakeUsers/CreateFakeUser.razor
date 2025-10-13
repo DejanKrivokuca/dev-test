@@ -96,7 +96,7 @@ else
                     </div>
                     <div class="col-md-5">
                         <div class="view-bracket-button-section">
-                            <button disabled="@_createProcessIsActive" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/fakeUsers"))">Back To Fake Users</button>
+                            <button title="Back To Fake Users" disabled="@_createProcessIsActive" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/fakeUsers"))">Back To Fake Users</button>
                         </div>
                     </div>
                 </div>
@@ -140,7 +140,7 @@ else
                                     <input id="numberOfFakeUsers" @bind-value="_numberOfFakeUsersToAdd" @bind-value:event="oninput" class="border border-primary shadow p-3 w-100 bg-body-tertiary rounded col-md-4 input-number-of-fake-users" />
                                 </div>
                                     <div class="col-lg-5">
-                                    <button class="btn btn-primary shadow p-3 bg-body-tertiary rounded motb-rounded-btn w-100" @onclick="CreateFakeUsers">Create Fake Users</button>
+                                    <button title="Create Fake Users" class="btn btn-primary shadow p-3 bg-body-tertiary rounded motb-rounded-btn w-100" @onclick="CreateFakeUsers">Create Fake Users</button>
                                     </div>
                                 </div>
                                 <div class="mb-2">

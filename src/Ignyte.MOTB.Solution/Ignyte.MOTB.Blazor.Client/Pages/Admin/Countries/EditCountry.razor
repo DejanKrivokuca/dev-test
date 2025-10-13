@@ -35,9 +35,9 @@ else
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.PhoneCode))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" href="/administrator/countries">Back to Countries</a>
-                            <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteCountry(Key))">Delete</a>
-                            <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
+                            <a class="back-btn cursor-pointer" title="Back to Countries" href="/administrator/countries">Back to Countries</a>
+                            <a class="cancel-btn cursor-pointer" title="Delete" @onclick="@(async () => await DeleteCountry(Key))">Delete</a>
+                            <button class="create-btn cursor-pointer" title="Save country" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
                         </div>
                     </div>
                 </div>

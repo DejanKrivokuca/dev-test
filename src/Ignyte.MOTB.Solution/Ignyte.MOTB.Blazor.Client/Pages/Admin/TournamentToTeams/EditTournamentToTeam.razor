@@ -50,10 +50,10 @@ else
                     <div class="col-md-12 mb-4">
                         <div class="individual-group-select-section">
                             <div class="individual-group-radio-input-section">
-                                <input type="radio" id="newTem" name="IsNewTeam" value="true" @onchange="NewTeamChecked" checked/>
-                                <label for="newTem">New team</label>
-                                <input type="radio" id="selectTeam" name="IsNewTeam" value="false" @onchange="SelectTeamChecked"/>
-                                <label for="selectTeam" class="select-group-label">Select team</label>
+                                <input type="radio" id="newTem" title="New team" name="IsNewTeam" value="true" @onchange="NewTeamChecked" checked />
+                                <label for="newTem" title="New team">New team</label>
+                                <input type="radio" title="Select team" id="selectTeam" name="IsNewTeam" value="false" @onchange="SelectTeamChecked" />
+                                <label for="selectTeam" title="Select team" class="select-group-label">Select team</label>
                             </div>
                         </div>
 
@@ -124,8 +124,8 @@ else
         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Seed))"></IntegerInputRow>
         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.FantasyValue))"></IntegerInputRow>
         <BackDeleteSaveGroup>
-            <a class="cancel-btn" @onclick="OnCancelClick">Cancel</a>
-            <button class="create-btn" @onclick="OnSaveClickMethod" disabled="@(!vm.Model.IsSavable)">Save</button>
+            <a class="cancel-btn" title="Cancel" @onclick="OnCancelClick">Cancel</a>
+            <button class="create-btn" title="Save" @onclick="OnSaveClickMethod" disabled="@(!vm.Model.IsSavable)">Save</button>
         </BackDeleteSaveGroup>
    }
     else
@@ -145,9 +145,9 @@ else
                             <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Seed))"></IntegerInputRow>
                             <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.FantasyValue))"></IntegerInputRow>
                             <BackDeleteSaveGroup>
-                                <a class="back-btn" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
-                                <a class="cancel-btn" href="#" @onclick="@(async () => await DeleteTournamentToTeam(Key))">Delete</a>
-                                <button class="create-btn" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                <a class="back-btn cursor-pointer" title="Back to TournamentToTeams" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
+                                <a class="cancel-btn cursor-pointer" title="Delete" @onclick="@(async () => await DeleteTournamentToTeam(Key))">Delete</a>
+                                <button class="create-btn cursor-pointer" title="Save" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                             </BackDeleteSaveGroup>
                         </div>
                     </div>

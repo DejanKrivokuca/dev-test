@@ -39,7 +39,7 @@ else
                         <div class="col-lg">
                             <div class="official-tournament-dashboard-search-field-section">
                                 <div class="search-icon">
-                                    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button title="Search Entries"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 </div>
                                 <input type="search"
                                        placeholder="Search"
@@ -70,12 +70,12 @@ else
                         <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                             @if (IsEditAllowed(entry))
                             {
-                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
-                                <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                <button type="button" title="Edit Entry" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                <button type="button" title="Delete Entry" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                <button type="button" title="View Entry" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
                             }
                         </TemplateColumn>
                     </QuickGrid>
@@ -93,7 +93,7 @@ else
                     @foreach (var entry in _entryListResult.Items)
                     {
                         <li>
-                            <a href="javascript:void(0);">
+                            <a href="javascript:void(0);" title="Show">
                                 <div class="team-name-pts-number-section">
                                     <div class="team-name">
                                         <h5>@entry.TournamentName</h5>
@@ -168,12 +168,12 @@ else
                                             <div class="join-group-table-btn">
                                                 @if (IsEditAllowed(entry))
                                                 {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
-                                                    <button type="button" class="btn btn-outline-danger m-1 rounded-4 btn-lg px-5" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                                    <button type="button" title="Edit Entry" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
+                                                    <button type="button" title="Delete Entry" class="btn btn-outline-danger m-1 rounded-4 btn-lg px-5" @onclick="@(() => DeleteEntry(entry))">Delete</button>
                                                 }
                                                 else
                                                 {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                    <button type="button" title="View Entry Details" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
                                                 }
                                             </div>
                                         </div>

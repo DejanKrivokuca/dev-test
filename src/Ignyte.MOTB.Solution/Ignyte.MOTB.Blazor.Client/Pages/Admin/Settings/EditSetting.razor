@@ -40,9 +40,9 @@ else
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" data-testid="settingBack" href="/administrator/settings">Back To Settings</a>
-                            <a class="cancel-btn" data-testid="settingDelete" href="#" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
-                            <button class="create-btn" data-testid="settingSave" href="#" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <a class="back-btn cursor-pointer" title="Back To Settings" data-testid="settingBack" href="/administrator/settings">Back To Settings</a>
+                            <a class="cancel-btn cursor-pointer" title="Delete" data-testid="settingDelete" @onclick="@(async () => await DeleteSetting(Key))">Delete</a>
+                            <button class="create-btn cursor-pointer" title="Save" data-testid="settingSave" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
                         </div>
                     </div>
                 </div>

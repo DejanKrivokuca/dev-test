@@ -47,8 +47,8 @@ else
 
     <div class="col-md-12">
         <div class="group-create-cancel-create-btn">
-            <a class="back-btn mb-3" href="/customer/dashboard">@GetCancelButtonName()</a>
-            <button class="create-btn mb-3" @onclick="ClickSave" disabled="@ClickSaveDisabled()">@GetPayButtonName()</button>
+            <a class="back-btn mb-3" title="@GetCancelButtonName()" href="/customer/dashboard">@GetCancelButtonName()</a>
+            <button class="create-btn mb-3" title="@GetPayButtonName()" @onclick="ClickSave" disabled="@ClickSaveDisabled()">@GetPayButtonName()</button>
         </div>
     </div>
 }

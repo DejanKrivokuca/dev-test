@@ -71,7 +71,7 @@ else
                         </div>
 
                         <div class="col-md view-bracket-button-section">
-                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createbanner"))">Add banner</button>
+                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createbanner"))" title="Add banner">Add banner</button>
                         </div>
                     </div>
                 </div>
@@ -88,8 +88,8 @@ else
                             <PropertyColumn Property="@(p => p.ViewOrderIndex)" Title="ViewOrderIndex" class="align-middle text-start view-order-index-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.CSSClass)" Title="CSSClass" class="align-middle text-start button-text-width" Sortable="true" />
                             <TemplateColumn Context="banner" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editbanner/{banner.Key}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsbanner/{banner.Key}"))">Details</div>
+                                <div type="button" title="Edit Banner" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editbanner/{banner.Key}"))">Edit</div>
+                                <div type="button" title="View Banner Details" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsbanner/{banner.Key}"))">Details</div>
                                 @* <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteBanner(banner.Key))">Delete</div> *@
                             </TemplateColumn>
                         </QuickGrid>

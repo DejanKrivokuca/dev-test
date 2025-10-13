@@ -60,7 +60,7 @@ else
                         <FilterInput FilterName="Email" ComponentId="valueFilterInput" OnChanged="EmailClicked"></FilterInput>
                         </div>
                         <div class="col-md-3">
-                            <button type="button" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">Create MOTB Users From Fake Users</button>
+                            <button type="button" title="Create MOTB Users From Fake Users" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">Create MOTB Users From Fake Users</button>
                         </div>
                     </div>
                 </div>
@@ -74,7 +74,7 @@ else
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start name-width" Sortable="true"/>
 
                             <TemplateColumn Context="fakeUser" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsFakeUser/{fakeUser.Key}"))">Details</div>
+                                <div type="button" title="Details" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsFakeUser/{fakeUser.Key}"))">Details</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>

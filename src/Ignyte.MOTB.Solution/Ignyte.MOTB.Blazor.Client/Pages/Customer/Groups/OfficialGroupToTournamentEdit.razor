@@ -58,11 +58,11 @@ else
                             <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
                                 <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName<span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span></h4>
                                 </div>
-                            <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
-                                    <a href="#"><i class="fa-solid fa-rocket"></i></a>
-                                    <a class="pool-eight-icon mx-2" href="#"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                       @*      <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
+                                <a title="Group Leader" class="cursor-pointer"><i class="fa-solid fa-rocket"></i></a>
+                                <a class="pool-eight-icon mx-2 cursor-pointer" title="Price: Total / Per Entry"><img src="assets/images/dolar-icon-image.png" alt=""></a>
                                     <span class="per-entry-notice"><span class="per-entry-value">$150/$5</span> <label>per Entry</label></span>
-                                </div>
+                                </div> *@
                         </div>
                     </div>
                     <div class="col-xl">
@@ -71,24 +71,24 @@ else
                         {
                             @if (gameTypeName == "Traditional")
                             {
-                                <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
-                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                    <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2" title="Create New Traditional Entry">New Entry</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
                             }
                             else if (gameTypeName == "Fantasy")
                             {
-                                <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
-                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                    <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2" title="Create New Fantasy Entry">New Entry</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
                             }
                             else
                             {
-                                <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2">New Entry</a>
-                                <a class="btn-base btn-sky-blue" href="/customer/dashboard">Back To Dashboard</a>
+                                    <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2" title="Create New Entry">New Entry</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
                             }
                         }
                         else
                         {
-                            <button type="button" class="btn-base btn-secondary" disabled>New Entry</button>
-                            <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                <button type="button" class="btn-base btn-secondary" disabled title="New Entry creation is not allowed">New Entry</button>
+                                <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey" title="Back To Group">Back To Group</a>
                         }
                         </div>
                     </div>
@@ -103,10 +103,10 @@ else
                                         <div class="group-dashboard-setting-filed-input">
                                         <div class="individual-group-select-section text-start m-0">
                                                 <div class="individual-group-radio-input-section">
-                                                    <input type="radio" id="myEntries" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
-                                                    <label for="myEntries">My Entries Only</label>
-                                                    <input type="radio" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
-                                                    <label for="allEntries" class="select-group-label">All</label>
+                                                    <input type="radio" id="myEntries" value="true" @onchange="MyEntriesChecked">
+                                                    <label for="myEntries" title="View My Entries Only">My Entries Only</label>
+                                                    <input type="radio" id="allEntries" value="false" @onchange="AllEntriesChecked" checked>
+                                                    <label for="allEntries" class="select-group-label" title="View All Entries">All</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -119,7 +119,7 @@ else
                                     <div class="col-lg">
                                         <div class="official-tournament-dashboard-search-field-section">
                                             <div class="search-icon">
-                                                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                                            <button title="Search Entries"><i class="fa-solid fa-magnifying-glass"></i></button>
                                             </div>
                                             <input type="search"
                                                    placeholder="Search"
@@ -151,7 +151,7 @@ else
                                                 @if (IsEditDisabled(entry))
                                                 {
                                                     <div class="official-tournament-card-team-icon">
-                                                        <i class="fa-solid fa-lock-keyhole fa-2x"></i>
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Entry Edit Is Not Allowed"></i>
                                                     </div>
                                                 }
                                                 else
@@ -159,11 +159,11 @@ else
                                                 {
                                                 @if (EnabledEditForEntry())
                                                     {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))" title="Edit Entry">Edit</button>
                                                     }
                                                     else
                                                     {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))" title="View Entry Details">Details</button>
                                                     }
                                                 }
                                             </TemplateColumn>

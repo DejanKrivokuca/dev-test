@@ -41,7 +41,7 @@ else
                 <div class="col-md-6 col-lg-5">
                     <div class="official-tournament-dashboard-search-field-section">
                         <div class="search-icon">
-                            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button title="Search Tournaments"><i class="fa-solid fa-magnifying-glass"></i></button>
                         </div>
                         <input type="text" @oninput="TournamentSearchByNameClicked" placeholder="Search For Official Tournaments">
                     </div>
@@ -83,7 +83,7 @@ else
                                             <div class="col-6">
                                                     <div class="official-tournament-dashboard-icon-number" title="Number of players">
                                                     <div class="official-tournament-dashboard-icon">
-                                                        <i class="fa-solid fa-user"></i>
+                                                            <i class="fa-solid fa-user" title="Number of players"></i>
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
                                                         <h5>@groupToTournament.Players</h5>
@@ -94,7 +94,7 @@ else
                                             {
                                                 <div class="col-6">
                                                         <div class="official-tournament-dashboard-icon-number" title="Tournament starts in">                                                        <div class="official-tournament-dashboard-icon">
-                                                            <i class="fa-regular fa-clock"></i>
+                                                                <i class="fa-regular fa-clock" title="Tournament starts in"></i>
                                                         </div>
                                                         <div class="official-tournament-dashboard-number">
                                                             @if (@TimeLeft(groupToTournament.TournamentDateTimeStart) == 1)
@@ -110,9 +110,9 @@ else
                                                 </div>
                                             }
                                             <div class="col-6">
-                                                    <div class="official-tournament-dashboard-icon-number" title="Prize pool">
+                                                    <div class="official-tournament-dashboard-icon-number" title="Prize Pool">
                                                     <div class="official-tournament-dashboard-icon">
-                                                        <img src="assets/images/dolar-icon-image.png" alt="">
+                                                            <img src="assets/images/dolar-icon-image.png" title="Prize Pool" alt="">
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
                                                         <h5>$@groupToTournament.OfficialTournamentPrizePool</h5>
@@ -124,11 +124,11 @@ else
                                                         <div class="official-tournament-dashboard-icon">
                                                             @if (groupToTournament.TGameTypeKey == Constants.GameTypes.RandomPick)
                                                             {
-                                                                <img src="assets/images/spinning-wheel-white-24.png" alt="Spinning icon">
+                                                                <img src="assets/images/spinning-wheel-white-24.png" title="Number Of Spinns Allowed" alt="Spinning icon">
                                                             }
                                                             else
                                                             {
-                                                                <img src="assets/images/star-icon-image.png" alt="Star Icon">    
+                                                                <img src="assets/images/star-icon-image.png" title="Number of Entries Allowed" alt="Star Icon">
                                                             }
                                                     </div>
                                                     <div class="official-tournament-dashboard-number">
@@ -142,22 +142,26 @@ else
                                                 <div class="official-tournament-card-bottom-btn">
                                                     @if(groupToTournament.CreatedEntriesPerPlayer == 0)
                                                     {
-                                                        @if (groupToTournament.GameTypeName == "Traditional")
-                                                        {
-                                                            <a class="view-entries-btn" href="/customer/traditionalEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
+                                                            @if (groupToTournament.GameTypeName == Constants.Entry.Name.Traditional)
+                                                            {
+                                                                <a class="view-entries-btn" href="/customer/traditionalEntry?groupToTournamentId=@groupToTournament.Key" title="Create New Traditional Entry">Play Now</a>
+                                                            }
+                                                            else if (groupToTournament.GameTypeName == Constants.Entry.Name.Fantasy)
+                                                            {
+                                                                <a class="view-entries-btn" href="/customer/fantasyEntry?groupToTournamentId=@groupToTournament.Key" title="Create New Fantasy Entry">Play Now</a>
+                                                            }
+                                                            else if (groupToTournament.GameTypeName == Constants.Entry.Name.RandomPick)
+                                                            {
+                                                                <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="Create New Random Pick Entry">Play Now</a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="Create New Entry">Play Now</a>
+                                                            }
                                                         }
-                                                        else if (groupToTournament.GameTypeName == "Fantasy")
-                                                        {
-                                                            <a class="view-entries-btn" href="/customer/fantasyEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
-                                                        }
-                                                        else
-                                                        {
-                                                            <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key">Play Now</a>
-                                                        }
-                                                    }
                                                     else
                                                     {
-                                                        <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key">View Entries</a>
+                                                            <a class="view-entries-btn" href="/customer/officialtournamentedit/@groupToTournament.Key" title="View Entries">View Entries</a>
                                                     }
                                                 </div>
 

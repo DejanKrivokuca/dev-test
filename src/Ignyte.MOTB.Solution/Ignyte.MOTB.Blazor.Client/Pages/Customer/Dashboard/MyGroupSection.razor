@@ -19,7 +19,7 @@
                 {
                     <div class="@GetColumnClass()">
                         <div class="official-tournament-dashboard-group-card">
-                            <a href="@group.Link">
+                            <a href="@group.Link" title="Go To Group">
                                 <div class="official-tournament-dashboard-group-card-title-section">
                                     <div class="official-tournament-dashboard-group-card-title-rocket-icon">
                                         <div class="official-tournament-dashboard-group-card-title">
@@ -35,7 +35,7 @@
                                         <div class="col-md-6 col-6">
                                             <div class="official-tournament-dashboard-icon-number">
                                                 <div class="official-tournament-dashboard-icon">
-                                                    <i class="fa-solid fa-user"></i>
+                                                    <i class="fa-solid fa-user" title="Number Of Members In The Group"></i>
                                                 </div>
                                                 <div class="official-tournament-dashboard-number">
                                                     <h5>@group.UserCount</h5>
@@ -45,7 +45,7 @@
                                         <div class="col-md-6 col-6">
                                             <div class="official-tournament-dashboard-icon-number">
                                                 <div class="official-tournament-dashboard-icon">
-                                                    <img src="@group.ChartIcon" alt="Chart Icon">
+                                                    <img src="@group.ChartIcon" title="Group's Leaderboard Position" alt="Chart Icon">
                                                 </div>
                                                 <div class="official-tournament-dashboard-number">
                                                     <h5>@group.Rank</h5>
@@ -70,7 +70,7 @@
                 }
                 <div class="@GetColumnClass()">
                     <div class="create-new-group">
-                        <a href="/group-create">
+                        <a href="/group-create" title="Create A New Group">
                             <div class="create-new-group-plus-icon-text-section">
                                 <div class="create-new-group-plus-icon">
                                     <i class="fa-solid fa-circle-plus"></i>

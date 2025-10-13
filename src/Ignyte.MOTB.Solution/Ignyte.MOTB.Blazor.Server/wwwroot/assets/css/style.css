@@ -3311,6 +3311,7 @@ body > .main-wrapper {
 
 .cancel-btn {
     background: #717695;
+    cursor: pointer;
 }
 
     .cancel-btn:hover {
@@ -3319,6 +3320,7 @@ body > .main-wrapper {
 
 .back-btn, .edit-btn {
     background: #008cd6;
+    cursor: pointer;
 }
 
     .back-btn:hover, .edit-btn:hover {
@@ -3328,6 +3330,7 @@ body > .main-wrapper {
 
 .btn-turquoise {
     background: #2c5f80;
+    cursor: pointer;
 }
 
     .btn-turquoise:hover {
@@ -3336,6 +3339,7 @@ body > .main-wrapper {
 
 .create-btn {
     background: #008AA8;
+    cursor: pointer;
 }
 
     .create-btn:hover {
@@ -3351,6 +3355,7 @@ body > .main-wrapper {
     font-weight: 600;
     padding-left: 25px;
     padding-right: 25px;
+    cursor: pointer;
 }
 
     .btn-generate:hover,
@@ -3750,6 +3755,7 @@ body > .main-wrapper {
 .btn-user-form {
     width: 100%;
     padding: 15px 20px;
+    cursor: pointer;
 }
 
     .btn-user-form:disabled {
@@ -3817,6 +3823,7 @@ body > .main-wrapper {
 
 .login-btn {
     margin-top: 35px;
+    cursor: pointer;
 }
 
     .login-btn input {

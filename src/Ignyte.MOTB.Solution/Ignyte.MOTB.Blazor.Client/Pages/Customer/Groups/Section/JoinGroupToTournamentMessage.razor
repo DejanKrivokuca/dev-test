@@ -4,7 +4,7 @@
         <label class="mb-1">Note: </label>
         <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
             @* Free *@
-            <span class="fa-stack fa-2x payment-message-icon text-primary">
+            <span class="fa-stack fa-2x payment-message-icon text-primary" title="FREE">
                 <i class="fa-solid fa-circle fa-stack-2x"></i>
                 <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                 <span class="pm-custom-text text-white">FREE</span>
@@ -25,7 +25,7 @@ else
             <label class="mb-1">Note: </label>
             <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
                 @* Paid *@
-                <span class="fa-stack fa-2x payment-message-icon text-success">
+                <span class="fa-stack fa-2x payment-message-icon text-success" title="Tournament is paid.">
                     <i class="fa-solid fa-circle fa-stack-2x"></i>
                     <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                     <i class="fa-solid fa-circle-check fa-stack-1x pm-status-icon"></i>
@@ -44,7 +44,7 @@ else
             <label class="mb-1">Note: </label>
             <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
                 @* Not Paid *@
-                <span class="fa-stack fa-2x payment-message-icon text-notpaid">
+                <span class="fa-stack fa-2x payment-message-icon text-notpaid" title="Tournament is not paid.">
                     <i class="fa-solid fa-circle fa-stack-2x"></i>
                     <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                     <i class="fa-solid fa-circle-xmark fa-stack-1x pm-status-icon"></i>

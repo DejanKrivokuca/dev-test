@@ -3,11 +3,11 @@
     <header class="header">
         <div class="container">
             <nav class="navbar">
-                <NavLink class="brand" href="/">
+                <NavLink class="brand" href="/" title="Logo">
                     <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                 </NavLink>
                 <div class="burger-phone-icon-section">
-                    <button type="button" class="burger" id="burger">
+                    <button type="button" class="burger" id="burger" title="Menu">
                         <span class="burger-line"></span>
                         <span class="burger-line"></span>
                         <span class="burger-line"></span>
@@ -33,8 +33,8 @@
                         </li>
                     </ul>
                     <div class="header-get-call-section">
-                        <a class="header-login-btn" href="/login">Login</a>
-                        <a class="header-sign-up-btn" href="/signup">Free Sign up</a>
+                        <a class="header-login-btn" title="Login" href="/login">Login</a>
+                        <a class="header-sign-up-btn" title="Free Sign up" href="/signup">Free Sign up</a>
                     </div>
                 </div>
             </nav>
@@ -48,7 +48,7 @@
                 <div class="row align-items-center">
                     <div class="col-sm-6 col-5">
                         <div class="dashboard-mobile-version-nav-logo">
-                            <NavLink href="/">
+                            <NavLink href="/" title="Logo">
                                 <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                             </NavLink>
                         </div>
@@ -59,13 +59,13 @@
                                 <div class="row align-items-center">
                                     <div class="col-10">
                                         <div class="header-login-btn">
-                                            <a href="/login">Login</a>
+                                            <a href="/login" title="Login">Login</a>
                                         </div>
                                     </div>
                                     <div class="col-2">
                                         <div class="dashboard-mobile-version-bars-icon">
-                                            <a class="menu-open-btn" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
-                                            <a class="menu-close-btn" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                            <a class="menu-open-btn" title="Menu Expand" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                            <a class="menu-close-btn" title="Menu Collapse" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
                                         </div>
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@
                 </div>
                 <div class="col-md-12">
                     <div class="nav-signup-btn">
-                        <a href="/signup">Free Sign up</a>
+                        <a href="/signup" title="Free Sign up">Free Sign up</a>
                     </div>
                 </div>
             </div>

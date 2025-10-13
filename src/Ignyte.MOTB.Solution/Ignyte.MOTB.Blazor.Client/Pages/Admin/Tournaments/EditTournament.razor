@@ -84,7 +84,7 @@ else
 
                         <div class="mb-5">
                             <BackDeleteSaveGroup>
-                                <button type="button" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add Team</button>
+                                <button type="button" title="Add Team" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add Team</button>
                             </BackDeleteSaveGroup>
                         </div>
 
@@ -105,8 +105,8 @@ else
                                             <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true"/>
 
                                             <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                                                <div type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
-                                                <div type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
+                                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
+                                                <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
                                             </TemplateColumn>
                                         </QuickGrid>
                                         <Paginator State="@_pagination" />
@@ -135,17 +135,17 @@ else
                                         <h6 class="group-subtitle mb-4">Official Tournaments</h6>
                                         <div class="col-lg-4">
                                             <label for="traditional-checkbox">Traditional</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
+                                            <input type="checkbox" title="Traditional Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialTraditionalTournamentPrizepool))"></DecimalInputRow>
                                             </div>
                                             <label for="traditional-showteamrecords-checkbox">Show Team Records</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-showteamrecords-checkbox" @bind="@vm.Model.OfficialTraditionalTournamentShowTeamRecords">
+                                            <input type="checkbox" title="Traditional Show Team Records Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-showteamrecords-checkbox" @bind="@vm.Model.OfficialTraditionalTournamentShowTeamRecords">
                                         </div>
 
                                         <div class="col-lg-4">
                                             <label for="fantasy-checkbox">Fantasy</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="fantasy-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
+                                            <input type="checkbox" title="Fantasy Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="fantasy-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small mb-3">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
                                             </div>
@@ -155,7 +155,7 @@ else
                                         </div>
                                         <div class="col-lg-4">
                                             <label for="random-pick-checkbox">Random Pick</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="random-pick-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
+                                            <input type="checkbox" title="Random Pick Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="random-pick-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
                                             </div>
@@ -166,11 +166,11 @@ else
                                         <h6 class="group-subtitle mb-4">Groups</h6>
                                         <div class="col-lg-4 mb-3">
                                             <label for="group-traditional-checkbox">Group Traditional</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0" id="group-traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
+                                            <input type="checkbox" title="Group Traditional Checkbox" class="form-check-input form-check-input-lg mt-0" id="group-traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
                                         </div>
                                         <div class="col-lg-4 mb-3">
                                             <label for="group-fantasy-checkbox">Group Fantasy</label>
-                                            <input type="checkbox" class="form-check-input form-check-input-lg mt-0" id="group-fantasy-checkbox" @bind="@vm.Model.GroupFantasyTournament">
+                                            <input type="checkbox" title="Group Fantasy Checkbox" class="form-check-input form-check-input-lg mt-0" id="group-fantasy-checkbox" @bind="@vm.Model.GroupFantasyTournament">
                                         </div>
                                         <div class="col-lg-4 mb-3">
                                             @* <label for="group-random-pick-checkbox">Group Random Pick</label>
@@ -206,12 +206,12 @@ else
 
                         <div class="group-create-cancel-create-btn mb-3">
                             <BackDeleteSaveGroup>
-                                <a class="back-btn mb-3" href="/administrator/tournaments">Go To Tournaments</a>
-                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracket(Key))">Go To Bracket SVG</a>
-                                <a class="back-btn mb-3" href="#" @onclick="@( () => GoToTournamentBracketHTML(Key, BracketMode.Create))">Go To Bracket HTML</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="Go To Tournaments" href="/administrator/tournaments">Go To Tournaments</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="Go To Bracket SVG" @onclick="@(() => GoToTournamentBracket(Key))">Go To Bracket SVG</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="Go To Bracket HTML" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.Create))">Go To Bracket HTML</a>
                                 <div type="button"
                                      class="cancel-btn mb-3"
-                                     data-bs-toggle="modal"
+                                     data-bs-toggle="modal" title="Delete"
                                      data-bs-target="#confirmDeleteModal"
                                      @onclick="@(() => ConfirmForDelete(vm.Model.Name, Key))">
                                     Delete
@@ -243,27 +243,25 @@ else
                         <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
                         <div class="d-inline-block py-3 form-check-group">
                             <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <input class="form-check-input-lg" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
                                 <label class="form-check-label" for="delete">Yes</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <input class="form-check-input-lg" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
                                 <label class="form-check-label" for="notDelete">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
-                    <button
-                        type="button"
+                    <button type="button" title="Delete"
                         class="btn btn-danger"
                         data-bs-dismiss="modal"
                         disabled="@_deleteDisabled"
                         @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
                         Delete
                     </button>
-                    <button
-                        type="button"
+                    <button type="button" title="Cancel"
                         class="btn btn-primary"
                         data-bs-dismiss="modal">
                         Cancel
