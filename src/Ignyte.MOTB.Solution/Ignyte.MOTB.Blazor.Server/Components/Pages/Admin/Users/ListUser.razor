@@ -3,8 +3,11 @@
 @attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveServer
+@using Ignyte.MOTB.BusinessLayer.Commands
 @using Ignyte.MOTB.BusinessLayer.UserRoles
 @using Ignyte.MOTB.BusinessLayer.Users
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@using User = Ignyte.MOTB.BusinessLayer.Users.User
 
 @inject IDataPortal<UserList> userListDataPortal
 @inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCountDataPortal
@@ -14,6 +17,14 @@
 
 @inject IDataPortal<UserRole> userRoleDataPortal
 @inject ViewModel<UserRole> userRoleVm
+
+@inject IDataPortal<DeleteAllFakeUsers> deleteAllFakeUsersPortal
+@inject IDataPortal<DeleteFakeUsersForTournament> deleteFakeUsersForTournamentPortal
+@inject IDataPortal<GetTournamentsWithFakeUsers> getTournamentsWithFakeUsersPortal
+@inject IDataPortal<DeleteSingleUser> deleteSingleUserPortal
+
+@inject IDataPortal<User> userPortal
+@inject ViewModel<User> vmUser
 
 @inject ILogger<ListUser> Logger
 
@@ -107,11 +118,67 @@ else
                     <FilterInput FilterName="Email" ComponentId="emailFilterInput" OnChanged=@EmailClicked/>
                     <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
                     <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
-                    
+                    <div class="col-md col-md-4-768-992">
+                        <div class="form-select-compact my-3">
+                            <label class="form-select-label text-truncate fw-bold" for="userTypeFilter">User type</label>
+                            <select @onchange="UserTypeFilterChanged" id="userTypeFilter" data-testid="userTypeFilter" class="form-select" aria-label="Select user type">
+                                <option value="@Constants.UserType.Value.All">@Constants.UserType.Name.All</option>
+                                <option value="@Constants.UserType.Value.Real">@Constants.UserType.Name.Real</option>
+                                <option value="@Constants.UserType.Value.Fake">@Constants.UserType.Name.Fake</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="col-md view-bracket-button-section">
                         <button title="Add User" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add User</button>
                     </div>
                 </div>
+
+                <div class="row mt-3 align-items-center">
+                    <div class="col-md">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showFakeUserOptions"
+                                   @onchange="@(async () => await ToggleFakeUserDeleteOptions())"
+                                   checked="@_showFakeUserDeleteOptions">
+                            <label class="form-check-label v-al-02em-neg" for="showFakeUserOptions">
+                                Delete Options for Fake Users
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                @if (_showFakeUserDeleteOptions)
+                {
+                    <div class="row mt-3 align-items-center">
+                        <div class="col-sm-6 col-md-4 col-lg-auto mb-3">
+                            <button class="btn btn-base-big-default btn-danger w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteAllFakeUsersModal">
+                                Delete All Fake Users
+                            </button>
+                        </div>
+
+                        <div class="col-sm-6 col-md-4 col-xl-3 mb-3">
+                            <select id="fakeUserTournaments" class="form-select" @bind="_selectedTournamentKey" data-testid="fakeUserTournaments" aria-label="Select fake user tournament">
+                                <option value="">Select Tournament...</option>
+                                @foreach (var tournament in _tournamentsWithFakeUsers)
+                                {
+                                    <option value="@tournament.Key">@tournament.Name (@tournament.Year)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-sm-auto mb-3">
+                            <button class="btn btn-base-big-default btn-danger w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#confirmDeleteFakeUsersForTournamentModal"
+                                    @onclick="@(() => ConfirmForDeleteFakeUsersForTournament())"
+                                    disabled="@(_selectedTournamentKey == null)">
+                                Delete Fake Users for Selected Tournament
+                            </button>
+                        </div>
+                    </div>
+                }
                 
 
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
@@ -122,12 +189,20 @@ else
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.FirstName)" Title="@FistName" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.LastName)" Title="@LastName" class="align-middle text-start description-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.ActiveRole)" Title="@ActiveRole" class="align-middle text-start description-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ActiveRole)" Title="@ActiveRole" class="align-middle text-start description-width" />
+                            <PropertyColumn Property="@(p => p.FakeUser)" Title="Is fake user" class="align-middle text-start description-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Tournaments)" Title="Tournaments" class="align-middle text-start description-width" />
 
                             <TemplateColumn Context="user" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">Edit</div>
                                 <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">Details</div>
-                                <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteUserAsync(user.Id))">Delete</div>
+                                <div type="button"
+                                     class="btn btn-outline-danger m-1"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#confirmDeleteModal"
+                                     @onclick="@(() => ConfirmForDelete(user.Username, user.Id))">
+                                    Delete
+                                </div>
                             </TemplateColumn>
                         </QuickGrid>
                         
@@ -137,4 +212,147 @@ else
             </div>
         </section>
     </TelerikRootComponent>
+
+
+    @* Confirmation modal for single user delete *@
+    <div class="modal confirm-delete-modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">Are You sure that You want to delete user @_usernameForDelete ?</h4>
+                        <div class="d-inline-block py-3 form-check-group">
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label" for="delete">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label" for="notDelete">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal"
+                            disabled="@_deleteDisabled"
+                            @onclick="@(async () => await DeleteUserAsync(_userIdForDelete))">
+                        Delete
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Confirmation modal for all fake users delete *@
+    <div class="modal confirm-delete-modal fade" id="confirmDeleteAllFakeUsersModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteAllFakeUsersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">Are You sure that You want to delete all fake users ?</h4>
+                        <div class="d-inline-block py-3 form-check-group">
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="deleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="true" @onchange="OnAllFakeUsersRadioChange" />
+                                <label class="form-check-label" for="deleteAllFakeUsers">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="notDeleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="false" @onchange="OnAllFakeUsersRadioChange" checked="@(!_confirmDeleteAllFakeUsers)" />
+                                <label class="form-check-label" for="notDeleteAllFakeUsers">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal"
+                            disabled="@_deleteAllFakeUsersDisabled"
+                            @onclick="@(async () => await DeleteAllFakeUsersAsync())">
+                        Delete
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Confirmation modal for per tournament fake users delete *@
+    <div class="modal confirm-delete-modal fade" id="confirmDeleteFakeUsersForTournamentModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteFakeUsersForTournamentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteFakeUsersForTournamentModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                    </div>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">Are You sure that You want to delete fake users for tournament @_fakeUserTournamentNameForDelete ?</h4>
+                        <div class="d-inline-block py-3 form-check-group">
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="deleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="true" @onchange="OnFakeUsersForTournamentRadioChange" />
+                                <label class="form-check-label" for="delete">Yes</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input-lg" type="radio" id="notDeleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="false" @onchange="OnFakeUsersForTournamentRadioChange" checked="@(!_confirmDeleteFakeUsersForTournament)" />
+                                <label class="form-check-label" for="notDelete">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal"
+                            disabled="@_deleteFakeUsersForTournamentDisabled"
+                            @onclick="@(async () => await DeleteFakeUsersByTournamentAsync())">
+                        Delete
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 }

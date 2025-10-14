@@ -30,5 +30,34 @@ namespace Ignyte.MOTB.DataAccess.Users
         Task<UserDTO> UpdateAsync(UserDTO user);
 
         List<UserDTO> FetchGroupMembers(Guid groupId);
+
+        /// <summary>
+        /// Deep deletes a user and all associated data
+        /// </summary>
+        /// <param name="userId">The user ID to delete</param>
+        /// <param name="deleteOwnedGroups">If true, deletes all groups owned by the user. If false, reassigns ownership.</param>
+        /// <param name="reassignLeaderToUserId">Required when deleteOwnedGroups is false. The new owner for the groups.</param>
+        /// <param name="useUserManager">Should UserManager be used to delete User Object</param>
+        /// <returns>True if user was deleted, false if user doesn't exist</returns>
+        Task<bool> DeleteAsync(Guid userId, bool deleteOwnedGroups = true, Guid? reassignLeaderToUserId = null, bool useUserManager = false);
+
+        /// <summary>
+        /// Deletes all fake users from the system
+        /// </summary>
+        /// <returns>Number of users deleted</returns>
+        Task<int> DeleteAllFakeUsersAsync();
+
+        /// <summary>
+        /// Deletes all fake users associated with a specific tournament
+        /// </summary>
+        /// <param name="tournamentKey">The tournament key</param>
+        /// <returns>Number of users deleted</returns>
+        Task<int> DeleteFakeUsersForTournamentAsync(Guid tournamentKey);
+
+        /// <summary>
+        /// Gets all tournament keys that have fake users participating
+        /// </summary>
+        /// <returns>List of tournament keys with fake users</returns>
+        Task<List<Guid>> GetTournamentsWithFakeUsersAsync();
     }
 }

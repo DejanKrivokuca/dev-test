@@ -80,6 +80,13 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             set => SetProperty(TermsAcceptedProperty, value);
         }
 
+        public static readonly PropertyInfo<string> TournamentsProperty = RegisterProperty<string>(c => c.Tournaments, friendlyName: "Tournaments");
+        public string Tournaments
+        {
+            get => GetProperty(TournamentsProperty);
+            set => SetProperty(TournamentsProperty, value);
+        }
+
         #endregion
 
         public static readonly PropertyInfo<Guid> TStateProvinceKeyProperty = RegisterProperty<Guid>(c => c.TStateProvinceKey);

@@ -1,16 +1,27 @@
-﻿using Ignyte.MOTB.Blazor.Client.Services;
+﻿using Csla;
+
+using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Commands;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
+
 using Newtonsoft.Json;
+
+using System.Reflection;
+
 using Telerik.Blazor;
 using Telerik.Blazor.Components;
 using Telerik.SvgIcons;
+
+using Commands = Ignyte.MOTB.BusinessLayer.Commands;
+using User = Ignyte.MOTB.BusinessLayer.Users.User;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
@@ -39,6 +50,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private string _emailFilter = string.Empty;
         private string _firstNameFilter = string.Empty;
         private string _lastNameFilter = string.Empty;
+        private string _userTypeFilter = string.Empty;
         private int _totalCount = 0;
 
         private string Username => string.IsNullOrEmpty(_usernameFilter) ? "Username" : "Username (F)";
@@ -48,6 +60,27 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private string ActiveRole =>  "Active role";
 
         private GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
+
+        // Fake user deletion options
+        private bool _showFakeUserDeleteOptions = false;
+        private Guid? _selectedTournamentKey = null;
+        private List<Commands.TournamentInfo> _tournamentsWithFakeUsers = new();
+
+
+        private string _usernameForDelete = string.Empty;
+        private Guid? _userIdForDelete;
+
+        private bool _deleteDisabled = true;
+        private bool _confirmDelete = false;
+        
+        private bool _deleteAllFakeUsersDisabled = true;
+        private bool _confirmDeleteAllFakeUsers = false;
+
+
+        private string _fakeUserTournamentNameForDelete = string.Empty;
+        
+        private bool _deleteFakeUsersForTournamentDisabled = true;
+        private bool _confirmDeleteFakeUsersForTournament = false;
 
         /// <summary>
         /// 
@@ -133,6 +166,37 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="e"></param>
+        /// <returns></returns>
+        private async Task UserTypeFilterChanged(ChangeEventArgs e)
+        {
+            if (e.Value != null)
+            {
+                var selectedType = e.Value?.ToString() ?? string.Empty;
+                switch (selectedType)
+                {
+                    case Constants.UserType.Value.All:
+                    case Constants.UserType.Value.Fake:
+                    case Constants.UserType.Value.Real:
+                        _userTypeFilter = selectedType;
+                        break;
+                    default:
+                        _userTypeFilter = string.Empty;
+                        break;
+
+                }
+                await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
+            }
+            else
+            {
+                _userTypeFilter = string.Empty;
+                await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="newPageSize"></param>
         /// <returns></returns>
         private async Task NewPageSize(int newPageSize)
@@ -203,7 +267,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                         UsernameSearchTerm = _usernameFilter.Trim(),
                         EmailSearchTerm = _emailFilter.Trim(),
                         FirstNameSearchTerm = _firstNameFilter.Trim(),
-                        LastNameSearchTerm = _lastNameFilter.Trim()
+                        LastNameSearchTerm = _lastNameFilter.Trim(),
+                        FakeUserSearchTerm = string.IsNullOrEmpty(_userTypeFilter) ? "All" : _userTypeFilter
                     };
 
                     string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
@@ -239,21 +304,207 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
 
         /// <summary>
-        /// 
+        /// Delete individual user using CSLA Command
         /// </summary>
         /// <param name="userId"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
         private async Task DeleteUserAsync(Guid? userId)
         {
-            if (userId != null)
+            try
             {
-                await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
+                if (userId == null) return;
 
-                await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)userId!);
+                await vmUser.RefreshAsync(() => userPortal.FetchAsync(userId));
 
-                await (_userListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                if (vmUser.Model != null)
+                {
+                    vmUser.Model.Delete();
+                    await vmUser.SaveAsync();
+
+                    if (vmUser.Exception == null && vmUser.Model.BrokenRulesCollection.Count == 0)
+                    {
+                        TNS.ShowSuccess($"Successfully deleted user");
+
+                        await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
+                        await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)userId!);
+                        await _userListGrid.RefreshDataAsync();
+                    }
+                    else
+                    {
+                        Logger.LogError("Delete failed. {ExceptionObject}", vmUser.ViewModelErrorText);
+                        TNS.ShowError($"Delete failed. {vmUser.ViewModelErrorText}");
+                    }
+                }
+                else
+                {
+                    Logger.LogError("Delete failed. Element not in list");
+                    TNS.ShowError($"Delete failed. Element not in list");
+                }
             }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete user failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+            }
+
+            _deleteDisabled = true;
+            _confirmDelete = false;
+        }
+
+        /// <summary>
+        /// Delete all fake users (FakeUser=1) using CSLA Command
+        /// </summary>
+        /// <returns></returns>
+        private async Task DeleteAllFakeUsersAsync()
+        {
+            try
+            {
+                var command = await deleteAllFakeUsersPortal.ExecuteAsync();
+                await _userListGrid.RefreshDataAsync();
+                TNS.ShowSuccess($"Successfully deleted {command.DeletedCount} fake users", NotificationTarget.Server);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete all fake users failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+            }
+
+            _deleteAllFakeUsersDisabled = true;
+            _confirmDeleteAllFakeUsers = false;
+        }
+
+        /// <summary>
+        /// Delete fake users for specific tournament using CSLA Command
+        /// </summary>
+        /// <returns></returns>
+        private async Task DeleteFakeUsersByTournamentAsync()
+        {
+            try
+            {
+                if (_selectedTournamentKey == null)
+                {
+                    TNS.ShowWarning("Please select a tournament", NotificationTarget.Server);
+                    return;
+                }
+
+                var command = await deleteFakeUsersForTournamentPortal.ExecuteAsync(_selectedTournamentKey.Value);
+                await _userListGrid.RefreshDataAsync();
+                var selectedTournament =
+                    _tournamentsWithFakeUsers.FirstOrDefault(tournament => tournament.Key == _selectedTournamentKey);
+
+                if (selectedTournament != null)
+                {
+                    _fakeUserTournamentNameForDelete = $"{selectedTournament.Name} ({selectedTournament.Year})";
+                }
+                TNS.ShowSuccess($"Successfully deleted {command.DeletedCount} fake users for tournament {_fakeUserTournamentNameForDelete}", NotificationTarget.Server);
+
+                // Refresh tournament list
+                await LoadTournamentsWithFakeUsersAsync();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Delete fake users by tournament failed.");
+                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+            }
+
+            _deleteFakeUsersForTournamentDisabled = true;
+            _confirmDeleteFakeUsersForTournament = false;
+            _selectedTournamentKey = null;
+            _fakeUserTournamentNameForDelete = string.Empty;
+        }
+
+        /// <summary>
+        /// Toggle fake user delete options visibility and load tournaments if needed
+        /// </summary>
+        private async Task ToggleFakeUserDeleteOptions()
+        {
+            _showFakeUserDeleteOptions = !_showFakeUserDeleteOptions;
+
+            if (_showFakeUserDeleteOptions && _tournamentsWithFakeUsers.Count == 0)
+            {
+                await LoadTournamentsWithFakeUsersAsync();
+            }
+
+            StateHasChanged();
+        }
+
+        /// <summary>
+        /// Load tournaments that have fake users (optimized - single backend call)
+        /// </summary>
+        private async Task LoadTournamentsWithFakeUsersAsync()
+        {
+            try
+            {
+                var command = await getTournamentsWithFakeUsersPortal.ExecuteAsync();
+                _tournamentsWithFakeUsers = command.Tournaments.ToList();
+                Logger.LogInformation("Loaded {Count} tournaments with fake users", _tournamentsWithFakeUsers.Count);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to load tournaments with fake users.");
+                TNS.ShowError($"Failed to load tournaments: {ex.Message}", NotificationTarget.Server);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="username"></param>
+        /// <param name="userId"></param>
+        private void ConfirmForDelete(string username, Guid? userId)
+        {
+            _usernameForDelete = username;
+            _userIdForDelete = userId;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        private void OnRadioChange(ChangeEventArgs e)
+        {
+            if (bool.TryParse(e.Value?.ToString(), out bool value))
+            {
+                _confirmDelete = value;
+                _deleteDisabled = !_confirmDelete;
+                StateHasChanged(); // Eksplicitno osvežavanje
+            }
+        }
+
+        private void OnAllFakeUsersRadioChange(ChangeEventArgs e)
+        {
+            if (bool.TryParse(e.Value?.ToString(), out bool value))
+            {
+                _confirmDeleteAllFakeUsers = value;
+                _deleteAllFakeUsersDisabled = !_deleteAllFakeUsersDisabled;
+                StateHasChanged(); // Eksplicitno osvežavanje
+            }
+        }
+
+
+        private void OnFakeUsersForTournamentRadioChange(ChangeEventArgs e)
+        {
+            if (bool.TryParse(e.Value?.ToString(), out bool value))
+            {
+                _confirmDeleteFakeUsersForTournament = value;
+                _deleteFakeUsersForTournamentDisabled = !_deleteFakeUsersForTournamentDisabled;
+                StateHasChanged(); // Eksplicitno osvežavanje
+            }
+        }
+
+        private void ConfirmForDeleteFakeUsersForTournament()
+        {
+            if (_selectedTournamentKey != null)
+            {
+                var selectedTournament =
+                    _tournamentsWithFakeUsers.FirstOrDefault(tournament => tournament.Key == _selectedTournamentKey);
+
+                if (selectedTournament != null)
+                {
+                    _fakeUserTournamentNameForDelete = $"{selectedTournament.Name} ({selectedTournament.Year})";
+                }
+            }
+
         }
     }
 }

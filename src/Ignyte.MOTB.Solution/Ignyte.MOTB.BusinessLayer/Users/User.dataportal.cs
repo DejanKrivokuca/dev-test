@@ -58,6 +58,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     ZipPostalCode = user.ZipPostalCode;
                     DateLastAccessed = user.DateLastAccessed;
                     DateJoined = user.DateJoined;
+                    Tournaments = user.Tournaments;
                 }
                 BusinessRules.CheckRules();
             }
@@ -99,6 +100,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     ZipPostalCode = user.ZipPostalCode;
                     DateLastAccessed = user.DateLastAccessed;
                     DateJoined = user.DateJoined;
+                    Tournaments = user.Tournaments;
                 }
 
                 BusinessRules.CheckRules();
@@ -133,6 +135,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             DateLastAccessed = data.DateLastAccessed;
             ActiveRole = data.ActiveRole;
             DateJoined = data.DateJoined;
+            Tournaments = data.Tournaments;
         }
 
         [Csla.Update]
@@ -165,6 +168,30 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     DateJoined = this.DateJoined
                 };
                 dal.UpdateAsync(user);
+            }
+        }
+        
+        [DeleteSelf]
+        private async Task DeleteSelf([Inject] IUserDal dal)
+        {
+            await Delete(ReadProperty(IdProperty), dal);
+        }
+
+        [Delete]
+        private async Task Delete(Guid id, [Inject] IUserDal dal)
+        {
+            await FieldManager.UpdateChildrenAsync(this);
+            await dal.DeleteAsync(id, deleteOwnedGroups: true, useUserManager: true);
+        }
+
+        [DeleteSelfChild]
+        private async Task DeleteSelfChild([Inject] IUserDal dal)
+        {
+            using (BypassPropertyChecks)
+            {
+                // Perform deep deletion with all related data
+                // deleteOwnedGroups: true will delete groups owned by this user
+                await dal.DeleteAsync(Id, deleteOwnedGroups: true);
             }
         }
     }

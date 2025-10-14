@@ -13,7 +13,7 @@ public class UserUsernameRule : BusinessRule
     protected override void Execute(IRuleContext context)
     {
         var value = (string)context.InputPropertyValues[PrimaryProperty];
-        string pattern = @"^(?:[A-Za-z][A-Za-z0-9]*|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$";
+        string pattern = @"^(?:[A-Za-z](?:[A-Za-z0-9.]*[A-Za-z0-9])?|[A-Za-z](?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})$";
 
         if (!Regex.IsMatch(value, pattern))
         {

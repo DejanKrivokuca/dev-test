@@ -1,4 +1,4 @@
-﻿using Ignyte.MOTB.DataAccess.SharedModels;
+using Ignyte.MOTB.DataAccess.SharedModels;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 
 namespace Ignyte.MOTB.DataAccess.Users
@@ -33,5 +33,8 @@ namespace Ignyte.MOTB.DataAccess.Users
         public string ZipPostalCode { get; set; } = string.Empty;
         public DateTime? DateLastAccessed { get; set; } = default;
         public DateTime? DateJoined { get; set; } = default;
+
+        // Tournament participation
+        public string Tournaments { get; set; } = string.Empty;
     }
 }

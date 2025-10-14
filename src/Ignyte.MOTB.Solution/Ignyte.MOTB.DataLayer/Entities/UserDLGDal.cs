@@ -1,9 +1,11 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.Settings.Query;
+using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Model;
 using Ignyte.MOTB.DataAccess.Users.Query;
+using Ignyte.MOTB.DataLayer.Strategies;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
@@ -14,15 +16,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly ITournamentLoadingStrategy _tournamentLoadingStrategy;
         private ILogger<UserDLGDal> _logger;
 
         public UserDLGDal(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
+            ITournamentLoadingStrategy tournamentLoadingStrategy,
             ILogger<UserDLGDal> logger)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _tournamentLoadingStrategy = tournamentLoadingStrategy;
             _logger = logger;
         }
 
@@ -243,7 +248,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<UserDTO>> FetchListAsync()
         {
             var dbUsers = await TIdentityUser.SelectAllAsync();
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = await _tournamentLoadingStrategy.GetTournamentsForUsersAsync(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -254,7 +275,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<UserDTO>> FetchListAsync(string? username)
         {
             var dbUsers = await TIdentityUser.SelectByFieldAsync("Username", username);
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = await _tournamentLoadingStrategy.GetTournamentsForUsersAsync(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -265,7 +302,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public async Task<List<UserDTO>> FetchListAsync(Guid? id)
         {
             var dbUsers = await TIdentityUser.SelectByFieldAsync("Id", id);
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = await _tournamentLoadingStrategy.GetTournamentsForUsersAsync(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -275,7 +328,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<UserDTO> FetchList()
         {
             var dbUsers = TIdentityUser.SelectAll();
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = _tournamentLoadingStrategy.GetTournamentsForUsers(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -286,7 +355,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<UserDTO> FetchList(string? username)
         {
             var dbUsers = TIdentityUser.SelectByField("Username", username);
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = _tournamentLoadingStrategy.GetTournamentsForUsers(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -297,7 +382,23 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public List<UserDTO> FetchList(Guid? id)
         {
             var dbUsers = TIdentityUser.SelectByField("Id", id);
-            return dbUsers.Select(CreateDTOForFetch).ToList();
+            var userDTOs = dbUsers.Select(CreateDTOForFetch).ToList();
+            
+            // Batch load tournaments
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = _tournamentLoadingStrategy.GetTournamentsForUsers(userIds);
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -519,18 +620,37 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private List<UserDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
+            TIdentityUsers dbUsers;
             if (string.IsNullOrEmpty(predict))
             {
-                return TIdentityUser.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
-                    .Select(element => CreateDTOForFetch(element))
-                    .ToList();
+                dbUsers = TIdentityUser.SelectAllPaged(goToPage, pageSize, sortByWithDirection);
             }
             else
             {
-                return TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
-                    .Select(element => CreateDTOForFetch(element))
-                    .ToList();
+                dbUsers = TIdentityUser.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize,
+                    sortByWithDirection);
             }
+
+            // Create DTOs without tournaments first
+            var userDTOs = dbUsers.Select(element => CreateDTOForFetch(element)).ToList();
+            
+            // Batch load tournaments for all users
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = _tournamentLoadingStrategy.GetTournamentsForUsers(userIds);
+                
+                // Populate Tournaments property
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -544,18 +664,37 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private async Task<List<UserDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
+            TIdentityUsers dbUsers;
             if (string.IsNullOrEmpty(predict))
             {
-                return (await TIdentityUser.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
-                    .Select(element => CreateDTOForFetch(element))
-                    .ToList();
+                dbUsers = await TIdentityUser.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection);
             }
             else
             {
-                return (await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(element => CreateDTOForFetch(element))
-                    .ToList();
+                dbUsers = await TIdentityUser.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize,
+                    sortByWithDirection);
             }
+
+            // Create DTOs without tournaments first
+            var userDTOs = dbUsers.Select(element => CreateDTOForFetch(element)).ToList();
+            
+            // Batch load tournaments for all users
+            var userIds = userDTOs.Where(u => u.Id.HasValue).Select(u => u.Id.Value).ToList();
+            if (userIds.Any())
+            {
+                var tournamentsByUser = await _tournamentLoadingStrategy.GetTournamentsForUsersAsync(userIds);
+                
+                // Populate Tournaments property
+                foreach (var dto in userDTOs)
+                {
+                    if (dto.Id.HasValue && tournamentsByUser.TryGetValue(dto.Id.Value, out var tournaments))
+                    {
+                        dto.Tournaments = tournaments;
+                    }
+                }
+            }
+            
+            return userDTOs;
         }
 
         /// <summary>
@@ -594,7 +733,613 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
         // Support methods
         /// <summary>
-        /// 
+        /// Deep deletes a user and all associated data
+        /// </summary>
+        /// <param name="userId">The user ID to delete</param>
+        /// <param name="deleteOwnedGroups">If true, deletes all groups owned by the user. If false, reassigns ownership.</param>
+        /// <param name="reassignLeaderToUserId">Required when deleteOwnedGroups is false. The new owner for the groups.</param>
+        /// <returns>True if user was deleted, false if user doesn't exist</returns>
+        public async Task<bool> DeleteAsync(Guid userId, bool deleteOwnedGroups = true, Guid? reassignLeaderToUserId = null, bool useUserManager = false)
+        {
+            // Check if user exists
+            if (!await TIdentityUser.ExistsAsync(new TIdentityUserPrimaryKey(userId)))
+            {
+                return false;
+            }
+
+            // Begin transaction context
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                bool result = await DeleteUserInternalAsync(userId, deleteOwnedGroups, reassignLeaderToUserId, useUserManager);
+                TransactionHelper.CommitTransaction();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError(ex, "Deep deletion failed for user {UserId}", userId);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Internal helper method for user deletion without transaction management
+        /// </summary>
+        private async Task<bool> DeleteUserInternalAsync(Guid userId, bool deleteOwnedGroups = true, Guid? reassignLeaderToUserId = null, bool useUserManager = false)
+        {
+            _logger.LogInformation("Starting deep deletion of user {UserId}", userId);
+
+            // Get user data before deletion
+            var user = await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(userId));
+            if (user == null)
+            {
+                return false;
+            }
+
+            // A) Handle group ownership
+            var ownedGroups = await TGroup.SelectByFieldAsync("LeaderTIdentityUserId", userId);
+
+            if (ownedGroups.Any())
+            {
+                if (deleteOwnedGroups)
+                {
+                    // Option 1: Delete all owned groups
+                    _logger.LogDebug("User owns {Count} groups - deleting all", ownedGroups.Count);
+
+                    foreach (var group in ownedGroups)
+                    {
+                        await DeleteGroupAsync(group.Key!.Value);
+                    }
+                }
+                else
+                {
+                    // Option 2: Reassign group ownership
+                    if (reassignLeaderToUserId == null || reassignLeaderToUserId == Guid.Empty)
+                    {
+                        throw new ArgumentException(
+                            "When deleteOwnedGroups is false, reassignLeaderToUserId must be provided and cannot be empty");
+                    }
+
+                    // Verify new leader exists
+                    if (!await TIdentityUser.ExistsAsync(new TIdentityUserPrimaryKey(reassignLeaderToUserId.Value)))
+                    {
+                        throw new ArgumentException(
+                            $"New leader user {reassignLeaderToUserId} does not exist in database");
+                    }
+
+                    _logger.LogDebug("Reassigning {Count} groups to new leader {NewLeaderId}",
+                        ownedGroups.Count, reassignLeaderToUserId);
+
+                    // Reassign ownership
+                    foreach (var group in ownedGroups)
+                    {
+                        group.LeaderTIdentityUserId = reassignLeaderToUserId.Value;
+                        group.LastUpdatedBy = "System-UserDeletion";
+                        await group.UpdateAsync();
+                    }
+                }
+            }
+
+            // B) Delete user's leaderboard records (not in groups being deleted)
+            var allLeaderboardRecordKeys = new List<Guid>();
+
+            // Get leaderboard records directly linked to user
+            var userLeaderboards = await TLeaderboardRecord.SelectByFieldAsync("TIdentityUserId", userId);
+            allLeaderboardRecordKeys.AddRange(userLeaderboards.Select(lr => lr.Key!.Value));
+
+            // Delete direct leaderboard records
+            foreach (var leaderboardKey in allLeaderboardRecordKeys.Distinct())
+            {
+                await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(
+                    new TLeaderboardRecordPrimaryKey(leaderboardKey));
+            }
+            foreach (var leaderboardKey in allLeaderboardRecordKeys.Distinct())
+            {
+                await TLeaderboardRecord.DeleteAsync(new TLeaderboardRecordPrimaryKey(leaderboardKey));
+            }
+            _logger.LogDebug("Deleted {Count} direct leaderboard records for user {UserId}", allLeaderboardRecordKeys.Distinct().Count(), userId);
+
+            // C) Delete user's message board posts (by user)
+            var messageBoardItems = await TMessageBoardItem.SelectByFieldAsync("TIdentityUserId", userId);
+            foreach (var item in messageBoardItems)
+            {
+                await TMessageBoardItem.DeleteAsync(new TMessageBoardItemPrimaryKey(item.Key!.Value));
+            }
+            _logger.LogDebug("Deleted {Count} message board items for user {UserId}", messageBoardItems.Count, userId);
+
+            // D) Delete user's payment records (not in deleted groups)
+            var paymentRecords = await TPaymentRecord.SelectByFieldAsync("TIdentityUserId", userId);
+            foreach (var payment in paymentRecords)
+            {
+                await TPaymentRecord.DeleteAsync(new TPaymentRecordPrimaryKey(payment.Key!.Value));
+            }
+            _logger.LogDebug("Deleted {Count} payment records for user {UserId}", paymentRecords.Count, userId);
+
+            // E) Delete user's entries and their leaderboards (not in deleted groups)
+            var fantasyEntries = await TFantasyEntry.SelectByFieldAsync("TIdentityUserId", userId);
+            var traditionalEntries = await TTraditionalEntry.SelectByFieldAsync("TIdentityUserId", userId);
+            var randomPickEntries = await TRandomPickEntry.SelectByFieldAsync("TIdentityUserId", userId);
+
+            var fantasyEntryKeys = fantasyEntries.Select(fe => fe.Key!.Value).ToList();
+            var traditionalEntryKeys = traditionalEntries.Select(te => te.Key!.Value).ToList();
+            var randomPickEntryKeys = randomPickEntries.Select(rpe => rpe.Key!.Value).ToList();
+
+            // Use helper method to delete entries and their leaderboards
+            await DeleteEntriesAndLeaderboardsAsync(fantasyEntryKeys, traditionalEntryKeys, randomPickEntryKeys);
+
+            // F) Delete user's group memberships (in other groups)
+            var groupToUsers = await TGroupToUser.SelectByFieldAsync("TIdentityUserId", userId);
+            foreach (var g2u in groupToUsers)
+            {
+                await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey(g2u.Key!.Value));
+            }
+
+            // Delete group invitations
+            var groupInvites = await TGroupUserInvite.SelectByFieldAsync("TIdentityUserId", userId);
+            foreach (var invite in groupInvites)
+            {
+                await TGroupUserInvite.DeleteAsync(new TGroupUserInvitePrimaryKey(invite.Key!.Value));
+            }
+            _logger.LogDebug("Deleted group relationships (Memberships: {Memberships}, Invites: {Invites}) for user {UserId}",
+                groupToUsers.Count, groupInvites.Count, userId);
+
+            if (!useUserManager)
+            {
+                // G) Delete Identity helper tables
+                // Check if tables exist and delete records
+                try
+                {
+                    var logins = await TIdentityLogin.SelectByFieldAsync("UserId", userId);
+                    foreach (var login in logins)
+                    {
+                        if (login.Id.HasValue)
+                        {
+                            await TIdentityLogin.DeleteAsync(new TIdentityLoginPrimaryKey(login.Id.Value));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug("TIdentityLogin deletion skipped: {Message}", ex.Message);
+                }
+
+                try
+                {
+                    var userRoles = await TIdentityUserRole.SelectByFieldAsync("UserId", userId);
+                    foreach (var userRole in userRoles)
+                    {
+                        if (userRole.Id.HasValue)
+                        {
+                            await TIdentityUserRole.DeleteAsync(new TIdentityUserRolePrimaryKey(userRole.Id.Value));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug("TIdentityUserRole deletion skipped: {Message}", ex.Message);
+                }
+
+                try
+                {
+                    var userClaims = await TIdentityUserClaim.SelectByFieldAsync("UserId", userId);
+                    foreach (var claim in userClaims)
+                    {
+                        await TIdentityUserClaim.DeleteAsync(new TIdentityUserClaimPrimaryKey(claim.Id));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug("TIdentityUserClaim deletion skipped: {Message}", ex.Message);
+                }
+
+
+                // H) Finally, delete the user itself
+                await TIdentityUser.DeleteAsync(new TIdentityUserPrimaryKey(userId));
+                _logger.LogDebug("Deleted user record {UserId}", userId);
+            }
+
+            _logger.LogInformation("Successfully completed deep deletion of user {UserId}", userId);
+            return true;
+        }
+
+        /// <summary>
+        /// Deletes all fake users from the system
+        /// </summary>
+        /// <returns>Number of users deleted</returns>
+        public async Task<int> DeleteAllFakeUsersAsync()
+        {
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                _logger.LogInformation("Starting deletion of all fake users");
+
+                // Get all fake users
+                var fakeUsers = await TIdentityUser.SelectByFieldAsync("FakeUser", 1);
+                var totalCount = fakeUsers.Count;
+
+                if (totalCount == 0)
+                {
+                    _logger.LogInformation("No fake users found to delete");
+                    TransactionHelper.CommitTransaction();
+                    return 0;
+                }
+
+                _logger.LogInformation("Found {Count} fake users to delete", totalCount);
+
+                int deletedCount = 0;
+                foreach (var fakeUser in fakeUsers)
+                {
+                    try
+                    {
+                        if (fakeUser.Id.HasValue)
+                        {
+                            // Use internal method to avoid nested transactions
+                            await DeleteUserInternalAsync(fakeUser.Id.Value, deleteOwnedGroups: true);
+                            deletedCount++;
+
+                            if (deletedCount % 10 == 0)
+                            {
+                                _logger.LogDebug("Deleted {Current}/{Total} fake users", deletedCount, totalCount);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed to delete fake user {UserId}", fakeUser.Id);
+                        throw;
+                    }
+                }
+
+                TransactionHelper.CommitTransaction();
+                _logger.LogInformation("Successfully deleted {Count} fake users", deletedCount);
+                return deletedCount;
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError(ex, "Batch deletion of fake users failed");
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Deletes all fake users associated with a specific tournament
+        /// </summary>
+        /// <param name="tournamentKey">The tournament key</param>
+        /// <returns>Number of users deleted</returns>
+        public async Task<int> DeleteFakeUsersForTournamentAsync(Guid tournamentKey)
+        {
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                _logger.LogInformation("Starting deletion of fake users for tournament {TournamentKey}", tournamentKey);
+
+                // Get all fake users linked to this tournament
+                var fakeUserIds = await GetFakeUsersForTournamentAsync(tournamentKey);
+                var totalCount = fakeUserIds.Count;
+
+                if (totalCount == 0)
+                {
+                    _logger.LogInformation("No fake users found for tournament {TournamentKey}", tournamentKey);
+                    TransactionHelper.CommitTransaction();
+                    return 0;
+                }
+
+                _logger.LogInformation("Found {Count} fake users for tournament {TournamentKey}", totalCount, tournamentKey);
+
+                int deletedCount = 0;
+                foreach (var userId in fakeUserIds)
+                {
+                    try
+                    {
+                        // Use internal method to avoid nested transactions
+                        await DeleteUserInternalAsync(userId, deleteOwnedGroups: true);
+                        deletedCount++;
+
+                        if (deletedCount % 10 == 0)
+                        {
+                            _logger.LogDebug("Deleted {Current}/{Total} fake users for tournament {TournamentKey}",
+                                deletedCount, totalCount, tournamentKey);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed to delete fake user {UserId} for tournament {TournamentKey}",
+                            userId, tournamentKey);
+                        throw;
+                    }
+                }
+
+                TransactionHelper.CommitTransaction();
+                _logger.LogInformation("Successfully deleted {Count} fake users for tournament {TournamentKey}",
+                    deletedCount, tournamentKey);
+                return deletedCount;
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError(ex, "Batch deletion of fake users for tournament {TournamentKey} failed", tournamentKey);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Gets all fake user IDs linked to a specific tournament
+        /// </summary>
+        /// <param name="tournamentKey">The tournament key</param>
+        /// <returns>List of fake user IDs</returns>
+        private async Task<List<Guid>> GetFakeUsersForTournamentAsync(Guid tournamentKey)
+        {
+            var fakeUserIds = new HashSet<Guid>();
+
+            // Get all GroupToTournament records for this tournament
+            var groupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTTournamentKeyAsync(
+                new TTournamentPrimaryKey(tournamentKey));
+
+            foreach (var g2t in groupToTournaments)
+            {
+                // Get the group
+                var group = await TGroup.SelectOneAsync(new TGroupPrimaryKey(g2t.TGroupKey));
+                if (group != null)
+                {
+                    // Check if group leader is a fake user
+                    var leader = await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(group.LeaderTIdentityUserId));
+                    if (leader != null && leader.FakeUser.HasValue && leader.FakeUser.Value && leader.Id.HasValue)
+                    {
+                        fakeUserIds.Add(leader.Id.Value);
+                    }
+
+                    // Get all group members
+                    var groupMembers = await TGroupToUser.SelectByFieldAsync("TGroupKey", group.Key!.Value);
+                    foreach (var member in groupMembers)
+                    {
+                        var memberUser = await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(member.TIdentityUserId));
+                        if (memberUser != null && memberUser.FakeUser.HasValue && memberUser.FakeUser.Value && memberUser.Id.HasValue)
+                        {
+                            fakeUserIds.Add(memberUser.Id.Value);
+                        }
+                    }
+                }
+            }
+
+            return fakeUserIds.ToList();
+        }
+
+        /// <summary>
+        /// Deep deletes a group and all associated data (inline helper method)
+        /// </summary>
+        /// <param name="groupKey">The group key to delete</param>
+        private async Task DeleteGroupAsync(Guid groupKey)
+        {
+            _logger.LogDebug("Deleting group {GroupKey}", groupKey);
+
+            // Get group and remember its message board
+            var group = await TGroup.SelectOneAsync(new TGroupPrimaryKey(groupKey));
+            if (group == null)
+            {
+                return;
+            }
+
+            var groupBoardKey = group.TMessageBoardKey;
+
+            // 1) Delete memberships and invitations
+            await TGroupToUser.DeleteAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupKey));
+            await TGroupUserInvite.DeleteAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupKey));
+
+            // 2) Delete payment records for this group
+            var groupPayments = await TPaymentRecord.SelectByFieldAsync("TGroupKey", groupKey);
+            foreach (var payment in groupPayments)
+            {
+                await TPaymentRecord.DeleteAsync(new TPaymentRecordPrimaryKey(payment.Key!.Value));
+            }
+
+            // 3) Get all GroupToTournament records and their dependencies
+            var g2tRecords = await TGroupToTournament.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupKey));
+            var g2tMessageBoardKeys = g2tRecords.Select(g2t => g2t.TMessageBoard).Where(mb => mb != Guid.Empty).ToList();
+
+            // 3a) Collect all entries for this group's tournaments
+            var fantasyEntryKeys = new List<Guid>();
+            var traditionalEntryKeys = new List<Guid>();
+            var randomPickEntryKeys = new List<Guid>();
+
+            foreach (var g2t in g2tRecords)
+            {
+                var fantasyEntries = await TFantasyEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                fantasyEntryKeys.AddRange(fantasyEntries.Select(fe => fe.Key!.Value));
+
+                var traditionalEntries = await TTraditionalEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                traditionalEntryKeys.AddRange(traditionalEntries.Select(te => te.Key!.Value));
+
+                var randomPickEntries = await TRandomPickEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                randomPickEntryKeys.AddRange(randomPickEntries.Select(rpe => rpe.Key!.Value));
+            }
+
+            // Use helper method to delete entries and leaderboards
+            await DeleteEntriesAndLeaderboardsAsync(fantasyEntryKeys, traditionalEntryKeys, randomPickEntryKeys);
+
+            // 3b) Delete G2T message board items
+            foreach (var mbKey in g2tMessageBoardKeys)
+            {
+                await DeleteMessageBoardItemsAsync(mbKey);
+            }
+
+            // 3c) Delete GroupToTournament records
+            foreach (var g2t in g2tRecords)
+            {
+                await TGroupToTournament.DeleteAsync(new TGroupToTournamentPrimaryKey(g2t.Key!.Value));
+            }
+
+            // 3d) Delete G2T message boards (if not referenced elsewhere)
+            foreach (var mbKey in g2tMessageBoardKeys)
+            {
+                // Check if board is referenced by other entities
+                var groupsUsingBoard = await TGroup.SelectByFieldAsync("TMessageBoardKey", mbKey);
+                var otherG2T = await TGroupToTournament.SelectByFieldAsync("TMessageBoard", mbKey);
+                var otgt = await TOfficialTournamentToGameType.SelectByFieldAsync("TMessageBoard", mbKey);
+
+                if (!groupsUsingBoard.Any() && !otherG2T.Any() && !otgt.Any())
+                {
+                    await TMessageBoard.DeleteAsync(new TMessageBoardPrimaryKey(mbKey));
+                }
+            }
+
+            // 4) Delete group's own message board items
+            await DeleteMessageBoardItemsAsync(groupBoardKey);
+
+            // 5) Delete the group itself
+            await TGroup.DeleteAsync(new TGroupPrimaryKey(groupKey));
+
+            // 6) Delete group's message board (if not referenced elsewhere)
+            var groupsUsingGroupBoard = await TGroup.SelectByFieldAsync("TMessageBoardKey", groupBoardKey);
+            var g2tUsingGroupBoard = await TGroupToTournament.SelectByFieldAsync("TMessageBoard", groupBoardKey);
+            var otgtUsingGroupBoard = await TOfficialTournamentToGameType.SelectByFieldAsync("TMessageBoard", groupBoardKey);
+
+            if (!groupsUsingGroupBoard.Any() && !g2tUsingGroupBoard.Any() && !otgtUsingGroupBoard.Any())
+            {
+                await TMessageBoard.DeleteAsync(new TMessageBoardPrimaryKey(groupBoardKey));
+            }
+
+            _logger.LogDebug("Completed deletion of group {GroupKey}", groupKey);
+        }
+
+        /// <summary>
+        /// Helper method to delete entries and their associated leaderboard records
+        /// </summary>
+        private async Task DeleteEntriesAndLeaderboardsAsync(
+            List<Guid> fantasyEntryKeys,
+            List<Guid> traditionalEntryKeys,
+            List<Guid> randomPickEntryKeys)
+        {
+            // Collect all leaderboard records for these entries
+            var leaderboardKeys = new List<Guid>();
+
+            foreach (var feKey in fantasyEntryKeys)
+            {
+                var leaderboards = await TLeaderboardRecord.SelectByFieldAsync("TFantasyEntryKey", feKey);
+                leaderboardKeys.AddRange(leaderboards.Select(lr => lr.Key!.Value));
+            }
+
+            foreach (var teKey in traditionalEntryKeys)
+            {
+                var leaderboards = await TLeaderboardRecord.SelectByFieldAsync("TTraditionalEntryKey", teKey);
+                leaderboardKeys.AddRange(leaderboards.Select(lr => lr.Key!.Value));
+            }
+
+            // Delete leaderboard records (children first)
+            foreach (var lrKey in leaderboardKeys.Distinct())
+            {
+                await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(
+                    new TLeaderboardRecordPrimaryKey(lrKey));
+            }
+            foreach (var lrKey in leaderboardKeys.Distinct())
+            {
+                await TLeaderboardRecord.DeleteAsync(new TLeaderboardRecordPrimaryKey(lrKey));
+            }
+
+            // Delete fantasy drafted teams and entries
+            foreach (var feKey in fantasyEntryKeys)
+            {
+                await TFantasyDraftedTeam.DeleteAllByForeignKeyTFantasyEntryKeyAsync(
+                    new TFantasyEntryPrimaryKey(feKey));
+            }
+            foreach (var feKey in fantasyEntryKeys)
+            {
+                await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(feKey));
+            }
+
+            // Delete traditional entries
+            foreach (var teKey in traditionalEntryKeys)
+            {
+                await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(teKey));
+            }
+
+            // Delete random pick entries
+            foreach (var rpeKey in randomPickEntryKeys)
+            {
+                await TRandomPickEntry.DeleteAsync(new TRandomPickEntryPrimaryKey(rpeKey));
+            }
+
+            _logger.LogDebug("Deleted entries (Fantasy: {Fantasy}, Traditional: {Traditional}, RandomPick: {RandomPick}) and {Leaderboards} leaderboard records",
+                fantasyEntryKeys.Count, traditionalEntryKeys.Count, randomPickEntryKeys.Count, leaderboardKeys.Distinct().Count());
+        }
+
+        /// <summary>
+        /// Helper method to delete message board items for a specific message board
+        /// </summary>
+        private async Task DeleteMessageBoardItemsAsync(Guid messageBoardKey)
+        {
+            var itemsCount =
+                await TMessageBoardItem.SelectAllCountByForeignKeyTMessageBoardKeyAsync(
+                    new TMessageBoardPrimaryKey(messageBoardKey));
+            await TMessageBoardItem.DeleteAllByForeignKeyTMessageBoardKeyAsync(
+                new TMessageBoardPrimaryKey(messageBoardKey));
+            _logger.LogDebug("Deleted {Count} message board items for board {BoardKey}", itemsCount, messageBoardKey);
+        }
+
+        /// <summary>
+        /// Gets all tournament keys that have fake users participating (either as group members or leaders)
+        /// </summary>
+        /// <returns>List of tournament keys with fake users</returns>
+        public async Task<List<Guid>> GetTournamentsWithFakeUsersAsync()
+        {
+            _logger.LogInformation("Getting tournaments with fake users");
+
+            var tournamentKeys = new HashSet<Guid>();
+
+            try
+            {
+                // Get all fake users
+                var fakeUsers = await TIdentityUser.SelectByFieldAsync("FakeUser", 1);
+                _logger.LogDebug("Found {Count} fake users in system", fakeUsers.Count());
+
+                foreach (var fakeUser in fakeUsers)
+                {
+                    if (!fakeUser.Id.HasValue)
+                    {
+                        continue;
+                    }
+
+                    // Find groups where this fake user is a leader
+                    var leaderGroups = await TGroup.SelectByFieldAsync("LeaderTIdentityUserId", fakeUser.Id.Value);
+                    foreach (var group in leaderGroups)
+                    {
+                        if (group.Key.HasValue)
+                        {
+                            // Find tournaments for this group
+                            var g2t = await TGroupToTournament.SelectByFieldAsync("TGroupKey", group.Key.Value);
+                            foreach (var item in g2t)
+                            {
+                                tournamentKeys.Add(item.TTournamentKey);
+                            }
+                        }
+                    }
+
+                    // Find groups where this fake user is a member
+                    var memberGroups = await TGroupToUser.SelectByFieldAsync("TIdentityUserId", fakeUser.Id.Value);
+                    foreach (var g2u in memberGroups)
+                    {
+                        // Find tournaments for this group
+                        var g2t = await TGroupToTournament.SelectByFieldAsync("TGroupKey", g2u.TGroupKey);
+                        foreach (var item in g2t)
+                        {
+                            tournamentKeys.Add(item.TTournamentKey);
+                        }
+                    }
+                }
+
+                _logger.LogInformation("Found {Count} tournaments with fake users", tournamentKeys.Count);
+                return tournamentKeys.ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to get tournaments with fake users");
+                throw;
+            }
+        }
+
+        /// <summary>
+        ///
         /// </summary>
         /// <param name="dbUser"></param>
         /// <returns></returns>
@@ -631,6 +1376,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             dto.ZipPostalCode = dbUser.ZipPostalCode;
             dto.DateLastAccessed = dbUser.DateLastAccessed;
             dto.DateJoined = dbUser.DateJoined;
+            dto.FakeUser = dbUser.FakeUser ?? false;
             return dto;
         }
 

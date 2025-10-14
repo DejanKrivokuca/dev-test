@@ -34,6 +34,7 @@ using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.UserRoles;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataLayer.Entities;
+using Ignyte.MOTB.DataLayer.Strategies;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Ignyte.MOTB.DataLayer.Extensions
@@ -62,6 +63,10 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IGameTypeDal, GameTypeDLGDal>();
             services.AddTransient<IGroupToTournamentDal, GroupToTournamentDLGDal>();
             services.AddTransient<IUserDal, UserDLGDal>();
+
+            // Register tournament loading strategy - HybridTournamentStrategy is the recommended default
+            services.AddTransient<ITournamentLoadingStrategy, HybridTournamentStrategy>();
+
             services.AddTransient<ICountryDal, CountryDLGDal>();
             services.AddTransient<IUserRoleDal, UserRoleDLGDal>();
             services.AddTransient<IGameDal, GameDLGDal>();

@@ -2651,6 +2651,24 @@ body > .main-wrapper {
     padding-bottom: 4px;
 }
 
+.btn-base-big-default {
+    border-radius: 9px;
+    color: #fff !important;
+    padding: 15px 30px;
+    transition: 0.6s ease all;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .btn-base-big-default:disabled {
+        background-color: #afb0b3;
+        border-color: #afb0b3;
+    }
+
 
 @media (max-width: 767.98px) {
     .btn-group-responsive-max-768 {
@@ -7278,6 +7296,14 @@ html body .check-blue, html body div .check-blue, .check-blue {
     left: initial;
     right: initial;
     bottom: initial;
+}
+
+.v-al-01em-neg {
+    vertical-align: -0.1em !important;
+}
+
+.v-al-02em-neg {
+    vertical-align: -0.2em !important;
 }
 
 .motb-danger-note {

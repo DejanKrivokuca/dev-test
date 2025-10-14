@@ -461,6 +461,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 _createProcessIsActive = false;
             }
 
+            TNS.ShowSuccess($"Fake users created successfully.");
         }
 
         /// <summary>

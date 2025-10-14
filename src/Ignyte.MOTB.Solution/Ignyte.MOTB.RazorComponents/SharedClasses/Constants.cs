@@ -1,9 +1,27 @@
+using System.Reflection.Metadata.Ecma335;
 using System.Runtime.InteropServices;
 
 namespace Ignyte.MOTB.RazorComponents.SharedClasses
 {
     public static class Constants
     {
+        public static class UserType
+        {
+            public static class Name
+            {
+                public const string All = "All";
+                public const string Real = "Real user";
+                public const string Fake = "Fake user";
+            }
+
+            public static class Value
+            {
+                public const string All = "All";
+                public const string Real = "0";
+                public const string Fake = "1";
+            }
+        }
+
         public static class Entry
         {
             public static class Type
