@@ -183,7 +183,7 @@ else
 
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
-                        
+                        <div class="table-responsive">
                         <QuickGrid ItemsProvider="@_userListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_userListGrid">
                             <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start value-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start description-width" Sortable="true" />
@@ -204,9 +204,9 @@ else
                                     Delete
                                 </div>
                             </TemplateColumn>
-                        </QuickGrid>
-                        
+                        </QuickGrid>                       
                         <Paginator State="@_pagination" />
+                        </div>
                     </div>
                 </div>
             </div>

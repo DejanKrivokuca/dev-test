@@ -2658,6 +2658,30 @@ body > .main-wrapper {
     margin-left: 0;
 }
 
+    .btn-base.btn-in-flex {
+        display: inline-flex;
+        align-items: center;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+.btn-base-big-default {
+    border-radius: 9px;
+    color: #fff !important;
+    padding: 15px 30px;
+    transition: 0.6s ease all;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .btn-base-big-default:disabled {
+        background-color: #afb0b3;
+        border-color: #afb0b3;
+    }
 
 @media (max-width: 767.98px) {
     .btn-group-responsive-max-768 {
@@ -6271,7 +6295,7 @@ h6.group-subtitle {
     font-weight: 500;
     margin-bottom: 0px;
     margin-top: 15px;
-    color: #3A4178;
+    color: var(--col-basic-secondary-lighter);
 }
 
 .teams-owned-section {
@@ -7448,6 +7472,14 @@ html body .check-blue, html body div .check-blue, .check-blue {
     bottom: initial;
 }
 
+.v-al-01em-neg {
+    vertical-align: -0.1em !important;
+}
+
+.v-al-02em-neg {
+    vertical-align: -0.2em !important;
+}
+
 .motb-danger-note {
     color: var(--col-white);
     background-color: var(--col-basic-darkest);
@@ -7890,6 +7922,14 @@ ul.blue-dot {
         max-width: 100%;
     }
 }
+
+.table {
+    color: var(--col-white);
+}
+
+    .table td, .table thead, .table th, .table thead th, .table > :not(:last-child) > :last-child > * {
+        border-color: #484a4d;
+    }
 
 .text-info {
     color: var(--col-basic) !important
@@ -8557,5 +8597,5 @@ ul.blue-dot {
 
 /* Group list, official group row for public view */
 tr:has(.group-is-official), tr:has(.group-is-official) td {
-    background-color: #c1f7d0 !important;
+    background-color: #0b361c !important;
 }

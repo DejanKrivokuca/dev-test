@@ -151,7 +151,6 @@
         position: relative;
         display: inline-block;
         font-size: 20px;
-        color: #8B91C1;
         font-weight: 600;
         padding: 15px 25px 15px 50px;
         border-radius: 6px;
@@ -166,8 +165,6 @@
         position: absolute;
         width: 22px;
         height: 22px;
-        background-color: transparent;
-        border: 2px solid #464646;
         border-radius: 50%;
         top: 50%;
         left: 18px;
@@ -180,8 +177,6 @@
         position: absolute;
         width: 20px;
         height: 20px;
-        background-color: #2D5F80;
-        border: 2px solid #2D5F80;
         border-radius: 50%;
         top: 50%;
         left: 19px;
@@ -189,14 +184,6 @@
         transition: transform 400ms ease;
     }
 
-    .individual-group-radio-input-section input[type="radio"]:checked + label::before {
-        border-color: #2D5F80;
-    }
-
-    .individual-group-radio-input-section input[type="radio"]:checked + label {
-        background: #E3F9FF;
-        color: #3A4178;
-    }
 
         .individual-group-radio-input-section input[type="radio"]:checked + label::after {
             transform: translateY(-50%) scale(0.55);
@@ -204,9 +191,7 @@
 
     /* custome radio input css end*/
     .individual-group-radio-input-section {
-        background: #fff;
         padding: 5px;
-        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         border-radius: 6px;
         display: inline-flex;
         width: 100%;
@@ -792,7 +777,7 @@
     /* group create mobile version css start */
     .group-create-section .individual-group-select-section {
         text-align: left;
-        margin-top: 0px;
+        margin-top: 15px;
     }
 
     .group-name-short-name-field-input-label label {
