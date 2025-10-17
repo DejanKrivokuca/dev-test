@@ -17,6 +17,13 @@ namespace Ignyte.MOTB.DataAccess.Users
         Task<List<UserDTO>> FetchListAsync(string? username);
         Task<List<UserDTO>> FetchListAsync(Guid? id);
 
+        /// <summary>
+        /// Fetches only usernames and emails for duplicate prevention.
+        /// Optimized to avoid expensive UserManager calls per user.
+        /// </summary>
+        /// <returns>List of tuples containing (Username, Email)</returns>
+        Task<List<(string Username, string Email)>> FetchUsernamesAndEmailsAsync();
+
         List<UserDTO> FetchList();
         List<UserDTO> FetchList(string? username);
         List<UserDTO> FetchList(Guid? id);

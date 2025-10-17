@@ -2,6 +2,7 @@ using Csla.Configuration;
 
 using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.Components;
+using Ignyte.MOTB.Blazor.Server.Configuration;
 using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.Blazor.Server.Hubs;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
@@ -65,6 +66,35 @@ builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment
 
 // CSLA requires AddHttpContextAccessor
 builder.Services.AddHttpContextAccessor();
+builder.Services.Configure<OpenAiSettings>(builder.Configuration.GetSection(OpenAiSettings.SectionName));
+
+// Register English/US fake data generator service
+builder.Services.AddHttpClient<OpenAIFakeDataGeneratorService>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+    {
+        return new SocketsHttpHandler
+        {
+            // Allow multiple concurrent connections to OpenAI API to enable parallel Fantasy/Traditional execution
+            // Without this, Task.WhenAll would be serialized by connection pool limits (default ~2 connections)
+            MaxConnectionsPerServer = 10,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+        };
+    });
+
+// Register Serbian (latinica) fake data generator service
+builder.Services.AddHttpClient<OpenAISerbianFakeDataGeneratorService>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+    {
+        return new SocketsHttpHandler
+        {
+            // Allow multiple concurrent connections to OpenAI API to enable parallel Fantasy/Traditional execution
+            MaxConnectionsPerServer = 10,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+        };
+    });
+
+// Register factory for service selection based on MOTBEnvironment
+builder.Services.AddScoped<IFakeDataGeneratorServiceFactory, FakeDataGeneratorServiceFactory>();
 
 builder.Services.AddCors(options =>
 {

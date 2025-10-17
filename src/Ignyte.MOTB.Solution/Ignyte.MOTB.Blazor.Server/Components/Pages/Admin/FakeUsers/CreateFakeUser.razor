@@ -1,4 +1,4 @@
-﻿@page "/administrator/createFakeUser"
+@page "/administrator/createFakeUser"
 @attribute [Authorize(Roles = "Administrator")]
 
 @inherits CustomComponentBase
@@ -17,6 +17,9 @@
 @using Ignyte.MOTB.BusinessLayer.TraditionalEntries
 @using Ignyte.MOTB.BusinessLayer.UserRoles
 @using Ignyte.MOTB.BusinessLayer.Users
+@using Ignyte.MOTB.Blazor.Server.Services
+@using Ignyte.MOTB.Blazor.Server.Configuration
+@using Microsoft.Extensions.Options
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
@@ -27,9 +30,10 @@
 
 @inject UserManager<ApplicationUser> ApplicationUserManager
 @inject ILogger<CreateFakeUser> Logger
+@inject IFakeDataGeneratorServiceFactory FakeDataGeneratorFactory
+@inject IOptions<OpenAiSettings> OpenAiSettingsOptions
 
 @inject IDataPortal<FakeUserList> fakeUserListPortal
-@inject IDataPortal<ReadOnlyFakeUserListTotalCount> readOnlyFakeUserListTotalCount
 @inject ViewModel<FakeUserList> vmFakeUserList
 
 @inject IDataPortal<FakeUser> fakeUserPortal
@@ -38,14 +42,11 @@
 @inject ViewModel<UserRole> vmUserRole
 @inject IDataPortal<UserCreateIdentityValidator> userCreateIdentityValidatorDataPortal
 @inject ViewModel<UserCreateIdentityValidator> userCreateIdentityValidator
-@inject ViewModel<UserPasswordValidator> userPasswordValidator 
+@inject ViewModel<UserPasswordValidator> userPasswordValidator
 @inject IDataPortal<UserPasswordValidator> userPasswordValidatorDataPortal
 
 @inject ViewModel<GroupToTournament> vmGroupToTournament
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
-
-@inject ViewModel<GroupPrivate> vmGroupPrivate
-@inject IDataPortal<GroupPrivate> groupPrivatePortal
 
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject IDataPortal<TournamentList> tournamentListPortal
@@ -54,9 +55,7 @@
 @inject IDataPortal<GroupToUser> groupToUserPortal
 
 
-@inject IDataPortal<UserList> userListDataPortal
 @inject IDataPortal<ReadOnlyUserListTotalCount> readOnlyUserListTotalCountDataPortal
-@inject ViewModel<UserList> userListVm
 
 @inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
 @inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
@@ -71,24 +70,38 @@
 
 @inject IDataPortal<GameList> gameListPortal
 
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject IDataPortal<FantasyEntryList> fantasyEntryListPortal
+@inject IDataPortal<TraditionalEntryList> traditionalEntryListPortal
+@inject IDataPortal<ReadOnlyUserUsernameEmailList> readOnlyUserUsernameEmailListPortal
+
 <PageTitle>Select fake user</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vmFakeUser.Model == null || _listTournaments == null)
+
+@if (!IsInteractive)
 {
     <StaticText>
         <div class="container">
-           <p>Loading FakeUser ...</p>
+            <p>Loading FakeUser App...</p>
+        </div>
+    </StaticText>
+}
+else if (vmFakeUser.Model == null || _listTournaments == null)
+{
+    <StaticText>
+        <div class="container">
+            <p>Loading FakeUser Data...</p>
         </div>
     </StaticText>
 }
 else
 {
     <TelerikRootComponent>
-        <section class="individual-group-table-section group-create-section fake-users-content">
+        <section class="individual-group-table-section mt-xl-4 group-create-section fake-users-content">
             <div class="container">
 
-                <div class="row align-items-center mb-5">
+                <div class="row align-items-center mb-4">
                     <div class="col-md-7">
                         <div class="individual-group-section-title">
                             <h4>Create FakeUser</h4>
@@ -103,57 +116,128 @@ else
 
 
                 <div class="row">
-                    <div class="col-md-7">
-                            <div class="container px-0">
-                                <div class="row align-items-center mb-4">
-                                    <div class="col-md-12">
-                                        <div class="individual-group-section-title">
-                                        <h4 class="fs-30px fw-normal total-time-title">
-                                                @{
-                                                    var timeSpentTotalFormated = CreateTimeSpentFormated(TimeSpentToCreateTraditionalEntries.TotalMilliseconds + TimeSpentToCreateFantasyEntries.TotalMilliseconds + TimeSpentToCreateGroups.TotalMilliseconds + TimeSpentToCreateUsers.TotalMilliseconds);
-                                                }
-                                                Total time: <span class="fw-semi-bold total-time-number">@timeSpentTotalFormated</span>
-                                            </h4>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mb-4">Current number of fake users generated: @_existingFakeUsersCount</div>
-                                <div class="row mb-4">
-                                <div class="col-lg-3 d-flex align-items-center mb-1 mb-lg-0">
+                    <div class="col-lg-4 pe-md-5">
+                
+                            <div class="mb-4">Current number of fake users generated: @_existingFakeUsersCount</div>
+                            <div class="row mb-2">
+                                <div class="col-lg-12 col-xl-3 d-flex align-items-center mb-1 mb-lg-0">
                                     <label for="selectTournamentDropDown">Select Tournament: <span class="red-color">*</span></label>
-                                    </div>
-                                <div class="col-lg-9">
+                                </div>
+                            <div class="col-lg-12 col-xl-9">
                                     <select disabled="@_createProcessIsActive" id="selectTournamentDropDown" class="border border-primary shadow w-100 p-3 bg-body-tertiary rounded select-tournament-dropdown" aria-label="Select a tournament" @bind="FakeUserTournamentKey">
-                                     <option selected disabled value=@Guid.Empty>Select a tournament</option>
+                                        <option selected disabled value=@Guid.Empty>Select a tournament</option>
                                         @foreach (var tournament in _listTournaments)
                                         {
                                             <option value="@tournament.Key">@tournament.Name</option>
                                         }
                                     </select>
-                                    </div>
-                                  </div>
-                                <div class="row mb-4">
-                                <div class="col-lg-3 d-flex align-items-center mb-1 mb-lg-0">
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                            <div class="col-lg-5 col-xl-3 d-flex align-items-center mb-1 mb-lg-0">
                                     <label for="numberOfFakeUsers">Number of fake users</label>
-                                    </div>
-                                    <div class="col-lg-4 mb-2 mb-lg-0">
-                                    <input id="numberOfFakeUsers" @bind-value="_numberOfFakeUsersToAdd" @bind-value:event="oninput" class="border border-primary shadow p-3 w-100 bg-body-tertiary rounded col-md-4 input-number-of-fake-users" />
                                 </div>
-                                    <div class="col-lg-5">
-                                    <button title="Create Fake Users" class="btn btn-primary shadow p-3 bg-body-tertiary rounded motb-rounded-btn w-100" @onclick="CreateFakeUsers">Create Fake Users</button>
-                                    </div>
+                                <div class="col-lg-7 col-xl-4 mb-2 mb-lg-0">
+                                    <input id="numberOfFakeUsers" disabled="@_createProcessIsActive" @bind-value="_numberOfFakeUsersToAdd" @bind-value:event="oninput" class="border border-primary shadow p-3 w-100 bg-body-tertiary rounded col-md-4 input-number-of-fake-users" />
                                 </div>
+                                <div class="col-lg-12 mt-3 mt-xl-0 col-xl-5">
+                                    <button disabled="@_createProcessIsActive" class="btn btn-primary shadow p-3 bg-body-tertiary rounded motb-rounded-btn w-100 d-flex align-items-center justify-content-center" @onclick="CreateFakeUsers">
+                                        @if (_createProcessIsActive)
+                                        {
+                                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                            <span>Processing...</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Create Fake Users</span>
+                                        }
+                                    </button>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    @if (OpenAiSettingsOptions?.Value?.Enabled == true)
+                                    {
+                                        var tokenUsage = OpenAiGenerator.TotalTokenUsage;
+                                    <div class="border border-primary rounded p-3 bg-light">
+                                        <h6 class="mb-3 fw-bold c-motb-dark" style="font-size: 1.2rem;">OpenAI Token Usage:</h6>
+                                        <table class="table table-bordered td-table-p-1" style="width: 100%; border-collapse: collapse; font-size: 1.05rem;">
+                                            <tbody>
+                                            <tr>
+                                                <td style="width: 35%;"><strong>Input:</strong></td>
+                                                <td>@tokenUsage.PromptTokens.ToString("N0")</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Output:</strong></td>
+                                                <td>@tokenUsage.CompletionTokens.ToString("N0")</td>
+                                            </tr>
+                                            @if (tokenUsage.CachedTokens > 0)
+                                            {
+                                                <tr>
+                                                    <td><strong>Cached:</strong></td>
+                                                    <td>@tokenUsage.CachedTokens.ToString("N0") <span class="text-success">(@((OpenAiSettingsOptions?.Value?.CachedTokenDiscount ?? 0.50m).ToString("P0")) off)</span></td>
+                                                </tr>
+                                            }
+                                            <tr>
+                                                <td><strong>Total:</strong></td>
+                                                <td>@tokenUsage.TotalTokens.ToString("N0")</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding-top: 6px; padding-bottom: 6px;"><strong>Cost:</strong></td>
+                                                <td style="padding-top: 6px; padding-bottom: 6px;"><span class="fw-bold text-primary">$@tokenUsage.EstimatedCostUSD.ToString("F4")</span></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="mt-2 pt-2" style="font-size: 0.85rem; color: #666;">
+                                            <table class="table table-bordered td-table-p-1" style="width: 100%; border-collapse: collapse;">
+                                                <tbody>
+                                                <tr>
+                                                    <td><strong>Model:</strong></td>
+                                                    <td>@(OpenAiSettingsOptions?.Value?.Model ?? "gpt-4o-mini")</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Pricing:</strong></td>
+                                                    <td>Input: $@(OpenAiSettingsOptions?.Value?.InputPricePer1MTokens.ToString("0.000") ?? "0.150")/1M, Output: $@(OpenAiSettingsOptions?.Value?.OutputPricePer1MTokens.ToString("0.000") ?? "0.600")/1M</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Source:</strong></td>
+                                                    <td><a href="https://platform.openai.com/settings/organization/usage" target="_blank" class="p-0 c-secondary-lighter">https://platform.openai.com/settings/organization/usage</a></td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                     }
+                                </div>
+                            </div>
+
+     
+                    </div>
+
+                    <div class="col-lg-4 fake-users-center-col">
+                        <div class="row align-items-center mb-3">
+                            <div class="col-md-12">
+                                <div class="individual-group-section-title">
+                                    <h4 class="fs-30px fw-normal total-time-title">
+                                        @{
+                                            var timeSpentTotalFormated = CreateTimeSpentFormated(TotalTimeSpent.TotalMilliseconds);
+                                        }
+                                        Total time: <span class="fw-semi-bold total-time-number">@timeSpentTotalFormated</span>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
                                 <div class="mb-2">
-                                    <strong>
+                                    <strong class="fs-6">
                                         @{
                                             var timeSpentUsersFormated = CreateTimeSpentFormated(TimeSpentToCreateUsers.TotalMilliseconds);
                                         }
-                                        Fake users to create: @_numberOfFakeUsersToAdd, created: @_fakeUsersAdded, time spent: @timeSpentUsersFormated
+                                        Fake users to create: @_numberOfFakeUsersToAdd, time spent: @timeSpentUsersFormated
                                     </strong>
                                 </div>
                                 <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <TelerikProgressBar Value="@_progressValueUsers" Max="@MaxValue" AriaLabel="Progress Bar Users">
+                                    <div class="col-12">
+                                    <TelerikProgressBar Value="@_progressValueUsers" Max="@MaxValue" AriaLabel="Progress Bar Users" Class="mb-2">
                                         <ProgressBarLabel Visible="true" Position="ProgressBarLabelPosition.Center">
                                             <Template>
                                                 @{
@@ -163,12 +247,26 @@ else
                                             </Template>
                                         </ProgressBarLabel>
                                     </TelerikProgressBar>
+
+                                        <table class="table table-sm table-bg-color td-table-p-1 table-bordered mb-2 td-al-c">
+                                        <thead>
+                                            <tr>
+                                                <th>Created</th>
+                                                <th>Not created</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@_fakeUsersAdded</td>
+                                                <td>@_fakeUsersNotAdded</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
                                 </div>
-                                </div>
-                                <div class="mb-4">Fake users created: @_fakeUsersAdded</div>
-                                <div class="mb-4">Fake users not created: @_fakeUsersNotAdded</div>
+
                                 <div class="mb-2">
-                                    <strong>
+                                    <strong class="fs-6">
                                         @{
                                             var timeSpentGroupsFormated = CreateTimeSpentFormated(TimeSpentToCreateGroups.TotalMilliseconds);
                                         }
@@ -176,105 +274,160 @@ else
                                     </strong>
                                 </div>
                                 <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <TelerikProgressBar Value="@_progressValueGroups" Max="@MaxValue" AriaLabel="Progress Bar Groups">
+                                    <div class="col-12">
+                                    <TelerikProgressBar Value="@_progressValueGroups" Max="@MaxValue" AriaLabel="Progress Bar Groups" Class="mb-2">
                                         <ProgressBarLabel Visible="true" Position="ProgressBarLabelPosition.Center">
                                             <Template>
                                                 @{
                                                     var percentageGroups = _fakeUsersAdded > 0 ? (100 * _currentRow) / _fakeUsersAdded : 0;
                                                 }
-                                                    @percentageGroups%
+                                                @percentageGroups%
                                             </Template>
                                         </ProgressBarLabel>
                                     </TelerikProgressBar>
-                                </div>
-                                </div>
-                                <div class="mb-4">Number of Public, Fantasy: @_numberOfPublicFantasyGroups</div>
-                                <div class="mb-4">Number of Public, Traditional: @_numberOfPublicTraditionalGroups</div>
-                                <div class="mb-4">Number of Private, Fantasy: @_numberOfPrivateFantasyGroups</div>
-                                <div class="mb-4">Number of Private, Traditional: @_numberOfPrivateTraditionalGroups</div>
 
-                                <div class="mb-4">
-                                    <strong>
+                                        <table class="table table-sm table-bordered table-bg-color td-table-p-1 mb-2 td-al-c-except-first-col">
+                                        <thead>
+                                            <tr>
+                                                <th>Type</th>
+                                                <th>Fantasy</th>
+                                                <th>Traditional</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Public</td>
+                                                <td>@_numberOfPublicFantasyGroups</td>
+                                                <td>@_numberOfPublicTraditionalGroups</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Private</td>
+                                                <td>@_numberOfPrivateFantasyGroups</td>
+                                                <td>@_numberOfPrivateTraditionalGroups</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
+                                </div>
+
+
+                                <div class="mb-2">
+                                    <strong class="fs-6">
                                         @{
                                             var timeSpentTotalEntriesFormated = CreateTimeSpentFormated(TimeSpentToCreateFantasyEntries.TotalMilliseconds + TimeSpentToCreateTraditionalEntries.TotalMilliseconds);
                                         }
-                                        Total entries to create: @(_totalNumberOfFantasyEntries + _totalNumberOfTraditionalEntries), created @(_numberOfFantasyEntriesCreated + _numberOfTraditionalEntriesCreated), time spent: @timeSpentTotalEntriesFormated
+                                        Total entries to create: @(_totalNumberOfFantasyEntries + _totalNumberOfTraditionalEntries), time spent: @timeSpentTotalEntriesFormated
                                     </strong>
                                 </div>
 
                                 <div class="mb-2">
-                                    <strong>
+                                    <strong class="fs-6">
                                         @{
                                             var timeSpentFantasyEntriesFormated = CreateTimeSpentFormated(TimeSpentToCreateFantasyEntries.TotalMilliseconds);
                                         }
-                                        Fantasy entries to create: @_totalNumberOfFantasyEntries, created @_numberOfFantasyEntriesCreated, time spent: @timeSpentFantasyEntriesFormated
+                                        Fantasy entries to create: @_totalNumberOfFantasyEntries, time spent: @timeSpentFantasyEntriesFormated
                                     </strong>
                                 </div>
-                                <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <TelerikProgressBar Value="@_progressValueFantasyEntry" Max="@MaxValue" AriaLabel="Progress Bar Fantasy Entries">
+                                <div class="row mb-2">
+                                    <div class="col-12">
+                                    <TelerikProgressBar Value="@_progressValueFantasyEntry" Max="@MaxValue" AriaLabel="Progress Bar Fantasy Entries" Class="mb-2">
                                         <ProgressBarLabel Visible="true" Position="ProgressBarLabelPosition.Center">
                                             <Template>
                                                 @{
-                                                        var percentageFantasyEntry = _totalNumberOfFantasyEntries > 0 ? (100 * (_numberOfFantasyEntriesCreated + _numberOfFantasyEntriesNotCreated)) / _totalNumberOfFantasyEntries : 0;
+                                                    var percentageFantasyEntry = _totalNumberOfFantasyEntries > 0 ? (100 * (_numberOfFantasyEntriesCreated + _numberOfFantasyEntriesNotCreated)) / _totalNumberOfFantasyEntries : 0;
                                                 }
-                                                    @percentageFantasyEntry%
+                                                @percentageFantasyEntry%
                                             </Template>
                                         </ProgressBarLabel>
                                     </TelerikProgressBar>
+
+                                        <table class="table table-sm table-bordered table-bg-color td-table-p-1 mb-2 td-al-c-except-first-col">
+                                        <thead>
+                                            <tr>
+                                                <th>Processed groups</th>
+                                                <th>Created entries</th>
+                                                <th>Not created entries</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@_numberOfFantasyGroupsProcessed</td>
+                                                <td>@_numberOfFantasyEntriesCreated</td>
+                                                <td>@_numberOfFantasyEntriesNotCreated</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
                                 </div>
-                                </div>
-                                <div class="mb-4">Fantasy groups processed: @_numberOfFantasyGroupsProcessed</div>
-                                <div class="mb-4">Fantasy entries created: @_numberOfFantasyEntriesCreated</div>
-                                <div class="mb-4">Fantasy entries not created: @_numberOfFantasyEntriesNotCreated</div>
+
                                 <div class="mb-2">
-                                    <strong>
+                                    <strong class="fs-6">
                                         @{
                                             var timeSpentTraditionalEntriesFormated = CreateTimeSpentFormated(TimeSpentToCreateTraditionalEntries.TotalMilliseconds);
                                         }
-                                        Traditional entries to create @_totalNumberOfTraditionalEntries, created @_numberOfTraditionalEntriesCreated, time spent: @timeSpentTraditionalEntriesFormated
+                                        Traditional entries to create @_totalNumberOfTraditionalEntries, time spent: @timeSpentTraditionalEntriesFormated
                                     </strong>
                                 </div>
-                                <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <TelerikProgressBar Value="@_progressValueTraditionalEntry" Max="@MaxValue" AriaLabel="Progress Bar Traditional Entries">
+                                <div class="row mb-2">
+                                    <div class="col-12">
+                                    <TelerikProgressBar Value="@_progressValueTraditionalEntry" Max="@MaxValue" AriaLabel="Progress Bar Traditional Entries" Class="mb-2">
                                         <ProgressBarLabel Visible="true" Position="ProgressBarLabelPosition.Center">
                                             <Template>
                                                 @{
                                                     var percentageTraditionalEntry = _totalNumberOfTraditionalEntries > 0 ? (100 * (_numberOfTraditionalEntriesCreated + _numberOfTraditionalEntriesNotCreated)) / _totalNumberOfTraditionalEntries : 0;
                                                 }
-                                                    @percentageTraditionalEntry%
+                                                @percentageTraditionalEntry%
                                             </Template>
                                         </ProgressBarLabel>
                                     </TelerikProgressBar>
+
+                                        <table class="table table-sm table-bordered mb-2 table-bg-color td-table-p-1 td-al-c-except-first-col">
+                                        <thead>
+                                            <tr>
+                                                <th>Processed groups</th>
+                                                <th>Created entries</th>
+                                                <th>Not created entries</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@_numberOfTraditionalGroupsProcessed</td>
+                                                <td>@_numberOfTraditionalEntriesCreated</td>
+                                                <td>@_numberOfTraditionalEntriesNotCreated</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
                                 </div>
                             </div>
-                                <div class="mb-4">Traditional groups processed: @_numberOfTraditionalGroupsProcessed</div>
-                                <div class="mb-4">Traditional entries created: @_numberOfTraditionalEntriesCreated</div>
-                                <div class="mb-4">Traditional entries not created: @_numberOfTraditionalEntriesNotCreated</div>
-                            </div>
-        
+                        </div>
                     </div>
-                    <div class="col-md-4 pt-3 offset-md-1">
-                        <h4 class="mb-3 pt-2 pb-1 c-motb-dark">Some facts:</h4>
-                        <ul class="blue-dot mb-4 ps-3">
-                            <li>User enters number of fake users to create, and selects tournament to use for creating fake users.</li>
-                            <li>Procedure takes data from FakeUser table, and creates new users.</li>
-                            <li>Then procedure takes number of users created, and creates groups by randomly selecting group size, and group type, where 30% of groups are Public, and 30% are Fantasy.</li>
-                            <li>Then procedure takes number of groups created, and creates entries for each user in each group.</li>
-                            <li>Repeating creation of fake users uses new batch of fake users.</li>
-                        </ul>
+                <div class="col-lg-4 ps-md-5">
+                    <h4 class="mb-2 pt-2 pb-1 c-motb-dark">OpenAI facts:</h4>
+                    <ul class="blue-dot mb-2 ps-3">
+                        <li>By default, OpenAI API is used to generated data, which can produce expenses. If for any reason OpenAI does not produce results fallback local random generator is used</li>
+                        <li>AI generates fake users data in blocks defined in application settings (initial 25).</li>
+                        <li>AI generates group data in blocks defined in application settings (initial 25).</li>
+                        <li>AI generates entries data in blocks defined in application settings (initial 25).</li>
+                    </ul>
+                    <h4 class="mb-2 pt-2 pb-1 c-motb-dark">Some facts:</h4>
+                    <ul class="blue-dot mb-2 ps-3">
+                        <li>User enters number of fake users to create, and selects tournament to use for creating fake users.</li>
+                        <li>Procedure takes data from FakeUser table, and creates new users.</li>
+                        <li>Then procedure takes number of users created, and creates groups by randomly selecting group size, and group type, where 30% of groups are Public, and 30% are Fantasy.</li>
+                        <li>Then procedure takes number of groups created, and creates entries for each user in each group.</li>
+                        <li>Repeating creation of fake users uses new batch of fake users.</li>
+                    </ul>
 
-                        <h4 class="mb-3 pt-2 pb-1 c-motb-dark">Some numbers:</h4>
-                        <ul class="blue-dot mb-4 ps-3">
-                            <li>For 5000 users requested currently:</li>
-                            <li>Around 4900 FakeUser generated</li>
-                            <li>Around 800 groups</li>
-                            <li>Around 10.000 Fantasy entries (depending on group spread over Fantasy/Traditional)</li>
-                            <li>Around 25.000 Traditional entries (depending on group spread over Fantasy/Traditional)</li>
-                        </ul>
-                    </div>
+                    <h4 class="mb-3 pt-2 pb-1 c-motb-dark">Some numbers:</h4>
+                    <ul class="blue-dot mb-2 ps-3">
+                        <li>For 5000 users requested currently:</li>
+                        <li>Around 4900 FakeUser generated</li>
+                        <li>Around 800 groups</li>
+                        <li>Around 10.000 Fantasy entries (depending on group spread over Fantasy/Traditional)</li>
+                        <li>Around 25.000 Traditional entries (depending on group spread over Fantasy/Traditional)</li>
+                    </ul>
+                </div>
                 </div>
             </div>
 

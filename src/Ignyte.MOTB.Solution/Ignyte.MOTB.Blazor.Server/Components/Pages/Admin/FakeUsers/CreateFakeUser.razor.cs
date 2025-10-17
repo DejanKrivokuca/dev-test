@@ -1,30 +1,48 @@
-﻿using System.Diagnostics;
-using System.Net;
+using System.Diagnostics;
 
-using Ignyte.MOTB.BusinessLayer.FakeUsers;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.GameTypes;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
-using Ignyte.MOTB.DataAccess.FakeUsers.Query;
-using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.DataAccess.UserRoles;
-using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
+using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataAccess.Users.Query;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataAccess.FantasyEntries.Query;
+using Ignyte.MOTB.DataAccess.Entries.TraditionalEntries.Query;
 using Ignyte.MOTB.DataLayer.Scripts;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Identity;
 
 using Newtonsoft.Json;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 {
-    public partial class CreateFakeUser : CustomComponentBase
+    public partial class CreateFakeUser : CustomComponentBase, IDisposable
     {
+        private IOpenAIFakeDataGeneratorService? _cachedOpenAiGenerator;
+
+        /// <summary>
+        /// Gets the appropriate OpenAI fake data generator service based on the current MOTBEnvironment.
+        /// This property uses the factory to select between English (US) and Serbian (latinica) localized services.
+        /// The service instance is cached for the lifetime of the component to preserve token usage tracking.
+        /// </summary>
+        private IOpenAIFakeDataGeneratorService OpenAiGenerator
+        {
+            get
+            {
+                if (_cachedOpenAiGenerator == null)
+                {
+                    _cachedOpenAiGenerator = FakeDataGeneratorFactory.GetService(Environment);
+                }
+                return _cachedOpenAiGenerator;
+            }
+        }
+
         [Parameter]
         public Guid? Key { get; set; }
 
@@ -35,10 +53,17 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         [CascadingParameter]
         protected bool IsPublicEnvironment { get; set; } = false;
 
-        private TimeSpan TimeSpentToCreateUsers { get; set; }
-        private TimeSpan TimeSpentToCreateGroups { get; set; }
-        private TimeSpan TimeSpentToCreateFantasyEntries { get; set; }
-        private TimeSpan TimeSpentToCreateTraditionalEntries { get; set; }
+        private Stopwatch? _mainStopwatch;
+        private Stopwatch? _usersStopwatch;
+        private Stopwatch? _groupsStopwatch;
+        private Stopwatch? _fantasyStopwatch;
+        private Stopwatch? _traditionalStopwatch;
+
+        private TimeSpan TotalTimeSpent => _mainStopwatch?.Elapsed ?? TimeSpan.Zero;
+        private TimeSpan TimeSpentToCreateUsers => _usersStopwatch?.Elapsed ?? TimeSpan.Zero;
+        private TimeSpan TimeSpentToCreateGroups => _groupsStopwatch?.Elapsed ?? TimeSpan.Zero;
+        private TimeSpan TimeSpentToCreateFantasyEntries => _fantasyStopwatch?.Elapsed ?? TimeSpan.Zero;
+        private TimeSpan TimeSpentToCreateTraditionalEntries => _traditionalStopwatch?.Elapsed ?? TimeSpan.Zero;
 
         private bool IsInteractive { get; set; }
         private List<TournamentToTeam> TournamentToTeams { get; set; } = new List<TournamentToTeam>();
@@ -46,6 +71,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         private Guid? TournamentToTraditionalGameTypeKey { get; set; }
 
         private bool _createProcessIsActive = false;
+        private System.Threading.Timer? _uiUpdateTimer;
 
         private Guid? FakeUserTournamentKey
         {
@@ -109,9 +135,30 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         private List<Game> _tournamentGames = [];
         // Tracks how many entries we have already generated per fake-user and tournament game type.
         private readonly Dictionary<(Guid UserId, Guid TournamentGameTypeKey), int> _entriesPerUserByGameType = new();
+        private readonly Dictionary<Guid, UserPersonaContext> _userContextByUserId = new();
+        private readonly Dictionary<Guid, string> _groupNamesByGroupKey = new();
+        private readonly HashSet<string> _usedFantasyEntryNames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _usedTraditionalEntryNames = new(StringComparer.OrdinalIgnoreCase);
 
+        // Database duplicate prevention - populated once at component initialization
+        private readonly HashSet<string> _existingUsernames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _existingEmails = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _existingGroupNames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _existingGroupShortNames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _existingFantasyEntryNames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _existingTraditionalEntryNames = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Represents a game type option for group generation.
+        /// </summary>
+        /// <param name="GameTypeKey">The unique identifier for the game type.</param>
+        /// <param name="IsFantasy">True if this is a Fantasy game type, false for Traditional.</param>
         private readonly record struct GroupGameTypeOption(Guid GameTypeKey, bool IsFantasy);
 
+        /// <summary>
+        /// Configures the tournament state based on the currently selected tournament.
+        /// Updates master bracket key, entry limits, and enabled group game types.
+        /// </summary>
         private void ConfigureTournamentState()
         {
             _selectedTournament = _listTournaments.FirstOrDefault(t => t.Key == _fakeUsersTournamentKey);
@@ -123,7 +170,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
         /// <summary>
         /// Retrieves the subset of tournaments that are open for entry creation and allow at least one group game mode.
+        /// Filters tournaments to only include those with Fantasy or Traditional group support.
         /// </summary>
+        /// <returns>A list of tournaments ordered by name that support group generation.</returns>
         private async Task<List<Tournament>> LoadValidTournamentsAsync()
         {
             var query = new TournamentListQueryPageObject()
@@ -139,8 +188,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Returns true when the tournament exposes any game type that supports group participation.
+        /// Determines whether the tournament supports group generation for any game type.
+        /// A tournament supports group generation if it has either Fantasy or Traditional group tournaments enabled.
         /// </summary>
+        /// <param name="tournament">The tournament to check for group support.</param>
+        /// <returns>True if the tournament supports Fantasy or Traditional group mode, otherwise false.</returns>
         private static bool TournamentSupportsGroupGeneration(Tournament? tournament)
         {
             if (tournament == null)
@@ -153,7 +205,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
         /// <summary>
         /// Calculates which tournament game types are available to generate fake groups for the current tournament.
+        /// Returns a list of game type options (Fantasy and/or Traditional) that are enabled for group play.
         /// </summary>
+        /// <returns>A read-only list of enabled group game type options.</returns>
         private IReadOnlyList<GroupGameTypeOption> GetEnabledGroupGameTypes()
         {
             var options = new List<GroupGameTypeOption>();
@@ -172,8 +226,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Reserves a slot for the supplied user and game type combination. Returns false if the tournament cap has already been reached.
+        /// Attempts to reserve an entry slot for the specified user and game type combination.
+        /// Validates against the tournament's maximum entries per player limit.
         /// </summary>
+        /// <param name="userId">The unique identifier of the user.</param>
+        /// <param name="tournamentGameTypeKey">The unique identifier of the tournament game type.</param>
+        /// <returns>True if the entry was successfully reserved, false if the tournament cap has been reached or parameters are invalid.</returns>
         private bool TryReserveEntry(Guid userId, Guid? tournamentGameTypeKey)
         {
             if (tournamentGameTypeKey == null || tournamentGameTypeKey == Guid.Empty)
@@ -192,8 +250,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Rolls back a previously reserved slot when entry creation failed.
+        /// Releases a previously reserved entry slot when entry creation fails or needs to be rolled back.
+        /// Decrements the entry count for the user/game type combination or removes the entry if count reaches zero.
         /// </summary>
+        /// <param name="userId">The unique identifier of the user.</param>
+        /// <param name="tournamentGameTypeKey">The unique identifier of the tournament game type.</param>
         private void ReleaseEntryReservation(Guid userId, Guid? tournamentGameTypeKey)
         {
             if (tournamentGameTypeKey == null || tournamentGameTypeKey == Guid.Empty)
@@ -218,8 +279,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Best-effort lookup that maps a logical game type (Fantasy/Traditional) to its tournament-specific row.
+        /// Resolves a logical game type (Fantasy/Traditional) to its tournament-specific game type key.
+        /// Performs a best-effort lookup in the tournament's game type mappings.
         /// </summary>
+        /// <param name="gameTypeKey">The logical game type key to resolve.</param>
+        /// <returns>The tournament-specific game type key if found, otherwise null.</returns>
         private async Task<Guid?> ResolveTournamentGameTypeKeyAsync(Guid? gameTypeKey)
         {
             if (gameTypeKey == null || gameTypeKey == Guid.Empty || _fakeUsersTournamentKey == null ||
@@ -241,70 +305,66 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             }
         }
 
-        /// <summary>
-        /// Executes logic after the component has been rendered.
-        /// </summary>
-        /// <param name="firstRender">
-        /// A boolean value indicating whether this is the first time the component has been rendered.
-        /// </param>
-        /// <returns>
-        /// A <see cref="Task"/> representing the asynchronous operation.
-        /// </returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnInitializedAsync()
         {
-            if (firstRender)
+            try
             {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
+                vmFakeUser.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
+
+                    _listTournaments = await LoadValidTournamentsAsync();
+                    ConfigureTournamentState();
+
+                    _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+                    _fantasyGameTypeKey =
+                        _listGameTypes.FirstOrDefault(gameType => gameType.Name.Equals("Fantasy"))!.Key!
+                            .Value;
+                    _traditionalGameTypeKey =
+                        _listGameTypes.FirstOrDefault(gameType => gameType.Name.Equals("Traditional"))!.Key!.Value;
+
+                    var userListQueryPageObject = new UserListQueryPageObject()
                     {
-                        StateHasChanged();
-                    }
+                        Skip = 0,
+                        Take = int.MaxValue,
+                        FakeUserSearchTerm = "1"
+                    };
+
+                    var jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
+                    _existingFakeUsersCount =
+                        (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
+
+                    await vmFakeUser.RefreshAsync(() => fakeUserPortal.CreateAsync());
+                    await userCreateIdentityValidator.RefreshAsync(() =>
+                        userCreateIdentityValidatorDataPortal.CreateAsync());
+                    await userPasswordValidator.RefreshAsync(() => userPasswordValidatorDataPortal.CreateAsync());
+
+                    // Load existing usernames/emails immediately (not tournament-specific)
+                    await LoadExistingUsernamesAndEmailsAsync();
+
+                    ResetProgress();
                 }
             }
-            return Task.CompletedTask;
-        }
-
-        protected override async Task OnInitializedAsync()
-        {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vmFakeUser.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            _listTournaments = await LoadValidTournamentsAsync();
-            ConfigureTournamentState();
-
-            _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
-            _fantasyGameTypeKey = _listGameTypes.FirstOrDefault(gameType => gameType.Name.Equals("Fantasy"))!.Key!.Value;
-            _traditionalGameTypeKey = _listGameTypes.FirstOrDefault(gameType => gameType.Name.Equals("Traditional"))!.Key!.Value;
-
-            var userListQueryPageObject = new UserListQueryPageObject()
+            catch (Exception ex)
             {
-                Skip = 0,
-                Take = int.MaxValue,
-                FakeUserSearchTerm = "1"
-            };
-
-            string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
-            _existingFakeUsersCount = (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
-
-            await vmFakeUser.RefreshAsync(() => fakeUserPortal.CreateAsync());
-            await userCreateIdentityValidator.RefreshAsync(() => userCreateIdentityValidatorDataPortal.CreateAsync());
-            await userPasswordValidator.RefreshAsync(() => userPasswordValidatorDataPortal.CreateAsync());
-
-            ResetProgress();
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed. {ex.Message}", NotificationTarget.Server);
+                // Optionally log the error
+            }
         }
 
         /// <summary>
-        /// Resets the progress values and steps for various entities, including users, groups, 
-        /// fantasy entries, and traditional entries, to their initial states.
+        /// Resets all progress tracking values and step increments to their initial states.
+        /// Includes progress for users, groups, fantasy entries, and traditional entries.
+        /// Called at the start of the fake user generation process.
         /// </summary>
         private void ResetProgress()
         {
@@ -322,39 +382,52 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Formats the given time, specified in milliseconds, into a string representation
-        /// in the format "HH:mm:ss.fff".
+        /// Formats a time duration in milliseconds into a human-readable string.
         /// </summary>
-        /// <param name="timeSpentInMilliseconds">
-        /// The time duration in milliseconds to be formatted.
-        /// </param>
-        /// <returns>
-        /// A string representing the formatted time in "HH:mm:ss.fff" format.
-        /// </returns>
+        /// <param name="timeSpentInMilliseconds">The time duration in milliseconds to format.</param>
+        /// <returns>A formatted time string in "HH:mm:ss.fff" format (hours:minutes:seconds.milliseconds).</returns>
         private string CreateTimeSpentFormated(double timeSpentInMilliseconds)
         {
-            TimeSpan timeSpent = TimeSpan.FromMilliseconds(timeSpentInMilliseconds);
+            var timeSpent = TimeSpan.FromMilliseconds(timeSpentInMilliseconds);
             return $"{timeSpent.Hours:00}:{timeSpent.Minutes:00}:{timeSpent.Seconds:00}.{timeSpent.Milliseconds:000}";
         }
 
         /// <summary>
-        /// Initiates the process of creating fake users for a tournament.
+        /// Orchestrates the complete fake user generation process for a tournament.
+        /// This is the main entry point that coordinates user creation, group formation, and entry generation.
         /// </summary>
         /// <remarks>
-        /// This method validates the input parameters, clears existing fake user data, and performs the following tasks:
-        /// - Resolves tournament game type keys.
-        /// - Fetches tournament teams and games.
-        /// - Creates fake users in batches.
-        /// - Creates groups and entries for both fantasy and traditional games.
-        /// - Updates the existing fake user count.
+        /// Process flow:
+        /// 1. Validates input parameters (user count, tournament selection)
+        /// 2. Initializes stopwatches and UI update timer for real-time progress tracking
+        /// 3. Resets all counters and clears tracking dictionaries
+        /// 4. Resolves tournament game type keys (Fantasy/Traditional)
+        /// 5. Fetches tournament teams, games, and salary cap information
+        /// 6. Creates fake users in configurable batch sizes
+        /// 7. Creates groups with fake users
+        /// 8. Generates fantasy and traditional entries in parallel
+        /// 9. Updates final fake user count
+        ///
+        /// Performance features:
+        /// - Uses configurable batch sizes from appsettings for optimal API usage
+        /// - Runs fantasy and traditional entry creation in parallel (Task.WhenAll)
+        /// - Updates UI every 250ms via background timer during generation
+        /// - Tracks individual stopwatches for each phase (users, groups, fantasy, traditional)
         /// </remarks>
         /// <exception cref="Exception">
-        /// Thrown when an error occurs during the fake user creation process.
+        /// Thrown when validation fails or an error occurs during any phase of fake user creation.
+        /// All stopwatches are stopped and timers disposed in finally block.
         /// </exception>
-        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        /// <returns>A task representing the asynchronous operation.</returns>
         private async Task CreateFakeUsers()
         {
             _createProcessIsActive = true;
+
+            // Start periodic UI update timer (every 250ms)
+            _uiUpdateTimer = new System.Threading.Timer(async _ =>
+            {
+                await InvokeAsync(StateHasChanged);
+            }, null, TimeSpan.FromMilliseconds(250), TimeSpan.FromMilliseconds(250));
 
             try
             {
@@ -377,9 +450,23 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 ResetTimeSpent();
                 ResetGroupCounters();
                 ResetEntryCounters();
+                _userContextByUserId.Clear();
+
+                // Reset OpenAI token usage counter at the start of fake user generation
+                OpenAiGenerator.ResetTokenUsage();
+
+                // Start main stopwatch - runs continuously until the end
+                _mainStopwatch = Stopwatch.StartNew();
 
                 TournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(_fakeUsersTournamentKey)).ToList();
-                
+
+                // Load tournament-specific existing names to prevent duplicates
+                // Load group data once and reuse it to avoid redundant queries and connection pool exhaustion
+                var (groupList, groupKeys) = await LoadGroupToTournamentDataAsync();
+                LoadExistingGroupNamesAsync(groupList);
+                await LoadExistingFantasyEntryNamesAsync(groupKeys);
+                await LoadExistingTraditionalEntryNamesAsync(groupKeys);
+
                 TournamentToFantasyGameTypeKey = await ResolveTournamentGameTypeKeyAsync(_fantasyGameTypeKey);
                 TournamentToTraditionalGameTypeKey = await ResolveTournamentGameTypeKeyAsync(_traditionalGameTypeKey);
 
@@ -404,7 +491,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
                 _tournamentGames = (await gameListPortal.FetchAsync(_masterBracketKey)).ToList();
 
-                Random rnd = new Random();
+                var rnd = new Random();
 
                 _fakeUsersAdded = 0;
                 _fakeUsersNotAdded = 0;
@@ -415,30 +502,41 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 _progressValueFantasyEntry = 0;
                 _progressValueTraditionalEntry = 0;
 
-                int pageSize = _numberOfFakeUsersToAdd < 10 ? _numberOfFakeUsersToAdd : 10;
-                //int pageSize = 10;
+                // Use batch size from appsettings when AI is enabled, otherwise use smaller batch for fallback
+                var configuredBatchSize = OpenAiSettingsOptions?.Value?.Enabled == true
+                    ? Math.Clamp(OpenAiSettingsOptions.Value.UserProfileBatchSize, 1, 100)
+                    : 10; // Fallback batch size when AI is disabled
+
+                var pageSize = Math.Min(_numberOfFakeUsersToAdd, configuredBatchSize);
+                Logger.LogInformation("[CreateFakeUser] User creation pageSize: {PageSize} (AI Enabled: {AIEnabled}, Configured: {Configured}). Total users to create: {TotalUsers}",
+                    pageSize,
+                    OpenAiSettingsOptions?.Value?.Enabled ?? false,
+                    configuredBatchSize,
+                    _numberOfFakeUsersToAdd);
+
                 var totalCreated = _existingFakeUsersCount;
 
                 //await DatabaseUserRolesController.ForcePushRolesToDataBaseAsync(Logger);
                 var customerRoleId = DatabaseUserRolesController.GetRoleByKey(RoleKeys.Customer).Id;
 
-                var stopwatchUsers = new Stopwatch();
-                stopwatchUsers.Start();
+                // Start users stopwatch - only runs during user creation
+                _usersStopwatch = Stopwatch.StartNew();
 
                 while (totalCreated < (_numberOfFakeUsersToAdd + _existingFakeUsersCount))
                 {
-                    totalCreated = await CreateUsersPaged(pageSize, customerRoleId, stopwatchUsers, totalCreated, rnd);
+                    totalCreated = await CreateUsersPaged(pageSize, customerRoleId, _usersStopwatch, totalCreated, rnd);
                 }
 
-                TimeSpentToCreateUsers = stopwatchUsers.Elapsed;
+                // Stop users stopwatch
+                _usersStopwatch.Stop();
                 await InvokeAsync(StateHasChanged);
-
-                stopwatchUsers.Stop();
 
                 var groups = await CreateGroupsAsync(rnd);
 
-                await CreateFantasyEntriesAsync(groups);
-                await CreateTraditionalEntriesAsync(groups);
+                // Execute Fantasy and Traditional entry creation in parallel since they are independent
+                var fantasyTask = CreateFantasyEntriesAsync(groups);
+                var traditionalTask = CreateTraditionalEntriesAsync(groups);
+                await Task.WhenAll(fantasyTask, traditionalTask);
 
                 var userListQueryPageObject = new UserListQueryPageObject()
                 {
@@ -446,18 +544,28 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                     Take = int.MaxValue,
                     FakeUserSearchTerm = "1"
                 };
-                string jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
+                var jsonData = JsonConvert.SerializeObject(userListQueryPageObject);
                 _existingFakeUsersCount = (await readOnlyUserListTotalCountDataPortal.FetchAsync(jsonData)).TotalCount;
+
+                // Stop main stopwatch
+                _mainStopwatch?.Stop();
+
                 await InvokeAsync(StateHasChanged);
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error creating fake users");
                 TNS.ShowError($"Error creating fake users {ex.Message}", NotificationTarget.Server);
+
+                // Stop main stopwatch on error
+                _mainStopwatch?.Stop();
+
                 throw;
             }
             finally
             {
+                // Stop the UI update timer
+                Dispose();
                 _createProcessIsActive = false;
             }
 
@@ -465,24 +573,40 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         }
 
         /// <summary>
-        /// Resets the time tracking properties related to the creation of fake users, groups, 
-        /// fantasy entries, and traditional entries. This method sets all relevant time spans to zero.
+        /// Resets all stopwatch instances and clears time tracking for the fake user generation process.
+        /// Stops all running stopwatches (main, users, groups, fantasy, traditional) and sets them to null.
+        /// Called at the start of a new generation cycle to ensure clean state.
         /// </summary>
         private void ResetTimeSpent()
         {
-            TimeSpentToCreateUsers = TimeSpan.Zero;
-            TimeSpentToCreateGroups = TimeSpan.Zero;
-            TimeSpentToCreateFantasyEntries = TimeSpan.Zero;
-            TimeSpentToCreateTraditionalEntries = TimeSpan.Zero;
+            _mainStopwatch?.Stop();
+            _usersStopwatch?.Stop();
+            _groupsStopwatch?.Stop();
+            _fantasyStopwatch?.Stop();
+            _traditionalStopwatch?.Stop();
+
+            _mainStopwatch = null;
+            _usersStopwatch = null;
+            _groupsStopwatch = null;
+            _fantasyStopwatch = null;
+            _traditionalStopwatch = null;
         }
 
         /// <summary>
-        /// Resets the counters related to group statistics, including public and private fantasy and traditional groups.
+        /// Disposes of component resources, specifically the UI update timer.
+        /// Called automatically by Blazor framework when the component is destroyed.
         /// </summary>
-        /// <remarks>
-        /// This method initializes the counters for various group types and resets the current row index.
-        /// It is typically used as part of the process to prepare for creating or managing fake users.
-        /// </remarks>
+        public void Dispose()
+        {
+            _uiUpdateTimer?.Dispose();
+            _uiUpdateTimer = null;
+        }
+
+        /// <summary>
+        /// Resets all group-related counters and tracking dictionaries to their initial state.
+        /// Clears counts for public/private fantasy/traditional groups and group name mappings.
+        /// Called at the start of the fake user generation process to ensure clean state.
+        /// </summary>
         private void ResetGroupCounters()
         {
             _numberOfPublicFantasyGroups = 0;
@@ -491,20 +615,200 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             _numberOfPrivateTraditionalGroups = 0;
             _numberOfGroups = 0;
             _currentRow = 0;
+            _groupNamesByGroupKey.Clear();
         }
 
         /// <summary>
-        /// Resets all counters related to fantasy and traditional entries, as well as the tracking of entries per user by game type.
+        /// Loads all existing usernames and emails from AspNetUsers table into HashSets.
+        /// Uses custom DLG ORM via IUserDal to fetch all users.
+        /// Called once at component initialization to prevent username/email duplicates.
+        /// </summary>
+        /// <summary>
+        /// Loads GroupToTournament data once for reuse across multiple Load methods.
+        /// Prevents redundant database queries and reduces connection pool usage.
+        /// </summary>
+        private async Task<(List<GroupToTournament> groups, HashSet<Guid> keys)> LoadGroupToTournamentDataAsync()
+        {
+            if (_fakeUsersTournamentKey == null || _fakeUsersTournamentKey == Guid.Empty)
+            {
+                Logger.LogWarning("[DuplicatePrevention] Cannot load group data - no tournament selected.");
+                return (new List<GroupToTournament>(), new HashSet<Guid>());
+            }
+
+            try
+            {
+                var query = new GroupToTournamentListQueryPageObject()
+                {
+                    Skip = 0,
+                    Take = int.MaxValue,
+                    TournamentKeySearchTerm = _fakeUsersTournamentKey
+                };
+                var jsonData = JsonConvert.SerializeObject(query);
+                var groupToTournaments = await groupToTournamentListPortal.FetchAsync(jsonData, string.Empty);
+                
+                var groupList = groupToTournaments.ToList();
+                var keySet = new HashSet<Guid>(groupList.Select(g => g.Key ?? Guid.Empty).Where(k => k != Guid.Empty));
+
+                Logger.LogInformation("[DuplicatePrevention] Loaded {Count} groups for tournament {TournamentKey}.",
+                    groupList.Count, _fakeUsersTournamentKey);
+
+                return (groupList, keySet);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[DuplicatePrevention] Failed to load group data.");
+                return (new List<GroupToTournament>(), new HashSet<Guid>());
+            }
+        }
+
+        private async Task LoadExistingUsernamesAndEmailsAsync()
+        {
+            try
+            {
+                // Use CSLA DataPortal to fetch username/email data through Business Layer
+                // Optimized method queries only Username and Email fields
+                // Avoids expensive CreateDTOForFetch with UserManager.FindByNameAsync + GetRolesAsync per user
+                // For 5,000 users: 1 query instead of 10,001 queries
+                var usernameEmailList = await readOnlyUserUsernameEmailListPortal.FetchAsync();
+
+                foreach (var item in usernameEmailList)
+                {
+                    if (!string.IsNullOrWhiteSpace(item.Username))
+                        _existingUsernames.Add(item.Username);
+                    if (!string.IsNullOrWhiteSpace(item.Email))
+                        _existingEmails.Add(item.Email);
+                }
+
+                Logger.LogInformation("[DuplicatePrevention] Loaded {UsernameCount} usernames, {EmailCount} emails from database.",
+                    _existingUsernames.Count, _existingEmails.Count);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[DuplicatePrevention] Failed to load existing usernames/emails from database.");
+            }
+        }
+
+        /// <summary>
+        /// Loads all group names and short names for the selected tournament into HashSets.
+        /// Uses pre-loaded GroupToTournament data to avoid redundant database queries.
+        /// </summary>
+        private void LoadExistingGroupNamesAsync(List<GroupToTournament> groupToTournaments)
+        {
+            try
+            {
+                foreach (var gtt in groupToTournaments)
+                {
+                    if (!string.IsNullOrWhiteSpace(gtt.Name))
+                        _existingGroupNames.Add(gtt.Name);
+
+                    if (!string.IsNullOrWhiteSpace(gtt.ShortName))
+                        _existingGroupShortNames.Add(gtt.ShortName);
+                }
+
+                Logger.LogInformation("[DuplicatePrevention] Loaded {NameCount} group names and {ShortNameCount} short names for tournament {TournamentKey}.",
+                    _existingGroupNames.Count, _existingGroupShortNames.Count, _fakeUsersTournamentKey);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[DuplicatePrevention] Failed to load existing group names.");
+            }
+        }
+
+        /// <summary>
+        /// Loads all fantasy entry names for the selected tournament into HashSet.
+        /// Uses pre-loaded GroupToTournament keys to avoid redundant database queries.
+        /// </summary>
+        private async Task LoadExistingFantasyEntryNamesAsync(HashSet<Guid> gttKeys)
+        {
+            if (_fakeUsersTournamentKey == null || _fakeUsersTournamentKey == Guid.Empty)
+            {
+                Logger.LogWarning("[DuplicatePrevention] Cannot load fantasy entry names - no tournament selected.");
+                return;
+            }
+
+            try
+            {
+                // Fetch all fantasy entries and filter by pre-loaded GroupToTournament keys
+                var entryQuery = new FantasyEntryListQueryPageObject()
+                {
+                    Skip = 0,
+                    Take = int.MaxValue
+                };
+                var entryJsonData = JsonConvert.SerializeObject(entryQuery);
+                var allEntries = await fantasyEntryListPortal.FetchAsync(entryJsonData, string.Empty);
+
+                foreach (var entry in allEntries)
+                {
+                    if (entry.TGroupToTournamentKey.HasValue &&
+                        gttKeys.Contains(entry.TGroupToTournamentKey.Value) &&
+                        !string.IsNullOrWhiteSpace(entry.Name))
+                    {
+                        _existingFantasyEntryNames.Add(entry.Name);
+                    }
+                }
+
+                Logger.LogInformation("[DuplicatePrevention] Loaded {Count} fantasy entry names for tournament.",
+                    _existingFantasyEntryNames.Count);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[DuplicatePrevention] Failed to load existing fantasy entry names.");
+            }
+        }
+
+        /// <summary>
+        /// Loads all traditional entry names for the selected tournament into HashSet.
+        /// Uses pre-loaded GroupToTournament keys to avoid redundant database queries.
+        /// </summary>
+        private async Task LoadExistingTraditionalEntryNamesAsync(HashSet<Guid> gttKeys)
+        {
+            if (_fakeUsersTournamentKey == null || _fakeUsersTournamentKey == Guid.Empty)
+            {
+                Logger.LogWarning("[DuplicatePrevention] Cannot load traditional entry names - no tournament selected.");
+                return;
+            }
+
+            try
+            {
+                // Fetch and filter traditional entries using pre-loaded GroupToTournament keys
+                var entryQuery = new TraditionalEntryListQueryPageObject()
+                {
+                    Skip = 0,
+                    Take = int.MaxValue
+                };
+                var entryJsonData = JsonConvert.SerializeObject(entryQuery);
+                var allEntries = await traditionalEntryListPortal.FetchAsync(entryJsonData, string.Empty);
+
+                foreach (var entry in allEntries)
+                {
+                    if (entry.TGroupToTournamentKey.HasValue &&
+                        gttKeys.Contains(entry.TGroupToTournamentKey.Value) &&
+                        !string.IsNullOrWhiteSpace(entry.Name))
+                    {
+                        _existingTraditionalEntryNames.Add(entry.Name);
+                    }
+                }
+
+                Logger.LogInformation("[DuplicatePrevention] Loaded {Count} traditional entry names for tournament.",
+                    _existingTraditionalEntryNames.Count);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[DuplicatePrevention] Failed to load existing traditional entry names.");
+            }
+        }
+
+        /// <summary>
+        /// Resets all entry-related counters and tracking collections to their initial state.
+        /// Clears fantasy and traditional entry statistics, entry reservation tracking, and used entry names.
+        /// Called at the start of the fake user generation process to ensure clean state.
         /// </summary>
         /// <remarks>
-        /// This method clears and reinitializes the following counters:
-        /// - Total number of fantasy entries and groups.
-        /// - Number of fantasy groups processed.
-        /// - Number of fantasy entries created and not created.
-        /// - Total number of traditional entries and groups.
-        /// - Number of traditional groups processed.
-        /// - Number of traditional entries created and not created.
-        /// Additionally, it clears the dictionary tracking entries per user by game type.
+        /// Resets the following:
+        /// - Fantasy: total entries, groups, processed count, created/not created counts
+        /// - Traditional: total entries, groups, processed count, created/not created counts
+        /// - Entry reservations per user per game type (for tournament entry limit enforcement)
+        /// - Used entry names for both fantasy and traditional (for uniqueness validation)
         /// </remarks>
         private void ResetEntryCounters()
         {
@@ -521,20 +825,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             _numberOfTraditionalEntriesNotCreated = 0;
 
             _entriesPerUserByGameType.Clear();
+            _usedFantasyEntryNames.Clear();
+            _usedTraditionalEntryNames.Clear();
         }
     }
 
 
-    /// <summary>
-    /// Represents a group of users associated with a tournament, including details about the group size,
-    /// tournament association, and user-specific configurations.
-    /// </summary>
-    /// <remarks>
-    /// This class is used to manage and organize groups of users participating in tournaments. 
-    /// It includes properties to define the group size, maximum number of entries per user, 
-    /// and whether the group is public or fantasy-based. Additionally, it maintains a list of user IDs 
-    /// associated with the group.
-    /// </remarks>
     class GroupTournamentWithUsers
     {
         public Guid GroupKey { get; set; }
@@ -543,6 +839,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         public int MaxNumberOfEntriesPerUser { get; set; }
         public bool IsPublic { get; set; }
         public bool IsFantasy { get; set; }
-        public List<Guid> UserIds { get; set; } = new List<Guid>();
+        public List<Guid> UserIds { get; set; } = [];
     }
 }
+
+
+
+
+
+

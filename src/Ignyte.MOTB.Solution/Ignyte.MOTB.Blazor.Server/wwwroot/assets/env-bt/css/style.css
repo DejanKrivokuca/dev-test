@@ -325,6 +325,10 @@ body > .main-wrapper {
         width: 100%;
     }
 
+.banner-marquee-info {
+    padding: 6px 0 4px 0 !important;
+}
+
 @media (max-width: 1399.98px) {
     .main-banner-image img {
         object-position: 40% center;
@@ -3336,8 +3340,16 @@ body > .main-wrapper {
     .input-number-of-fake-users.border-primary {
         border: solid 1px #008aa8 !important;
     }
-/* fake users end */
 
+.k-progressbar {
+    background-color: gray;
+}
+
+.fake-users-center-col .table-bg-color {
+    background-color: var(--col-black);
+}
+
+/* fake users end */
 
 .pricing-title-text h5 {
     color: #fff;
@@ -7490,6 +7502,10 @@ html body .check-blue, html body div .check-blue, .check-blue {
     color: var(--col-basic-dark) !important;
 }
 
+.c-secondary-lighter {
+    color: var(--col-basic-secondary-lighter) !important;
+}
+
 .motb-danger-note .c-red-dark {
     color: var(--col-basic) !important;
 }
@@ -7831,6 +7847,22 @@ ul.blue-dot {
     }
 }
 
+/* MD Up */
+@media (min-width: 768px) {
+
+    .mt-md-up-neg-1 {
+        margin-top: -0.25rem !important;
+    }
+
+    .mt-md-up-neg-2 {
+        margin-top: -0.5rem !important;
+    }
+
+    .mt-md-up-neg-3 {
+        margin-top: -1rem !important;
+    }
+}
+
 @media (max-width: 767.98px) {
     .px-4-down-md {
         padding-right: 1.5rem !important;
@@ -7927,14 +7959,41 @@ ul.blue-dot {
     color: var(--col-white);
 }
 
-    .table td, .table thead, .table th, .table thead th, .table > :not(:last-child) > :last-child > * {
+    .table td, .table tr, .table thead, .table th, .table thead th, .table > :not(:last-child) > :last-child > * {
         border-color: #484a4d;
     }
+
+    .table > :not(caption) > * > * {
+        padding: initial;
+    }
+
+.td-table-py-1 > tbody > tr > td,
+.td-table-py-1 > thead > tr > th {
+    padding: 0.25rem 0;
+}
+
+.td-table-p-1 > tbody > tr > td,
+.td-table-p-1 > thead > tr > th {
+    padding: 0.25rem;
+}
+
+.td-al-c > tbody > tr > td,
+.td-al-c > thead > tr > th {
+    text-align: center;
+}
+
+.td-al-c-except-first-col > tbody > tr > td:not(:first-child),
+.td-al-c-except-first-col > thead > tr > th:not(:first-child) {
+    text-align: center;
+}
 
 .text-info {
     color: var(--col-basic) !important
 }
 
+.bg-light {
+    background-color: var(--col-darker-gray) !important;
+}
 
 .border-primary {
     border-color: var(--col-basic) !important

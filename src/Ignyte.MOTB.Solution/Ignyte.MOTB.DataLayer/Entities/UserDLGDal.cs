@@ -263,12 +263,30 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     }
                 }
             }
-            
+
             return userDTOs;
         }
 
         /// <summary>
-        /// 
+        /// Fetches only usernames and emails for duplicate prevention.
+        /// Optimized to avoid expensive UserManager calls (FindByNameAsync, GetRolesAsync) per user.
+        /// Directly queries TIdentityUser table without CreateDTOForFetch transformation.
+        /// For 5,000 users: 1 query instead of 10,001 queries.
+        /// </summary>
+        public async Task<List<(string Username, string Email)>> FetchUsernamesAndEmailsAsync()
+        {
+            var dbUsers = await TIdentityUser.SelectAllAsync();
+
+            return dbUsers
+                .Select(u => (
+                    Username: u.Username ?? string.Empty,
+                    Email: u.Email ?? string.Empty
+                ))
+                .ToList();
+        }
+
+        /// <summary>
+        ///
         /// </summary>
         /// <param name="username"></param>
         /// <returns></returns>
@@ -1346,7 +1364,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
         private UserDTO CreateDTOForFetch(TIdentityUser dbUser)
         {
             var user = _userManager.FindByNameAsync(dbUser.Username).GetAwaiter().GetResult();
-
 
             var activeRole = string.Empty;
             if (user != null)

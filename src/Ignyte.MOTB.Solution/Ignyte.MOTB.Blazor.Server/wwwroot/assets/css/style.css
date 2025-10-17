@@ -3273,6 +3273,17 @@ body > .main-wrapper {
     }
 
 /* custome radio input css end*/
+
+/* fake users start */
+.k-progressbar {
+    background-color: lightgray;
+}
+
+.fake-users-center-col .table-bg-color {
+    background-color: #fff;
+}
+/* fake users end */
+
 .pricing-title-text h5 {
     color: #3A4178;
     font-size: 33px;
@@ -7694,6 +7705,22 @@ ul.blue-dot {
     }
 }
 
+/* MD Up */
+@media (min-width: 768px) {
+
+    .mt-md-up-neg-1 {
+        margin-top: -0.25rem !important;
+    }
+
+    .mt-md-up-neg-2 {
+        margin-top: -0.5rem !important;
+    }
+
+    .mt-md-up-neg-3 {
+        margin-top: -1rem !important;
+    }
+}
+
 @media (max-width: 767.98px) {
     .px-4-down-md {
         padding-right: 1.5rem !important;
@@ -7783,6 +7810,30 @@ ul.blue-dot {
 
 .text-primary {
     color: #008cd6 !important;
+}
+
+.table > :not(caption) > * > * {
+    padding: initial;
+}
+
+.td-table-py-1 > tbody > tr > td,
+.td-table-py-1 > thead > tr > th {
+    padding: 0.25rem 0;
+}
+
+.td-table-p-1 > tbody > tr > td,
+.td-table-p-1 > thead > tr > th {
+    padding: 0.25rem;
+}
+
+.td-al-c > tbody > tr > td,
+.td-al-c > thead > tr > th {
+    text-align: center;
+}
+
+.td-al-c-except-first-col > tbody > tr > td:not(:first-child),
+.td-al-c-except-first-col > thead > tr > th:not(:first-child) {
+    text-align: center;
 }
 
 .text-bg-primary,
