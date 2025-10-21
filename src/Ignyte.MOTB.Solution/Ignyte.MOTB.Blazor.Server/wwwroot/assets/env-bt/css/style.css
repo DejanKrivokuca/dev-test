@@ -7506,6 +7506,15 @@ html body .check-blue, html body div .check-blue, .check-blue {
     color: var(--col-basic-secondary-lighter) !important;
 }
 
+.c-txt-link-hover-underline {
+    color: var(--col-basic-secondary-lighter) !important;
+}
+
+    .c-txt-link-hover-underline:hover {
+        color: var(--col-basic-secondary-lighter) !important;
+        text-decoration: underline;
+    }
+
 .motb-danger-note .c-red-dark {
     color: var(--col-basic) !important;
 }
@@ -8138,9 +8147,14 @@ ul.blue-dot {
     background-color: var(--col-body-bg);
 }
 
+.modal-footer {
+    background-color: var(--col-body-bg);
+}
+
 .modal-content {
-    background-color: #F1F2F9;
+    background-color: var(--col-body-bg);
     border-radius: 0.75rem;
+    border: solid 1px var(--col-dark-gray);
 }
 
 .modal-header {
@@ -8259,6 +8273,12 @@ ul.blue-dot {
 .bracket-image:hover img + .icon-hover {
     opacity: 0.5;
 }
+
+.btn.disabled, .btn:disabled, fieldset:disabled .btn {
+    pointer-events: none;
+    opacity: .3;
+}
+
 /* bootstrap mod end */
 
 

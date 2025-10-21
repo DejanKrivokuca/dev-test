@@ -231,28 +231,28 @@ else
                 <div class="modal-body body-page-color">
                     <div class="text-center">
                         <h4 class="c-dark mb-3">Are You sure that You want to delete user @_usernameForDelete ?</h4>
-                        <div class="d-inline-block py-3 form-check-group">
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
-                                <label class="form-check-label" for="delete">Yes</label>
+                        <div class="py-3 form-check-group">
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
-                                <label class="form-check-label" for="notDelete">No</label>
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
                     <button type="button"
-                            class="btn btn-danger"
+                            class="btn btn-danger px-4"
                             data-bs-dismiss="modal"
                             disabled="@_deleteDisabled"
                             @onclick="@(async () => await DeleteUserAsync(_userIdForDelete))">
                         Delete
                     </button>
                     <button type="button"
-                            class="btn btn-primary"
+                            class="btn btn-success px-4"
                             data-bs-dismiss="modal">
                         Cancel
                     </button>
@@ -278,28 +278,28 @@ else
                 <div class="modal-body body-page-color">
                     <div class="text-center">
                         <h4 class="c-dark mb-3">Are You sure that You want to delete all fake users ?</h4>
-                        <div class="d-inline-block py-3 form-check-group">
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="deleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="true" @onchange="OnAllFakeUsersRadioChange" />
-                                <label class="form-check-label" for="deleteAllFakeUsers">Yes</label>
+                        <div class="py-3 form-check-group">
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="deleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="true" @onchange="OnAllFakeUsersRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="deleteAllFakeUsers">Yes</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="notDeleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="false" @onchange="OnAllFakeUsersRadioChange" checked="@(!_confirmDeleteAllFakeUsers)" />
-                                <label class="form-check-label" for="notDeleteAllFakeUsers">No</label>
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDeleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="false" @onchange="OnAllFakeUsersRadioChange" checked="@(!_confirmDeleteAllFakeUsers)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDeleteAllFakeUsers">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
                     <button type="button"
-                            class="btn btn-danger"
+                            class="btn btn-danger px-4"
                             data-bs-dismiss="modal"
                             disabled="@_deleteAllFakeUsersDisabled"
                             @onclick="@(async () => await DeleteAllFakeUsersAsync())">
                         Delete
                     </button>
                     <button type="button"
-                            class="btn btn-primary"
+                            class="btn btn-success px-4"
                             data-bs-dismiss="modal">
                         Cancel
                     </button>
@@ -325,28 +325,28 @@ else
                 <div class="modal-body body-page-color">
                     <div class="text-center">
                         <h4 class="c-dark mb-3">Are You sure that You want to delete fake users for tournament @_fakeUserTournamentNameForDelete ?</h4>
-                        <div class="d-inline-block py-3 form-check-group">
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="deleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="true" @onchange="OnFakeUsersForTournamentRadioChange" />
-                                <label class="form-check-label" for="delete">Yes</label>
+                        <div class="py-3 form-check-group">
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="deleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="true" @onchange="OnFakeUsersForTournamentRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input-lg" type="radio" id="notDeleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="false" @onchange="OnFakeUsersForTournamentRadioChange" checked="@(!_confirmDeleteFakeUsersForTournament)" />
-                                <label class="form-check-label" for="notDelete">No</label>
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDeleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="false" @onchange="OnFakeUsersForTournamentRadioChange" checked="@(!_confirmDeleteFakeUsersForTournament)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
                     <button type="button"
-                            class="btn btn-danger"
+                            class="btn btn-danger px-4"
                             data-bs-dismiss="modal"
                             disabled="@_deleteFakeUsersForTournamentDisabled"
                             @onclick="@(async () => await DeleteFakeUsersByTournamentAsync())">
                         Delete
                     </button>
                     <button type="button"
-                            class="btn btn-primary"
+                            class="btn btn-success px-4"
                             data-bs-dismiss="modal">
                         Cancel
                     </button>
