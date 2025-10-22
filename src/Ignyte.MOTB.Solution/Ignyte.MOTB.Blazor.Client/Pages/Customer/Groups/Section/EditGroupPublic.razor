@@ -1,5 +1,4 @@
-﻿@* <h3>EditGroupPublic</h3> *@
-@inherits CustomComponentBase
+﻿@inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Groups
@@ -7,93 +6,90 @@
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<GameTypeList> gameTypeListPortal
-@inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject ILogger<EditGroupPublic> Logger
 
 @inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
-
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject ViewModel<GroupToTournament> vmGroupToTournament
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vmGroupToTournament.Model == null)
+@if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+   <StaticText>
+       <p>Loading Group App...</p>
+   </StaticText>
+}
+else if (vmGroupToTournament.Model == null)
+{
+    <StaticText>
+        <h4><p>Loading Group Data ...</p></h4>
+    </StaticText>
 }
 else
 {
-    <TelerikRootComponent>
-        <div class="col-md-6 mb-4">
-            <div class="group-name-short-name-field-input-label">
-                <label for="">@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.Name).FriendlyName)<span class="red-color">*</span></label>
-                <TextInput Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.Name))"></TextInput>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="group-name-short-name-field-input-label">
-                <label for="">@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.ShortName).FriendlyName)<span class="red-color">*</span></label>
-                <TextInput Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.ShortName))"></TextInput>
-            </div>
-        </div>
-        <div class="col-12">
-            <div class="url-text">
-                <h5>URL: www.masterofthebracket.com/@vmGroupToTournament.Model.ShortName</h5>
-            </div>
-        </div>
-        <div class="tournament-names-section">
-            <h5>Select Tournament: <span class="red-color">*</span></h5>
-            <select class="form-select mt-3" aria-label="Select a tournament" @bind="vmGroupToTournament.Model.TTournamentKey">
-                <option selected disabled>Select a tournament</option>
-                @foreach (var tournament in listTournaments)
-                {
-                    <option value="@tournament.Key">@tournament.Name</option>
-                }
-            </select>
-            <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TTournamentKey))"></CSLAMessages>
-        </div>
+   <div class="col-md-6 mb-4">
+       <div class="group-name-short-name-field-input-label">
+           <label for="">@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.Name).FriendlyName)<span class="red-color">*</span></label>
+           <TextInput Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.Name))"></TextInput>
+       </div>
+   </div>
+   <div class="col-md-6 mb-4">
+       <div class="group-name-short-name-field-input-label">
+           <label for="">@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.ShortName).FriendlyName)<span class="red-color">*</span></label>
+           <TextInput Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.ShortName))"></TextInput>
+       </div>
+   </div>
+   <div class="col-12">
+       <div class="url-text">
+           <h5>URL: www.masterofthebracket.com/@vmGroupToTournament.Model.ShortName</h5>
+       </div>
+   </div>
+   <div class="tournament-names-section">
+       <h5>Select Tournament: <span class="red-color">*</span></h5>
+       <select class="form-select mt-3" aria-label="Select a tournament" @bind="vmGroupToTournament.Model.TTournamentKey">
+           <option selected disabled>Select a tournament</option>
+           @foreach (var tournament in listTournaments)
+           {
+               <option value="@tournament.Key">@tournament.Name</option>
+           }
+       </select>
+       <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TTournamentKey))"></CSLAMessages>
+   </div>
 
-        <div class="dropdown-section mt-2">
-            <div class="row">
-                <div class="col-lg-6 col-md-12">
-                    <h5>Select a Game Type: <span class="red-color">*</span></h5>
-                    <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
-                        <option selected disabled>Select a game type</option>
-                        @foreach (var gameType in listGameTypes)
-                        {
-                            <option value="@gameType.Key">@gameType.Name</option>
-                        }
-                    </select>
-                    <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TGameTypeKey))"></CSLAMessages>
-                </div>
-                <div class="col-lg-6 col-md-12">
-                    <div class="group-name-short-name-field-input-label">
-                        <label for="">Max Entries per Player<span class="red-color">*</span></label>
-                        <input @bind-value="vmGroupToTournament.Model.MaxEntriesPerPlayer"
-                               @bind-value:event="oninput"
-                               type="number"
-                               step="1"
-                               label="Max Entries Per Player" />
-                    </div>
-                    <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.MaxEntriesPerPlayer))"></CSLAMessages>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-12">
-            <div class="group-create-cancel-create-btn">
-                <a class="back-btn mb-3" title="Back to Groups" href="/customer/dashboard">Back to Groups</a>
-                <button class="create-btn mb-3" title="Save Group" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">Save group</button>
-            </div>
-        </div>
-    </TelerikRootComponent>
+   <div class="dropdown-section mt-2">
+       <div class="row">
+           <div class="col-lg-6 col-md-12">
+               <h5>Select a Game Type: <span class="red-color">*</span></h5>
+               <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
+                   <option selected disabled>Select a game type</option>
+                   @foreach (var gameType in listGameTypes)
+                   {
+                       <option value="@gameType.Key">@gameType.Name</option>
+                   }
+               </select>
+               <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TGameTypeKey))"></CSLAMessages>
+           </div>
+           <div class="col-lg-6 col-md-12">
+               <div class="group-name-short-name-field-input-label">
+                   <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                   <input @bind-value="vmGroupToTournament.Model.MaxEntriesPerPlayer"
+                          @bind-value:event="oninput"
+                          type="number"
+                          step="1"
+                          label="Max Entries Per Player"/>
+               </div>
+               <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.MaxEntriesPerPlayer))"></CSLAMessages>
+           </div>
+       </div>
+   </div>
+   <div class="col-md-12">
+       <div class="group-create-cancel-create-btn">
+           <a class="back-btn mb-3" title="Back to Groups" href="/customer/dashboard">Back to Groups</a>
+           <button class="create-btn mb-3" title="Save Group" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">Save group</button>
+       </div>
+   </div>
 
 }

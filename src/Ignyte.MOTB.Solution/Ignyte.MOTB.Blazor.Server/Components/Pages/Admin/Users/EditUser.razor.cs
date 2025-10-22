@@ -1,9 +1,6 @@
 ﻿
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
-using Telerik.Blazor.Components;
-using Microsoft.AspNetCore.Components.Authorization;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
@@ -48,42 +45,31 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnInitializedAsync()
         {
-            if (firstRender)
+            try
             {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
+                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
 
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
+                    await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
                 }
             }
-
-            return Task.CompletedTask;
-        }
-
-        protected override async Task OnInitializedAsync()
-        {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
     }
 }

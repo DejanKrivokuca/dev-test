@@ -5,10 +5,8 @@ using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
-using Ignyte.TournamentBracket.Blazor;
 
 using Microsoft.AspNetCore.Components;
-
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
@@ -23,52 +21,79 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
         private async Task DeleteGroup(Guid? key)
         {
             if (key == null) return;
-            vmGroupToTournament.Model.Delete();
-            await vmGroupToTournament.SaveAsync();
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
+            try
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
+                vmGroupToTournament.Model.Delete();
+                await vmGroupToTournament.SaveAsync();
 
-            return Task.CompletedTask;
+                if (vmGroupToTournament.Exception == null)
+                {
+                    NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/administrator/dashboard",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successDelete"] = true
+                                    }));
+                }
+                else
+                {
+                    Logger.LogError("Country delete failed: {ExceptionObject}", vmGroupToTournament.Exception.Message);
+                    TNS.ShowError($"Country delete failed: {vmGroupToTournament.ViewModelErrorText}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError("Country delete failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Country delete failed: {ex.Message}");
+            }
         }
 
         protected override async Task OnInitializedAsync()
         {
-            await base.OnInitializedAsync();
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            try
+            {
+                await base.OnInitializedAsync();
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-            vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-            listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
-            listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-            await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
 
-            //This is only for create new group
-            vmGroupToTournament.Model.EntryPaymentMethod = string.Empty;
-            vmGroupToTournament.Model.EntryPrice = 0.00m;
-            vmGroupToTournament.Model.MaxEntriesPerPlayer = 1;
-            vmGroupToTournament.Model.IncludesPrizePool = false;
-            //
-            
-            _currentOperation = PageOperation.Add;
+                    listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
+                    listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
+
+                    await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
+
+                    //This is only for create new group
+                    vmGroupToTournament.Model.EntryPaymentMethod = string.Empty;
+                    vmGroupToTournament.Model.EntryPrice = 0.00m;
+                    vmGroupToTournament.Model.MaxEntriesPerPlayer = 1;
+                    vmGroupToTournament.Model.IncludesPrizePool = false;
+                    //
+
+                    _currentOperation = PageOperation.Add;
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
 
         public async Task ClickSave()

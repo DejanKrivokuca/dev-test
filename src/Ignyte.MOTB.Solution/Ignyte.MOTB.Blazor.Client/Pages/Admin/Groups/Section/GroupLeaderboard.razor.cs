@@ -1,4 +1,6 @@
 ﻿using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
+
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
@@ -6,10 +8,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
     public partial class GroupLeaderboard
     {
         [Parameter] public Guid? GroupKey { get; set; }
-        public List<GroupLeaderboardUser> listGroupLeadeboardUser = new List<GroupLeaderboardUser>();
-        int LeaderboardUsersNumber = 5;
+        public List<GroupLeaderboardUser> listGroupLeaderboardUser = [];
+        private const int LeaderboardUsersNumber = 5;
 
         private string _renderMode = "unknown";
+        private bool IsInteractive { get; set; }
 
         #region Component Events
 
@@ -22,11 +25,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                var groupLeaderboardUsersAll = (await groupLeaderboardUserListPortal.FetchAsync(GroupKey)).ToList();
-                listGroupLeadeboardUser = groupLeaderboardUsersAll.Take(LeaderboardUsersNumber).ToList();
 
-                var currentUserId = await GetUserId();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    var groupLeaderboardUsersAll = (await groupLeaderboardUserListPortal.FetchAsync(GroupKey)).ToList();
+                    listGroupLeaderboardUser = groupLeaderboardUsersAll.Take(LeaderboardUsersNumber).ToList();
 
+                    var currentUserId = await GetUserId();
+                }
             }
             catch (Exception ex)
             {
@@ -36,23 +43,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-            return Task.CompletedTask;
-        }
-
         #endregion
     }
-
-
 }

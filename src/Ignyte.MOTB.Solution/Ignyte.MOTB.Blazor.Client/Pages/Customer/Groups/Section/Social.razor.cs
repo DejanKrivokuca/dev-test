@@ -77,7 +77,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                StateHasChanged();
+                await InvokeAsync(() => StateHasChanged());
                 if (messageListViewModel.Model != null)
                 {
                     return GridItemsProviderResult.From(
@@ -130,12 +130,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// Inbound message
+        /// Handles the event triggered when a new message is received in the chat.
         /// </summary>
-        private void MessageReceived()
+        /// <remarks>
+        /// This method ensures that UI updates are performed on the Blazor Dispatcher
+        /// and refreshes the message list grid to display the latest messages.
+        /// </remarks>
+        private async void MessageReceived()
         {
-            // Inform blazor the UI needs updating
-            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+            // Ensure UI updates are performed on the Blazor Dispatcher
+            await InvokeAsync(async () =>
+            {
+                // Inform Blazor the UI needs updating
+                await _messageListGrid.RefreshDataAsync();
+            });
         }
 
         /// <summary>

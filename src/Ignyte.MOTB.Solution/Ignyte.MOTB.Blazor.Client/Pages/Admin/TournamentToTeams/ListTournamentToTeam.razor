@@ -6,6 +6,10 @@
 @inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
 @inject IDataPortal<ReadOnlyTournamentToTeamListTotalCount> readOnlyTournamentToTeamListTotalCount
 @inject ViewModel<TournamentToTeamList> vm
+
+@inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
+@inject ViewModel<TournamentToTeam> vmTournamentToTeam
+
 @inject ILogger<ListTournamentToTeam> Logger
 
 
@@ -16,11 +20,6 @@
 }
 else
 {
-    @* @attribute [StreamRendering] *@
-    @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-    @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-    @* @rendermode InteractiveServer *@
-    @* @rendermode InteractiveWebAssembly *@
     @rendermode InteractiveAuto
 
     <PageTitle>TournamentToTeams</PageTitle>

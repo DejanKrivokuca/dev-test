@@ -4,9 +4,7 @@
 
 @inherits CustomComponentBase
 
-@inject IJSRuntime JS
 @inject IDataPortal<UserList> userListPortal
-@inject ViewModel<UserList> vmUserList
 
 @inject IDataPortal<Group> groupPortal
 
@@ -17,7 +15,6 @@
 @inject IDataPortal<ReadOnlyGroupUserInviteListTotalCount> readOnlyGroupUserInviteListTotalCount
 @inject ViewModel<GroupUserInviteList> vmGroupUserInviteList
 @inject ILogger<Members> Logger
-@inject AuthenticationStateProvider AuthenticationStateProvider
 
 <!-- Global Loader Overlay -->
 @if (_isLoading)
@@ -31,11 +28,19 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vmGroupUserInviteList.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Members...</p>
+            <p>Loading Members App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vmGroupUserInviteList.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Members Data...</p>
         </h4>
     </StaticText>
 }
@@ -329,7 +334,4 @@ else
             </div>
         </div>
     </div>
-
 }
-
-    

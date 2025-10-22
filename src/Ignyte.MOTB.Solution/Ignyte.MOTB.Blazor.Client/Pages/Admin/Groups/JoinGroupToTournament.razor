@@ -62,7 +62,7 @@ else
                                 <h5>Tournament: <span class="red-color">*</span></h5>
                                 <select class="form-select mt-3" @onchange="TournamentChanged">
                                     <option selected value="@(Guid.Empty)" disabled>Select a tournament</option>
-                                    @foreach (var tournament in tournamentList)
+                                    @foreach (var tournament in _tournamentList)
                                     {
                                         <option value="@tournament.Key">@tournament.Name</option>
                                     }
@@ -75,7 +75,7 @@ else
                                 <h5>Game Type: <span class="red-color">*</span></h5>
                                 <select class="form-select mt-3" @bind="vm.Model.TGameTypeKey">
                                     <option selected value="@(Guid.Empty)" disabled>Select a game type</option>
-                                    @foreach (var gameType in gameTypeList)
+                                    @foreach (var gameType in _gameTypeList)
                                     {
                                         <option value="@gameType.Key">@gameType.Name</option>
                                     }
@@ -96,7 +96,7 @@ else
                             </div>
                             <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.MaxEntriesPerPlayer))"></CSLAMessages>
                         </div>
-                        @if (matchingGroup?.IsPublic != null && !matchingGroup.IsPublic.Value)
+                        @if (_matchingGroup?.IsPublic != null && !_matchingGroup.IsPublic.Value)
                         {
 
                             @if (vm.Model.IncludesPrizePool)

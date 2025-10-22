@@ -11,13 +11,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
     public partial class Dashboard : CustomComponentBase
     {
         [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "successDelete")]
+        public bool SuccessDelete { get; set; } = false;
 
         private AuthenticationState authState = null!;
         private string _renderMode = "unknown";
         private Guid currentUserId = Guid.Empty;
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
         private string GetClaim(string claimType)
         {
@@ -45,6 +49,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
             catch (Exception ex)
             {
                 Logger.LogError("Failed to get roles {ExceptionObject}", ex.Message);
+                TNS.ShowError($"Failed to get roles {ex.Message}");
             }
 
             return roles;
@@ -56,26 +61,40 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
-            await base.OnInitializedAsync();
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-            authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            try
             {
-                IsInteractive = true;
+                await base.OnInitializedAsync();
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+                authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
 
-                currentUserId = await GetUserId();
-                Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
-                await LoadGroups(string.Empty);
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    currentUserId = await GetUserId();
+                    Logger.LogInformation("User {CurrentUserId} accessed dashboard.", currentUserId);
+                    await LoadGroups(string.Empty);
+
+                    if (SuccessSave)
+                    {
+                        TNS.ShowSuccess("Successfully saved group");
+                    }
+
+                    if (SuccessDelete)
+                    {
+                        TNS.ShowSuccess("Successfully delete group");
+                    }
+                }
             }
-
-            if (successSave)
+            catch (Exception ex)
             {
-                TNS.ShowSuccess("Successfully saved group");
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
             }
         }
 

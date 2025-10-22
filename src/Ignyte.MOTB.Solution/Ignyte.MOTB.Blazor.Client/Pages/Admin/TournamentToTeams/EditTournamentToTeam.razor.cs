@@ -1,5 +1,3 @@
-using Ignyte.MOTB.Blazor.Client.Services;
-using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -7,13 +5,11 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 {
     public partial class EditTournamentToTeam : CustomComponentBase
     {
-        [Inject] private ILogger<EditTournamentToTeam>? Logger { get; set; }
         [Parameter] public Guid? Key { get; set; }
         [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
 
@@ -58,30 +54,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             if (key == null) return;
             vm.Model.Delete();
             await vm.SaveAsync();
-        }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
+            if (key == null) return;
+            try
             {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                vm.Model.Delete();
+                await vm.SaveAsync();
+
+                if (vm.Exception == null)
                 {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
+                    NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/administrator/tournamentToTeams",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successDelete"] = true
+                                    }));
+                }
+                else
+                {
+                    Logger.LogError("TournamentToTeam delete failed: {ExceptionObject}", vm.Exception.Message);
+                    TNS.ShowError($"TournamentToTeam delete failed: {vm.ViewModelErrorText}");
                 }
             }
-
-            return Task.CompletedTask;
+            catch (Exception ex)
+            {
+                Logger.LogError("TournamentToTeam delete failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"TournamentToTeam delete failed: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -90,53 +91,67 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            if (AsComponent)
+            try
             {
-                if (TournamentToTeamForEdit is null)
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
-                    _currentOperation = PageOperation.Add;
-                }
-                else
-                {
-                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
-                    vm.Model.Key = TournamentToTeamForEdit.Key;
-                    vm.Model.Conference = TournamentToTeamForEdit.Conference;
-                    vm.Model.ConferenceRecord = TournamentToTeamForEdit.ConferenceRecord;
-                    vm.Model.OverallRecord = TournamentToTeamForEdit.OverallRecord;
-                    vm.Model.Seed = TournamentToTeamForEdit.Seed;
-                    vm.Model.FantasyValue = TournamentToTeamForEdit.FantasyValue;
-                    vm.Model.TeamName = TournamentToTeamForEdit.TeamName;
-                    vm.Model.TeamShortName = TournamentToTeamForEdit.TeamShortName;
-                    vm.Model.TeamIcon = TournamentToTeamForEdit.TeamIcon;
-                    vm.Model.TTeamKey = TournamentToTeamForEdit.TTeamKey;
-                    _currentOperation = PageOperation.Edit;
+                    IsInteractive = true;
+
+                    vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    if (AsComponent)
+                    {
+                        if (TournamentToTeamForEdit is null)
+                        {
+                            await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                            _currentOperation = PageOperation.Add;
+                        }
+                        else
+                        {
+                            await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                            vm.Model.Key = TournamentToTeamForEdit.Key;
+                            vm.Model.Conference = TournamentToTeamForEdit.Conference;
+                            vm.Model.ConferenceRecord = TournamentToTeamForEdit.ConferenceRecord;
+                            vm.Model.OverallRecord = TournamentToTeamForEdit.OverallRecord;
+                            vm.Model.Seed = TournamentToTeamForEdit.Seed;
+                            vm.Model.FantasyValue = TournamentToTeamForEdit.FantasyValue;
+                            vm.Model.TeamName = TournamentToTeamForEdit.TeamName;
+                            vm.Model.TeamShortName = TournamentToTeamForEdit.TeamShortName;
+                            vm.Model.TeamIcon = TournamentToTeamForEdit.TeamIcon;
+                            vm.Model.TTeamKey = TournamentToTeamForEdit.TTeamKey;
+                            _currentOperation = PageOperation.Edit;
+                        }
+                    }
+                    else
+                    {
+                        if (Key is null)
+                        {
+                            await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
+                            _currentOperation = PageOperation.Add;
+                        }
+                        else
+                        {
+                            await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
+                            _currentOperation = PageOperation.Edit;
+                        }
+                    }
+
+                    await vmTeam.RefreshAsync(() => teamPortal.CreateAsync());
+                    await vmTeamList.RefreshAsync(() => teamListPortal.FetchAsync());
                 }
             }
-            else
+            catch (Exception ex)
             {
-                if (Key is null)
-                {
-                    await vm.RefreshAsync(() => tournamentToTeamPortal.CreateAsync());
-                    _currentOperation = PageOperation.Add;
-                }
-                else
-                {
-                    await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
-                    _currentOperation = PageOperation.Edit;
-                }
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
             }
-
-            await vmTeam.RefreshAsync(() => teamPortal.CreateAsync());
-            await vmTeamList.RefreshAsync(() => teamListPortal.FetchAsync());
 
         }
 
@@ -147,10 +162,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// <returns></returns>
         private async Task OnSaveClickMethod(MouseEventArgs arg)
         {
-            Logger?.LogInformation($"Save clicked with: {arg}");
-            Logger?.LogInformation($"Short name: {vm.Model.TeamShortName}");
-            Logger?.LogInformation($"Name: {vm.Model.TeamName}");
-            Logger?.LogInformation($"IsSavable: {vm.Model.IsSavable}");
+            Logger.LogInformation("Save clicked with: {MouseEventArgs}", arg);
+            Logger.LogInformation("Short name: {ModelTeamShortName}", vm.Model.TeamShortName);
+            Logger.LogInformation("Name: {ModelTeamName}", vm.Model.TeamName);
+            Logger.LogInformation("IsSavable: {ModelIsSavable}", vm.Model.IsSavable);
 
             var result = new TournamentToTeamDTO()
             {
@@ -186,13 +201,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 
                 if (vm.Exception != null)
                 {
-                    Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    Logger.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
                     TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-                Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
+                Logger.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
                 TNS.ShowError($"TournamentToTeam save failed: {ex.Message}");
             }
         }
@@ -232,13 +247,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 }
                 else
                 {
-                    Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    Logger.LogError("TournamentToTeam save failed: {ExceptionObject}", vm.ViewModelErrorText);
                     TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-                Logger?.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
+                Logger.LogError("TournamentToTeam save failed: {ExceptionObject}", ex);
                 TNS.ShowError($"TournamentToTeam save failed: {vm.ViewModelErrorText}");
             }
         }
@@ -259,7 +274,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
             }
             else
             {
-                Logger?.LogError("Team does not exist");
+                Logger.LogError("Team does not exist");
                 TNS.ShowError($"Team does not exist");
             }
 

@@ -13,11 +13,17 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vmEntryList.Model == null)
+@if (!IsInteractive)
+   {
+       <StaticText>
+        <p>Loading Entries App...</p>
+    </StaticText>
+   }
+   else if (vmEntryList.Model == null)
 {
     <StaticText>
         <h4 class="wow fadeInUp" data-wow-duration="500ms">
-            <p>Loading entries ...</p>
+            <p>Loading Entries Data...</p>
         </h4>
     </StaticText>
 }

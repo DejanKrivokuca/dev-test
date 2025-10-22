@@ -29,7 +29,23 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             {
                 vm.Model.LastUpdatedBy = SuperAdminUser.Username;
                 await vm.SaveAsync();
-                NavigationManagerInstance.NavigateTo($"/login?success=true");
+
+                if (vm.Exception == null)
+                {
+                    NavigationManagerInstance
+                        .NavigateTo(
+                            NavigationManagerInstance
+                                .GetUriWithQueryParameters($"/login",
+                                    new Dictionary<string, object?>
+                                    {
+                                        ["successSave"] = true
+                                    }));
+                }
+                else
+                {
+                    Logger.LogError("Country save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                }
             }
             catch (Exception ex)
             {
@@ -38,42 +54,30 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnInitializedAsync()
         {
-            if (firstRender)
+            try
             {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
+                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
+                    await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
                 }
             }
-
-            return Task.CompletedTask;
-        }
-
-        protected override async Task OnInitializedAsync()
-        {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
     }
 }

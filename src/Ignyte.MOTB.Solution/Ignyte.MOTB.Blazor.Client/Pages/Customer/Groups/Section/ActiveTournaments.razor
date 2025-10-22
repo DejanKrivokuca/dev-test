@@ -1,5 +1,4 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+﻿@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListForGroupPortal
@@ -11,14 +10,33 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-<div class="for-desktop">
-    <div class="group-dashboard-home-desktop-table-total-section">
-        <div class="active-tournaments-table-section">
-            <div class="group-dashboard-home-table-title">
-                <h5>Active Tournaments</h5>
-            </div>
-            <table class="table table-bordered individual-group-table">
-                <thead>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Active Tournaments App...</p>
+        </h4>
+    </StaticText>
+}
+else if (listTournaments == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Active Tournaments Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <div class="for-desktop">
+        <div class="group-dashboard-home-desktop-table-total-section">
+            <div class="active-tournaments-table-section">
+                <div class="group-dashboard-home-table-title">
+                    <h5>Active Tournaments</h5>
+                </div>
+                <table class="table table-bordered individual-group-table">
+                    <thead>
                     <tr>
                         <th scope="col">Tournament</th>
                         <th scope="col">Game Type</th>
@@ -27,8 +45,8 @@
                         <th scope="col">Total Players</th>
                         <th scope="col">New Entry</th>
                     </tr>
-                </thead>
-                <tbody>
+                    </thead>
+                    <tbody>
                     @foreach (var tournament in listTournaments)
                     {
                         <tr class="clickable-row" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))" data-href="group-dashboard-settings.html" style="vertical-align: middle;">
@@ -55,114 +73,115 @@
                             </td>
                         </tr>
                     }
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-</div>
 
-<div class="for-mobile">
-    <div class="select-team-faq">
-        <div class="container px-2">
-            <div class="row">
-                <div class="col-12">
-                    <div class="faq-blocks">
-                        <div class="group-dashboard-home-table-title">
-                            <h5>Active Tournaments</h5>
+    <div class="for-mobile">
+        <div class="select-team-faq">
+            <div class="container px-2">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="faq-blocks">
+                            <div class="group-dashboard-home-table-title">
+                                <h5>Active Tournaments</h5>
+                            </div>
+                            <ul class="faq-tab my-entries-mobile-faq-tab">
+                                @foreach (var tournament in listTournaments)
+                                {
+                                    <li>
+                                        <a href="javascript:void(0);" title="Show Tournament">
+                                            <div class="team-name-pts-number-section">
+                                                <div class="team-name">
+                                                    <h5>@tournament.Name</h5>
+                                                </div>
+                                            </div>
+                                            <i class="fa-solid fa-plus plus-minus-icon"></i>
+                                        </a>
+                                        <div class="faq-content">
+                                            <div class="team-details-section">
+                                                <div class="team-details-inner-list-section">
+                                                    <div class="team-details-inner-list-total-section cta-fake-btn" title="For more details, click here." onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
+                                                        <i class="fa-regular fa-chevron-right cta-fake-btn-icon"></i>
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Tournament:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>@tournament.Name</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="team-details-inner-list-title">
+                                                            <h5>Game Type:</h5>
+                                                        </div>
+                                                        <div class="bracket-name-image-section">
+                                                            <div class="bracket-name">
+                                                                <h5>@tournament.GameType</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="points-gametype-section">
+                                                            <div class="points-text">
+                                                                <h5>Max. Entries:</h5>
+                                                            </div>
+                                                            <div class="points-number">
+                                                                <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="points-gametype-section">
+                                                            <div class="points-text">
+                                                                <h5>Total Entries:</h5>
+                                                            </div>
+                                                            <div class="points-number">
+                                                                <h5>@tournament.TotalEntryCount</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="points-gametype-section">
+                                                            <div class="points-text">
+                                                                <h5>Total Players:</h5>
+                                                            </div>
+                                                            <div class="points-number">
+                                                                <h5>@tournament.DistinctUserCount</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="team-details-inner-list-total-section">
+                                                        <div class="points-gametype-section justify-content-center">
+                                                            @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
+                                                            {
+                                                                <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
+                                                                    <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="Create New Entry" class="btn btn-lg btn-primary px-sm-4 px-md-5">
+                                                                        New Entry
+                                                                    </a>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="official-tournament-card-team-icon icon-child-reset">
+                                                                    <i class="fa-solid fa-lock-keyhole fa-2x" title="Create New Entry Is Now Allowed"></i>
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+                                }
+                            </ul>
                         </div>
-                        <ul class="faq-tab my-entries-mobile-faq-tab">
-                            @foreach (var tournament in listTournaments)
-                            {
-                                <li>
-                                    <a href="javascript:void(0);" title="Show Tournament">
-                                        <div class="team-name-pts-number-section">
-                                            <div class="team-name">
-                                                <h5>@tournament.Name</h5>
-                                            </div>
-                                        </div>
-                                        <i class="fa-solid fa-plus plus-minus-icon"></i>
-                                    </a>
-                                    <div class="faq-content">
-                                        <div class="team-details-section">
-                                            <div class="team-details-inner-list-section">
-                                                <div class="team-details-inner-list-total-section cta-fake-btn" title="For more details, click here." onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
-                                                    <i class="fa-regular fa-chevron-right cta-fake-btn-icon"></i>
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Tournament:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>@tournament.Name</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="team-details-inner-list-title">
-                                                        <h5>Game Type:</h5>
-                                                    </div>
-                                                    <div class="bracket-name-image-section">
-                                                        <div class="bracket-name">
-                                                            <h5>@tournament.GameType</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Max. Entries:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Total Entries:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>@tournament.TotalEntryCount</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section">
-                                                        <div class="points-text">
-                                                            <h5>Total Players:</h5>
-                                                        </div>
-                                                        <div class="points-number">
-                                                            <h5>@tournament.DistinctUserCount</h5>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="team-details-inner-list-total-section">
-                                                    <div class="points-gametype-section justify-content-center">
-                                                        @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
-                                                        {
-                                                            <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
-                                                                <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="Create New Entry" class="btn btn-lg btn-primary px-sm-4 px-md-5">
-                                                                    New Entry
-                                                                </a>
-                                                            </div>
-                                                        }
-                                                        else
-                                                        {
-                                                            <div class="official-tournament-card-team-icon icon-child-reset">
-                                                                <i class="fa-solid fa-lock-keyhole fa-2x" title="Create New Entry Is Now Allowed"></i>
-                                                            </div>
-                                                        }
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            }
-                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+}

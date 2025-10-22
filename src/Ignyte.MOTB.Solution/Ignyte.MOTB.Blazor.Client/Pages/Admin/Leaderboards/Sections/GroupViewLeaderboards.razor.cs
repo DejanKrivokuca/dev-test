@@ -2,8 +2,10 @@
 using Ignyte.MOTB.DataAccess.GroupLeaderboards.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
@@ -12,9 +14,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         : ComponentBase
     {
         [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
-        
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private int _totalCount;
@@ -37,6 +39,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         private string AvgPoints => "Avg. Points";
 
         private GridItemsProvider<GroupLeaderboard>? _groupListProvider;
+
         public GroupViewLeaderboards()
         {
         }
@@ -65,16 +68,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         /// </summary>
         /// <param name="groupType"></param>
         /// <returns></returns>
-
         private async Task GroupTypeChanged(string? groupType)
         {
             _onlyOngoing = groupType ?? Constants.Group.Type.All;
-            await InvokeAsync(async () =>
-            {
-                await _groupListGrid.RefreshDataAsync();
-            });
+            await InvokeAsync(async () => { await _groupListGrid.RefreshDataAsync(); });
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -85,7 +84,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
         }
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -102,27 +101,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-
-            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            try
             {
-                IsInteractive = true;
-                var mainGroupListQueryPageObject = new GroupListLeaderboardQueryPageObject();
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-                string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
-                await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(mainJsonData, ""));
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-                if (successSave)
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    TNS.ShowSuccess("Successfully saved group");
-                }
+                    IsInteractive = true;
+                    var mainGroupListQueryPageObject = new GroupListLeaderboardQueryPageObject();
 
-                DefineItemsProviderLambda();
+                    string mainJsonData = JsonConvert.SerializeObject(mainGroupListQueryPageObject);
+                    await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(mainJsonData, ""));
+
+                    if (SuccessSave)
+                    {
+                        TNS.ShowSuccess("Successfully saved group");
+                    }
+
+                    DefineItemsProviderLambda();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
             }
         }
 
@@ -133,31 +141,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         {
             _groupListProvider = async req =>
             {
-                var groupListQueryPageObject = new GroupListLeaderboardQueryPageObject()
+                try
                 {
-                    Skip = req.StartIndex,
-                    Take = req.Count,
-                    SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                    SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                    NameSearchTerm = _nameFilter.Trim(),
-                    IsPublicSearchTerm = _onlyOngoing
-                };
+                    var groupListQueryPageObject = new GroupListLeaderboardQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        NameSearchTerm = _nameFilter.Trim(),
+                        IsPublicSearchTerm = _onlyOngoing
+                    };
 
-                string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
-                await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(jsonData, ""));
-                _totalCount = (await readOnlyGroupListLeaderboardsTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+                    string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+                    await vm.RefreshAsync(() => groupListLeaderboardPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyGroupListLeaderboardsTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                StateHasChanged();
-                if (vm.Model != null)
-                {
-                    return GridItemsProviderResult.From(
-                        items: vm.Model.ToList(),
-                        totalItemCount: _totalCount);
+                    StateHasChanged();
+                    if (vm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From<GroupLeaderboard>(
+                            items: [],
+                            totalItemCount: 0);
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
                     return GridItemsProviderResult.From<GroupLeaderboard>(
-                        items: [],
+                        items: (List<GroupLeaderboard>)[],
                         totalItemCount: 0);
                 }
             };

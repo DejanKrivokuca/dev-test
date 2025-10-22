@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Components;
+﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
+
+using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
@@ -7,34 +9,32 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [Parameter]
         public Guid? Key { get; set; }
 
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
 
         protected override async Task OnInitializedAsync()
         {
-            await base.OnInitializedAsync();
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            try
+            {
+                await base.OnInitializedAsync();
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-            await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    await vm.RefreshAsync(() => userPortal.FetchAsync(Key));
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
     }
 }

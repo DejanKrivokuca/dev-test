@@ -6,21 +6,28 @@
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
 @inject ViewModel<TournamentToTeam> vm
 
-@if (AsComponent)
+@inject ILogger<DetailsTournamentToTeam> Logger
+
+@if (!AsComponent)
 {
-    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-    <RenderModeComponent>@_renderMode</RenderModeComponent>
-}
-else
-{
-    <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
-    <RenderModeComponent>@_renderMode</RenderModeComponent>
+    @rendermode InteractiveAuto
 }
 
-@if (vm.Model == null)
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+
+@if (!IsInteractive)
+   {
+       <StaticText>
+           <h4>
+            <p>Loading TournamentToTeam App...</p>
+           </h4>
+       </StaticText>
+   }
+   else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading TournamentToTeam ...</p>
+        <p>Loading TournamentToTeam Data...</p>
     </StaticText>
 }
 else
@@ -70,7 +77,7 @@ else
     }
     else
     {
-        <MainContainer>
+        <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section">
                 <div class="container">
                     <FadeInUpTitle>Details of TournamentToTeam</FadeInUpTitle>
@@ -124,8 +131,6 @@ else
                     </div>
                 </div>
             </section>
-        </MainContainer>
+        </TelerikRootComponent>
     }
-
 }
-

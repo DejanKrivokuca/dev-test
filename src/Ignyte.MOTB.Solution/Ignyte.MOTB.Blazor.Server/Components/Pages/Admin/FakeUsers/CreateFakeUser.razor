@@ -1,6 +1,6 @@
 @page "/administrator/createFakeUser"
 @attribute [Authorize(Roles = "Administrator")]
-
+@rendermode InteractiveServer
 @inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.FakeUsers
@@ -20,13 +20,6 @@
 @using Ignyte.MOTB.Blazor.Server.Services
 @using Ignyte.MOTB.Blazor.Server.Configuration
 @using Microsoft.Extensions.Options
-
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
-@rendermode InteractiveServer
 
 @inject UserManager<ApplicationUser> ApplicationUserManager
 @inject ILogger<CreateFakeUser> Logger

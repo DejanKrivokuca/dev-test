@@ -27,22 +27,5 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            base.OnAfterRenderAsync(firstRender);
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
     }
 }

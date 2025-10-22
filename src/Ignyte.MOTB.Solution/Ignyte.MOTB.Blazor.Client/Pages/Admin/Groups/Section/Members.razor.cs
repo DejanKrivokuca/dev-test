@@ -16,10 +16,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class Members : CustomComponentBase
     {
-        public List<User> listUsersByGroupId = new List<User>();
+        [Parameter]
+        public Guid? GroupKey { get; set; }
+
+        public List<User> listUsersByGroupId = [];
 
         public Group? currentGroup;
-        private AuthenticationState authState = null!;
+        private AuthenticationState _authState = null!;
+
+        private bool IsInteractive { get; set; }
+        public HttpClient Http { get; set; }
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -35,13 +41,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         private int _totalCount = 0;
         private bool _isLeader = false;
 
-        public bool IsInteractive { get; set; }
-        public HttpClient Http { get; set; }
-
-
-        [Parameter]
-        public Guid? GroupKey { get; set; }
-
         public Members()
         {
             this.Http = new HttpClient();
@@ -49,28 +48,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         private IEnumerable<string> GetRoles()
         {
-            return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
-        }
-
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-
-            return Task.CompletedTask;
+            return _authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
         }
 
         /// <summary>
@@ -87,27 +65,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    SortBy = "InvitationDate",
-                    SortDirection = SortDirection.Descending
-                };
-                var mainJsonData = JsonConvert.SerializeObject(mainGroupUserInviteListQueryPageObject);
-                await vmGroupUserInviteList.RefreshAsync(() => groupUserInviteListPortal.FetchAsync(mainJsonData, ""));
+                    IsInteractive = true;
 
-                listUsersByGroupId = (await userListPortal.FetchAsync(GroupKey)).ToList();
-                currentGroup = await groupPortal.FetchAsync(GroupKey);
+                    var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject
+                    {
+                        SortBy = "InvitationDate",
+                        SortDirection = SortDirection.Descending
+                    };
+                    var mainJsonData = JsonConvert.SerializeObject(mainGroupUserInviteListQueryPageObject);
+                    await vmGroupUserInviteList.RefreshAsync(() =>
+                        groupUserInviteListPortal.FetchAsync(mainJsonData, ""));
 
-                if (currentGroup.LeaderTIdentityUserId.Equals(await GetUserId()))
-                {
-                    _isLeader = true;
+                    listUsersByGroupId = (await userListPortal.FetchAsync(GroupKey)).ToList();
+                    currentGroup = await groupPortal.FetchAsync(GroupKey);
+
+                    if (currentGroup.LeaderTIdentityUserId.Equals(await GetUserId()))
+                    {
+                        _isLeader = true;
+                    }
+
+                    DefineItemsProviderLambda();
                 }
-
-                DefineItemsProviderLambda();
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

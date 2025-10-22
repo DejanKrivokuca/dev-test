@@ -1,24 +1,33 @@
 ﻿@page "/administrator/detailscountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
 
 @using Ignyte.MOTB.BusinessLayer.Countries
 
 @inject IDataPortal<Country> countryPortal
 @inject ViewModel<Country> vm
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+@inject ILogger<DetailsCountry> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vm.Model == null)
+@if (!IsInteractive)
 {
-    <StaticText>
-        <p>Loading Country ...</p>
-    </StaticText>
+   <StaticText>
+       <h4>
+           <p>Loading Country App...</p>
+       </h4>
+   </StaticText>
+}
+else if (vm.Model == null)
+{
+   <StaticText>
+       <p>Loading Country Data ...</p>
+   </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
                 <FadeInUpTitle>Details of Country</FadeInUpTitle>
@@ -35,7 +44,7 @@ else
                                 <td>@vm.Model.Code</td>
                             </tr>
                             <tr>
-                                    <td>@vm.GetPropertyInfo(() => vm.Model.PhoneCode).FriendlyName</td>
+                                <td>@vm.GetPropertyInfo(() => vm.Model.PhoneCode).FriendlyName</td>
                                 <td>@vm.Model.PhoneCode</td>
                             </tr>
 
@@ -50,5 +59,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

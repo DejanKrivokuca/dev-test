@@ -18,87 +18,97 @@
     <p class="alert-danger">@vm.Exception.ToString()</p>
 }
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Users...</p>
+            <p>Loading Users App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Users Data...</p>
         </h4>
     </StaticText>
 }
 else
 {
-    <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
-        <div class="container">
-            <div class="row align-items-center mt-4">
-                <div class="col-12">
-                    <div class="individual-group-section-title">
-                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Edit User</h4>
+    <TelerikRootComponent>
+        <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
+            <div class="container">
+                <div class="row align-items-center mt-4">
+                    <div class="col-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Edit User</h4>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row wow fadeInLeft mt-5 mb-4 group-user-profile-form" data-wow-delay="500ms">
+                <div class="row wow fadeInLeft mt-5 mb-4 group-user-profile-form" data-wow-delay="500ms">
 
-                <div class="col-lg-4 col-md-6">
-                    @*                         <div class="group-name-short-name-field-input-label">
+                    <div class="col-lg-4 col-md-6">
+                        @*                         <div class="group-name-short-name-field-input-label">
                             <label>Id</label>
                             <div class="input-mask-read-only">@vm.Model.Id</div>
                         </div> *@
-                    <div class="group-name-short-name-field-input-label">
-                        <label>Username</label>
-                        <div class="input-mask-read-only">@vm.Model.Username</div>
+                        <div class="group-name-short-name-field-input-label">
+                            <label>Username</label>
+                            <div class="input-mask-read-only">@vm.Model.Username</div>
+                        </div>
+                        <div class="group-name-short-name-field-input-label">
+                            <label>Email</label>
+                            <div class="input-mask-read-only">@vm.Model.Email</div>
+                        </div>
+                        <div class="group-name-short-name-field-input-label">
+                            <label>Phone number</label>
+                            <div class="input-mask-read-only">@vm.Model.PhoneNumber</div>
+                        </div>
                     </div>
-                    <div class="group-name-short-name-field-input-label">
-                        <label>Email</label>
-                        <div class="input-mask-read-only">@vm.Model.Email</div>
-                    </div>
-                    <div class="group-name-short-name-field-input-label">
-                        <label>Phone number</label>
-                        <div class="input-mask-read-only">@vm.Model.PhoneNumber</div>
-                    </div>
-                </div>
 
-                <div class="col-lg-8 col-md-6">
-                    <div class="row">
-                        <div class="col-lg-6 col-md-12">
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.FirstName))"/>
-                            </div>
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.LastName))"/>
-                            </div>
-                            @* <div class="group-name-short-name-field-input-label">
+                    <div class="col-lg-8 col-md-6">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-12">
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.FirstName))"/>
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.LastName))"/>
+                                </div>
+                                @* <div class="group-name-short-name-field-input-label">
                         <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.TCountryKey))" />
                         </div> *@
-                            @* <div class="group-name-short-name-field-input-label">
+                                @* <div class="group-name-short-name-field-input-label">
                         <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.TStateProvinceKey))" />
                         </div> *@
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.City))" />
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.City))" />
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-6 col-md-12">
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress1))" />
-                            </div>
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress2))" />
-                            </div>
-                            <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.ZipPostalCode))" />
+                            <div class="col-lg-6 col-md-12">
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress1))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress2))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.ZipPostalCode))" />
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="group-create-cancel-create-btn">
-                    <a class="back-btn" title="Back To Users" href="/administrator/users">Back To Users</a>
-                    <button class="create-btn" title="Save" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
-                    @* <button class="edit-btn" @onclick=GoToSecureEdit>Edit secure data</button> *@
+                <div class="row">
+                    <div class="group-create-cancel-create-btn">
+                        <a class="back-btn" title="Back To Users" href="/administrator/users">Back To Users</a>
+                        <button class="create-btn" title="Save" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
+                        @* <button class="edit-btn" @onclick=GoToSecureEdit>Edit secure data</button> *@
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </TelerikRootComponent>
 }

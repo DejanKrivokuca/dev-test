@@ -2,7 +2,6 @@
 @page "/administrator/editteam/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
-@using Ignyte.MOTB.BusinessLayer.Teams
 @using Team = Ignyte.MOTB.BusinessLayer.Teams.Team
 
 @inject IDataPortal<Team> teamPortal
@@ -11,20 +10,13 @@
 
 @inherits CustomComponentBase
 
-@if (AsComponent)
+@if (!AsComponent)
 {
-    <RenderModeComponent>@_renderMode</RenderModeComponent>
-}
-else
-{
-    @* @attribute [StreamRendering] *@
-    @* @rendermode  InteractiveServer *@
     @rendermode  InteractiveAuto
-
     <PageTitle>Edit team</PageTitle>
-    <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {

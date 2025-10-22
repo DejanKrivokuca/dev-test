@@ -1,9 +1,6 @@
-﻿@page "/administrator/createcountry"
-@page "/administrator/editcountry/{Key:guid}"
+﻿@page "/administrator/editcountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
-@* @attribute [StreamRendering] *@
-@* @rendermode  InteractiveServer *@
 @rendermode InteractiveAuto
 
 @using Ignyte.MOTB.BusinessLayer.Countries
@@ -17,18 +14,24 @@
 <PageTitle>Edit country</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Country ...</p>
+        <p>Loading Country App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Country Data...</p>
     </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>@_currentOperation Country</FadeInUpTitle>
+                <FadeInUpTitle>Edit Country</FadeInUpTitle>
                 <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Code))"></TextInputRow>
@@ -43,5 +46,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

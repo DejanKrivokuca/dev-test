@@ -159,65 +159,55 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
-            _showAddTournamentToTeam = false;
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-            _sportList = (await sportListPortal.FetchAsync()).ToList();
-            _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
-
-            if (Key is null)
+            try
             {
-                await vm.RefreshAsync(() => tournamentPortal.CreateAsync());
-                vm.Model.TSportKey = Guid.Empty;
-                vm.Model.TBracketSizeKey = Guid.Empty;
-                vm.Model.MaxEntriesPerPlayer = 1;
-                vm.Model.OfficialTraditionalTournament = true;
-                vm.Model.OfficialFantasyTournament = true;
-                vm.Model.OfficialRandomPickTournament = true;
-                vm.Model.GroupTraditionalTournament = true;
-                vm.Model.GroupFantasyTournament = true;
-                vm.Model.GroupRandomPickTournament = false;
-                _selectedBracketSize = null;
-                _currentOperation = PageOperation.Add;
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
+                _showAddTournamentToTeam = false;
+
+                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    _sportList = (await sportListPortal.FetchAsync()).ToList();
+                    _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
+
+                    if (Key is null)
+                    {
+                        await vm.RefreshAsync(() => tournamentPortal.CreateAsync());
+                        vm.Model.TSportKey = Guid.Empty;
+                        vm.Model.TBracketSizeKey = Guid.Empty;
+                        vm.Model.MaxEntriesPerPlayer = 1;
+                        vm.Model.OfficialTraditionalTournament = true;
+                        vm.Model.OfficialFantasyTournament = true;
+                        vm.Model.OfficialRandomPickTournament = true;
+                        vm.Model.GroupTraditionalTournament = true;
+                        vm.Model.GroupFantasyTournament = true;
+                        vm.Model.GroupRandomPickTournament = false;
+                        _selectedBracketSize = null;
+                        _currentOperation = PageOperation.Add;
+                    }
+                    else
+                    {
+                        await vm.RefreshAsync(() => tournamentPortal.FetchAsync(Key));
+                        _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == vm.Model.TBracketSizeKey);
+                        _currentOperation = PageOperation.Edit;
+                    }
+                }
             }
-            else
+            catch (Exception ex)
             {
-                await vm.RefreshAsync(() => tournamentPortal.FetchAsync(Key));
-                _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == vm.Model.TBracketSizeKey);
-                _currentOperation = PageOperation.Edit;
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
             }
         }
 

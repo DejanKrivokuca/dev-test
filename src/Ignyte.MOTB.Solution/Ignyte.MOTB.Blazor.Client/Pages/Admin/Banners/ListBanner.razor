@@ -61,8 +61,8 @@ else
                         <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
                         <div class="col-md">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label" for="selectPublicPrivateAll">@BannerStatus.Active/@BannerStatus.Inactive</label>
-                                <select @onchange="IsActiveClicked" id="selectPublicPrivateAll" class="form-select">
+                                <label class="form-select-label text-truncate fw-bold" for="selectBannerState">@BannerStatus.Active/@BannerStatus.Inactive</label>
+                                <select @onchange="IsActiveClicked" id="selectBannerState" class="form-select" data-testid="bannerState" aria-label="Select banner state">
                                     <option selected value="@BannerStatus.All">@BannerStatus.All</option>
                                     <option value="@BannerStatus.Active">@BannerStatus.Active</option>
                                     <option value="@BannerStatus.Inactive">@BannerStatus.Inactive</option>

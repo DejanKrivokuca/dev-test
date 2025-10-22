@@ -12,35 +12,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 {
     public partial class ListTournament() : ComponentBase
     {
-        private const int TimerValue = 300;
-        private Timer? _timerName;
-        private Timer? _timerSport;
-        private Timer? _timerBracketSize;
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<Tournament> _tournamentListGrid = new();
-        public bool IsInteractive { get; set; }
-
-        string _nameFilter = string.Empty;
-        string _sportFilter = string.Empty;
-        int _bracketSizeFilter = -1;
-        private string _renderMode = "unknown";
-        private int _totalCount = 0;
-
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
-        private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
-        public string? Year => "Year";
-        public string? DateTimeStart => "Start";
-        public string? DateTimeEnd => "End";
-
-        public string? EntryStartDateTime => "Entry Start";
-        public string? EntryEndDateTime => "Entry End";
-        
-
-        public string? MaxEntriesPerPlayer => "Max entries per player";
-
         [Parameter]
         [SupplyParameterFromQuery(Name = "successSave")]
         public bool SuccessSave { get; set; } = false;
@@ -48,8 +19,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         [Parameter]
         [SupplyParameterFromQuery(Name = "successDelete")]
         public bool SuccessDelete { get; set; } = false;
+        
+        private const int TimerValue = 300;
+        private Timer? _timerName;
+        private Timer? _timerSport;
+        private Timer? _timerBracketSize;
 
-        GridItemsProvider<Tournament>? _tournamentListProvider;
+        // Paging
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<Tournament> _tournamentListGrid = new();
+        private bool IsInteractive { get; set; }
+
+        private string _nameFilter = string.Empty;
+        private string _sportFilter = string.Empty;
+        private int _bracketSizeFilter = -1;
+        private string _renderMode = "unknown";
+        private int _totalCount = 0;
+
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
+        private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
+        private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
+        
+        public string? Year => "Year";
+        public string? DateTimeStart => "Start";
+        public string? DateTimeEnd => "End";
+        public string? EntryStartDateTime => "Entry Start";
+        public string? EntryEndDateTime => "Entry End";
+        public string? MaxEntriesPerPlayer => "Max entries per player";
+
+        private GridItemsProvider<Tournament>? _tournamentListProvider;
         private string _tournamentNameForDelete = string.Empty;
         private Guid? _tournamentKeyForDelete;
 
@@ -182,31 +180,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-
-                await NotifyWithNavigate();
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         private async Task NotifyWithNavigate()
         {
             // Check all relevant flags at once
@@ -265,58 +238,71 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
-                await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
-
-
-                _tournamentListProvider = async req =>
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    try
-                    {
-                        var tournamentListQueryPageObject = new TournamentListQueryPageObject();
-                        tournamentListQueryPageObject.Skip = req.StartIndex;
-                        tournamentListQueryPageObject.Take = req.Count;
-                        tournamentListQueryPageObject.SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName;
-                        tournamentListQueryPageObject.SortDirection = req.GetSortByProperties().FirstOrDefault().Direction;
-                        tournamentListQueryPageObject.NameSearchTerm = _nameFilter.Trim();
-                        tournamentListQueryPageObject.BracketSizeSearchTerm = _bracketSizeFilter;
-                        tournamentListQueryPageObject.SportSearchTerm = _sportFilter.Trim();
+                    IsInteractive = true;
 
-                        string jsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
-                        await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await tournamentListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
+                    await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
 
-                        StateHasChanged();
+                    await NotifyWithNavigate();
 
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<Tournament>)[],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError("Data fetch failed");
-                        return GridItemsProviderResult.From<Tournament>(
-                            items: (List<Tournament>)[],
-                            totalItemCount: 0);
-                    }
-                };
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
                 TNS.ShowError("Initialization failed.");
             }
+        }
+
+        private void DefineItemsProviderLambda()
+        {
+            _tournamentListProvider = async req =>
+            {
+                try
+                {
+                    var tournamentListQueryPageObject = new TournamentListQueryPageObject();
+                    tournamentListQueryPageObject.Skip = req.StartIndex;
+                    tournamentListQueryPageObject.Take = req.Count;
+                    tournamentListQueryPageObject.SortBy =
+                        req.GetSortByProperties().FirstOrDefault().PropertyName;
+                    tournamentListQueryPageObject.SortDirection =
+                        req.GetSortByProperties().FirstOrDefault().Direction;
+                    tournamentListQueryPageObject.NameSearchTerm = _nameFilter.Trim();
+                    tournamentListQueryPageObject.BracketSizeSearchTerm = _bracketSizeFilter;
+                    tournamentListQueryPageObject.SportSearchTerm = _sportFilter.Trim();
+
+                    string jsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
+                    await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await tournamentListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+
+                    StateHasChanged();
+
+                    if (vm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<Tournament>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError("Data fetch failed");
+                    return GridItemsProviderResult.From<Tournament>(
+                        items: (List<Tournament>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
 
         /// <summary>

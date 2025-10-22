@@ -1,0 +1,49 @@
+﻿@page "/administrator/createcountry"
+@attribute [Authorize(Roles = "Administrator")]
+
+@rendermode InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.Countries
+@inherits CustomComponentBase
+
+@inject IDataPortal<Country> countryPortal
+@inject ViewModel<Country> vm
+
+@inject ILogger<CreateCountry> Logger
+
+<PageTitle>Edit country</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading Country App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Country Data...</p>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Create Country</FadeInUpTitle>
+                <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Code))"></TextInputRow>
+                    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.PhoneCode))"></TextInputRow>
+                    <div class="col-md-12 mt-4">
+                        <div class="group-create-cancel-create-btn">
+                            <a class="back-btn cursor-pointer" title="Back to Countries" href="/administrator/countries">Back to Countries</a>
+                            <button class="create-btn cursor-pointer" title="Save country" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

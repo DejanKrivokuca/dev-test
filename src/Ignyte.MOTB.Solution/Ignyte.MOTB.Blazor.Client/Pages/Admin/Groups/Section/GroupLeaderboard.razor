@@ -1,56 +1,77 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers
-@inject IDataPortal<GroupLeaderboardUserList> groupLeaderboardUserListPortal
 @inherits CustomComponentBase
+
+@inject IDataPortal<GroupLeaderboardUserList> groupLeaderboardUserListPortal
 @inject ILogger<GroupLeaderboard> Logger
 
-<div class="for-desktop">
-    <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
-        <div class="all-time-leaderboard-card-section for-desktop">
-            <div class="all-time-leaderboard-card-section-title">
-                <h5>All-Time Leaderboard</h5>
-            </div>
-            <div class="leader-board-pts-section">
-                @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
-                {
-                    <div class="draft-teams-name-price-total-section">
-                        <div class="draft-teams-name">
-                            <h5>@groupLeadeboardUser.Username</h5>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Group Leaderboard App...</p>
+        </h4>
+    </StaticText>
+}
+else if (listGroupLeaderboardUser == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Group Leaderboard Data...</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <div class="for-desktop">
+        <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
+            <div class="all-time-leaderboard-card-section for-desktop">
+                <div class="all-time-leaderboard-card-section-title">
+                    <h5>All-Time Leaderboard</h5>
+                </div>
+                <div class="leader-board-pts-section">
+                    @foreach (var groupLeaderboardUser in listGroupLeaderboardUser)
+                    {
+                        <div class="draft-teams-name-price-total-section">
+                            <div class="draft-teams-name">
+                                <h5>@groupLeaderboardUser.Username</h5>
+                            </div>
+                            <div class="draft-teams-name-price">
+                                <h5>@groupLeaderboardUser.TotalPoints pts</h5>
+                            </div>
                         </div>
-                        <div class="draft-teams-name-price">
-                            <h5>@groupLeadeboardUser.TotalPoints pts</h5>
-                        </div>
-                    </div>
-                }
+                    }
+                </div>
             </div>
         </div>
     </div>
-</div>
-<div class="for-mobile">
-    <div class="group-dashboard-home-mobile-leaderboard-section">
-        <div class="container px-0 mb-5">
-            <div class="row">
-                <div class="col-md-12 px-2">
-                    <div class="group-dashboard-home-table-title">
-                        <h5>All-Time Leaderboard</h5>
-                    </div>
-                    <div class="all-time-leaderboard-card-section">
-                        <div class="leader-board-pts-section">
-                            @foreach (var groupLeadeboardUser in listGroupLeadeboardUser)
+    <div class="for-mobile">
+        <div class="group-dashboard-home-mobile-leaderboard-section">
+            <div class="container px-0 mb-5">
+                <div class="row">
+                    <div class="col-md-12 px-2">
+                        <div class="group-dashboard-home-table-title">
+                            <h5>All-Time Leaderboard</h5>
+                        </div>
+                        <div class="all-time-leaderboard-card-section">
+                            <div class="leader-board-pts-section">
+                                @foreach (var groupLeaderboardUser in listGroupLeaderboardUser)
 
-                            {
-                                <div class="draft-teams-name-price-total-section">
-                                    <div class="draft-teams-name">
-                                        <h5>@groupLeadeboardUser.Username</h5>
+                                {
+                                    <div class="draft-teams-name-price-total-section">
+                                        <div class="draft-teams-name">
+                                            <h5>@groupLeaderboardUser.Username</h5>
+                                        </div>
+                                        <div class="draft-teams-name-price">
+                                            <h5>@groupLeaderboardUser.TotalPoints pts</h5>
+                                        </div>
                                     </div>
-                                    <div class="draft-teams-name-price">
-                                        <h5>@groupLeadeboardUser.TotalPoints pts</h5>
-                                    </div>
-                                </div>
-                            }
+                                }
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+}

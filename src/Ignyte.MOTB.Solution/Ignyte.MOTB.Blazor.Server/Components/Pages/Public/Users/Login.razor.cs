@@ -1,31 +1,29 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.Identity.Client;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
     public partial class Login : ComponentBase
     {
-        private string? returnUrl;
-        public bool IsInteractive { get; set; }
-        private string _renderMode = "unknown";
-
-        private bool isPasswordVisible = false;
 
         [SupplyParameterFromForm]
         private LoginModel loginModel { get; set; } = new();
 
         [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
+        
+        
+        private string? returnUrl;
+        public bool IsInteractive { get; set; }
+        private string _renderMode = "unknown";
+
+        private bool isPasswordVisible = false;
 
         public StatusMessage.MessageObject MessageData { get; set; } = new StatusMessage.MessageObject();
 
@@ -115,48 +113,37 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
         /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
+        protected override async Task OnInitializedAsync()
         {
-            if (firstRender)
+            try
             {
+                await StateManagerInstance.InitializeAsync();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
+
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
 
-                    if (localRenderMode is RenderModes.ServerInteractive)
+                    if (SuccessSave)
                     {
-                        StateHasChanged();
+                        TNS.ShowSuccess("User created");
+                    }
+
+                    var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
+                    if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("ReturnUrl", out var returnUrlValues))
+                    {
+                        returnUrl = returnUrlValues.First();
                     }
                 }
             }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        protected override async Task OnInitializedAsync()
-        {
-            await StateManagerInstance.InitializeAsync();
-
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-
-            if (success == "true")
+            catch (Exception ex)
             {
-                TNS.ShowSuccess("User created");
-            }
-
-            var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
-            if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("ReturnUrl", out var returnUrlValues))
-            {
-                returnUrl = returnUrlValues.First();
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
             }
         }
 

@@ -197,22 +197,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {

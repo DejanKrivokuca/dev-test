@@ -1,32 +1,36 @@
-﻿using Ignyte.MOTB.BusinessLayer.Groups;
-using Ignyte.MOTB.BusinessLayer.Messages;
+﻿using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
+
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class Social : CustomComponentBase
     {
-        private string _renderMode = "unknown";
-        GridItemsProvider<Message>? _messageListProvider;
-        private int _totalCount;
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<Message> _messageListGrid = new();
-        string _messageFilter = string.Empty;
-        string _groupNameFilter = string.Empty;
 
         [Parameter]
         public Guid? GroupKey { get; set; }
 
+        private string _renderMode = "unknown";
+        private GridItemsProvider<Message>? _messageListProvider;
+        private int _totalCount;
+
+        // Paging
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        private QuickGrid<Message> _messageListGrid = new();
+        private string _messageFilter = string.Empty;
+        private string _groupNameFilter = string.Empty;
+        private bool IsInteractive { get; set; }
+
         public Guid CurrentUserId { get; set; }
-        private IJSObjectReference? module;
+        private IJSObjectReference? _module;
 
         /// <summary>
         ///
@@ -40,28 +44,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Admin/Groups/Section/Social.razor.js");
-                await module.InvokeVoidAsync("setScrollPosition");
+                _module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Admin/Groups/Section/Social.razor.js");
+                await _module.InvokeVoidAsync("setScrollPosition");
             }
         }
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            try
+            {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
-            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(GroupKey));
-            CurrentUserId = await GetUserId();
-            _username = await GetUserName();
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-            await LoadMessages(0, 10);
-            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
 
-            await Chat();
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(GroupKey));
+                    CurrentUserId = await GetUserId();
+                    _username = await GetUserName();
 
-            DefineItemsProviderLambda();
+                    await LoadMessages(0, 10);
+                    await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+
+                    await Chat();
+
+                    DefineItemsProviderLambda();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
 
         /// <summary>
@@ -71,10 +90,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         { 
             _messageListProvider = async req =>
             {
-                string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
+                try
+                {
+                    string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
                 _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                StateHasChanged();
+                await InvokeAsync(() => StateHasChanged());
                 if (messageListViewModel.Model != null)
                 {
                     return GridItemsProviderResult.From(
@@ -85,6 +106,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 {
                     return GridItemsProviderResult.From<Message>(
                         items: [],
+                        totalItemCount: 0);
+                }
+
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<Message>(
+                        items: (List<Message>)[],
                         totalItemCount: 0);
                 }
             };
@@ -127,12 +159,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         }
 
         /// <summary>
-        /// Inbound message
+        /// Handles the event when a new message is received in the chat.
         /// </summary>
-        private void MessageReceived()
+        /// <remarks>
+        /// This method ensures that UI updates are performed on the Blazor Dispatcher
+        /// and refreshes the message list grid to display the latest messages.
+        /// </remarks>
+        private async void MessageReceived()
         {
-            // Inform blazor the UI needs updating
-            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+            // Ensure UI updates are performed on the Blazor Dispatcher
+            await InvokeAsync(async () =>
+            {
+                // Inform Blazor the UI needs updating
+                await _messageListGrid.RefreshDataAsync();
+            });
         }
 
         /// <summary>
@@ -211,11 +251,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 }
                 else
                 {
+                    Logger.LogError($"Error! Message is not added");
                     TNS.ShowError($"Error! Message is not added");
                 }
             }
             catch (Exception ex)
             {
+                Logger.LogError(ex, "Message add error");
                 TNS.ShowError($"Message add error{ex.Message}");
             }
         }
@@ -239,11 +281,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         {
             await DisconnectAsync();
 
-            if (module is not null)
+            if (_module is not null)
             {
                 try
                 {
-                    await module.DisposeAsync();
+                    await _module.DisposeAsync();
                 }
                 catch (JSDisconnectedException)
                 {

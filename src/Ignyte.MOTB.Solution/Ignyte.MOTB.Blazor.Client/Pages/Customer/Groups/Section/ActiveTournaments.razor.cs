@@ -1,5 +1,7 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Tournaments;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
@@ -8,8 +10,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
     {
         [Parameter] public Guid? GroupKey { get; set; }
 
-        private List<TournamentForGroup> listTournaments = new List<TournamentForGroup>();
+        private List<TournamentForGroup> listTournaments = [];
         private string _renderMode = "unknown";
+        private bool IsInteractive { get; set; }
 
         #region Component Events
 
@@ -23,10 +26,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-                listTournaments = (await tournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
 
-                var currentUserId = await GetUserId();
-
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+                    listTournaments = (await tournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
+                    var currentUserId = await GetUserId();
+                }
             }
             catch (Exception ex)
             {
@@ -36,21 +42,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-            return Task.CompletedTask;
-        }
-
         #endregion
         /// <summary>
         /// 
@@ -58,7 +49,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <param name="tournamentKey"></param>
         /// <param name="gameType"></param>
         /// <exception cref="Exception"></exception>
-        public async void ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
+        public async Task ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
             var listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
@@ -67,7 +58,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             if (groupTournaments.Count() != 1)
             {
                 Logger.LogError(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connections");
+                    "Group id:{GroupKey} and tournament id: {TournamentKey} can have only 1 connection.Database shows that there are {Count} connections", GroupKey, tournamentKey, groupTournaments.Count());
                 throw new Exception(
                     $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connections");
             }
@@ -101,18 +92,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <param name="tournamentKey"></param>
         /// <param name="gameType"></param>
         /// <exception cref="Exception"></exception>
-        public async void NewEntryButtonClicked(Guid? tournamentKey, string gameType)
+        public async Task NewEntryButtonClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
             var listGroupToTournament = (await groupToTournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
             var groupTournaments = listGroupToTournament
                 .Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
-            if (groupTournaments.Count() != 1)
+            if (groupTournaments.Count != 1)
             {
                 Logger.LogError(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    "Group id:{GroupKey} and tournament id: {TournamentKey} can have only 1 connection.Database shows that there are {Count} connections", GroupKey, tournamentKey, groupTournaments.Count);
                 throw new Exception(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count} connections");
             }
 
             var groupTournamentKey = groupTournaments.First().Key;

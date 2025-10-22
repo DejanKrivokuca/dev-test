@@ -1,16 +1,9 @@
-﻿using System.Linq;
-
-using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.Leaderboards;
-using Ignyte.MOTB.DataAccess.Entries.Query;
-using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds.Query;
+﻿using Ignyte.MOTB.DataAccess.LeaderboardRecordPerRounds.Query;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
-using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.Extensions.Logging;
 
 using Newtonsoft.Json;
 
@@ -32,21 +25,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private object[] _xAxisItems = [];
 
         // New list that contains each series with a name and data
-        private List<SeriesData> SeriesList { get; set; } = new List<SeriesData>();
-        
+        private List<SeriesData> SeriesList { get; set; } = [];
+        private bool IsInteractive { get; set; }
+
         private string _renderMode = "unknown";
 
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
-
+        
         protected override async Task OnInitializedAsync()
         {
             try
@@ -57,63 +41,70 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainPageObject = new LeaderboardListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
-                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
-                Logger.LogInformation("Breakpoint");
-
-                var leaderboardListQueryPageObject = new LeaderboardListQueryPageObject()
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    Skip = 0,
-                    Take = 5,
-                    GroupToTournamentKey = GroupToTournamentKey
-                };
+                    IsInteractive = true;
 
-                string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
-                await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
+                    var mainPageObject = new LeaderboardListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
+                    await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
+                    Logger.LogInformation("Breakpoint");
 
-                vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-                if (vm.Model != null)
-                {
-                    SeriesList = [];
-                    foreach (var leaderBoardRecord in vm.Model)
+                    var leaderboardListQueryPageObject = new LeaderboardListQueryPageObject()
                     {
-                        var leaderboardRecordPerRoundListQueryPageObject = new LeaderboardRecordPerRoundListQueryPageObject()
+                        Skip = 0,
+                        Take = 5,
+                        GroupToTournamentKey = GroupToTournamentKey
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
+                    await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
+
+                    vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    if (vm.Model != null)
+                    {
+                        SeriesList = [];
+                        foreach (var leaderBoardRecord in vm.Model)
                         {
-                            Skip = 0,
-                            Take = int.MaxValue,
-                            SortBy = "Round",
-                            SortDirection = SortDirection.Ascending,
-                            TLeaderboardRecordKeySearchTerm = leaderBoardRecord.Key
-                        };
+                            var leaderboardRecordPerRoundListQueryPageObject =
+                                new LeaderboardRecordPerRoundListQueryPageObject()
+                                {
+                                    Skip = 0,
+                                    Take = int.MaxValue,
+                                    SortBy = "Round",
+                                    SortDirection = SortDirection.Ascending,
+                                    TLeaderboardRecordKeySearchTerm = leaderBoardRecord.Key
+                                };
 
-                        string jsonDataPerRound = JsonConvert.SerializeObject(leaderboardRecordPerRoundListQueryPageObject);
+                            string jsonDataPerRound =
+                                JsonConvert.SerializeObject(leaderboardRecordPerRoundListQueryPageObject);
 
-                        await vmLeaderboardRecordPerRoundList.RefreshAsync(() =>
-                            leaderboardRecordPerRoundListPortal.FetchAsync(jsonDataPerRound, ""));
-                        if (vmLeaderboardRecordPerRoundList.Model != null)
-                        {
-
-                            var dataToAdd = new SeriesData() { Name = leaderBoardRecord.EntryName, Data = [] };
-                            var leaderboardRecordPerRound = vmLeaderboardRecordPerRoundList.Model;
-
-                            var sum = 0;
-                            foreach (var element in leaderboardRecordPerRound)
+                            await vmLeaderboardRecordPerRoundList.RefreshAsync(() =>
+                                leaderboardRecordPerRoundListPortal.FetchAsync(jsonDataPerRound, ""));
+                            if (vmLeaderboardRecordPerRoundList.Model != null)
                             {
-                                sum += element.Points;
-                                dataToAdd.Data.Add(sum);
+
+                                var dataToAdd = new SeriesData() { Name = leaderBoardRecord.EntryName, Data = [] };
+                                var leaderboardRecordPerRound = vmLeaderboardRecordPerRoundList.Model;
+
+                                var sum = 0;
+                                foreach (var element in leaderboardRecordPerRound)
+                                {
+                                    sum += element.Points;
+                                    dataToAdd.Data.Add(sum);
+                                }
+
+                                SeriesList.Add(dataToAdd);
                             }
-
-                            SeriesList.Add(dataToAdd);
                         }
-                    }
 
-                    if (SeriesList.Any() && SeriesList != null)
-                    {
-                        _xAxisItems = SeriesList[0].Data
-                            .Select((item, index) => "Round " + (index + 1))
-                            .ToArray<object>();
+                        if (SeriesList.Any() && SeriesList != null)
+                        {
+                            _xAxisItems = SeriesList[0].Data
+                                .Select((item, index) => "Round " + (index + 1))
+                                .ToArray<object>();
+                        }
                     }
                 }
             }
@@ -125,7 +116,5 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             await base.OnInitializedAsync();
         }
-
-
     }
 }

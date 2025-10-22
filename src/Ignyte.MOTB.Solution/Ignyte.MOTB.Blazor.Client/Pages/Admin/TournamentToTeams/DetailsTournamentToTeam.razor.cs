@@ -1,7 +1,9 @@
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 {
@@ -14,32 +16,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public EventCallback<MouseEventArgs> OnCancelClick { get; set; } 
 
         private string _renderMode = "unknown";
-        private string _errorMessage = string.Empty;
         public bool IsInteractive { get; set; }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                    if (localRenderMode is RenderModes.ServerInteractive)
-                    {
-                        StateHasChanged();
-                    }
-                }
-            }
-
-            return Task.CompletedTask;
-        }
 
         /// <summary>
         /// 
@@ -47,13 +24,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            try
+            {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-            await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    await vm.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(Key));
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
     }
 }

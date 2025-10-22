@@ -5,7 +5,6 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
-using Microsoft.Extensions.Logging;
 
 using Newtonsoft.Json;
 
@@ -19,11 +18,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new DebounceFilterString();
 
+        private bool IsInteractive { get; set; }
+
         private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Bracket name" : "Bracket name (F)";
 
         private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Tournament name" : "Tournament name (F)";
 
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private QuickGrid<Entry> _entryListGrid = new();
         private GridItemsProvider<Entry>? _entryListProvider;
         private GridItemsProviderResult<Entry> _entryListResult;
@@ -46,22 +47,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -72,22 +57,28 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    GroupKeySearchTerm = GroupKey,
-                    NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
-                    UseNameOrTournamentNameSearchTerm = true
-                };
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    IsInteractive = true;
 
-                vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        GroupKeySearchTerm = GroupKey,
+                        NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
+                        UseNameOrTournamentNameSearchTerm = true
+                    };
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                DefineItemsProviderLambda();
+                    vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

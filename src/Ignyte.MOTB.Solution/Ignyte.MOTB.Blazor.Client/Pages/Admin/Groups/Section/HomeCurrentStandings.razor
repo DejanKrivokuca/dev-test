@@ -1,50 +1,34 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GameTypes
-@using Ignyte.MOTB.BusinessLayer.Leaderboards
-@using Ignyte.MOTB.BusinessLayer.Sports
+﻿@using Ignyte.MOTB.BusinessLayer.Leaderboards
 
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 
 @inject IDataPortal<LeaderboardList> leaderboardListPortal
-@inject IDataPortal<GameTypeList> gameTypeListPortal
-@inject IDataPortal<SportList> sportListPortal
-@inject IDataPortal<LeaderboardTournamentYearList> leaderboardTournamentYearListPortal
 @inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
 @inject ViewModel<LeaderboardList> vm
 @inject ILogger<HomeCurrentStandings> Logger
 
-
 @* <PageTitle>Leaderboards</PageTitle> *@
-
-<p class="alert-danger">@vm.ViewModelErrorText</p>
-@if (vm.Exception is not null)
-{
-    <p class="alert-danger">@vm.Exception.ToString()</p>
-}
-
-@if (!string.IsNullOrEmpty(_errorMessage))
-{
-    <p class="alert-danger">@_errorMessage</p>
-}
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Leaderboards...</p>
+            <p>Loading Home Current Standings App...</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Home Current Standings Data...</p>
         </h4>
     </StaticText>
 }
 else
 {
-    <MainContainer>
-
         <div class="container-fluid mt-4 px-0">
 
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
@@ -78,7 +62,6 @@ else
                 <Paginator State="@_pagination" />
             </div>
         </div>
-    </MainContainer>
 
 @*     <hr />
     <div class="for-mobile">

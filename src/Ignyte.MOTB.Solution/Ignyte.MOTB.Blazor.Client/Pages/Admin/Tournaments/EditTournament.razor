@@ -1,19 +1,15 @@
 ﻿@page "/administrator/createtournament"
 @page "/administrator/edittournament/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
+@rendermode InteractiveAuto
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.Sports
-@using Ignyte.MOTB.BusinessLayer.Teams
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using iSolutions.TournamentBracket.SharedClasses
-
-@* @attribute [StreamRendering] *@
-@* @rendermode  InteractiveServer *@
-@* @rendermode  InteractiveWebAssembly *@
-@rendermode InteractiveAuto
 
 @inject IDataPortal<Tournament> tournamentPortal
 @inject IDataPortal<SportList> sportListPortal
@@ -23,23 +19,24 @@
 
 @inject ILogger<EditTournament> Logger
 
-@inherits CustomComponentBase
-
-
 <PageTitle>Edit Tournament</PageTitle>
-
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Tournament ...</p>
+        <p>Loading Tournament App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading Tournament Data...</p>
     </StaticText>
 }
 else
 {
     <TelerikRootComponent>
-        <MainContainer>
             <section class="individual-group-table-section group-create-section edit-tournament">
                 <div class="container">
                     <FadeInUpTitle>@_currentOperation Tournament</FadeInUpTitle>
@@ -222,7 +219,6 @@ else
                     </div>
                 </div>
             </section>
-        </MainContainer>
     </TelerikRootComponent>
 
     <div class="modal confirm-delete-modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">

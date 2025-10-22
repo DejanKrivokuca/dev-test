@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.BusinessLayer.Criteria;
-using Ignyte.MOTB.BusinessLayer.GameTypes;
+﻿using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Leaderboards;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
@@ -15,22 +14,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
     {
         private const int TimerValue = 300;
 
-        private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
-        private readonly DebounceFilterString _tournamentNameDebounceString = new DebounceFilterString();
-        private readonly DebounceFilterString _usernameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _entryNameDebounceString = new();
+        private readonly DebounceFilterString _tournamentNameDebounceString = new();
+        private readonly DebounceFilterString _usernameDebounceString = new();
         private Guid? _gameTypeKey = Guid.Empty;
         private Guid? _sportKey = Guid.Empty;
         private int? _tournamentYear;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.Leaderboards.Leaderboard> _leaderboardListGrid = new();
-        private string _errorMessage = string.Empty;
+        QuickGrid<Leaderboard> _leaderboardListGrid = new();
 
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        private List<GameType> _gameTypeList = new List<GameType>();
-        private List<Sport> _sportList = new List<Sport>();
-        private List<LeaderboardTournamentYear> _tournamentYearList = new List<LeaderboardTournamentYear>();
+        private List<GameType> _gameTypeList = [];
+        private List<Sport> _sportList = [];
+        private List<LeaderboardTournamentYear> _tournamentYearList = [];
         private string _renderMode = "unknown";
         private int _totalCount = 0;
         private bool areAllTournamentsSame = true;
@@ -188,25 +185,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"Delete failed: {ex.Message}");
                 // Optionally log the error
             }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -240,7 +221,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -293,7 +274,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Leaderboard>(
                         items: (List<Leaderboard>)[],

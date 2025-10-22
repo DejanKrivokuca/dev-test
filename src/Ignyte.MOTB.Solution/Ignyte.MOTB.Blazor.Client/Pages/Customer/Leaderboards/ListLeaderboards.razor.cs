@@ -21,22 +21,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards
             _renderMode = localRenderMode.ToString();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
-
         private void OnViewChange(ChangeEventArgs e)
         {
             _isIndividualView = e.Value?.ToString() == "individual";

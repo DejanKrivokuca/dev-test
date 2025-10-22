@@ -12,11 +12,18 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (messageListViewModel.Model == null || messageViewModel.Model == null)
-
+@if (!IsInteractive)
+{
+   <StaticText>
+       <h4>
+            <p>Loading Official Tournament Messages App...</p>
+       </h4>
+   </StaticText>
+}
+else if (messageListViewModel.Model == null || messageViewModel.Model == null)
 {
     <StaticText>
-        <p>Loading Official Tournament Messages...</p>
+        <p>Loading Official Tournament Messages Data...</p>
     </StaticText>
 }
 else

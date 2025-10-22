@@ -132,12 +132,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// Inbound message
+        /// Handles the event when a new message is received in the chat.
         /// </summary>
-        private void MessageReceived()
+        /// <remarks>
+        /// This method ensures that the UI is updated on the Blazor Dispatcher when a new message is received.
+        /// It refreshes the data displayed in the message list grid.
+        /// </remarks>
+        private async void MessageReceived()
         {
-            // Inform blazor the UI needs updating
-            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+            // Ensure UI updates are performed on the Blazor Dispatcher
+            await InvokeAsync(async () =>
+            {
+                // Inform Blazor the UI needs updating
+                await _messageListGrid.RefreshDataAsync();
+            });
         }
 
         /// <summary>

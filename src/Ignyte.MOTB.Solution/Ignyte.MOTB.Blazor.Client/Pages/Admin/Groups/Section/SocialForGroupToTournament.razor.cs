@@ -1,33 +1,40 @@
 ﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Messages;
 using Ignyte.MOTB.DataAccess.Messages.Query;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.JSInterop;
+
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 {
     public partial class SocialForGroupToTournament() : CustomComponentBase
     {
-        private string _renderMode = "unknown";
-        GridItemsProvider<Message>? _messageListProvider;
-        private int _totalCount;
-
-        // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-
-        QuickGrid<Message> _messageListGrid = new();
-        string _messageFilter = string.Empty;
-        string _groupNameFilter = string.Empty;
-
-        public Guid CurrentGroupToTournamentId { get; set; }
         [Parameter]
         public GroupToTournament? CurrentGroupToTournament { get; set; }
 
+        private string _renderMode = "unknown";
+        private GridItemsProvider<Message>? _messageListProvider;
+        private int _totalCount;
+
+        // Paging
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+
+        private QuickGrid<Message> _messageListGrid = new();
+        private string _messageFilter = string.Empty;
+        private string _groupNameFilter = string.Empty;
+
+        private bool IsInteractive { get; set; }
+
+        public Guid CurrentGroupToTournamentId { get; set; }
+
+
         public Guid CurrentUserId { get; set; }
-        private IJSObjectReference? module;
+        private IJSObjectReference? _module;
 
         /// <summary>
         ///
@@ -41,55 +48,82 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Admin/Groups/Section/Social.razor.js");
-                await module.InvokeVoidAsync("setScrollPosition");
+                _module = await JS.InvokeAsync<IJSObjectReference>("import", "./Pages/Admin/Groups/Section/Social.razor.js");
+                await _module.InvokeVoidAsync("setScrollPosition");
             }
         }
 
         protected override async Task OnInitializedAsync()
         {
-            // Every page _must_ initialize the state manager
-            await StateManagerInstance.InitializeAsync();
+            try
+            {
+                // Every page _must_ initialize the state manager
+                await StateManagerInstance.InitializeAsync();
 
-            var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-            _renderMode = localRenderMode.ToString();
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
 
-            await LoadMessages(0, 10);
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
 
-            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+                    await LoadMessages(0, 10);
 
-            CurrentGroupToTournamentId = CurrentGroupToTournament!.Key ?? Guid.Empty;
-            CurrentUserId = await GetUserId();
-            _username = await GetUserName();
+                    await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
 
-            await Chat();
+                    CurrentGroupToTournamentId = CurrentGroupToTournament!.Key ?? Guid.Empty;
+                    CurrentUserId = await GetUserId();
+                    _username = await GetUserName();
 
-            DefineItemsProviderLambda();
+                    await Chat();
+
+                    DefineItemsProviderLambda();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
+                // Optionally log the error
+            }
         }
 
         /// <summary>
         /// 
         /// </summary>
         private void DefineItemsProviderLambda()
-        {            
+        {
             _messageListProvider = async req =>
             {
-                string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
-                _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+                try
+                {
+                    string jsonData = await LoadMessages(req.StartIndex, req.Count > 0 ? req.Count : 10);
+                    _totalCount = (await readOnlyMessageListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
 
-                StateHasChanged();
-                if (messageListViewModel.Model != null)
-                {
-                    return GridItemsProviderResult.From(
-                        items: messageListViewModel.Model.ToList(),
-                        totalItemCount: _totalCount);
+                    StateHasChanged();
+                    if (messageListViewModel.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: messageListViewModel.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From<Message>(
+                            items: [],
+                            totalItemCount: 0);
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
                     return GridItemsProviderResult.From<Message>(
-                        items: [],
+                        items: (List<Message>)[],
                         totalItemCount: 0);
                 }
+
             };
         }
 
@@ -112,7 +146,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             {
                 // Create the chat client
                 string baseUrl = NavigationManagerInstance.BaseUri;
-                //_client = new SocialGroupChatClient(_username, baseUrl, Logger);
                 _client = new SocialGroupChatClient(_username, baseUrl);
                 // add an event handler for incoming messages
                 _client.MessageReceived += MessageReceived;
@@ -126,16 +159,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError("Error {ExceptionObject}", ex);
+                TNS.ShowError($"Error: {ex.Message}");
             }
         }
 
         /// <summary>
-        /// Inbound message
+        /// Handles the event when a new message is received in the chat.
         /// </summary>
-        private void MessageReceived()
+        /// <remarks>
+        /// This method ensures that UI updates are performed on the Blazor Dispatcher
+        /// and refreshes the data displayed in the message list grid.
+        /// </remarks>
+        private async void MessageReceived()
         {
-            // Inform blazor the UI needs updating
-            _messageListGrid.RefreshDataAsync().GetAwaiter().GetResult();
+            // Ensure UI updates are performed on the Blazor Dispatcher
+            await InvokeAsync(async () =>
+            {
+                // Inform Blazor the UI needs updating
+                await _messageListGrid.RefreshDataAsync();
+            });
         }
 
         /// <summary>
@@ -236,11 +278,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         {
             await DisconnectAsync();
 
-            if (module is not null)
+            if (_module is not null)
             {
                 try
                 {
-                    await module.DisposeAsync();
+                    await _module.DisposeAsync();
                 }
                 catch (JSDisconnectedException)
                 {

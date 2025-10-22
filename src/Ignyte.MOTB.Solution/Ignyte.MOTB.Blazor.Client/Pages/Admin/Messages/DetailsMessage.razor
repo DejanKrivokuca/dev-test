@@ -1,31 +1,34 @@
 ﻿@page "/administrator/detailsmessage/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
 
 @using Ignyte.MOTB.BusinessLayer.Messages
-@using Ignyte.MOTB.RazorComponents
 
 @inject IDataPortal<Message> messageEditPortal
 @inject ViewModel<Message> vm
 
-@rendermode InteractiveAuto
+@inject ILogger<DetailsMessage> Logger
 
-<p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vm.Model == null)
+@if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Message ...</p></h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+   <StaticText>
+       <h4>
+            <p>Loading Message App...</p>
+       </h4>
+   </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <h4><p>Loading Message Data...</p>
+        </h4>
+    </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section message-create-section">
             <div class="container">
 
@@ -64,5 +67,5 @@ else
                 </div>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 }

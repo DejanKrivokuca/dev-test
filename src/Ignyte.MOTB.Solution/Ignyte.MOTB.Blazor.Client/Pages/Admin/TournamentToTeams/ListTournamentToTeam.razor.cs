@@ -12,8 +12,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         [Parameter] public bool AsComponent { get; set; } = false;
 
         [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSave { get; set; } = false;
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "successDelete")]
+        public bool SuccessDelete { get; set; } = false;
 
         private const int TimerValue = 300;
         private Timer? _timerConference;
@@ -21,9 +25,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<TournamentToTeam> _tournamentToTeamListGrid = new();
-        public bool IsInteractive { get; set; }
+        private bool IsInteractive { get; set; }
 
-        //https://www.youtube.com/watch?v=fW-rx2ONPGM
         private string _conferenceFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
@@ -65,46 +68,31 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// <returns></returns>
         private async Task DeleteTournamentToTeam(Guid? key)
         {
+            if (key == null) return;
             try
             {
-                if (key == null) return;
-                vm.Model.Remove(vm.Model.First(p => p.Key == key));
-                await vm.Model.SaveAndMergeAsync();
-                StateHasChanged();
-                await _tournamentToTeamListGrid.RefreshDataAsync();
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
-                // Optionally log the error
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                await vmTournamentToTeam.RefreshAsync(() => tournamentToTeamPortal.FetchAsync(key));
+                if (vmTournamentToTeam.Exception == null)
                 {
-                    IsInteractive = true;
-
-                    if (localRenderMode is RenderModes.ServerInteractive)
+                    vmTournamentToTeam.Model.Delete();
+                    await vmTournamentToTeam.SaveAsync();
+                    if (vm.Exception == null)
                     {
-                        StateHasChanged();
-                        _tournamentToTeamListGrid.RefreshDataAsync();
+                        await _tournamentToTeamListGrid.RefreshDataAsync();
+                        TNS.ShowError($"TournamentToTeam deleted");
+                    }
+                    else
+                    {
+                        Logger.LogError("TournamentToTeam delete failed: {ExceptionObject}", vm.Exception.Message);
+                        TNS.ShowError($"TournamentToTeam delete failed: {vm.ViewModelErrorText}");
                     }
                 }
             }
-
-            return Task.CompletedTask;
+            catch (Exception ex)
+            {
+                Logger.LogError("TournamentToTeam delete failed: {ExceptionObject}", ex.Message);
+                TNS.ShowError($"TournamentToTeam delete failed: {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -122,61 +110,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainTournamentToTeamListQueryPageObject = new TournamentToTeamListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainTournamentToTeamListQueryPageObject);
-                await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(mainJsonData, ""));
-
-                if (successSave)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    TNS.ShowSuccess("Successfully saved Tournament to Team");
+                    IsInteractive = true;
+
+                    var mainTournamentToTeamListQueryPageObject = new TournamentToTeamListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainTournamentToTeamListQueryPageObject);
+                    await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(mainJsonData, ""));
+
+                    if (SuccessSave)
+                    {
+                        TNS.ShowSuccess("Successfully saved Tournament to Team");
+                    }
+
+                    if (SuccessDelete)
+                    {
+                        TNS.ShowSuccess("Successfully deleted Tournament to Team");
+                    }
+                    
+                    DefineItemsProviderLambda();
                 }
-
-                _tournamentToTeamListProvider = async req =>
-                {
-                    try
-                    {
-                        var tournamentToTeamListQueryPageObject = new TournamentToTeamListQueryPageObject()
-                        {
-                            Skip = req.StartIndex,
-                            Take = req.Count,
-                            SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
-                            SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
-                            ConferenceSearchTerm = _conferenceFilter.Trim(),
-                        };
-
-                        string jsonData = JsonConvert.SerializeObject(tournamentToTeamListQueryPageObject);
-                        await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(jsonData, ""));
-                        _totalCount = (await readOnlyTournamentToTeamListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                        // var criteria = tournamentToTeamListQueryPageObject != null ? new TournamentToTeamListQueryPageObjectCriteria(tournamentToTeamListQueryPageObject) : new TournamentToTeamListQueryPageObjectCriteria(new TournamentToTeamListQueryPageObject());
-                        // await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(criteria));
-                        // _totalCount = (await tournamentToTeamListTotalCountPortal.FetchAsync(criteria)).TotalCount;
-
-                        StateHasChanged();
-
-                        if (vm.Model != null)
-                        {
-                            return GridItemsProviderResult.From(
-                                items: vm.Model.ToList(),
-                                totalItemCount: _totalCount);
-                        }
-                        else
-                        {
-                            return GridItemsProviderResult.From(
-                                items: (List<TournamentToTeam>) [],
-                                totalItemCount: 0);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.LogError(ex, "Data fetch failed.");
-                        TNS.ShowError($"Data fetch failed: {ex.Message}");
-                        // Optionally log the error
-                        return GridItemsProviderResult.From<TournamentToTeam>(
-                            items: (List<TournamentToTeam>) [],
-                            totalItemCount: 0);
-                    }
-                };
             }
             catch (Exception ex)
             {
@@ -184,6 +137,53 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
+        }
+
+        private void DefineItemsProviderLambda()
+        {
+            _tournamentToTeamListProvider = async req =>
+            {
+                try
+                {
+                    var tournamentToTeamListQueryPageObject = new TournamentToTeamListQueryPageObject()
+                    {
+                        Skip = req.StartIndex,
+                        Take = req.Count,
+                        SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
+                        SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
+                        ConferenceSearchTerm = _conferenceFilter.Trim(),
+                    };
+
+                    string jsonData = JsonConvert.SerializeObject(tournamentToTeamListQueryPageObject);
+                    await vm.RefreshAsync(() => tournamentToTeamListPortal.FetchAsync(jsonData, ""));
+                    _totalCount = (await readOnlyTournamentToTeamListTotalCount.FetchAsync(jsonData))
+                        .TotalCount;
+
+                    StateHasChanged();
+
+                    if (vm.Model != null)
+                    {
+                        return GridItemsProviderResult.From(
+                            items: vm.Model.ToList(),
+                            totalItemCount: _totalCount);
+                    }
+                    else
+                    {
+                        return GridItemsProviderResult.From(
+                            items: (List<TournamentToTeam>)[],
+                            totalItemCount: 0);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    // Optionally log the error
+                    return GridItemsProviderResult.From<TournamentToTeam>(
+                        items: (List<TournamentToTeam>)[],
+                        totalItemCount: 0);
+                }
+            };
         }
 
         /// <summary>

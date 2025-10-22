@@ -1,30 +1,33 @@
 ﻿@using Ignyte.MOTB.BusinessLayer.Entries
 @inherits CustomComponentBase
 
-@inject ILogger<EditGroupEntries> Logger
+
 @inject IDataPortal<EntryList> entryListPortal
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
 @inject ViewModel<EntryList> vmEntryList
 
+@inject ILogger<EditGroupEntries> Logger
+
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (vmEntryList.Model == null)
+@if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms">
-                        <p>Loading entries ...</p>
-                    </h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+   <StaticText>
+       <h4>
+            <p>Loading Entries App...</p>
+       </h4>
+   </StaticText>
+}
+else if (vmEntryList.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Entries Data...</p>
+        </h4>
+    </StaticText>
 }
 else
 {
-
     <div class="group-dashboard-home-desktop-table-total-section">
         <div class="active-tournaments-table-section mt-5 px-2">
             <div class="group-dashboard-home-table-title">

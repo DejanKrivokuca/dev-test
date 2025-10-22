@@ -50,7 +50,6 @@
 else
 {
     <TelerikRootComponent>
-    <MainContainer>
     <section class="individual-group-table-section">
     <div class="container">
 
@@ -63,13 +62,13 @@ else
                 <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
                     @if (_isLeader)
                     {
-                                        <a href="javascript:void(0);"><i class="fa-solid fa-rocket" title="Rocket"></i></a>
+                        <a href="javascript:void(0);"><i class="fa-solid fa-rocket" title="Rocket"></i></a>
                     }
                     @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
                     {
                         @if (groupToTournamentViewModel.Model.IncludesPrizePool)
                         {
-                                            <a class="pool-eight-icon mx-2 cursor-pointer" title="Dollar"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                            <a class="pool-eight-icon mx-2 cursor-pointer" title="Dollar"><img src="assets/images/dolar-icon-image.png" alt=""></a>
                             <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
                         }
                     }
@@ -78,18 +77,18 @@ else
         </div>
         <div class="col-xl">
             <div class="view-bracket-button-section">
-                    @if (gameTypeName == "Traditional")
-                    {
-                                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
-                    else if (gameTypeName == "Fantasy")
-                    {
-                                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
-                    else
-                    {
-                                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
-                    }
+                @if (gameTypeName == "Traditional")
+                {
+                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                }
+                else if (gameTypeName == "Fantasy")
+                {
+                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                }
+                else
+                {
+                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/administrator/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                }
             </div>
         </div>
     </div>
@@ -163,7 +162,7 @@ else
                             <div class="col-lg">
                                 <div class="official-tournament-dashboard-search-field-section">
                                     <div class="search-icon">
-                                                        <button title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                        <button title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
                                     </div>
                                     <input type="search"
                                            placeholder="Search"
@@ -231,7 +230,7 @@ else
                                             {
                                                 <div class="col-12 mb-4">
                                                     <div class="form-check mb-2">
-                                                                        <input type="checkbox" title="Include Prize Pool Management?" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                                        <input type="checkbox" title="Include Prize Pool Management?" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
                                                         <label class="form-check-label align-text-bottom" for="includesPrizePool">
                                                             Include Prize Pool Management?:
                                                         </label>
@@ -275,8 +274,8 @@ else
                                     }
                                     <div class="col-md-12">
                                         <div class="group-create-cancel-create-btn">
-                                                            <a class="cancel-btn cursor-pointer" title="Cancel">Cancel</a>
-                                                            <button class="create-btn" title="Save" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
+                                            <a class="cancel-btn cursor-pointer" title="Cancel">Cancel</a>
+                                            <button class="create-btn" title="Save" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
                                         </div>
                                     </div>
                                 </div>
@@ -292,6 +291,5 @@ else
     </TelerikTabStrip>
     </div>
     </section>
-    </MainContainer>
     </TelerikRootComponent>
 }

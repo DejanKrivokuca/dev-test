@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.BusinessLayer.Entries;
-using Ignyte.MOTB.BusinessLayer.Tournaments;
+﻿using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
@@ -8,6 +7,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
     {
         [Parameter] public Guid? GroupKey { get; set; }
 
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
         #region Component Events
@@ -22,7 +22,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                await vmTournamentListForGroup.RefreshAsync(() => tournamentListForGroupPortal.FetchAsync(GroupKey));
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                {
+                    IsInteractive = true;
+
+                    await vmTournamentListForGroup.RefreshAsync(() =>
+                        tournamentListForGroupPortal.FetchAsync(GroupKey));
+                }
             }
             catch (Exception ex)
             {
@@ -32,40 +38,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-            return Task.CompletedTask;
-        }
-
         #endregion
+
         /// <summary>
         /// 
         /// </summary>
         /// <param name="tournamentKey"></param>
         /// <param name="gameType"></param>
         /// <exception cref="Exception"></exception>
-        public async void ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
+        public async Task ActiveTournamentsRowClicked(Guid? tournamentKey, string gameType)
         {
             // Validate
             var listGroupToTournament = (await groupToTournamentListPortal.FetchAsync(GroupKey)).ToList();
             var groupTournaments = listGroupToTournament
                 .Where(gt => gt.TTournamentKey == tournamentKey && gt.GameTypeName == gameType).ToList();
-            if (groupTournaments.Count() != 1)
+            if (groupTournaments.Count != 1)
             {
                 Logger.LogError(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    "Group id:{GroupKey} and tournament id: {TournamentKey} can have only 1 connection.Database shows that there are {Count} connections", GroupKey, tournamentKey, groupTournaments.Count);
                 throw new Exception(
-                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count()} connecitons");
+                    $"Group id:{GroupKey} and tournament id: {tournamentKey} can have only 1 connection.Database shows that there are {groupTournaments.Count} connections");
             }
 
             var groupTournamentKey = groupTournaments.First().Key;

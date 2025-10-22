@@ -1,5 +1,6 @@
 @page "/administrator/detailsFakeUser/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveServer
 
 @using Ignyte.MOTB.BusinessLayer.FakeUsers
 
@@ -9,10 +10,16 @@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive && vm.Model == null)
+@if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading FakeUser ...</p>
+        <p>Loading FakeUser App...</p>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>Loading FakeUser Data...</p>
     </StaticText>
 }
 else

@@ -17,6 +17,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
     public partial class GroupTournamentEdit : CustomComponentBase
     {
+        [Parameter]
+        public Guid? Key { get; set; }
+
+        [CascadingParameter]
+        private Task<AuthenticationState>? AuthenticationState { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "successSave")]
+        public bool SuccessSave { get; set; } = false;
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
@@ -50,15 +59,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         public Guid? tournamentKey { get; set; }
 
 
-        [Parameter]
-        public Guid? Key { get; set; }
 
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
-
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
 
 
         private BracketSize? _selectedBracketSize = null;
@@ -83,25 +84,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
-                {
-                    IsInteractive = true;
-                }
-            }
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -113,49 +95,56 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject();
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
-
-                var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
-                tournamentKey = groupToTournament.TTournamentKey;
-                gameTypeKey = groupToTournament.TGameTypeKey;
-
-                if (groupToTournament != null)
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    CurrentGroupToTournament = groupToTournament;
-                    CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
-                    groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+                    IsInteractive = true;
+
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject();
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+
+                    var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
+                    tournamentKey = groupToTournament.TTournamentKey;
+                    gameTypeKey = groupToTournament.TGameTypeKey;
+
+                    if (groupToTournament != null)
+                    {
+                        CurrentGroupToTournament = groupToTournament;
+                        CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                        groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
+                    }
+
+                    var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
+                    gameTypeName = gameTypeItem.Name;
+
+                    groupToTournamentViewModel.ModelPropertyChanged +=
+                        async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    if (SuccessSave)
+                    {
+                        TNS.ShowSuccess("Successfully added Group to Tournament");
+                    }
+
+                    UserOnly = false;
+
+                    await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
+
+                    if (groupToTournamentViewModel.Model.LeaderTIdentityUserId.Equals(await GetUserId()) &&
+                        groupToTournamentViewModel.Model != null)
+                    {
+                        _isLeader = true;
+                    }
+
+                    _selectedBracketSize = (await bracketSizePortal.FetchAsync(CurrentTournament?.TBracketSizeKey));
+
+                    DefineItemsProviderLambda();
                 }
-
-                var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
-                gameTypeName = gameTypeItem.Name;
-
-                groupToTournamentViewModel.ModelPropertyChanged +=
-                    async (s, e) => await InvokeAsync(() => StateHasChanged());
-
-                if (success == "true")
-                {
-                    TNS.ShowSuccess("Successfully added Group to Tournament");
-                }
-
-                UserOnly = false;
-
-                await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
-
-                if (groupToTournamentViewModel.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && groupToTournamentViewModel.Model != null)
-                {
-                    _isLeader = true;
-                }
-
-                _selectedBracketSize = (await bracketSizePortal.FetchAsync(CurrentTournament?.TBracketSizeKey));
-
-                DefineItemsProviderLambda();
 
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }

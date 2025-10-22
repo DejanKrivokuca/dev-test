@@ -10,8 +10,6 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Newtonsoft.Json;
-using Telerik.Blazor;
-using Telerik.Blazor.Components;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
@@ -22,16 +20,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         [CascadingParameter]
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
-        private Group? matchingGroup;
-        private List<Tournament> tournamentList = new List<Tournament>();
-        private List<GameType> gameTypeList = new List<GameType>();
-        private List<GameType> gameTypeAllList = new List<GameType>();
+        private Group? _matchingGroup;
+        private List<Tournament> _tournamentList = [];
+        private List<GameType> _gameTypeList = [];
+        private List<GameType> _gameTypeAllList = [];
         
         private string WarningMessage { get; set; } = "";
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
-        private List<BracketSize> _bracketSizeList = new List<BracketSize>();
+        private List<BracketSize> _bracketSizeList = [];
         private BracketSize? _selectedBracketSize = null;
 
         protected override async Task OnInitializedAsync()
@@ -46,23 +44,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 IsInteractive = true;
                 vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-                matchingGroup = await groupEditPortal.FetchAsync(Key);
-                gameTypeAllList = (await gameTypeListPortal.FetchAsync()).ToList();
+                _matchingGroup = await groupEditPortal.FetchAsync(Key);
+                _gameTypeAllList = (await gameTypeListPortal.FetchAsync()).ToList();
 
                 var tournamentListQueryPageObject = new TournamentListQueryPageObject() 
                 {
                     IsOpenForNewEntriesSearchTerm = true
                 };
                 var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
-                tournamentList = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
+                _tournamentList = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
                 // Remove tournaments that has no official game type allowed
-                tournamentList.RemoveAll(t => OfficialGameTypesForTournament(t, gameTypeAllList).Count == 0);
-                tournamentList.OrderBy(t => t.Name);
+                _tournamentList.RemoveAll(t => OfficialGameTypesForTournament(t, _gameTypeAllList).Count == 0);
+                _tournamentList.OrderBy(t => t.Name);
 
                 _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
                 await vm.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
 
-                SetModelDefaultValues(matchingGroup);
+                SetModelDefaultValues(_matchingGroup);
             }
         }
 
@@ -79,10 +77,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 {
                     WarningMessage = string.Empty;
                     await vm.SaveAsync();
-                    var groupToTournamentKey = vm.Model.Key;
-                    Logger.LogInformation("GroupToTournament saved successfully.");
+                    if (vm.Exception == null)
+                    {
+                        var groupToTournamentKey = vm.Model.Key;
+                        Logger.LogInformation("GroupToTournament saved successfully.");
 
-                    NavigationManagerInstance.NavigateTo($"/administrator/grouptournamentedit/{groupToTournamentKey}?success=true");
+                        NavigationManagerInstance
+                            .NavigateTo(
+                                NavigationManagerInstance
+                                    .GetUriWithQueryParameters(
+                                        $"/administrator/grouptournamentedit/{groupToTournamentKey}",
+                                        new Dictionary<string, object?>
+                                        {
+                                            ["successSave"] = true
+                                        }));
+                    }
+                    else
+                    {
+                        Logger.LogError("GroupToTournament save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                        TNS.ShowError($"GroupToTournament save failed: {vm.ViewModelErrorText}");
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -97,7 +111,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         {
             if (group != null)
             {
-                vm.Model.TGroupKey = group.Key.HasValue ? group.Key.Value : Guid.Empty;
+                vm.Model.TGroupKey = group.Key ?? Guid.Empty;
                 vm.Model.EntryPaymentMethod = "None";
                 vm.Model.EntryPrice = 0;
                 vm.Model.IncludesPrizePool = false;
@@ -110,15 +124,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
             var gameTypes = new List<GameType>();
             if (tournament.OfficialTraditionalTournament) 
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Traditional).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.Traditional));
             }
             if (tournament.OfficialFantasyTournament)
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Fantasy).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.Fantasy));
             }
             if (tournament.OfficialRandomPickTournament)
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.RandomPick).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.RandomPick));
             }
             return gameTypes;
         }
@@ -148,14 +162,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
                 if (tournamentKey.HasValue)
                 {
-                    var selectedTournament = tournamentList.FirstOrDefault(t => t.Key == tournamentKey.Value);
+                    var selectedTournament = _tournamentList.FirstOrDefault(t => t.Key == tournamentKey.Value);
                     if (selectedTournament != null)
                     {
                         vm.Model.TTournamentKey = tournamentKey.Value;
                         // Update bracket size in order to recalculate scoring
                         _selectedBracketSize = _bracketSizeList.FirstOrDefault(bs => bs.Key == selectedTournament.TBracketSizeKey);
                         // Update game type list based on selected tournament
-                        gameTypeList = OfficialGameTypesForTournament(selectedTournament, gameTypeAllList);
+                        _gameTypeList = OfficialGameTypesForTournament(selectedTournament, _gameTypeAllList);
                         StateHasChanged();
                     }
                 }

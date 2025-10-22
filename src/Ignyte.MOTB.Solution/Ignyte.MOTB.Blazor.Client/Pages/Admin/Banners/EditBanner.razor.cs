@@ -16,7 +16,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
 
         private async Task DeleteBanner(Guid? key)
         {
-			if (key == null) return;
+            if (key == null) return;
 
             try
             {
@@ -67,20 +67,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
                 }
                 else
                 {
-					Logger.LogError("Banners save failed: {ExceptionObject}", vm.Exception.Message);
+                    Logger.LogError("Banners save failed: {ExceptionObject}", vm.Exception.Message);
                     TNS.ShowError($"Banners save failed: {vm.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-				Logger.LogError("Banners save failed: {ExceptionObject}", ex.Message);
+                Logger.LogError("Banners save failed: {ExceptionObject}", ex.Message);
                 TNS.ShowError($"Banners save failed: {ex.Message}");
             }
         }
 
         protected override async Task OnInitializedAsync()
         {
-			await base.OnInitializedAsync();
+            await base.OnInitializedAsync();
             // Every page _must_ initialize the state manager
             await StateManagerInstance.InitializeAsync();
 
@@ -88,11 +88,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
             _renderMode = localRenderMode.ToString();
 
             vm.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-			
-			if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+            
+            if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
-				            await vm.RefreshAsync(() => bannerPortal.FetchAsync(Key));
+                            await vm.RefreshAsync(() => bannerPortal.FetchAsync(Key));
             }
         }
     }

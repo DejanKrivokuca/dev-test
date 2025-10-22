@@ -1,9 +1,12 @@
 ﻿using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
+using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
@@ -15,8 +18,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter] public EventCallback<TournamentToTeamDTO> OnDeleteClick { get; set; }
         
         private const int TimerValue = 300;
-
-        private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new DebounceFilterString();
+        private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new();
 
         private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Bracket name" : "Bracket name (F)";
 
@@ -27,6 +29,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private GridItemsProvider<Entry>? _entryListProvider;
         private GridItemsProviderResult<Entry> _entryListResult;
         private int _totalCount = 0;
+        private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
         private void NameOrTournamentClicked(ChangeEventArgs e)
@@ -45,22 +48,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-            }
-
-            return Task.CompletedTask;
-        }
-
         protected override async Task OnInitializedAsync()
         {
             try
@@ -72,23 +59,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-                var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
-                    UserIdSearchTerm = await GetUserId(),
-                    GroupKeySearchTerm = GroupKey,
-                    NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
-                    UseNameOrTournamentNameSearchTerm = true
-                };
-                string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
-                await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
+                    IsInteractive = true;
 
-                vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+                    var mainEntryListQueryPageObject = new EntryListQueryPageObject()
+                    {
+                        UserIdSearchTerm = await GetUserId(),
+                        GroupKeySearchTerm = GroupKey,
+                        NameOrTournamentNameSearchTerm = _nameOrTournamentNameDebounceString.Filter,
+                        UseNameOrTournamentNameSearchTerm = true
+                    };
+                    string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
+                    await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                DefineItemsProviderLambda();
+                    vmEntryList.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
+
+                    DefineItemsProviderLambda();
+                }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
+                TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -137,6 +130,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
+                    TNS.ShowError($"Data fetch failed: {ex.Message}");
                     // Optionally log the error
                     _entryListResult = GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>)[],

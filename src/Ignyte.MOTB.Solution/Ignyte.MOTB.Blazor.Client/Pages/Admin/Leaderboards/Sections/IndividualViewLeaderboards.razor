@@ -2,11 +2,6 @@
 @using Ignyte.MOTB.BusinessLayer.Leaderboards
 @using Ignyte.MOTB.BusinessLayer.Sports
 
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 
 @inject IDataPortal<LeaderboardList> leaderboardListPortal
@@ -15,7 +10,8 @@
 @inject IDataPortal<LeaderboardTournamentYearList> leaderboardTournamentYearListPortal
 @inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
 @inject ViewModel<LeaderboardList> vm
-@inject ILogger<ListLeaderboards> Logger
+
+@inject ILogger<IndividualViewLeaderboards> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 @if (!IsInteractive)
@@ -36,11 +32,7 @@ else if (vm.Model == null)
 }
 else
 {
-    <TelerikRootComponent>
-
         <div class="container-fluid mt-4 px-0">
-      
-
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                 <div class="col-md-12 form-input-force-mt-2">
@@ -120,9 +112,4 @@ else
                 <Paginator State="@_pagination" />
             </div>
         </div>
-    </TelerikRootComponent>
 }
-
-
-
-
