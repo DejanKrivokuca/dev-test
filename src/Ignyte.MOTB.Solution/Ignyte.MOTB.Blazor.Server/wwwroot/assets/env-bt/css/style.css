@@ -7972,9 +7972,9 @@ ul.blue-dot {
         border-color: #484a4d;
     }
 
-    .table > :not(caption) > * > * {
+/*.table > :not(caption) > * > * {
         padding: initial;
-    }
+    }*/
 
 .td-table-py-1 > tbody > tr > td,
 .td-table-py-1 > thead > tr > th {
