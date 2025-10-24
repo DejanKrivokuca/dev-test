@@ -271,7 +271,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             if (OneTimeFeePaid)
             {
-                TNS.ShowSuccess("Successfully paid one time fee");
+                TNS.ShowSuccess("Successfully paid single tournament subscription ");
             }
 
             if (Success)
@@ -386,12 +386,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             else if (IsSubscriptionStandard())
             {
                 return
-                    $"Standard subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}"
+                    $"Unlimited subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}"
                         .AsMarkup();
             }
             else if (IsOneTimeFeePaid())
             {
-                return $"One Time Fee Paid (unlimited members)".AsMarkup();
+                return $"Single Tournament subscription (unlimited members)".AsMarkup();
             }
             else if (IsSubscriptionFree())
             {

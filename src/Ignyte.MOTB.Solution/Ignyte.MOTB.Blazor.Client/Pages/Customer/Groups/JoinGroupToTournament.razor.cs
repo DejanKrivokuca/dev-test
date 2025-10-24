@@ -374,7 +374,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (OneTimeFeePaid)
             {
-                TNS.ShowSuccess("Successfully paid one time fee. Please select game type");
+                TNS.ShowSuccess("Successfully paid single tournament subscription . Please select game type");
             }
         }
 
