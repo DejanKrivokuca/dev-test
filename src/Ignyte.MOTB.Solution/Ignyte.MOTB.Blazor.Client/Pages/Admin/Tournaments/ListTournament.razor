@@ -101,28 +101,28 @@ else
                 <div class="modal-body body-page-color">
                     <div class="text-center">
                         <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
-                        <div class="d-inline-block py-3 form-check-group">
-                            <div class="form-check">
-                                <input class="form-check-input-lg" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
-                                <label class="form-check-label" for="delete">Yes</label>
+                        <div class="py-3 form-check-group">
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input-lg" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
-                                <label class="form-check-label" for="notDelete">No</label>
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
                     <button type="button" title="Delete"
-                        class="btn btn-danger"
+                            class="btn btn-danger px-4"
                         data-bs-dismiss="modal"
                         disabled="@_deleteDisabled"
                         @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
                         Delete
                     </button>
                     <button type="button" title="Cancel"
-                        class="btn btn-primary"
+                            class="btn btn-success px-4"
                         data-bs-dismiss="modal">
                         Cancel
                     </button>

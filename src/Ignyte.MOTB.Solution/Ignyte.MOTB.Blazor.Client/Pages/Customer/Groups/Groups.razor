@@ -80,6 +80,7 @@ else
 
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="individual-group-table-total-section">
+                    <div class="table-responsive pb-2">
                     <QuickGrid ItemsProvider="@_groupViewListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupViewListGrid">
                         <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
@@ -99,11 +100,12 @@ else
                             }
                             else
                             {
-                                <span class="text-info fw-semibold @(groupToTournament.IsOfficial ? "group-is-official" : "")">Joined</span>
+                                    <span class="text-info fs-5 fw-semibold @(groupToTournament.IsOfficial ? "group-is-official" : "")">Joined</span>
                             }
                         </TemplateColumn>
                     </QuickGrid>
                     <Paginator State="@_pagination" />
+                    </div>
                 </div>
             </div>
         </div>

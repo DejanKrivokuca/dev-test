@@ -824,9 +824,7 @@
         width: 100%;
         padding: 20px 25px;
         border-radius: 6px;
-        background: #fff;
         height: auto;
-        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         border: 1px solid transparent;
     }
 
@@ -932,7 +930,6 @@
     }
 
         .url-text h5 {
-            color: #181E47;
             font-size: 16px;
             font-weight: 400;
         }
@@ -2229,7 +2226,6 @@
     }
 
     .group-dashboard-setting-filed-input-label {
-        color: #3A4178;
         font-size: 17px;
         font-weight: 500;
         margin-bottom: 15px;
@@ -3274,7 +3270,7 @@
     }
 
     .tournament-card-total-section {
-        margin-top: 6px;
+        margin-top: 12px;
     }
 
     .bracket-image-text-row-reverse {
@@ -3312,7 +3308,7 @@
     }
 
     .tournament-card-total-section {
-        margin-top: 0px;
+        margin-top: 8px;
     }
 
     .tournament-card-section-title {

@@ -73,6 +73,7 @@ else
 
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="individual-group-table-total-section">
+                        <div class="table-responsive pb2">
                         <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true"/>
@@ -93,6 +94,7 @@ else
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>
+                    </div>
                     </div>
                 </div>
 

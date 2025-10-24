@@ -2368,7 +2368,8 @@ body > .main-wrapper {
     .official-tournament-dashboard-my-group-section > .container,
     .select-view-bracket-section > .container,
     .tournament-card-total-section > .container,
-    .official-tournament-dashboard-search-card-section > .container {
+    .official-tournament-dashboard-search-card-section > .container,
+    .individual-group-table-total-section.group-dashboard-home-desktop-table-leader-board-chat-section > .container {
         max-width: 1920px !important;
     }
 
@@ -3059,8 +3060,17 @@ body > .main-wrapper {
 
 /* user profile start */
 .group-user-profile-form .group-name-short-name-field-input-label {
-    margin-bottom: 2rem;
+    margin-bottom: 10px;
 }
+
+    .group-user-profile-form .group-name-short-name-field-input-label .csla-messages {
+        min-height: 38px;
+    }
+
+        .group-user-profile-form .group-name-short-name-field-input-label .csla-messages.mask > em, .csla-messages.mask > em {
+            margin-top: 5px;
+            display: block;
+        }
 /* user profile end */
 
 /* group create desktop css start */
