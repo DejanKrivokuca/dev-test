@@ -41,7 +41,7 @@
         if (_disposed) return;
         _disposed = true;
 
-        TNS.OnNotification -= HandleTelerikNotification;
+        TNS.OnNotificationForServer -= HandleTelerikNotification;
     }
 }
 

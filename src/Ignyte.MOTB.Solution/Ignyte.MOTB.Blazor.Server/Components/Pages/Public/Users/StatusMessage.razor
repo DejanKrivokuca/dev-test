@@ -29,25 +29,29 @@
 
     protected override void OnInitialized()
     {
-        messageFromCookie = HttpContext.Request.Cookies[IdentityRedirectManager.StatusCookieName];
-
-        if (messageFromCookie is not null)
+        // HttpContext is only available during SSR/prerender phase, not in InteractiveServer phase
+        if (HttpContext is not null)
         {
-            // Assuming the message from the cookie contains the type, for example: "Error: Something happened"
-            // You can adjust the message parsing according to your logic
-            var parts = messageFromCookie.Split(':', 2);
-            if (parts.Length == 2 && Enum.TryParse(parts[0].Trim(), true, out AlertType parsedType))
-            {
-                MessageData.AlertType = parsedType;
-                MessageData.Message = parts[1].Trim();
-            }
-            else
-            {
-                // Default type
-                MessageData.AlertType = AlertType.Information;
-            }
+            messageFromCookie = HttpContext.Request.Cookies[IdentityRedirectManager.StatusCookieName];
 
-            HttpContext.Response.Cookies.Delete(IdentityRedirectManager.StatusCookieName);
+            if (messageFromCookie is not null)
+            {
+                // Assuming the message from the cookie contains the type, for example: "Error: Something happened"
+                // You can adjust the message parsing according to your logic
+                var parts = messageFromCookie.Split(':', 2);
+                if (parts.Length == 2 && Enum.TryParse(parts[0].Trim(), true, out AlertType parsedType))
+                {
+                    MessageData.AlertType = parsedType;
+                    MessageData.Message = parts[1].Trim();
+                }
+                else
+                {
+                    // Default type
+                    MessageData.AlertType = AlertType.Information;
+                }
+
+                HttpContext.Response.Cookies.Delete(IdentityRedirectManager.StatusCookieName);
+            }
         }
     }
 

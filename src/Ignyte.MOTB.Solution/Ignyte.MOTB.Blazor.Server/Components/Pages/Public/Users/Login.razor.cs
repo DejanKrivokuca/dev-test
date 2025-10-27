@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
@@ -106,7 +107,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             {
                 MessageData.Message = "Login failed. Wrong username/e-mail or password.";
                 MessageData.AlertType = StatusMessage.AlertType.Error;
-                TNS.ShowError("Login failed. Wrong username or password.");
             }
         }
 
@@ -114,36 +114,20 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// 
         /// </summary>
         /// <returns></returns>
-        protected override async Task OnInitializedAsync()
+        protected override void OnInitialized()
         {
             try
             {
-                await StateManagerInstance.InitializeAsync();
-
-                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
-                _renderMode = localRenderMode.ToString();
-
-                if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
+                // Parse ReturnUrl from query parameters if present
+                var httpContext = httpContextAccessor.HttpContext;
+                if (httpContext != null && httpContext.Request.Query.TryGetValue("ReturnUrl", out var returnUrlValues))
                 {
-                    IsInteractive = true;
-
-                    if (SuccessSave)
-                    {
-                        TNS.ShowSuccess("User created");
-                    }
-
-                    var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
-                    if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("ReturnUrl", out var returnUrlValues))
-                    {
-                        returnUrl = returnUrlValues.First();
-                    }
+                    returnUrl = returnUrlValues.First();
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
-                // Optionally log the error
             }
         }
 

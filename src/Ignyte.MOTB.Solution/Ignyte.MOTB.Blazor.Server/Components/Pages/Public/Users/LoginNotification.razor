@@ -1,0 +1,14 @@
+@rendermode InteractiveServer
+
+@code {
+    [Parameter]
+    public bool ShowSuccessNotification { get; set; }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && ShowSuccessNotification)
+        {
+            TNS.ShowSuccess("User created", NotificationTarget.Server);
+        }
+    }
+}
