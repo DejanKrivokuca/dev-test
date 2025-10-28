@@ -365,6 +365,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     await dbGame.InsertAsync(true);
                 }
 
+                dbBracket.IsCompleted = entry.GameList.All(game => game.WinnerTTeamKey != null);
+                await dbBracket.UpdateAsync();
+
                 // Validate input data, compare if masterbracketId from dto is same as it is from tournament
                 // TODOI
 
@@ -414,6 +417,14 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 foreach (var game in entry.GameList)
                 {
                     await _gameDal.UpdateAsync(game);
+                }
+
+
+                var dbBracket = await TBracket.SelectOneAsync(new TBracketPrimaryKey(entry.TBracketKey));
+                if (dbBracket != null)
+                {
+                    dbBracket.IsCompleted = entry.GameList.All(game => game.WinnerTTeamKey != null);
+                    await dbBracket.UpdateAsync();
                 }
 
                 TransactionHelper.CommitTransaction();

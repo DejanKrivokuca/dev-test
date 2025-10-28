@@ -12,6 +12,8 @@ using Microsoft.IdentityModel.Tokens;
 using System.Data.Common;
 using System.Data.Odbc;
 using System.Diagnostics.CodeAnalysis;
+using Ignyte.MOTB.DataAccess.SharedConstants;
+using Microsoft.VisualBasic;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -405,33 +407,59 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
             }
 
-            if (item.TBracketKey != null)
+            switch (item.Type)
             {
-                var dbBracket = TBracket.SelectOne(new TBracketPrimaryKey(item.TBracketKey));
-
-                if (dbBracket != null)
+                case EntityConstants.Entry.Type.Fantasy:
                 {
-                    isCompleted = dbBracket.IsCompleted;
+                    if (item.TOfficialTournamentToGameTypeKey != null)
+                    {
+                        var draftedTeamKeysCount = TFantasyDraftedTeam
+                            .SelectAllCountByForeignKeyTFantasyEntryKey(new TFantasyEntryPrimaryKey(item.Key));
+
+                        isCompleted = draftedTeamKeysCount >= 1;
+                    }
+
+                    break;
+                }
+                case EntityConstants.Entry.Type.Traditional:
+                    {
+                    if (item.TBracketKey != null)
+                    {
+                        var dbBracket = TBracket.SelectOne(new TBracketPrimaryKey(item.TBracketKey));
+
+                        if (dbBracket != null)
+                        {
+                            isCompleted = dbBracket.IsCompleted;
+                        }
+                    }
+
+                    break;
+                }
+                case EntityConstants.Entry.Type.RandomPick:
+                {
+                    // RandomPickEntry is complete when a team is selected
+                    isCompleted = item.TTeamKey != null;
+                    break;
                 }
             }
-            
+
             var dbPackedWinners = string.Empty;
             switch (item.Type)
             {
-                case "FantasyEntry":
+                case EntityConstants.Entry.Type.Fantasy:
                 {
                     var dbWinners = TFantasyEntry.SelectWinnersForEntry(item.Key);
                     dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
                     break;
                 }
-                case "TraditionalEntry":
+                case EntityConstants.Entry.Type.Traditional:
                 {
                     var dbWinners = TTraditionalEntry.SelectWinnersForEntry(item.Key);
                     dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
                     break;
                 }
             }
-            
+
             return new EntryDTO
             {
                 Key = item.Key,

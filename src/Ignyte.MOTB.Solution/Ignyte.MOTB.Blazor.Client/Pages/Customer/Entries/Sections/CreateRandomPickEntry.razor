@@ -89,13 +89,13 @@ else
                                     <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                         <div class="view-bracket-button-section">
                                             <span class="d-block">&nbsp;</span>
-                                            @if (EnabledForNewEntry())
+                                            @if (EnabledForNewEntry() && SelectedTeam != null && SelectedTeam?.TTeamKey != null && SelectedTeam?.TTeamKey != Guid.Empty)
                                             {
                                                 <button class="create-btn" title="Save Random Pick Entry" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
                                             }
                                             else
                                             {
-                                                <button type="button" title="Random Pick Entry Save Is Not Allowed" class="btn-base btn-secondary" disabled>Save</button>
+                                                <button class="create-btn" title="Random Pick Entry Save Is Not Allowed" disabled>Save</button>
                                             }
                                         </div>
                                     </div>

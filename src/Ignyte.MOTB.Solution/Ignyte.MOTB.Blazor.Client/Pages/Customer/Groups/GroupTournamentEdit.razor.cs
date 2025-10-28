@@ -48,7 +48,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private readonly DebounceFilterString _nameOrUsernameDebounceString = new DebounceFilterString();
 
         private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game Type" : "Game Type (F)";
         private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Username" : "Username (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
@@ -108,7 +108,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     var mainEntryListQueryPageObject = new EntryListQueryPageObject();
                     string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
                     await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
-                    
 
                     await vmGroupToTournamentListForGroup.RefreshAsync(() =>
                         groupToTournamentListForGroupPortal.FetchAsync(Key));

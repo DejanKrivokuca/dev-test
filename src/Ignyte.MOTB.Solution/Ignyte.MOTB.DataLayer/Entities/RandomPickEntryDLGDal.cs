@@ -245,6 +245,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             _logger.LogInformation("Insert Random Pick Entry started");
 
+            if (entry.TTeamKey == Guid.Empty || entry.TTeamKey == null)
+            {
+                throw new Exception("Unable to create RandomPick Entry, Team is missing");
+            }
+
             TransactionHelper.BeginTransaction();
 
             try
@@ -303,7 +308,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<RandomPickEntryDTO> UpdateAsync(RandomPickEntryDTO entry)
         {
-			// Begin the transaction context
+
+            if (entry.TTeamKey == Guid.Empty || entry.TTeamKey == null)
+            {
+                throw new Exception("Unable to update RandomPick Entry, Team is missing");
+            }
+
+            // Begin the transaction context
             TransactionHelper.BeginTransaction();
             try
             {

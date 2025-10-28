@@ -761,11 +761,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="checkedTournament"></param>
         /// <returns></returns>
         private bool EnabledForNewEntry()
         {
-            return isSaveEntryActionAllowed ?? false;
+            return isSaveEntryActionAllowed != null && isSaveEntryActionAllowed.Value;
         }
 
         private List<TournamentToTeam> ReorderTeams(List<TournamentToTeam> teams)

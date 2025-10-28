@@ -146,7 +146,6 @@ else
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
                             </div>
@@ -199,8 +198,8 @@ else
                                                 <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
                                                 <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"/>
                                                 <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is Completed" class="align-middle text-start name-width"/>
                                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                                     @if (IsEditDisabled(entry))
                                                     {

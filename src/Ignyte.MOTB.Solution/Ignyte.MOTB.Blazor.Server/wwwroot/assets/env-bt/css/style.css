@@ -3446,6 +3446,10 @@ body > .main-wrapper {
         background: var(--col-basic-secondary);
     }
 
+    .create-btn:disabled {
+        opacity: 0.4;
+    }
+
 .btn-generate {
     border: 0;
     background: var(--col-orange-washed);

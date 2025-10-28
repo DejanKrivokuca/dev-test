@@ -3386,6 +3386,10 @@ body > .main-wrapper {
         background: #008cd6;
     }
 
+    .create-btn:disabled {
+        opacity:0.4;
+    }
+
 .btn-generate {
     border: 0;
     background: #F38A29;

@@ -1,6 +1,10 @@
 ﻿@page "/customer/officialtournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
+@* @attribute [StreamRendering] *@
+@rendermode InteractiveAuto
+@* @rendermode InteractiveServer *@
+
 @inherits CustomComponentBase;
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
@@ -10,10 +14,6 @@
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 @using Ignyte.MOTB.BusinessLayer.Users
-
-@* @attribute [StreamRendering] *@
-@rendermode InteractiveAuto
-@* @rendermode InteractiveServer *@
 
 @inject IDataPortal<GroupToTournament> groupToTournamentEditPortal
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
@@ -32,23 +32,26 @@
 @inject ILogger<OfficialGroupToTournamentEdit> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-<p style="background-color:red;color:white">@groupToTournamentViewModel.ViewModelErrorText</p>
 
-@if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || !IsInteractive)
+@if (!IsInteractive)
 {
-    <MainContainer>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group Tournament ...</p></h4>
-                </div>
-            </div>
-        </div>
-    </MainContainer>
+    <StaticText>
+        <h4>
+            <p>Loading Group Tournament App...</p>
+        </h4>
+    </StaticText>
+}
+else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null)
+{
+    <StaticText>
+        <h4>
+            <p>Loading Group Tournament Data...</p> 
+        </h4>
+    </StaticText>
 }
 else
 {
-    <MainContainer>
+    <TelerikRootComponent>
         <section class="individual-group-table-section official-group-to-tournament-edit">
             <div class="container">
 
@@ -103,10 +106,10 @@ else
                                         <div class="group-dashboard-setting-filed-input">
                                         <div class="individual-group-select-section text-start m-0">
                                                 <div class="individual-group-radio-input-section">
-                                                    <input type="radio" id="myEntries" value="true" @onchange="MyEntriesChecked">
-                                                    <label for="myEntries" title="View My Entries Only">My Entries Only</label>
-                                                    <input type="radio" id="allEntries" value="false" @onchange="AllEntriesChecked" checked>
-                                                    <label for="allEntries" class="select-group-label" title="View All Entries">All</label>
+                                                    <input type="radio" id="myEntries" title="View My Entries Only" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
+                                                    <label for="myEntries" title="My Entries Only">My Entries Only</label>
+                                                    <input type="radio" title="All Entries" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
+                                                    <label for="allEntries" title="All Entries" class="select-group-label">All</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -179,7 +182,7 @@ else
                 </section>
             </div>
         </section>
-    </MainContainer>
+    </TelerikRootComponent>
 
 }
 

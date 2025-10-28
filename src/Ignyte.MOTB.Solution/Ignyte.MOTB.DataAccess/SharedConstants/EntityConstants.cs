@@ -67,5 +67,23 @@ namespace Ignyte.MOTB.DataAccess.SharedConstants
             public static Guid SystemGroup = Guid.Parse("dd196eef-4795-f011-891e-047f1e001ea6");
         }
 
+        public static class Entry
+        {
+            public static class Type
+            {
+
+                public const string All = "All";
+                public const string Traditional = "TraditionalEntry";
+                public const string Fantasy = "FantasyEntry";
+                public const string RandomPick = "RandomPickEntry";
+            }
+            public static class Name
+            {
+                public const string Traditional = "Traditional";
+                public const string Fantasy = "Fantasy";
+                public const string RandomPick = "Random Pick";
+            }
+        }
+
     }
 }

@@ -288,6 +288,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             _logger.LogInformation("Insert Fantasy Entry started");
 
+            if (entry.FantasyDraftedTeamList.Count < 1)
+            {
+                throw new Exception("Fantasy entry insert is not allowed for empty team list");
+            }
+
             TransactionHelper.BeginTransaction();
 
             try
@@ -362,6 +367,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<FantasyEntryDTO> UpdateAsync(FantasyEntryDTO entry)
         {
+            if (entry.FantasyDraftedTeamList.Count < 1)
+            {
+                throw new Exception("Fantasy entry update is not allowed for empty team list");
+            }
+            
             // Begin the transaction context
             TransactionHelper.BeginTransaction();
             try
