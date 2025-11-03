@@ -2389,7 +2389,7 @@
 
     .individual-group-section-title h4 {
         text-align: left;
-        margin-bottom: 8px;
+        margin-bottom: 0.9rem;
     }
 
     .name-bracket-label-input label {
@@ -3242,8 +3242,8 @@
     }
 
     .tournament-page-tournament-inner-section .individual-group-section-title h4 {
-        margin-bottom: 0px !important;
         font-size: 33px;
+        line-height: 1;
     }
 
     .tournament-page-tournament-inner-section .official-tournament-dashboard-inner-title-section p {

@@ -58,7 +58,7 @@ else
         <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TTournamentKey))"></CSLAMessages>
 </div>
 
-<div class="dropdown-section">
+<div class="dropdown-section mt-4">
         <h5>Select a Game Type: <span class="red-color">*</span></h5>
     <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
         <option selected disabled>Select a game type</option>
@@ -70,10 +70,10 @@ else
         <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TGameTypeKey))"></CSLAMessages>
 </div>
 
-<div class="col-md-12 mb-4">
+<div class="col-md-12 mb-4 mt-4 mb-4">
     <div class="form-check">
-        <input type="checkbox" class="form-check-input" @bind="vmGroupToTournament.Model.IsOfficial" id="isOfficial">
-        <label class="form-check-label">
+            <input type="checkbox" class="form-check-input align-middle" @bind="vmGroupToTournament.Model.IsOfficial" id="isOfficial">
+            <label class="form-check-label align-middle pt-1">
             Is Official Group?
         </label>
     </div>

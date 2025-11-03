@@ -739,7 +739,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private string GetPayButtonName()
         {
-            var returnValue = "";
+            var returnValue = "Join";
 
             if (IsSubscriptionFree())
             {
