@@ -286,9 +286,7 @@ public partial class CreateFakeUser
                         }
                         else
                         {
-                            // Add to both tracking HashSets
-                            _existingFantasyEntryNames.Add(result.Name);
-                            _usedFantasyEntryNames.Add(result.Name);
+                            // Name is unique - will be added to registry later by EnsureUniqueEntryName
                         }
                     }
 
@@ -308,33 +306,7 @@ public partial class CreateFakeUser
                             var retryResult = retryResults.Count > i ? retryResults[i] : null;
                             if (retryResult != null && !string.IsNullOrWhiteSpace(retryResult.Name))
                             {
-                                // FALLBACK - If retry still produces duplicates, add numeric suffix
-                                var finalName = retryResult.Name;
-
-                                if (_existingFantasyEntryNames.Contains(retryResult.Name) || _usedFantasyEntryNames.Contains(retryResult.Name))
-                                {
-                                    Logger.LogWarning("[DuplicatePrevention] Retry still produced duplicate fantasy entry name: {Name}. Applying numeric suffix fallback.", retryResult.Name);
-
-                                    // Apply numeric suffix fallback (-2, -3, etc.)
-                                    var counter = 2;
-                                    while ((_existingFantasyEntryNames.Contains($"{retryResult.Name}-{counter}") ||
-                                            _usedFantasyEntryNames.Contains($"{retryResult.Name}-{counter}")) && counter < 100)
-                                    {
-                                        counter++;
-                                    }
-                                    finalName = $"{retryResult.Name}-{counter}";
-                                }
-
-                                // Create updated result with fallback name if needed
-                                if (finalName != retryResult.Name)
-                                {
-                                    retryResult = retryResult with { Name = finalName };
-                                }
-
-                                // Add final validated name to both tracking HashSets
-                                _existingFantasyEntryNames.Add(finalName);
-                                _usedFantasyEntryNames.Add(finalName);
-
+                                // EnsureUniqueEntryName will handle suffix addition if needed
                                 batchResults[retryIndices[i]] = retryResult;
                             }
                         }

@@ -31,10 +31,10 @@ public sealed class FakeDataGeneratorServiceFactory : IFakeDataGeneratorServiceF
         return environment switch
         {
             CustomComponentBase.MOTBEnvironment.Motb =>
-                _serviceProvider.GetRequiredService<OpenAIFakeDataGeneratorService>(),
+                _serviceProvider.GetRequiredService<OpenAIFakeDataGeneratorLiteService>(),
 
             CustomComponentBase.MOTBEnvironment.BracketTeam =>
-                _serviceProvider.GetRequiredService<OpenAISerbianFakeDataGeneratorService>(),
+                _serviceProvider.GetRequiredService<OpenAISerbianFakeDataGeneratorLiteService>(),
 
             _ => throw new ArgumentOutOfRangeException(
                 nameof(environment),

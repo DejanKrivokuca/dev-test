@@ -2,10 +2,13 @@
     <div class="form-select-compact my-3">
         <label for="selectPageSize" class="form-select-label text-truncate fw-bold">Items per page</label>
         <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="Select number of items per table page">
-            <option>5</option>
-            <option>10</option>
-            <option>20</option>
-            <option>50</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
         </select>
     </div>
 </div>

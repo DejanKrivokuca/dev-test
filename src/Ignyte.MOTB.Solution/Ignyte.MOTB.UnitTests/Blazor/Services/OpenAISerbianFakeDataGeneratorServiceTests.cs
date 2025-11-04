@@ -32,10 +32,10 @@ public class OpenAISerbianFakeDataGeneratorServiceTests
             ApiKey = string.Empty
         };
 
-        var service = new OpenAISerbianFakeDataGeneratorService(
+        var service = new OpenAISerbianFakeDataGeneratorFullService(
             client,
             Options.Create(settings),
-            NullLogger<OpenAISerbianFakeDataGeneratorService>.Instance);
+            NullLogger<OpenAISerbianFakeDataGeneratorFullService>.Instance);
 
         var request = new GroupNameRequest(
             TournamentName: "Test Tournament",
@@ -74,10 +74,10 @@ public class OpenAISerbianFakeDataGeneratorServiceTests
             EntryInfoBatchSize = 2
         };
 
-        var service = new OpenAISerbianFakeDataGeneratorService(
+        var service = new OpenAISerbianFakeDataGeneratorFullService(
             client,
             Options.Create(settings),
-            NullLogger<OpenAISerbianFakeDataGeneratorService>.Instance);
+            NullLogger<OpenAISerbianFakeDataGeneratorFullService>.Instance);
 
         var requests = new[]
         {
@@ -106,10 +106,10 @@ public class OpenAISerbianFakeDataGeneratorServiceTests
             ApiKey = string.Empty
         };
 
-        var service = new OpenAISerbianFakeDataGeneratorService(
+        var service = new OpenAISerbianFakeDataGeneratorFullService(
             client,
             Options.Create(settings),
-            NullLogger<OpenAISerbianFakeDataGeneratorService>.Instance);
+            NullLogger<OpenAISerbianFakeDataGeneratorFullService>.Instance);
 
         service.ResetTokenUsage();
 

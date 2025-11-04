@@ -15,7 +15,7 @@ using Microsoft.Extensions.Options;
 
 namespace Ignyte.MOTB.Blazor.Server.Services;
 
-public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorService
+public sealed class OpenAIFakeDataGeneratorLiteService : IOpenAIFakeDataGeneratorService
 {
     private const string DefaultBaseUri = "https://api.openai.com/";
 
@@ -27,18 +27,11 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
         "first_name": { "type": "string" },
         "last_name": { "type": "string" },
         "username": { "type": "string" },
-        "email": { "type": "string" },
-        "street_address1": { "type": "string" },
-        "street_address2": { "type": "string" },
-        "city": { "type": "string" },
-        "zip_postal_code": { "type": "string" },
-        "persona_summary": { "type": "string" },
-        "favorite_team": { "type": "string" }
+        "email": { "type": "string" }
     },
     "required": ["first_name", "last_name", "username", "email"]
 }
 """)!;
-
 
     private static readonly JsonNode GroupNameSchema = JsonNode.Parse(
 """
@@ -46,26 +39,22 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
     "type": "object",
     "properties": {
         "name": { "type": "string" },
-        "short_name": { "type": "string" },
-        "tagline": { "type": "string" }
+        "short_name": { "type": "string" }
     },
     "required": ["name", "short_name"]
 }
 """)!;
-
 
     private static readonly JsonNode EntryInfoSchema = JsonNode.Parse(
 """
 {
     "type": "object",
     "properties": {
-        "name": { "type": "string" },
-        "narrative": { "type": "string" }
+        "name": { "type": "string" }
     },
     "required": ["name"]
 }
 """)!;
-
 
     private static readonly JsonNode TeamSelectionSchema = JsonNode.Parse(
 """
@@ -76,8 +65,7 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
             "type": "array",
             "items": { "type": "string" },
             "minItems": 1
-        },
-        "rationale": { "type": "string" }
+        }
     },
     "required": ["selected_handles"]
 }
@@ -86,7 +74,7 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
 
     private readonly HttpClient _httpClient;
     private readonly OpenAiSettings _settings;
-    private readonly ILogger<OpenAIFakeDataGeneratorService> _logger;
+    private readonly ILogger<OpenAIFakeDataGeneratorLiteService> _logger;
     private readonly JsonSerializerOptions _serializerOptions;
     private readonly object _tokenUsageLock = new();
     private TokenUsageInfo _totalTokenUsage = TokenUsageInfo.Empty;
@@ -113,10 +101,10 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
         }
     }
 
-    public OpenAIFakeDataGeneratorService(
+    public OpenAIFakeDataGeneratorLiteService(
         HttpClient httpClient,
         IOptions<OpenAiSettings> options,
-        ILogger<OpenAIFakeDataGeneratorService> logger)
+        ILogger<OpenAIFakeDataGeneratorLiteService> logger)
     {
         _httpClient = httpClient;
         _settings = options.Value;
@@ -611,24 +599,8 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
         const string systemPrompt = "You create synthetic but believable sports fan personas for internal testing. Always return JSON that matches the provided schema.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Create {templates.Count} unique personas. Respond with a JSON object containing an \"{batchPropertyName}\" array that preserves order.");
-        for (var i = 0; i < templates.Count; i++)
-        {
-            var template = templates[i];
-            userPromptBuilder.AppendLine($"Persona {i + 1}:");
-            userPromptBuilder.AppendLine($"- First name: {template.FirstName}");
-            userPromptBuilder.AppendLine($"- Last name: {template.LastName}");
-            userPromptBuilder.AppendLine($"- City: {template.City}");
-            userPromptBuilder.AppendLine($"- Street: {template.StreetAddress1} {template.StreetAddress2}");
-            userPromptBuilder.AppendLine($"- Zip: {template.ZipPostalCode}");
-            userPromptBuilder.AppendLine();
-        }
-
-        userPromptBuilder.AppendLine("Requirements for each persona:");
-        userPromptBuilder.AppendLine("- Names should sound North American and sports inclined.");
-        userPromptBuilder.AppendLine("- username: Format 'firstname.lastname' (lowercase only, dot as separator). Examples: 'john.smith', 'sarah.williams', 'mike.johnson'");
-        userPromptBuilder.AppendLine("- email: Format username@domain using real email providers.  Create maximum diversity across email domains from list gmail.com, yahoo.com, outlook.com, hotmail.com, protonmail.com, mailinator.com, gmx.com, icloud.com, zoho.com, yandex.com, qq.com, 163.com, fastmail.com, mail.ru, do not insist only on well known domains. Examples: 'john.smith@gmail.com', 'sarah.williams@yahoo.com', 'mike.johnson@outlook.com'");
-
+        userPromptBuilder.AppendLine($"I need a list of {templates.Count} English first and last names with generated email addresses and usernames. Email addresses must use different domains. Besides using diverse domains, the email format should not always follow the pattern first.last. The username must be different from the email address. Usernames should also be in various formats.");
+        
         // Add exclusion constraints to prevent duplicates
         if (excludedUsernames is { Count: > 0 })
         {
@@ -641,21 +613,6 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
             userPromptBuilder.AppendLine($"- IMPORTANT: Email must NOT be any of these existing emails: {excludedList}");
         }
 
-        userPromptBuilder.AppendLine("- Provide optional persona summary (<=120 chars) and favorite team.");
-
-        if (availableTeams is { Count: > 0 })
-        {
-            var teamsList = string.Join(", ", availableTeams.Take(20)); // Limit to first 20 teams to avoid token overflow
-            userPromptBuilder.AppendLine($"- Available teams in tournament: {teamsList}");
-            userPromptBuilder.AppendLine("- favorite_team MUST be selected from the available teams list above.");
-        }
-
-        userPromptBuilder.AppendLine("- Address requirements (United States only):");
-        userPromptBuilder.AppendLine("  * street_address1: Use diverse street types (Street, Avenue, Boulevard, Drive, Lane, Road, Court, Way, Place, Circle, Terrace, Parkway) with varied street names and numbers (1-9999)");
-        userPromptBuilder.AppendLine("  * street_address2: Apartment/unit number if applicable (e.g., 'Apt 4B', 'Unit 302', 'Suite 200') or leave empty");
-        userPromptBuilder.AppendLine("  * city: Use diverse US cities across different states and regions (New York, Los Angeles, Chicago, Houston, Phoenix, Seattle, Denver, Boston, Atlanta, Miami, etc.)");
-        userPromptBuilder.AppendLine("  * zip_postal_code: Valid 5-digit US ZIP code format matching the city/state region");
-        userPromptBuilder.AppendLine("  * IMPORTANT: Create maximum diversity - no two addresses should have similar patterns. Vary cities across states, street types, names, and numbers significantly");
         userPromptBuilder.AppendLine($"Return JSON object only with top-level '{batchPropertyName}' array.");
 
         var schema = BuildArraySchema(UserProfileSchema, templates.Count, batchPropertyName);
@@ -716,27 +673,11 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
 
         var userPromptBuilder = new StringBuilder();
         userPromptBuilder.AppendLine($"Create {requests.Count} group descriptors. Return a JSON object with an \"{batchPropertyName}\" array in matching order.");
-        for (var i = 0; i < requests.Count; i++)
-        {
-            var request = requests[i];
-            var notableTeamsText = request.NotableTeams is { Count: > 0 }
-                ? string.Join(", ", request.NotableTeams)
-                : "n/a";
 
-            userPromptBuilder.AppendLine($"Group {i + 1}:");
-            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
-            userPromptBuilder.AppendLine($"- Type: {(request.IsFantasy ? "Fantasy" : "Traditional")}");
-            userPromptBuilder.AppendLine($"- Group size: {request.GroupSize}");
-            userPromptBuilder.AppendLine($"- Region or city: {request.Region}");
-            userPromptBuilder.AppendLine($"- Notable teams: {notableTeamsText}");
-            userPromptBuilder.AppendLine($"- Existing theme: {request.ExistingTheme ?? "none"}");
-            userPromptBuilder.AppendLine();
-        }
 
         userPromptBuilder.AppendLine("Constraints for each group:");
         userPromptBuilder.AppendLine("- Name <= 40 characters, natural phrasing.");
         userPromptBuilder.AppendLine("- short_name must be kebab-case <= 20 characters.");
-        userPromptBuilder.AppendLine("- Optional tagline <= 120 characters, clubhouse tone.");
 
         // Add exclusion constraints to prevent duplicates
         if (excludedNames is { Count: > 0 })
@@ -808,29 +749,9 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
 
         var userPromptBuilder = new StringBuilder();
         userPromptBuilder.AppendLine($"Create {requests.Count} entry descriptors. Return a JSON object with an \"{batchPropertyName}\" array in the same order.");
-        for (var i = 0; i < requests.Count; i++)
-        {
-            var request = requests[i];
-            var teamsFragment = request.SelectedTeamNames.Count == 0
-                ? "None"
-                : string.Join(", ", request.SelectedTeamNames);
-
-            userPromptBuilder.AppendLine($"Entry {i + 1}:");
-            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
-            userPromptBuilder.AppendLine($"- Entry type: {request.EntryType}");
-            userPromptBuilder.AppendLine($"- Group: {request.GroupName}");
-            userPromptBuilder.AppendLine($"- User: {request.UserFullName}");
-            if (!string.IsNullOrWhiteSpace(request.PersonaSummary))
-            {
-                userPromptBuilder.AppendLine($"- Persona summary: {request.PersonaSummary}");
-            }
-            userPromptBuilder.AppendLine($"- Locked teams: {teamsFragment}");
-            userPromptBuilder.AppendLine();
-        }
 
         userPromptBuilder.AppendLine("Constraints for each entry:");
         userPromptBuilder.AppendLine("- Name max 40 characters, avoid generic placeholders.");
-        userPromptBuilder.AppendLine("- Narrative <= 180 characters, highlight strategy or fandom.");
 
         // Add exclusion constraints to prevent duplicates
         if (excludedNames is { Count: > 0 })
@@ -901,27 +822,7 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
 
         var userPromptBuilder = new StringBuilder();
         userPromptBuilder.AppendLine($"Create {requests.Count} team selections. Return a JSON object with an \"{batchPropertyName}\" array in the same order.");
-
-        for (var i = 0; i < requests.Count; i++)
-        {
-            var request = requests[i];
-            var teamsContext = string.Join("\r\n  ", request.Teams.Select(team =>
-                $"Handle: {team.Handle}, Name: {team.DisplayName}, Salary: {team.SalaryCost}, Seed: {team.Seed?.ToString() ?? "?"}, Region: {team.Region ?? "?"}, WinProbability: {team.WinProbability?.ToString("F2") ?? "?"}"));
-
-            userPromptBuilder.AppendLine($"Selection {i + 1}:");
-            userPromptBuilder.AppendLine($"- Entry type: {request.EntryType}");
-            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
-            if (!string.IsNullOrWhiteSpace(request.PersonaSummary))
-            {
-                userPromptBuilder.AppendLine($"- Persona summary: {request.PersonaSummary}");
-            }
-            userPromptBuilder.AppendLine($"- Salary cap: {request.SalaryCap}");
-            userPromptBuilder.AppendLine($"- Desired team count: {request.DesiredTeamCount}");
-            userPromptBuilder.AppendLine("- Available teams:");
-            userPromptBuilder.AppendLine($"  {teamsContext}");
-            userPromptBuilder.AppendLine();
-        }
-
+        
         userPromptBuilder.AppendLine("Requirements for each selection:");
         userPromptBuilder.AppendLine("- Return team handles that fit the strategy and stay within the salary cap.");
         userPromptBuilder.AppendLine("- Each selection should have unique selected_handles array.");
@@ -1492,8 +1393,6 @@ public sealed class OpenAIFakeDataGeneratorService : IOpenAIFakeDataGeneratorSer
         {
             trimmed = trimmed[(firstNewLine + 1)..];
         }
-
-
 
         var fenceIndex = trimmed.LastIndexOf("```", StringComparison.Ordinal);
         if (fenceIndex >= 0)

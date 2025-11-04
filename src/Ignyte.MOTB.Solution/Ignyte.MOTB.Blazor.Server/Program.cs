@@ -68,8 +68,8 @@ builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment
 builder.Services.AddHttpContextAccessor();
 builder.Services.Configure<OpenAiSettings>(builder.Configuration.GetSection(OpenAiSettings.SectionName));
 
-// Register English/US fake data generator service
-builder.Services.AddHttpClient<OpenAIFakeDataGeneratorService>()
+// Register English/US fake data generator full service
+builder.Services.AddHttpClient<OpenAIFakeDataGeneratorFullService>()
     .ConfigurePrimaryHttpMessageHandler(() =>
     {
         return new SocketsHttpHandler
@@ -81,8 +81,34 @@ builder.Services.AddHttpClient<OpenAIFakeDataGeneratorService>()
         };
     });
 
-// Register Serbian (latinica) fake data generator service
-builder.Services.AddHttpClient<OpenAISerbianFakeDataGeneratorService>()
+
+// Register English/US fake data generator lite service
+builder.Services.AddHttpClient<OpenAIFakeDataGeneratorLiteService>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+    {
+        return new SocketsHttpHandler
+        {
+            // Allow multiple concurrent connections to OpenAI API to enable parallel Fantasy/Traditional execution
+            // Without this, Task.WhenAll would be serialized by connection pool limits (default ~2 connections)
+            MaxConnectionsPerServer = 10,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+        };
+    });
+
+// Register Serbian (latinica) fake data generator full service
+builder.Services.AddHttpClient<OpenAISerbianFakeDataGeneratorFullService>()
+    .ConfigurePrimaryHttpMessageHandler(() =>
+    {
+        return new SocketsHttpHandler
+        {
+            // Allow multiple concurrent connections to OpenAI API to enable parallel Fantasy/Traditional execution
+            MaxConnectionsPerServer = 10,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+        };
+    });
+
+// Register Serbian (latinica) fake data generator lite service
+builder.Services.AddHttpClient<OpenAISerbianFakeDataGeneratorLiteService>()
     .ConfigurePrimaryHttpMessageHandler(() =>
     {
         return new SocketsHttpHandler

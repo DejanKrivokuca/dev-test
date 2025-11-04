@@ -15,11 +15,7 @@ using Microsoft.Extensions.Options;
 
 namespace Ignyte.MOTB.Blazor.Server.Services;
 
-/// <summary>
-/// Serbian (latinica) localized implementation of fake data generator service using OpenAI API.
-/// Generates fake user profiles, group names, entry information, and team selections with Serbian language and localization.
-/// </summary>
-public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGeneratorService
+public sealed class OpenAIFakeDataGeneratorFullService : IOpenAIFakeDataGeneratorService
 {
     private const string DefaultBaseUri = "https://api.openai.com/";
 
@@ -90,7 +86,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
 
     private readonly HttpClient _httpClient;
     private readonly OpenAiSettings _settings;
-    private readonly ILogger<OpenAISerbianFakeDataGeneratorService> _logger;
+    private readonly ILogger<OpenAIFakeDataGeneratorFullService> _logger;
     private readonly JsonSerializerOptions _serializerOptions;
     private readonly object _tokenUsageLock = new();
     private TokenUsageInfo _totalTokenUsage = TokenUsageInfo.Empty;
@@ -117,10 +113,10 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         }
     }
 
-    public OpenAISerbianFakeDataGeneratorService(
+    public OpenAIFakeDataGeneratorFullService(
         HttpClient httpClient,
         IOptions<OpenAiSettings> options,
-        ILogger<OpenAISerbianFakeDataGeneratorService> logger)
+        ILogger<OpenAIFakeDataGeneratorFullService> logger)
     {
         _httpClient = httpClient;
         _settings = options.Value;
@@ -259,9 +255,9 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
 
     /// <summary>
     /// Generates multiple sports-themed group names in batches using OpenAI API.
-    /// Creates evocative names suitable for fan competitions based on tournament and region context.
+    /// Creates evocative names suitable for fan competitions based on tournament context and region.
     /// </summary>
-    /// <param name="requests">Collection of group name requests with tournament and region context.</param>
+    /// <param name="requests">Collection of group name requests with tournament and regional context.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>
     /// Collection of group names with short names and taglines. Null entries indicate failures.
@@ -269,7 +265,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// </returns>
     /// <remarks>
     /// Configure batch size via OpenAiSettings.GroupNameBatchSize (default: 25).
-    /// Names limited to 40 characters, short names to 20 characters (kebab-case), taglines to 120 characters.
+    /// Names are limited to 40 characters, short names to 20 characters (kebab-case), taglines to 120 characters.
     /// </remarks>
     public async Task<IReadOnlyList<GroupNameResult?>> TryGenerateGroupNamesAsync(
         IReadOnlyList<GroupNameRequest> requests,
@@ -342,7 +338,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// <param name="request">Request containing tournament info, user details, and selected teams.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>
-    /// Generated entry name (max 40 characters) and narrative (max 180 characters) highlighting strategy or fandom.
+    /// Generated entry name (max 40 chars) and narrative (max 180 chars) highlighting strategy or fandom.
     /// Returns null if generation fails or OpenAI is disabled.
     /// </returns>
     public async Task<EntryInfoResult?> TryGenerateEntryInfoAsync(
@@ -366,7 +362,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// </returns>
     /// <remarks>
     /// Configure batch size via OpenAiSettings.EntryInfoBatchSize (default: 25).
-    /// This is the most frequently used batch method - Fantasy/Traditional entries extensively use this.
+    /// This is the most commonly used batch method - Fantasy/Traditional entries use this extensively.
     /// Batch processing dramatically improves performance: 25 entries = 1 API call vs 25 individual calls.
     /// </remarks>
     public async Task<IReadOnlyList<EntryInfoResult?>> TryGenerateEntryInfosAsync(
@@ -435,16 +431,16 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     }
 
     /// <summary>
-    /// Uses OpenAI API to intelligently select teams for a tournament entry based on strategy, budget constraints, and persona.
+    /// Uses OpenAI API to intelligently select teams for a tournament entry based on strategy, salary cap, and persona.
     /// </summary>
-    /// <param name="request">Request containing available teams, budget constraints, and persona preferences.</param>
+    /// <param name="request">Request containing available teams, salary cap constraints, and persona preferences.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>
-    /// Collection of selected team keys that fit the budget and match the strategic approach.
+    /// Collection of selected team keys that fit within the salary cap and match the strategic approach.
     /// Returns empty collection if generation fails, OpenAI is disabled, or no teams available.
     /// </returns>
     /// <remarks>
-    /// AI considers costs, seeds, regions, team win probabilities, and user persona to make balanced selections.
+    /// AI considers team salary costs, seeds, regions, win probabilities, and user persona to make balanced selections.
     /// This is used for Fantasy entry team selection where AI picks teams based on strategy.
     /// </remarks>
     public async Task<IReadOnlyList<Guid>> TrySelectTeamKeysAsync(
@@ -457,23 +453,23 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         }
 
         var teamsContext = string.Join("\r\n", request.Teams.Select(team =>
-            $"- Handle: {team.Handle}, Ime: {team.DisplayName}, Cena: {team.SalaryCost}, Pozicija: {team.Seed?.ToString() ?? "?"}, Region: {team.Region ?? "?"}, VerovatnocaPobede: {team.WinProbability?.ToString("F2") ?? "?"}"));
+            $"- Handle: {team.Handle}, Name: {team.DisplayName}, Salary: {team.SalaryCost}, Seed: {team.Seed?.ToString() ?? "?"}, Region: {team.Region ?? "?"}, WinProbability: {team.WinProbability?.ToString("F2") ?? "?"}"));
 
-        const string systemPrompt = "Odaberi uravnotežene kombinacije timova za unose turnira. Poštuj ograničenje budžeta. Odgovori samo sa JSON.";
+        const string systemPrompt = "Select balanced team combinations for tournament entries. Respect salary cap. Respond with JSON only.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Tip unosa: {request.EntryType}");
-        userPromptBuilder.AppendLine($"Turnir: {request.TournamentName}");
+        userPromptBuilder.AppendLine($"Entry type: {request.EntryType}");
+        userPromptBuilder.AppendLine($"Tournament: {request.TournamentName}");
         if (!string.IsNullOrWhiteSpace(request.PersonaSummary))
         {
-            userPromptBuilder.AppendLine($"Rezime persone: {request.PersonaSummary}");
+            userPromptBuilder.AppendLine($"Persona summary: {request.PersonaSummary}");
         }
-        userPromptBuilder.AppendLine($"Ograničenje budžeta: {request.SalaryCap}");
-        userPromptBuilder.AppendLine($"Željeni broj timova: {request.DesiredTeamCount}");
-        userPromptBuilder.AppendLine("Dostupni timovi:");
+        userPromptBuilder.AppendLine($"Salary cap: {request.SalaryCap}");
+        userPromptBuilder.AppendLine($"Desired team count: {request.DesiredTeamCount}");
+        userPromptBuilder.AppendLine("Available teams:");
         userPromptBuilder.AppendLine(teamsContext);
         userPromptBuilder.AppendLine();
-        userPromptBuilder.AppendLine("Vrati handle-ove za timove koji se najbolje uklapaju u strategiju, ostajući u okviru budžeta.");
+        userPromptBuilder.AppendLine("Return the handles for teams that best fit the strategy, staying within the cap.");
 
         var payload = await ExecuteChatCompletionAsync(
             schemaName: "team_selection_payload",
@@ -515,13 +511,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     }
 
     /// <summary>
-    /// Uses OpenAI API to intelligently select teams for multiple tournament entries in batches.
+    /// Uses OpenAI API to intelligently select teams for multiple tournament entries in a batch.
     /// Processes multiple team selection requests simultaneously to optimize API usage and performance.
     /// </summary>
-    /// <param name="requests">Collection of team selection requests to be processed in batches.</param>
+    /// <param name="requests">Collection of team selection requests to process in batches.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>
-    /// Collection of team key selections, one list per request, preserving entry order.
+    /// Collection of team key selections, one list per request, preserving input order.
     /// Empty lists indicate failures for individual requests.
     /// Returns empty collection if OpenAI is disabled or no requests provided.
     /// </returns>
@@ -612,60 +608,55 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         CancellationToken cancellationToken)
     {
         const string batchPropertyName = "items";
-        const string systemPrompt = "Kreiraj sintetičke ali verodostojne persone sportskih navijača za interno testiranje. Uvek vrati JSON koji odgovara navedenom schemu.";
+        const string systemPrompt = "You create synthetic but believable sports fan personas for internal testing. Always return JSON that matches the provided schema.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Kreiraj {templates.Count} jedinstvene persone. Odgovori sa JSON objektom koji sadrži \"{batchPropertyName}\" niz koji čuva redosled.");
+        userPromptBuilder.AppendLine($"Create {templates.Count} unique personas. Respond with a JSON object containing an \"{batchPropertyName}\" array that preserves order.");
         for (var i = 0; i < templates.Count; i++)
         {
             var template = templates[i];
             userPromptBuilder.AppendLine($"Persona {i + 1}:");
-            userPromptBuilder.AppendLine($"- Ime: {template.FirstName}");
-            userPromptBuilder.AppendLine($"- Prezime: {template.LastName}");
-            userPromptBuilder.AppendLine($"- Grad: {template.City}");
-            userPromptBuilder.AppendLine($"- Ulica: {template.StreetAddress1} {template.StreetAddress2}");
-            userPromptBuilder.AppendLine($"- Poštanski broj: {template.ZipPostalCode}");
+            userPromptBuilder.AppendLine($"- First name: {template.FirstName}");
+            userPromptBuilder.AppendLine($"- Last name: {template.LastName}");
+            userPromptBuilder.AppendLine($"- City: {template.City}");
+            userPromptBuilder.AppendLine($"- Street: {template.StreetAddress1} {template.StreetAddress2}");
+            userPromptBuilder.AppendLine($"- Zip: {template.ZipPostalCode}");
             userPromptBuilder.AppendLine();
         }
 
-        userPromptBuilder.AppendLine("Zahtevi za svaku personu:");
-        userPromptBuilder.AppendLine("- VAŽNO: Potpuno IGNORIŠI navedena imena i prezimena iznad. Kreiraj POTPUNO NOVA srpska imena.");
-        userPromptBuilder.AppendLine("- first_name: SAMO tradicionalna srpska imena (npr. Marko, Ana, Nikola, Jovana, Milan, Milica, Stefan, Jelena, Aleksandar, Tamara)");
-        userPromptBuilder.AppendLine("- last_name: SAMO tradicionalna srpska prezimena (npr. Petrović, Jovanović, Nikolić, Đorđević, Marković, Ilić, Stanković, Pavlović, Popović, Todorović)");
-        userPromptBuilder.AppendLine("- STROGO ZABRANJENO: Ne koristiti engleska, španska, nemacka ili bilo kakva strana imena/prezimena");
-        userPromptBuilder.AppendLine("- STROGO ZABRANJENO: Ne kombinovati srpska imena sa stranim prezimenima (npr. NIKAD 'Jovan Newton', 'Vesna Stuart')");
-        userPromptBuilder.AppendLine("- Koristi SAMO slova srpske latinične abecede: a-z, č, ć, dž, đ, lj, nj, š, ž (bez q, w, x, y)");
-        userPromptBuilder.AppendLine("- username: Format 'ime.prezime' (samo mala slova, tačka kao separator, bez dijakritika: c umesto č/ć, dj umesto đ, s umesto š, z umesto ž). Primer: 'marko.petrovic', 'ana.jovanovic'");
-        userPromptBuilder.AppendLine("- email: Format username@domen koristeći prave email provajdere.  Maksimalna raznolikost između email domena iz liste gmail.com, yahoo.com, outlook.com, hotmail.com, protonmail.com, mailinator.com, gmx.com, icloud.com, zoho.com, yandex.com, qq.com, 163.com, fastmail.com, mail.ru, koristi sve nemoj birati samo poznate. Primeri: 'marko.petrovic@gmail.com', 'ana.jovanovic@yahoo.com', 'nenad.nikolic@outlook.com'");
+        userPromptBuilder.AppendLine("Requirements for each persona:");
+        userPromptBuilder.AppendLine("- Names should sound North American and sports inclined.");
+        userPromptBuilder.AppendLine("- username: Format 'firstname.lastname' (lowercase only, dot as separator). Examples: 'john.smith', 'sarah.williams', 'mike.johnson'");
+        userPromptBuilder.AppendLine("- email: Format username@domain using real email providers.  Create maximum diversity across email domains from list gmail.com, yahoo.com, outlook.com, hotmail.com, protonmail.com, mailinator.com, gmx.com, icloud.com, zoho.com, yandex.com, qq.com, 163.com, fastmail.com, mail.ru, do not insist only on well known domains. Examples: 'john.smith@gmail.com', 'sarah.williams@yahoo.com', 'mike.johnson@outlook.com'");
 
         // Add exclusion constraints to prevent duplicates
         if (excludedUsernames is { Count: > 0 })
         {
             var excludedList = string.Join(", ", excludedUsernames.Take(50)); // Limit to 50 to avoid token overflow
-            userPromptBuilder.AppendLine($"- VAŽNO: Korisničko ime NE SME biti nijedno od ovih postojećih korisničkih imena: {excludedList}");
+            userPromptBuilder.AppendLine($"- IMPORTANT: Username must NOT be any of these existing usernames: {excludedList}");
         }
         if (excludedEmails is { Count: > 0 })
         {
             var excludedList = string.Join(", ", excludedEmails.Take(50)); // Limit to 50 to avoid token overflow
-            userPromptBuilder.AppendLine($"- VAŽNO: Email NE SME biti nijedno od ovih postojećih email adresa: {excludedList}");
+            userPromptBuilder.AppendLine($"- IMPORTANT: Email must NOT be any of these existing emails: {excludedList}");
         }
 
-        userPromptBuilder.AppendLine("- Navedi opcioni rezime persone (<=120 karaktera) i omiljeni tim.");
+        userPromptBuilder.AppendLine("- Provide optional persona summary (<=120 chars) and favorite team.");
 
         if (availableTeams is { Count: > 0 })
         {
             var teamsList = string.Join(", ", availableTeams.Take(20)); // Limit to first 20 teams to avoid token overflow
-            userPromptBuilder.AppendLine($"- Dostupni timovi na turniru: {teamsList}");
-            userPromptBuilder.AppendLine("- favorite_team MORA biti odabran sa liste dostupnih timova iznad.");
+            userPromptBuilder.AppendLine($"- Available teams in tournament: {teamsList}");
+            userPromptBuilder.AppendLine("- favorite_team MUST be selected from the available teams list above.");
         }
 
-        userPromptBuilder.AppendLine("- Zahtevi za adresu (samo Srbija):");
-        userPromptBuilder.AppendLine("  * street_address1: Koristi raznovrsne tipove ulica (Ulica, Bulevar, Trg, Put, Sokak, Kej) sa različitim imenima i brojevima (1-200)");
-        userPromptBuilder.AppendLine("  * street_address2: Broj stana/jedinice ako je primenljivo (npr., 'Stan 4B', 'Lokal 302') ili ostavi prazno");
-        userPromptBuilder.AppendLine("  * city: Koristi raznovrsne srpske gradove iz različitih regiona. Kombinuj velike gradove (Beograd, Novi Sad, Niš) sa manjim (Kragujevac, Subotica, Čačak, Kraljevo, itd.)");
-        userPromptBuilder.AppendLine("  * zip_postal_code: Važeći 5-cifreni poštanski broj koji odgovara gradu");
-        userPromptBuilder.AppendLine("  * VAŽNO: Maksimalna raznolikost - varijraj gradove, tipove ulica, imena i brojeve značajno");
-        userPromptBuilder.AppendLine($"Vrati samo JSON objekat sa '{batchPropertyName}' nizom na vrhovnom nivou.");
+        userPromptBuilder.AppendLine("- Address requirements (United States only):");
+        userPromptBuilder.AppendLine("  * street_address1: Use diverse street types (Street, Avenue, Boulevard, Drive, Lane, Road, Court, Way, Place, Circle, Terrace, Parkway) with varied street names and numbers (1-9999)");
+        userPromptBuilder.AppendLine("  * street_address2: Apartment/unit number if applicable (e.g., 'Apt 4B', 'Unit 302', 'Suite 200') or leave empty");
+        userPromptBuilder.AppendLine("  * city: Use diverse US cities across different states and regions (New York, Los Angeles, Chicago, Houston, Phoenix, Seattle, Denver, Boston, Atlanta, Miami, etc.)");
+        userPromptBuilder.AppendLine("  * zip_postal_code: Valid 5-digit US ZIP code format matching the city/state region");
+        userPromptBuilder.AppendLine("  * IMPORTANT: Create maximum diversity - no two addresses should have similar patterns. Vary cities across states, street types, names, and numbers significantly");
+        userPromptBuilder.AppendLine($"Return JSON object only with top-level '{batchPropertyName}' array.");
 
         var schema = BuildArraySchema(UserProfileSchema, templates.Count, batchPropertyName);
         var payload = await ExecuteChatCompletionAsync(
@@ -678,13 +669,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         var results = new GeneratedFakeUserProfile?[templates.Count];
         if (payload is null)
         {
-            _logger.LogWarning("OpenAI did not return batch persona payload for {Count} templates.", templates.Count);
+            _logger.LogWarning("OpenAI returned no persona batch payload for {Count} templates.", templates.Count);
             return results;
         }
 
         if (!TryGetArrayProperty(payload.Value, batchPropertyName, out var payloadArray))
         {
-            _logger.LogWarning("OpenAI batch persona payload missing '{Property}' array for {Count} templates.", batchPropertyName, templates.Count);
+            _logger.LogWarning("OpenAI persona batch payload missing '{Property}' array for {Count} templates.", batchPropertyName, templates.Count);
             return results;
         }
 
@@ -721,10 +712,10 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         CancellationToken cancellationToken)
     {
         const string batchPropertyName = "items";
-        var systemPrompt = "Kreiraj evokativna, sportski tematska imena grupa za takmičenja navijača. Odgovori sa JSON koji odgovara navedenom schemu.";
+        var systemPrompt = "Create evocative, sports-themed group names for fan competitions. Respond with JSON matching the provided schema.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Kreiraj {requests.Count} opise grupa. Vrati JSON objekat sa \"{batchPropertyName}\" nizom u odgovarajućem redosledu.");
+        userPromptBuilder.AppendLine($"Create {requests.Count} group descriptors. Return a JSON object with an \"{batchPropertyName}\" array in matching order.");
         for (var i = 0; i < requests.Count; i++)
         {
             var request = requests[i];
@@ -732,29 +723,29 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
                 ? string.Join(", ", request.NotableTeams)
                 : "n/a";
 
-            userPromptBuilder.AppendLine($"Grupa {i + 1}:");
-            userPromptBuilder.AppendLine($"- Turnir: {request.TournamentName}");
-            userPromptBuilder.AppendLine($"- Tip: {(request.IsFantasy ? "Fantasy" : "Traditional")}");
-            userPromptBuilder.AppendLine($"- Veličina grupe: {request.GroupSize}");
-            userPromptBuilder.AppendLine($"- Region ili grad: {request.Region}");
-            userPromptBuilder.AppendLine($"- Značajni timovi: {notableTeamsText}");
-            userPromptBuilder.AppendLine($"- Postojeća tema: {request.ExistingTheme ?? "nema"}");
+            userPromptBuilder.AppendLine($"Group {i + 1}:");
+            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
+            userPromptBuilder.AppendLine($"- Type: {(request.IsFantasy ? "Fantasy" : "Traditional")}");
+            userPromptBuilder.AppendLine($"- Group size: {request.GroupSize}");
+            userPromptBuilder.AppendLine($"- Region or city: {request.Region}");
+            userPromptBuilder.AppendLine($"- Notable teams: {notableTeamsText}");
+            userPromptBuilder.AppendLine($"- Existing theme: {request.ExistingTheme ?? "none"}");
             userPromptBuilder.AppendLine();
         }
 
-        userPromptBuilder.AppendLine("Ograničenja za svaku grupu:");
-        userPromptBuilder.AppendLine("- Ime <= 40 karaktera, prirodno fraziranje.");
-        userPromptBuilder.AppendLine("- short_name mora biti kebab-case <= 20 karaktera.");
-        userPromptBuilder.AppendLine("- Opcioni slogan <= 120 karaktera, ton svlačionice.");
+        userPromptBuilder.AppendLine("Constraints for each group:");
+        userPromptBuilder.AppendLine("- Name <= 40 characters, natural phrasing.");
+        userPromptBuilder.AppendLine("- short_name must be kebab-case <= 20 characters.");
+        userPromptBuilder.AppendLine("- Optional tagline <= 120 characters, clubhouse tone.");
 
         // Add exclusion constraints to prevent duplicates
         if (excludedNames is { Count: > 0 })
         {
             var excludedList = string.Join(", ", excludedNames.Take(50)); // Limit to 50 to avoid token overflow
-            userPromptBuilder.AppendLine($"- VAŽNO: Ime grupe NE SME biti nijedno od ovih postojećih imena: {excludedList}");
+            userPromptBuilder.AppendLine($"- IMPORTANT: Group name must NOT be any of these existing names: {excludedList}");
         }
 
-        userPromptBuilder.AppendLine($"Vrati samo JSON objekat sa '{batchPropertyName}' nizom na vrhovnom nivou.");
+        userPromptBuilder.AppendLine($"Return JSON object only with top-level '{batchPropertyName}' array.");
 
         var schema = BuildArraySchema(GroupNameSchema, requests.Count, batchPropertyName);
         var payload = await ExecuteChatCompletionAsync(
@@ -767,13 +758,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         var results = new GroupNameResult?[requests.Count];
         if (payload is null)
         {
-            _logger.LogWarning("OpenAI did not return batch group name payload for {Count} requests.", requests.Count);
+            _logger.LogWarning("OpenAI returned no group name batch payload for {Count} requests.", requests.Count);
             return results;
         }
 
         if (!TryGetArrayProperty(payload.Value, batchPropertyName, out var payloadArray))
         {
-            _logger.LogWarning("OpenAI batch group name payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
+            _logger.LogWarning("OpenAI group name batch payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
             return results;
         }
 
@@ -813,42 +804,42 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         CancellationToken cancellationToken)
     {
         const string batchPropertyName = "items";
-        var systemPrompt = "Kreiraj ekspresivna imena unosa i narative za sportske izbore na turniru. Odgovori sa JSON koji odgovara navedenom schemu.";
+        var systemPrompt = "Create expressive entry names and narratives for sports tournament picks. Reply with JSON matching the provided schema.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Kreiraj {requests.Count} opise unosa. Vrati JSON objekat sa \"{batchPropertyName}\" nizom u istom redosledu.");
+        userPromptBuilder.AppendLine($"Create {requests.Count} entry descriptors. Return a JSON object with an \"{batchPropertyName}\" array in the same order.");
         for (var i = 0; i < requests.Count; i++)
         {
             var request = requests[i];
             var teamsFragment = request.SelectedTeamNames.Count == 0
-                ? "Nema"
+                ? "None"
                 : string.Join(", ", request.SelectedTeamNames);
 
-            userPromptBuilder.AppendLine($"Unos {i + 1}:");
-            userPromptBuilder.AppendLine($"- Turnir: {request.TournamentName}");
-            userPromptBuilder.AppendLine($"- Tip unosa: {request.EntryType}");
-            userPromptBuilder.AppendLine($"- Grupa: {request.GroupName}");
-            userPromptBuilder.AppendLine($"- Korisnik: {request.UserFullName}");
+            userPromptBuilder.AppendLine($"Entry {i + 1}:");
+            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
+            userPromptBuilder.AppendLine($"- Entry type: {request.EntryType}");
+            userPromptBuilder.AppendLine($"- Group: {request.GroupName}");
+            userPromptBuilder.AppendLine($"- User: {request.UserFullName}");
             if (!string.IsNullOrWhiteSpace(request.PersonaSummary))
             {
-                userPromptBuilder.AppendLine($"- Rezime persone: {request.PersonaSummary}");
+                userPromptBuilder.AppendLine($"- Persona summary: {request.PersonaSummary}");
             }
-            userPromptBuilder.AppendLine($"- Zaključani timovi: {teamsFragment}");
+            userPromptBuilder.AppendLine($"- Locked teams: {teamsFragment}");
             userPromptBuilder.AppendLine();
         }
 
-        userPromptBuilder.AppendLine("Ograničenja za svaki unos:");
-        userPromptBuilder.AppendLine("- Ime max 40 karaktera, izbegavaj generičke placeholder-e.");
-        userPromptBuilder.AppendLine("- Narativ <= 180 karaktera, istakni strategiju ili navijanje.");
+        userPromptBuilder.AppendLine("Constraints for each entry:");
+        userPromptBuilder.AppendLine("- Name max 40 characters, avoid generic placeholders.");
+        userPromptBuilder.AppendLine("- Narrative <= 180 characters, highlight strategy or fandom.");
 
         // Add exclusion constraints to prevent duplicates
         if (excludedNames is { Count: > 0 })
         {
             var excludedList = string.Join(", ", excludedNames.Take(50)); // Limit to 50 to avoid token overflow
-            userPromptBuilder.AppendLine($"- VAŽNO: Ime unosa NE SME biti nijedno od ovih postojećih imena: {excludedList}");
+            userPromptBuilder.AppendLine($"- IMPORTANT: Entry name must NOT be any of these existing names: {excludedList}");
         }
 
-        userPromptBuilder.AppendLine($"Vrati samo JSON objekat sa '{batchPropertyName}' nizom na vrhovnom nivou.");
+        userPromptBuilder.AppendLine($"Return JSON object only with top-level '{batchPropertyName}' array.");
 
         var schema = BuildArraySchema(EntryInfoSchema, requests.Count, batchPropertyName);
         var payload = await ExecuteChatCompletionAsync(
@@ -861,13 +852,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         var results = new EntryInfoResult?[requests.Count];
         if (payload is null)
         {
-            _logger.LogWarning("OpenAI did not return batch entry info payload for {Count} requests.", requests.Count);
+            _logger.LogWarning("OpenAI returned no entry info batch payload for {Count} requests.", requests.Count);
             return results;
         }
 
         if (!TryGetArrayProperty(payload.Value, batchPropertyName, out var payloadArray))
         {
-            _logger.LogWarning("OpenAI batch entry info payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
+            _logger.LogWarning("OpenAI entry info batch payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
             return results;
         }
 
@@ -900,41 +891,41 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// </summary>
     /// <param name="requests">Batch of team selection requests to process.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Collection of lists of selected team keys matching input order. Empty lists indicate parsing failures.</returns>
+    /// <returns>Collection of selected team key lists matching input order. Empty lists indicate parsing failures.</returns>
     private async Task<IReadOnlyList<IReadOnlyList<Guid>>> GenerateTeamSelectionsBatchAsync(
         IReadOnlyList<TeamSelectionRequest> requests,
         CancellationToken cancellationToken)
     {
         const string batchPropertyName = "items";
-        const string systemPrompt = "Odaberi uravnotežene kombinacije timova za unose turnira. Poštuj ograničenja budžeta. Odgovori samo sa JSON.";
+        const string systemPrompt = "Select balanced team combinations for tournament entries. Respect salary cap constraints. Respond with JSON only.";
 
         var userPromptBuilder = new StringBuilder();
-        userPromptBuilder.AppendLine($"Kreiraj {requests.Count} selekcija timova. Vrati JSON objekat sa \"{batchPropertyName}\" nizom u istom redosledu.");
+        userPromptBuilder.AppendLine($"Create {requests.Count} team selections. Return a JSON object with an \"{batchPropertyName}\" array in the same order.");
 
         for (var i = 0; i < requests.Count; i++)
         {
             var request = requests[i];
             var teamsContext = string.Join("\r\n  ", request.Teams.Select(team =>
-                $"Handle: {team.Handle}, Ime: {team.DisplayName}, Cena: {team.SalaryCost}, Pozicija: {team.Seed?.ToString() ?? "?"}, Region: {team.Region ?? "?"}, VerovatnocaPobede: {team.WinProbability?.ToString("F2") ?? "?"}"));
+                $"Handle: {team.Handle}, Name: {team.DisplayName}, Salary: {team.SalaryCost}, Seed: {team.Seed?.ToString() ?? "?"}, Region: {team.Region ?? "?"}, WinProbability: {team.WinProbability?.ToString("F2") ?? "?"}"));
 
-            userPromptBuilder.AppendLine($"Selekcija {i + 1}:");
-            userPromptBuilder.AppendLine($"- Tip unosa: {request.EntryType}");
-            userPromptBuilder.AppendLine($"- Turnir: {request.TournamentName}");
+            userPromptBuilder.AppendLine($"Selection {i + 1}:");
+            userPromptBuilder.AppendLine($"- Entry type: {request.EntryType}");
+            userPromptBuilder.AppendLine($"- Tournament: {request.TournamentName}");
             if (!string.IsNullOrWhiteSpace(request.PersonaSummary))
             {
-                userPromptBuilder.AppendLine($"- Rezime persone: {request.PersonaSummary}");
+                userPromptBuilder.AppendLine($"- Persona summary: {request.PersonaSummary}");
             }
-            userPromptBuilder.AppendLine($"- Ograničenje budžeta: {request.SalaryCap}");
-            userPromptBuilder.AppendLine($"- Željeni broj timova: {request.DesiredTeamCount}");
-            userPromptBuilder.AppendLine("- Dostupni timovi:");
+            userPromptBuilder.AppendLine($"- Salary cap: {request.SalaryCap}");
+            userPromptBuilder.AppendLine($"- Desired team count: {request.DesiredTeamCount}");
+            userPromptBuilder.AppendLine("- Available teams:");
             userPromptBuilder.AppendLine($"  {teamsContext}");
             userPromptBuilder.AppendLine();
         }
 
-        userPromptBuilder.AppendLine("Zahtevi za svaku selekciju:");
-        userPromptBuilder.AppendLine("- Vrati handle-ove timova koji odgovaraju strategiji i ostaju u okviru budžeta.");
-        userPromptBuilder.AppendLine("- Svaka selekcija treba da ima jedinstveni selected_handles niz.");
-        userPromptBuilder.AppendLine($"Vrati samo JSON objekat sa '{batchPropertyName}' nizom na vrhovnom nivou.");
+        userPromptBuilder.AppendLine("Requirements for each selection:");
+        userPromptBuilder.AppendLine("- Return team handles that fit the strategy and stay within the salary cap.");
+        userPromptBuilder.AppendLine("- Each selection should have unique selected_handles array.");
+        userPromptBuilder.AppendLine($"Return JSON object only with top-level '{batchPropertyName}' array.");
 
         var schema = BuildArraySchema(TeamSelectionSchema, requests.Count, batchPropertyName);
         var payload = await ExecuteChatCompletionAsync(
@@ -952,13 +943,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
 
         if (payload is null)
         {
-            _logger.LogWarning("OpenAI did not return batch team selection payload for {Count} requests.", requests.Count);
+            _logger.LogWarning("OpenAI returned no team selection batch payload for {Count} requests.", requests.Count);
             return results;
         }
 
         if (!TryGetArrayProperty(payload.Value, batchPropertyName, out var payloadArray))
         {
-            _logger.LogWarning("OpenAI batch team selection payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
+            _logger.LogWarning("OpenAI team selection batch payload missing '{Property}' array for {Count} requests.", batchPropertyName, requests.Count);
             return results;
         }
 
@@ -1021,7 +1012,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     }
 
     /// <summary>
-    /// Builds a JSON schema for batch API responses with an items array.
+    /// Builds a JSON schema for batch API responses with array of items.
     /// </summary>
     /// <param name="referenceSchema">Schema for individual items in the array.</param>
     /// <param name="itemCount">Expected number of items (used for minItems/maxItems constraints).</param>
@@ -1149,7 +1140,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// <param name="element">JSON element to search.</param>
     /// <param name="propertyName">Name of the string property.</param>
     /// <param name="value">Output parameter containing the trimmed string value if found.</param>
-    /// <returns>True if property exists, is a string, and is not empty; otherwise false.</returns>
+    /// <returns>True if property exists, is a string, and is non-empty; otherwise false.</returns>
     private static bool TryGetString(JsonElement element, string propertyName, out string value)
     {
         value = string.Empty;
@@ -1173,7 +1164,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// </summary>
     /// <param name="element">JSON element to search.</param>
     /// <param name="propertyName">Name of the string property.</param>
-    /// <returns>Trimmed string value if property exists and is not empty; otherwise null.</returns>
+    /// <returns>Trimmed string value if property exists and is non-empty; otherwise null.</returns>
     private static string? GetOptionalString(JsonElement element, string propertyName)
     {
         if (!element.TryGetProperty(propertyName, out var property) || property.ValueKind != JsonValueKind.String)
@@ -1221,12 +1212,12 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// <summary>
     /// Executes an OpenAI chat completion API request with structured JSON schema response format.
     /// </summary>
-    /// <param name="schemaName">Name of the JSON schema for response format.</param>
+    /// <param name="schemaName">Name of the JSON schema for the response format.</param>
     /// <param name="schema">JSON schema defining the expected response structure.</param>
     /// <param name="systemPrompt">System prompt providing context and instructions to the AI.</param>
     /// <param name="userPrompt">User prompt containing the specific generation request.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Parsed JSON element from API response; null if request fails or response is invalid.</returns>
+    /// <returns>Parsed JSON element from the API response; null if request fails or response is invalid.</returns>
     private async Task<JsonElement?> ExecuteChatCompletionAsync(
         string schemaName,
         JsonNode schema,
@@ -1354,7 +1345,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
                 return null;
             }
 
-            _logger.LogDebug("[OpenAI API] Raw content length: {Length} characters for schema {SchemaName}. First 200 characters: {Preview}",
+            _logger.LogDebug("[OpenAI API] Raw content length: {Length} chars for schema {SchemaName}. First 200 chars: {Preview}",
                 rawContent.Length,
                 schemaName,
                 rawContent.Length > 200 ? rawContent.Substring(0, 200) : rawContent);
@@ -1381,9 +1372,9 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     }
 
     /// <summary>
-    /// Extracts text content from OpenAI content array (handles both structured and simple text responses).
+    /// Extracts text content from an OpenAI content array (handles both structured and simple text responses).
     /// </summary>
-    /// <param name="contentElement">JSON element containing the content array.</param>
+    /// <param name="contentElement">JSON element containing content array.</param>
     /// <returns>Concatenated text from all text parts; null if no text found.</returns>
     private static string? ExtractTextFromContentArray(JsonElement contentElement)
     {
@@ -1409,11 +1400,11 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// <summary>
     /// Attempts to parse JSON from raw content using multiple strategies:
     /// 1. Direct parsing
-    /// 2. Removing code fences (```json```)
+    /// 2. Stripping code fences (```json```)
     /// 3. Extracting first JSON block from mixed content
     /// </summary>
-    /// <param name="rawContent">Raw string content potentially containing JSON.</param>
-    /// <param name="element">Output parameter containing the parsed JSON element if successful.</param>
+    /// <param name="rawContent">Raw content string potentially containing JSON.</param>
+    /// <param name="element">Output parameter containing parsed JSON element if successful.</param>
     /// <returns>True if JSON was successfully parsed; otherwise false.</returns>
     private bool TryParseJsonElement(string rawContent, out JsonElement element)
     {
@@ -1424,18 +1415,18 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
             return false;
         }
 
-        _logger.LogDebug("[JSON Parse] Attempting direct parsing...");
+        _logger.LogDebug("[JSON Parse] Attempting direct parse...");
         if (TryParseJson(rawContent, out element))
         {
-            _logger.LogDebug("[JSON Parse] Direct parsing succeeded");
+            _logger.LogDebug("[JSON Parse] Direct parse succeeded");
             return true;
         }
 
-        _logger.LogDebug("[JSON Parse] Direct parsing failed, attempting code fence removal...");
+        _logger.LogDebug("[JSON Parse] Direct parse failed, trying to strip code fences...");
         var sanitized = StripCodeFences(rawContent);
         if (!string.Equals(sanitized, rawContent, StringComparison.Ordinal) && TryParseJson(sanitized, out element))
         {
-            _logger.LogDebug("[JSON Parse] Parsing succeeded after code fence removal");
+            _logger.LogDebug("[JSON Parse] Parse succeeded after stripping code fences");
             return true;
         }
 
@@ -1443,13 +1434,13 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
         var extracted = ExtractFirstJsonBlock(sanitized);
         if (!string.IsNullOrWhiteSpace(extracted))
         {
-            _logger.LogDebug("[JSON Parse] Extracted block length: {Length}. First 100 characters: {Preview}",
+            _logger.LogDebug("[JSON Parse] Extracted block length: {Length}. First 100 chars: {Preview}",
                 extracted.Length,
                 extracted.Length > 100 ? extracted.Substring(0, 100) : extracted);
 
             if (TryParseJson(extracted, out element))
             {
-                _logger.LogDebug("[JSON Parse] Parsing succeeded after extracting first JSON block");
+                _logger.LogDebug("[JSON Parse] Parse succeeded after extracting first JSON block");
                 return true;
             }
         }
@@ -1463,7 +1454,7 @@ public sealed class OpenAISerbianFakeDataGeneratorService : IOpenAIFakeDataGener
     /// Attempts to parse a JSON string into a JsonElement.
     /// </summary>
     /// <param name="content">JSON string to parse.</param>
-    /// <param name="element">Output parameter containing the parsed element if successful.</param>
+    /// <param name="element">Output parameter containing parsed element if successful.</param>
     /// <returns>True if parsing succeeded; otherwise false.</returns>
     private bool TryParseJson(string content, out JsonElement element)
     {

@@ -32,10 +32,10 @@ public class OpenAIFakeDataGeneratorServiceTests
             ApiKey = string.Empty
         };
 
-        var service = new OpenAIFakeDataGeneratorService(
+        var service = new OpenAIFakeDataGeneratorFullService(
             client,
             Options.Create(settings),
-            NullLogger<OpenAIFakeDataGeneratorService>.Instance);
+            NullLogger<OpenAIFakeDataGeneratorFullService>.Instance);
 
         var request = new GroupNameRequest(
             TournamentName: "Test Tournament",
@@ -74,10 +74,10 @@ public class OpenAIFakeDataGeneratorServiceTests
             EntryInfoBatchSize = 2
         };
 
-        var service = new OpenAIFakeDataGeneratorService(
+        var service = new OpenAIFakeDataGeneratorFullService(
             client,
             Options.Create(settings),
-            NullLogger<OpenAIFakeDataGeneratorService>.Instance);
+            NullLogger<OpenAIFakeDataGeneratorFullService>.Instance);
 
         var requests = new[]
         {
