@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
@@ -15,7 +18,7 @@
 {
    <StaticText>
        <h4>
-        <p>Loading Active Tournaments App...</p>
+        <p>@Localizer["Loading_ActiveTournamentsApp"]</p>
        </h4>
    </StaticText>
 }
@@ -23,7 +26,7 @@ else if (vmTournamentListForGroup.Model == null)
 {
    <StaticText>
        <h4>
-           <p>Loading Active Tournaments Data ...</p>
+           <p>@Localizer["Loading_ActiveTournamentsData"]</p>
        </h4>
    </StaticText>
 }
@@ -33,16 +36,16 @@ else
        <div class="group-dashboard-home-desktop-table-total-section">
            <div class="active-tournaments-table-section">
                <div class="group-dashboard-home-table-title">
-                   <h5>Active Tournaments</h5>
+                   <h5>@Localizer["Group_ActiveTournaments"]</h5>
                </div>
                <table class="table table-bordered individual-group-table">
                    <thead>
                    <tr>
-                       <th scope="col">Tournament</th>
-                       <th scope="col">Game Type</th>
-                       <th scope="col">Max. Entries</th>
-                       <th scope="col">Total Entries</th>
-                       <th scope="col">Total Players</th>
+                       <th scope="col">@Localizer["Table_Tournament"]</th>
+                       <th scope="col">@Localizer["Table_GameType"]</th>
+                       <th scope="col">@Localizer["Table_MaxEntries"]</th>
+                       <th scope="col">@Localizer["Table_TotalEntries"]</th>
+                       <th scope="col">@Localizer["Table_TotalPlayers"]</th>
                    </tr>
                    </thead>
                    <tbody>
@@ -69,7 +72,7 @@ else
                    <div class="col-12">
                        <div class="faq-blocks">
                            <div class="group-dashboard-home-table-title">
-                               <h5>Active Tournaments</h5>
+                               <h5>@Localizer["Group_ActiveTournaments"]</h5>
                            </div>
                            <ul class="faq-tab my-entries-mobile-faq-tab">
                                @foreach (var tournament in vmTournamentListForGroup.Model)
@@ -88,7 +91,7 @@ else
                                                <div class="team-details-inner-list-section">
                                                    <div class="team-details-inner-list-total-section" onclick="@(() => ActiveTournamentsRowClicked(tournament.Key, tournament.GameType))">
                                                        <div class="team-details-inner-list-title">
-                                                           <h5>Tournament:</h5>
+                                                           <h5>@Localizer["Label_Tournament"]</h5>
                                                        </div>
                                                        <div class="bracket-name-image-section">
                                                            <div class="bracket-name">
@@ -98,7 +101,7 @@ else
                                                    </div>
                                                    <div class="team-details-inner-list-total-section">
                                                        <div class="team-details-inner-list-title">
-                                                           <h5>Game Type:</h5>
+                                                           <h5>@Localizer["Label_GameType"]</h5>
                                                        </div>
                                                        <div class="bracket-name-image-section">
                                                            <div class="bracket-name">
@@ -109,7 +112,7 @@ else
                                                    <div class="team-details-inner-list-total-section">
                                                        <div class="points-gametype-section">
                                                            <div class="points-text">
-                                                               <h5>Max. Entries:</h5>
+                                                               <h5>@Localizer["Label_MaxEntries"]</h5>
                                                            </div>
                                                            <div class="points-number">
                                                                <h5>@tournament.MaxEntriesPerPlayer/Player</h5>
@@ -119,7 +122,7 @@ else
                                                    <div class="team-details-inner-list-total-section">
                                                        <div class="points-gametype-section">
                                                            <div class="points-text">
-                                                               <h5>Total Entries:</h5>
+                                                               <h5>@Localizer["Label_TotalEntries"]</h5>
                                                            </div>
                                                            <div class="points-number">
                                                                <h5>@tournament.TotalEntryCount</h5>
@@ -129,7 +132,7 @@ else
                                                    <div class="team-details-inner-list-total-section">
                                                        <div class="points-gametype-section">
                                                            <div class="points-text">
-                                                               <h5>Total Players:</h5>
+                                                               <h5>@Localizer["Label_TotalPlayers"]</h5>
                                                            </div>
                                                            <div class="points-number">
                                                                <h5>@tournament.DistinctUserCount</h5>

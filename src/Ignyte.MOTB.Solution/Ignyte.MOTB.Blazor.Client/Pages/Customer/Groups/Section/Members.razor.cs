@@ -15,6 +15,8 @@ using Newtonsoft.Json;
 using System.Net.Http.Json;
 using System.Security.Claims;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Microsoft.Extensions.Localization;
+using Ignyte.MOTB.Blazor.Client.Resources;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
@@ -176,7 +178,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError("Data fetch failed.");
+                    TNS.ShowError(Localizer["Error_DataFetchFailed"]);
                     // Optionally log the error
 
                     _groupUserInviteListResult = GridItemsProviderResult.From<GroupUserInvite>(
@@ -202,7 +204,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
             {
                 Logger.LogError("Group does not exist");
-                TNS.ShowError("Group does not exist");
+                TNS.ShowError(Localizer["Error_GroupDoesNotExist"]);
                 return;
             }
             _isModalLoading = false;
@@ -235,7 +237,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var request = new
                         {
                             Email = vmGroupUserInvite.Model.Email,
-                            Subject = $"MOTB - Join Group {groupName}",
+                            Subject = string.Format(Localizer["Email_Subject_JoinGroup"], groupName),
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
@@ -247,7 +249,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
                         if (response.IsSuccessStatusCode)
                         {
-                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            TNS.ShowSuccess(string.Format(Localizer["Success_InvitationSent"], vmGroupUserInvite.Model.Email));
                             await _groupUserInviteListGrid.RefreshDataAsync();
                             StateHasChanged();
                         }
@@ -263,7 +265,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 else
                 {
                     Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
-                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitation"], vmGroupUserInvite.ViewModelErrorText));
                 }
             }
             catch (Exception ex)
@@ -271,7 +273,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
                 await InvokeAsync(() =>
                 {
-                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitationToEmail"], vmGroupUserInvite.Model.Email, ex.Message));
                 });
             }
             finally
@@ -297,7 +299,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
                 {
                     Logger.LogError("Group does not exist");
-                    TNS.ShowError("Group does not exist");
+                    TNS.ShowError(Localizer["Error_GroupDoesNotExist"]);
                     return;
                 }
                 vmGroupUserInvite.Model.Email = entryEmail;
@@ -319,7 +321,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var request = new
                         {
                             Email = vmGroupUserInvite.Model.Email,
-                            Subject = $"MOTB - Join Group {groupName}",
+                            Subject = string.Format(Localizer["Email_Subject_JoinGroup"], groupName),
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
@@ -331,7 +333,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
                         if (response.IsSuccessStatusCode)
                         {
-                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
+                            TNS.ShowSuccess(string.Format(Localizer["Success_InvitationResent"], vmGroupUserInvite.Model.Email));
                             await _groupUserInviteListGrid.RefreshDataAsync();
                             StateHasChanged();
                         }
@@ -346,7 +348,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 else
                 {
                     Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
-                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitation"], vmGroupUserInvite.ViewModelErrorText));
                 }
             }
             catch (Exception ex)
@@ -354,7 +356,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
                 await InvokeAsync(() =>
                 {
-                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitationToEmail"], vmGroupUserInvite.Model.Email, ex.Message));
                 });
             }
             finally
@@ -393,7 +395,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Failed to get MaxFreePlayers.");
-                TNS.ShowError($"Failed to get MaxFreePlayers: {ex.Message}");
+                TNS.ShowError(string.Format(Localizer["Error_FailedToGetMaxFreePlayers"], ex.Message));
             }
 
             // 4-B. Regular subscription tier (still supported for legacy reasons).
@@ -485,11 +487,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             string returnValue;
             if (GroupMembersCount < GroupMaxFreeMembers)
             {
-                returnValue = "Optional Upgrade";
+                returnValue = Localizer["Members_OptionalUpgrade"];
             }
             else
             {
-                returnValue = "Pay";
+                returnValue = Localizer["Button_Pay"];
             }
 
             return returnValue;
@@ -517,7 +519,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         {
                             Logger.LogError("Group join to tournament failed: '{ExceptionObject}'",
                                 vmGroupPrivate.ViewModelErrorText);
-                            TNS.ShowError($"Group join to tournament failed: {vmGroupJoinToTournament.ViewModelErrorText}");
+                            TNS.ShowError(string.Format(Localizer["Error_GroupJoinToTournamentFailed"], vmGroupJoinToTournament.ViewModelErrorText));
                         }
                         break;
 
@@ -533,7 +535,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Error subscribing.");
-                TNS.ShowError("An error occurred subscribing.");
+                TNS.ShowError(Localizer["Error_SubscribingFailed"]);
             }
         }
 

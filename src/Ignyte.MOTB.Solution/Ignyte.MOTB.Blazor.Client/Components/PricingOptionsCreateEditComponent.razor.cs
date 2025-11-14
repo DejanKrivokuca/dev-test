@@ -18,6 +18,8 @@ using Stripe;
 
 using System.Collections.Generic;
 using System.Net.WebSockets;
+using Microsoft.Extensions.Localization;
+using Ignyte.MOTB.Blazor.Client.Resources;
 
 namespace Ignyte.MOTB.Blazor.Client.Components
 {
@@ -219,25 +221,34 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 [
                     new SubscriptionOption
                     {
-                        PaymentOptionName = "Single Tournament",
-                        Description =
-                            $"Purchase unlimited access per Tournament for a private group",
+                        PaymentOptionName = Localizer["Pricing_SingleTournament"],
+                        Description = Localizer["Pricing_SingleTournamentDescription"],
                         SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
                         MembersUpTo = -1,
                         Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
                         ActiveOptions =
-                            ["One Sport", "One Tournament", "One Game Mode", $"Unlimited Members"]
+                            [
+                                Localizer["Pricing_OneSport"],
+                                Localizer["Pricing_OneTournament"],
+                                Localizer["Pricing_OneGameMode"],
+                                Localizer["Pricing_UnlimitedMembers"]
+                            ]
                     },
 
                     new SubscriptionOption
                     {
-                        PaymentOptionName = "Unlimited",
-                        Description = "Unlimited Everything",
+                        PaymentOptionName = Localizer["Pricing_Unlimited"],
+                        Description = Localizer["Pricing_UnlimitedEverything"],
                         SubscriptionType = Constants.StripeExtensions.Type.Standard,
                         MembersUpTo = GroupMaxStandardSubscriptionMembers,
                         Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
                         ActiveOptions =
-                            ["All Sports", "Unlimited Tournaments", "All Game Types", $"Unlimited Members"]
+                            [
+                                Localizer["Pricing_AllSports"],
+                                Localizer["Pricing_UnlimitedTournaments"],
+                                Localizer["Pricing_AllGameTypes"],
+                                Localizer["Pricing_UnlimitedMembers"]
+                            ]
                     }
                 ];
             }
@@ -247,36 +258,49 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 [
                     new SubscriptionOption
                     {
-                        PaymentOptionName = "Free",
-                        Description =
-                            $"Play for free in Official tournaments and public groups. Free private groups up to {GroupMaxFreeMembers} members",
+                        PaymentOptionName = Localizer["Pricing_Free"],
+                        Description = string.Format(Localizer["Pricing_FreeDescription"], GroupMaxFreeMembers),
                         SubscriptionType = Constants.StripeExtensions.Type.Free,
                         MembersUpTo = GroupMaxFreeMembers,
                         Price = await GetPriceForSubscription(),
                         ActiveOptions =
-                            ["All Sports", "All Tournaments", "All Game Mode", $"Up to {GroupMaxFreeMembers} members"]
+                            [
+                                Localizer["Pricing_AllSports"],
+                                Localizer["Pricing_AllTournaments"],
+                                Localizer["Pricing_AllGameMode"],
+                                string.Format(Localizer["Pricing_UpToMembers"], GroupMaxFreeMembers)
+                            ]
                     },
                     new SubscriptionOption
                     {
-                        PaymentOptionName = "Single Tournament",
-                        Description =
-                            $"Purchase unlimited access per Tournament for a private group",
+                        PaymentOptionName = Localizer["Pricing_SingleTournament"],
+                        Description = Localizer["Pricing_SingleTournamentDescription"],
                         SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
                         MembersUpTo = -1,
                         Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
                         ActiveOptions =
-                            ["One Sport", "One Tournament", "One Game Mode", $"Unlimited Members"]
+                            [
+                                Localizer["Pricing_OneSport"],
+                                Localizer["Pricing_OneTournament"],
+                                Localizer["Pricing_OneGameMode"],
+                                Localizer["Pricing_UnlimitedMembers"]
+                            ]
                     },
 
                     new SubscriptionOption
                     {
-                        PaymentOptionName = "Unlimited",
-                        Description = "Unlimited Everything",
+                        PaymentOptionName = Localizer["Pricing_Unlimited"],
+                        Description = Localizer["Pricing_UnlimitedEverything"],
                         SubscriptionType = Constants.StripeExtensions.Type.Standard,
                         MembersUpTo = GroupMaxStandardSubscriptionMembers,
                         Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
                         ActiveOptions =
-                            ["All Sports", "Unlimited Tournaments", "All Game Types", $"Unlimited Members"]
+                            [
+                                Localizer["Pricing_AllSports"],
+                                Localizer["Pricing_UnlimitedTournaments"],
+                                Localizer["Pricing_AllGameTypes"],
+                                Localizer["Pricing_UnlimitedMembers"]
+                            ]
                     }
                 ];
             }
@@ -346,7 +370,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 if (stripePlan == null)
                 {
                     Logger.LogError("Failed to fetch group data.");
-                    TNS.ShowError($"Failed to fetch stripe plan data");
+                    TNS.ShowError(Localizer["Error_FailedToFetchStripePlan"]);
                     return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
                 }
 
@@ -392,7 +416,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             catch (Exception ex)
             {
                 Logger.LogError("Failed to fetch group data.{ExceptionObject}", ex);
-                TNS.ShowError($"Failed to fetch stripe plan data {ex.Message}");
+                TNS.ShowError(string.Format(Localizer["Error_FailedToFetchStripePlanWithMessage"], ex.Message));
                 return Constants.StripeExtensions.StripePlanNotAvailable.AsMarkup();
             }
         }

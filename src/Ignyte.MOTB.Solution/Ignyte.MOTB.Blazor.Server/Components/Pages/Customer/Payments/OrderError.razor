@@ -1,5 +1,11 @@
-﻿@page "/customer/OrderError"
+@page "/customer/OrderError"
 @attribute [Authorize(Roles = "Customer")]
 
-<h2>Order Cancelled</h2>
-<p>You have not been charged</p>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["Payment_OrderError_Title"]</PageTitle>
+
+<h2>@Localizer["Payment_OrderCancelled"]</h2>
+<p>@Localizer["Payment_NotCharged"]</p>

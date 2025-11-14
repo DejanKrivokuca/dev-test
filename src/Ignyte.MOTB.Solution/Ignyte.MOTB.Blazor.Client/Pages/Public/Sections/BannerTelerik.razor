@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Banners
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Banners
 @inject IJSRuntime JS
 @inherits CustomComponentBase
 @inject IDataPortal<BannerList> bannerListPortal
@@ -9,13 +12,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Traditional Entry App...</p>
+        <p>@Localizer["Loading_TraditionalEntryApp"]</p>
     </StaticText>
 }
 else if (vmBannerList.Model == null)
 {
     <StaticText>
-        <p>Loading Traditional Entry Data...</p>
+        <p>@Localizer["Loading_TraditionalEntryData"]</p>
     </StaticText>
 }
 else
@@ -27,9 +30,9 @@ else
                 <div class="home-page-main-banner @context.CSSClass">
                     <div class="main-banner-image">
                         <div class="banner-slogans d-none">
-                            <span class="banner-slogan bs-left">The Biggest Sports Tournaments</span>
-                            <span class="banner-slogan bs-center">Play for free</span>
-                            <span class="banner-slogan bs-right">No ads</span>
+                            <span class="banner-slogan bs-left">@Localizer["Public_BiggestSportsTournaments"]</span>
+                            <span class="banner-slogan bs-center">@Localizer["Public_PlayForFree"]</span>
+                            <span class="banner-slogan bs-right">@Localizer["Public_NoAds"]</span>
                         </div>
                         <img src="@context.ImageUrl" alt="Banner Image"/>
                     </div>

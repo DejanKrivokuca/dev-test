@@ -1,6 +1,9 @@
 @page "/administrator/editbanner/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
 @rendermode  InteractiveAuto
@@ -13,19 +16,19 @@
 
 @inject ILogger<EditBanner> Logger
 
-<PageTitle>Edit banner</PageTitle>
+<PageTitle>@Localizer["Admin_PageTitle_EditBanner"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Banner App...</p>
+        <p>@Localizer["Admin_Loading_BannerApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Banner Data...</p>
+        <p>@Localizer["Admin_Loading_BannerData"]</p>
     </StaticText>
 }
 else
@@ -33,7 +36,7 @@ else
     <MainContainer>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Edit Banner</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_Heading_EditBanner"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Title))"></TextInputRow>
 				    <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></TextInputRow>
@@ -45,9 +48,9 @@ else
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.CSSClass))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn cursor-pointer" title="Back to Banners" href="/administrator/banners">Back to Banners</a>
-                            @* <a class="cancel-btn cursor-pointer" @onclick="@(async () => await DeleteBanner(Key))">Delete</a> *@
-                            <button class="create-btn cursor-pointer" title="Save" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <a class="back-btn cursor-pointer" title="@Localizer["Admin_BackToBanners"]" href="/administrator/banners">@Localizer["Admin_BackToBanners"]</a>
+                            @* <a class="cancel-btn cursor-pointer" @onclick="@(async () => await DeleteBanner(Key))">@Localizer["Button_Delete"]</a> *@
+                            <button class="create-btn cursor-pointer" title="@Localizer["Button_Save"]" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                         </div>
                     </div>
                 </div>

@@ -1,10 +1,13 @@
-﻿@page "/administrator/createmessage"
+@page "/administrator/createmessage"
 @page "/administrator/editmessage/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
 @inherits CustomComponentBase
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Messages
 @using Ignyte.MOTB.BusinessLayer.Groups
 
@@ -19,15 +22,15 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <h4><p>Loading Message App...</p>
+        <h4><p>@Localizer["Loading_MessageApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vm.Model == null)
 {
-    
+
     <StaticText>
-        <h4><p>Loading Message Data...</p>
+        <h4><p>@Localizer["Loading_MessageData"]</p>
         </h4>
     </StaticText>
 }
@@ -39,7 +42,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Edit Message</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Heading_EditMessage"]</h4>
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -54,9 +57,9 @@ else
                         {
                             <div class="col-md-6 mb-4">
                                 <div class="group-name-short-name-field-input-label">
-                                    <label for="selectedGroup">Group<span class="red-color">*</span></label>
+                                    <label for="selectedGroup">@Localizer["Label_Group"]<span class="red-color">*</span></label>
                                     <select id="selectedGroup" @bind="@vm.Model.MessageBoardKey" class="form-select">
-                                        <option selected value="@(Guid.Empty)">-- Select Group --</option>
+                                        <option selected value="@(Guid.Empty)">@Localizer["Select_Group"]</option>
                                         @foreach (var group in listGroups)
 
                                         {
@@ -85,9 +88,9 @@ else
 
                                 <div class="col-md-12">
                                     <div class="group-create-cancel-create-btn">
-                                        <a class="back-btn cursor-pointer" title="Back To Messages" href="/administrator/messages">Back To Messages</a>
-                                        <a class="cancel-btn cursor-pointer" title="Delete" @onclick="@(async () => await DeleteMessage(Key))">Delete</a>
-                                        <button class="create-btn cursor-pointer" title="Save Message" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Message</button>
+                                        <a class="back-btn cursor-pointer" title="@Localizer["Admin_Tooltip_BackToMessages"]" href="/administrator/messages">@Localizer["Admin_BackToMessages"]</a>
+                                        <a class="cancel-btn cursor-pointer" title="@Localizer["Admin_Tooltip_Delete"]" @onclick="@(async () => await DeleteMessage(Key))">@Localizer["Button_Delete"]</a>
+                                        <button class="create-btn cursor-pointer" title="@Localizer["Admin_Tooltip_SaveMessage"]" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_SaveMessage"]</button>
                                     </div>
                                 </div>
 

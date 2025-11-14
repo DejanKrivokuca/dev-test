@@ -1,7 +1,10 @@
-﻿@page "/customer/upgradepertournament/{GroupKey:guid}"
+@page "/customer/upgradepertournament/{GroupKey:guid}"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.StripePlans
 
 @* @attribute [StreamRendering] *@
@@ -14,7 +17,7 @@
 @inject ILogger<UpgradePerTournament> Logger
 
 
-<PageTitle>Upgrade subscription</PageTitle>
+<PageTitle>@Localizer["Subscription_PageTitle"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <section class="individual-group-table-section">
@@ -24,7 +27,7 @@
         {
             <StaticText>
                 <h4>
-                    <p>Loading Subscription Upgrade App...</p>
+                    <p>@Localizer["Loading_SubscriptionUpgradeApp"]</p>
                 </h4>
             </StaticText>
         }
@@ -35,13 +38,13 @@
                     <div class="col-md-12 mb-5">
                         <div class="individual-group-section-title">
                             <h4>
-                                Upgrade Options From Free
+                                @Localizer["Subscription_UpgradeNoTournament_Heading"]
                             </h4>
                         </div>
                     </div>
                     <div class="col-md-12">
                         <div class="group-name-short-name-field-input-label">
-                            <label for="">Pricing<span class="red-color">*</span></label>
+                            <label for="">@Localizer["Label_Pricing"]<span class="red-color">*</span></label>
                         </div>
                     </div>
                     @foreach (var subscriptionOption in _subscriptionOptions)
@@ -49,7 +52,7 @@
                         <div class="col-lg-4 col-md-6">
                             <div class="select-pricing-total-section">
                                 <input type="radio"
-                                       name="pricing" title="Select Subscription Type"
+                                       name="pricing" title="@Localizer["Tooltip_SelectSubscriptionType"]"
                                        id="@subscriptionOption.SubscriptionType"
                                        checked="@(SelectedPricing == subscriptionOption.SubscriptionType)"
                                        @onchange="@(() => SelectedPricing = subscriptionOption?.SubscriptionType ?? Constants.StripeExtensions.Type.Free)">
@@ -63,13 +66,13 @@
                                                 @if (@subscriptionOption.MembersUpTo == -1)
                                                 {
                                                     <li>
-                                                        (unlimited members)
+                                                        (@Localizer["Subscription_UnlimitedMembers"])
                                                     </li>
                                                 }
                                                 else
                                                 {
                                                     <li>
-                                                        (members up to @subscriptionOption.MembersUpTo)
+                                                        (@Localizer["Subscription_MembersUpTo"] @subscriptionOption.MembersUpTo)
                                                     </li>
                                                 }
                                             </ul>
@@ -83,8 +86,8 @@
             </div>
             <div class="col-md-12">
                 <div class="group-create-cancel-create-btn">
-                    <a class="back-btn mb-3" title="Back To Groups" href="/customer/dashboard">Back to Groups</a>
-                    <button class="create-btn mb-3" title="Upgrade" @onclick="UpgradeMethod">Upgrade</button>
+                    <a class="back-btn mb-3" title="@Localizer["Group_Tooltip_BackToGroups"]" href="/customer/dashboard">@Localizer["Group_BackToGroups"]</a>
+                    <button class="create-btn mb-3" title="@Localizer["Tooltip_Upgrade"]" @onclick="UpgradeMethod">@Localizer["Button_Upgrade"]</button>
                 </div>
             </div>
         }

@@ -1,5 +1,8 @@
-﻿<div>
-    Score
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div>
+    @Localizer["Common_Score"]
     <input type="number" @bind=Value>
-    <button @onclick=SaveValue>Update</button>
+    <button @onclick=SaveValue>@Localizer["Button_Update"]</button>
 </div>

@@ -1,26 +1,29 @@
-﻿@page "/administrator/detailstournament/{Key:guid}"
+@page "/administrator/detailstournament/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<Tournament> vm
 @inject ILogger<DetailsTournament> Logger
 
-<PageTitle>Tournament details</PageTitle>
+<PageTitle>@Localizer["PageTitle_TournamentDetails"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Tournament App...</p>
+        <p>@Localizer["Loading_TournamentApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Tournament Data...</p>
+        <p>@Localizer["Loading_TournamentData"]</p>
     </StaticText>
 }
 else
@@ -28,7 +31,7 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Details of Tournament</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_Heading_DetailsOfTournament"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="col-md-12 mt-3">
                         <table class="table table-bordered individual-group-table-sm remove-head-table-section table-bg-default">
@@ -72,7 +75,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back to Tournaments" href="/administrator/tournaments">Back to Tournaments</a>
+                            <a class="back-btn" title="@Localizer["Admin_Link_BackToTournamentsTitle"]" href="/administrator/tournaments">@Localizer["Admin_BackToTournaments"]</a>
                         </div>
                     </div>
                 </div>

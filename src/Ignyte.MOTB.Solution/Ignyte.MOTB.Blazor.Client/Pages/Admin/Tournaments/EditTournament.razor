@@ -1,9 +1,12 @@
-﻿@page "/administrator/createtournament"
+@page "/administrator/createtournament"
 @page "/administrator/edittournament/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
 @using Ignyte.MOTB.BusinessLayer.Sports
@@ -19,19 +22,19 @@
 
 @inject ILogger<EditTournament> Logger
 
-<PageTitle>Edit Tournament</PageTitle>
+<PageTitle>@Localizer["Admin_PageTitle_EditTournament"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Tournament App...</p>
+        <p>@Localizer["Loading_TournamentApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Tournament Data...</p>
+        <p>@Localizer["Loading_TournamentData"]</p>
     </StaticText>
 }
 else
@@ -39,7 +42,7 @@ else
     <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section edit-tournament">
                 <div class="container">
-                    <FadeInUpTitle>@_currentOperation Tournament</FadeInUpTitle>
+                    <FadeInUpTitle>@string.Format(Localizer["Admin_Heading_CreateEditTournament"], _currentOperation == PageOperation.Add ? Localizer["Common_Create"] : Localizer["Common_Edit"])</FadeInUpTitle>
 
                     <div class="row wow fadeInLeft mt-5" data-wow-delay="500ms">
 
@@ -55,7 +58,7 @@ else
                             <div class="group-name-short-name-field-input-label">
                                 <label for="selectedSport">@(vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName)<span class="red-color">*</span></label>
                                 <select id="selectedSport" @bind="vm.Model.TSportKey" class="form-select">
-                                    <option selected value="@(Guid.Empty)">-- Select Sport --</option>
+                                    <option selected value="@(Guid.Empty)">@Localizer["Select_Sport"]</option>
                                     @foreach (var sport in _sportList)
                                     {
                                         <option value="@sport.Key">@sport.Name</option>
@@ -69,10 +72,10 @@ else
                             <div class="group-name-short-name-field-input-label">
                                 <label for="bracketSize">@(vm.GetPropertyInfo(() => vm.Model.BracketSize).FriendlyName)<span class="red-color">*</span></label>
                                 <select id="bracketSize" @bind="BracketSizeKeyParameter" class="form-select">
-                                    <option selected value="@(Guid.Empty)">-- Select Bracket size --</option>
+                                    <option selected value="@(Guid.Empty)">@Localizer["Select_BracketSize"]</option>
                                     @foreach (var bracketSize in _bracketSizeList.OrderBy(bracketSize => bracketSize.Size))
                                     {
-                                        <option value="@bracketSize.Key">@($"{bracketSize.Size} teams structure")</option>
+                                        <option value="@bracketSize.Key">@string.Format(Localizer["Tournament_TeamsStructure"], bracketSize.Size)</option>
                                     }
                                 </select>
                                 <CSLAMessages Property="@(vm.GetPropertyInfo(() => vm.Model.TBracketSizeKey))"></CSLAMessages>
@@ -81,7 +84,7 @@ else
 
                         <div class="mb-5">
                             <BackDeleteSaveGroup>
-                                <button type="button" title="Add Team" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">Add Team</button>
+                                <button type="button" title="@Localizer["Tooltip_AddTeam"]" class="btn-motb btn-motb-orange" @onclick="() => _showAddTournamentToTeam = true">@Localizer["Entry_AddTeam"]</button>
                             </BackDeleteSaveGroup>
                         </div>
 
@@ -93,17 +96,17 @@ else
                                             <TemplateColumn Context="tournamentToTeam" class="text-center team-logo-cell">
                                                 <img src="@Logo(tournamentToTeam)" alt="@tournamentToTeam.TeamName logo"/>
                                             </TemplateColumn>
-                                            <PropertyColumn Property="@(p => p.TeamName)" Title="Name" class="align-middle text-start name-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.TeamShortName)" Title="Short name" class="align-middle text-start value-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.Conference)" Title="Conference" class="align-middle text-start value-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="Conference record" class="align-middle text-start value-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.OverallRecord)" Title="Overall record" class="align-middle text-start value-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.Seed)" Title="Seed" class="align-middle text-start value-width" Sortable="true"/>
-                                            <PropertyColumn Property="@(p => p.FantasyValue)" Title="Fantasy value" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Name"]" class="align-middle text-start name-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.TeamShortName)" Title="@Localizer["Table_ShortName"]" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.Conference)" Title="@Localizer["Table_Conference"]" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.ConferenceRecord)" Title="@Localizer["Table_ConferenceRecord"]" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.OverallRecord)" Title="@Localizer["Table_OverallRecord"]" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.Seed)" Title="@Localizer["Table_Seed"]" class="align-middle text-start value-width" Sortable="true"/>
+                                            <PropertyColumn Property="@(p => p.FantasyValue)" Title="@Localizer["Table_FantasyValue"]" class="align-middle text-start value-width" Sortable="true"/>
 
                                             <TemplateColumn Context="tournamentToTeam" class="text-center multi-button-rounded">
-                                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">Edit</div>
-                                                <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">Delete</div>
+                                                <div type="button" title="@Localizer["Tooltip_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditSelectedTournamentToTeam(tournamentToTeam))">@Localizer["Button_Edit"]</div>
+                                                <div type="button" title="@Localizer["Tooltip_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteSelectedTournamentToTeam(tournamentToTeam))">@Localizer["Button_Delete"]</div>
                                             </TemplateColumn>
                                         </QuickGrid>
                                         <Paginator State="@_pagination" />
@@ -126,23 +129,23 @@ else
                             <div class="row mt-5">
                                 <!-- Left Column: Game Types Selection -->
                                 <div class="col-md-7 col-lg-8">
-                                    <h5 class="group-subtitle mb-4">Select Playable Game Types</h5>
+                                    <h5 class="group-subtitle mb-4">@Localizer["Admin_Heading_SelectPlayableGameTypes"]</h5>
 
                                     <div class="row mb-4">
-                                        <h6 class="group-subtitle mb-4">Official Tournaments</h6>
+                                        <h6 class="group-subtitle mb-4">@Localizer["Admin_Heading_OfficialTournaments"]</h6>
                                         <div class="col-lg-4">
-                                            <label for="traditional-checkbox">Traditional</label>
-                                            <input type="checkbox" title="Traditional Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
+                                            <label for="traditional-checkbox">@Localizer["Label_Traditional"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_TraditionalCheckbox"]" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-checkbox" @bind="@vm.Model.OfficialTraditionalTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialTraditionalTournamentPrizepool))"></DecimalInputRow>
                                             </div>
-                                            <label for="traditional-showteamrecords-checkbox">Show Team Records</label>
-                                            <input type="checkbox" title="Traditional Show Team Records Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-showteamrecords-checkbox" @bind="@vm.Model.OfficialTraditionalTournamentShowTeamRecords">
+                                            <label for="traditional-showteamrecords-checkbox">@Localizer["Label_ShowTeamRecords"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_TraditionalShowTeamRecordsCheckbox"]" class="form-check-input form-check-input-lg mt-0 mb-3" id="traditional-showteamrecords-checkbox" @bind="@vm.Model.OfficialTraditionalTournamentShowTeamRecords">
                                         </div>
 
                                         <div class="col-lg-4">
-                                            <label for="fantasy-checkbox">Fantasy</label>
-                                            <input type="checkbox" title="Fantasy Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="fantasy-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
+                                            <label for="fantasy-checkbox">@Localizer["Label_Fantasy"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_FantasyCheckbox"]" class="form-check-input form-check-input-lg mt-0 mb-3" id="fantasy-checkbox" @bind="@vm.Model.OfficialFantasyTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small mb-3">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialFantasyTournamentPrizepool))"></DecimalInputRow>
                                             </div>
@@ -151,8 +154,8 @@ else
                                             </div>
                                         </div>
                                         <div class="col-lg-4">
-                                            <label for="random-pick-checkbox">Random Pick</label>
-                                            <input type="checkbox" title="Random Pick Checkbox" class="form-check-input form-check-input-lg mt-0 mb-3" id="random-pick-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
+                                            <label for="random-pick-checkbox">@Localizer["Label_RandomPick"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_RandomPickCheckbox"]" class="form-check-input form-check-input-lg mt-0 mb-3" id="random-pick-checkbox" @bind="@vm.Model.OfficialRandomPickTournament">
                                             <div class="group-name-short-name-field-input-label group-label-small">
                                                 <DecimalInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.OfficialRandomPickTournamentPrizepool))"></DecimalInputRow>
                                             </div>
@@ -160,14 +163,14 @@ else
                                     </div>
 
                                     <div class="row mb-4">
-                                        <h6 class="group-subtitle mb-4">Groups</h6>
+                                        <h6 class="group-subtitle mb-4">@Localizer["Nav_Groups"]</h6>
                                         <div class="col-lg-4 mb-3">
-                                            <label for="group-traditional-checkbox">Group Traditional</label>
-                                            <input type="checkbox" title="Group Traditional Checkbox" class="form-check-input form-check-input-lg mt-0" id="group-traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
+                                            <label for="group-traditional-checkbox">@Localizer["Label_GroupTraditional"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_GroupTraditionalCheckbox"]" class="form-check-input form-check-input-lg mt-0" id="group-traditional-checkbox" @bind="@vm.Model.GroupTraditionalTournament">
                                         </div>
                                         <div class="col-lg-4 mb-3">
-                                            <label for="group-fantasy-checkbox">Group Fantasy</label>
-                                            <input type="checkbox" title="Group Fantasy Checkbox" class="form-check-input form-check-input-lg mt-0" id="group-fantasy-checkbox" @bind="@vm.Model.GroupFantasyTournament">
+                                            <label for="group-fantasy-checkbox">@Localizer["Label_GroupFantasy"]</label>
+                                            <input type="checkbox" title="@Localizer["Tooltip_GroupFantasyCheckbox"]" class="form-check-input form-check-input-lg mt-0" id="group-fantasy-checkbox" @bind="@vm.Model.GroupFantasyTournament">
                                         </div>
                                         <div class="col-lg-4 mb-3">
                                             @* <label for="group-random-pick-checkbox">Group Random Pick</label>
@@ -183,7 +186,7 @@ else
                                         <thead>
                                         <tr>
                                             <th><div class="col-title">Round</div></th>
-                                            <th><div class="col-title">Points</div></th>
+                                            <th><div class="col-title">@Localizer["Table_Points"]</div></th>
                                         </tr>
                                         </thead>
                                         <tbody>
@@ -203,17 +206,17 @@ else
 
                         <div class="group-create-cancel-create-btn mb-3">
                             <BackDeleteSaveGroup>
-                                <a class="back-btn mb-3 cursor-pointer" title="Go To Tournaments" href="/administrator/tournaments">Go To Tournaments</a>
-                                <a class="back-btn mb-3 cursor-pointer" title="Go To Bracket SVG" @onclick="@(() => GoToTournamentBracket(Key))">Go To Bracket SVG</a>
-                                <a class="back-btn mb-3 cursor-pointer" title="Go To Bracket HTML" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.Create))">Go To Bracket HTML</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="@Localizer["Tooltip_GoToTournaments"]" href="/administrator/tournaments">@Localizer["Link_GoToTournaments"]</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="@Localizer["Tooltip_GoToBracketSVG"]" @onclick="@(() => GoToTournamentBracket(Key))">@Localizer["Link_GoToBracketSVG"]</a>
+                                <a class="back-btn mb-3 cursor-pointer" title="@Localizer["Tooltip_GoToBracketHTML"]" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.Create))">@Localizer["Link_GoToBracketHTML"]</a>
                                 <div type="button"
                                      class="cancel-btn mb-3"
-                                     data-bs-toggle="modal" title="Delete"
+                                     data-bs-toggle="modal" title="@Localizer["Tooltip_Delete"]"
                                      data-bs-target="#confirmDeleteModal"
                                      @onclick="@(() => ConfirmForDelete(vm.Model.Name, Key))">
-                                    Delete
+                                    @Localizer["Button_Delete"]
                                 </div>
-                                <button class="create-btn mb-3" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                <button class="create-btn mb-3" @onclick="OnSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                             </BackDeleteSaveGroup>
                         </div>
                     </div>
@@ -226,7 +229,7 @@ else
             <div class="modal-content">
                 <div class="modal-header modal-header-blue">
                     <div class="modal-title" id="confirmDeleteModalLabel">
-                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> @Localizer["Modal_ConfirmDelete"]</h5>
                     </div>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">
@@ -236,31 +239,31 @@ else
                 </div>
                 <div class="modal-body body-page-color">
                     <div class="text-center">
-                        <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
+                        <h4 class="c-dark mb-3">@string.Format(Localizer["Modal_ConfirmDeleteTournamentMessage"], _tournamentNameForDelete)</h4>
                         <div class="d-inline-block py-3 form-check-group">
                             <div class="form-check">
-                                <input class="form-check-input-lg" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
-                                <label class="form-check-label" for="delete">Yes</label>
+                                <input class="form-check-input-lg" title="@Localizer["Tooltip_DeleteYes"]" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label" for="delete">@Localizer["Label_Yes"]</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input-lg" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
-                                <label class="form-check-label" for="notDelete">No</label>
+                                <input class="form-check-input-lg" title="@Localizer["Tooltip_DeleteNo"]" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label" for="notDelete">@Localizer["Label_No"]</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
-                    <button type="button" title="Delete"
+                    <button type="button" title="@Localizer["Tooltip_Delete"]"
                         class="btn btn-danger"
                         data-bs-dismiss="modal"
                         disabled="@_deleteDisabled"
                         @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
-                        Delete
+                        @Localizer["Button_Delete"]
                     </button>
-                    <button type="button" title="Cancel"
+                    <button type="button" title="@Localizer["Button_Cancel"]"
                         class="btn btn-primary"
                         data-bs-dismiss="modal">
-                        Cancel
+                        @Localizer["Button_Cancel"]
                     </button>
                 </div>
             </div>

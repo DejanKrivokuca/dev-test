@@ -35,14 +35,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.PaymentRecords
         private int _totalCount = 0;
         private string _wasSuccess = "All";
 
-        private string FullUserName => string.IsNullOrEmpty(_fullUserNameDebounceString.Filter) ? "User" : "User (F)";
-        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? "Group" : "Group (F)";
-        private string StripeStatus => string.IsNullOrEmpty(_stripeStatusDebounceString.Filter) ? "Stripe status" : "Stripe status (F)";
-        private string StripeAmount => _stripeAmountDebounceDecimal.Filter <= 0 ? "Stripe amount" : "Stripe amount (F)";
-        private string WasSuccess => (string.IsNullOrEmpty(_wasSuccess) || _wasSuccess.Equals("All")) ? "Was success" : "Was success (F)";
+        private string FullUserName => string.IsNullOrEmpty(_fullUserNameDebounceString.Filter) ? Localizer["Table_FullUserName"] : $"{Localizer["Table_FullUserName"]} (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
+        private string StripeStatus => string.IsNullOrEmpty(_stripeStatusDebounceString.Filter) ? Localizer["Table_StripeStatus"] : $"{Localizer["Table_StripeStatus"]} (F)";
+        private string StripeAmount => _stripeAmountDebounceDecimal.Filter <= 0 ? Localizer["Table_StripeAmount"] : $"{Localizer["Table_StripeAmount"]} (F)";
+        private string WasSuccess => (string.IsNullOrEmpty(_wasSuccess) || _wasSuccess.Equals("All")) ? Localizer["Table_WasSuccess"] : $"{Localizer["Table_WasSuccess"]} (F)";
 
         private string DateTimePurchased =>
-            _fromDateTimePurchased.Equals(_toDateTimePurchased) ? "Purchased on" : "Purchased on (F)";
+            _fromDateTimePurchased.Equals(_toDateTimePurchased) ? Localizer["Table_DateTimePurchased"] : $"{Localizer["Table_DateTimePurchased"]} (F)";
 
         private GridItemsProvider<PaymentRecord>? _paymentRecordListProvider;
 

@@ -1,0 +1,50 @@
+@inherits CustomComponentBase
+
+@inject IStringLocalizer<SharedResources> Localizer
+
+<div class="dropdown menu-languages for-desktop">
+    <button type="button" title="@GetLanguageName(_currentCulture)" class="btn btn-secondary dropdown-toggle menu-link" data-bs-toggle="dropdown" aria-expanded="false">
+        <span>@GetLanguageCode(_currentCulture)</span> <img class="img-fluid" src="@GetFlagImage(_currentCulture)" alt="@GetLanguageCode(_currentCulture)">
+    </button>
+    <ul class="dropdown-menu">
+        @if (Environment == MOTBEnvironment.Motb)
+        {
+            <li><a class="dropdown-item" href="#" onclick="submitCultureForm('en-US'); return false;"><span>EN</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-usa-sm.png")" alt="EN"></a></li>
+            <li><a class="dropdown-item" href="#" onclick="submitCultureForm('es-MX'); return false;"><span>ES</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-spain-sm.png")" alt="ES"></a></li>
+            <li><a class="dropdown-item" href="#" onclick="submitCultureForm('fr-CA'); return false;"><span>FR</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-france-sm.png")" alt="FR"></a></li>
+        }
+        @if (Environment == MOTBEnvironment.BracketTeam)
+        {
+            <li><a class="dropdown-item" href="#" onclick="submitCultureForm('sr-Latn'); return false;"><span>SR</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-sr-sm.png")" alt="SR"></a></li>
+            <li><a class="dropdown-item" href="#" onclick="submitCultureForm('en-US'); return false;"><span>EN</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-usa-sm.png")" alt="EN"></a></li>
+        }
+    </ul>
+</div>
+
+
+<div class="language-btn-group gap-3 justify-content-center for-mobile">
+    @if (Environment == MOTBEnvironment.Motb)
+    {
+        <button type="button" class="btn btn-outline-secondary mb-2 @IsActive("en-US")" onclick="submitCultureForm('en-US')"><span>EN</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-usa-sm.png")" alt="EN"></button>
+        <button type="button" class="btn btn-outline-secondary mb-2 @IsActive("es-MX")" onclick="submitCultureForm('es-MX')"><span>ES</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-spain-sm.png")" alt="ES"></button>
+        <button type="button" class="btn btn-outline-secondary mb-2 @IsActive("fr-CA")" onclick="submitCultureForm('fr-CA')"><span>FR</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-france-sm.png")" alt="FR"></button>
+    }
+    @if (Environment == MOTBEnvironment.BracketTeam)
+    {
+        <button type="button" class="btn btn-outline-secondary mb-2 @IsActive("sr-Latn")" onclick="submitCultureForm('sr-Latn')"><span>SR</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-SR-sm.png")" alt="SR"></button>
+        <button type="button" class="btn btn-outline-secondary mb-2 @IsActive("en-US")" onclick="submitCultureForm('en-US')"><span>EN</span> <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/flag-usa-sm.png")" alt="EN"></button>
+    }
+</div>
+
+@* Hidden form for Bootstrap dropdown culture submission *@
+<form method="get" action="/Culture/Set" id="cultureFormDropdown" style="display:none;">
+    <input type="hidden" name="redirectUri" value="@_redirectUri"/>
+    <input type="hidden" name="culture" id="cultureInput"/>
+</form>
+
+<script>
+    function submitCultureForm(culture) {
+        document.getElementById('cultureInput').value = culture;
+        document.getElementById('cultureFormDropdown').submit();
+    }
+</script>

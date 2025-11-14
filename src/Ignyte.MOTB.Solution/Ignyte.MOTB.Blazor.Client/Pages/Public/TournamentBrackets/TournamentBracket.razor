@@ -1,6 +1,9 @@
-﻿@page "/tournamentbracket/view/{Key:guid}"
+@page "/tournamentbracket/view/{Key:guid}"
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @rendermode InteractiveWebAssembly *@
 
 @rendermode InteractiveAuto

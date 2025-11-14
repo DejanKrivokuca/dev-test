@@ -1,4 +1,7 @@
-﻿<div class="row align-items-center">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="row align-items-center">
     <div class="col-md-12">
         <div class="individual-group-section-title">
             <h4 class="wow fadeInUp text-truncate" data-wow-duration="500ms">@ChildContent</h4>

@@ -1,6 +1,9 @@
-﻿@attribute [Authorize(Roles = "Customer")]
+@attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 @inject IDataPortal<GroupJoinOfficial> groupJoinOfficialPortal
@@ -17,7 +20,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Tournament Bracket App...</p>
+            <p>@Localizer["Bracket_Loading_App"]</p>
         </h4>
     </StaticText>
 }
@@ -25,7 +28,7 @@ else if (vm.Model == null || CurrentBracketData == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Tournament Bracket Data...</p>
+            <p>@Localizer["Bracket_Loading_Data"]</p>
         </h4>
     </StaticText>
 }
@@ -42,8 +45,8 @@ else
                     </div>
                     <div class="col-md-5">
                         <div class="view-bracket-button-section">
-                            <button class="w-auto my-1" title="Join Now" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate, vm.Model.GroupKey)))">Join Now</button>
-                            <button class="w-auto ms-1 my-1" title="View Leaderboard" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">View Leaderboard</button>
+                            <button class="w-auto my-1" title="@Localizer["Bracket_Tooltip_JoinNow"]" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate, vm.Model.GroupKey)))">@Localizer["Bracket_JoinNow"]</button>
+                            <button class="w-auto ms-1 my-1" title="@Localizer["Bracket_Tooltip_ViewLeaderboard"]" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">@Localizer["Leaderboard_ViewLeaderboard"]</button>
                         </div>
                     </div>
                 </div>

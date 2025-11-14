@@ -1,18 +1,21 @@
-﻿@if (ShowWarningForPayment is false && FeePaid is false && IsFree)
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@if (ShowWarningForPayment is false && FeePaid is false && IsFree)
 {
     <div class="row g-0">
-        <label class="mb-1">Note: </label>
+        <label class="mb-1">@Localizer["Common_Note"] </label>
         <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
             @* Free *@
-            <span class="fa-stack fa-2x payment-message-icon text-primary" title="FREE">
+            <span class="fa-stack fa-2x payment-message-icon text-primary" title="@Localizer["Tooltip_Free"]">
                 <i class="fa-solid fa-circle fa-stack-2x"></i>
                 <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                 <span class="pm-custom-text text-white">FREE</span>
             </span>
 
             <span class="payment-message-content">
-                <label>Joining tournament is free.</label>
-                <label>Number of members is limited to @MaxFreeMembers</label>
+                <label>@Localizer["Payment_JoiningFree"]</label>
+                <label>@string.Format(Localizer["Payment_NumberOfMembersLimitedTo"], MaxFreeMembers)</label>
             </span>
         </div>
     </div>
@@ -22,17 +25,17 @@ else
     @if (FeePaid && ShowWarningForPayment is false)
     {
         <div class="row g-0">
-            <label class="mb-1">Note: </label>
+            <label class="mb-1">@Localizer["Common_Note"] </label>
             <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
                 @* Paid *@
-                <span class="fa-stack fa-2x payment-message-icon text-success" title="Tournament is paid.">
+                <span class="fa-stack fa-2x payment-message-icon text-success" title="@Localizer["Tooltip_TournamentPaid"]">
                     <i class="fa-solid fa-circle fa-stack-2x"></i>
                     <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                     <i class="fa-solid fa-circle-check fa-stack-1x pm-status-icon"></i>
                 </span>
                 <span class="payment-message-content">
-                    <label>Joining tournament is paid.</label>
-                    <label>Number of members is unlimited.<sup>*</sup></label>
+                    <label>@Localizer["Payment_TournamentPaid"]</label>
+                    <label>@((MarkupString)Localizer["Payment_MembersUnlimited"].Value)</label>
                 </span>
             </div>
         </div>
@@ -41,18 +44,18 @@ else
     @if (ShowWarningForPayment)
     {
         <div class="row g-0">
-            <label class="mb-1">Note: </label>
+            <label class="mb-1">@Localizer["Common_Note"] </label>
             <div class="col-md-6 mb-5 payment-message @GetPaymentMessageCss()">
                 @* Not Paid *@
-                <span class="fa-stack fa-2x payment-message-icon text-notpaid" title="Tournament is not paid.">
+                <span class="fa-stack fa-2x payment-message-icon text-notpaid" title="@Localizer["Tooltip_TournamentNotPaid"]">
                     <i class="fa-solid fa-circle fa-stack-2x"></i>
                     <i class="fa-regular fa-credit-card fa-stack-1x text-white"></i>
                     <i class="fa-solid fa-circle-xmark fa-stack-1x pm-status-icon"></i>
                 </span>
                 <span class="payment-message-content">
-                    <label>Joining tournament must be paid.</label>
-                    <label>Number of members will be unlimited after payment is done.<sup>*</sup></label>
-                    <label>Clicking Join will redirect you to the payment page.</label>
+                    <label>@Localizer["Payment_TournamentMustBePaid"]</label>
+                    <label>@((MarkupString)Localizer["Payment_MembersUnlimitedAfterPayment"].Value)</label>
+                    <label>@Localizer["Payment_JoinRedirectsToPayment"]</label>
                 </span>
             </div>
         </div>
@@ -104,7 +107,7 @@ else
             return "".AsMarkup();
         }
 
-        return $"<sup>*</sup>There is hard system limit set to {MemberCountHardLimit}".AsMarkup();
+        return string.Format(Localizer["Payment_HardSystemLimitSetTo"].Value, MemberCountHardLimit).AsMarkup();
     }
 
 }

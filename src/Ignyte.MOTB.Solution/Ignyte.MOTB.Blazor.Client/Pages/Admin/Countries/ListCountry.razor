@@ -1,6 +1,9 @@
-﻿@page "/administrator/countries"
+@page "/administrator/countries"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Countries
 @rendermode InteractiveAuto
 
@@ -9,14 +12,14 @@
 @inject ViewModel<CountryList> vm
 @inject ILogger<ListCountry> Logger
 
-<PageTitle>Countries</PageTitle>
+<PageTitle>@Localizer["Admin_Countries"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Countries App...</p>
+            <p>@Localizer["Loading_CountriesApp"]</p>
         </h4>
     </StaticText>
 }
@@ -24,7 +27,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Countries Data...</p>
+            <p>@Localizer["Loading_CountriesData"]</p>
         </h4>
     </StaticText>
 }
@@ -37,7 +40,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Countries</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Countries"]</h4>
                         </div>
                     </div>
                 </div>
@@ -52,7 +55,7 @@ else
                         <FilterInput FilterName="PhoneCode" ComponentId="phoneCodeFilterInput" OnChanged="PhoneCodeClicked"></FilterInput>
 
                         <div class="col-md view-bracket-button-section">
-                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createcountry"))" title="Add country">Add country</button>
+                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createcountry"))" title="@Localizer["Admin_AddCountry"]">@Localizer["Admin_AddCountry"]</button>
                         </div>
                     </div>
                 </div>
@@ -62,14 +65,14 @@ else
                     <div class="individual-group-table-total-section">
                         @* <QuickGrid Items="@vm.Model.AsQueryable()" class="table table-striped" Pagination="@_pagination">  *@
                         <QuickGrid ItemsProvider="@_countryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_countryListGrid">
-                            <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Code)" Title="@Code" class="align-middle text-start code-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.PhoneCode)" Title="@PhoneCode" class="align-middle text-start phonecode-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Name)" Title="@Localizer["Table_Name"]" class="align-middle text-start name-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Code)" Title="@Localizer["Table_Code"]" class="align-middle text-start code-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.PhoneCode)" Title="@Localizer["Table_PhoneCode"]" class="align-middle text-start phonecode-width" Sortable="true" />
 
                             <TemplateColumn Context="country" class="text-center multi-button-rounded">
-                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editcountry/{country.Key}"))">Edit</div>
-                                <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailscountry/{country.Key}"))">Details</div>
-                                <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteCountry(country.Key))">Delete</div>
+                                <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editcountry/{country.Key}"))">@Localizer["Button_Edit"]</div>
+                                <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailscountry/{country.Key}"))">@Localizer["Common_Details"]</div>
+                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteCountry(country.Key))">@Localizer["Button_Delete"]</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination" />

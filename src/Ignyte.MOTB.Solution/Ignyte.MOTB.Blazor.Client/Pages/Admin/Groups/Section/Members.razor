@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupUserInvites
 @using Ignyte.MOTB.BusinessLayer.Users
 
@@ -21,7 +24,7 @@
 {
     <div class="loading-overlay">
         <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
+            <span class="visually-hidden">@Localizer["Common_Loading"]</span>
         </div>
     </div>
 }
@@ -32,7 +35,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Members App...</p>
+            <p>@Localizer["Loading_MembersApp"]</p>
         </h4>
     </StaticText>
 }
@@ -40,7 +43,7 @@ else if (vmGroupUserInviteList.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Members Data...</p>
+            <p>@Localizer["Loading_MembersData"]</p>
         </h4>
     </StaticText>
 }
@@ -55,12 +58,12 @@ else
                             <table class="table table-bordered individual-group-table">
                                 <thead>
                                 <tr>
-                                    <th scope="col">Player</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Best Finish</th>
-                                    <th scope="col">Favorite Team</th>
-                                    <th scope="col">Most Picked Team</th>
-                                    <th scope="col">Date Joined</th>
+                                    <th scope="col">@Localizer["Table_Player"]</th>
+                                    <th scope="col">@Localizer["Table_Name"]</th>
+                                    <th scope="col">@Localizer["Table_BestFinish"]</th>
+                                    <th scope="col">@Localizer["Table_FavoriteTeam"]</th>
+                                    <th scope="col">@Localizer["Table_MostPickedTeam"]</th>
+                                    <th scope="col">@Localizer["Table_DateJoined"]</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -83,23 +86,23 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">Invite Members</a>
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">@Localizer["Group_InviteMembers"]</a>
                                 </div>
                             </div>
 
                             <div class="active-tournaments-table-section">
                                 <div class="group-dashboard-home-table-title">
-                                    <h5>Pending</h5>
+                                    <h5>@Localizer["Group_Pending"]</h5>
                                 </div>
                                 <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
-                                    <PropertyColumn Property="@(p => p.Email)" Title="Email Address" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="Last Invited" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="Number of invites" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="Is accepted" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="Date of Acceptance" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.Email)" Title="@Localizer["Table_EmailAddress"]" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="@Localizer["Table_LastInvited"]" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="@Localizer["Table_NumberOfInvites"]" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="@Localizer["Table_IsAccepted"]" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="@Localizer["Table_DateOfAcceptance"]" class="align-middle text-start name-width" Sortable="true"/>
                                     <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                         <div class="join-group-table-btn">
-                                            <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">Re Invite</button>
+                                            <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(entry.Email)">@Localizer["Group_ReInvite"]</button>
                                         </div>
                                     </TemplateColumn>
                                 </QuickGrid>
@@ -120,7 +123,7 @@ else
                 <div class="modal-content">
                     <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="callMemberWithEmailModalLabel">
-                            <h5>Send invitation for group</h5>
+                            <h5>@Localizer["Group_SendInvitation"]</h5>
                             <h4>@currentGroup?.Name</h4>
                         </div>
                         <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
@@ -134,13 +137,13 @@ else
                             <div class="group-dashboard-chatbox-contact-user-btn">
                                 @if (_isModalLoading)
                                 {
-                                    <p>Loading...</p>
+                                    <p>@Localizer["Common_Loading"]</p>
                                 }
                                 else
                                 {
                                     <div class="col-md">
                                         <div class="group-name-short-name-field-input-label">
-                                            <label for="">Email<span class="red-color">*</span></label>
+                                            <label for="">@Localizer["Auth_Email"]<span class="red-color">*</span></label>
                                             <input @bind="vmGroupUserInvite.Model.Email"
                                                    @bind:event="oninput"
                                                    @bind:after="CheckIfButtonEnabled"
@@ -190,7 +193,7 @@ else
                                                 <div class="team-details-inner-list-section">
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="team-details-inner-list-title">
-                                                            <h5>Player:</h5>
+                                                            <h5>@Localizer["Label_Player"]</h5>
                                                         </div>
                                                         <div class="bracket-name-image-section">
                                                             <div class="bracket-name">
@@ -200,7 +203,7 @@ else
                                                     </div>
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="team-details-inner-list-title">
-                                                            <h5>Name:</h5>
+                                                            <h5>@Localizer["Label_Name"]</h5>
                                                         </div>
                                                         <div class="bracket-name-image-section">
                                                             <div class="bracket-name">
@@ -210,7 +213,7 @@ else
                                                     </div>
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="team-details-inner-list-title">
-                                                            <h5>Best Finish:</h5>
+                                                            <h5>@Localizer["Label_BestFinish"]</h5>
                                                         </div>
                                                         <div class="bracket-name-image-section">
                                                             <div class="bracket-name">
@@ -220,7 +223,7 @@ else
                                                     </div>
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="team-details-inner-list-title">
-                                                            <h5>Favorite Team:</h5>
+                                                            <h5>@Localizer["Label_FavoriteTeam"]</h5>
                                                         </div>
                                                         <div class="bracket-name-image-section">
                                                             <div class="bracket-name">
@@ -230,7 +233,7 @@ else
                                                     </div>
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="team-details-inner-list-title">
-                                                            <h5>Most Picked Team:</h5>
+                                                            <h5>@Localizer["Label_MostPickedTeam"]</h5>
                                                         </div>
                                                         <div class="bracket-name-image-section">
                                                             <div class="bracket-name">
@@ -241,7 +244,7 @@ else
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="points-gametype-section">
                                                             <div class="points-text">
-                                                                <h5>Date Joined:</h5>
+                                                                <h5>@Localizer["Label_DateJoined"]</h5>
                                                             </div>
                                                             <div class="points-number">
                                                                 <h5>@user.DateJoined</h5>
@@ -260,12 +263,12 @@ else
 
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">Invite Members</a>
+                                    <a data-bs-toggle="modal" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">@Localizer["Group_InviteMembers"]</a>
                                 </div>
                             </div>
                             <div class="faq-blocks">
                                 <div class="group-dashboard-home-table-title">
-                                    <h5>Pending</h5>
+                                    <h5>@Localizer["Group_Pending"]</h5>
                                 </div>
                                 <ul class="faq-tab my-entries-mobile-faq-tab">
                                     @if (_groupUserInviteListResult is { Items: not null, TotalItemCount: > 0 })
@@ -286,7 +289,7 @@ else
                                                         <div class="team-details-inner-list-section">
                                                             <div class="team-details-inner-list-total-section">
                                                                 <div class="team-details-inner-list-title">
-                                                                    <h5>Email Address</h5>
+                                                                    <h5>@Localizer["Label_EmailAddress"]</h5>
                                                                 </div>
                                                                 <div class="bracket-name-image-section">
                                                                     <div class="bracket-name">
@@ -297,7 +300,7 @@ else
                                                             <div class="team-details-inner-list-total-section">
                                                                 <div class="points-gametype-section">
                                                                     <div class="points-text">
-                                                                        <h5>Last Invited</h5>
+                                                                        <h5>@Localizer["Table_LastInvited"]</h5>
                                                                     </div>
                                                                     <div class="points-number">
                                                                         <h5>@user.InvitationDate</h5>
@@ -307,7 +310,7 @@ else
                                                             <div class="team-details-inner-list-total-section">
                                                                 <div class="points-gametype-section">
                                                                     <div class="points-text">
-                                                                        <h5>Number of Invites</h5>
+                                                                        <h5>@Localizer["Table_NumberOfInvites"]</h5>
                                                                     </div>
                                                                     <div class="points-number">
                                                                         <h5>@user.TotalNumber</h5>
@@ -316,7 +319,7 @@ else
                                                             </div>
                                                             <div class="team-details-inner-list-total-section">
                                                                 <div class="join-group-table-btn">
-                                                                    <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">Re Invite</button>
+                                                                    <button type="button" class="btn btn-primary" @onclick="() => ReSendInvite(user.Email)">@Localizer["Group_ReInvite"]</button>
                                                                 </div>
                                                             </div>
                                                         </div>

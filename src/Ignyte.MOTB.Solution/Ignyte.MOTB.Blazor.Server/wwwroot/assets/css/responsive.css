@@ -634,6 +634,12 @@
         top: 40% !important;
     }
 
+    .dashboard-mobile-version-nav-link ul {
+        overflow-y: auto;
+        height: calc(100vh - 83px);
+        scrollbar-width: thin;
+    }
+
     .dashboard-mobile-version-nav-link ul li {
         padding: 25px 0px;
         border-bottom: 1px solid #CCCCCC;

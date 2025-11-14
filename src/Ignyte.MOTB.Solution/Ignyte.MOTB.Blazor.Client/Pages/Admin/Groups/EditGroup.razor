@@ -1,6 +1,9 @@
-﻿@page "/administrator/editgroup/{Key:guid}"
+@page "/administrator/editgroup/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
@@ -27,7 +30,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group App...</p>
+            <p>@Localizer["Loading_GroupApp"]</p>
         </h4>
     </StaticText>
 }
@@ -35,7 +38,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group Data...</p>
+            <p>@Localizer["Loading_GroupData"]</p>
         </h4>
     </StaticText>
 }
@@ -55,23 +58,23 @@ else
                                 </div>
                                 <div class="group-dashboard-home-desktop-top-icon">
                                 <a class="cursor-pointer">
-                                    <i class="fa-solid fa-rocket" title="Rocket"></i>
+                                    <i class="fa-solid fa-rocket" title="@Localizer["Tooltip_Rocket"]"></i>
                                     </a>
 
                                     @if (vm.Model.IsPublic == true)
 
                                     {
                                     <a class="cursor-pointer">
-                                        <i class="fa-solid fa-lock-open" title="Lock Open"></i>
+                                        <i class="fa-solid fa-lock-open" title="@Localizer["Tooltip_LockOpen"]"></i>
                                         </a>
                                     }
 
                                     else
 
                                     {
-                                    <a class="cursor-pointer"><i class="fa-solid fa-lock-keyhole" title="Lock Keyhole"></i></a>
+                                    <a class="cursor-pointer"><i class="fa-solid fa-lock-keyhole" title="@Localizer["Tooltip_LockKeyhole"]"></i></a>
                                     }
-                                <a class="cursor-pointer"><i class="fa-solid fa-user" title="User"></i></a>
+                                <a class="cursor-pointer"><i class="fa-solid fa-user" title="@Localizer["Tooltip_User"]"></i></a>
                                     <h4>@_numberOfMembers</h4>
                                 </div>
                             </div>
@@ -80,7 +83,7 @@ else
                         {
                             <div class="col-md-4">
                                 <div class="view-bracket-button-section">
-                                <a href="/administrator/jointournament/@Key" title="Join A Tournament">Join A Tournament</a>
+                                <a href="/administrator/jointournament/@Key" title="@Localizer["Tooltip_JoinATournament"]">@Localizer["Link_JoinATournament"]</a>
                                 </div>
                             </div>
                         }
@@ -89,7 +92,7 @@ else
 
                     <TelerikTabStrip Class="motb-tab-strip">
 
-                        <TabStripTab Title="Home" Class="">
+                        <TabStripTab Title="@Localizer["Tab_Home"]" Class="">
     
                             <div class="d-flex flex-column">
                                 <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
@@ -116,19 +119,19 @@ else
 
                         </TabStripTab>
         
-                        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
+                        <TabStripTab Title="@Localizer["Tab_Stats"]" Class="" Visible="@ShowStatsTab">
                             <StatsForGroup></StatsForGroup>
                         </TabStripTab>
     
-                        <TabStripTab Title="Members">
+                        <TabStripTab Title="@Localizer["Tab_Members"]">
                             <Members GroupKey="Key"></Members>
                         </TabStripTab>
 
-                        <TabStripTab Title="Social">
+                        <TabStripTab Title="@Localizer["Tab_Social"]">
                             <Social GroupKey="Key"></Social>
                         </TabStripTab>
 
-                        <TabStripTab Title="Settings">
+                        <TabStripTab Title="@Localizer["Tab_Settings"]">
                             <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
 
                                 <div class="group-dashboard-setting-form-field-section">
@@ -160,9 +163,9 @@ else
                                                 {
                                                     <div class="col-md-12 mb-4 mt-4">
                                                         <div class="form-check">
-                                                        <input type="checkbox" title="Is Official Group?" class="form-check-input align-middle" @bind="vm.Model.IsOfficial" id="isOfficial">
-                                                        <label class="form-check-label align-middle pt-1">
-                                                                Is Official Group?
+                                                        <input type="checkbox" title="@Localizer["Tooltip_IsOfficialGroup"]" class="form-check-input align-middle" @bind="vm.Model.IsOfficial" id="isOfficial">
+                                                            <label class="form-check-label align-middle pt-1">
+                                                                @Localizer["Label_IsOfficialGroup"]
                                                             </label>
                                                         </div>
                                                     </div>
@@ -170,21 +173,21 @@ else
 
                                                 <div class="col-md-6">
                                                     <div class="group-dashboard-setting-filed-input">
-                                                        <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
+                                                        <label class="group-dashboard-setting-filed-input-label" for="">@Localizer["Label_HowToHandleIncompleteBrackets"]</label>
                                                         <div class="individual-group-select-section">
                                                             <div class="individual-group-radio-input-section">
                                                             <input checked type="radio" title="Delete" id="individual" name="select">
-                                                            <label for="individual" title="Delete">Delete</label>
-                                                            <input type="radio" title="Randomly Complete" id="group" name="select">
-                                                            <label for="group" title="Randomly Complete" class="select-group-label">Randomly Complete</label>
+                                                            <label for="individual" title="Delete">@Localizer["Button_Delete"]</label>
+                                                            <input type="radio" title="@Localizer["Tooltip_RandomlyComplete"]" id="group" name="select">
+                                                            <label for="group" title="@Localizer["Tooltip_RandomlyComplete"]" class="select-group-label">@Localizer["Label_RandomlyComplete"]</label>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="group-create-cancel-create-btn">
-                                                    @* <a class="group-dashboard-settig-save-btn cursor-pointer">Save</a> *@
-                                                    <button class="create-btn cursor-pointer" title="Save Group" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save Group</button>
+                                                    @* <a class="group-dashboard-settig-save-btn cursor-pointer">@Localizer["Button_Save"]</a> *@
+                                                    <button class="create-btn cursor-pointer" title="@Localizer["Tooltip_SaveGroup"]" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Group_SaveGroup"]</button>
                                                     </div>
                                                 </div>
                                             </div>

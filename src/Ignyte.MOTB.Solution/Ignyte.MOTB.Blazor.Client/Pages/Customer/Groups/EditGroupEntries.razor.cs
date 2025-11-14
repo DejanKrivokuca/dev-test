@@ -20,9 +20,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private const int TimerValue = 300;
         private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new();
 
-        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Bracket name" : "Bracket name (F)";
+        private string BracketName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? Localizer["Table_BracketName"] : $"{Localizer["Table_BracketName"]} (F)";
 
-        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? "Tournament name" : "Tournament name (F)";
+        private string TournamentName => string.IsNullOrEmpty(_nameOrTournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
 
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         private QuickGrid<Entry> _entryListGrid = new();
@@ -81,7 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -130,7 +130,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
                     // Optionally log the error
                     _entryListResult = GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>)[],
@@ -168,20 +168,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmEntry.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmEntry.ViewModelErrorText}");
+                        TNS.ShowError($"{Localizer["Error_DeleteFailed"]} : . {vmEntry.ViewModelErrorText}");
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError($"{Localizer["Error_DeleteFailed"]}. Element not in list");
                 }
 
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_DeleteFailed"]}: {ex.Message}");
             }
             finally
             {

@@ -1,7 +1,10 @@
-﻿@page "/customer/editgroup/{GroupKey:guid}"
+@page "/customer/editgroup/{GroupKey:guid}"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.Blazor.Client.Components
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
@@ -37,7 +40,7 @@
 
 @inject ILogger<EditGroup> Logger
 
-<PageTitle>Edit group</PageTitle>
+<PageTitle>@Localizer["Customer_PageTitle_EditGroup"]</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -45,7 +48,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group App...</p>
+            <p>@Localizer["Loading_GroupApp"]</p>
         </h4>
     </StaticText>
 }
@@ -56,7 +59,7 @@ else if (vmGroup.Model == null ||
 {
     <StaticText>
         <h4>
-            <p>Loading Group Data...</p>
+            <p>@Localizer["Loading_GroupData"]</p>
         </h4>
     </StaticText>
 }
@@ -78,26 +81,26 @@ else
                                 <div class="group-dashboard-home-desktop-top-icon">
                                     @if (_isLeader)
                                     {
-                                        <a href="javascript:void(0);" title="Group Leader">
+                                        <a href="javascript:void(0);" title="@Localizer["Tooltip_GroupLeader"]">
                                             <i class="fa-solid fa-rocket"></i>
                                         </a>
                                     }
                                     @if (vmGroup.Model.IsPublic == true)
 
                                     {
-                                        <a href="javascript:void(0);" title="Public Group">
+                                        <a href="javascript:void(0);" title="@Localizer["Tooltip_PublicGroup"]">
                                             <i class="fa-solid fa-lock-open"></i>
                                         </a>
                                     }
                                     else
                                     {
-                                        <a href="javascript:void(0);" title="Private Group">
+                                        <a href="javascript:void(0);" title="@Localizer["Tooltip_PrivateGroup"]">
                                             <i class="fa-solid fa-lock-keyhole"></i>
                                         </a>
                                     }
-                                    <a href="javascript:void(0);" title="@_numberOfMembers members" class="position-relative">
+                                    <a href="javascript:void(0);" title="@string.Format(Localizer["Group_NumberOfMembers"], _numberOfMembers)" class="position-relative">
                                         <i class="fa-solid fa-user"></i>
-                                        <span class="circle-badge">@_numberOfMembers<span class="visually-hidden">number of members</span></span>
+                                        <span class="circle-badge">@_numberOfMembers<span class="visually-hidden">@Localizer["Group_NumberOfMembers"]</span></span>
                                     </a>
                                     @CurrentSubscriptionToolTip()
                                 </div>
@@ -109,11 +112,11 @@ else
                                 <div class="view-bracket-button-section">
                                     @if (vmGroup.Model.IsPublic is false)
                                     {
-                                        <a class=" my-2 cursor-pointer" title="Join A Tournament" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember">Join A Tournament</a>
+                                        <a class=" my-2 cursor-pointer" title="@Localizer["Group_JoinATournament"]" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember">@Localizer["Group_JoinATournament"]</a>
                                     }
                                     else
                                     {
-                                        <a class=" my-2" title="Join A Tournament" href="/customer/jointournament/@GroupKey">Join A Tournament</a>
+                                        <a class=" my-2" title="@Localizer["Group_JoinATournament"]" href="/customer/jointournament/@GroupKey">@Localizer["Group_JoinATournament"]</a>
                                     }
                                 </div>
                             }
@@ -129,7 +132,7 @@ else
                     </div>
 
                     <TelerikTabStrip Class="motb-tab-strip">
-                        <TabStripTab Title="Home" Class="">
+                        <TabStripTab Title="@Localizer["Tab_Home"]" Class="">
                             <div class="d-flex flex-column">
                                 <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
                                     <div class="container px-0">
@@ -155,21 +158,21 @@ else
                             </div>
                         </TabStripTab>
 
-                        <TabStripTab Title="Stats" Class="" Visible="@ShowStatsTab">
+                        <TabStripTab Title="@Localizer["Tab_Stats"]" Class="" Visible="@ShowStatsTab">
                             <StatsForGroup></StatsForGroup>
                         </TabStripTab>
 
-                        <TabStripTab Title="Members">
+                        <TabStripTab Title="@Localizer["Tab_Members"]">
                             <Members GroupKey="GroupKey" GroupMembersCount="@_numberOfMembers"></Members>
                         </TabStripTab>
 
-                        <TabStripTab Title="Social">
+                        <TabStripTab Title="@Localizer["Tab_Social"]">
                             <Social CurrentGroup="vmGroup.Model"></Social>
                         </TabStripTab>
 
                         @if (_isLeader)
                         {
-                            <TabStripTab Title="Settings">
+                            <TabStripTab Title="@Localizer["Tab_Settings"]">
                                 <div class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section">
 
                                     <div class="group-dashboard-setting-form-field-section">
@@ -199,20 +202,20 @@ else
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-dashboard-setting-filed-input">
-                                                            <label class="group-dashboard-setting-filed-input-label" for="">How to handle incomplete brackets?</label>
+                                                            <label class="group-dashboard-setting-filed-input-label" for="">@Localizer["Label_HowToHandleIncompleteBrackets"]</label>
                                                             <div class="individual-group-select-section">
                                                                 <div class="individual-group-radio-input-section">
-                                                                    <input checked type="radio" title="Delete Incomplete Brackets" id="individual" name="select">
-                                                                    <label for="individual" title="Delete Incomplete Brackets">Delete</label>
-                                                                    <input type="radio" title="Randomly Complete Brackets" id="group" name="select">
-                                                                    <label for="group" title="Randomly Complete Brackets" class="select-group-label">Randomly Complete</label>
+                                                                    <input checked type="radio" title="@Localizer["Tooltip_DeleteIncompleteBrackets"]" id="individual" name="select">
+                                                                    <label for="individual" title="@Localizer["Tooltip_DeleteIncompleteBrackets"]">@Localizer["Button_Delete"]</label>
+                                                                    <input type="radio" title="@Localizer["Tooltip_RandomlyComplete"]" id="group" name="select">
+                                                                    <label for="group" title="@Localizer["Tooltip_RandomlyComplete"]" class="select-group-label">@Localizer["Customer_Button_RandomlyComplete"]</label>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <button class="create-btn" title="Save Group" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">Save Group</button>
+                                                            <button class="create-btn" title="@Localizer["Tooltip_SaveGroup"]" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">@Localizer["Group_SaveGroup"]</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -235,10 +238,10 @@ else
                 <div class="modal-content">
                     <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="callJoinTournamentModal">
-                            <h5>Join group to tournament</h5>
+                            <h5>@Localizer["Modal_JoinGroupToTournament"]</h5>
                             <h4>@vmGroup.Model?.Name</h4>
                         </div>
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="@Localizer["Button_Close"]">
                             <span aria-hidden="true">
                                 <i class="fa fa-times fa-2x"></i>
                             </span>
@@ -249,7 +252,7 @@ else
                             <div class="group-dashboard-chatbox-contact-user-btn">
                                 @if (_isModalLoading)
                                 {
-                                    <p>Loading...</p>
+                                    <p>@Localizer["Common_Loading"]</p>
                                 }
                                 else
                                 {
@@ -288,7 +291,7 @@ else
             <TelerikRootComponent>
                 <section class="individual-group-table-section">
                     <div class="container">
-                        <div>Subscription expired. Contact group owner.</div>
+                        <div>@Localizer["Group_SubscriptionExpired"]</div>
                     </div>
                 </section>
             </TelerikRootComponent>

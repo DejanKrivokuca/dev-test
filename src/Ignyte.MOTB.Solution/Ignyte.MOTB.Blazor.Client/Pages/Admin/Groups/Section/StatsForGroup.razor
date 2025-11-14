@@ -1,4 +1,7 @@
-﻿<div class="for-desktop">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="for-desktop">
     <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
         <div class="container px-0">
             <div class="row align-items-center">
@@ -39,7 +42,7 @@
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
-                        <input type="text" placeholder="Search">
+                        <input type="text" placeholder="@Localizer["Common_Search"]">
                     </div>
                 </div>
             </div>
@@ -55,10 +58,10 @@
                                 <thead>
                                     <tr>
                                         <th scope="col">Player</th>
-                                        <th scope="col">Tournament</th>
-                                        <th scope="col">Statistic Type</th>
-                                        <th scope="col">Game Type</th>
-                                        <th scope="col">Year</th>
+                                        <th scope="col">@Localizer["Table_Tournament"]</th>
+                                        <th scope="col">@Localizer["Table_StatisticType"]</th>
+                                        <th scope="col">@Localizer["Table_GameType"]</th>
+                                        <th scope="col">@Localizer["Table_Year"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -66,56 +69,56 @@
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Strongboi</td>
                                         <td>2024 NCAA Women's Basketball</td>
                                         <td>Best Finishes</td>
-                                        <td>Traditional</td>
+                                        <td>@Localizer["Common_Traditional"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Men's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Strongboi</td>
                                         <td>2024 NCAA Women's Basketball</td>
                                         <td>Best Finishes</td>
-                                        <td>Traditional</td>
+                                        <td>@Localizer["Common_Traditional"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Women's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Women's Basketball</td>
                                         <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2023</td>
                                     </tr>
                                 </tbody>
@@ -138,7 +141,7 @@
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
-                        <input type="text" placeholder="Search">
+                        <input type="text" placeholder="@Localizer["Common_Search"]">
                     </div>
                 </div>
                 <div class="col-4">

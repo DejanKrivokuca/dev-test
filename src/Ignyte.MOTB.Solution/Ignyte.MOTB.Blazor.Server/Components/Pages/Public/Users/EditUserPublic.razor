@@ -1,5 +1,8 @@
-﻿@page "/edituserpublic/{Key:guid}"
+@page "/edituserpublic/{Key:guid}"
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
 @inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
@@ -7,14 +10,14 @@
 
 @inject ILogger<EditUserPublic> Logger
 
-<PageTitle>Edit user</PageTitle>
+<PageTitle>@Localizer["User_EditUser"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Users App...</p>
+            <p>@Localizer["Common_LoadingApp"]</p>
         </h4>
     </StaticText>
 }
@@ -22,7 +25,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Users Data...</p>
+            <p>@Localizer["Common_LoadingData"]</p>
         </h4>
     </StaticText>
 }
@@ -34,7 +37,7 @@ else
                 <div class="row align-items-center mt-4">
                     <div class="col-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Edit User</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["User_EditUser"]</h4>
                         </div>
                     </div>
                 </div>
@@ -47,12 +50,12 @@ else
                 <div class="input-mask-read-only">@vm.Model.Id</div>
                 </div> *@
                     <div class="group-name-short-name-field-input-label">
-                        <label>Username</label>
+                        <label>@Localizer["Auth_Username"]</label>
                         <div class="input-mask-read-only">@vm.Model.Username</div>
                         <div class="csla-messages mask"><em></em></div>
                     </div>
                     <div class="group-name-short-name-field-input-label">
-                        <label>Email</label>
+                        <label>@Localizer["Auth_Email"]</label>
                         <div class="input-mask-read-only">@vm.Model.Email</div>
                         <div class="csla-messages mask"><em></em></div>
                     </div>
@@ -96,7 +99,7 @@ else
                 </div>
                 <div class="row">
                     <div class="group-create-cancel-create-btn">
-                        <button class="create-btn" title="Save" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">Save</button>
+                        <button class="create-btn" title="@Localizer["Button_Save"]" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                         @* <button class="edit-btn" @onclick=GoToSecureEdit>Edit secure data</button> *@
                     </div>
                 </div>

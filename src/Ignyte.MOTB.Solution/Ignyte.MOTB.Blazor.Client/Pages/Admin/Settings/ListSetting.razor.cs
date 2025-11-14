@@ -39,9 +39,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Settings
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Value => string.IsNullOrEmpty(_valueFilter) ? "Value" : "Value (F)";
-        private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Value => string.IsNullOrEmpty(_valueFilter) ? Localizer["Table_Value"] : $"{Localizer["Table_Value"]} (F)";
+        private string Description => string.IsNullOrEmpty(_descriptionFilter) ? Localizer["Table_Description"] : $"{Localizer["Table_Description"]} (F)";
 
         GridItemsProvider<Setting>? _settingListProvider;
 

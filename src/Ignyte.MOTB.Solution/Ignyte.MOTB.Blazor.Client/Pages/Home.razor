@@ -1,12 +1,15 @@
-﻿@page "/"
+@page "/"
 @page "/administrator"
 @page "/customer"
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @inject Csla.Blazor.State.StateManager StateManager *@
 @inject IJSRuntime JS
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
-<PageTitle>Home</PageTitle>
+<PageTitle>@Localizer["Nav_Home"]</PageTitle>
 <!doctype html>
 <html>
 <body>

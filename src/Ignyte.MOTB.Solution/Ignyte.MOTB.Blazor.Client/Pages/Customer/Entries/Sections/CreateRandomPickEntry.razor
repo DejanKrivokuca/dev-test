@@ -1,5 +1,8 @@
-﻿@page "/customer/randomPickEntry/{Key:guid}"
+@page "/customer/randomPickEntry/{Key:guid}"
 @page "/customer/randomPickEntry"
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.RandomPickEntries
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
@@ -40,13 +43,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Random Pick Entry App...</p>
+        <p>@Localizer["Entry_LoadingRandomPickEntryApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null || CurrentTournament == null || isSaveEntryActionAllowed == null || vmGroup.Model == null)
 {
     <StaticText>
-        <p>Loading Random Pick Entry Entry Data...</p>
+        <p>@Localizer["Entry_LoadingRandomPickEntryData"]</p>
     </StaticText>
 }
 else
@@ -62,17 +65,17 @@ else
                             <div class="col-lg-7 col-xl-8">
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
-                                        <h4 class="mb-3">@CurrentTournament.Name Random Pick Tournament Entry</h4>
+                                        <h4 class="mb-3">@CurrentTournament.Name @Localizer["Entry_Heading_RandomPickTournamentEntry"]</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
-                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction" Title="Randomly Select Team">Pick For Me</TelerikButton>
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction" Title="@Localizer["Entry_Tooltip_RandomlySelectTeam"]">@Localizer["Entry_Button_PickForMe"]</TelerikButton>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" title="Pick For Me Is Not Allowed" disabled>Pick For Me</button>
+                                                <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_PickForMeNotAllowed"]" disabled>@Localizer["Entry_Button_PickForMe"]</button>
                                             }
-                                            <button type="button" class="btn-base btn-turquoise" title="Go To My Entries" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                            <button type="button" class="btn-base btn-turquoise" title="@Localizer["Entry_Tooltip_GoToMyEntries"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">@Localizer["Entry_Button_ToMyEntries"]</button>
                                         </div>
                                     </div>
 
@@ -91,11 +94,11 @@ else
                                             <span class="d-block">&nbsp;</span>
                                             @if (EnabledForNewEntry() && SelectedTeam != null && SelectedTeam?.TTeamKey != null && SelectedTeam?.TTeamKey != Guid.Empty)
                                             {
-                                                <button class="create-btn" title="Save Random Pick Entry" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                                <button class="create-btn" title="@Localizer["Entry_Tooltip_SaveRandomPickEntry"]" @onclick="SaveEntry" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                                             }
                                             else
                                             {
-                                                <button class="create-btn" title="Random Pick Entry Save Is Not Allowed" disabled>Save</button>
+                                                <button class="create-btn" title="@Localizer["Entry_Tooltip_RandomPickEntrySaveNotAllowed"]" disabled>@Localizer["Button_Save"]</button>
                                             }
                                         </div>
                                     </div>
@@ -114,7 +117,7 @@ else
                                 <div class="group-create-entry-right-section">
                                     <div class="create-entry-title-section">
                                         <div class="entry-total">
-                                            <h4><span>Team Selected</span></h4>
+                                            <h4><span>@Localizer["Entry_Heading_TeamSelected"]</span></h4>
                                         </div>
                                     </div>
                                     @if (SelectedTeam != null)
@@ -143,7 +146,7 @@ else
         <TelerikRootComponent>
             <section class="individual-group-table-section">
                 <div class="container">
-                    <div>Subscription not active</div>
+                    <div>@Localizer["Entry_Message_SubscriptionNotActive"]</div>
                 </div>
             </section>
         </TelerikRootComponent>

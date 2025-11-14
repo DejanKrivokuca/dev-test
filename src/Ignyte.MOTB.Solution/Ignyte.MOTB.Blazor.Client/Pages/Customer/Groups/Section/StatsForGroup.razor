@@ -1,4 +1,7 @@
-﻿<div class="for-desktop">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="for-desktop">
     <div class="select-view-bracket-section group-dashboard-stats-desktop-section">
         <div class="container px-0">
             <div class="row align-items-center">
@@ -6,25 +9,25 @@
                     <div class="all-select-section">
                         <div class="select-view-bracket-field-section">
                             <select name="sources" id="sources" class="form-select"
-                                    placeholder="Statistic Type">
-                                <option value="profile">Example 1</option>
-                                <option value="word">Example 2</option>
-                                <option value="hashtag">Example 3</option>
+                                    placeholder="@Localizer["Table_StatisticType"]">
+                                <option value="profile">@Localizer["Dropdown_Example1"]</option>
+                                <option value="word">@Localizer["Dropdown_Example2"]</option>
+                                <option value="hashtag">@Localizer["Dropdown_Example3"]</option>
                             </select>
                             <select name="sources" id="sources" class="form-select"
-                                    placeholder="Pick a Tournament">
-                                <option value="profile">Example 1</option>
-                                <option value="word">Example 2</option>
-                                <option value="hashtag">Example 3</option>
+                                    placeholder="@Localizer["Group_SelectTournament"]">
+                                <option value="profile">@Localizer["Dropdown_Example1"]</option>
+                                <option value="word">@Localizer["Dropdown_Example2"]</option>
+                                <option value="hashtag">@Localizer["Dropdown_Example3"]</option>
                             </select>
                             <select name="sources" id="sources" class="form-select"
-                                    placeholder="Pick a Game Type">
-                                <option value="profile">Example 1</option>
-                                <option value="word">Example 2</option>
-                                <option value="hashtag">Example 3</option>
+                                    placeholder="@Localizer["Group_SelectAGameType"]">
+                                <option value="profile">@Localizer["Dropdown_Example1"]</option>
+                                <option value="word">@Localizer["Dropdown_Example2"]</option>
+                                <option value="hashtag">@Localizer["Dropdown_Example3"]</option>
                             </select>
                             <select name="sources" id="sources" class="form-select"
-                                    placeholder="Pick a Year">
+                                    placeholder="@Localizer["Table_Year"]">
                                 <option value="profile">2022</option>
                                 <option value="word">2023</option>
                                 <option value="hashtag">2024</option>
@@ -35,11 +38,11 @@
                 <div class="col-lg-3 col-md-4">
                     <div class="official-tournament-dashboard-search-field-section">
                         <div class="search-icon">
-                            <button title="Search">
+                            <button title="@Localizer["Tooltip_Search"]">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
-                        <input type="text" placeholder="Search">
+                        <input type="text" placeholder="@Localizer["Common_Search"]">
                     </div>
                 </div>
             </div>
@@ -54,68 +57,68 @@
                             <table class="table table-bordered individual-group-table">
                                 <thead>
                                     <tr>
-                                        <th scope="col">Player</th>
-                                        <th scope="col">Tournament</th>
-                                        <th scope="col">Statistic Type</th>
-                                        <th scope="col">Game Type</th>
-                                        <th scope="col">Year</th>
+                                        <th scope="col">@Localizer["Table_Player_Mobile"]</th>
+                                        <th scope="col">@Localizer["Table_Tournament"]</th>
+                                        <th scope="col">@Localizer["Table_StatisticType"]</th>
+                                        <th scope="col">@Localizer["Table_GameType"]</th>
+                                        <th scope="col">@Localizer["Table_Year"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr style="vertical-align: middle;">
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Strongboi</td>
                                         <td>2024 NCAA Women's Basketball</td>
-                                        <td>Best Finishes</td>
-                                        <td>Traditional</td>
+                                        <td>@Localizer["Dropdown_BestFinishes"]</td>
+                                        <td>@Localizer["Common_Traditional"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Men's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Strongboi</td>
                                         <td>2024 NCAA Women's Basketball</td>
-                                        <td>Best Finishes</td>
-                                        <td>Traditional</td>
+                                        <td>@Localizer["Dropdown_BestFinishes"]</td>
+                                        <td>@Localizer["Common_Traditional"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Women's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2023</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Mackpoone</td>
                                         <td>2024 NCAA Men's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2024</td>
                                     </tr>
                                     <tr style="vertical-align: middle;">
                                         <td>Riggleman</td>
                                         <td>2024 NCAA Women's Basketball</td>
-                                        <td>All-Time Leaderboard</td>
-                                        <td>Fantasy</td>
+                                        <td>@Localizer["Dropdown_AllTimeLeaderboard"]</td>
+                                        <td>@Localizer["Common_Fantasy"]</td>
                                         <td>2023</td>
                                     </tr>
                                 </tbody>
@@ -134,16 +137,16 @@
                 <div class="col-8">
                     <div class="official-tournament-dashboard-search-field-section">
                         <div class="search-icon">
-                            <button title="Search">
+                            <button title="@Localizer["Tooltip_Search"]">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </button>
                         </div>
-                        <input type="text" placeholder="Search">
+                        <input type="text" placeholder="@Localizer["Common_Search"]">
                     </div>
                 </div>
                 <div class="col-4">
                     <div class="view-bracket-button-section filter-button">
-                        <a class="mobile-filter-btn cursor-pointer" title="Filter" data-bs-toggle="modal"
+                        <a class="mobile-filter-btn cursor-pointer" title="@Localizer["Tooltip_Filter"]" data-bs-toggle="modal"
                            data-bs-target="#filter-btn-Modal">
                             Filter &nbsp;<i class="fa-regular fa-angle-down"></i>
                         </a>
@@ -182,7 +185,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -192,17 +195,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -213,7 +216,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2024</h5>
@@ -248,7 +251,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -258,17 +261,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>Best Finishes</h5>
+                                                        <h5>@Localizer["Dropdown_BestFinishes"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -279,7 +282,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2023</h5>
@@ -314,7 +317,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -324,17 +327,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -345,7 +348,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2024</h5>
@@ -380,7 +383,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -390,17 +393,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>Best Finishes</h5>
+                                                        <h5>@Localizer["Dropdown_BestFinishes"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -411,7 +414,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2023</h5>
@@ -446,7 +449,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -456,17 +459,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -477,7 +480,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2024</h5>
@@ -512,7 +515,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -522,17 +525,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -543,7 +546,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2023</h5>
@@ -578,7 +581,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -588,17 +591,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -609,7 +612,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2024</h5>
@@ -644,7 +647,7 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Tournament:</h5>
+                                                    <h5>@Localizer["Table_Tournament_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -654,17 +657,17 @@
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Statistic Type:</h5>
+                                                    <h5>@Localizer["Table_StatisticType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
-                                                        <h5>All-Time Leaderboard</h5>
+                                                        <h5>@Localizer["Dropdown_AllTimeLeaderboard"]</h5>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="team-details-inner-list-title">
-                                                    <h5>Game Type:</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="bracket-name-image-section">
                                                     <div class="bracket-name">
@@ -675,7 +678,7 @@
                                             <div class="team-details-inner-list-total-section">
                                                 <div class="points-gametype-section">
                                                     <div class="points-text">
-                                                        <h5>Year:</h5>
+                                                        <h5>@Localizer["Table_Year_Mobile"]</h5>
                                                     </div>
                                                     <div class="points-number">
                                                         <h5>2023</h5>

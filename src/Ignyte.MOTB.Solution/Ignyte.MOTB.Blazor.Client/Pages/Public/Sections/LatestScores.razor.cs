@@ -41,7 +41,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     {
                         SportName = tournament.Name,
                         Delay = $".{delay}s",
-                        FinalText = "Final",
+                        FinalText = Localizer["Public_Label_Final"],
                         Scores = listTournamentGameScore.Select(a => new MatchScore()
                         {
                             Team1 = a.Team1Name,
@@ -58,7 +58,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Failed to load tournament scores.");
+                Logger.LogError(ex, Localizer["Error_FailedToLoadTournamentScores"]);
                 TNS.ShowError($"Failed to load tournament scores: {ex.Message}");
             }
         }

@@ -1,0 +1,51 @@
+@page "/customer/termsandconditions"
+@attribute [Authorize(Roles = "Customer")]
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["Terms_PageTitle"]</PageTitle>
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="individual-group-section-title">
+                <h1 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Terms_Heading"]</h1>
+                <p class="text-muted">@Localizer["Terms_LastUpdated"]</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="terms-content">
+                    <h3 class="mt-4">@Localizer["Terms_Section1_Title"]</h3>
+                    <p>@Localizer["Terms_Section1_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section2_Title"]</h3>
+                    <p>@Localizer["Terms_Section2_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section3_Title"]</h3>
+                    <p>@Localizer["Terms_Section3_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section4_Title"]</h3>
+                    <p>@Localizer["Terms_Section4_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section5_Title"]</h3>
+                    <p>@Localizer["Terms_Section5_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section6_Title"]</h3>
+                    <p>@Localizer["Terms_Section6_Content"]</p>
+
+                    <div class="mt-5 p-3 bg-light border-start border-warning border-4">
+                        <p class="mb-0"><em>@Localizer["Terms_LastUpdated"]</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

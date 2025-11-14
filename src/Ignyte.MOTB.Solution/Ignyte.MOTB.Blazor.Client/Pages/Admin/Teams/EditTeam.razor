@@ -2,6 +2,9 @@
 @page "/administrator/editteam/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Team = Ignyte.MOTB.BusinessLayer.Teams.Team
 
 @inject IDataPortal<Team> teamPortal
@@ -13,7 +16,7 @@
 @if (!AsComponent)
 {
     @rendermode  InteractiveAuto
-    <PageTitle>Edit team</PageTitle>
+    <PageTitle>@Localizer["Admin_EditTeam"]</PageTitle>
 }
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -21,13 +24,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Team App ...</p>
+        <p>@Localizer["Loading_TeamApp"]</p>
     </StaticText>
 }
 else if (vmTeam.Model == null)
 {
     <StaticText>
-        <p>Loading Team Model...</p>
+        <p>@Localizer["Loading_TeamData"]</p>
     </StaticText>
 }
 else
@@ -47,8 +50,8 @@ else
             </div>
         </div>
         <BackDeleteSaveGroup>
-            <a class="cancel-btn" title="Cancel" @onclick="OnCancelClickMethod">Cancel</a>
-            <a class="create-btn" title="Save" @onclick="OnSaveClickMethod" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
+            <a class="cancel-btn" title="@Localizer["Button_Cancel"]" @onclick="OnCancelClickMethod">@Localizer["Button_Cancel"]</a>
+            <a class="create-btn" title="@Localizer["Button_Save"]" @onclick="OnSaveClickMethod" disabled="@(!vmTeam.Model.IsSavable)">@Localizer["Button_Save"]</a>
         </BackDeleteSaveGroup>
     }
     else
@@ -56,7 +59,7 @@ else
         <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section">
                 <div class="container">
-                    <FadeInUpTitle>Edit Team</FadeInUpTitle>
+                    <FadeInUpTitle>@Localizer["Admin_EditTeam"]</FadeInUpTitle>
                     <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                         <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.Name))"></TextInputRow>
                         <TextInputRow Property="@(vmTeam.GetPropertyInfo(() => vmTeam.Model.ShortName))"></TextInputRow>
@@ -68,9 +71,9 @@ else
                         </div>
 
                         <BackDeleteSaveGroup>
-                            <a class="back-btn mb-2" title="Back to Team" href="/administrator/teams">Back to Teams</a>
-                            <a class="cancel-btn mb-2" title="Delete" @onclick="@(async () => await DeleteTeam())">Delete</a>
-                            <a class="create-btn mb-2" title="Save" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vmTeam.Model.IsSavable)">Save</a>
+                            <a class="back-btn mb-2" title="@Localizer["Tooltip_BackToTeam"]" href="/administrator/teams">@Localizer["Admin_BackToTeams"]</a>
+                            <a class="cancel-btn mb-2" title="@Localizer["Button_Delete"]" @onclick="@(async () => await DeleteTeam())">@Localizer["Button_Delete"]</a>
+                            <a class="create-btn mb-2" title="@Localizer["Button_Save"]" href="/administrator/teams" @onclick="ClickSave" disabled="@(!vmTeam.Model.IsSavable)">@Localizer["Button_Save"]</a>
                         </BackDeleteSaveGroup>
                     </div>
                 </div>

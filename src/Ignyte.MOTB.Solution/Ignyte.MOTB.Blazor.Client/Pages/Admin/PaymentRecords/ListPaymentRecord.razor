@@ -4,6 +4,9 @@
 
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @inject IDataPortal<PaymentRecordList> paymentRecordListPortal
@@ -11,7 +14,7 @@
 @inject ViewModel<PaymentRecordList> vm
 @inject ILogger<ListPaymentRecord> Logger
 
-<PageTitle>PaymentRecords</PageTitle>
+<PageTitle>@Localizer["Admin_PageTitle_PaymentRecords"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 
@@ -19,14 +22,14 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Payment records App...</p>
+            <p>@Localizer["Admin_Loading_PaymentRecordsApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p> Loading Payment records Data...</p>
+        <p>@Localizer["Admin_Loading_PaymentRecordsData"]</p>
     </StaticText>
 }
 else
@@ -38,7 +41,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Payment records</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Heading_PaymentRecords"]</h4>
                         </div>
                     </div>
                 </div>
@@ -52,48 +55,48 @@ else
                                 FilterName="FullUserName"
                                 ComponentId="fullUserNameFilterInput"
                                 OnChanged="FullUserNameClicked"
-                                FilterHeader="User">
+                                FilterHeader="@Localizer["Filter_User"]">
                             </FilterInput>
-                            
+
                             <FilterInput
                                 FilterName="GroupName"
                                 ComponentId="groupNameFilterInput"
                                 OnChanged="GroupNameClicked"
-                                FilterHeader="Group">
+                                FilterHeader="@Localizer["Filter_Group"]">
                             </FilterInput>
 
                             <FilterInput
                                 FilterName="StripeStatus"
                                 ComponentId="stripeStatusFilterInput"
                                 OnChanged="StripeStatusClicked"
-                                FilterHeader="Stripe status">
+                                FilterHeader="@Localizer["Filter_StripeStatus"]">
                             </FilterInput>
 
                             <FilterInputDecimal
                                 FilterName="StripeAmount"
                                 ComponentId="stripeAmountFilterInputDecimal"
                                 OnChanged="StripeAmountClicked"
-                                FilterHeader="Stripe amount">
+                                FilterHeader="@Localizer["Filter_StripeAmount"]">
                             </FilterInputDecimal>
 
                             <div class="col-md">
                                 <div class="form-select-compact my-3">
-                                    <label class="form-select-label" for="selectWasSuccess">Was success</label>
+                                    <label class="form-select-label" for="selectWasSuccess">@Localizer["Filter_WasSuccess"]</label>
                                     <select @onchange="WasSuccessFilterChanged" id="selectWasSuccess" class="form-select">
-                                        <option selected value="All">All</option>
-                                        <option value="Success">Success</option>
-                                        <option value="Fail">Fail</option>
+                                        <option selected value="All">@Localizer["Dropdown_All"]</option>
+                                        <option value="Success">@Localizer["Dropdown_Success"]</option>
+                                        <option value="Fail">@Localizer["Dropdown_Fail"]</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="row align-items-center">
                             <FilterInputDateTimeTelerik @bind-Value="FromDateTimePurchased"
-                                                        FilterHeader="From date Purchased"
+                                                        FilterHeader="@Localizer["Filter_FromDatePurchased"]"
                                                         ComponentId="fromDateTimePurchased"/>
 
                             <FilterInputDateTimeTelerik @bind-Value="ToDateTimePurchased"
-                                                 FilterHeader="To date Purchased"
+                                                 FilterHeader="@Localizer["Filter_ToDatePurchased"]"
                                                  ComponentId="toDateTimePurchased"/>
                         </div>
                     </div>
@@ -105,8 +108,8 @@ else
                         <QuickGrid ItemsProvider="@_paymentRecordListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_paymentRecordListGrid">
                             <PropertyColumn Property="@(p => p.FullUserName)" Title="@FullUserName" class="align-middle text-start name-width"/>
                             <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width"/>
-                            <PropertyColumn Property="@(p => p.TournamentName)" Title="Tournament name" class="align-middle text-start name-width"/>
-                            <PropertyColumn Property="@(p => p.PaymentType)" Title="Payment type" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.TournamentName)" Title="@Localizer["Table_TournamentName"]" class="align-middle text-start name-width"/>
+                            <PropertyColumn Property="@(p => p.PaymentType)" Title="@Localizer["Table_PaymentType"]" class="align-middle text-start name-width"/>
                             <PropertyColumn Property="@(p => p.StripeStatus)" Title="@StripeStatus" class="align-middle text-start name-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.StripeAmount)" Title="@StripeAmount" class="align-middle text-start value-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.WasSuccess)" Title="@WasSuccess" class="align-middle text-start value-width" Sortable="true"/>

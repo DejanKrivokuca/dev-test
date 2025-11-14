@@ -1,16 +1,16 @@
 @page "/administrator/entries"
 @attribute [Authorize(Roles = "Administrator")]
 
-@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
-
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 
+@inherits Ignyte.MOTB.RazorComponents.SharedClasses.CustomComponentBase;
+
+@using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.BusinessLayer.Entries
+
+@using Ignyte.MOTB.Blazor.Client.Resources
+
+@inject IStringLocalizer<SharedResources> Localizer
 
 @inject IDataPortal<EntryList> entryListPortal
 @inject ViewModel<EntryList> vmEntryList
@@ -22,14 +22,14 @@
 
 @inject ILogger<ListEntry> Logger
 
-<PageTitle>Entries</PageTitle>
+<PageTitle>@Localizer["Admin_Entries"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Entries App...</p>
+            <p>@Localizer["Loading_EntriesApp"]</p>
         </h4>
     </StaticText>
 }
@@ -37,7 +37,7 @@ else if (vmEntryList.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Entries Data...</p>
+            <p>@Localizer["Loading_EntriesData"]</p>
         </h4>
     </StaticText>
 }
@@ -50,7 +50,7 @@ else
                 <div class="row align-items-center mb-5">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Entries</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Entries"]</h4>
                         </div>
                     </div>
                 </div>
@@ -62,24 +62,24 @@ else
                             <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
                         </div>
                         <div class="col-md col-md-4-768-992">
-                            <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                            <FilterInput FilterName="Name" FilterHeader="@Localizer["Filter_Name"]" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                         </div>
                         <div class="col-md col-md-4-768-992">
-                            <FilterInput FilterName="Username" ComponentId="userNameFilterInput" OnChanged="UsernameClicked"></FilterInput>
+                            <FilterInput FilterName="Username" FilterHeader="@Localizer["Filter_Username"]" ComponentId="userNameFilterInput" OnChanged="UsernameClicked"></FilterInput>
                         </div>
                         <div class="col-md col-md-6-768-992">
-                            <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                            <FilterInput FilterName="GroupName" FilterHeader="@Localizer["Filter_GroupName"]"  ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
                         </div>
                         <div class="col-md col-md-6-768-992">
-                            <FilterInput FilterName="TournamentName" FilterHeader="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+                            <FilterInput FilterName="TournamentName" FilterHeader="@Localizer["Filter_TournamentName"]" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
                         </div>
                     </div>
                     <div class="row align-items-center">
                         <div class="col-md col-md-4-768-992">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate" for="entryTypeFilter">Game type</label>
+                                <label class="form-select-label text-truncate" for="entryTypeFilter">@Localizer["Label_GameType"]</label>
                                 <select @onchange="EntryTypeFilterChanged" id="entryTypeFilter" class="form-select" aria-label=".form-select-sm">
-                                    <option value="All">All</option>
+                                    <option value="All">@Localizer["Option_All"]</option>
                                     <option value=@Constants.Entry.Type.Fantasy>@Constants.Entry.Name.Fantasy</option>
                                     <option value=@Constants.Entry.Type.RandomPick>@Constants.Entry.Name.RandomPick</option>
                                     <option value=@Constants.Entry.Type.Traditional>@Constants.Entry.Name.Traditional</option>
@@ -115,11 +115,11 @@ else
                                     {
                                         @if (entry.IsGroupPublic.Value)
                                         {
-                                            <div>@entry.GroupName (public)</div>
+                                            <div>@entry.GroupName (@Localizer["Common_GroupPublic"])</div>
                                         }
                                         else
                                         {
-                                            <div>@entry.GroupName (private)</div>
+                                            <div>@entry.GroupName (@Localizer["Common_GroupPrivate"])</div>
                                         }
 
                                     }
@@ -131,17 +131,17 @@ else
                                 <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
-                                <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
-                                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-                                <PropertyColumn Property="@(p => p.DateTimeEntered)" Title="Date entered" class="align-middle text-start name-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.DateTimeUpdated)" Title="Date updated" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width" />
+                                <PropertyColumn Property="@(p => p.DateTimeEntered)" Title="@Localizer["Table_DateEntered"]" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.DateTimeUpdated)" Title="@Localizer["Table_DateUpdated"]" class="align-middle text-start name-width" Sortable="true" />
                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                    <button type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))">Details</button>
+                                    <button type="button" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))">@Localizer["Common_Details"]</button>
                                     @if (IsEditAllowed(entry))
                                     {
-                                        <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                        <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">@Localizer["Button_Delete"]</button>
                                     }
                                 </TemplateColumn>
                             </QuickGrid>

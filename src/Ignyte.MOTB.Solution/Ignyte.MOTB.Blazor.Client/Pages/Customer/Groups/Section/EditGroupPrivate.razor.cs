@@ -1,11 +1,13 @@
 ﻿using Csla.Blazor;
 
 using Ignyte.MOTB.Blazor.Client.Components;
+using Ignyte.MOTB.Blazor.Client.Resources;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 
 using Newtonsoft.Json;
 
@@ -311,11 +313,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             string returnValue;
             if (SelectedPricing == Constants.StripeExtensions.Type.Free)
             {
-                returnValue = "Back to Groups";
+                returnValue = Localizer["Button_BackToGroups"];
             }
             else
             {
-                returnValue = "Cancel";
+                returnValue = Localizer["Button_Cancel"];
             }
 
             return returnValue;
@@ -330,11 +332,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             string returnValue;
             if (SelectedPricing == Constants.StripeExtensions.Type.Free)
             {
-                returnValue = "Save group";
+                returnValue = Localizer["Customer_Button_SaveGroup"];
             }
             else
             {
-                returnValue = "Pay";
+                returnValue = Localizer["Button_Pay"];
             }
 
             return returnValue;

@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Leaderboards
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Leaderboards
 
 @rendermode InteractiveAuto
 
@@ -7,7 +10,7 @@
 @inject ViewModel<LeaderboardList> vm
 @inject ILogger<HomeCurrentStandings> Logger
 
-@* <PageTitle>Leaderboards</PageTitle> *@
+@* <PageTitle>@Localizer["Admin_Leaderboards"]</PageTitle> *@
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -15,7 +18,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Home Current Standings App...</p>
+            <p>@Localizer["Loading_HomeCurrentStandingsApp"]</p>
         </h4>
     </StaticText>
 }
@@ -23,7 +26,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Home Current Standings Data...</p>
+            <p>@Localizer["Loading_HomeCurrentStandingsData"]</p>
         </h4>
     </StaticText>
 }
@@ -55,9 +58,9 @@ else
                 <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                     <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                    <PropertyColumn Property="@(p => p.Position)" Title="Position" class="align-middle text-start phonecode-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+                    <PropertyColumn Property="@(p => p.Position)" Title="@Localizer["Table_Position"]" class="align-middle text-start phonecode-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start phonecode-width" Sortable="true" />
                 </QuickGrid>
                 <Paginator State="@_pagination" />
             </div>
@@ -72,7 +75,7 @@ else
 
                         <div class="faq-blocks my-entries-faq-section">
                             <div class="group-dashboard-home-table-title">
-                                <h5>Current Standings</h5>
+                                <h5>@Localizer["Group_CurrentStandings"]</h5>
                             </div>
                             <ul class="faq-tab my-entries-mobile-faq-tab">
                                 <li>
@@ -89,7 +92,7 @@ else
                                             <div class="team-details-inner-list-section">
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Tournament:</h5>
+                                                        <h5>@Localizer["Label_Tournament"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -99,7 +102,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Game Type:</h5>
+                                                        <h5>@Localizer["Table_GameType"]:</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -109,7 +112,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Bracket Name</h5>
+                                                        <h5>@Localizer["Table_BracketName"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -122,7 +125,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Rank</h5>
+                                                            <h5>@Localizer["Table_Rank"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>1st</h5>
@@ -132,7 +135,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Points</h5>
+                                                            <h5>@Localizer["Table_Points"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>8</h5>
@@ -167,7 +170,7 @@ else
                                             <div class="team-details-inner-list-section">
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Tournament:</h5>
+                                                        <h5>@Localizer["Label_Tournament"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -177,7 +180,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Game Type:</h5>
+                                                        <h5>@Localizer["Table_GameType"]:</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -187,7 +190,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Bracket Name</h5>
+                                                        <h5>@Localizer["Table_BracketName"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -200,7 +203,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Rank</h5>
+                                                            <h5>@Localizer["Table_Rank"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>3rd</h5>
@@ -210,7 +213,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Points</h5>
+                                                            <h5>@Localizer["Table_Points"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>4</h5>
@@ -245,7 +248,7 @@ else
                                             <div class="team-details-inner-list-section">
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Tournament:</h5>
+                                                        <h5>@Localizer["Label_Tournament"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -255,7 +258,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Game Type:</h5>
+                                                        <h5>@Localizer["Table_GameType"]:</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -265,7 +268,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Bracket Name</h5>
+                                                        <h5>@Localizer["Table_BracketName"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -278,7 +281,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Rank</h5>
+                                                            <h5>@Localizer["Table_Rank"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>1st</h5>
@@ -288,7 +291,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Points</h5>
+                                                            <h5>@Localizer["Table_Points"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>8</h5>
@@ -323,7 +326,7 @@ else
                                             <div class="team-details-inner-list-section">
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Tournament:</h5>
+                                                        <h5>@Localizer["Label_Tournament"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -333,7 +336,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Game Type:</h5>
+                                                        <h5>@Localizer["Table_GameType"]:</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -343,7 +346,7 @@ else
                                                 </div>
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="team-details-inner-list-title">
-                                                        <h5>Bracket Name</h5>
+                                                        <h5>@Localizer["Table_BracketName"]</h5>
                                                     </div>
                                                     <div class="bracket-name-image-section">
                                                         <div class="bracket-name">
@@ -356,7 +359,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Rank</h5>
+                                                            <h5>@Localizer["Table_Rank"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>3rd</h5>
@@ -366,7 +369,7 @@ else
                                                 <div class="team-details-inner-list-total-section">
                                                     <div class="points-gametype-section">
                                                         <div class="points-text">
-                                                            <h5>Points</h5>
+                                                            <h5>@Localizer["Table_Points"]</h5>
                                                         </div>
                                                         <div class="points-number">
                                                             <h5>4</h5>

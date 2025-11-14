@@ -1,5 +1,8 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.Blazor.Client.Components
 
@@ -19,7 +22,7 @@
 {
     <StaticText>
         <h4>
-            <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+            <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>@Localizer["Loading_GroupData"]</p></h4>
         </h4>
     </StaticText>
 }
@@ -35,7 +38,7 @@ else
 
     <div class="col-12">
         <div class="url-text">
-            <h5>URL: www.masterofthebracket.com/@GetGroupShortName()</h5>
+            <h5>@Localizer["Label_URLPrefix"]: www.masterofthebracket.com/@GetGroupShortName()</h5>
         </div>
     </div>
 

@@ -1,10 +1,13 @@
-﻿<div class="col-md-5 col-lg-4">
-    <h5 class="group-subtitle mb-3">Scoring</h5>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="col-md-5 col-lg-4">
+    <h5 class="group-subtitle mb-3">@Localizer["Table_Scoring"]</h5>
     <table class="table-default table individual-group-table-sm">
         <thead>
             <tr>
-                <th><div class="col-title">Round</div></th>
-                <th><div class="col-title">Points</div></th>
+                <th><div class="col-title">@Localizer["Table_Round"]</div></th>
+                <th><div class="col-title">@Localizer["Table_Points"]</div></th>
             </tr>
         </thead>
         <tbody>

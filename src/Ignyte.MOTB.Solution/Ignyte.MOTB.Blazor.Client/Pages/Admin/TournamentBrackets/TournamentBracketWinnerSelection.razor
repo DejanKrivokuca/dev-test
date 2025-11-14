@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.RazorComponents.TournamentBracket
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
 ﻿
 @page "/administrator/tournamentbracket/winnerselection/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
@@ -6,35 +9,35 @@
 
 @rendermode InteractiveAuto
 
-<PageTitle>Tournament - Edit winner teams</PageTitle>
+<PageTitle>@Localizer["Admin_PageTitle_TournamentEditWinners"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Tournament Winner Selection App...</p>
+        <p>@Localizer["Loading_TournamentWinnerSelectionApp"]</p>
     </StaticText>
 }
 else if (CurrentBracketData == null || tournamentName == string.Empty)
 {
     <StaticText>
-        <p>Loading Tournament Winner Selection Data...</p>
+        <p>@Localizer["Loading_TournamentWinnerSelectionData"]</p>
     </StaticText>
 }
 else
 {
     <section class="individual-group-table-section individual-bracket-section">
         <div class="container">
-            <FadeInUpTitle>Tournament @tournamentName - Edit winner teams</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Tournament_Tournament"] @tournamentName - @Localizer["Admin_Heading_TournamentEditWinners"]</FadeInUpTitle>
 
             <div class="mt-4 mb-5 tournamentbracket-bracket-scrollable-down-lg  @getCssUpdate(CurrentBracketData)">
                 <TournamentBracketLeftToRightV2 BracketData=@CurrentBracketData TeamBoxInputSettings="@teamBoxInputSettings" />
             </div>
 
             <div class="group-create-cancel-create-btn mb-5">
-                <button class="back-btn" title="Back to Tournament" @onclick=@GoToTournament>Back to Tournament</button>
-                <button class="back-btn" title="Go to initial teams position" @onclick=@GoToInitialBracketPosition>Go to initial teams position</button>
-                <button class="create-btn" title="Save bracket" @onclick=@SaveBracket>Save bracket</button>
+                <button class="back-btn" title="Back to Tournament" @onclick=@GoToTournament>@Localizer["Tournament_BackToTournament"]</button>
+                <button class="back-btn" title="@Localizer["Admin_Tooltip_GoToInitialPosition"]" @onclick=@GoToInitialBracketPosition>@Localizer["Button_GoToInitialPosition"]</button>
+                <button class="create-btn" title="@Localizer["Admin_Tooltip_SaveBracket"]" @onclick=@SaveBracket>@Localizer["Button_SaveBracket"]</button>
             </div>
         </div>
     </section>

@@ -1,4 +1,7 @@
-﻿@* <h3>EditGroupPublic</h3> *@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@* <h3>EditGroupPublic</h3> *@
 @inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.GameTypes
@@ -21,7 +24,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>@Localizer["Common_LoadingGroup"]</p></h4>
                 </div>
             </div>
         </div>
@@ -43,13 +46,13 @@ else
 </div>
 <div class="col-12">
     <div class="url-text">
-        <h5>URL: www.masterofthebracket.com/@vmGroupToTournament.Model.ShortName</h5>
+        <h5>@Localizer["Form_URLPrefix"]@vmGroupToTournament.Model.ShortName</h5>
     </div>
 </div>
 <div class="tournament-names-section">
-        <h5>Select Tournament: <span class="red-color">*</span></h5>
+        <h5>@Localizer["Group_Label_SelectTournament"] <span class="red-color">*</span></h5>
     <select class="form-select mt-3" aria-label="Select a tournament" @bind="vmGroupToTournament.Model.TTournamentKey">
-        <option selected disabled>Select a tournament</option>
+        <option selected disabled>@Localizer["Group_Placeholder_SelectTournament"]</option>
         @foreach (var tournament in listTournaments)
         {
             <option value="@tournament.Key">@tournament.Name</option>
@@ -58,10 +61,10 @@ else
         <CSLAMessages Property="@(vmGroupToTournament.GetPropertyInfo(() => vmGroupToTournament.Model.TTournamentKey))"></CSLAMessages>
 </div>
 
-<div class="dropdown-section mt-4">
-        <h5>Select a Game Type: <span class="red-color">*</span></h5>
+<div class="dropdown-section">
+        <h5>@Localizer["Group_Label_SelectGameType"] <span class="red-color">*</span></h5>
     <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
-        <option selected disabled>Select a game type</option>
+        <option selected disabled>@Localizer["Group_Placeholder_SelectGameType"]</option>
         @foreach (var gameType in listGameTypes)
         {
             <option value="@gameType.Key">@gameType.Name</option>
@@ -72,17 +75,17 @@ else
 
 <div class="col-md-12 mb-4 mt-4 mb-4">
     <div class="form-check">
-            <input type="checkbox" class="form-check-input align-middle" @bind="vmGroupToTournament.Model.IsOfficial" id="isOfficial">
-            <label class="form-check-label align-middle pt-1">
-            Is Official Group?
+        <input type="checkbox" class="form-check-input" @bind="vmGroupToTournament.Model.IsOfficial" id="isOfficial">
+        <label class="form-check-label">
+            @Localizer["Group_Label_IsOfficial"]
         </label>
     </div>
 </div>
 
 <div class="col-md-12">
     <div class="group-create-cancel-create-btn">
-            <a class="back-btn" href="/administrator/groups">Back to Groups</a>
-        <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">Save group</button>
+            <a class="back-btn" href="/administrator/groups">@Localizer["Group_BackToGroups"]</a>
+        <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">@Localizer["Group_Button_SaveGroup"]</button>
     </div>
 </div>
 

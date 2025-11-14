@@ -1,4 +1,7 @@
-﻿﻿@if (Property.CanRead)
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+﻿@if (Property.CanRead)
 {
     <tr>
         <td>@Property.FriendlyName</td>

@@ -1,4 +1,7 @@
-﻿@inject TelerikNotificationService TNS
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@inject TelerikNotificationService TNS
 @rendermode InteractiveServer
 
 <div style="position: relative">

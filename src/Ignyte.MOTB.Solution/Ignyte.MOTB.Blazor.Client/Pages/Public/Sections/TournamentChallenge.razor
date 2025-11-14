@@ -1,12 +1,15 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 <section class="tournament-challenge-destination-section">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">Master of the Bracket</h4>
-                    <h5 class="wow fadeInUp" data-wow-duration="1700ms">Your Ultimate Tournament Challenge Destination!</h5>
-                    <p class="wow fadeInUp" data-wow-duration="1900ms">Welcome to the thrilling world of Master of the Bracket, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game types, each designed to cater to diverse preferences and skill levels.</p>
+                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["Marketing_TournamentChallenge_MainHeading"]</h4>
+                    <h5 class="wow fadeInUp" data-wow-duration="1700ms">@Localizer["Marketing_TournamentChallenge_SubHeading"]</h5>
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">@Localizer["Marketing_TournamentChallenge_Intro"]</p>
                 </div>
             </div>
         </div>
@@ -21,7 +24,7 @@
                                 {
                               
                                         <div class="bracket-image">
-                                            <img src="@bracket.ImageUrl" alt="Bracket Image" type="button"
+                                            <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
                                                  data-bs-toggle="modal"
                                                  data-bs-id="@bracket.Id"
                                                  data-bs-target="#tournamentChallengeModal" />
@@ -46,7 +49,7 @@
                                         </div>
                    
                                         <div class="bracket-image">
-                                            <img src="@bracket.ImageUrl" alt="Bracket Image" type="button"
+                                            <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
                                                  data-bs-toggle="modal"
                                                  data-bs-id="@bracket.Id"
                                                  data-bs-target="#tournamentChallengeModal" />
@@ -62,7 +65,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text bottom-section-text">
-                    <p class="wow fadeInUp" data-wow-duration="1900ms">Join Master of the Bracket for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game type for everyone. Don't miss the chance to win big and claim your status as the true Master of the Bracket and let the games begin!</p>
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">@Localizer["Marketing_TournamentChallenge_Conclusion"]</p>
                 </div>
             </div>
         </div>
@@ -73,8 +76,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5 d-none" id="tournamentChallengeModalLabel">Modal title</h1>
-                    <button type="button" class="btn-close fade-in-05" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <h1 class="modal-title fs-5 d-none" id="tournamentChallengeModalLabel">@Localizer["Modal_Title"]</h1>
+                    <button type="button" class="btn-close fade-in-05" data-bs-dismiss="modal" aria-label="@Localizer["Tooltip_CloseModal"]"></button>
                 </div>
                 <div class="modal-body text-center">
                     <div class="container-fluid">

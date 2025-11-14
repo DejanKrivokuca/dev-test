@@ -1,5 +1,8 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
@@ -19,13 +22,13 @@
 @if (!IsInteractive)
 {
    <StaticText>
-       <p>Loading Group App...</p>
+       <p>@Localizer["Loading_GroupApp"]</p>
    </StaticText>
 }
 else if (vmGroupToTournament.Model == null)
 {
     <StaticText>
-        <h4><p>Loading Group Data ...</p></h4>
+        <h4><p>@Localizer["Loading_GroupData"]</p></h4>
     </StaticText>
 }
 else
@@ -50,7 +53,7 @@ else
    <div class="tournament-names-section">
        <h5>Select Tournament: <span class="red-color">*</span></h5>
        <select class="form-select mt-3" aria-label="Select a tournament" @bind="vmGroupToTournament.Model.TTournamentKey">
-           <option selected disabled>Select a tournament</option>
+           <option selected disabled>@Localizer["Select_Tournament"]</option>
            @foreach (var tournament in listTournaments)
            {
                <option value="@tournament.Key">@tournament.Name</option>
@@ -64,7 +67,7 @@ else
            <div class="col-lg-6 col-md-12">
                <h5>Select a Game Type: <span class="red-color">*</span></h5>
                <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
-                   <option selected disabled>Select a game type</option>
+                   <option selected disabled>@Localizer["Select_GameType"]</option>
                    @foreach (var gameType in listGameTypes)
                    {
                        <option value="@gameType.Key">@gameType.Name</option>
@@ -87,8 +90,8 @@ else
    </div>
    <div class="col-md-12">
        <div class="group-create-cancel-create-btn">
-           <a class="back-btn mb-3" title="Back to Groups" href="/customer/dashboard">Back to Groups</a>
-           <button class="create-btn mb-3" title="Save Group" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">Save group</button>
+           <a class="back-btn mb-3" title="@Localizer["Tooltip_BackToGroups"]" href="/customer/dashboard">@Localizer["Group_BackToGroups"]</a>
+           <button class="create-btn mb-3" title="@Localizer["Tooltip_SaveGroup"]" @onclick="ClickSave" disabled="@(!vmGroupToTournament.Model.IsSavable)">@Localizer["Group_SaveGroup"]</button>
        </div>
    </div>
 

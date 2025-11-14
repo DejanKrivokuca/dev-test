@@ -1,4 +1,7 @@
-﻿<div class="col-md-12 mt-4">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="col-md-12 mt-4">
     <div class="group-create-cancel-create-btn">
         @ChildContent
     </div>

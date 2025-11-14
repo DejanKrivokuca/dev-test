@@ -1,4 +1,7 @@
-﻿@page "/administrator/tournamentbrackethtml/create/{Key:guid}"
+@page "/administrator/tournamentbrackethtml/create/{Key:guid}"
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using iSolutions.TournamentBracket.SharedClasses
 @using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
 @attribute [Authorize(Roles = "Administrator")]
@@ -12,7 +15,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Bracket App...</p>
+            <p>@Localizer["Loading_BracketApp"]</p>
         </h4>
     </StaticText>
 }
@@ -20,7 +23,7 @@ else if (gameListVM.Model == null || _tournament == null || CurrentBracketData =
 {
     <StaticText>
         <h4>
-            <p>Loading Bracket Data...</p>
+            <p>@Localizer["Loading_BracketData"]</p>
         </h4>
     </StaticText>
 }
@@ -28,7 +31,7 @@ else
 {
     <TelerikRootComponent>
         <div class="main-title container-fluid container-lg pt-3">
-            <FadeInUpTitle>Tournament @_tournament?.Name - Bracket create</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Tournament_Tournament"] @_tournament?.Name - @Localizer["Admin_Heading_BracketCreate"]</FadeInUpTitle>
         </div>
 
         <Bracket
@@ -42,10 +45,10 @@ else
 
         <div class="container-fluid container-lg">
             <div class="group-create-cancel-create-btn mb-4">
-                <button class="back-btn my-1" title="Back to Tournament" @onclick=@GoToTournament>Back to Tournament</button>
-                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="Go To View" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.View))">Go To View</button>
-                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="Go To Scores & Winners" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.ScoresWinners))">Go To Scores & Winners</button>
-                <button disabled="@_bracketSizeNotValid" class="create-btn my-1" title="Save" @onclick=@SaveBracket>Save</button>
+                <button class="back-btn my-1" title="@Localizer["Tournament_BackToTournament"]" @onclick=@GoToTournament>@Localizer["Tournament_BackToTournament"]</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="@Localizer["Admin_Tooltip_GoToView"]" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.View))">@Localizer["Button_GoToView"]</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="@Localizer["Admin_Tooltip_GoToScoresWinners"]" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.ScoresWinners))">@Localizer["Button_GoToScoresWinners"]</button>
+                <button disabled="@_bracketSizeNotValid" class="create-btn my-1" title="@Localizer["Admin_Tooltip_Save"]" @onclick=@SaveBracket>@Localizer["Button_Save"]</button>
             </div>
         </div>
     </TelerikRootComponent>

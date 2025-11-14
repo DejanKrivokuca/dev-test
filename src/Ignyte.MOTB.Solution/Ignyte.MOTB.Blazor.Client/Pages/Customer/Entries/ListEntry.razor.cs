@@ -36,10 +36,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameDebounceFilterString.Filter) ? "Name" : "Name (F)";
-        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceFilterString.Filter) ? "Group name" : "Group name (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceFilterString.Filter) ? "Tournament name" : "Tournament name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
+        private string Name => string.IsNullOrEmpty(_nameDebounceFilterString.Filter) ? Localizer["Table_EntryName"] : $"{Localizer["Table_EntryName"]} (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceFilterString.Filter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceFilterString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? Localizer["Table_Type"] : $"{Localizer["Table_Type"]} (F)";
 
         private GridItemsProvider<Entry>? _entryListProvider;
         private readonly Dictionary<string, bool> _entryEditStates = new();

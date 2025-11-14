@@ -1,6 +1,9 @@
 @page "/administrator/detailstournamentToTeam/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 
 @inject IDataPortal<TournamentToTeam> tournamentToTeamPortal
@@ -20,14 +23,14 @@
    {
        <StaticText>
            <h4>
-            <p>Loading TournamentToTeam App...</p>
+            <p>@Localizer["Common_LoadingTournamentToTeamApp"]</p>
            </h4>
        </StaticText>
    }
    else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading TournamentToTeam Data...</p>
+        <p>@Localizer["Common_LoadingTournamentToTeamData"]</p>
     </StaticText>
 }
 else
@@ -72,7 +75,7 @@ else
             </tbody>
         </table>
         <BackDeleteSaveGroup>
-            <a class="cancel-btn" title="Cancel" @onclick="OnCancelClick">Cancel</a>
+            <a class="cancel-btn" title="Cancel" @onclick="OnCancelClick">@Localizer["Button_Cancel"]</a>
         </BackDeleteSaveGroup>
     }
     else
@@ -80,7 +83,7 @@ else
         <TelerikRootComponent>
             <section class="individual-group-table-section group-create-section">
                 <div class="container">
-                    <FadeInUpTitle>Details of TournamentToTeam</FadeInUpTitle>
+                    <FadeInUpTitle>@Localizer["Admin_DetailsOfTournamentToTeam"]</FadeInUpTitle>
                     <div class="row wow fadeInLeft" data-wow-delay="500ms">
                         <div class="col-md-12">
                             <table class="table table-bordered individual-group-table mt-5">
@@ -125,7 +128,7 @@ else
                         </div>
                         <div class="col-md-12">
                             <div class="group-create-cancel-create-btn">
-                                <a class="back-btn" title="Back to TournamentToTeams" href="/administrator/tournamentToTeams">Back to TournamentToTeams</a>
+                                <a class="back-btn" title="@Localizer["Admin_BackToTournamentToTeams"]" href="/administrator/tournamentToTeams">@Localizer["Admin_BackToTournamentToTeams"]</a>
                             </div>
                         </div>
                     </div>

@@ -1,4 +1,7 @@
-﻿@page "/administrator/tournamentbrackethtml/view/{Key:guid}"
+@page "/administrator/tournamentbrackethtml/view/{Key:guid}"
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using iSolutions.TournamentBracket.SharedClasses
 @using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
 @attribute [Authorize(Roles = "Administrator")]
@@ -12,7 +15,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Bracket App...</p>
+            <p>@Localizer["Loading_BracketApp"]</p>
         </h4>
     </StaticText>
 }
@@ -20,7 +23,7 @@ else if (gameListVM.Model == null || _tournament == null || CurrentBracketData =
 {
     <StaticText>
         <h4>
-            <p>Loading Bracket Data...</p>
+            <p>@Localizer["Loading_BracketData"]</p>
         </h4>
     </StaticText>
 }
@@ -28,7 +31,7 @@ else
 {
     <TelerikRootComponent>
         <div class="container-fluid container-lg pt-3">
-            <FadeInUpTitle>Tournament @_tournament?.Name - Bracket View</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Admin_PageTitle_Tournament"] @_tournament?.Name - @Localizer["Admin_Heading_TournamentBracketView"]</FadeInUpTitle>
         </div>
 
         <Bracket
@@ -42,7 +45,7 @@ else
 
         <div class="container-fluid container-lg">
             <div class="group-create-cancel-create-btn mb-4">
-                <button class="back-btn my-1" title="Back to Tournament Create" @onclick=@GoToTournament>Back to Tournament Create</button>
+                <button class="back-btn my-1" title="@Localizer["Admin_Button_BackToTournamentCreate"]" @onclick=@GoToTournament>@Localizer["Admin_Button_BackToTournamentCreate"]</button>
             </div>
         </div>
     </TelerikRootComponent>

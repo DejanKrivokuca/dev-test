@@ -1,6 +1,9 @@
-﻿@page "/administrator/createsetting"
+@page "/administrator/createsetting"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode  InteractiveServer *@
 @rendermode  InteractiveAuto
@@ -13,19 +16,19 @@
 
 @inject ILogger<CreateSetting> Logger
 
-<PageTitle>Create setting</PageTitle>
+<PageTitle>@Localizer["Admin_PageTitle_CreateSetting"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Setting App...</p>
+        <p>@Localizer["Loading_SettingApp"]</p>
     </StaticText>
 }
 else if ( vm.Model == null)
 {
     <StaticText>
-        <p>Loading Setting Data...</p>
+        <p>@Localizer["Loading_SettingData"]</p>
     </StaticText>
 }
 else
@@ -33,16 +36,16 @@ else
     <MainContainer>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Create Setting</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_Heading_CreateSetting"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Value))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Description))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn cursor-pointer" title="Back to Settings" data-testid="settingBack" href="/administrator/settings">Back to Settings</a>
-                            <a class="cancel-btn cursor-pointer" title="Cancel" data-testid="settingCancel" href="/administrator/settings">Cancel</a>
-                            <button class="create-btn cursor-pointer" title="Save" data-testid="settingSave" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save</button>
+                            <a class="back-btn cursor-pointer" title="@Localizer["Admin_Tooltip_BackToSettings"]" data-testid="settingBack" href="/administrator/settings">@Localizer["Admin_BackToSettings"]</a>
+                            <a class="cancel-btn cursor-pointer" title="@Localizer["Admin_Tooltip_Cancel"]" data-testid="settingCancel" href="/administrator/settings">@Localizer["Button_Cancel"]</a>
+                            <button class="create-btn cursor-pointer" title="@Localizer["Admin_Tooltip_Save"]" data-testid="settingSave" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                         </div>
                     </div>
                 </div>

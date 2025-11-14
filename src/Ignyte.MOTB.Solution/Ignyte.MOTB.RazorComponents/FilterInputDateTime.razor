@@ -1,4 +1,7 @@
-﻿<div class="col-md col-md-6-768-992">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="col-md col-md-6-768-992">
     <div class="form-select-compact my-3">
         <label for="@ComponentId" class="form-select-label text-truncate fw-bold">@FilterHeader</label>
         <InputDate class="form-control"        

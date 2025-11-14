@@ -1,4 +1,7 @@
-﻿﻿<div>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+﻿<div>
     <textarea rows="@rows" @bind-value="TextValue" @bind-value:event="oninput"
               disabled="@(!Property.CanWrite)"></textarea>
 </div>

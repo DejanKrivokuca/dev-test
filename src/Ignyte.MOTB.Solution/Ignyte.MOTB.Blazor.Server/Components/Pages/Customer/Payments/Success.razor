@@ -1,10 +1,15 @@
-﻿@page "/customer/success"
+@page "/customer/success"
 @page "/customer/success"
 @attribute [Authorize(Roles = "Customer")]
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @rendermode InteractiveServer *@
 
-<h3>Payment Successful!</h3>
+<PageTitle>@Localizer["Payment_Success_Title"]</PageTitle>
 
-<p>Your payment has been successfully processed. You can return to the main menu to continue guessing teams.</p>
+<h3>@Localizer["Payment_Success_Title"]</h3>
 
-<a href="/">Return to Main Menu</a>
+<p>@Localizer["Payment_Success_Message"]</p>
+
+<a href="/">@Localizer["Payment_ReturnToMainMenu"]</a>

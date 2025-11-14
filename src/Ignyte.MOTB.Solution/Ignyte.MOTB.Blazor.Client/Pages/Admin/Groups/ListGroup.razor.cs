@@ -34,8 +34,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
         private string _renderMode = "unknown";
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? Localizer["Table_ShortName"] : $"{Localizer["Table_ShortName"]} (F)";
 
         private GridItemsProvider<Group>? _groupListProvider;
         
@@ -115,24 +115,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
                     if (vmGroup.Exception == null)
                     {
-                        TNS.ShowSuccess($"Successfully deleted group");
+                        TNS.ShowSuccess(Localizer["Success_GroupDeleted"]);
                     }
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmGroup.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmGroup.ViewModelErrorText}");
+                        TNS.ShowError(Localizer["Error_GroupDeleteFailed", vmGroup.ViewModelErrorText]);
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError(Localizer["Error_GroupDeleteNotInList"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError(Localizer["Error_GroupDeleteFailedWithException", ex.Message]);
             }
             finally
             {
@@ -161,7 +161,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 
             if (successSave)
             {
-                TNS.ShowSuccess("Successfully saved group");
+                TNS.ShowSuccess(Localizer["Success_GroupSaved"]);
             }
         }
 

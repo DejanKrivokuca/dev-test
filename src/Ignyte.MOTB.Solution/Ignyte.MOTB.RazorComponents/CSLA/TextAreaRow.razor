@@ -1,18 +1,18 @@
-﻿﻿@if (Property.CanRead)
+﻿@if (Property.CanRead)
 {
     if (UseInternalCss)
     {
         <div class="col-md-6 mb-4">
             <div class="group-name-short-name-field-input-label">
-                <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
-                <TextArea Property="@Property" rows="@rows" />
+                <label for="">@InputHeader<span class="red-color">*</span></label>
+                <TextArea Property="@Property" rows="@rows"></TextArea>
             </div>
         </div>
     }
     else
     {
-        <label for="">@(Property.FriendlyName)<span class="red-color">*</span></label>
-        <TextArea Property="@Property" rows="@rows" />
+        <label for="">@InputHeader<span class="red-color">*</span></label>
+        <TextArea Property="@Property" rows="@rows"></TextArea>
     }
 }
 
@@ -21,9 +21,21 @@
     [Parameter]
     public Csla.Blazor.IPropertyInfo Property { get; set; }
 
+    [Parameter] 
+    public string InputHeader { get; set; }
+
     [Parameter]
     public int rows { get; set; }
 
     [Parameter]
     public bool UseInternalCss { get; set; } = true;
+
+    protected override void OnParametersSet()
+    {
+        // Set default values
+        if (string.IsNullOrEmpty(InputHeader) && !string.IsNullOrEmpty(Property.FriendlyName))
+        {
+            InputHeader = Property.FriendlyName;
+        }
+    }
 }

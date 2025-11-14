@@ -11,6 +11,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 using Newtonsoft.Json;
 
@@ -22,15 +23,16 @@ using Telerik.SvgIcons;
 
 using Commands = Ignyte.MOTB.BusinessLayer.Commands;
 using User = Ignyte.MOTB.BusinessLayer.Users.User;
+using SharedResources = Ignyte.MOTB.Blazor.Server.Resources.SharedResources;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 {
     public partial class ListUser : ComponentBase
     {
-        [Parameter] public string OperationState { get; set; } = String.Empty;
+        [Parameter] public string OperationState { get; set; } = string.Empty;
         
-        [SupplyParameterFromQuery] public bool successSave { get; set; } = false;
-        [SupplyParameterFromQuery] public bool successCreate { get; set; } = false;
+        [SupplyParameterFromQuery(Name = "successSave")] public bool SuccessSave { get; set; } = false;
+        [SupplyParameterFromQuery(Name = "successCreate")] public bool SuccessCreate { get; set; } = false;
 
         private const int TimerUsername = 300;
         private Timer? _timerUsername;
@@ -40,7 +42,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        private QuickGrid<BusinessLayer.Users.User> _userListGrid = new();
+        private QuickGrid<User> _userListGrid = new();
 
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -53,19 +55,18 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         private string _userTypeFilter = string.Empty;
         private int _totalCount = 0;
 
-        private string Username => string.IsNullOrEmpty(_usernameFilter) ? "Username" : "Username (F)";
-        private string Email => string.IsNullOrEmpty(_emailFilter) ? "Email" : "Email (F)";
-        private string FistName => string.IsNullOrEmpty(_firstNameFilter) ? "First name" : "First name (F)";
-        private string LastName => string.IsNullOrEmpty(_lastNameFilter) ? "Last name" : "Last name (F)";
-        private string ActiveRole =>  "Active role";
+        private string Username => string.IsNullOrEmpty(_usernameFilter) ? Localizer["Table_Username"] : $"{Localizer["Table_Username"]} (F)";
+        private string Email => string.IsNullOrEmpty(_emailFilter) ? Localizer["Table_Email"] : $"{Localizer["Table_Email"]} (F)";
+        private string FistName => string.IsNullOrEmpty(_firstNameFilter) ? Localizer["Table_FirstName"] : $"{Localizer["Table_FirstName"]} (F)";
+        private string LastName => string.IsNullOrEmpty(_lastNameFilter) ? Localizer["Table_LastName"] : $"{Localizer["Table_LastName"]} (F)";
+        private string ActiveRole => Localizer["Table_ActiveRole"];
 
-        private GridItemsProvider<BusinessLayer.Users.User>? _userListProvider;
+        private GridItemsProvider<User>? _userListProvider;
 
         // Fake user deletion options
         private bool _showFakeUserDeleteOptions = false;
         private Guid? _selectedTournamentKey = null;
-        private List<Commands.TournamentInfo> _tournamentsWithFakeUsers = new();
-
+        private List<Commands.TournamentInfo> _tournamentsWithFakeUsers = [];
 
         private string _usernameForDelete = string.Empty;
         private Guid? _userIdForDelete;
@@ -228,14 +229,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     string mainJsonData = JsonConvert.SerializeObject(mainUserListQueryPageObject);
                     await userListVm.RefreshAsync(() => userListDataPortal.FetchAsync(mainJsonData));
 
-                    if (successSave)
+                    if (SuccessSave)
                     {
-                        TNS.ShowSuccess($"User successfully saved", NotificationTarget.Server);
+                        TNS.ShowSuccess(Localizer["Success_UserSaved"], NotificationTarget.Server);
                     }
 
-                    if (successCreate)
+                    if (SuccessCreate)
                     {
-                        TNS.ShowSuccess($"User successfully created", NotificationTarget.Server);
+                        TNS.ShowSuccess(Localizer["Success_UserCreated"], NotificationTarget.Server);
                     }
 
                     DefineItemsProviderLambda();
@@ -244,7 +245,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(string.Format(Localizer["Error_InitializationFailed"], ex.Message), NotificationTarget.Server);
             }
 
         }
@@ -286,17 +287,17 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     else
                     {
                         return GridItemsProviderResult.From(
-                            items: (List<BusinessLayer.Users.User>)[],
+                            items: (List<User>)[],
                             totalItemCount: 0);
                     }
                 }
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}", NotificationTarget.Server);
+                    TNS.ShowError(string.Format(Localizer["Error_DataFetchFailedWithMessage"], ex.Message), NotificationTarget.Server);
                     // Optionally log the error
-                    return GridItemsProviderResult.From<BusinessLayer.Users.User>(
-                        items: (List<BusinessLayer.Users.User>)[],
+                    return GridItemsProviderResult.From(
+                        items: (List<User>)[],
                         totalItemCount: 0);
                 }
             };
@@ -323,7 +324,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
                     if (vmUser.Exception == null && vmUser.Model.BrokenRulesCollection.Count == 0)
                     {
-                        TNS.ShowSuccess($"Successfully deleted user");
+                        TNS.ShowSuccess(Localizer["Success_UserDeleted"]);
 
                         await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
                         await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)userId!);
@@ -332,19 +333,19 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmUser.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmUser.ViewModelErrorText}");
+                        TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithMessage"], vmUser.ViewModelErrorText));
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError(Localizer["Error_DeleteFailedNotInList"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete user failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithException"], ex.Message), NotificationTarget.Server);
             }
 
             _deleteDisabled = true;
@@ -361,12 +362,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             {
                 var command = await deleteAllFakeUsersPortal.ExecuteAsync();
                 await _userListGrid.RefreshDataAsync();
-                TNS.ShowSuccess($"Successfully deleted {command.DeletedCount} fake users", NotificationTarget.Server);
+                TNS.ShowSuccess(string.Format(Localizer["Success_DeletedFakeUsers"], command.DeletedCount), NotificationTarget.Server);
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete all fake users failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithException"], ex.Message), NotificationTarget.Server);
             }
 
             _deleteAllFakeUsersDisabled = true;
@@ -383,7 +384,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             {
                 if (_selectedTournamentKey == null)
                 {
-                    TNS.ShowWarning("Please select a tournament", NotificationTarget.Server);
+                    TNS.ShowWarning(Localizer["Warning_SelectTournament"], NotificationTarget.Server);
                     return;
                 }
 
@@ -396,7 +397,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 {
                     _fakeUserTournamentNameForDelete = $"{selectedTournament.Name} ({selectedTournament.Year})";
                 }
-                TNS.ShowSuccess($"Successfully deleted {command.DeletedCount} fake users for tournament {_fakeUserTournamentNameForDelete}", NotificationTarget.Server);
+                TNS.ShowSuccess(string.Format(Localizer["Success_DeletedFakeUsersForTournament"], command.DeletedCount, _fakeUserTournamentNameForDelete), NotificationTarget.Server);
 
                 // Refresh tournament list
                 await LoadTournamentsWithFakeUsersAsync();
@@ -404,7 +405,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete fake users by tournament failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithException"], ex.Message), NotificationTarget.Server);
             }
 
             _deleteFakeUsersForTournamentDisabled = true;
@@ -442,7 +443,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Failed to load tournaments with fake users.");
-                TNS.ShowError($"Failed to load tournaments: {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(string.Format(Localizer["Error_LoadTournamentsFailed"], ex.Message), NotificationTarget.Server);
             }
         }
 

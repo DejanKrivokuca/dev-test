@@ -1,5 +1,8 @@
-﻿@page "/administrator/tournamentbracket/view/{Key:guid}"
+@page "/administrator/tournamentbracket/view/{Key:guid}"
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.RazorComponents.TournamentBracket;
 
 @attribute [Authorize(Roles = "Administrator")]
@@ -8,7 +11,7 @@
 @rendermode InteractiveAuto
 
 <MainContainer>
-    <h1>Tournament bracket view</h1>
+    <h1>@Localizer["Admin_Heading_TournamentBracketView"]</h1>
 
     @if (CurrentBracketData != null)
     {

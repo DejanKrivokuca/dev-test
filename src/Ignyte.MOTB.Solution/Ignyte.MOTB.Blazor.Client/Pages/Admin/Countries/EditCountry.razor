@@ -1,8 +1,11 @@
-﻿@page "/administrator/editcountry/{Key:guid}"
+@page "/administrator/editcountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Countries
 @inherits CustomComponentBase
 
@@ -11,19 +14,19 @@
 
 @inject ILogger<EditCountry> Logger
 
-<PageTitle>Edit country</PageTitle>
+<PageTitle>@Localizer["Admin_EditCountry"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Country App...</p>
+        <p>@Localizer["Loading_CountryApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Country Data...</p>
+        <p>@Localizer["Loading_CountryData"]</p>
     </StaticText>
 }
 else
@@ -31,16 +34,16 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Edit Country</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_Heading_EditCountry"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Code))"></TextInputRow>
                     <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.PhoneCode))"></TextInputRow>
                     <div class="col-md-12 mt-4">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn cursor-pointer" title="Back to Countries" href="/administrator/countries">Back to Countries</a>
-                            <a class="cancel-btn cursor-pointer" title="Delete" @onclick="@(async () => await DeleteCountry(Key))">Delete</a>
-                            <button class="create-btn cursor-pointer" title="Save country" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">Save country</button>
+                            <a class="back-btn cursor-pointer" title="@Localizer["Admin_Tooltip_BackToCountries"]" href="/administrator/countries">@Localizer["Admin_BackToCountries"]</a>
+                            <a class="cancel-btn cursor-pointer" title="@Localizer["Admin_Tooltip_Delete"]" @onclick="@(async () => await DeleteCountry(Key))">@Localizer["Button_Delete"]</a>
+                            <button class="create-btn cursor-pointer" title="@Localizer["Admin_Tooltip_SaveCountry"]" @onclick="ClickSave" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_SaveCountry"]</button>
                         </div>
                     </div>
                 </div>

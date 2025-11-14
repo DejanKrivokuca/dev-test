@@ -1,7 +1,10 @@
-﻿@page "/administrator/detailsmessage/{Key:guid}"
+@page "/administrator/detailsmessage/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Messages
 
 @inject IDataPortal<Message> messageEditPortal
@@ -15,14 +18,14 @@
 {
    <StaticText>
        <h4>
-            <p>Loading Message App...</p>
+            <p>@Localizer["Common_LoadingMessageApp"]</p>
        </h4>
    </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <h4><p>Loading Message Data...</p>
+        <h4><p>@Localizer["Common_LoadingMessageData"]</p>
         </h4>
     </StaticText>
 }
@@ -35,7 +38,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Details of Message</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_DetailsOfMessage"]</h4>
                         </div>
                     </div>
                 </div>
@@ -45,15 +48,15 @@ else
                         <table class="table table-bordered individual-group-table mt-5 bg-white details-of-message-table">
                             <tbody>
                                 <tr>
-                                    <td class="title-cell">Group Name</td>
+                                    <td>@Localizer["Table_GroupName"]</td>
                                     <td>@vm.Model.GroupName</td>
                                 </tr>
                                 <tr>
-                                    <td class="title-cell">Message</td>
+                                    <td>@Localizer["Table_Message"]</td>
                                     <td>@vm.Model.MessageText</td>
                                 </tr>
                                 <tr>
-                                    <td class="title-cell">Created date</td>
+                                    <td>@Localizer["Table_CreatedDate"]</td>
                                     <td>@vm.Model.DateTimeSent</td>
                                 </tr>
                             </tbody>
@@ -61,7 +64,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back to Messages" href="/administrator/messages">Back to Messages</a>
+                            <a class="back-btn" title="Back to Messages" href="/administrator/messages">@Localizer["Admin_BackToMessages"]</a>
                         </div>
                     </div>
                 </div>

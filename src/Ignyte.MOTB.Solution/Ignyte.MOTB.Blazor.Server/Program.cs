@@ -24,6 +24,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -133,6 +134,10 @@ builder.Services.AddCors(options =>
                 .AllowAnyMethod();
         });
 });
+
+// Add Localization services
+builder.Services.AddLocalization();
+builder.Services.AddScoped<LocalizationService>();
 
 // Required by CSLA data portal controller. If using Kestrel:
 builder.Services.Configure<KestrelServerOptions>(options =>
@@ -262,6 +267,25 @@ else
 app.UseHttpsRedirection();
 
 app.UseStaticFiles();
+
+// Configure Request Localization
+var supportedCultures = new[] { "en-US", "sr-Latn", "es-MX", "fr-CA"};
+var localizationOptions = new RequestLocalizationOptions()
+    .SetDefaultCulture("en-US")
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures);
+
+// Configure cookie provider to read cookie with name defined in Constants.Localization.CookieName
+var cookieProvider = localizationOptions.RequestCultureProviders
+    .OfType<CookieRequestCultureProvider>()
+    .FirstOrDefault();
+if (cookieProvider != null)
+{
+    cookieProvider.CookieName = Constants.Localization.CookieName; ;
+}
+
+app.UseRequestLocalization(localizationOptions);
+
 app.UseAntiforgery();
 
 app.UseCsla();

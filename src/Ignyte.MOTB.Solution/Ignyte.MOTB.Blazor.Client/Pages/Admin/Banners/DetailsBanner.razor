@@ -2,6 +2,9 @@
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Banners
 
 @inject IDataPortal<Banner> bannerPortal
@@ -9,26 +12,27 @@
 
 @inject ILogger<DetailsBanner> Logger
 
+<PageTitle>@Localizer["Admin_Heading_DetailsOfBanner"]</PageTitle>
 <p style="background-color:red;color:white">@vm.ViewModelErrorText</p>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Banner App...</p>
+        <p>@Localizer["Admin_Loading_BannerApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Banner Data...</p>
+        <p>@Localizer["Admin_Loading_BannerData"]</p>
     </StaticText>
 }
 else
 {
     <section class="individual-group-table-section group-create-section">
         <div class="container">
-            <FadeInUpTitle>Details of Banner</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Admin_Heading_DetailsOfBanner"]</FadeInUpTitle>
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="col-md-12">
                     <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -46,7 +50,7 @@ else
                 </div>
                 <div class="col-md-12">
                     <div class="group-create-cancel-create-btn">
-                        <a class="back-btn" title="Back to Banners" href="/administrator/banners">Back to Banners</a>
+                        <a class="back-btn" title="@Localizer["Admin_BackToBanners"]" href="/administrator/banners">@Localizer["Admin_BackToBanners"]</a>
                     </div>
                 </div>
             </div>

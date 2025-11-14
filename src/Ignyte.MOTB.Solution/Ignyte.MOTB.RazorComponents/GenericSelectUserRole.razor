@@ -1,7 +1,10 @@
-﻿@typeparam TEnum where TEnum : struct, Enum
+@typeparam TEnum where TEnum : struct, Enum
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 <div>
-    <label for="selectedRole">Role<span class="red-color">*</span></label>
+    <label for="selectedRole">@Localizer["Common_Role"]<span class="red-color">*</span></label>
     <select id="selectedRole" @onchange="OnSelectChanged" class="form-select">
         @foreach (TEnum enumValue in Enum.GetValues(typeof(TEnum)))
         {

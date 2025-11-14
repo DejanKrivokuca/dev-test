@@ -1,6 +1,12 @@
-﻿@page "/customer/tournamentbracket/view/{Key:guid}"
+@page "/customer/tournamentbracket/view/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["Customer_Heading_TournamentBracket"]</PageTitle>
 
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto

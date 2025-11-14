@@ -36,16 +36,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Sport => string.IsNullOrEmpty(_sportFilter) ? "Sport" : "Sport (F)";
-        private string BracketSize => _bracketSizeFilter < 0 ? "Bracket size" : "Bracket size (F)";
-        
-        public string? Year => "Year";
-        public string? DateTimeStart => "Start";
-        public string? DateTimeEnd => "End";
-        public string? EntryStartDateTime => "Entry Start";
-        public string? EntryEndDateTime => "Entry End";
-        public string? MaxEntriesPerPlayer => "Max entries per player";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Sport => string.IsNullOrEmpty(_sportFilter) ? Localizer["Table_Sport"] : $"{Localizer["Table_Sport"]} (F)";
+        private string BracketSize => _bracketSizeFilter < 0 ? Localizer["Table_BracketSize"] : $"{Localizer["Table_BracketSize"]} (F)";
+
+        public string? Year => Localizer["Table_Year"];
+        public string? DateTimeStart => Localizer["Table_DateTimeStart"];
+        public string? DateTimeEnd => Localizer["Table_DateTimeEnd"];
+        public string? EntryStartDateTime => Localizer["Table_EntryStartDateTime"];
+        public string? EntryEndDateTime => Localizer["Table_EntryEndDateTime"];
+        public string? MaxEntriesPerPlayer => Localizer["Table_MaxEntriesPerPlayer"];
 
         private GridItemsProvider<Tournament>? _tournamentListProvider;
         private string _tournamentNameForDelete = string.Empty;

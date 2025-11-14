@@ -1,6 +1,9 @@
 @page "/administrator/fakeUsers"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.FakeUsers
 
 @rendermode InteractiveServer
@@ -10,14 +13,14 @@
 @inject ViewModel<FakeUserList> vm
 @inject ILogger<ListFakeUser> Logger
 
-<PageTitle>FakeUsers</PageTitle>
+<PageTitle>@Localizer["Admin_FakeUsers_PageTitle"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
        <StaticText>
         <h4>
-            <p>Loading FakeUsers App...</p>
+            <p>@Localizer["Loading_FakeUsersApp"]</p>
         </h4>
     </StaticText>
 }
@@ -25,7 +28,7 @@ else if (vm.Model == null)
 {
        <StaticText>
         <h4>
-            <p>Loading FakeUsers Data...</p>
+            <p>@Localizer["Loading_FakeUsersData"]</p>
         </h4>
     </StaticText>
 }
@@ -38,7 +41,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">FakeUsers</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_FakeUsers"]</h4>
                         </div>
                     </div>
                 </div>
@@ -55,7 +58,7 @@ else
                         <FilterInput FilterName="Email" ComponentId="valueFilterInput" OnChanged="EmailClicked"></FilterInput>
                         </div>
                         <div class="col-md-3">
-                            <button type="button" title="Create MOTB Users From Fake Users" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">Create MOTB Users From Fake Users</button>
+                            <button type="button" title="Create MOTB Users From Fake Users" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">@Localizer["Admin_FakeUsers_Create"]</button>
                         </div>
                     </div>
                 </div>
@@ -69,7 +72,7 @@ else
                             <PropertyColumn Property="@(p => p.Email)" Title="@Email" class="align-middle text-start name-width" Sortable="true"/>
 
                             <TemplateColumn Context="fakeUser" class="text-center multi-button-rounded">
-                                <div type="button" title="Details" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsFakeUser/{fakeUser.Key}"))">Details</div>
+                                <div type="button" title="Details" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsFakeUser/{fakeUser.Key}"))">@Localizer["Common_Details"]</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>

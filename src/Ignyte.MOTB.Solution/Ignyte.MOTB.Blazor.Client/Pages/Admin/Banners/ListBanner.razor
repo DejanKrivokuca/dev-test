@@ -1,6 +1,9 @@
 @page "/administrator/banners"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -21,21 +24,21 @@
 @inject ILogger<ListBanner> Logger
 
 
-<PageTitle>Banners</PageTitle>
+<PageTitle>@Localizer["Admin_Banners"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Banners App...</p>
+            <p>@Localizer["Loading_BannersApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vmBannerList.Model == null)
 {
     <StaticText>
-        <p> Loading Banners Data...</p>
+        <p>@Localizer["Loading_BannersData"]</p>
     </StaticText>
 }
 else
@@ -47,7 +50,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Banners</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Banners"]</h4>
                         </div>
                     </div>
                 </div>
@@ -57,21 +60,21 @@ else
 
                         <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
 
-                        <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                        <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
+                        <FilterInput FilterName="Name" FilterHeader="@Localizer["Filter_Name"]" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        <FilterInput FilterName="Description" FilterHeader="@Localizer["Filter_Description"]" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
                         <div class="col-md">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate fw-bold" for="selectBannerState">@BannerStatus.Active/@BannerStatus.Inactive</label>
+                                <label class="form-select-label text-truncate fw-bold" for="selectBannerState">@GetBannerStatusText(BannerStatus.ActiveValue)/@GetBannerStatusText(BannerStatus.InactiveValue)</label>
                                 <select @onchange="IsActiveClicked" id="selectBannerState" class="form-select" data-testid="bannerState" aria-label="Select banner state">
-                                    <option selected value="@BannerStatus.All">@BannerStatus.All</option>
-                                    <option value="@BannerStatus.Active">@BannerStatus.Active</option>
-                                    <option value="@BannerStatus.Inactive">@BannerStatus.Inactive</option>
+                                    <option selected value="@BannerStatus.AllValue">@GetBannerStatusText(BannerStatus.AllValue)</option>
+                                    <option value="@BannerStatus.ActiveValue">@GetBannerStatusText(BannerStatus.ActiveValue)</option>
+                                    <option value="@BannerStatus.InactiveValue">@GetBannerStatusText(BannerStatus.InactiveValue)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="col-md view-bracket-button-section">
-                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createbanner"))" title="Add banner">Add banner</button>
+                            <button @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createbanner"))" title="@Localizer["Tooltip_AddBanner"]">@Localizer["Button_AddBanner"]</button>
                         </div>
                     </div>
                 </div>
@@ -81,16 +84,16 @@ else
                         <QuickGrid ItemsProvider="@_bannerListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_bannerListGrid">
                             <PropertyColumn Property="@(p => p.Title)" Title="@Title" class="align-middle text-start name-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Ascending" />
                             <PropertyColumn Property="@(p => p.Description)" Title="@Description" class="align-middle text-start description-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.ImageUrl)" Title="ImageUrl" class="align-middle text-start image-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.ButtonText)" Title="ButtonText" class="align-middle text-start button-text-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.ButtonUrl)" Title="ButtonUrl" class="align-middle text-start button-url-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ImageUrl)" Title="@Localizer["Table_ImageUrl"]" class="align-middle text-start image-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ButtonText)" Title="@Localizer["Table_ButtonText"]" class="align-middle text-start button-text-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ButtonUrl)" Title="@Localizer["Table_ButtonUrl"]" class="align-middle text-start button-url-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.IsActive)" Title="@IsActive" class="align-middle text-start is-active-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.ViewOrderIndex)" Title="ViewOrderIndex" class="align-middle text-start view-order-index-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.CSSClass)" Title="CSSClass" class="align-middle text-start button-text-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.ViewOrderIndex)" Title="@Localizer["Table_ViewOrderIndex"]" class="align-middle text-start view-order-index-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.CSSClass)" Title="@Localizer["Table_CSSClass"]" class="align-middle text-start button-text-width" Sortable="true" />
                             <TemplateColumn Context="banner" class="text-center multi-button-rounded">
-                                <div type="button" title="Edit Banner" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editbanner/{banner.Key}"))">Edit</div>
-                                <div type="button" title="View Banner Details" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsbanner/{banner.Key}"))">Details</div>
-                                @* <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteBanner(banner.Key))">Delete</div> *@
+                                <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editbanner/{banner.Key}"))">@Localizer["Button_Edit"]</div>
+                                <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsbanner/{banner.Key}"))">@Localizer["Common_Details"]</div>
+                                @* <div type="button" class="btn btn-outline-danger m-1" @onclick="@(async () => await DeleteBanner(banner.Key))">@Localizer["Button_Delete"]</div> *@
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination"/>

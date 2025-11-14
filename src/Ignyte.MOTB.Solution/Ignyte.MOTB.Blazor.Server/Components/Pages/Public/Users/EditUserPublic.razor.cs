@@ -43,8 +43,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 }
                 else
                 {
-                    Logger.LogError("Country save failed: {ExceptionObject}", vm.ViewModelErrorText);
-                    TNS.ShowError($"Country save failed: {vm.ViewModelErrorText}");
+                    Logger.LogError("User save failed: {ExceptionObject}", vm.ViewModelErrorText);
+                    TNS.ShowError($"{Localizer["Error_UserSaveFailed"]}: {vm.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
@@ -75,7 +75,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }

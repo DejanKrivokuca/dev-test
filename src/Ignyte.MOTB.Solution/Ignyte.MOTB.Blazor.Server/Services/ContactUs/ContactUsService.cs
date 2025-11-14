@@ -14,6 +14,31 @@ namespace Ignyte.MOTB.Blazor.Server.Services.ContactUs
             _logger = logger;
         }
 
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public string GetContactEmail()
+        {
+            var returnEmail = "";
+            
+            var toEmail = _configuration["Smtp:ToEmail"];
+
+            if (string.IsNullOrEmpty(toEmail))
+            {
+                var error = "Recipient email is not configured";
+                _logger.LogError(error);
+
+            }
+            else
+            {
+                returnEmail = toEmail;
+            }
+
+            return returnEmail;
+        }
+
         /// <summary>
         /// 
         /// </summary>

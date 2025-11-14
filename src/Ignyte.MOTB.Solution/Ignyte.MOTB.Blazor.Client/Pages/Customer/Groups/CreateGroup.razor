@@ -1,7 +1,10 @@
-﻿@page "/customer/creategroup"
+@page "/customer/creategroup"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode InteractiveAuto *@
 @rendermode @(new InteractiveAutoRenderMode(prerender: false))
@@ -23,7 +26,7 @@
 
 @inject ILogger<CreateGroup> Logger
 
-<PageTitle>Create group</PageTitle>
+<PageTitle>@Localizer["Group_CreateGroup"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
@@ -31,7 +34,7 @@
     <StaticText>
         <h4>
 
-            <p>Loading Group App ...</p>
+            <p>@Localizer["Loading_GroupApp"]</p>
         </h4>
     </StaticText>
 }
@@ -39,7 +42,7 @@ else if (vmGroup.Model == null || vmGroupToTournament.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group Data ...</p>
+            <p>@Localizer["Loading_GroupData"]</p>
         </h4>
     </StaticText>
 }
@@ -51,24 +54,24 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Create Group</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Group_CreateGroupHeading"]</h4>
                         </div>
                     </div>
                     @if (_showPerTournamentPricingNotification)
                     {
                         <div class="col-md-12 mt-3">
                             <div class="alert alert-danger motb-danger-note">
-                                <span class="c-red-dark fw-semi-bold">Note:</span> You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.
+                                @((MarkupString)Localizer["Group_PerTournamentNote"].Value)
                             </div>
                         </div>
                     }
                     <div class="col-md-12">
                         <div class="individual-group-select-section">
                             <div class="individual-group-radio-input-section">
-                                <input type="radio" id="public" name="IsPublic" title="Public Group" value="true" @onchange="PublicChecked" />
-                                <label for="public" title="Public Group">Public</label>
-                                <input type="radio" id="private" name="IsPublic" title="Private Group" value="false" @onchange="PrivateChecked" checked />
-                                <label for="private" class="select-group-label" title="Private Group">Private</label>
+                                <input type="radio" id="public" name="IsPublic" title="@Localizer["Tooltip_PublicGroup"]" value="true" @onchange="PublicChecked" />
+                                <label for="public" title="@Localizer["Tooltip_PublicGroup"]">@Localizer["Group_Public"]</label>
+                                <input type="radio" id="private" name="IsPublic" title="@Localizer["Tooltip_PrivateGroup"]" value="false" @onchange="PrivateChecked" checked />
+                                <label for="private" class="select-group-label" title="@Localizer["Tooltip_PrivateGroup"]">@Localizer["Group_Private"]</label>
                             </div>
                         </div>
                     </div>

@@ -24,26 +24,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         private int? _tournamentYear;
 
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.Leaderboards.Leaderboard> _leaderboardListGrid = new();
-        private string _errorMessage = string.Empty;
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<Leaderboard> _leaderboardListGrid = new();
 
         //https://www.youtube.com/watch?v=fW-rx2ONPGM
-        private List<GameType> _gameTypeList = new List<GameType>();
-        private List<Sport> _sportList = new List<Sport>();
-        private List<LeaderboardTournamentYear> _tournamentYearList = new List<LeaderboardTournamentYear>();
+        private List<GameType> _gameTypeList = [];
+        private List<Sport> _sportList = [];
+        private List<LeaderboardTournamentYear> _tournamentYearList = [];
         private string _renderMode = "unknown";
         private int _totalCount = 0;
-        private bool areAllTournamentsSame = true;
+        private bool _areAllTournamentsSame = true;
 
-        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "TournamentName" : "Tournament name (F)";
-        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? "Player" : "Player (F)";
+        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? Localizer["Table_EntryName"] : $"{Localizer["Table_EntryName"]} (F)";
+        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? Localizer["Table_Player"] : $"{Localizer["Table_Player"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string GameType => _gameTypeKey.Equals(Guid.Empty) ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
+        private string Sport => _sportKey.Equals(Guid.Empty) ? Localizer["Table_Sport"] : $"{Localizer["Table_Sport"]} (F)";
 
-        private string GameType => _gameTypeKey.Equals(Guid.Empty) ? "Game type" : "Game type (F)";
-        private string Sport => _sportKey.Equals(Guid.Empty) ? "Sport" : "Sport (F)";
-
-        GridItemsProvider<Leaderboard>? _leaderboardListProvider;
+        private GridItemsProvider<Leaderboard>? _leaderboardListProvider;
         private bool IsInteractive { get; set; }
 
         public IndividualViewLeaderboards()
@@ -97,7 +95,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         /// 
         /// </summary>
         /// <param name="e"></param>
-        private void UsernameClicked(ChangeEventArgs e)
+        private void PlayerClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
             if (_usernameDebounceString.Filter == (string)e.Value) return;
@@ -189,7 +187,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                _errorMessage = $"Delete failed: {ex.Message}";
+                TNS.ShowError($"{Localizer["Error_DeleteFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -228,7 +226,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                _errorMessage = $"Initialization failed: {ex.Message}";
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -260,7 +258,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                     await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
                     _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
 
-                    areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
+                    _areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
 
                     StateHasChanged();
 
@@ -281,7 +279,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    _errorMessage = $"Data fetch failed: {ex.Message}";
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
+
                     // Optionally log the error
                     return GridItemsProviderResult.From<Leaderboard>(
                         items: (List<Leaderboard>)[],

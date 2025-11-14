@@ -40,7 +40,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch(Exception ex)
             {
                 Logger.LogError("Failed user save: {ExceptionObject}", ex.Message);
-                TNS.ShowError($"Failed user save {ex.Message}", NotificationTarget.Server);
+                TNS.ShowError(Localizer["Error_UserSaveFailedWithMessage", ex.Message], NotificationTarget.Server);
                 StateHasChanged();
             }
         }
@@ -67,7 +67,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError(Localizer["Error_InitializationFailedWithMessage", ex.Message]);
                 // Optionally log the error
             }
         }

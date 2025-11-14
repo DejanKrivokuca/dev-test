@@ -1,0 +1,735 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Common_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Common_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Common_MenuExpand" xml:space="preserve">
+    <value>Menu Expand</value>
+  </data>
+  <data name="Common_MenuCollapse" xml:space="preserve">
+    <value>Menu Collapse</value>
+  </data>
+  <data name="Common_EnterValue" xml:space="preserve">
+    <value>Enter value..</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="Auth_FreeSignUp" xml:space="preserve">
+    <value>Free Sign up</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Auth_Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Auth_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Auth_UsernameOrEmail" xml:space="preserve">
+    <value>Username or E-mail</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Forgot Password?</value>
+  </data>
+  <data name="Auth_ResetPassword" xml:space="preserve">
+    <value>Reset Password</value>
+  </data>
+  <data name="Auth_SignUpNow" xml:space="preserve">
+    <value>Sign up Now</value>
+  </data>
+  <data name="Auth_AlreadyHaveAccount" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Auth_LoginNow" xml:space="preserve">
+    <value>Login Now</value>
+  </data>
+  <data name="Nav_HowToPlay" xml:space="preserve">
+    <value>How to Play</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Button_Submit" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Loading_AdminDashboard" xml:space="preserve">
+    <value>Loading Administrator Dashboard App...</value>
+  </data>
+  <data name="Loading_AdminDashboardData" xml:space="preserve">
+    <value>Loading Administrator Dashboard Data...</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Admin_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Admin_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Admin_PaymentRecords" xml:space="preserve">
+    <value>Payment records</value>
+  </data>
+  <data name="Admin_FakeUsers" xml:space="preserve">
+    <value>Fake users</value>
+  </data>
+  <data name="Admin_Banners" xml:space="preserve">
+    <value>Banners</value>
+  </data>
+  <data name="Auth_SignOut" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="Auth_Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Auth_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Language_Serbian" xml:space="preserve">
+    <value>Serbian (latin)</value>
+  </data>
+  <data name="Language_Select" xml:space="preserve">
+    <value>Select Language</value>
+  </data>
+  <data name="Language_Spanish" xml:space="preserve">
+    <value>Spanish (Mexico)</value>
+  </data>
+  <data name="Language_French" xml:space="preserve">
+    <value>French (Canada)</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="Language_Portuguese" xml:space="preserve">
+    <value>Portuguese (Brazil)</value>
+  </data>
+  <data name="Language_Japanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="Leaderboard_Individual" xml:space="preserve">
+    <value>Individual</value>
+  </data>
+  <data name="Leaderboard_Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Tournament_BracketFirstEdit" xml:space="preserve">
+    <value>Tournament - Bracket first edit</value>
+  </data>
+  <data name="Tournament_BackToTournament" xml:space="preserve">
+    <value>Back to Tournament</value>
+  </data>
+  <data name="Tournament_GoToPickWinners" xml:space="preserve">
+    <value>Go to Pick winners</value>
+  </data>
+  <data name="Tournament_SaveInitialTeamsPosition" xml:space="preserve">
+    <value>Save initial teams position</value>
+  </data>
+  <data name="Tournament_LoadingBracket" xml:space="preserve">
+    <value>Loading bracket...</value>
+  </data>
+  <data name="Tournament_TeamIcon" xml:space="preserve">
+    <value>Team icon</value>
+  </data>
+  <data name="Tournament_TeamName" xml:space="preserve">
+    <value>Team name</value>
+  </data>
+  <data name="Tournament_ShortTeamName" xml:space="preserve">
+    <value>Short team name</value>
+  </data>
+  <data name="Tournament_Conference" xml:space="preserve">
+    <value>Conference</value>
+  </data>
+  <data name="Tournament_ConferenceRecord" xml:space="preserve">
+    <value>Conference record</value>
+  </data>
+  <data name="Tournament_OverallRecord" xml:space="preserve">
+    <value>Overall record</value>
+  </data>
+  <data name="Tournament_Seed" xml:space="preserve">
+    <value>Seed</value>
+  </data>
+  <data name="Tournament_FantasyValue" xml:space="preserve">
+    <value>Fantasy value</value>
+  </data>
+  <data name="Tournament_AddTournamentToTeam" xml:space="preserve">
+    <value>Add tournamentToTeam</value>
+  </data>
+  <data name="Tournament_LoadingTournaments" xml:space="preserve">
+    <value>Loading Tournaments...</value>
+  </data>
+  <data name="Tournament_LiveAndUpcoming" xml:space="preserve">
+    <value>Live &amp; Upcoming Tournaments</value>
+  </data>
+  <data name="Tournament_Past" xml:space="preserve">
+    <value>Past Tournaments</value>
+  </data>
+  <data name="Tournament_NoCurrentTournaments" xml:space="preserve">
+    <value>There are no current tournaments. Check back periodically for updates.</value>
+  </data>
+  <data name="Tournament_NoPastTournaments" xml:space="preserve">
+    <value>There are no past tournaments.</value>
+  </data>
+  <data name="Tournament_Starts" xml:space="preserve">
+    <value>Starts</value>
+  </data>
+  <data name="Tournament_Started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Tournament_DateTimeUntilStart" xml:space="preserve">
+    <value>Date/Time Until Tournament Start</value>
+  </data>
+  <data name="Tournament_PercentageFinished" xml:space="preserve">
+    <value>Percentage Of Tournament Finished</value>
+  </data>
+  <data name="Tournament_Finished" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="Tournament_NumberOfTeams" xml:space="preserve">
+    <value>Number Of Teams</value>
+  </data>
+  <data name="RandomPick_Spin" xml:space="preserve">
+    <value>Spin</value>
+  </data>
+  <data name="RandomPick_ClickToStartSpinning" xml:space="preserve">
+    <value>Click Here To Start Spinning</value>
+  </data>
+  <data name="RandomPick_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="RandomPick_ClickToStopSpinning" xml:space="preserve">
+    <value>Click Here To Stop Spinning</value>
+  </data>
+  <data name="Group_LoadingGroup" xml:space="preserve">
+    <value>Loading Group ...</value>
+  </data>
+  <data name="Group_URL" xml:space="preserve">
+    <value>URL:</value>
+  </data>
+  <data name="Public_Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Public_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Public_BiggestSportsTournaments" xml:space="preserve">
+    <value>The Biggest Sports Tournaments</value>
+  </data>
+  <data name="Public_PlayForFree" xml:space="preserve">
+    <value>Play for free</value>
+  </data>
+  <data name="Public_NoAds" xml:space="preserve">
+    <value>No ads</value>
+  </data>
+  <data name="Public_LatestScores" xml:space="preserve">
+    <value>Latest Scores</value>
+  </data>
+  <data name="Public_PlayerScores" xml:space="preserve">
+    <value>Player Scores</value>
+  </data>
+  <data name="Table_ItemsPerPage" xml:space="preserve">
+    <value>Items per page</value>
+  </data>
+  <data name="Table_SelectItemsPerPage" xml:space="preserve">
+    <value>Select number of items per table page</value>
+  </data>
+  <data name="Loading_GroupApp" xml:space="preserve">
+    <value>Loading Group App ...</value>
+  </data>
+  <data name="Loading_GroupData" xml:space="preserve">
+    <value>Loading Group Data ...</value>
+  </data>
+  <data name="Loading_Group" xml:space="preserve">
+    <value>Loading Group ...</value>
+  </data>
+  <data name="Loading_GroupTournamentApp" xml:space="preserve">
+    <value>Loading Group Tournament App...</value>
+  </data>
+  <data name="Loading_GroupTournamentData" xml:space="preserve">
+    <value>Loading Group Tournament Data...</value>
+  </data>
+  <data name="Loading_JoinGroupToTournamentApp" xml:space="preserve">
+    <value>Loading Join Group To Tournament App...</value>
+  </data>
+  <data name="Loading_JoinGroupToTournamentData" xml:space="preserve">
+    <value>Loading Join Group To Tournament Data...</value>
+  </data>
+  <data name="Loading_GroupMessages" xml:space="preserve">
+    <value>Loading Group Messages...</value>
+  </data>
+  <data name="Loading_OfficialTournamentMessages" xml:space="preserve">
+    <value>Loading Official Tournament Messages...</value>
+  </data>
+  <data name="Group_CreateGroup" xml:space="preserve">
+    <value>Create group</value>
+  </data>
+  <data name="Group_CreateGroupHeading" xml:space="preserve">
+    <value>Create Group</value>
+  </data>
+  <data name="Group_JoinTournamentFor" xml:space="preserve">
+    <value>Join a Tournament for the {0}</value>
+  </data>
+  <data name="Group_JoinATournament" xml:space="preserve">
+    <value>Join A Tournament</value>
+  </data>
+  <data name="Group_BackToGroup" xml:space="preserve">
+    <value>Back To Group</value>
+  </data>
+  <data name="Group_BackToDashboard" xml:space="preserve">
+    <value>Back To Dashboard</value>
+  </data>
+  <data name="Group_Join" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Group_SaveGroup" xml:space="preserve">
+    <value>Save group</value>
+  </data>
+  <data name="Group_Tournament" xml:space="preserve">
+    <value>Tournament:</value>
+  </data>
+  <data name="Group_SelectTournament" xml:space="preserve">
+    <value>Select Tournament:</value>
+  </data>
+  <data name="Group_SelectATournament" xml:space="preserve">
+    <value>Select a tournament</value>
+  </data>
+  <data name="Group_GameType" xml:space="preserve">
+    <value>Game Type:</value>
+  </data>
+  <data name="Group_SelectAGameType" xml:space="preserve">
+    <value>Select a Game Type:</value>
+  </data>
+  <data name="Group_SelectGameType" xml:space="preserve">
+    <value>Select a game type</value>
+  </data>
+  <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
+    <value>Max Entries per Player</value>
+  </data>
+  <data name="Group_PrizePoolManagement" xml:space="preserve">
+    <value>Include Prize Pool Management?:</value>
+  </data>
+  <data name="Group_PaymentDescription" xml:space="preserve">
+    <value>Enter Your Payment Description</value>
+  </data>
+  <data name="Group_PricePerEntry" xml:space="preserve">
+    <value>Price per Entry</value>
+  </data>
+  <data name="Group_NumberOfMembers" xml:space="preserve">
+    <value>Number of group members</value>
+  </data>
+  <data name="Group_PerEntry" xml:space="preserve">
+    <value>per Entry</value>
+  </data>
+  <data name="Tooltip_PublicGroup" xml:space="preserve">
+    <value>Public Group</value>
+  </data>
+  <data name="Tooltip_PrivateGroup" xml:space="preserve">
+    <value>Private Group</value>
+  </data>
+  <data name="Tooltip_GroupLeader" xml:space="preserve">
+    <value>Group Leader</value>
+  </data>
+  <data name="Tooltip_Leader" xml:space="preserve">
+    <value>Leader</value>
+  </data>
+  <data name="Tooltip_PricePerEntry" xml:space="preserve">
+    <value>Price Per Entry</value>
+  </data>
+  <data name="Tooltip_SearchEntries" xml:space="preserve">
+    <value>Search Entries</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>View Entry</value>
+  </data>
+  <data name="Tooltip_ViewEntryDetails" xml:space="preserve">
+    <value>View Entry Details</value>
+  </data>
+  <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
+    <value>Entry Edit Is Not Allowed</value>
+  </data>
+  <data name="Tooltip_ViewEntryNotAllowed" xml:space="preserve">
+    <value>View Entry Is Not Allowed</value>
+  </data>
+  <data name="Tooltip_SendMessage" xml:space="preserve">
+    <value>Send Message</value>
+  </data>
+  <data name="Tooltip_ShowTournament" xml:space="preserve">
+    <value>Show Tournament</value>
+  </data>
+  <data name="Tooltip_ShowMember" xml:space="preserve">
+    <value>Show Member</value>
+  </data>
+  <data name="Tooltip_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Tooltip_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Tooltip_ReInvite" xml:space="preserve">
+    <value>Re Invite</value>
+  </data>
+  <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
+    <value>Re-Invite Is Not Allowed</value>
+  </data>
+  <data name="Table_GameType" xml:space="preserve">
+    <value>Game type</value>
+  </data>
+  <data name="Table_BracketName" xml:space="preserve">
+    <value>Bracket Name</value>
+  </data>
+  <data name="Table_Rank" xml:space="preserve">
+    <value>Rank</value>
+  </data>
+  <data name="Table_Points" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="Table_PossiblePoints" xml:space="preserve">
+    <value>Possible points</value>
+  </data>
+  <data name="Table_Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Table_IsCompleted" xml:space="preserve">
+    <value>Is Completed</value>
+  </data>
+  <data name="Table_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Table_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Table_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Table_BestFinish" xml:space="preserve">
+    <value>Best Finish</value>
+  </data>
+  <data name="Table_FavoriteTeam" xml:space="preserve">
+    <value>Favorite Team</value>
+  </data>
+  <data name="Table_MostPickedTeam" xml:space="preserve">
+    <value>Most Picked Team</value>
+  </data>
+  <data name="Table_DateJoined" xml:space="preserve">
+    <value>Date Joined</value>
+  </data>
+  <data name="Table_EmailAddress" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="Table_LastInvited" xml:space="preserve">
+    <value>Last Invited</value>
+  </data>
+  <data name="Table_NumberOfInvites" xml:space="preserve">
+    <value>Number of Invites</value>
+  </data>
+  <data name="Table_IsAccepted" xml:space="preserve">
+    <value>Is Accepted</value>
+  </data>
+  <data name="Table_DateOfAcceptance" xml:space="preserve">
+    <value>Date of Acceptance</value>
+  </data>
+  <data name="Table_Player_Mobile" xml:space="preserve">
+    <value>Player:</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Game Type:</value>
+  </data>
+  <data name="Table_Tournament_Mobile" xml:space="preserve">
+    <value>Tournament:</value>
+  </data>
+  <data name="Table_StatisticType" xml:space="preserve">
+    <value>Statistic Type</value>
+  </data>
+  <data name="Table_StatisticType_Mobile" xml:space="preserve">
+    <value>Statistic Type:</value>
+  </data>
+  <data name="Table_Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Table_Year_Mobile" xml:space="preserve">
+    <value>Year:</value>
+  </data>
+  <data name="Tab_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Tab_Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Filter_MyEntriesOnly" xml:space="preserve">
+    <value>My Entries Only</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Filter_EntryName" xml:space="preserve">
+    <value>Entry name</value>
+  </data>
+  <data name="Filter_Player" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="Filter_AllEntries" xml:space="preserve">
+    <value>All Entries</value>
+  </data>
+  <data name="Group_SubscriptionExpired" xml:space="preserve">
+    <value>Subscription expired. Contact group owner.</value>
+  </data>
+  <data name="Group_SubscriptionNotActive" xml:space="preserve">
+    <value>Subscription not active</value>
+  </data>
+  <data name="Group_PrizPoolNote" xml:space="preserve">
+    <value>Note: Master of the Bracket will not collect any money for the private groups. Price Pool Management will help you manage entries for your tournament.</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+  </data>
+  <data name="Group_FreeTierNote" xml:space="preserve">
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to PerTournament on Unlimited plan for unlimited members.</value>
+  </data>
+  <data name="Group_FreeTierLimitReached" xml:space="preserve">
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for PerTournament or Unlimited plan.</value>
+  </data>
+  <data name="Group_OptionalUpgrade" xml:space="preserve">
+    <value>*Optional Until Member Limit is reached</value>
+  </data>
+  <data name="Group_HardSystemLimit" xml:space="preserve">
+    <value>There is hard system limit set to {0}</value>
+  </data>
+  <data name="Payment_JoiningFree" xml:space="preserve">
+    <value>Joining tournament is free.</value>
+  </data>
+  <data name="Payment_MembersLimited" xml:space="preserve">
+    <value>Number of members is limited to {0}</value>
+  </data>
+  <data name="Payment_TournamentPaid" xml:space="preserve">
+    <value>Joining tournament is paid.</value>
+  </data>
+  <data name="Payment_MembersUnlimited" xml:space="preserve">
+    <value>Number of members is unlimited.&lt;sup&gt;*&lt;/sup&gt;</value>
+  </data>
+  <data name="Payment_TournamentMustBePaid" xml:space="preserve">
+    <value>Joining tournament must be paid.</value>
+  </data>
+  <data name="Payment_MembersUnlimitedAfterPayment" xml:space="preserve">
+    <value>Number of members will be unlimited after payment is done.&lt;sup&gt;*&lt;/sup&gt;</value>
+  </data>
+  <data name="Payment_JoinRedirectsToPayment" xml:space="preserve">
+    <value>Clicking Join will redirect you to the payment page.</value>
+  </data>
+  <data name="Payment_TournamentFree" xml:space="preserve">
+    <value>Tournament is paid.</value>
+  </data>
+  <data name="Payment_TournamentNotPaid" xml:space="preserve">
+    <value>Tournament is not paid.</value>
+  </data>
+  <data name="Dropdown_Example1" xml:space="preserve">
+    <value>Example 1</value>
+  </data>
+  <data name="Dropdown_Example2" xml:space="preserve">
+    <value>Example 2</value>
+  </data>
+  <data name="Dropdown_Example3" xml:space="preserve">
+    <value>Example 3</value>
+  </data>
+  <data name="Dropdown_AllTimeLeaderboard" xml:space="preserve">
+    <value>All-Time Leaderboard</value>
+  </data>
+  <data name="Dropdown_BestFinishes" xml:space="preserve">
+    <value>Best Finishes</value>
+  </data>
+  <data name="Mobile_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="RandomizePicks_HowToRandomize" xml:space="preserve">
+    <value>How do you want to randomize your picks?</value>
+  </data>
+  <data name="RandomizePicks_Underdogs" xml:space="preserve">
+    <value>Underdogs</value>
+  </data>
+  <data name="RandomizePicks_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="RandomizePicks_Generate" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Filter_GameType" xml:space="preserve">
+    <value>Game type</value>
+  </data>
+  <data name="Filter_SelectEntryType" xml:space="preserve">
+    <value>Select entry type</value>
+  </data>
+  <data name="Filter_GroupType" xml:space="preserve">
+    <value>Group Type</value>
+  </data>
+  <data name="Filter_SelectGroupType" xml:space="preserve">
+    <value>Select group type</value>
+  </data>
+  <data name="Table_Scoring" xml:space="preserve">
+    <value>Scoring</value>
+  </data>
+  <data name="Table_Round" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="Common_Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Common_Score" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+</root>

@@ -1,6 +1,9 @@
-﻿@page "/customer/stripePaymentStandardPerTournament/{GroupKey:guid}"
+@page "/customer/stripePaymentStandardPerTournament/{GroupKey:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.BusinessLayer.StripePlans
@@ -29,6 +32,8 @@
 @inject IConfiguration Configuration
 @inject ILogger<StripePaymentStandardPerTournamentFee> Logger
 
+<PageTitle>@Localizer["Payment_PerTournamentFee"]</PageTitle>
+
 @if (OneTimeFeePrice != null && 
      vmGroup.Model != null && 
      vmStripePlan.Model != null && 
@@ -43,24 +48,24 @@
                 <div class="row align-items-center">
                     <div class="col-md-12 mb-5">
                         <div class="individual-group-section-title">
-                            <h4>Per tournament fee</h4>
-                            <span>In order to start playing tournament please pay single tournament subscription . </span>
+                            <h4>@Localizer["Payment_PerTournamentFee"]</h4>
+                            <span>@Localizer["Payment_PerTournament_Description"]</span>
                         </div>
                     </div>
                 </div>
                 <div class="row px-2-05">
                     <div class="col-md-12 panel-root">
-                        <p class="bill-description mb-4"><span class="bill-label">Subscription per single tournament:</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
-                        <p class="bill-description mb-4"><span class="bill-label">Number of tournaments:</span> <b class="bill-value c-motb-dark">@quantity</b></p>
+                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_SubscriptionPerTournamentLabel"]</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
+                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_NumberOfTournamentsLabel"]</span> <b class="bill-value c-motb-dark">@quantity</b></p>
 
-                        <div class="mb-2">Payment covers following active tournaments:</div>
+                        <div class="mb-2">@Localizer["Payment_CoversActiveTournaments"]</div>
                         <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                         @PrepareUnpaidActiveMarkup()
                         </div>
 
                         @if (_paidActiveTournamentList.Count > 0)
                         {
-                            <div class="mb-2">Already paid active tournaments:</div>
+                            <div class="mb-2">@Localizer["Payment_AlreadyPaidTournaments"]</div>
                             <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PreparePaidActiveMarkup()
                             </div>
@@ -68,7 +73,7 @@
 
                         @if (_inactiveTournamentList.Count > 0)
                         {
-                            <div class="mb-2">Inactive tournaments will not be charged:</div>
+                            <div class="mb-2">@Localizer["Payment_InactiveTournamentsNotCharged"]</div>
                             <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PrepareInactiveMarkup()
                             </div>
@@ -76,12 +81,12 @@
 
                         <hr class="mt-5 hr-panel-root-w100" />
 
-                        <p class="bill-description bd-total mb-4 pt-4"><span class="bill-label">Total amount to pay:</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
+                        <p class="bill-description bd-total mb-4 pt-4"><span class="bill-label">@Localizer["Payment_TotalAmountToPayLabel"]</span> <b class="bill-value c-motb-dark">@totalAmount @OneTimeFeePrice.Currency</b></p>
                         <div class="row mt-5">
                             <div class="col-md-12 mb-1">
                             <form method="post" @formname="checkout" @onsubmit="Checkout" class="py-1">
-                                    <button type="submit" title="Place Order" class="btn btn-lg btn-primary motb-rounded-btn px-4-05 w-100-down-md">
-                                    Place Order
+                                    <button type="submit" title="@Localizer["Payment_PlaceOrder_Title"]" class="btn btn-lg btn-primary motb-rounded-btn px-4-05 w-100-down-md">
+                                    @Localizer["Payment_PlaceOrder"]
                                    </button>
                                 <AntiforgeryToken />
                             </form>
@@ -92,7 +97,7 @@
 
                     <div class="col-md-12 mb-1">
                         <div class="group-create-cancel-create-btn mt-4-025">
-                            <a class="cancel-btn mx-0 w-100-down-md" title="Cancel" href="/customer/dashboard">Cancel</a>
+                            <a class="cancel-btn mx-0 w-100-down-md" title="@Localizer["Button_Cancel_Title"]" href="/customer/dashboard">@Localizer["Button_Cancel"]</a>
                         </div>
                     </div>
                 </div>

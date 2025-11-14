@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.Blazor.Server.Components.Layout.Model
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.Blazor.Server.Components.Layout.Model
 
 @inherits FooterBase
 
@@ -9,22 +12,22 @@
             <div class="row align-items-center">
                 <div class="col-lg-5 col-md-12 footer-copyright">
                     <div class="footer-copy-right-text">
-                        <p>© @ApplicationYear Master of the Bracket. All rights reserved. V: @ApplicationVersion</p>
+                        <p>© @ApplicationYear Master of the Bracket. @Localizer["Footer_AllRightsReserved"]. V: @ApplicationVersion</p>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12 footer-links">
                     <div class="footer-link">
                         <ul>
                             <li>
-                                <a href="/customer/termsandconditions">Terms and Conditions</a>
+                                <a href="/customer/termsandconditions">@Localizer["Footer_TermsAndConditions"]</a>
                             </li>
                             <span class="separator">|</span>
                             <li>
-                                <a href="/customer/privacypolicy">Privacy Policy</a>
+                                <a href="/customer/privacypolicy">@Localizer["Footer_PrivacyPolicy"]</a>
                             </li>
                             <span>|</span>
                             <li>
-                                <a href="/customer/about">About</a>
+                                <a href="/customer/about">@Localizer["Nav_About"]</a>
                             </li>
                         </ul>
                     </div>
@@ -44,21 +47,21 @@
                     <div class="footer-link">
                         <ul>
                             <li>
-                                <a href="/customer/termsandconditions">Terms and Conditions</a>
+                                <a href="/customer/termsandconditions">@Localizer["Footer_TermsAndConditions"]</a>
                             </li>
                             <span class="separator">|</span>
                             <li>
-                                <a href="/customer/privacypolicy">Privacy Policy</a>
+                                <a href="/customer/privacypolicy">@Localizer["Footer_PrivacyPolicy"]</a>
                             </li>
                             <span class="separator">|</span>
-                            <li><a href="/customer/about">About</a></li>
+                            <li><a href="/customer/about">@Localizer["Nav_About"]</a></li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="footer-copyright-social-media-section">
                         <div class="footer-copy-right-text">
-                            <p><span>© @ApplicationYear Master of the Bracket.</span> <span>All rights reserved.</span> <span>V: @ApplicationVersion</span></p>
+                            <p><span>© @ApplicationYear Master of the Bracket.</span> <span>@Localizer["Footer_AllRightsReserved"]</span> <span>V: @ApplicationVersion</span></p>
                         </div>
                         <div class="footer-social-media-link">
                             <a class="cursor-pointer" title="Facebook"><i class="fa-brands fa-square-facebook"></i></a>

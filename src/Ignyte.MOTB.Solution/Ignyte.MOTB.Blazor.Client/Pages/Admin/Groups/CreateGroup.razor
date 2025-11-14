@@ -1,7 +1,10 @@
-﻿@page "/administrator/creategroup"
+@page "/administrator/creategroup"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
@@ -27,7 +30,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group App...</p>
+            <p>@Localizer["Loading_GroupApp"]</p>
         </h4>
     </StaticText>
 }
@@ -35,7 +38,7 @@ else if (vmGroup.Model == null || vmGroupToTournament.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group Data...</p>
+            <p>@Localizer["Loading_GroupData"]</p>
         </h4>
     </StaticText>
 }
@@ -47,16 +50,16 @@ else
                     <div class="row align-items-center">
                         <div class="col-md-12">
                             <div class="individual-group-section-title">
-                                <h4 class="wow fadeInUp" data-wow-duration="500ms">Create Group</h4>
+                                <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Heading_CreateGroup"]</h4>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="individual-group-select-section">
                                 <div class="individual-group-radio-input-section">
-                                <input type="radio" title="Public" id="public" name="IsPublic" value="true" @onchange="PublicChecked" />
-                                <label for="public" title="Public">Public</label>
-                                <input type="radio" title="Private" id="private" name="IsPublic" value="false" @onchange="PrivateChecked" checked />
-                                <label for="private" title="Private" class="select-group-label">Private</label>
+                                <input type="radio" title="@Localizer["Admin_Tooltip_Public"]" id="public" name="IsPublic" value="true" @onchange="PublicChecked" />
+                                <label for="public" title="@Localizer["Admin_Tooltip_Public"]">@Localizer["Group_Public"]</label>
+                                <input type="radio" title="@Localizer["Admin_Tooltip_Private"]" id="private" name="IsPublic" value="false" @onchange="PrivateChecked" checked />
+                                <label for="private" title="@Localizer["Admin_Tooltip_Private"]" class="select-group-label">@Localizer["Group_Private"]</label>
                                 </div>
                             </div>
 

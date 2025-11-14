@@ -38,7 +38,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.ContactUs
             {
                 _isSuccess = false;
                 _submitMessage = "An unexpected error occurred. Please try again later.";
-                Console.WriteLine($"Contact form error: {ex.Message}");
+                Logger.LogError("Contact form error: {ExceptionObject}", ex.Message);
             }
             finally
             {

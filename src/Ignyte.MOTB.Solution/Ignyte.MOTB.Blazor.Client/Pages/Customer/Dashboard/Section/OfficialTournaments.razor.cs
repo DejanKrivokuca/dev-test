@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+﻿using System.Reflection.Metadata;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -124,6 +125,59 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
             }
 
             return result;
+        }
+    }
+
+    /// <summary>
+    /// This IComparer class sorts by the fractional part of the decimal number.
+    /// </summary>
+    public class GroupToTournamentComparer : IComparer<GroupToTournament>
+    {
+        /// <summary>
+        /// Compare two decimal numbers by their fractional parts.
+        /// </summary>
+        /// <param name="d1">The first decimal to compare.</param>
+        /// <param name="d2">The second decimal to compare.</param>
+        /// <returns>1 if the first decimal's fractional part
+        /// is greater than the second decimal's fractional part,
+        /// -1 if the first decimal's fractional
+        /// part is less than the second decimal's fractional part,
+        /// or the result of calling Decimal.Compare()
+        /// if the fractional parts are equal.</returns>
+        public int Compare(GroupToTournament? d1, GroupToTournament? d2)
+        {
+            int fractional1 = 0, fractional2 = 0;
+
+            switch (d1?.GameTypeName)
+            {
+                case Constants.Entry.Name.Traditional:
+                    fractional1 = 0;
+                    break;
+                case Constants.Entry.Name.Fantasy:
+                    fractional1 = 1;
+                    break;
+
+                case Constants.Entry.Name.RandomPick:
+                    fractional1 = 2;
+                    break;
+            }
+
+            switch (d2?.GameTypeName)
+            {
+                case Constants.Entry.Name.Traditional:
+                    fractional2 = 0;
+                    break;
+                case Constants.Entry.Name.Fantasy:
+                    fractional2 = 1;
+                    break;
+
+                case Constants.Entry.Name.RandomPick:
+                    fractional2 = 2;
+                    break;
+            }
+
+            return fractional1.CompareTo(fractional2);
+            // Get the fractional part of the first number.
         }
     }
 

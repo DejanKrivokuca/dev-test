@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Banners
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Banners
 
 @inherits CustomComponentBase
 @inject IDataPortal<BannerList> bannerListPortal
@@ -13,11 +16,11 @@
             {
                 if (_banners[i].IsActive)
                 {
-                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" class="active" aria-current="true" aria-label="Slide @(i + 1)"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" class="active" aria-current="true" aria-label="@string.Format(Localizer["Aria_SlideNumber"], i + 1)"></button>
                 }
                 else
                 {
-                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" aria-label="Slide @(i + 1)"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="@(i)" aria-label="@string.Format(Localizer["Aria_SlideNumber"], i + 1)"></button>
                 }
 
             }
@@ -27,7 +30,7 @@
             {
                 <div class="carousel-item @banner.CSSClass @(banner.IsActive ? " active" : string.Empty)">
                     <div class="main-banner-image">
-                        <img src="@banner.ImageUrl" alt="Banner Image"/>
+                        <img src="@banner.ImageUrl" alt="@Localizer["Alt_BannerImage"]"/>
                     </div>
                     <div class="home-page-banner-inner-section">
                         <div class="container">
@@ -60,11 +63,11 @@
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
+            <span class="visually-hidden">@Localizer["Public_Previous"]</span>
         </button>
         <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
+            <span class="visually-hidden">@Localizer["Public_Next"]</span>
         </button>
     </div>
 }

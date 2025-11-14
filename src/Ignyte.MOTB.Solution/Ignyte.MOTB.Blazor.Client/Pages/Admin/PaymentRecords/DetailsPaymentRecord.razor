@@ -2,6 +2,9 @@
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 
 @inject IDataPortal<PaymentRecord> paymentRecordPortal
@@ -15,20 +18,20 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Payment record App...</p>
+        <p>@Localizer["Loading_PaymentRecordApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Payment record Data...</p>
+        <p>@Localizer["Loading_PaymentRecordData"]</p>
     </StaticText>
 }
 else
 {
     <section class="individual-group-table-section group-create-section">
         <div class="container">
-            <FadeInUpTitle>Details of Payment record</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Admin_DetailsOfPaymentRecord"]</FadeInUpTitle>
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="col-md-12">
                     <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -47,7 +50,7 @@ else
                 </div>
                 <div class="col-md-12">
                     <div class="group-create-cancel-create-btn">
-                        <a class="back-btn" title="Back to Payment records" href="/administrator/paymentRecords">Back to Payment records</a>
+                        <a class="back-btn" title="@Localizer["Admin_BackToPaymentRecords"]" href="/administrator/paymentRecords">@Localizer["Admin_BackToPaymentRecords"]</a>
                     </div>
                 </div>
             </div>

@@ -1,6 +1,9 @@
 @page "/administrator/teams"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Teams
 @using Team = Ignyte.MOTB.BusinessLayer.Teams.Team
 
@@ -26,7 +29,7 @@ else
     @* @rendermode InteractiveWebAssembly *@
     @rendermode InteractiveAuto
 
-    <PageTitle>Teams</PageTitle>
+    <PageTitle>@Localizer["Admin_Teams"]</PageTitle>
     <RenderModeComponent>@_renderMode</RenderModeComponent>
 }
 
@@ -34,7 +37,7 @@ else
 {
     <StaticText>
         <h4>
-            <p>Loading Teams App...</p>
+            <p>@Localizer["Loading_TeamsApp"]</p>
         </h4>
     </StaticText>
 }
@@ -42,7 +45,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Teams Data...</p>
+            <p>@Localizer["Loading_TeamsData"]</p>
         </h4>
     </StaticText>
 }
@@ -56,19 +59,19 @@ else
                 <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                     <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Icon)" Title="Icon path" class="align-middle text-start value-width"  />
-                    <TemplateColumn Context="team" class="text-center multi-button-rounded" Title="Icon">
+                    <PropertyColumn Property="@(p => p.Icon)" Title="@Localizer["Table_IconPath"]" class="align-middle text-start value-width"  />
+                    <TemplateColumn Context="team" class="text-center multi-button-rounded" Title="@Localizer["Table_Icon"]">
                         <div class="bracket-team">
                             <div class="bracket-team-logo">
-                                <img src="@Logo(team)" alt="@team.Name logo" title="Team Logo" />
+                                <img src="@Logo(team)" alt="@team.Name logo" title="@Localizer["Tooltip_TeamLogo"]" />
                             </div>
                         </div>
                     </TemplateColumn>
 
                     <TemplateColumn Context="team" class="text-center multi-button-rounded">
-                        <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
-                        <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">Details</div>
-                        <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">Delete</div>
+                        <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">@Localizer["Button_Edit"]</div>
+                        <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">@Localizer["Common_Details"]</div>
+                        <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">@Localizer["Button_Delete"]</div>
                     </TemplateColumn>
                 </QuickGrid>
                 <Paginator State="@_pagination" />
@@ -84,7 +87,7 @@ else
                     <div class="row align-items-center">
                         <div class="col-md-12">
                             <div class="individual-group-section-title">
-                                <h4 class="wow fadeInUp" data-wow-duration="500ms">Teams</h4>
+                                <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Teams"]</h4>
                             </div>
                         </div>
                     </div>
@@ -93,11 +96,11 @@ else
                         <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                             <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
-                            <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                            <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+                            <FilterInput FilterName="Name" FilterHeader="@Localizer["Team_Name"]" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                            <FilterInput FilterName="ShortName" FilterHeader="@Localizer["Team_ShortName"]" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
 
                             <div class="col-md view-bracket-button-section">
-                                <button title="Add team" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createteam"))">Add team</button>
+                                <button title="@Localizer["Tooltip_AddTeam"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createteam"))">@Localizer["Button_AddTeam"]</button>
                             </div>
                         </div>
                     </div>
@@ -107,15 +110,15 @@ else
                             <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.Icon)" Title="Icon path" class="align-middle text-start value-width" />
-                                <TemplateColumn Context="team" class="text-center team-logo-cell" Title="Icon">
+                                <PropertyColumn Property="@(p => p.Icon)" Title="@Localizer["Table_IconPath"]" class="align-middle text-start value-width" />
+                                <TemplateColumn Context="team" class="text-center team-logo-cell" Title="@Localizer["Table_Icon"]">
                                     <img src="@Logo(team)" alt="@team.Name logo" />
                                 </TemplateColumn>
 
                                 <TemplateColumn Context="team" class="text-center multi-button-rounded">
-                                    <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">Edit</div>
-                                    <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">Details</div>
-                                    <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">Delete</div>
+                                    <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editteam/{team.Key}"))">@Localizer["Button_Edit"]</div>
+                                    <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsteam/{team.Key}"))">@Localizer["Common_Details"]</div>
+                                    <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteTeam(team))">@Localizer["Button_Delete"]</div>
                                 </TemplateColumn>
                             </QuickGrid>
                             <Paginator State="@_pagination" />

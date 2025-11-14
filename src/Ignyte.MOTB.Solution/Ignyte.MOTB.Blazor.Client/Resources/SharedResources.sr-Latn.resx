@@ -1,0 +1,4107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Učitavanje...</value>
+  </data>
+  <data name="Payment_LoadingApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za plaćanje...</value>
+  </data>
+  <data name="Payment_LoadingData" xml:space="preserve">
+    <value>Učitavanje podataka o plaćanju...</value>
+  </data>
+  <data name="Payment_PricingOptions" xml:space="preserve">
+    <value>Opcije cena</value>
+  </data>
+  <data name="Payment_NoTournamentsJoined" xml:space="preserve">
+    <value>Nema učestvovanih turnira</value>
+  </data>
+  <data name="Payment_NoActiveTournamentsJoined" xml:space="preserve">
+    <value>Nema AKTIVNIH turnira</value>
+  </data>
+  <data name="Payment_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="Payment_Year" xml:space="preserve">
+    <value>Godina</value>
+  </data>
+  <data name="Loading_HomeCurrentStandingsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije trenutnih rezultata na početnoj strani...</value>
+  </data>
+  <data name="Loading_HomeCurrentStandingsData" xml:space="preserve">
+    <value>Učitavanje podataka trenutnih rezultata na početnoj strani...</value>
+  </data>
+  <data name="Group_InviteMembers" xml:space="preserve">
+    <value>Pozovi članove</value>
+  </data>
+  <data name="Group_Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Group_SendInvitation" xml:space="preserve">
+    <value>Pošalji poziv za grupu</value>
+  </data>
+  <data name="Common_Note" xml:space="preserve">
+    <value>Napomena:</value>
+  </data>
+  <data name="Payment_NumberOfMembersLimitedTo" xml:space="preserve">
+    <value>Broj članova je ograničen na {0}</value>
+  </data>
+  <data name="Payment_HardSystemLimitSetTo" xml:space="preserve">
+    <value>&lt;sup&gt;*&lt;/sup&gt;Postoji čvrsto sistemsko ograničenje postavljeno na {0}</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Radnje</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Pretraga</value>
+  </data>
+  <data name="Common_Filter" xml:space="preserve">
+    <value>Filtriraj</value>
+  </data>
+  <data name="Common_Menu" xml:space="preserve">
+    <value>Meni</value>
+  </data>
+  <data name="Common_MenuExpand" xml:space="preserve">
+    <value>Proširi meni</value>
+  </data>
+  <data name="Common_MenuCollapse" xml:space="preserve">
+    <value>Skupi meni</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Prijava</value>
+  </data>
+  <data name="Auth_SignUp" xml:space="preserve">
+    <value>Registruj se</value>
+  </data>
+  <data name="Auth_FreeSignUp" xml:space="preserve">
+    <value>Besplatna registracija</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Lozinka</value>
+  </data>
+  <data name="Auth_Email" xml:space="preserve">
+    <value>E‑mail</value>
+  </data>
+  <data name="Auth_Username" xml:space="preserve">
+    <value>Korisničko ime</value>
+  </data>
+  <data name="Auth_UsernameOrEmail" xml:space="preserve">
+    <value>Korisničko ime ili e‑mail</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Zaboravili ste lozinku?</value>
+  </data>
+  <data name="Auth_ResetPassword" xml:space="preserve">
+    <value>Resetuj lozinku</value>
+  </data>
+  <data name="Auth_SignUpNow" xml:space="preserve">
+    <value>Registruj se odmah</value>
+  </data>
+  <data name="Auth_AlreadyHaveAccount" xml:space="preserve">
+    <value>Već imate nalog?</value>
+  </data>
+  <data name="Auth_LoginNow" xml:space="preserve">
+    <value>Prijavite se odmah</value>
+  </data>
+  <data name="Nav_Tournaments" xml:space="preserve">
+    <value>Turniri</value>
+  </data>
+  <data name="Nav_Groups" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Kontrolna tabla</value>
+  </data>
+  <data name="Nav_HowToPlay" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>O nama</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Početna</value>
+  </data>
+  <data name="Button_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="Button_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Button_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="Button_Submit" xml:space="preserve">
+    <value>Pošalji</value>
+  </data>
+  <data name="PageTitle_Login" xml:space="preserve">
+    <value>Registrujte se</value>
+  </data>
+  <data name="Loading_AdminDashboardApp" xml:space="preserve">
+    <value>Učitavanje aplikacije administratorske kontrolne table...</value>
+  </data>
+  <data name="Loading_AdminDashboardData" xml:space="preserve">
+    <value>Učitavanje podataka administratorske kontrolne table...</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Korisnici</value>
+  </data>
+  <data name="Admin_Entries" xml:space="preserve">
+    <value>Unosi</value>
+  </data>
+  <data name="Admin_Leaderboards" xml:space="preserve">
+    <value>Rang liste</value>
+  </data>
+  <data name="Admin_Teams" xml:space="preserve">
+    <value>Timovi</value>
+  </data>
+  <data name="Admin_Other" xml:space="preserve">
+    <value>Ostalo</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>Poruke</value>
+  </data>
+  <data name="Admin_PaymentRecords" xml:space="preserve">
+    <value>Zapisi plaćanja</value>
+  </data>
+  <data name="Admin_FakeUsers" xml:space="preserve">
+    <value>Lažni korisnici</value>
+  </data>
+  <data name="Admin_Banners" xml:space="preserve">
+    <value>Baneri</value>
+  </data>
+  <data name="Auth_SignOut" xml:space="preserve">
+    <value>Odjavi se</value>
+  </data>
+  <data name="Auth_Account" xml:space="preserve">
+    <value>Nalog</value>
+  </data>
+  <data name="Auth_Role" xml:space="preserve">
+    <value>Uloga</value>
+  </data>
+  <data name="Loading_BannersApp" xml:space="preserve">
+    <value>Učitavanje aplikacije banera...</value>
+  </data>
+  <data name="Loading_BannersData" xml:space="preserve">
+    <value>Učitavanje podataka banera...</value>
+  </data>
+  <data name="Loading_CountriesApp" xml:space="preserve">
+    <value>Učitavanje aplikacije zemalja...</value>
+  </data>
+  <data name="Loading_CountriesData" xml:space="preserve">
+    <value>Učitavanje podataka zemalja...</value>
+  </data>
+  <data name="Loading_TeamsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije timova...</value>
+  </data>
+  <data name="Loading_TeamsData" xml:space="preserve">
+    <value>Učitavanje podataka timova...</value>
+  </data>
+  <data name="Loading_SettingsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije podešavanja...</value>
+  </data>
+  <data name="Loading_SettingsData" xml:space="preserve">
+    <value>Učitavanje podataka podešavanja...</value>
+  </data>
+  <data name="Loading_PaymentRecordsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije zapisa plaćanja...</value>
+  </data>
+  <data name="Loading_PaymentRecordsData" xml:space="preserve">
+    <value>Učitavanje podataka zapisa plaćanja...</value>
+  </data>
+  <data name="Loading_EntriesApp" xml:space="preserve">
+    <value>Učitavanje aplikacije unosa...</value>
+  </data>
+  <data name="Loading_EntriesData" xml:space="preserve">
+    <value>Učitavanje podataka unosa...</value>
+  </data>
+  <data name="Loading_GroupsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupa...</value>
+  </data>
+  <data name="Loading_GroupsData" xml:space="preserve">
+    <value>Učitavanje podataka grupa...</value>
+  </data>
+  <data name="Loading_TournamentsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije turnira...</value>
+  </data>
+  <data name="Loading_TournamentsData" xml:space="preserve">
+    <value>Učitavanje podataka turnira...</value>
+  </data>
+  <data name="Loading_LeaderboardsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije Rang lista...</value>
+  </data>
+  <data name="Loading_LeaderboardsData" xml:space="preserve">
+    <value>Učitavanje Rang lista...</value>
+  </data>
+  <data name="Admin_AddBanner" xml:space="preserve">
+    <value>Dodaj baner</value>
+  </data>
+  <data name="Admin_EditBanner" xml:space="preserve">
+    <value>Uredi baner</value>
+  </data>
+  <data name="Admin_ViewBannerDetails" xml:space="preserve">
+    <value>Pogledaj detalje banera</value>
+  </data>
+  <data name="Admin_AddCountry" xml:space="preserve">
+    <value>Dodaj zemlju</value>
+  </data>
+  <data name="Admin_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Admin_AddSetting" xml:space="preserve">
+    <value>Dodaj postavku</value>
+  </data>
+  <data name="Admin_AddTournament" xml:space="preserve">
+    <value>Dodaj turnir</value>
+  </data>
+  <data name="Admin_Countries" xml:space="preserve">
+    <value>Zemlje</value>
+  </data>
+  <data name="Table_Title" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="Table_Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Table_ImageUrl" xml:space="preserve">
+    <value>URL slike</value>
+  </data>
+  <data name="Table_ButtonText" xml:space="preserve">
+    <value>TekstDugmeta</value>
+  </data>
+  <data name="Table_ButtonUrl" xml:space="preserve">
+    <value>URLDugmeta</value>
+  </data>
+  <data name="Table_IsActive" xml:space="preserve">
+    <value>Aktivan</value>
+  </data>
+  <data name="Table_ViewOrderIndex" xml:space="preserve">
+    <value>Indeks redosleda prikaza</value>
+  </data>
+  <data name="Table_CSSClass" xml:space="preserve">
+    <value>CSSKlasa</value>
+  </data>
+  <data name="Table_Code" xml:space="preserve">
+    <value>Kod</value>
+  </data>
+  <data name="Table_Name" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="Table_Seed" xml:space="preserve">
+    <value>Seme</value>
+  </data>
+  <data name="Table_Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Table_Key" xml:space="preserve">
+    <value>Ključ</value>
+  </data>
+  <data name="Table_Value" xml:space="preserve">
+    <value>Vrednost</value>
+  </data>
+  <data name="Status_Active" xml:space="preserve">
+    <value>Aktivan</value>
+  </data>
+  <data name="Status_Inactive" xml:space="preserve">
+    <value>Neaktivan</value>
+  </data>
+  <data name="Status_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Filter_SelectBannerState" xml:space="preserve">
+    <value>Izaberi stanje banera</value>
+  </data>
+  <data name="Admin_AddMessage" xml:space="preserve">
+    <value>Dodaj poruku</value>
+  </data>
+  <data name="PaymentRecord_WasSuccess" xml:space="preserve">
+    <value>Bio je uspešan</value>
+  </data>
+  <data name="PaymentRecord_Success" xml:space="preserve">
+    <value>Uspeh</value>
+  </data>
+  <data name="PaymentRecord_Fail" xml:space="preserve">
+    <value>Neuspeh</value>
+  </data>
+  <data name="Leaderboard_Individual" xml:space="preserve">
+    <value>Individualno</value>
+  </data>
+  <data name="Leaderboard_Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Page_About" xml:space="preserve">
+    <value>O nama</value>
+  </data>
+  <data name="Page_HowToPlay" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="Page_GroupList" xml:space="preserve">
+    <value>Lista grupa</value>
+  </data>
+  <data name="Customer_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Customer_EditGroup" xml:space="preserve">
+    <value>Uredi grupu</value>
+  </data>
+  <data name="Loading_GroupApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupe...</value>
+  </data>
+  <data name="Loading_GroupData" xml:space="preserve">
+    <value>Učitavanje podataka grupe...</value>
+  </data>
+  <data name="Group_Public" xml:space="preserve">
+    <value>Javno</value>
+  </data>
+  <data name="Group_Private" xml:space="preserve">
+    <value>Privatno</value>
+  </data>
+  <data name="Group_PerTournamentPricingNote" xml:space="preserve">
+    <value>Možete kupiti dodatne turnire tako što ćete im se pridružiti putem dugmeta „Pridruži se turniru“ na kontrolnoj tabli grupe ili platiti Unlimited paket za neograničen pristup svim MOTB turnirima.</value>
+  </data>
+  <data name="Group_JoinTournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Tab_Home" xml:space="preserve">
+    <value>Početna</value>
+  </data>
+  <data name="Tab_Stats" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Tab_Members" xml:space="preserve">
+    <value>Članovi</value>
+  </data>
+  <data name="Tab_Social" xml:space="preserve">
+    <value>Društveno</value>
+  </data>
+  <data name="Group_HandleIncompleteBrackets" xml:space="preserve">
+    <value>Kako postupiti sa nekompletnim žrebovima?</value>
+  </data>
+  <data name="Group_RandomlyComplete" xml:space="preserve">
+    <value>Nasumično dovrši</value>
+  </data>
+  <data name="Group_SaveGroup" xml:space="preserve">
+    <value>Sačuvaj grupu</value>
+  </data>
+  <data name="Group_JoinGroupToTournament" xml:space="preserve">
+    <value>Pridruži se grupi za turnir</value>
+  </data>
+  <data name="Group_SubscriptionExpired" xml:space="preserve">
+    <value>Pretplata je istekla. Kontaktirajte vlasnika grupe.</value>
+  </data>
+  <data name="Loading_JoinTournamentApp" xml:space="preserve">
+    <value>Učitavanje aplikacije pridruživanja grupi turnira...</value>
+  </data>
+  <data name="Loading_JoinTournamentData" xml:space="preserve">
+    <value>Učitavanje podataka pridruživanja grupi turnira...</value>
+  </data>
+  <data name="Group_SelectTournament" xml:space="preserve">
+    <value>Izaberi turnir</value>
+  </data>
+  <data name="Group_SelectGameType" xml:space="preserve">
+    <value>Izaberi tip igre</value>
+  </data>
+  <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
+    <value>Maksimalno unosa po igraču</value>
+  </data>
+  <data name="Group_PricePerEntry" xml:space="preserve">
+    <value>Cena po unosu</value>
+  </data>
+  <data name="Group_EntryPrice" xml:space="preserve">
+    <value>Cena unosa</value>
+  </data>
+  <data name="Group_PaymentDescription" xml:space="preserve">
+    <value>Unesite opis plaćanja</value>
+  </data>
+  <data name="Group_IncludePrizePool" xml:space="preserve">
+    <value>Uključiti upravljanje nagradnim fondom?</value>
+  </data>
+  <data name="Button_Join" xml:space="preserve">
+    <value>Pridruži se</value>
+  </data>
+  <data name="Page_PrivacyPolicy" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
+  <data name="Page_TermsAndConditions" xml:space="preserve">
+    <value>Uslovi korišćenja</value>
+  </data>
+  <data name="Group_BackToGroups" xml:space="preserve">
+    <value>Nazad na grupe</value>
+  </data>
+  <data name="Loading_MembersApp" xml:space="preserve">
+    <value>Učitavanje aplikacije članova</value>
+  </data>
+  <data name="Loading_MembersData" xml:space="preserve">
+    <value>Učitavanje podataka članova</value>
+  </data>
+  <data name="Table_Player" xml:space="preserve">
+    <value>Igrač</value>
+  </data>
+  <data name="Table_BestFinish" xml:space="preserve">
+    <value>Najbolji rezultat</value>
+  </data>
+  <data name="Table_FavoriteTeam" xml:space="preserve">
+    <value>Omiljeni tim</value>
+  </data>
+  <data name="Table_MostPickedTeam" xml:space="preserve">
+    <value>Najčešće izabran tim</value>
+  </data>
+  <data name="Table_DateJoined" xml:space="preserve">
+    <value>Datum pridruživanja</value>
+  </data>
+  <data name="Loading_Messages" xml:space="preserve">
+    <value>Učitavanje poruka grupe...</value>
+  </data>
+  <data name="Button_SendMessage" xml:space="preserve">
+    <value>Pošalji poruku</value>
+  </data>
+  <data name="Loading_ActiveTournamentsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije aktivnih turnira...</value>
+  </data>
+  <data name="Loading_ActiveTournamentsData" xml:space="preserve">
+    <value>Učitavanje podataka aktivnih turnira...</value>
+  </data>
+  <data name="Tournament_ActiveTournaments" xml:space="preserve">
+    <value>Aktivni turniri</value>
+  </data>
+  <data name="Table_MaxEntries" xml:space="preserve">
+    <value>Maks. unosa</value>
+  </data>
+  <data name="Table_TotalEntries" xml:space="preserve">
+    <value>Ukupno unosa</value>
+  </data>
+  <data name="Table_TotalPlayers" xml:space="preserve">
+    <value>Ukupno igrača</value>
+  </data>
+  <data name="Entry_NewEntry" xml:space="preserve">
+    <value>Novi unos</value>
+  </data>
+  <data name="Entry_CreateNewEntry" xml:space="preserve">
+    <value>Kreiraj novi unos</value>
+  </data>
+  <data name="Entry_CreateNotAllowed" xml:space="preserve">
+    <value>Kreiranje novog unosa nije dozvoljeno</value>
+  </data>
+  <data name="Loading_LeaderboardApp" xml:space="preserve">
+    <value>Učitavanje aplikacije Rang liste...</value>
+  </data>
+  <data name="Leaderboard_AllTime" xml:space="preserve">
+    <value>Rang lista svih vremena</value>
+  </data>
+  <data name="Common_Points" xml:space="preserve">
+    <value>poeni</value>
+  </data>
+  <data name="Stats_PointsPerRound" xml:space="preserve">
+    <value>Poeni po rundi</value>
+  </data>
+  <data name="Loading_PointsPerRoundApp" xml:space="preserve">
+    <value>Učitavanje aplikacije bodova po unosu po rundi...</value>
+  </data>
+  <data name="Loading_PointsPerRoundData" xml:space="preserve">
+    <value>Učitavanje podataka bodova po unosu po rundi...</value>
+  </data>
+  <data name="Common_EntryName" xml:space="preserve">
+    <value>Naziv unosa</value>
+  </data>
+  <data name="Table_Points" xml:space="preserve">
+    <value>Poeni</value>
+  </data>
+  <data name="Table_Position" xml:space="preserve">
+    <value>Pozicija</value>
+  </data>
+  <data name="Table_PossiblePoints" xml:space="preserve">
+    <value>Mogući poeni</value>
+  </data>
+  <data name="Loading_TournamentMessages" xml:space="preserve">
+    <value>Učitavanje poruka zvaničnog turnira...</value>
+  </data>
+  <data name="Payment_Free" xml:space="preserve">
+    <value>BESPLATNO</value>
+  </data>
+  <data name="Payment_JoiningFree" xml:space="preserve">
+    <value>Učestvovanje u turniru je besplatno.</value>
+  </data>
+  <data name="Payment_TournamentPaid" xml:space="preserve">
+    <value>Turnir je plaćen.</value>
+  </data>
+  <data name="Payment_JoiningPaid" xml:space="preserve">
+    <value>Učestvovanje u turniru je plaćeno.</value>
+  </data>
+  <data name="Payment_MembersUnlimited" xml:space="preserve">
+    <value>Broj članova je neograničen.</value>
+  </data>
+  <data name="Payment_TournamentNotPaid" xml:space="preserve">
+    <value>Turnir nije plaćen.</value>
+  </data>
+  <data name="Payment_JoiningMustBePaid" xml:space="preserve">
+    <value>Učestvovanje u turniru mora biti plaćeno.</value>
+  </data>
+  <data name="Payment_MembersUnlimitedAfterPayment" xml:space="preserve">
+    <value>Broj članova će biti neograničen nakon što se izvrši plaćanje.</value>
+  </data>
+  <data name="Payment_JoinRedirectsToPayment" xml:space="preserve">
+    <value>Klikom na Pridruži će vas preusmeriti na stranicu za plaćanje.</value>
+  </data>
+  <data name="Tournament_LiveAndUpcoming" xml:space="preserve">
+    <value>Uživo i nadolazeći turniri</value>
+  </data>
+  <data name="Tournament_NoCurrentTournaments" xml:space="preserve">
+    <value>Trenutno nema turnira. Povremeno proveravajte ažuriranja.</value>
+  </data>
+  <data name="Tournament_PastTournaments" xml:space="preserve">
+    <value>Prošli turniri</value>
+  </data>
+  <data name="Tournament_NoPastTournaments" xml:space="preserve">
+    <value>Nema prošlih turnira.</value>
+  </data>
+  <data name="Tournament_Starts" xml:space="preserve">
+    <value>Počinje</value>
+  </data>
+  <data name="Tournament_Started" xml:space="preserve">
+    <value>Započeto</value>
+  </data>
+  <data name="Tournament_TimeUntilStart" xml:space="preserve">
+    <value>Datum/vreme do početka turnira</value>
+  </data>
+  <data name="Tournament_PercentageFinished" xml:space="preserve">
+    <value>Procenat završenog turnira</value>
+  </data>
+  <data name="Common_Finished" xml:space="preserve">
+    <value>Završeno</value>
+  </data>
+  <data name="Tournament_NumberOfTeams" xml:space="preserve">
+    <value>Broj timova</value>
+  </data>
+  <data name="Table_Year" xml:space="preserve">
+    <value>Godina</value>
+  </data>
+  <data name="Table_Action" xml:space="preserve">
+    <value>Akcija</value>
+  </data>
+  <data name="Button_ViewBracket" xml:space="preserve">
+    <value>Prikaži žreb</value>
+  </data>
+  <data name="Common_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="Loading_FantasyEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije fantazijskog unosa...</value>
+  </data>
+  <data name="Loading_FantasyEntryData" xml:space="preserve">
+    <value>Učitavanje podataka fantazijskog unosa...</value>
+  </data>
+  <data name="Entry_FantasyTournamentEntry" xml:space="preserve">
+    <value>Fantazijski turnirski unos</value>
+  </data>
+  <data name="Entry_RandomlySelect" xml:space="preserve">
+    <value>Nasumično izaberi iz dostupnih timova do budžeta od</value>
+  </data>
+  <data name="Button_PickForMe" xml:space="preserve">
+    <value>Izaberi za mene</value>
+  </data>
+  <data name="Entry_CopyExistingEntry" xml:space="preserve">
+    <value>Kopiraj postojeći unos</value>
+  </data>
+  <data name="Entry_PickForMeNotAllowed" xml:space="preserve">
+    <value>Izbor za mene nije dozvoljen</value>
+  </data>
+  <data name="Entry_CopyExistingEntryNotAllowed" xml:space="preserve">
+    <value>Kopiranje postojećeg unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_GoToMyEntries" xml:space="preserve">
+    <value>Idi na moje unose</value>
+  </data>
+  <data name="Entry_ToMyEntries" xml:space="preserve">
+    <value>Ka mojim unosima</value>
+  </data>
+  <data name="Button_SaveEntry" xml:space="preserve">
+    <value>Sačuvaj unos</value>
+  </data>
+  <data name="Entry_SaveEntryNotAllowed" xml:space="preserve">
+    <value>Čuvanje unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_DraftYourTeams" xml:space="preserve">
+    <value>Nacrtaj svoje timove</value>
+  </data>
+  <data name="Entry_SelectTeamsUpToBudget" xml:space="preserve">
+    <value>Izaberi timove do dozvoljenog budžeta</value>
+  </data>
+  <data name="Entry_Overall" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="Entry_PlayNow" xml:space="preserve">
+    <value>Igraj</value>
+  </data>
+  <data name="Entry_SEC" xml:space="preserve">
+    <value>SEC</value>
+  </data>
+  <data name="Entry_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Entry_AddTeamNotAllowed" xml:space="preserve">
+    <value>Dodavanje tima nije dozvoljeno</value>
+  </data>
+  <data name="Entry_RemoveAllTeams" xml:space="preserve">
+    <value>Ukloni sve timove</value>
+  </data>
+  <data name="Entry_RemoveAllTeamsNotAllowed" xml:space="preserve">
+    <value>Uklanjanje svih timova nije dozvoljeno</value>
+  </data>
+  <data name="Entry_RemoveTeam" xml:space="preserve">
+    <value>Ukloni tim</value>
+  </data>
+  <data name="Entry_RemoveTeamNotAllowed" xml:space="preserve">
+    <value>Uklanjanje tima nije dozvoljeno</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Entry_FantasyEntriesForTournament" xml:space="preserve">
+    <value>Fantazijski unosi za turnir</value>
+  </data>
+  <data name="Entry_SelectFantasyEntry" xml:space="preserve">
+    <value>Izaberi fantazijski unos</value>
+  </data>
+  <data name="Common_NoItemsAvailable" xml:space="preserve">
+    <value>Nema dostupnih stavki</value>
+  </data>
+  <data name="Loading_RandomPickEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije nasumičnog izbora unosa...</value>
+  </data>
+  <data name="Loading_RandomPickEntryData" xml:space="preserve">
+    <value>Učitavanje podataka nasumičnog izbora unosa...</value>
+  </data>
+  <data name="Entry_RandomPickTournamentEntry" xml:space="preserve">
+    <value>Nasumični izbor turnirskog unosa</value>
+  </data>
+  <data name="Entry_RandomlySelectTeam" xml:space="preserve">
+    <value>Nasumično izaberi tim</value>
+  </data>
+  <data name="Entry_SaveRandomPickEntry" xml:space="preserve">
+    <value>Sačuvaj nasumični izbor unosa</value>
+  </data>
+  <data name="Entry_RandomPickEntrySaveNotAllowed" xml:space="preserve">
+    <value>Čuvanje nasumičnog izbora unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_TeamSelected" xml:space="preserve">
+    <value>Tim je izabran</value>
+  </data>
+  <data name="Loading_TraditionalEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije tradicionalnog unosa...</value>
+  </data>
+  <data name="Loading_TraditionalEntryData" xml:space="preserve">
+    <value>Učitavanje podataka tradicionalnog unosa...</value>
+  </data>
+  <data name="Entry_TraditionalTournamentEntry" xml:space="preserve">
+    <value>Tradicionalni turnirski unos</value>
+  </data>
+  <data name="Entry_Seed" xml:space="preserve">
+    <value>Sej</value>
+  </data>
+  <data name="Entry_ConferenceRecord" xml:space="preserve">
+    <value>Rekord konferencije</value>
+  </data>
+  <data name="Entry_OverallRecord" xml:space="preserve">
+    <value>Ukupni rekord</value>
+  </data>
+  <data name="Entry_Spin" xml:space="preserve">
+    <value>Vrti</value>
+  </data>
+  <data name="Entry_ClickToStartSpinning" xml:space="preserve">
+    <value>Klikni ovde da započneš vrtenje</value>
+  </data>
+  <data name="Entry_Stop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="Entry_ClickToStopSpinning" xml:space="preserve">
+    <value>Klikni ovde da zaustaviš vrtenje</value>
+  </data>
+  <data name="Loading_Entries" xml:space="preserve">
+    <value>Učitavanje unosa...</value>
+  </data>
+  <data name="Entry_MyEntries" xml:space="preserve">
+    <value>Moji unosi</value>
+  </data>
+  <data name="Filter_GroupName" xml:space="preserve">
+    <value>Naziv grupe</value>
+  </data>
+  <data name="Entry_ShowCompletedEntries" xml:space="preserve">
+    <value>Prikaži završene unose</value>
+  </data>
+  <data name="Common_SearchEntries" xml:space="preserve">
+    <value>Pretraži unose</value>
+  </data>
+  <data name="Loading_GroupTournamentApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupnog turnira...</value>
+  </data>
+  <data name="Loading_GroupTournamentData" xml:space="preserve">
+    <value>Učitavanje podataka grupnog turnira...</value>
+  </data>
+  <data name="Group_Leader" xml:space="preserve">
+    <value>Lider</value>
+  </data>
+  <data name="Group_PerEntry" xml:space="preserve">
+    <value>po unosu</value>
+  </data>
+  <data name="Group_BackToGroup" xml:space="preserve">
+    <value>Nazad na grupu</value>
+  </data>
+  <data name="Common_Summary" xml:space="preserve">
+    <value>Sažetak</value>
+  </data>
+  <data name="Group_CurrentStandings" xml:space="preserve">
+    <value>Trenutni rang</value>
+  </data>
+  <data name="Entry_ViewMyEntriesOnly" xml:space="preserve">
+    <value>Pogledaj samo moje unose</value>
+  </data>
+  <data name="Entry_ViewEntries" xml:space="preserve">
+    <value>Prikaži unose</value>
+  </data>
+  <data name="Entry_MyEntriesOnly" xml:space="preserve">
+    <value>Samo moji unosi</value>
+  </data>
+  <data name="Entry_AllEntries" xml:space="preserve">
+    <value>Svi unosi</value>
+  </data>
+  <data name="Entry_IsCompleted" xml:space="preserve">
+    <value>Je završeno</value>
+  </data>
+  <data name="Entry_ViewEntryNotAllowed" xml:space="preserve">
+    <value>Pregled unosa nije dozvoljen</value>
+  </data>
+  <data name="Common_Stats" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Common_Social" xml:space="preserve">
+    <value>Društveno</value>
+  </data>
+  <data name="Group_IncludePrizePoolManagement" xml:space="preserve">
+    <value>Uključiti upravljanje nagradnim fondom?</value>
+  </data>
+  <data name="Group_EnterPaymentDescription" xml:space="preserve">
+    <value>Unesite opis plaćanja</value>
+  </data>
+  <data name="Nav_BackToDashboard" xml:space="preserve">
+    <value>Nazad na kontrolnu tablu</value>
+  </data>
+  <data name="Entry_NewEntryNotAllowed" xml:space="preserve">
+    <value>Kreiranje novog unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_EditEntryNotAllowed" xml:space="preserve">
+    <value>Uređivanje unosa nije dozvoljeno</value>
+  </data>
+  <data name="Dashboard_MyGroup" xml:space="preserve">
+    <value>Moja grupa</value>
+  </data>
+  <data name="Dashboard_GoToGroup" xml:space="preserve">
+    <value>Idi na grupu</value>
+  </data>
+  <data name="Dashboard_NumberOfMembersInGroup" xml:space="preserve">
+    <value>Broj članova u grupi</value>
+  </data>
+  <data name="Dashboard_GroupLeaderboardPosition" xml:space="preserve">
+    <value>Pozicija na rang listi grupe</value>
+  </data>
+  <data name="Group_CreateNewGroup" xml:space="preserve">
+    <value>Kreirajte novu grupu</value>
+  </data>
+  <data name="Loading_OfficialTournamentsData" xml:space="preserve">
+    <value>Učitavanje podataka zvaničnih turnira...</value>
+  </data>
+  <data name="Dashboard_OfficialTournaments" xml:space="preserve">
+    <value>Zvanični turniri</value>
+  </data>
+  <data name="Common_SearchTournaments" xml:space="preserve">
+    <value>Pretraži turnire</value>
+  </data>
+  <data name="Dashboard_SearchForOfficialTournaments" xml:space="preserve">
+    <value>Pretraži zvanične turnire</value>
+  </data>
+  <data name="Dashboard_NumberOfPlayers" xml:space="preserve">
+    <value>Broj igrača</value>
+  </data>
+  <data name="Dashboard_TournamentStartsIn" xml:space="preserve">
+    <value>Turnir počinje za</value>
+  </data>
+  <data name="Common_Day" xml:space="preserve">
+    <value>dan</value>
+  </data>
+  <data name="Common_Days" xml:space="preserve">
+    <value>dana</value>
+  </data>
+  <data name="Dashboard_PrizePool" xml:space="preserve">
+    <value>Nagradni fond</value>
+  </data>
+  <data name="Dashboard_NumberOfSpinnsAllowed" xml:space="preserve">
+    <value>Dozvoljeni broj vrtnja</value>
+  </data>
+  <data name="Dashboard_NumberOfEntriesAllowed" xml:space="preserve">
+    <value>Dozvoljeni broj unosa</value>
+  </data>
+  <data name="Dashboard_PlayNow" xml:space="preserve">
+    <value>Igraj odmah</value>
+  </data>
+  <data name="Dashboard_ViewEntries" xml:space="preserve">
+    <value>Prikaži unose</value>
+  </data>
+  <data name="Dashboard_NoOfficialTournaments" xml:space="preserve">
+    <value>Trenutno nema zvaničnih turnira.</value>
+  </data>
+  <data name="Loading_TournamentBracketApp" xml:space="preserve">
+    <value>Učitavanje aplikacije turnirskog žreba...</value>
+  </data>
+  <data name="Loading_TournamentBracketData" xml:space="preserve">
+    <value>Učitavanje podataka turnirskog žreba...</value>
+  </data>
+  <data name="Bracket_JoinNow" xml:space="preserve">
+    <value>Pridruži se odmah</value>
+  </data>
+  <data name="Bracket_ViewLeaderboard" xml:space="preserve">
+    <value>Prikaži rang listu</value>
+  </data>
+  <data name="PrivacyPolicy_Title" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
+  <data name="PrivacyPolicy_InformationSharingTitle" xml:space="preserve">
+    <value>Deljenje i otkrivanje informacija</value>
+  </data>
+  <data name="PrivacyPolicy_InformationSecurityTitle" xml:space="preserve">
+    <value>Bezbednost informacija</value>
+  </data>
+  <data name="PrivacyPolicy_MobileInformationText" xml:space="preserve">
+    <value>Nijedne mobilne informacije neće biti deljene sa trećim stranama/afilijacijama u marketinške/promotivne svrhe. Sve gore navedene kategorije isključuju podatke o opt-inu za slanje tekstualnih poruka i saglasnost; ove informacije neće biti deljene ni sa kojim trećim stranama.</value>
+  </data>
+  <data name="PrivacyPolicy_ContactNotification" xml:space="preserve">
+    <value>želite li da budete obavešteni o izmenama politike privatnosti, molimo</value>
+  </data>
+  <data name="Common_ContactUs" xml:space="preserve">
+    <value>kontaktiraj nas</value>
+  </data>
+  <data name="Common_OrCall" xml:space="preserve">
+    <value>ili pozovi</value>
+  </data>
+  <data name="Common_Or" xml:space="preserve">
+    <value>ili</value>
+  </data>
+  <data name="TermsAndConditions_Title" xml:space="preserve">
+    <value>Uslovi i odredbe</value>
+  </data>
+  <data name="TermsAndConditions_SMSTitle" xml:space="preserve">
+    <value>SMS uslovi i odredbe</value>
+  </data>
+  <data name="TermsAndConditions_ContactNotification" xml:space="preserve">
+    <value>Da li želite da budete obavešteni o izmenama uslova i odredbi, molimo vas</value>
+  </data>
+  <data name="Loading_GroupLeaderboardView" xml:space="preserve">
+    <value>Učitavanje pregleda grupne Rang liste...</value>
+  </data>
+  <data name="Leaderboard_ViewBracket" xml:space="preserve">
+    <value>Pogledaj žreb</value>
+  </data>
+  <data name="Leaderboard_PublicGroup" xml:space="preserve">
+    <value>Javna grupa?</value>
+  </data>
+  <data name="Loading_BannerApp" xml:space="preserve">
+    <value>Učitavanje aplikacije banera...</value>
+  </data>
+  <data name="Loading_BannerData" xml:space="preserve">
+    <value>Učitavanje podataka banera...</value>
+  </data>
+  <data name="Admin_DetailsOfBanner" xml:space="preserve">
+    <value>Detalji banera</value>
+  </data>
+  <data name="Admin_BackToBanners" xml:space="preserve">
+    <value>Nazad na banere</value>
+  </data>
+  <data name="Loading_CountryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije zemlje...</value>
+  </data>
+  <data name="Loading_CountryData" xml:space="preserve">
+    <value>Učitavanje podataka zemlje...</value>
+  </data>
+  <data name="Admin_DetailsOfCountry" xml:space="preserve">
+    <value>Detalji zemlje</value>
+  </data>
+  <data name="Admin_BackToCountries" xml:space="preserve">
+    <value>Nazad na zemlje</value>
+  </data>
+  <data name="Admin_DetailsOfGroup" xml:space="preserve">
+    <value>Detalji grupe</value>
+  </data>
+  <data name="Admin_BackToGroups" xml:space="preserve">
+    <value>Nazad na grupe</value>
+  </data>
+  <data name="Loading_MessageApp" xml:space="preserve">
+    <value>Učitavanje aplikacije poruka...</value>
+  </data>
+  <data name="Loading_MessageData" xml:space="preserve">
+    <value>Učitavanje podataka poruka...</value>
+  </data>
+  <data name="Admin_DetailsOfMessage" xml:space="preserve">
+    <value>Detalji poruke</value>
+  </data>
+  <data name="Admin_BackToMessages" xml:space="preserve">
+    <value>Nazad na poruke</value>
+  </data>
+  <data name="Loading_PaymentRecordApp" xml:space="preserve">
+    <value>Učitavanje aplikacije zapisa plaćanja...</value>
+  </data>
+  <data name="Loading_PaymentRecordData" xml:space="preserve">
+    <value>Učitavanje podataka zapisa plaćanja...</value>
+  </data>
+  <data name="Admin_DetailsOfPaymentRecord" xml:space="preserve">
+    <value>Detalji zapisa plaćanja</value>
+  </data>
+  <data name="Admin_BackToPaymentRecords" xml:space="preserve">
+    <value>Nazad na zapise plaćanja</value>
+  </data>
+  <data name="Loading_SettingApp" xml:space="preserve">
+    <value>Učitavanje aplikacije podešavanja...</value>
+  </data>
+  <data name="Loading_SettingData" xml:space="preserve">
+    <value>Učitavanje podataka podešavanja...</value>
+  </data>
+  <data name="Admin_DetailsOfSetting" xml:space="preserve">
+    <value>Detalji postavke</value>
+  </data>
+  <data name="Admin_BackToSettings" xml:space="preserve">
+    <value>Nazad na postavke</value>
+  </data>
+  <data name="Loading_TeamApp" xml:space="preserve">
+    <value>Učitavanje aplikacije tima...</value>
+  </data>
+  <data name="Loading_TeamData" xml:space="preserve">
+    <value>Učitavanje podataka tima...</value>
+  </data>
+  <data name="Admin_DetailsOfTeam" xml:space="preserve">
+    <value>Detalji tima</value>
+  </data>
+  <data name="Admin_BackToTeams" xml:space="preserve">
+    <value>Nazad na timove</value>
+  </data>
+  <data name="Loading_TournamentApp" xml:space="preserve">
+    <value>Učitavanje aplikacije turnira...</value>
+  </data>
+  <data name="Loading_TournamentData" xml:space="preserve">
+    <value>Učitavanje podataka turnira...</value>
+  </data>
+  <data name="Admin_DetailsOfTournament" xml:space="preserve">
+    <value>Detalji turnira</value>
+  </data>
+  <data name="Admin_BackToTournaments" xml:space="preserve">
+    <value>Nazad na turnire</value>
+  </data>
+  <data name="Entry_SubscriptionNotActive" xml:space="preserve">
+    <value>Pretplata nije aktivna za ovaj unos</value>
+  </data>
+  <data name="Admin_EditCountry" xml:space="preserve">
+    <value>Uredi zemlju</value>
+  </data>
+  <data name="Admin_EditGroup" xml:space="preserve">
+    <value>Uredi grupu</value>
+  </data>
+  <data name="Admin_EditMessage" xml:space="preserve">
+    <value>Uredi poruku</value>
+  </data>
+  <data name="Admin_EditSetting" xml:space="preserve">
+    <value>Uredi postavku</value>
+  </data>
+  <data name="Admin_EditTeam" xml:space="preserve">
+    <value>Uredi tim</value>
+  </data>
+  <data name="Admin_EditTournament" xml:space="preserve">
+    <value>Uredi turnir</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Ažuriraj</value>
+  </data>
+  <data name="Admin_CreateBanner" xml:space="preserve">
+    <value>Kreiraj baner</value>
+  </data>
+  <data name="Admin_CreateCountry" xml:space="preserve">
+    <value>Kreiraj zemlju</value>
+  </data>
+  <data name="Admin_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Admin_CreateSetting" xml:space="preserve">
+    <value>Kreiraj postavku</value>
+  </data>
+  <data name="Group_ActiveTournaments" xml:space="preserve">
+    <value>Aktivni turniri</value>
+  </data>
+  <data name="Table_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="Table_GameType" xml:space="preserve">
+    <value>Tip igre</value>
+  </data>
+  <data name="Common_PerPlayer" xml:space="preserve">
+    <value>/Igrač</value>
+  </data>
+  <data name="Loading_StandingsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije trenutnih rezultata na početnoj strani</value>
+  </data>
+  <data name="Loading_StandingsData" xml:space="preserve">
+    <value>Učitavanje podataka trenutnih rezultata na početnoj strani</value>
+  </data>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Pristup odbijen</value>
+  </data>
+  <data name="Common_Welcome" xml:space="preserve">
+    <value>Dobrodošli</value>
+  </data>
+  <data name="Admin_SaveCountry" xml:space="preserve">
+    <value>Sačuvaj zemlju</value>
+  </data>
+  <data name="Admin_Dashboard_ActiveUsers" xml:space="preserve">
+    <value>Aktivni korisnici</value>
+  </data>
+  <data name="Admin_Dashboard_OnlineUsers" xml:space="preserve">
+    <value>Online korisnici</value>
+  </data>
+  <data name="Admin_Dashboard_TotalRevenue" xml:space="preserve">
+    <value>Ukupan prihod</value>
+  </data>
+  <data name="Admin_Dashboard_MonthlyRevenue" xml:space="preserve">
+    <value>Mesečni prihod</value>
+  </data>
+  <data name="Admin_Dashboard_PublicGroups" xml:space="preserve">
+    <value>Javne grupe</value>
+  </data>
+  <data name="Admin_Dashboard_PrivateGroups" xml:space="preserve">
+    <value>Privatne grupe</value>
+  </data>
+  <data name="Admin_Dashboard_PaidGroups" xml:space="preserve">
+    <value>Plaćene grupe</value>
+  </data>
+  <data name="Admin_Dashboard_YearlyRevenue" xml:space="preserve">
+    <value>Godišnji prihod</value>
+  </data>
+  <data name="Common_GroupPublic" xml:space="preserve">
+    <value>javno</value>
+  </data>
+  <data name="Common_GroupPrivate" xml:space="preserve">
+    <value>privatno</value>
+  </data>
+  <data name="Common_Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Admin_Button_AddBanner" xml:space="preserve">
+    <value>Dodaj baner</value>
+  </data>
+  <data name="Admin_Button_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Admin_Button_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Admin_Button_GoToPickWinners" xml:space="preserve">
+    <value>Idi na izbor pobednika</value>
+  </data>
+  <data name="Admin_Button_SaveInitialTeamsPosition" xml:space="preserve">
+    <value>Sačuvaj početni položaj timova</value>
+  </data>
+  <data name="Admin_Title_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="Admin_Title_Details" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Admin_Title_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Admin_Title_AddBanner" xml:space="preserve">
+    <value>Dodaj baner</value>
+  </data>
+  <data name="Admin_Title_AddCountry" xml:space="preserve">
+    <value>Dodaj zemlju</value>
+  </data>
+  <data name="Admin_Title_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Admin_Title_AddTournament" xml:space="preserve">
+    <value>Dodaj turnir</value>
+  </data>
+  <data name="Admin_Title_AddSetting" xml:space="preserve">
+    <value>Dodaj postavku</value>
+  </data>
+  <data name="Admin_Title_AddMessage" xml:space="preserve">
+    <value>Dodaj poruku</value>
+  </data>
+  <data name="Admin_Title_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Admin_Title_EditBanner" xml:space="preserve">
+    <value>Uredi baner</value>
+  </data>
+  <data name="Admin_Title_ViewBannerDetails" xml:space="preserve">
+    <value>Pogledaj detalje banera</value>
+  </data>
+  <data name="Admin_Title_BackToBanners" xml:space="preserve">
+    <value>Nazad na banere</value>
+  </data>
+  <data name="Admin_Title_SaveBanner" xml:space="preserve">
+    <value>Sačuvaj baner</value>
+  </data>
+  <data name="Admin_Title_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Admin_Title_BackToTournament" xml:space="preserve">
+    <value>Nazad na turnir</value>
+  </data>
+  <data name="Admin_Title_GoToPickWinners" xml:space="preserve">
+    <value>Idi na izbor pobednika</value>
+  </data>
+  <data name="Admin_Title_SaveInitialTeamsPosition" xml:space="preserve">
+    <value>Sačuvaj početni položaj timova</value>
+  </data>
+  <data name="Admin_PageTitle_Entries" xml:space="preserve">
+    <value>Unosi</value>
+  </data>
+  <data name="Admin_PageTitle_Banners" xml:space="preserve">
+    <value>Baneri</value>
+  </data>
+  <data name="Admin_PageTitle_Countries" xml:space="preserve">
+    <value>Zemlje</value>
+  </data>
+  <data name="Admin_PageTitle_Teams" xml:space="preserve">
+    <value>Timovi</value>
+  </data>
+  <data name="Admin_PageTitle_Groups" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Admin_PageTitle_Tournaments" xml:space="preserve">
+    <value>Turniri</value>
+  </data>
+  <data name="Admin_PageTitle_Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="Admin_PageTitle_PaymentRecords" xml:space="preserve">
+    <value>Zapisi plaćanja</value>
+  </data>
+  <data name="Admin_PageTitle_MessageList" xml:space="preserve">
+    <value>Lista poruka</value>
+  </data>
+  <data name="Admin_PageTitle_CreateBanner" xml:space="preserve">
+    <value>Kreiraj baner</value>
+  </data>
+  <data name="Admin_PageTitle_EditBanner" xml:space="preserve">
+    <value>Uredi baner</value>
+  </data>
+  <data name="Admin_PageTitle_TournamentBracketFirstEdit" xml:space="preserve">
+    <value>Turnir - Prvo uređivanje žreba</value>
+  </data>
+  <data name="Admin_Heading_CreateBanner" xml:space="preserve">
+    <value>Kreiraj baner</value>
+  </data>
+  <data name="Admin_Heading_EditBanner" xml:space="preserve">
+    <value>Uredi baner</value>
+  </data>
+  <data name="Admin_Heading_DetailsOfBanner" xml:space="preserve">
+    <value>Detalji banera</value>
+  </data>
+  <data name="Admin_Heading_PaymentRecords" xml:space="preserve">
+    <value>Zapisi plaćanja</value>
+  </data>
+  <data name="Admin_Heading_MessageList" xml:space="preserve">
+    <value>Lista poruka</value>
+  </data>
+  <data name="Admin_Heading_TournamentBracketFirstEdit" xml:space="preserve">
+    <value>Turnir {0} - Prvo uređivanje žreba</value>
+  </data>
+  <data name="Admin_Modal_ConfirmDelete" xml:space="preserve">
+    <value>Potvrdi brisanje</value>
+  </data>
+  <data name="Admin_Modal_ConfirmDeleteTournament" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete turnir {0}?</value>
+  </data>
+  <data name="Admin_Modal_DeleteYes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Admin_Modal_DeleteNo" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Admin_Modal_DeleteButton" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Admin_Modal_CancelButton" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="Admin_Loading_BannerApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za banere...</value>
+  </data>
+  <data name="Admin_Loading_BannerData" xml:space="preserve">
+    <value>Učitavanje podataka banera...</value>
+  </data>
+  <data name="Admin_Loading_PaymentRecordsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za zapise plaćanja...</value>
+  </data>
+  <data name="Admin_Loading_PaymentRecordsData" xml:space="preserve">
+    <value>Učitavanje podataka zapisa plaćanja...</value>
+  </data>
+  <data name="Admin_Loading_MessageListApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za listu poruka...</value>
+  </data>
+  <data name="Admin_Loading_MessageListData" xml:space="preserve">
+    <value>Učitavanje podataka liste poruka...</value>
+  </data>
+  <data name="Admin_Loading_SettingsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za postavke...</value>
+  </data>
+  <data name="Admin_Loading_SettingsData" xml:space="preserve">
+    <value>Učitavanje podataka postavki...</value>
+  </data>
+  <data name="Admin_Loading_Bracket" xml:space="preserve">
+    <value>Učitavanje žreba...</value>
+  </data>
+  <data name="Table_FullUserName" xml:space="preserve">
+    <value>Korisnik</value>
+  </data>
+  <data name="Table_GroupName" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Table_TournamentName" xml:space="preserve">
+    <value>Naziv turnira</value>
+  </data>
+  <data name="Table_PaymentType" xml:space="preserve">
+    <value>Tip plaćanja</value>
+  </data>
+  <data name="Table_StripeStatus" xml:space="preserve">
+    <value>Status Stripe</value>
+  </data>
+  <data name="Table_StripeAmount" xml:space="preserve">
+    <value>Iznos Stripe-a</value>
+  </data>
+  <data name="Table_WasSuccess" xml:space="preserve">
+    <value>Uspeh</value>
+  </data>
+  <data name="Table_DateTimePurchased" xml:space="preserve">
+    <value>Datum kupovine</value>
+  </data>
+  <data name="Table_DateTimeSent" xml:space="preserve">
+    <value>Datum kreiranja</value>
+  </data>
+  <data name="Table_BracketSize" xml:space="preserve">
+    <value>Veličina žreba</value>
+  </data>
+  <data name="Table_TeamCount" xml:space="preserve">
+    <value>Broj timova</value>
+  </data>
+  <data name="Table_DateTimeStart" xml:space="preserve">
+    <value>Datum početka</value>
+  </data>
+  <data name="Table_DateTimeEnd" xml:space="preserve">
+    <value>Datum završetka</value>
+  </data>
+  <data name="Table_MaxEntriesPerPlayer" xml:space="preserve">
+    <value>Maksimalni unosi po igraču</value>
+  </data>
+  <data name="Table_EntryStartDateTime" xml:space="preserve">
+    <value>Datum početka unosa</value>
+  </data>
+  <data name="Table_EntryEndDateTime" xml:space="preserve">
+    <value>Datum završetka unosa</value>
+  </data>
+  <data name="Table_CountryName" xml:space="preserve">
+    <value>Zemlja</value>
+  </data>
+  <data name="Table_ISO2" xml:space="preserve">
+    <value>ISO2</value>
+  </data>
+  <data name="Table_ISO3" xml:space="preserve">
+    <value>ISO3</value>
+  </data>
+  <data name="Table_Abbreviation" xml:space="preserve">
+    <value>Skraćenica</value>
+  </data>
+  <data name="Table_GroupType" xml:space="preserve">
+    <value>Tip grupe</value>
+  </data>
+  <data name="Table_OwnerFullName" xml:space="preserve">
+    <value>Vlasnik</value>
+  </data>
+  <data name="Table_MemberCount" xml:space="preserve">
+    <value>Članovi</value>
+  </data>
+  <data name="Table_DateTimeCreated" xml:space="preserve">
+    <value>Kreirano</value>
+  </data>
+  <data name="Table_EntryType" xml:space="preserve">
+    <value>Tip unosa</value>
+  </data>
+  <data name="Table_UserFullName" xml:space="preserve">
+    <value>Korisnik</value>
+  </data>
+  <data name="Table_IsCompleted" xml:space="preserve">
+    <value>Završeno</value>
+  </data>
+  <data name="Table_Email" xml:space="preserve">
+    <value>E‑mail</value>
+  </data>
+  <data name="Filter_User" xml:space="preserve">
+    <value>Korisnik</value>
+  </data>
+  <data name="Filter_Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Filter_StripeStatus" xml:space="preserve">
+    <value>Status Stripe</value>
+  </data>
+  <data name="Filter_StripeAmount" xml:space="preserve">
+    <value>Iznos Stripe-a</value>
+  </data>
+  <data name="Filter_WasSuccess" xml:space="preserve">
+    <value>Bio je uspešan</value>
+  </data>
+  <data name="Filter_FromDatePurchased" xml:space="preserve">
+    <value>Od datuma kupovine</value>
+  </data>
+  <data name="Filter_ToDatePurchased" xml:space="preserve">
+    <value>Do datuma kupovine</value>
+  </data>
+  <data name="Filter_Message" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="Team_Name" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="Team_ShortName" xml:space="preserve">
+    <value>Kratko ime</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+  <data name="Filter_Sport" xml:space="preserve">
+    <value>Sport</value>
+  </data>
+  <data name="Filter_BracketSize" xml:space="preserve">
+    <value>Veličina žreba</value>
+  </data>
+  <data name="Filter_Value" xml:space="preserve">
+    <value>Vrednost</value>
+  </data>
+  <data name="Filter_Description" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Filter_Title" xml:space="preserve">
+    <value>Naslov</value>
+  </data>
+  <data name="Filter_ButtonText" xml:space="preserve">
+    <value>Tekst dugmeta</value>
+  </data>
+  <data name="Filter_IsActive" xml:space="preserve">
+    <value>Je aktivna</value>
+  </data>
+  <data name="Filter_Country" xml:space="preserve">
+    <value>Zemlja</value>
+  </data>
+  <data name="Filter_ISO2" xml:space="preserve">
+    <value>ISO2</value>
+  </data>
+  <data name="Filter_ISO3" xml:space="preserve">
+    <value>ISO3</value>
+  </data>
+  <data name="Filter_Team" xml:space="preserve">
+    <value>Tim</value>
+  </data>
+  <data name="Filter_Abbreviation" xml:space="preserve">
+    <value>Skraćenica</value>
+  </data>
+  <data name="Filter_GroupType" xml:space="preserve">
+    <value>Tip grupe</value>
+  </data>
+  <data name="Filter_Owner" xml:space="preserve">
+    <value>Vlasnik</value>
+  </data>
+  <data name="Filter_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="Filter_EntryType" xml:space="preserve">
+    <value>Tip unosa</value>
+  </data>
+  <data name="Filter_IsCompleted" xml:space="preserve">
+    <value>Je završena</value>
+  </data>
+  <data name="Filter_Email" xml:space="preserve">
+    <value>E‑mail</value>
+  </data>
+  <data name="Filter_Role" xml:space="preserve">
+    <value>Uloga</value>
+  </data>
+  <data name="Filter_IsEmailConfirmed" xml:space="preserve">
+    <value>E‑mail potvrđen</value>
+  </data>
+  <data name="Dropdown_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Dropdown_Success" xml:space="preserve">
+    <value>Uspeh</value>
+  </data>
+  <data name="Dropdown_Fail" xml:space="preserve">
+    <value>Neuspeh</value>
+  </data>
+  <data name="Dropdown_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Dropdown_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Dropdown_Active" xml:space="preserve">
+    <value>Aktivan</value>
+  </data>
+  <data name="Dropdown_Inactive" xml:space="preserve">
+    <value>Neaktivan</value>
+  </data>
+  <data name="Dropdown_Completed" xml:space="preserve">
+    <value>Završeno</value>
+  </data>
+  <data name="Dropdown_NotCompleted" xml:space="preserve">
+    <value>Nije završeno</value>
+  </data>
+  <data name="Dropdown_Confirmed" xml:space="preserve">
+    <value>Potvrđeno</value>
+  </data>
+  <data name="Dropdown_NotConfirmed" xml:space="preserve">
+    <value>Nije potvrđeno</value>
+  </data>
+  <data name="Label_ItemsPerPage" xml:space="preserve">
+    <value>Stavki po stranici</value>
+  </data>
+  <data name="Label_Actions" xml:space="preserve">
+    <value>Radnje</value>
+  </data>
+  <data name="Label_SelectAll" xml:space="preserve">
+    <value>Izaberi sve</value>
+  </data>
+  <data name="Label_NoDataAvailable" xml:space="preserve">
+    <value>Nema dostupnih podataka</value>
+  </data>
+  <data name="Customer_PageTitle_Dashboard" xml:space="preserve">
+    <value>Kontrolna tabla</value>
+  </data>
+  <data name="Customer_PageTitle_Groups" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Customer_PageTitle_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Customer_PageTitle_EditGroup" xml:space="preserve">
+    <value>Uredi grupu</value>
+  </data>
+  <data name="Customer_PageTitle_Entries" xml:space="preserve">
+    <value>Moji unosi</value>
+  </data>
+  <data name="Customer_PageTitle_CreateEntry" xml:space="preserve">
+    <value>Kreiraj unos</value>
+  </data>
+  <data name="Customer_PageTitle_Tournaments" xml:space="preserve">
+    <value>Turniri</value>
+  </data>
+  <data name="Customer_PageTitle_Leaderboards" xml:space="preserve">
+    <value>Rang liste</value>
+  </data>
+  <data name="Customer_PageTitle_About" xml:space="preserve">
+    <value>O aplikaciji</value>
+  </data>
+  <data name="Customer_PageTitle_HowToPlay" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="Customer_PageTitle_Terms" xml:space="preserve">
+    <value>Uslovi korišćenja</value>
+  </data>
+  <data name="Customer_PageTitle_Privacy" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
+  <data name="Customer_Heading_MyGroups" xml:space="preserve">
+    <value>Moje grupe</value>
+  </data>
+  <data name="Customer_Heading_OfficialTournaments" xml:space="preserve">
+    <value>Zvanični turniri</value>
+  </data>
+  <data name="Customer_Heading_MyEntries" xml:space="preserve">
+    <value>Moji unosi</value>
+  </data>
+  <data name="Customer_Heading_CreateGroup" xml:space="preserve">
+    <value>Kreiraj novu grupu</value>
+  </data>
+  <data name="Customer_Heading_EditGroup" xml:space="preserve">
+    <value>Uredi grupu</value>
+  </data>
+  <data name="Customer_Heading_GroupList" xml:space="preserve">
+    <value>Lista grupa</value>
+  </data>
+  <data name="Customer_Heading_JoinTournament" xml:space="preserve">
+    <value>Pridruži se turniru za</value>
+  </data>
+  <data name="Customer_Heading_FantasyEntries" xml:space="preserve">
+    <value>Fantazijski unosi za turnir</value>
+  </data>
+  <data name="Customer_Heading_TraditionalEntries" xml:space="preserve">
+    <value>Tradicionalni unosi za turnir</value>
+  </data>
+  <data name="Customer_Heading_DraftYourTeams" xml:space="preserve">
+    <value>Sastavi svoje timove</value>
+  </data>
+  <data name="Customer_Heading_ActiveTournaments" xml:space="preserve">
+    <value>{0} Aktivni turniri</value>
+  </data>
+  <data name="Customer_Heading_CurrentStandings" xml:space="preserve">
+    <value>Trenutni rang</value>
+  </data>
+  <data name="Customer_Heading_Leaderboard" xml:space="preserve">
+    <value>Rang lista</value>
+  </data>
+  <data name="Customer_Heading_GroupLeaderboard" xml:space="preserve">
+    <value>Rang lista grupe</value>
+  </data>
+  <data name="Customer_Heading_Members" xml:space="preserve">
+    <value>Članovi</value>
+  </data>
+  <data name="Customer_Heading_Invitations" xml:space="preserve">
+    <value>Pozivnice</value>
+  </data>
+  <data name="Customer_Heading_Stats" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="Customer_Heading_LiveTournaments" xml:space="preserve">
+    <value>Aktuelni i nadolazeći turniri</value>
+  </data>
+  <data name="Customer_Heading_PastTournaments" xml:space="preserve">
+    <value>Prethodni turniri</value>
+  </data>
+  <data name="Customer_Heading_TournamentBracket" xml:space="preserve">
+    <value>Turnirski žreb</value>
+  </data>
+  <data name="Customer_Heading_SelectTeams" xml:space="preserve">
+    <value>Izaberite timove do dozvoljenog budžeta</value>
+  </data>
+  <data name="Customer_Heading_Winners" xml:space="preserve">
+    <value>Pobednici za unos: {0}</value>
+  </data>
+  <data name="Customer_Heading_UpgradeSubscription" xml:space="preserve">
+    <value>Nadogradi pretplatu</value>
+  </data>
+  <data name="Customer_Heading_SearchGroups" xml:space="preserve">
+    <value>Pretraži grupe</value>
+  </data>
+  <data name="Customer_Heading_SearchTournaments" xml:space="preserve">
+    <value>Pretraži zvanične turnire</value>
+  </data>
+  <data name="Customer_Loading_DashboardApp" xml:space="preserve">
+    <value>Učitavanje aplikacije kontrolne table...</value>
+  </data>
+  <data name="Customer_Loading_DashboardData" xml:space="preserve">
+    <value>Učitavanje podataka kontrolne table...</value>
+  </data>
+  <data name="Customer_Loading_GroupsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupa...</value>
+  </data>
+  <data name="Customer_Loading_GroupList" xml:space="preserve">
+    <value>Učitavanje liste grupa...</value>
+  </data>
+  <data name="Customer_Loading_GroupApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupe...</value>
+  </data>
+  <data name="Customer_Loading_GroupData" xml:space="preserve">
+    <value>Učitavanje podataka grupe...</value>
+  </data>
+  <data name="Customer_Loading_EntriesApp" xml:space="preserve">
+    <value>Učitavanje aplikacije unosa...</value>
+  </data>
+  <data name="Customer_Loading_EntriesData" xml:space="preserve">
+    <value>Učitavanje podataka unosa...</value>
+  </data>
+  <data name="Customer_Loading_Entries" xml:space="preserve">
+    <value>Učitavanje unosa...</value>
+  </data>
+  <data name="Customer_Loading_TournamentsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije turnira...</value>
+  </data>
+  <data name="Customer_Loading_TournamentsData" xml:space="preserve">
+    <value>Učitavanje podataka turnira...</value>
+  </data>
+  <data name="Customer_Loading_LeaderboardsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije rang lista...</value>
+  </data>
+  <data name="Customer_Loading_LeaderboardsData" xml:space="preserve">
+    <value>Učitavanje podataka rang lista...</value>
+  </data>
+  <data name="Customer_Loading_Bracket" xml:space="preserve">
+    <value>Učitavanje žreba...</value>
+  </data>
+  <data name="Tab_Settings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Tab_Summary" xml:space="preserve">
+    <value>Sažetak</value>
+  </data>
+  <data name="Tab_Entries" xml:space="preserve">
+    <value>Unosi</value>
+  </data>
+  <data name="Customer_Button_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Customer_Button_JoinGroup" xml:space="preserve">
+    <value>Pridruži se grupi</value>
+  </data>
+  <data name="Customer_Button_JoinTournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Customer_Button_CreateEntry" xml:space="preserve">
+    <value>Kreiraj unos</value>
+  </data>
+  <data name="Customer_Button_ViewMyEntries" xml:space="preserve">
+    <value>Prikaži moje unose</value>
+  </data>
+  <data name="Customer_Button_ViewEntries" xml:space="preserve">
+    <value>Prikaži unose</value>
+  </data>
+  <data name="Customer_Button_ViewBracket" xml:space="preserve">
+    <value>Prikaži žreb</value>
+  </data>
+  <data name="Customer_Button_ToMyEntries" xml:space="preserve">
+    <value>Na moje unose</value>
+  </data>
+  <data name="Customer_Button_PickForMe" xml:space="preserve">
+    <value>Izaberi za mene</value>
+  </data>
+  <data name="Customer_Button_SaveEntry" xml:space="preserve">
+    <value>Sačuvaj unos</value>
+  </data>
+  <data name="Customer_Button_SaveGroup" xml:space="preserve">
+    <value>Sačuvaj grupu</value>
+  </data>
+  <data name="Customer_Button_BackToGroup" xml:space="preserve">
+    <value>Nazad na grupu</value>
+  </data>
+  <data name="Customer_Button_BackToDashboard" xml:space="preserve">
+    <value>Nazad na kontrolnu tablu</value>
+  </data>
+  <data name="Customer_Button_SearchGroups" xml:space="preserve">
+    <value>Pretraži grupe</value>
+  </data>
+  <data name="Customer_Button_Spin" xml:space="preserve">
+    <value>Vrti</value>
+  </data>
+  <data name="Customer_Button_Stop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="Customer_Button_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Customer_Button_RemoveTeam" xml:space="preserve">
+    <value>Ukloni tim</value>
+  </data>
+  <data name="Customer_Button_RemoveAllTeams" xml:space="preserve">
+    <value>Ukloni sve timove</value>
+  </data>
+  <data name="Customer_Button_RandomlyComplete" xml:space="preserve">
+    <value>Nasumično dovrši</value>
+  </data>
+  <data name="Customer_Button_CopyExistingEntry" xml:space="preserve">
+    <value>Kopiraj postojeći unos</value>
+  </data>
+  <data name="Customer_Link_PlayNow" xml:space="preserve">
+    <value>Igraj odmah</value>
+  </data>
+  <data name="Table_EntryName" xml:space="preserve">
+    <value>Naziv unosa</value>
+  </data>
+  <data name="Table_Type" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="Table_Winners" xml:space="preserve">
+    <value>Pobednici</value>
+  </data>
+  <data name="Table_Rank" xml:space="preserve">
+    <value>Rang</value>
+  </data>
+  <data name="Table_Players" xml:space="preserve">
+    <value>Igrači</value>
+  </data>
+  <data name="Table_JoinGroup" xml:space="preserve">
+    <value>Pridruži se grupi</value>
+  </data>
+  <data name="Table_EmailAddress" xml:space="preserve">
+    <value>Email adresa</value>
+  </data>
+  <data name="Table_LastInvited" xml:space="preserve">
+    <value>Poslednji pozvan</value>
+  </data>
+  <data name="Table_NumberOfInvites" xml:space="preserve">
+    <value>Broj poziva</value>
+  </data>
+  <data name="Table_IsAccepted" xml:space="preserve">
+    <value>Prihvaćen</value>
+  </data>
+  <data name="Table_DateOfAcceptance" xml:space="preserve">
+    <value>Datum prihvatanja</value>
+  </data>
+  <data name="Table_Username" xml:space="preserve">
+    <value>Korisničko ime</value>
+  </data>
+  <data name="Table_Sport" xml:space="preserve">
+    <value>Sport</value>
+  </data>
+  <data name="Table_AvgPoints" xml:space="preserve">
+    <value>Prosečni poeni</value>
+  </data>
+  <data name="Table_PublicGroup" xml:space="preserve">
+    <value>Javna grupa?</value>
+  </data>
+  <data name="Table_BracketName" xml:space="preserve">
+    <value>Naziv žreb</value>
+  </data>
+  <data name="Filter_EntryName" xml:space="preserve">
+    <value>Naziv unosa</value>
+  </data>
+  <data name="Filter_TournamentName" xml:space="preserve">
+    <value>Naziv turnira</value>
+  </data>
+  <data name="Filter_Player" xml:space="preserve">
+    <value>Igrač</value>
+  </data>
+  <data name="Filter_Players" xml:space="preserve">
+    <value>Igrači</value>
+  </data>
+  <data name="Filter_GameType" xml:space="preserve">
+    <value>Tip igre</value>
+  </data>
+  <data name="Filter_TournamentYear" xml:space="preserve">
+    <value>Godina turnira</value>
+  </data>
+  <data name="Filter_StatisticType" xml:space="preserve">
+    <value>Tip statistike</value>
+  </data>
+  <data name="Form_SelectTournament" xml:space="preserve">
+    <value>Izaberite turnir:</value>
+  </data>
+  <data name="Form_SelectGameType" xml:space="preserve">
+    <value>Izaberite tip igre:</value>
+  </data>
+  <data name="Form_MaxEntriesPerPlayer" xml:space="preserve">
+    <value>Maksimalno unosa po igraču</value>
+  </data>
+  <data name="Form_EnterPaymentDescription" xml:space="preserve">
+    <value>Unesite opis plaćanja</value>
+  </data>
+  <data name="Form_PricePerEntry" xml:space="preserve">
+    <value>Cena po unosu</value>
+  </data>
+  <data name="Form_IncludePrizePool" xml:space="preserve">
+    <value>Uključiti upravljanje nagradnim fondom?</value>
+  </data>
+  <data name="Form_URLPrefix" xml:space="preserve">
+    <value>URL: www.masterofthebracket.com/</value>
+  </data>
+  <data name="Form_Placeholder_SelectTournament" xml:space="preserve">
+    <value>Izaberite turnir</value>
+  </data>
+  <data name="Form_Placeholder_SelectGameType" xml:space="preserve">
+    <value>Izaberite tip igre</value>
+  </data>
+  <data name="Form_Placeholder_SelectYear" xml:space="preserve">
+    <value>Izaberite godinu</value>
+  </data>
+  <data name="Form_Placeholder_SelectSport" xml:space="preserve">
+    <value>Izaberite sport</value>
+  </data>
+  <data name="Form_Placeholder_SelectBracketSize" xml:space="preserve">
+    <value>Izaberite veličinu žreba</value>
+  </data>
+  <data name="Form_Placeholder_PickTournament" xml:space="preserve">
+    <value>Izaberite turnir</value>
+  </data>
+  <data name="Form_Placeholder_PickGameType" xml:space="preserve">
+    <value>Izaberite tip igre</value>
+  </data>
+  <data name="Form_Placeholder_PickYear" xml:space="preserve">
+    <value>Izaberite godinu</value>
+  </data>
+  <data name="Form_IncompleteBracketsQuestion" xml:space="preserve">
+    <value>Kako postupiti sa nekompletnim žrebovima?</value>
+  </data>
+  <data name="Form_DeleteIncompleteBrackets" xml:space="preserve">
+    <value>Obriši nekompletne žrebove</value>
+  </data>
+  <data name="Form_RandomlyComplete" xml:space="preserve">
+    <value>Nasumično dovrši</value>
+  </data>
+  <data name="Form_MyEntriesOnly" xml:space="preserve">
+    <value>Samo moji unosi</value>
+  </data>
+  <data name="Form_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Form_ShowCompletedEntries" xml:space="preserve">
+    <value>Prikaži završene unose</value>
+  </data>
+  <data name="Form_Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Dropdown_AllYears" xml:space="preserve">
+    <value>Sve godine</value>
+  </data>
+  <data name="Dropdown_AllSports" xml:space="preserve">
+    <value>Svi sportovi</value>
+  </data>
+  <data name="Dropdown_AllBracketSizes" xml:space="preserve">
+    <value>Sve veličine žrebova</value>
+  </data>
+  <data name="Dropdown_Joined" xml:space="preserve">
+    <value>Pridružen</value>
+  </data>
+  <data name="Dropdown_NA" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="Modal_WinnersForEntry" xml:space="preserve">
+    <value>Pobednici za unos: {0}</value>
+  </data>
+  <data name="Modal_SendInvitation" xml:space="preserve">
+    <value>Pošalji pozivnicu za grupu</value>
+  </data>
+  <data name="Modal_JoinGroupToTournament" xml:space="preserve">
+    <value>Pridruži se grupi za turnir</value>
+  </data>
+  <data name="Modal_FantasyEntriesForTournament" xml:space="preserve">
+    <value>Fantazijski unosi za turnir</value>
+  </data>
+  <data name="Modal_NoItemsAvailable" xml:space="preserve">
+    <value>Nema dostupnih stavki</value>
+  </data>
+  <data name="Section_AllTimeLeaderboard" xml:space="preserve">
+    <value>Rang lista svih vremena</value>
+  </data>
+  <data name="Section_PointsPerRound" xml:space="preserve">
+    <value>Poeni po rundi</value>
+  </data>
+  <data name="Section_LiveAndUpcomingTournaments" xml:space="preserve">
+    <value>Uživo i nadolazeći turniri</value>
+  </data>
+  <data name="Section_ViewMyEntries" xml:space="preserve">
+    <value>Pogledaj moje unose</value>
+  </data>
+  <data name="Section_Pending" xml:space="preserve">
+    <value>Pogledaj moje unose</value>
+  </data>
+  <data name="Section_SearchForGroups" xml:space="preserve">
+    <value>Pretraži grupe</value>
+  </data>
+  <data name="Section_SearchForOfficialTournaments" xml:space="preserve">
+    <value>Pretraži zvanične turnire</value>
+  </data>
+  <data name="Section_Or" xml:space="preserve">
+    <value>Ili</value>
+  </data>
+  <data name="Section_ActiveTournaments" xml:space="preserve">
+    <value>Aktivni turniri</value>
+  </data>
+  <data name="Section_DraftTeamsBudget" xml:space="preserve">
+    <value>${0}/ {1}</value>
+  </data>
+  <data name="Section_TeamsCount" xml:space="preserve">
+    <value>{0} timova</value>
+  </data>
+  <data name="Section_FantasyTournamentEntry" xml:space="preserve">
+    <value>{0} fantazijski turnirski unos</value>
+  </data>
+  <data name="Section_Starts" xml:space="preserve">
+    <value>Počinje {0}</value>
+  </data>
+  <data name="Section_Started" xml:space="preserve">
+    <value>Započeto {0}</value>
+  </data>
+  <data name="Section_OverallRecord" xml:space="preserve">
+    <value>Ukupno {0}</value>
+  </data>
+  <data name="Section_ConferenceRecord" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Section_PointsDisplay" xml:space="preserve">
+    <value>{0} poena</value>
+  </data>
+  <data name="Section_ActiveTournamentsCount" xml:space="preserve">
+    <value>{0} aktivnih turnira</value>
+  </data>
+  <data name="EmptyState_NoAdditionalTeams" xml:space="preserve">
+    <value>Nema dodatnih timova.</value>
+  </data>
+  <data name="EmptyState_NoItemsAvailable" xml:space="preserve">
+    <value>Nema dostupnih stavki</value>
+  </data>
+  <data name="EmptyState_NoCurrentTournaments" xml:space="preserve">
+    <value>Trenutno nema turnira. Povremeno proveravajte za ažuriranja.</value>
+  </data>
+  <data name="EmptyState_NoPastTournaments" xml:space="preserve">
+    <value>Nema prošlih turnira.</value>
+  </data>
+  <data name="EmptyState_NoOfficialTournaments" xml:space="preserve">
+    <value>Trenutno nema zvaničnih turnira.</value>
+  </data>
+  <data name="Customer_Loading_PointsPerRoundApp" xml:space="preserve">
+    <value>Učitavanje aplikacije poena po rundi za unos...</value>
+  </data>
+  <data name="Customer_Loading_PointsPerRoundData" xml:space="preserve">
+    <value>Učitavanje podataka poena po rundi za unos...</value>
+  </data>
+  <data name="Customer_Loading_GroupLeaderboardApp" xml:space="preserve">
+    <value>Učitavanje aplikacije rang liste grupe...</value>
+  </data>
+  <data name="Customer_Loading_GroupLeaderboardData" xml:space="preserve">
+    <value>Učitavanje podataka rang liste grupe...</value>
+  </data>
+  <data name="Tooltip_NumberOfPlayers" xml:space="preserve">
+    <value>Broj igrača</value>
+  </data>
+  <data name="Tooltip_TournamentStartsIn" xml:space="preserve">
+    <value>Turnir počinje za</value>
+  </data>
+  <data name="Tooltip_PrizePool" xml:space="preserve">
+    <value>Nagradni fond</value>
+  </data>
+  <data name="Tooltip_NumberOfSpinsAllowed" xml:space="preserve">
+    <value>Broj dozvoljenih okretaja</value>
+  </data>
+  <data name="Tooltip_NumberOfEntriesAllowed" xml:space="preserve">
+    <value>Dozvoljeni broj unosa</value>
+  </data>
+  <data name="Tooltip_CreateNewTraditionalEntry" xml:space="preserve">
+    <value>Kreiraj novi tradicionalni unos</value>
+  </data>
+  <data name="Tooltip_CreateNewFantasyEntry" xml:space="preserve">
+    <value>Kreiraj novi fantazijski unos</value>
+  </data>
+  <data name="Tooltip_CreateNewRandomPickEntry" xml:space="preserve">
+    <value>Kreiraj novi unos nasumičnog izbora</value>
+  </data>
+  <data name="Tooltip_ViewEntries" xml:space="preserve">
+    <value>Pogledaj unose</value>
+  </data>
+  <data name="Tooltip_DateTimeUntilTournamentStart" xml:space="preserve">
+    <value>Datum/vreme do početka turnira</value>
+  </data>
+  <data name="Tooltip_GroupLeader" xml:space="preserve">
+    <value>Vođa grupe</value>
+  </data>
+  <data name="Tooltip_PublicGroup" xml:space="preserve">
+    <value>Javna grupa</value>
+  </data>
+  <data name="Tooltip_PrivateGroup" xml:space="preserve">
+    <value>Privatna grupa</value>
+  </data>
+  <data name="Tooltip_NumberOfMembers" xml:space="preserve">
+    <value>broj članova</value>
+  </data>
+  <data name="Tooltip_ShowTournament" xml:space="preserve">
+    <value>Prikaži turnir</value>
+  </data>
+  <data name="Tooltip_ShowMember" xml:space="preserve">
+    <value>Prikaži člana</value>
+  </data>
+  <data name="Tooltip_FilterTournaments" xml:space="preserve">
+    <value>Filtriraj turnire</value>
+  </data>
+  <data name="Tooltip_SearchTournaments" xml:space="preserve">
+    <value>Pretraži turnire</value>
+  </data>
+  <data name="Tooltip_SearchGroups" xml:space="preserve">
+    <value>Pretraži grupe</value>
+  </data>
+  <data name="Tooltip_SaveGroup" xml:space="preserve">
+    <value>Sačuvaj grupu</value>
+  </data>
+  <data name="Tooltip_JoinATournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Tooltip_Email" xml:space="preserve">
+    <value>E‑mail</value>
+  </data>
+  <data name="Placeholder_SelectYear" xml:space="preserve">
+    <value>Izaberite godinu</value>
+  </data>
+  <data name="Placeholder_SelectSport" xml:space="preserve">
+    <value>Izaberite sport</value>
+  </data>
+  <data name="Placeholder_SearchForGroups" xml:space="preserve">
+    <value>Pretraži grupe</value>
+  </data>
+  <data name="Placeholder_SelectBracketSize" xml:space="preserve">
+    <value>Izaberite veličinu žreba</value>
+  </data>
+  <data name="Placeholder_MemberEmail" xml:space="preserve">
+    <value>Email člana</value>
+  </data>
+  <data name="Placeholder_TournamentImage" xml:space="preserve">
+    <value>Slika turnira</value>
+  </data>
+  <data name="Placeholder_StarIcon" xml:space="preserve">
+    <value>Ikona zvezde</value>
+  </data>
+  <data name="Placeholder_SpinningIcon" xml:space="preserve">
+    <value>Okrećuća ikona</value>
+  </data>
+  <data name="Placeholder_ClickForMoreDetails" xml:space="preserve">
+    <value>Za više detalja, kliknite ovde.</value>
+  </data>
+  <data name="Time_Day" xml:space="preserve">
+    <value>dan</value>
+  </data>
+  <data name="Time_Days" xml:space="preserve">
+    <value>dana</value>
+  </data>
+  <data name="Time_Starts" xml:space="preserve">
+    <value>Počinje</value>
+  </data>
+  <data name="Time_Started" xml:space="preserve">
+    <value>Započeto</value>
+  </data>
+  <data name="Time_EST" xml:space="preserve">
+    <value>istočno standardno vreme</value>
+  </data>
+  <data name="Time_PerPlayer" xml:space="preserve">
+    <value>/Igrač</value>
+  </data>
+  <data name="Time_URL" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Common_Established" xml:space="preserve">
+    <value>proc.</value>
+  </data>
+  <data name="Subscription_Note" xml:space="preserve">
+    <value>Napomena:</value>
+  </data>
+  <data name="Subscription_Unknown" xml:space="preserve">
+    <value>Nepoznat tip pretplate</value>
+  </data>
+  <data name="Subscription_ThisGroupInFreeTier" xml:space="preserve">
+    <value>Ova grupa je u besplatnom sloju sa limitom od {0} članova. Trenutno imate {1}.</value>
+  </data>
+  <data name="Subscription_OptionallyUpgrade" xml:space="preserve">
+    <value>Opcionalno nadogradite na Po turniru u okviru neograničenog plana za neograničen broj članova.</value>
+  </data>
+  <data name="Subscription_ToAddNewMembers" xml:space="preserve">
+    <value>Da biste dodali nove članove, platite za Po turniru ili neograničeni plan.</value>
+  </data>
+  <data name="Subscription_OptionalUntilLimitReached" xml:space="preserve">
+    <value>*Opcionalno dok se ne dostigne limit članova</value>
+  </data>
+  <data name="Subscription_Expired" xml:space="preserve">
+    <value>Pretplata je istekla. Kontaktirajte vlasnika grupe.</value>
+  </data>
+  <data name="Subscription_CurrentSubscription" xml:space="preserve">
+    <value>Trenutna pretplata:</value>
+  </data>
+  <data name="Icon_ChildReset" xml:space="preserve">
+    <value>ikona-dete-reset</value>
+  </data>
+  <data name="Label_VisuallyHidden" xml:space="preserve">
+    <value>Vizuelno skriven</value>
+  </data>
+  <data name="Label_NumberOfMembers" xml:space="preserve">
+    <value>Broj članova</value>
+  </data>
+  <data name="Alert_Danger" xml:space="preserve">
+    <value>alert-danger</value>
+  </data>
+  <data name="Common_ClickHere" xml:space="preserve">
+    <value>klikni ovde</value>
+  </data>
+  <data name="Icon_Rocket" xml:space="preserve">
+    <value>Ikona rakete</value>
+  </data>
+  <data name="Icon_Lock" xml:space="preserve">
+    <value>Ikona zaključavanja</value>
+  </data>
+  <data name="Icon_LockOpen" xml:space="preserve">
+    <value>Ikona otključanog</value>
+  </data>
+  <data name="Icon_User" xml:space="preserve">
+    <value>Ikona korisnika</value>
+  </data>
+  <data name="Icon_Clock" xml:space="preserve">
+    <value>Ikona sata</value>
+  </data>
+  <data name="Icon_Dollar" xml:space="preserve">
+    <value>Ikona dolara</value>
+  </data>
+  <data name="Icon_Star" xml:space="preserve">
+    <value>Ikona zvezde</value>
+  </data>
+  <data name="Icon_SpinningWheel" xml:space="preserve">
+    <value>Ikona vrtećeg točka</value>
+  </data>
+  <data name="Icon_Magnifying" xml:space="preserve">
+    <value>Ikona lupe</value>
+  </data>
+  <data name="Icon_CirclePlus" xml:space="preserve">
+    <value>Ikona kruga sa plusom</value>
+  </data>
+  <data name="Button_ReInvite" xml:space="preserve">
+    <value>Ponovo pozovi</value>
+  </data>
+  <data name="Button_InviteMember" xml:space="preserve">
+    <value>Pozovi člana</value>
+  </data>
+  <data name="Button_Confirm" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+  <data name="Button_JoinATournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Button_Pay" xml:space="preserve">
+    <value>Plati</value>
+  </data>
+  <data name="Success_GroupSaved" xml:space="preserve">
+    <value>Uspešno sačuvana grupa</value>
+  </data>
+  <data name="Success_GroupCreated" xml:space="preserve">
+    <value>Grupa je uspešno kreirana</value>
+  </data>
+  <data name="Success_EntrySaved" xml:space="preserve">
+    <value>Unos je uspešno sačuvan</value>
+  </data>
+  <data name="Success_EntryDeleted" xml:space="preserve">
+    <value>Unos je uspešno obrisan</value>
+  </data>
+  <data name="Success_EntryCreated" xml:space="preserve">
+    <value>Unos je uspešno kreiran</value>
+  </data>
+  <data name="Success_JoinedGroup" xml:space="preserve">
+    <value>Uspešno ste se pridružili grupi</value>
+  </data>
+  <data name="Success_JoinedTournament" xml:space="preserve">
+    <value>Uspešno ste se pridružili turniru</value>
+  </data>
+  <data name="Success_SettingsUpdated" xml:space="preserve">
+    <value>Podešavanja su uspešno ažurirana</value>
+  </data>
+  <data name="Success_PaymentProcessed" xml:space="preserve">
+    <value>Plaćanje je uspešno obrađeno</value>
+  </data>
+  <data name="Success_DataRefreshed" xml:space="preserve">
+    <value>Podaci su uspešno osveženi</value>
+  </data>
+  <data name="Error_FailedToSaveGroup" xml:space="preserve">
+    <value>Neuspešno čuvanje grupe</value>
+  </data>
+  <data name="Error_FailedToJoinGroup" xml:space="preserve">
+    <value>Neuspešno pridruživanje grupi</value>
+  </data>
+  <data name="Error_FailedToCreateEntry" xml:space="preserve">
+    <value>Neuspešno kreiranje unosa</value>
+  </data>
+  <data name="Error_FailedToSendInvitation" xml:space="preserve">
+    <value>Neuspešno slanje poziva</value>
+  </data>
+  <data name="Error_FailedToLoadTournamentScores" xml:space="preserve">
+    <value>Neuspešno učitavanje rezultata turnira.</value>
+  </data>
+  <data name="Error_AlreadyJoinedGroup" xml:space="preserve">
+    <value>Već ste se pridružili ovoj grupi</value>
+  </data>
+  <data name="Error_GroupNotFound" xml:space="preserve">
+    <value>Grupa nije pronađena</value>
+  </data>
+  <data name="Error_TournamentNotFound" xml:space="preserve">
+    <value>Turnir nije pronađen</value>
+  </data>
+  <data name="Error_EntryNotFound" xml:space="preserve">
+    <value>Unos nije pronađen</value>
+  </data>
+  <data name="Error_InvalidData" xml:space="preserve">
+    <value>Neispravni podaci su dostavljeni</value>
+  </data>
+  <data name="Error_UnexpectedError" xml:space="preserve">
+    <value>Došlo je do neočekivane greške</value>
+  </data>
+  <data name="Error_PaymentFailed" xml:space="preserve">
+    <value>Plaćanje nije uspelo. Molimo pokušajte ponovo.</value>
+  </data>
+  <data name="Error_LoadingData" xml:space="preserve">
+    <value>Greška pri učitavanju podataka</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>Ovo polje je obavezno</value>
+  </data>
+  <data name="Validation_InvalidEmail" xml:space="preserve">
+    <value>Molimo unesite važeću email adresu</value>
+  </data>
+  <data name="Validation_MinLength" xml:space="preserve">
+    <value>Minimalna dužina je {0} znakova</value>
+  </data>
+  <data name="Validation_MaxLength" xml:space="preserve">
+    <value>Maksimalna dužina je {0} znakova</value>
+  </data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve">
+    <value>Lozinke se ne podudaraju</value>
+  </data>
+  <data name="Validation_InvalidFormat" xml:space="preserve">
+    <value>Neispravan format</value>
+  </data>
+  <data name="Validation_MustBeNumeric" xml:space="preserve">
+    <value>Mora biti numerička vrednost</value>
+  </data>
+  <data name="Validation_OutOfRange" xml:space="preserve">
+    <value>Vrednost je izvan prihvatljivog opsega</value>
+  </data>
+  <data name="Info_NoResultsFound" xml:space="preserve">
+    <value>Nisu pronađeni rezultati</value>
+  </data>
+  <data name="Info_LoadingPleaseWait" xml:space="preserve">
+    <value>Učitavanje, molimo sačekajte...</value>
+  </data>
+  <data name="Info_SelectOption" xml:space="preserve">
+    <value>Molimo izaberite opciju</value>
+  </data>
+  <data name="Info_PleaseLogin" xml:space="preserve">
+    <value>Molimo prijavite se da nastavite</value>
+  </data>
+  <data name="Info_AlreadyJoined" xml:space="preserve">
+    <value>Već ste se pridružili</value>
+  </data>
+  <data name="Info_ProcessingRequest" xml:space="preserve">
+    <value>Obrada vašeg zahteva...</value>
+  </data>
+  <data name="Info_NoChangesDetected" xml:space="preserve">
+    <value>Nisu otkrivene promene</value>
+  </data>
+  <data name="Info_UpdatesAvailable" xml:space="preserve">
+    <value>Dostupna ažuriranja</value>
+  </data>
+  <data name="Warning_UnsavedChanges" xml:space="preserve">
+    <value>Imate nesnimene promene. Da li želite da nastavite?</value>
+  </data>
+  <data name="Warning_ActionCannotBeUndone" xml:space="preserve">
+    <value>Ova radnja ne može biti opozvana</value>
+  </data>
+  <data name="Warning_LimitReached" xml:space="preserve">
+    <value>Dostigli ste limit</value>
+  </data>
+  <data name="Warning_SubscriptionRequired" xml:space="preserve">
+    <value>Pretplata je potrebna za pristup ovoj funkciji</value>
+  </data>
+  <data name="Warning_BudgetExceeded" xml:space="preserve">
+    <value>Budžet prekoračen</value>
+  </data>
+  <data name="Warning_TournamentStartingSoon" xml:space="preserve">
+    <value>Turnir uskoro počinje</value>
+  </data>
+  <data name="Confirm_DeleteEntry" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete ovaj unos?</value>
+  </data>
+  <data name="Confirm_LeaveGroup" xml:space="preserve">
+    <value>Da li ste sigurni da želite da napustite ovu grupu?</value>
+  </data>
+  <data name="Confirm_CancelInvitation" xml:space="preserve">
+    <value>Da li ste sigurni da želite da otkažete ovaj poziv?</value>
+  </data>
+  <data name="Confirm_RemoveMember" xml:space="preserve">
+    <value>Da li ste sigurni da želite da uklonite ovog člana?</value>
+  </data>
+  <data name="Confirm_DiscardChanges" xml:space="preserve">
+    <value>Odbaci promene?</value>
+  </data>
+  <data name="Confirm_ProceedWithPayment" xml:space="preserve">
+    <value>Nastaviti sa plaćanjem?</value>
+  </data>
+  <data name="Confirm_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Confirm_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>O MOTB</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>O nama</value>
+  </data>
+  <data name="About_Introduction" xml:space="preserve">
+    <value>Dobrodošli u MOTB (MOTB), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
+  </data>
+  <data name="About_Mission" xml:space="preserve">
+    <value>Naša misija je da sportskim entuzijastima pružimo zanimljivu, fer i bogatu platformu za kreiranje, upravljanje i takmičenje u turnirskim žrebovima sa prijateljima, kolegama i sportskim fanovima širom sveta.</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>MOTB nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
+  </data>
+  <data name="About_Technology" xml:space="preserve">
+    <value>Izgrađen uz najnoviju tehnologiju, MOTB pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
+  </data>
+  <data name="About_Community" xml:space="preserve">
+    <value>Pridruži se hiljadama korisnika koji MOTB čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
+  </data>
+  <data name="About_ContactUs" xml:space="preserve">
+    <value>Za pitanja, povratne informacije ili podršku, kontaktirajte nas na</value>
+  </data>
+  <data name="Terms_PageTitle" xml:space="preserve">
+    <value>Uslovi korišćenja</value>
+  </data>
+  <data name="Terms_Heading" xml:space="preserve">
+    <value>Uslovi korišćenja</value>
+  </data>
+  <data name="Terms_LastUpdated" xml:space="preserve">
+    <value>Poslednje ažuriranje: januar 2025.</value>
+  </data>
+  <data name="Terms_Section1_Title" xml:space="preserve">
+    <value>1. Prihvatanje uslova</value>
+  </data>
+  <data name="Terms_Section1_Content" xml:space="preserve">
+    <value>Pristupanjem i korišćenjem MOTB (MOTB), prihvatate i slažete se da budete vezani uslovima i odredbama ovog ugovora. Ako se ne slažete sa ovim uslovima, molimo vas da ne koristite našu uslugu.</value>
+  </data>
+  <data name="Terms_Section2_Title" xml:space="preserve">
+    <value>2. Korisnički nalozi</value>
+  </data>
+  <data name="Terms_Section2_Content" xml:space="preserve">
+    <value>Vi ste odgovorni za čuvanje poverljivosti podataka vašeg naloga. Slažete se da preuzmete odgovornost za sve aktivnosti koje se dešavaju pod vašim nalogom. Morate nas odmah obavestiti o bilo kakvom neovlašćenom korišćenju vašeg naloga.</value>
+  </data>
+  <data name="Terms_Section3_Title" xml:space="preserve">
+    <value>3. Plaćanja i pretplate</value>
+  </data>
+  <data name="Terms_Section3_Content" xml:space="preserve">
+    <value>Određene funkcije zahtevaju plaćanje. Sve takse nisu povratne, osim ako nije drugačije navedeno. Pretplatničke takse se naplaćuju unapred na periodičnoj osnovi. Možete otkazati pretplatu u bilo koje vreme, ali nećete dobiti povraćaj novca za trenutni obračunski period.</value>
+  </data>
+  <data name="Terms_Section4_Title" xml:space="preserve">
+    <value>4. Ponašanje korisnika</value>
+  </data>
+  <data name="Terms_Section4_Content" xml:space="preserve">
+    <value>Slažete se da nećete koristiti uslugu u bilo koju nezakonitu svrhu ili na način koji bi mogao naškoditi, oštetiti ili omalovažavati bilo koju drugu stranu. Nećete pokušavati da dobijete neovlašćen pristup bilo kom delu usluge, drugim korisničkim nalozima ili računarskim sistemima povezanim sa uslugom.</value>
+  </data>
+  <data name="Terms_Section5_Title" xml:space="preserve">
+    <value>5. Intelektualna svojina</value>
+  </data>
+  <data name="Terms_Section5_Content" xml:space="preserve">
+    <value>Sav sadržaj, zaštitni znakovi, logotipi i intelektualna svojina na MOTB su u našem vlasništvu ili su licencirani nama. Ne smete reprodukovati, distribuirati ili stvarati izvedena dela bez naše izričite pisane dozvole.</value>
+  </data>
+  <data name="Terms_Section6_Title" xml:space="preserve">
+    <value>6. Ograničenje odgovornosti</value>
+  </data>
+  <data name="Terms_Section6_Content" xml:space="preserve">
+    <value>MOTB neće biti odgovoran za bilo kakvu indirektnu, slučajnu, posebnu, posledičnu ili kaznenu štetu nastalu usled vašeg korišćenja ili nemogućnosti korišćenja usluge. Naša ukupna odgovornost neće premašiti iznos koji ste nam platili u dvanaest meseci pre podnošenja zahteva.</value>
+  </data>
+  <data name="Privacy_PageTitle" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
+  <data name="Privacy_Heading" xml:space="preserve">
+    <value>Politika privatnosti</value>
+  </data>
+  <data name="Privacy_LastUpdated" xml:space="preserve">
+    <value>Poslednje ažuriranje: januar 2025</value>
+  </data>
+  <data name="Privacy_Introduction" xml:space="preserve">
+    <value>U MOTB-u ozbiljno shvatamo vašu privatnost. Ova Politika privatnosti objašnjava kako prikupljamo, koristimo, otkrivamo i štitimo vaše informacije kada koristite našu uslugu.</value>
+  </data>
+  <data name="Privacy_Section1_Title" xml:space="preserve">
+    <value>1. Informacije koje prikupljamo</value>
+  </data>
+  <data name="Privacy_Section1_Content" xml:space="preserve">
+    <value>Prikupljamo informacije koje direktno pružite (ime, email, podaci o plaćanju), informacije koje se automatski prikupljaju (IP adresa, tip pregledača, podaci o uređaju) i informacije od trećih strana (provajderi autentifikacije, procesori plaćanja).</value>
+  </data>
+  <data name="Privacy_Section2_Title" xml:space="preserve">
+    <value>2. Kako koristimo vaše informacije</value>
+  </data>
+  <data name="Privacy_Section2_Content" xml:space="preserve">
+    <value>Koristimo vaše informacije da pružimo i održavamo našu uslugu, obrađujemo transakcije, šaljemo administrativne informacije, odgovaramo na upite, unapređujemo našu uslugu i ispunjavamo zakonske obaveze.</value>
+  </data>
+  <data name="Privacy_Section3_Title" xml:space="preserve">
+    <value>3. Deljenje i otkrivanje informacija</value>
+  </data>
+  <data name="Privacy_Section3_Content" xml:space="preserve">
+    <value>Ne prodajemo vaše lične informacije. Možemo deliti informacije sa provajderima usluga, radi zakonske usklađenosti, zaštite prava i bezbednosti, i u vezi sa poslovnim transferima. Zahtevamo od trećih strana da čuvaju poverljivost vaših informacija.</value>
+  </data>
+  <data name="Privacy_Section4_Title" xml:space="preserve">
+    <value>4. Bezbednost podataka</value>
+  </data>
+  <data name="Privacy_Section4_Content" xml:space="preserve">
+    <value>Primenujemo odgovarajuće tehničke i organizacione sigurnosne mere za zaštitu vaših informacija. Međutim, nijedan metod prenosa putem interneta nije 100% siguran. Ne možemo garantirati potpunu sigurnost.</value>
+  </data>
+  <data name="Privacy_Section5_Title" xml:space="preserve">
+    <value>5. Vaša prava</value>
+  </data>
+  <data name="Privacy_Section5_Content" xml:space="preserve">
+    <value>Imate pravo da pristupite, ažurirate ili izbrišete svoje lične informacije. Takođe možete protestovati protiv obrade, zatražiti prenos podataka i povući saglasnost. Kontaktirajte nas da ostvarite ova prava.</value>
+  </data>
+  <data name="Privacy_Section6_Title" xml:space="preserve">
+    <value>6. Kolačići i praćenje</value>
+  </data>
+  <data name="Privacy_Section6_Content" xml:space="preserve">
+    <value>Koristimo kolačiće i slične tehnologije praćenja kako bismo unapredili vaše iskustvo, analizirali upotrebu i personalizovali sadržaj. Možete kontrolisati podešavanja kolačića kroz postavke vašeg pregledača.</value>
+  </data>
+  <data name="Privacy_Contact" xml:space="preserve">
+    <value>Za pitanja ili nedoumice u vezi privatnosti, kontaktirajte nas na {0}</value>
+  </data>
+  <data name="HowToPlay_PageTitle" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="HowToPlay_Heading" xml:space="preserve">
+    <value>Kako igrati MOTM</value>
+  </data>
+  <data name="HowToPlay_Introduction" xml:space="preserve">
+    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na MOTB.</value>
+  </data>
+  <data name="HowToPlay_Step1_Title" xml:space="preserve">
+    <value>Korak 1: Kreirajte svoj nalog</value>
+  </data>
+  <data name="HowToPlay_Step1_Content" xml:space="preserve">
+    <value>Registrujte se sa svojom email adresom i kreirajte sigurnu lozinku. Verifikujte svoj email da aktivirate nalog i počnete da igrate.</value>
+  </data>
+  <data name="HowToPlay_Step2_Title" xml:space="preserve">
+    <value>Korak 2: Pridružite se ili kreirajte grupu</value>
+  </data>
+  <data name="HowToPlay_Step2_Content" xml:space="preserve">
+    <value>Pridružite se postojećoj javnoj grupi ili kreirajte svoju privatnu grupu. Pozovite prijatelje putem emaila da se takmiče zajedno. Grupe mogu učestvovati u više turnira istovremeno.</value>
+  </data>
+  <data name="HowToPlay_Step3_Title" xml:space="preserve">
+    <value>Korak 3: Pregledajte dostupne turnire</value>
+  </data>
+  <data name="HowToPlay_Step3_Content" xml:space="preserve">
+    <value>Istražite aktuelne, nadolazeće i prošle turnire. Filtrirajte po sportu, godini ili veličini žreba da pronađete turnire koji vas zanimaju.</value>
+  </data>
+  <data name="HowToPlay_Step4_Title" xml:space="preserve">
+    <value>Korak 4: Kreirajte svoj unos</value>
+  </data>
+  <data name="HowToPlay_Step4_Content" xml:space="preserve">
+    <value>Izaberite jedan od tri tipa unosa: Tradicionalni (odaberite pobednike za svako takmičenje), Fantazija (izaberite svoj tim iz snova), ili Nasumični izbor (neka sistem izabere za vas). Možete kreirati više unosa po turniru ako je dozvoljeno.</value>
+  </data>
+  <data name="HowToPlay_Step5_Title" xml:space="preserve">
+    <value>Korak 5: Napravite svoje izbore</value>
+  </data>
+  <data name="HowToPlay_Step5_Content" xml:space="preserve">
+    <value>Za tradicionalne unose, izaberite pobednika svake igre. Za fantazijske unose, izaberite timove u okviru vašeg budžeta. Pošaljite svoj unos pre roka turnira.</value>
+  </data>
+  <data name="HowToPlay_Scoring_Title" xml:space="preserve">
+    <value>Razumevanje bodovanja</value>
+  </data>
+  <data name="HowToPlay_Scoring_Content" xml:space="preserve">
+    <value>Poeni se dodeljuju za tačne prognoze. Kasnije runde obično dodeljuju više poena. Proverite specifična pravila bodovanja turnira za detalje o tome kako se poeni izračunavaju.</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Title" xml:space="preserve">
+    <value>Praćenje vašeg napretka</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Content" xml:space="preserve">
+    <value>Pogledajte real‑time Rang liste da vidite kako ste rangirani u odnosu na druge igrače. Pratite i individualne i grupne rezultate. Pratite učinak vaših unosa kako turniri napreduju.</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Title" xml:space="preserve">
+    <value>Planovi pretplate</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
+    <value>Besplatni nivo omogućava ograničen broj članova u grupi. Nadogradite na PerTournament ili neograničene planove za dodatne članove i premium funkcije. Lideri grupa upravljaju pretplatama za svoje grupe.</value>
+  </data>
+  <data name="HowToPlay_Tips_Title" xml:space="preserve">
+    <value>Saveti za uspeh</value>
+  </data>
+  <data name="HowToPlay_Tips_Content" xml:space="preserve">
+    <value>Istražite timove pre nego što napravite izbore. Razmotrite kreiranje više unosa sa različitim strategijama. Pošaljite unose ranije da izbegnete tehničke probleme u poslednjem trenutku. Uključite se sa članovima vaše grupe za prijatnije iskustvo.</value>
+  </data>
+  <data name="HowToPlay_Support_Title" xml:space="preserve">
+    <value>Treba li vam pomoć?</value>
+  </data>
+  <data name="HowToPlay_Support_Content" xml:space="preserve">
+    <value>Ako imate pitanja ili naiđete na probleme, kontaktirajte naš tim za podršku na {0}. Ovde smo da vam pomognemo da imate najbolje iskustvo sa turnirskim žrebom!</value>
+  </data>
+  <data name="Tooltip_NumberOfTeams" xml:space="preserve">
+    <value>Broj timova</value>
+  </data>
+  <data name="Tooltip_PercentageOfTournamentFinished" xml:space="preserve">
+    <value>Procenat završenog turnira</value>
+  </data>
+  <data name="Common_Teams" xml:space="preserve">
+    <value>Timovi</value>
+  </data>
+  <data name="Button_ResetFilters" xml:space="preserve">
+    <value>Resetuj filtere</value>
+  </data>
+  <data name="Public_Groups_PageTitle" xml:space="preserve">
+    <value>Grupe - MOTB</value>
+  </data>
+  <data name="Public_Groups_Heading" xml:space="preserve">
+    <value>Grupe</value>
+  </data>
+  <data name="Public_Tournaments_PageTitle" xml:space="preserve">
+    <value>Turniri - MOTB</value>
+  </data>
+  <data name="Public_Leaderboards_PageTitle" xml:space="preserve">
+    <value>Rang liste - MOTB</value>
+  </data>
+  <data name="Public_Bracket_PageTitle" xml:space="preserve">
+    <value>Turnirski žreb - MOTB</value>
+  </data>
+  <data name="Public_Bracket_Heading" xml:space="preserve">
+    <value>Turnirski žreb</value>
+  </data>
+  <data name="Label_GameType" xml:space="preserve">
+    <value>Tip igre</value>
+  </data>
+  <data name="Loading_PublicGroupsApp" xml:space="preserve">
+    <value>Učitavanje aplikacije javnih grupa...</value>
+  </data>
+  <data name="Loading_PublicGroupsData" xml:space="preserve">
+    <value>Učitavanje podataka javnih grupa...</value>
+  </data>
+  <data name="Loading_BracketView" xml:space="preserve">
+    <value>Učitavanje pregleda žreba...</value>
+  </data>
+  <data name="Loading_BracketData" xml:space="preserve">
+    <value>Učitavanje podataka žreba...</value>
+  </data>
+  <data name="Tooltip_GoToGroup" xml:space="preserve">
+    <value>Idi na grupu</value>
+  </data>
+  <data name="Tooltip_NumberOfMembersInGroup" xml:space="preserve">
+    <value>Broj članova u grupi</value>
+  </data>
+  <data name="Tooltip_GroupLeaderboardPosition" xml:space="preserve">
+    <value>Pozicija grupe na rang listi</value>
+  </data>
+  <data name="Placeholder_ChartIcon" xml:space="preserve">
+    <value>Ikona grafikona</value>
+  </data>
+  <data name="Subscription_PageTitle" xml:space="preserve">
+    <value>Nadogradi pretplatu</value>
+  </data>
+  <data name="Subscription_UpgradeFromFree_Heading" xml:space="preserve">
+    <value>Opcije nadogradnje iz besplatnog</value>
+  </data>
+  <data name="Subscription_UpgradeFromStandard_Heading" xml:space="preserve">
+    <value>Opcije nadogradnje iz standardnog</value>
+  </data>
+  <data name="Subscription_UpgradeNoTournament_Heading" xml:space="preserve">
+    <value>Opcije nadogradnje iz besplatnog</value>
+  </data>
+  <data name="Label_Pricing" xml:space="preserve">
+    <value>Cenovnik</value>
+  </data>
+  <data name="Subscription_UnlimitedMembers" xml:space="preserve">
+    <value>Neograničeni članovi</value>
+  </data>
+  <data name="Subscription_MembersUpTo" xml:space="preserve">
+    <value>Članova do</value>
+  </data>
+  <data name="Tooltip_SelectSubscriptionType" xml:space="preserve">
+    <value>Izaberi tip pretplate</value>
+  </data>
+  <data name="Button_Upgrade" xml:space="preserve">
+    <value>Nadogradi</value>
+  </data>
+  <data name="Tooltip_Upgrade" xml:space="preserve">
+    <value>Nadogradi</value>
+  </data>
+  <data name="Loading_SubscriptionUpgradeApp" xml:space="preserve">
+    <value>Učitavanje aplikacije nadogradnje pretplate...</value>
+  </data>
+  <data name="Entry_LoadingFantasyEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za fantazijski unos...</value>
+  </data>
+  <data name="Entry_LoadingFantasyEntryData" xml:space="preserve">
+    <value>Učitavanje podataka fantazijskog unosa...</value>
+  </data>
+  <data name="Entry_LoadingRandomPickEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za nasumični izbor unosa...</value>
+  </data>
+  <data name="Entry_LoadingRandomPickEntryData" xml:space="preserve">
+    <value>Učitavanje podataka nasumičnog izbora unosa...</value>
+  </data>
+  <data name="Entry_LoadingTraditionalEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije za tradicionalni unos...</value>
+  </data>
+  <data name="Entry_LoadingTraditionalEntryData" xml:space="preserve">
+    <value>Učitavanje podataka tradicionalnog unosa...</value>
+  </data>
+  <data name="Entry_LoadingEntries" xml:space="preserve">
+    <value>Učitavanje unosa...</value>
+  </data>
+  <data name="Entry_LoadingBracket" xml:space="preserve">
+    <value>Učitavanje žreba...</value>
+  </data>
+  <data name="Entry_Button_PickForMe" xml:space="preserve">
+    <value>Izaberi za mene</value>
+  </data>
+  <data name="Entry_Button_ToMyEntries" xml:space="preserve">
+    <value>Ka mojim unosima</value>
+  </data>
+  <data name="Button_MoreEllipsis" xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="Button_Details" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Entry_Tooltip_SelectTeamsUpToBudget" xml:space="preserve">
+    <value>Izaberi timove do dozvoljenog budžeta</value>
+  </data>
+  <data name="Entry_Tooltip_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Entry_Tooltip_AddTeamNotAllowed" xml:space="preserve">
+    <value>Dodavanje tima nije dozvoljeno</value>
+  </data>
+  <data name="Entry_Tooltip_RemoveAllTeams" xml:space="preserve">
+    <value>Ukloni sve timove</value>
+  </data>
+  <data name="Entry_Tooltip_RemoveAllTeamsNotAllowed" xml:space="preserve">
+    <value>Uklanjanje svih timova nije dozvoljeno</value>
+  </data>
+  <data name="Entry_Tooltip_RemoveTeam" xml:space="preserve">
+    <value>Ukloni tim</value>
+  </data>
+  <data name="Entry_Tooltip_RemoveTeamNotAllowed" xml:space="preserve">
+    <value>Uklanjanje tima nije dozvoljeno</value>
+  </data>
+  <data name="Tooltip_Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Entry_Tooltip_SelectFantasyEntry" xml:space="preserve">
+    <value>Izaberi fantazijski unos</value>
+  </data>
+  <data name="Entry_Tooltip_PickForMeNotAllowed" xml:space="preserve">
+    <value>Izbor za mene nije dozvoljen</value>
+  </data>
+  <data name="Entry_Tooltip_CopyExistingEntry" xml:space="preserve">
+    <value>Kopiraj postojeći unos</value>
+  </data>
+  <data name="Entry_Tooltip_CopyExistingEntryNotAllowed" xml:space="preserve">
+    <value>Kopiranje postojećeg unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_Tooltip_GoToMyEntries" xml:space="preserve">
+    <value>Idi na moje unose</value>
+  </data>
+  <data name="Entry_Tooltip_SaveEntry" xml:space="preserve">
+    <value>Sačuvaj unos</value>
+  </data>
+  <data name="Entry_Tooltip_SaveEntryNotAllowed" xml:space="preserve">
+    <value>Čuvanje unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_Tooltip_RandomlySelectTeam" xml:space="preserve">
+    <value>Nasumično izaberi tim</value>
+  </data>
+  <data name="Entry_Tooltip_SaveRandomPickEntry" xml:space="preserve">
+    <value>Sačuvaj nasumični izbor unosa</value>
+  </data>
+  <data name="Entry_Tooltip_RandomPickEntrySaveNotAllowed" xml:space="preserve">
+    <value>Čuvanje nasumičnog izbora unosa nije dozvoljeno</value>
+  </data>
+  <data name="Entry_Tooltip_SelectEntry" xml:space="preserve">
+    <value>Izaberi unos</value>
+  </data>
+  <data name="Entry_Tooltip_EntryViewNotAllowed" xml:space="preserve">
+    <value>Pregled unosa nije dozvoljen</value>
+  </data>
+  <data name="Entry_Tooltip_EditEntry" xml:space="preserve">
+    <value>Uredi unos</value>
+  </data>
+  <data name="Entry_Tooltip_DeleteEntry" xml:space="preserve">
+    <value>Obriši unos</value>
+  </data>
+  <data name="Entry_Tooltip_ViewEntryDetails" xml:space="preserve">
+    <value>Pogledaj detalje unosa</value>
+  </data>
+  <data name="Entry_Heading_FantasyTournamentEntry" xml:space="preserve">
+    <value>Fantazijski turnirski unos</value>
+  </data>
+  <data name="Entry_Heading_RandomPickTournamentEntry" xml:space="preserve">
+    <value>Nasumični izbor turnirskog unosa</value>
+  </data>
+  <data name="Entry_Heading_TraditionalTournamentEntry" xml:space="preserve">
+    <value>Tradicionalni turnirski unos</value>
+  </data>
+  <data name="Entry_Heading_TeamSelected" xml:space="preserve">
+    <value>Tim je izabran</value>
+  </data>
+  <data name="Entry_Label_Overall" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="Entry_Label_SEC" xml:space="preserve">
+    <value>sek</value>
+  </data>
+  <data name="Entry_Label_Teams" xml:space="preserve">
+    <value>timovi</value>
+  </data>
+  <data name="Entry_Label_Team" xml:space="preserve">
+    <value>tim</value>
+  </data>
+  <data name="Entry_Label_Value" xml:space="preserve">
+    <value>vrednost:</value>
+  </data>
+  <data name="Entry_Label_Public" xml:space="preserve">
+    <value>javno</value>
+  </data>
+  <data name="Entry_Label_Private" xml:space="preserve">
+    <value>privatno</value>
+  </data>
+  <data name="Entry_Modal_FantasyEntriesForTournament" xml:space="preserve">
+    <value>Fantazijski unosi za turnir</value>
+  </data>
+  <data name="Entry_Modal_TraditionalEntriesForTournament" xml:space="preserve">
+    <value>Tradicionalni unosi za turnir</value>
+  </data>
+  <data name="Entry_Tooltip_Seed" xml:space="preserve">
+    <value>Seme:</value>
+  </data>
+  <data name="Entry_Tooltip_ConferenceRecord" xml:space="preserve">
+    <value>Rekord konferencije:</value>
+  </data>
+  <data name="Entry_Tooltip_OverallRecord" xml:space="preserve">
+    <value>Ukupni rekord:</value>
+  </data>
+  <data name="Entry_Tooltip_Versus" xml:space="preserve">
+    <value>vs</value>
+  </data>
+  <data name="Entry_Message_SubscriptionNotActive" xml:space="preserve">
+    <value>Pretplata nije aktivna</value>
+  </data>
+  <data name="Bracket_Loading_App" xml:space="preserve">
+    <value>Učitavanje aplikacije turnirskog žreba...</value>
+  </data>
+  <data name="Bracket_Loading_Data" xml:space="preserve">
+    <value>Učitavanje podataka turnirskog žreba...</value>
+  </data>
+  <data name="Bracket_Tooltip_JoinNow" xml:space="preserve">
+    <value>Pridruži se odmah</value>
+  </data>
+  <data name="Bracket_Tooltip_ViewLeaderboard" xml:space="preserve">
+    <value>Prikaži rang listu</value>
+  </data>
+  <data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
+    <value>Majstor zagrade</value>
+  </data>
+  <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
+    <value>Vaša krajnja destinacija za turnirski izazov!</value>
+  </data>
+  <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
+    <value>Dobrodošli u uzbudljiv svet Master of the Bracket, gde uzbuđenje sezone turnira susreće strategiju predviđanja žrebova! Naša platforma nudi tri uzbudljiva tipa igre, svaki osmišljen da zadovolji različite preference i nivoe veština.</value>
+  </data>
+  <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
+    <value>Pridružite se Master of the Bracket za neuporedivo iskustvo turnira, gde se strategija, intuicija i sreća sudaraju i stvaraju ultimativnu gaming avanturu. Bilo da ste iskusni veteran žrebova ili povremeni fan, postoji tip igre za svakoga. Ne propustite šansu da osvojite veliko i dokažete svoj status pravog Master of the Bracket i neka igre počnu!</value>
+  </data>
+  <data name="Placeholder_BracketImage" xml:space="preserve">
+    <value>Slika žreb</value>
+  </data>
+  <data name="Tooltip_CloseModal" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Marketing_Pricing_MainHeading" xml:space="preserve">
+    <value>Više opcija cena</value>
+  </data>
+  <data name="Marketing_Pricing_SubHeading" xml:space="preserve">
+    <value>Izaberite način na koji želite da igrate</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Heading" xml:space="preserve">
+    <value>Besplatno</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Description" xml:space="preserve">
+    <value>Igraj besplatno u zvaničnim turnirima i javnim grupama. Besplatne privatne grupe do 4 člana.</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Price" xml:space="preserve">
+    <value>BESPLATNO</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Feature1" xml:space="preserve">
+    <value>Zvanični turniri</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Feature2" xml:space="preserve">
+    <value>Javne i privatne grupe (do 4 člana)</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Feature3" xml:space="preserve">
+    <value>Bilo koji turnir</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Feature4" xml:space="preserve">
+    <value>Bilo koji režim igre</value>
+  </data>
+  <data name="Marketing_Pricing_Free_Button" xml:space="preserve">
+    <value>Igraj besplatno</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Heading" xml:space="preserve">
+    <value>Neograničeno</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Badge" xml:space="preserve">
+    <value>Najpopularnije</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Description" xml:space="preserve">
+    <value>Neograničeno sve</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Price" xml:space="preserve">
+    <value>$12</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_PricePeriod" xml:space="preserve">
+    <value>Godina</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Feature1" xml:space="preserve">
+    <value>Neograničene privatne grupe</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Feature2" xml:space="preserve">
+    <value>Neograničeni turniri</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Feature3" xml:space="preserve">
+    <value>Neograničeni modeli igara</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Feature4" xml:space="preserve">
+    <value>Neograničeni članovi</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Feature5" xml:space="preserve">
+    <value>Neograničena zabava</value>
+  </data>
+  <data name="Marketing_Pricing_Unlimited_Button" xml:space="preserve">
+    <value>Pretplatite se sada</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Heading" xml:space="preserve">
+    <value>Po turniru</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Description" xml:space="preserve">
+    <value>Kupite neograničen pristup po turniru za privatnu grupu</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Price" xml:space="preserve">
+    <value>$5</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_PricePeriod" xml:space="preserve">
+    <value>Turniri</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Feature1" xml:space="preserve">
+    <value>Jedna privatna grupa</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Feature2" xml:space="preserve">
+    <value>Neograničeni članovi</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Feature3" xml:space="preserve">
+    <value>Jedan turnir</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Feature4" xml:space="preserve">
+    <value>Jedan režim igre</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Feature5" xml:space="preserve">
+    <value>Bez dodatnih troškova</value>
+  </data>
+  <data name="Marketing_Pricing_PerTournament_Button" xml:space="preserve">
+    <value>Plati sada</value>
+  </data>
+  <data name="Tooltip_PlayFree" xml:space="preserve">
+    <value>Igraj besplatno</value>
+  </data>
+  <data name="Tooltip_SubscribeNow" xml:space="preserve">
+    <value>Pretplati se odmah</value>
+  </data>
+  <data name="Tooltip_Subscription" xml:space="preserve">
+    <value>Pretplata: {0}/{1}</value>
+  </data>
+  <data name="Tooltip_PayNow" xml:space="preserve">
+    <value>Plati odmah</value>
+  </data>
+  <data name="Label_Players" xml:space="preserve">
+    <value>Igrači</value>
+  </data>
+  <data name="Label_Scores" xml:space="preserve">
+    <value>Rezultati</value>
+  </data>
+  <data name="Label_URLPrefix" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Button_BackToGroups" xml:space="preserve">
+    <value>Nazad na grupe</value>
+  </data>
+  <data name="Loading_GroupLeaderboardApp" xml:space="preserve">
+    <value>Učitavanje aplikacije grupne Rang liste...</value>
+  </data>
+  <data name="Loading_BracketApp" xml:space="preserve">
+    <value>Učitavanje aplikacije žreba...</value>
+  </data>
+  <data name="Admin_Heading_RandomPickTournamentEntry" xml:space="preserve">
+    <value>Unos turnira nasumičnog izbira</value>
+  </data>
+  <data name="Admin_Heading_TeamSelected" xml:space="preserve">
+    <value>Tim izabran</value>
+  </data>
+  <data name="Admin_Heading_TraditionalTournamentEntry" xml:space="preserve">
+    <value>Tradicionalni unos turnira</value>
+  </data>
+  <data name="Admin_Heading_Seed" xml:space="preserve">
+    <value>Sej</value>
+  </data>
+  <data name="Admin_Heading_ConferenceRecord" xml:space="preserve">
+    <value>Zapis konferencije</value>
+  </data>
+  <data name="Admin_Heading_OverallRecord" xml:space="preserve">
+    <value>Ukupni zapis</value>
+  </data>
+  <data name="Admin_Heading_Score" xml:space="preserve">
+    <value>Rezultat</value>
+  </data>
+  <data name="Admin_Message_SubscriptionNotActive" xml:space="preserve">
+    <value>Pretplata nije aktivna za ovaj unos</value>
+  </data>
+  <data name="Admin_Button_ToAllEntries" xml:space="preserve">
+    <value>Na sve unose</value>
+  </data>
+  <data name="Admin_Button_BackToEntries" xml:space="preserve">
+    <value>Nazad na unose</value>
+  </data>
+  <data name="Admin_Button_BackToBrackets" xml:space="preserve">
+    <value>Nazad na žrebove</value>
+  </data>
+  <data name="Admin_Button_SaveBracket" xml:space="preserve">
+    <value>Sačuvaj žreb</value>
+  </data>
+  <data name="Admin_Button_ViewBracket" xml:space="preserve">
+    <value>Pogledaj žreb</value>
+  </data>
+  <data name="Admin_Button_EditScores" xml:space="preserve">
+    <value>Uredi rezultate</value>
+  </data>
+  <data name="Admin_Label_EntryName" xml:space="preserve">
+    <value>Naziv unosa</value>
+  </data>
+  <data name="Admin_Label_TournamentName" xml:space="preserve">
+    <value>Naziv turnira</value>
+  </data>
+  <data name="Admin_Label_GroupName" xml:space="preserve">
+    <value>Naziv grupe</value>
+  </data>
+  <data name="Admin_Label_Owner" xml:space="preserve">
+    <value>Vlasnik</value>
+  </data>
+  <data name="Admin_Label_Points" xml:space="preserve">
+    <value>Poeni</value>
+  </data>
+  <data name="Loading_GroupLeaderboardData" xml:space="preserve">
+    <value>Učitavanje podataka grupne Rang liste...</value>
+  </data>
+  <data name="Admin_Heading_TournamentBracketView" xml:space="preserve">
+    <value>Pregled žreba turnira</value>
+  </data>
+  <data name="Admin_Heading_BracketScoresWinners" xml:space="preserve">
+    <value>Rezultati žreba i pobednici</value>
+  </data>
+  <data name="Admin_Button_BackToTournamentCreate" xml:space="preserve">
+    <value>Nazad na kreiranje turnira</value>
+  </data>
+  <data name="Admin_Heading_PrivacyPolicyPage" xml:space="preserve">
+    <value>Stranica politike privatnosti</value>
+  </data>
+  <data name="Admin_Heading_TermsAndConditionsPage" xml:space="preserve">
+    <value>Stranica uslova i odredbi</value>
+  </data>
+  <data name="Error_AccessDeniedMessage" xml:space="preserve">
+    <value>Pristup odbijen!</value>
+  </data>
+  <data name="Public_LatestScores" xml:space="preserve">
+    <value>Najnoviji rezultati</value>
+  </data>
+  <data name="Public_PlayerScores" xml:space="preserve">
+    <value>Rezultati igrača</value>
+  </data>
+  <data name="Common_LoadingTeamApp" xml:space="preserve">
+    <value>Učitavanje aplikacije tima...</value>
+  </data>
+  <data name="Common_LoadingTeamData" xml:space="preserve">
+    <value>Učitavanje podataka tima...</value>
+  </data>
+  <data name="Common_LoadingSettingApp" xml:space="preserve">
+    <value>Učitavanje aplikacije podešavanja...</value>
+  </data>
+  <data name="Common_LoadingSettingData" xml:space="preserve">
+    <value>Učitavanje podataka podešavanja...</value>
+  </data>
+  <data name="Common_LoadingGroupMessagesApp" xml:space="preserve">
+    <value>Učitavanje aplikacije poruka grupe...</value>
+  </data>
+  <data name="Common_LoadingGroupMessagesData" xml:space="preserve">
+    <value>Učitavanje podataka poruka grupe...</value>
+  </data>
+  <data name="Common_LoadingOfficialTournamentMessagesApp" xml:space="preserve">
+    <value>Učitavanje aplikacije zvaničnih poruka turnira...</value>
+  </data>
+  <data name="Common_LoadingOfficialTournamentMessagesData" xml:space="preserve">
+    <value>Učitavanje podataka zvaničnih poruka turnira...</value>
+  </data>
+  <data name="Common_LoadingGroup" xml:space="preserve">
+    <value>Učitavanje grupe...</value>
+  </data>
+  <data name="Admin_Label_Pricing" xml:space="preserve">
+    <value>Cenovnik</value>
+  </data>
+  <data name="Group_Pricing_1to4Members" xml:space="preserve">
+    <value>1-4 člana</value>
+  </data>
+  <data name="Group_Pricing_UnlimitedTournaments" xml:space="preserve">
+    <value>Neograničeni turniri</value>
+  </data>
+  <data name="Group_Pricing_UnlimitedMembers" xml:space="preserve">
+    <value>Neograničeni članovi</value>
+  </data>
+  <data name="Group_Pricing_UnlimitedEverything" xml:space="preserve">
+    <value>Neograničeno sve</value>
+  </data>
+  <data name="Group_Button_SaveGroup" xml:space="preserve">
+    <value>Sačuvaj grupu</value>
+  </data>
+  <data name="Common_LoadingMessageApp" xml:space="preserve">
+    <value>Učitavanje aplikacije poruke...</value>
+  </data>
+  <data name="Common_LoadingMessageData" xml:space="preserve">
+    <value>Učitavanje podataka poruke...</value>
+  </data>
+  <data name="Table_Message" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Table_CreatedDate" xml:space="preserve">
+    <value>Datum kreiranja</value>
+  </data>
+  <data name="Group_Label_SelectTournament" xml:space="preserve">
+    <value>Izaberite turnir:</value>
+  </data>
+  <data name="Group_Placeholder_SelectTournament" xml:space="preserve">
+    <value>Izaberite turnir</value>
+  </data>
+  <data name="Group_Label_SelectGameType" xml:space="preserve">
+    <value>Izaberite tip igre:</value>
+  </data>
+  <data name="Group_Placeholder_SelectGameType" xml:space="preserve">
+    <value>Izaberite tip igre</value>
+  </data>
+  <data name="Group_Label_IsOfficial" xml:space="preserve">
+    <value>Da li je zvanična grupa?</value>
+  </data>
+  <data name="Group_NumberOfMembers" xml:space="preserve">
+    <value>Broj članova grupe</value>
+  </data>
+  <data name="Common_LoadingFantasyEntryApp" xml:space="preserve">
+    <value>Učitavanje aplikacije fantazijskog unosa...</value>
+  </data>
+  <data name="Common_LoadingFantasyEntryData" xml:space="preserve">
+    <value>Učitavanje podataka fantazijskog unosa...</value>
+  </data>
+  <data name="Entry_Button_ToAllEntries" xml:space="preserve">
+    <value>Ka svim unosima</value>
+  </data>
+  <data name="Common_LoadingTournamentToTeamApp" xml:space="preserve">
+    <value>Učitavanje aplikacije TournamentToTeam...</value>
+  </data>
+  <data name="Common_LoadingTournamentToTeamData" xml:space="preserve">
+    <value>Učitavanje podataka TournamentToTeam...</value>
+  </data>
+  <data name="Admin_DetailsOfTournamentToTeam" xml:space="preserve">
+    <value>Detalji TournamentToTeam</value>
+  </data>
+  <data name="Admin_BackToTournamentToTeams" xml:space="preserve">
+    <value>Nazad na TournamentToTeams</value>
+  </data>
+  <data name="Error_InitializationFailed" xml:space="preserve">
+    <value>Inicijalizacija nije uspela</value>
+  </data>
+  <data name="Error_DataFetchFailed" xml:space="preserve">
+    <value>Preuzimanje podataka nije uspelo</value>
+  </data>
+  <data name="Error_DeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspelo</value>
+  </data>
+  <data name="Error_DeleteElementNotInList" xml:space="preserve">
+    <value>Lista ne sadrži element</value>
+  </data>
+  <data name="PageTitle_TournamentDetails" xml:space="preserve">
+    <value>Detalji turnira</value>
+  </data>
+  <data name="Admin_Heading_DetailsOfTournament" xml:space="preserve">
+    <value>Detalji turnira</value>
+  </data>
+  <data name="Admin_Link_BackToTournamentsTitle" xml:space="preserve">
+    <value>Nazad na turnire</value>
+  </data>
+  <data name="Tooltip_SendMessage" xml:space="preserve">
+    <value>Pošalji poruku</value>
+  </data>
+  <data name="Alt_AvatarImage" xml:space="preserve">
+    <value>Slika avatara</value>
+  </data>
+  <data name="Admin_Heading_CreateCountry" xml:space="preserve">
+    <value>Kreiraj zemlju</value>
+  </data>
+  <data name="Admin_Tooltip_BackToCountries" xml:space="preserve">
+    <value>Nazad na zemlje</value>
+  </data>
+  <data name="Admin_Tooltip_SaveCountry" xml:space="preserve">
+    <value>Sačuvaj zemlju</value>
+  </data>
+  <data name="Public_Label_Final" xml:space="preserve">
+    <value>Finale</value>
+  </data>
+  <data name="Aria_SlideNumber" xml:space="preserve">
+    <value>Slajd {0}</value>
+  </data>
+  <data name="Alt_BannerImage" xml:space="preserve">
+    <value>Slika banera</value>
+  </data>
+  <data name="Label_Points_Short" xml:space="preserve">
+    <value>Poeni</value>
+  </data>
+  <data name="Admin_PageTitle_CreateSetting" xml:space="preserve">
+    <value>Kreiraj postavku</value>
+  </data>
+  <data name="Admin_PageTitle_EditSetting" xml:space="preserve">
+    <value>Uredi postavku</value>
+  </data>
+  <data name="Admin_Heading_CreateSetting" xml:space="preserve">
+    <value>Kreiraj postavku</value>
+  </data>
+  <data name="Admin_Heading_EditSetting" xml:space="preserve">
+    <value>Uredi postavku</value>
+  </data>
+  <data name="Admin_Tooltip_BackToSettings" xml:space="preserve">
+    <value>Nazad na postavke</value>
+  </data>
+  <data name="Admin_Tooltip_Cancel" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="Admin_Tooltip_Save" xml:space="preserve">
+    <value>Sačuvaj</value>
+  </data>
+  <data name="Admin_Tooltip_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Admin_PageTitle_TournamentEditWinners" xml:space="preserve">
+    <value>Turnir - Uredi pobedničke timove</value>
+  </data>
+  <data name="Loading_TournamentWinnerSelectionApp" xml:space="preserve">
+    <value>Učitavanje aplikacije izbora pobednika turnira...</value>
+  </data>
+  <data name="Loading_TournamentWinnerSelectionData" xml:space="preserve">
+    <value>Učitavanje podataka izbora pobednika turnira...</value>
+  </data>
+  <data name="Admin_Heading_TournamentEditWinners" xml:space="preserve">
+    <value>Uredi pobedničke timove</value>
+  </data>
+  <data name="Admin_Tooltip_GoToInitialPosition" xml:space="preserve">
+    <value>Idi na početni položaj timova</value>
+  </data>
+  <data name="Button_GoToInitialPosition" xml:space="preserve">
+    <value>Idi na početnu poziciju timova</value>
+  </data>
+  <data name="Admin_Tooltip_SaveBracket" xml:space="preserve">
+    <value>Sačuvaj žreb</value>
+  </data>
+  <data name="Button_SaveBracket" xml:space="preserve">
+    <value>Sačuvaj žreb</value>
+  </data>
+  <data name="Admin_Heading_EditMessage" xml:space="preserve">
+    <value>Uredi poruku</value>
+  </data>
+  <data name="Label_Group" xml:space="preserve">
+    <value>Grupa</value>
+  </data>
+  <data name="Select_Group" xml:space="preserve">
+    <value>-- Izaberite grupu --</value>
+  </data>
+  <data name="Admin_Tooltip_BackToMessages" xml:space="preserve">
+    <value>Nazad na poruke</value>
+  </data>
+  <data name="Admin_Tooltip_SaveMessage" xml:space="preserve">
+    <value>Sačuvaj poruku</value>
+  </data>
+  <data name="Button_SaveMessage" xml:space="preserve">
+    <value>Sačuvaj poruku</value>
+  </data>
+  <data name="Admin_Heading_EditCountry" xml:space="preserve">
+    <value>Uredi zemlju</value>
+  </data>
+  <data name="Button_SaveCountry" xml:space="preserve">
+    <value>Sačuvaj zemlju</value>
+  </data>
+  <data name="Admin_Heading_BracketCreate" xml:space="preserve">
+    <value>Kreiranje žreba</value>
+  </data>
+  <data name="Admin_Tooltip_GoToView" xml:space="preserve">
+    <value>Idi na pregled</value>
+  </data>
+  <data name="Button_GoToView" xml:space="preserve">
+    <value>Idi na prikaz</value>
+  </data>
+  <data name="Admin_Tooltip_GoToScoresWinners" xml:space="preserve">
+    <value>Idi na rezultate i pobednike</value>
+  </data>
+  <data name="Button_GoToScoresWinners" xml:space="preserve">
+    <value>Idi na rezultate i pobednike</value>
+  </data>
+  <data name="Admin_Heading_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Admin_Tooltip_Public" xml:space="preserve">
+    <value>Javno</value>
+  </data>
+  <data name="Admin_Tooltip_Private" xml:space="preserve">
+    <value>Privatno</value>
+  </data>
+  <data name="Table_PhoneCode" xml:space="preserve">
+    <value>Pozivni kod</value>
+  </data>
+  <data name="Label_Tournament" xml:space="preserve">
+    <value>Turnir:</value>
+  </data>
+  <data name="Label_MaxEntries" xml:space="preserve">
+    <value>Maks. unosa:</value>
+  </data>
+  <data name="Label_TotalEntries" xml:space="preserve">
+    <value>Ukupno unosa:</value>
+  </data>
+  <data name="Label_TotalPlayers" xml:space="preserve">
+    <value>Ukupno igrača:</value>
+  </data>
+  <data name="Admin_Tooltip_SaveBanner" xml:space="preserve">
+    <value>Sačuvaj baner</value>
+  </data>
+  <data name="Group_Tooltip_BackToGroups" xml:space="preserve">
+    <value>Nazad na grupe</value>
+  </data>
+  <data name="Label_PossiblePoints" xml:space="preserve">
+    <value>Mogući poeni</value>
+  </data>
+  <data name="Select_Tournament" xml:space="preserve">
+    <value>Izaberite turnir</value>
+  </data>
+  <data name="Select_GameType" xml:space="preserve">
+    <value>Izaberite tip igre</value>
+  </data>
+  <data name="Tooltip_Free" xml:space="preserve">
+    <value>BESPLATNO</value>
+  </data>
+  <data name="Tooltip_TournamentPaid" xml:space="preserve">
+    <value>Turnir je plaćen.</value>
+  </data>
+  <data name="Tooltip_TournamentNotPaid" xml:space="preserve">
+    <value>Turnir nije plaćen.</value>
+  </data>
+  <data name="Loading_Bracket" xml:space="preserve">
+    <value>Učitavanje žreba...</value>
+  </data>
+  <data name="Tooltip_Search" xml:space="preserve">
+    <value>Pretraga</value>
+  </data>
+  <data name="Table_StatisticType" xml:space="preserve">
+    <value>Tip statistike</value>
+  </data>
+  <data name="Tooltip_Filter" xml:space="preserve">
+    <value>Filtriraj</value>
+  </data>
+  <data name="Common_Fantasy" xml:space="preserve">
+    <value>Fantazija</value>
+  </data>
+  <data name="Common_Traditional" xml:space="preserve">
+    <value>Tradicionalno</value>
+  </data>
+  <data name="Admin_Heading_DetailsOfGroup" xml:space="preserve">
+    <value>Detalji grupe</value>
+  </data>
+  <data name="Tooltip_Public" xml:space="preserve">
+    <value>Javno</value>
+  </data>
+  <data name="Tooltip_Private" xml:space="preserve">
+    <value>Privatno</value>
+  </data>
+  <data name="Table_ShortName" xml:space="preserve">
+    <value>Kratko ime</value>
+  </data>
+  <data name="Tooltip_BackToGroups" xml:space="preserve">
+    <value>Nazad na grupe</value>
+  </data>
+  <data name="Button_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Tooltip_CreateGroup" xml:space="preserve">
+    <value>Kreiraj grupu</value>
+  </data>
+  <data name="Button_JoinGroup" xml:space="preserve">
+    <value>Pridruži se grupi</value>
+  </data>
+  <data name="Tooltip_JoinGroup" xml:space="preserve">
+    <value>Pridruži se grupi</value>
+  </data>
+  <data name="Common_NA" xml:space="preserve">
+    <value>N/A</value>
+  </data>
+  <data name="Admin_PageTitle_EditTournament" xml:space="preserve">
+    <value>Uredi turnir</value>
+  </data>
+  <data name="Admin_Heading_CreateEditTournament" xml:space="preserve">
+    <value>{0} turnir</value>
+  </data>
+  <data name="Common_Create" xml:space="preserve">
+    <value>Kreiraj</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="Select_Sport" xml:space="preserve">
+    <value>-- Izaberite sport --</value>
+  </data>
+  <data name="Select_BracketSize" xml:space="preserve">
+    <value>-- Izaberite veličinu žreba --</value>
+  </data>
+  <data name="Tournament_TeamsStructure" xml:space="preserve">
+    <value>{0} struktura timova</value>
+  </data>
+  <data name="Tooltip_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Table_Conference" xml:space="preserve">
+    <value>Konferencija</value>
+  </data>
+  <data name="Table_ConferenceRecord" xml:space="preserve">
+    <value>Konferencijski rekord</value>
+  </data>
+  <data name="Table_OverallRecord" xml:space="preserve">
+    <value>Ukupni rekord</value>
+  </data>
+  <data name="Table_FantasyValue" xml:space="preserve">
+    <value>Fantazijska vrednost</value>
+  </data>
+  <data name="Tooltip_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="Tooltip_Delete" xml:space="preserve">
+    <value>Obriši</value>
+  </data>
+  <data name="Admin_Heading_SelectPlayableGameTypes" xml:space="preserve">
+    <value>Odaberi tipove igara koje se mogu igrati</value>
+  </data>
+  <data name="Admin_Heading_OfficialTournaments" xml:space="preserve">
+    <value>Zvanični turniri</value>
+  </data>
+  <data name="Label_Traditional" xml:space="preserve">
+    <value>Tradicionalni</value>
+  </data>
+  <data name="Tooltip_TraditionalCheckbox" xml:space="preserve">
+    <value>Tradicionalni potvrdni okvir</value>
+  </data>
+  <data name="Label_ShowTeamRecords" xml:space="preserve">
+    <value>Prikaži zapise tima</value>
+  </data>
+  <data name="Tooltip_TraditionalShowTeamRecordsCheckbox" xml:space="preserve">
+    <value>Tradicionalni potvrdni okvir za prikaz timskih zapisa</value>
+  </data>
+  <data name="Label_Fantasy" xml:space="preserve">
+    <value>Fantazija</value>
+  </data>
+  <data name="Tooltip_FantasyCheckbox" xml:space="preserve">
+    <value>Fantazijski potvrdni okvir</value>
+  </data>
+  <data name="Label_RandomPick" xml:space="preserve">
+    <value>Nasumični izbor</value>
+  </data>
+  <data name="Tooltip_RandomPickCheckbox" xml:space="preserve">
+    <value>Potvrdni okvir nasumičnog izbora</value>
+  </data>
+  <data name="Label_GroupTraditional" xml:space="preserve">
+    <value>Grupna tradicionalna</value>
+  </data>
+  <data name="Tooltip_GroupTraditionalCheckbox" xml:space="preserve">
+    <value>Grupni tradicionalni potvrdni okvir</value>
+  </data>
+  <data name="Label_GroupFantasy" xml:space="preserve">
+    <value>Grupna fantazija</value>
+  </data>
+  <data name="Tooltip_GroupFantasyCheckbox" xml:space="preserve">
+    <value>Grupni fantazijski potvrdni okvir</value>
+  </data>
+  <data name="Tooltip_GoToTournaments" xml:space="preserve">
+    <value>Idi na turnire</value>
+  </data>
+  <data name="Link_GoToTournaments" xml:space="preserve">
+    <value>Idi na turnire</value>
+  </data>
+  <data name="Tooltip_GoToBracketSVG" xml:space="preserve">
+    <value>Idi na žreb SVG</value>
+  </data>
+  <data name="Link_GoToBracketSVG" xml:space="preserve">
+    <value>Idi na žreb SVG</value>
+  </data>
+  <data name="Tooltip_GoToBracketHTML" xml:space="preserve">
+    <value>Idi na žreb HTML</value>
+  </data>
+  <data name="Link_GoToBracketHTML" xml:space="preserve">
+    <value>Idi na žreb HTML</value>
+  </data>
+  <data name="Modal_ConfirmDelete" xml:space="preserve">
+    <value>Potvrdi brisanje</value>
+  </data>
+  <data name="Modal_ConfirmDeleteTournamentMessage" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete turnir {0}?</value>
+  </data>
+  <data name="Tooltip_DeleteYes" xml:space="preserve">
+    <value>Obriši DA</value>
+  </data>
+  <data name="Tooltip_DeleteIncompleteBrackets" xml:space="preserve">
+    <value>Obriši nekompletni žreb</value>
+  </data>
+  <data name="Label_Yes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="Tooltip_DeleteNo" xml:space="preserve">
+    <value>Obriši NE</value>
+  </data>
+  <data name="Label_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Tooltip_BackToDashboard" xml:space="preserve">
+    <value>Nazad na kontrolnu tablu</value>
+  </data>
+  <data name="Link_BackToDashboard" xml:space="preserve">
+    <value>Nazad na kontrolnu tablu</value>
+  </data>
+  <data name="Tooltip_CreateNewEntry" xml:space="preserve">
+    <value>Kreiraj novi unos</value>
+  </data>
+  <data name="Tooltip_NewEntryCreationNotAllowed" xml:space="preserve">
+    <value>Kreiranje novog unosa nije dozvoljeno</value>
+  </data>
+  <data name="Tooltip_BackToGroup" xml:space="preserve">
+    <value>Nazad na grupu</value>
+  </data>
+  <data name="Link_BackToGroup" xml:space="preserve">
+    <value>Nazad na grupu</value>
+  </data>
+  <data name="Tooltip_ViewMyEntriesOnly" xml:space="preserve">
+    <value>Pogledaj samo moje unose</value>
+  </data>
+  <data name="Label_MyEntriesOnly" xml:space="preserve">
+    <value>Samo moji unosi</value>
+  </data>
+  <data name="Tooltip_MyEntriesOnly" xml:space="preserve">
+    <value>Samo moji unosi</value>
+  </data>
+  <data name="Tooltip_AllEntries" xml:space="preserve">
+    <value>Svi unosi</value>
+  </data>
+  <data name="Label_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Tooltip_SearchEntries" xml:space="preserve">
+    <value>Pretraži unose</value>
+  </data>
+  <data name="Table_Team" xml:space="preserve">
+    <value>Tim</value>
+  </data>
+  <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
+    <value>Uređivanje unosa nije dozvoljeno</value>
+  </data>
+  <data name="Tooltip_EditEntry" xml:space="preserve">
+    <value>Uredi unos</value>
+  </data>
+  <data name="Tooltip_ViewEntryDetails" xml:space="preserve">
+    <value>Pogledaj detalje unosa</value>
+  </data>
+  <data name="Tooltip_Rocket" xml:space="preserve">
+    <value>Raketa</value>
+  </data>
+  <data name="Tooltip_LockOpen" xml:space="preserve">
+    <value>Otključaj</value>
+  </data>
+  <data name="Tooltip_LockKeyhole" xml:space="preserve">
+    <value>Zaključaj ključnicu</value>
+  </data>
+  <data name="Tooltip_User" xml:space="preserve">
+    <value>Korisnik</value>
+  </data>
+  <data name="Link_JoinATournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Tooltip_IsOfficialGroup" xml:space="preserve">
+    <value>Da li je zvanična grupa?</value>
+  </data>
+  <data name="Label_IsOfficialGroup" xml:space="preserve">
+    <value>Da li je zvanična grupa?</value>
+  </data>
+  <data name="Label_HowToHandleIncompleteBrackets" xml:space="preserve">
+    <value>Kako postupiti sa nekompletnim žrebovima?</value>
+  </data>
+  <data name="Tooltip_RandomlyComplete" xml:space="preserve">
+    <value>Nasumično dovrši</value>
+  </data>
+  <data name="Label_RandomlyComplete" xml:space="preserve">
+    <value>Nasumično dovrši</value>
+  </data>
+  <data name="Loading_Leaderboards" xml:space="preserve">
+    <value>Učitavanje Rang lista...</value>
+  </data>
+  <data name="Option_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Label_Sport" xml:space="preserve">
+    <value>Sport</value>
+  </data>
+  <data name="Label_TournamentYear" xml:space="preserve">
+    <value>Godina turnira</value>
+  </data>
+  <data name="Tooltip_ViewBracket" xml:space="preserve">
+    <value>Pogledaj žreb</value>
+  </data>
+  <data name="Label_NewTeam" xml:space="preserve">
+    <value>Novi tim</value>
+  </data>
+  <data name="Tooltip_NewTeam" xml:space="preserve">
+    <value>Novi tim</value>
+  </data>
+  <data name="Label_SelectTeam" xml:space="preserve">
+    <value>Izaberi tim</value>
+  </data>
+  <data name="Tooltip_SelectTeam" xml:space="preserve">
+    <value>Izaberi tim</value>
+  </data>
+  <data name="Select_Team" xml:space="preserve">
+    <value>-- Izaberite tim --</value>
+  </data>
+  <data name="Button_BackToTournamentToTeams" xml:space="preserve">
+    <value>Nazad na TournamentToTeams</value>
+  </data>
+  <data name="Button_AddBanner" xml:space="preserve">
+    <value>Dodaj baner</value>
+  </data>
+  <data name="Tooltip_AddBanner" xml:space="preserve">
+    <value>Dodaj baner</value>
+  </data>
+  <data name="Label_Official" xml:space="preserve">
+    <value>Zvanično</value>
+  </data>
+  <data name="Option_Official" xml:space="preserve">
+    <value>Zvanični</value>
+  </data>
+  <data name="Option_NonOfficial" xml:space="preserve">
+    <value>Nezvanični</value>
+  </data>
+  <data name="Table_IsPublic" xml:space="preserve">
+    <value>Javan</value>
+  </data>
+  <data name="Table_IsOfficial" xml:space="preserve">
+    <value>Zvaničan</value>
+  </data>
+  <data name="Table_IsSystem" xml:space="preserve">
+    <value>Sistemski</value>
+  </data>
+  <data name="Tooltip_NumberOfMembersInTheGroup" xml:space="preserve">
+    <value>Broj članova u grupi</value>
+  </data>
+  <data name="Tooltip_EntryPrice" xml:space="preserve">
+    <value>Cena unosa</value>
+  </data>
+  <data name="Table_DateEntered" xml:space="preserve">
+    <value>Datum unosa</value>
+  </data>
+  <data name="Table_DateUpdated" xml:space="preserve">
+    <value>Datum ažuriranja</value>
+  </data>
+  <data name="Label_IncludePrizePoolManagement" xml:space="preserve">
+    <value>Uključiti upravljanje nagradnim fondom?:</value>
+  </data>
+  <data name="Tooltip_IncludePrizePoolManagement" xml:space="preserve">
+    <value>Uključiti upravljanje nagradnim fondom?</value>
+  </data>
+  <data name="Label_PrizePoolNote" xml:space="preserve">
+    <value>Napomena: Master of the Bracket neće prikupljati novac za privatne grupe. Upravljanje nagradnim fondom pomoći će vam da upravljate unosima za vaš turnir.</value>
+  </data>
+  <data name="Tooltip_Join" xml:space="preserve">
+    <value>Pridruži se</value>
+  </data>
+  <data name="Table_Icon" xml:space="preserve">
+    <value>Ikona</value>
+  </data>
+  <data name="Table_IconPath" xml:space="preserve">
+    <value>Putanja ikone</value>
+  </data>
+  <data name="Button_AddTeam" xml:space="preserve">
+    <value>Dodaj tim</value>
+  </data>
+  <data name="Tooltip_TeamLogo" xml:space="preserve">
+    <value>Logo tima</value>
+  </data>
+  <data name="Tooltip_DeleteEntry" xml:space="preserve">
+    <value>Obriši unos</value>
+  </data>
+  <data name="Tooltip_Show" xml:space="preserve">
+    <value>Prikaži</value>
+  </data>
+  <data name="Tooltip_BackToTeam" xml:space="preserve">
+    <value>Nazad na tim</value>
+  </data>
+  <data name="Tooltip_CopyExistingEntry" xml:space="preserve">
+    <value>Kopiraj postojeći unos</value>
+  </data>
+  <data name="Label_NoItemsAvailable" xml:space="preserve">
+    <value>Nema dostupnih stavki</value>
+  </data>
+  <data name="Modal_Title" xml:space="preserve">
+    <value>Naslov modala</value>
+  </data>
+  <data name="Tooltip_JoinNow" xml:space="preserve">
+    <value>Pridruži se odmah</value>
+  </data>
+  <data name="Tooltip_ViewLeaderboard" xml:space="preserve">
+    <value>Pogledaj rang listu</value>
+  </data>
+  <data name="HowToPlay_Step1" xml:space="preserve">
+    <value>Korak 1</value>
+  </data>
+  <data name="HowToPlay_Step2" xml:space="preserve">
+    <value>Korak 2</value>
+  </data>
+  <data name="HowToPlay_Step3" xml:space="preserve">
+    <value>Korak 3</value>
+  </data>
+  <data name="HowToPlay_Step4" xml:space="preserve">
+    <value>Korak 4</value>
+  </data>
+  <data name="HowToPlay_Step5" xml:space="preserve">
+    <value>Korak 5</value>
+  </data>
+  <data name="HowToPlay_Subscriptions" xml:space="preserve">
+    <value>Pretplate</value>
+  </data>
+  <data name="HowToPlay_Support" xml:space="preserve">
+    <value>Podrška</value>
+  </data>
+  <data name="HowToPlay_Tips" xml:space="preserve">
+    <value>Saveti</value>
+  </data>
+  <data name="HowToPlay_TrackingProgress" xml:space="preserve">
+    <value>Praćenje napretka</value>
+  </data>
+  <data name="HowToPlay_UnderstandingScoring" xml:space="preserve">
+    <value>Razumevanje bodovanja</value>
+  </data>
+  <data name="Tooltip_DeleteBanner" xml:space="preserve">
+    <value>Obriši baner</value>
+  </data>
+  <data name="Tooltip_Favorite" xml:space="preserve">
+    <value>Omiljeno</value>
+  </data>
+  <data name="Tooltip_GroupsLeaderboardPosition" xml:space="preserve">
+    <value>Pozicija grupe na rang listi</value>
+  </data>
+  <data name="Button_InviteMembers" xml:space="preserve">
+    <value>Pozovi članove</value>
+  </data>
+  <data name="Label_BestFinish" xml:space="preserve">
+    <value>Najbolji rezultat:</value>
+  </data>
+  <data name="Label_DateJoined" xml:space="preserve">
+    <value>Datum pridruživanja:</value>
+  </data>
+  <data name="Label_EmailAddress" xml:space="preserve">
+    <value>Email adresa</value>
+  </data>
+  <data name="Label_FavoriteTeam" xml:space="preserve">
+    <value>Omiljeni tim:</value>
+  </data>
+  <data name="Label_MostPickedTeam" xml:space="preserve">
+    <value>Najviše izabran tim:</value>
+  </data>
+  <data name="Label_NA" xml:space="preserve">
+    <value>N/D</value>
+  </data>
+  <data name="Label_Name" xml:space="preserve">
+    <value>Ime:</value>
+  </data>
+  <data name="Label_Pending" xml:space="preserve">
+    <value>Na čekanju</value>
+  </data>
+  <data name="Label_Player" xml:space="preserve">
+    <value>Igrač:</value>
+  </data>
+  <data name="Modal_SendInvitationForGroup" xml:space="preserve">
+    <value>Pošalji pozivnicu za grupu</value>
+  </data>
+  <data name="Tooltip_InviteMember" xml:space="preserve">
+    <value>Pozovi člana</value>
+  </data>
+  <data name="Admin_EditTournamentToTeam" xml:space="preserve">
+    <value>Uredi TournamentToTeam</value>
+  </data>
+  <data name="Loading_TournamentToTeamApp" xml:space="preserve">
+    <value>Učitavanje aplikacije turnir‑tim...</value>
+  </data>
+  <data name="Loading_TournamentToTeamData" xml:space="preserve">
+    <value>Učitavanje podataka turnir‑tim...</value>
+  </data>
+  <data name="Admin_TournamentToTeams" xml:space="preserve">
+    <value>TournamentToTeams</value>
+  </data>
+  <data name="Loading_TournamentToTeams" xml:space="preserve">
+    <value>Učitavanje turnir‑timova...</value>
+  </data>
+  <data name="Admin_Button_AddTournamentToTeam" xml:space="preserve">
+    <value>Dodaj tournamentToTeam</value>
+  </data>
+  <data name="Public_Group_JoinToGroupError" xml:space="preserve">
+    <value>Došlo je do greške prilikom pridruživanja grupi.</value>
+  </data>
+  <data name="Public_TraditionalBracket_Title" xml:space="preserve">
+    <value>Tradicionalni žreb</value>
+  </data>
+  <data name="Public_TraditionalBracket_Subtitle" xml:space="preserve">
+    <value>Predvidite slavu, osvojite nagradu!</value>
+  </data>
+  <data name="Public_TraditionalBracket_Description" xml:space="preserve">
+    <value>Zaronite u srce akcije turnira učestvujući u našoj Tradicionalnoj žreb igri. Izaberite svoje izbore za svaku utakmicu, predvidite konačni rezultat i takmičite se za šansu da osvojite impresivan nagradni fond od 1000 $ koji pruža Master of the Bracket. Vreme je da pokažete sportsku intuiciju i osvojite titulu Žreb Majstora!</value>
+  </data>
+  <data name="Public_FantasyBracket_Title" xml:space="preserve">
+    <value>Fantazijski žreb</value>
+  </data>
+  <data name="Public_FantasyBracket_Subtitle" xml:space="preserve">
+    <value>Odaberi, strateži, pobedi!</value>
+  </data>
+  <data name="Public_FantasyBracket_Description" xml:space="preserve">
+    <value>Oslobodite svog unutrašnjeg menadžera turnira uz našu Fantazijsku žreb igru. Sastavite svoj tim iz snova strateškim odabirom timova prema njihovim cenama i očekivanim nastupima. Prikupljajte poene dok vaši odabrani timovi osvajaju turnir i osigurajte svoje mesto na vrhu Rang liste. Sa nagradnim fondom od 1000 $ na raspolaganju, svaka pobeda može vas odvesti do slave fantazijskog žreba!</value>
+  </data>
+  <data name="Public_RandomPickBracket_Title" xml:space="preserve">
+    <value>Žreb nasumičnog izbora</value>
+  </data>
+  <data name="Public_RandomPickBracket_Subtitle" xml:space="preserve">
+    <value>Prepustite sudbini, uživajte u nagradama!</value>
+  </data>
+  <data name="Public_RandomPickBracket_Description" xml:space="preserve">
+    <value>Prihvatite nepredvidivost sporta uz naš Žreb nasumičnog izbora. Uložite 2 $ u nagradni fond i pustite sudbinu da odabere vaš tim. Možete završiti sa tamnom konjem ili omiljenim timom turnira! Takmičite se protiv drugih koji veruju u sreću žreba, i ako vaš nasumično dodeljeni tim pobedi, podelićete nagradni fond sa drugim rizikantima. To je uzbudljiva opklada gde svako može postati Master of the Bracket!</value>
+  </data>
+  <data name="Public_BiggestSportsTournaments" xml:space="preserve">
+    <value>Najveći sportski turniri</value>
+  </data>
+  <data name="Public_PlayForFree" xml:space="preserve">
+    <value>Igraj besplatno</value>
+  </data>
+  <data name="Public_NoAds" xml:space="preserve">
+    <value>Bez oglasa</value>
+  </data>
+  <data name="Nav_Leaderboards" xml:space="preserve">
+    <value>Rang liste</value>
+  </data>
+  <data name="Table_GameTypeName" xml:space="preserve">
+    <value>Tip igre</value>
+  </data>
+  <data name="Table_MessageText" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Button_NewEntry" xml:space="preserve">
+    <value>Novi unos</value>
+  </data>
+  <data name="Group_JoinATournament" xml:space="preserve">
+    <value>Pridruži se turniru</value>
+  </data>
+  <data name="Subscription_Extended" xml:space="preserve">
+    <value>Produžena pretplata (do {0} članova), preostalo dana: {1}</value>
+  </data>
+  <data name="Subscription_Unlimited" xml:space="preserve">
+    <value>Neograničena pretplata (do {0} članova), preostalo dana: {1}</value>
+  </data>
+  <data name="Subscription_SingleTournament" xml:space="preserve">
+    <value>Pretplata na jedan turnir (neograničen broj članova)</value>
+  </data>
+  <data name="Subscription_Free" xml:space="preserve">
+    <value>Besplatan pristup (do {0} članova)</value>
+  </data>
+  <data name="Subscription_FreeNoTournamentSelected" xml:space="preserve">
+    <value>Besplatan pristup, bez selektovanog turnira</value>
+  </data>
+  <data name="Group_ReInvite" xml:space="preserve">
+    <value>Ponovo pozovi</value>
+  </data>
+  <data name="Tooltip_ReInvite" xml:space="preserve">
+    <value>Ponovo pozovi</value>
+  </data>
+  <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
+    <value>Ponovno pozivanje nije dozvoljeno</value>
+  </data>
+  <data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
+    <value>Napomena: Ova grupa je u besplatnoj verziji sa limitom od {0} članova. Trenutno imate {1}. Opciono nadogradite na pretplatu za jedan turnir ili neograničenu pretplatu za neograničen broj članova.</value>
+  </data>
+  <data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
+    <value>Napomena: Ova grupa je u besplatnoj verziji sa limitom od {0} članova. Trenutno imate {1}. Za dodavanje novih članova platite pretplatu za jedan turnir ili neograničenu pretplatu.</value>
+  </data>
+  <data name="Members_OptionalUntilLimit" xml:space="preserve">
+    <value>*Opciono dok se ne dosegne limit članova</value>
+  </data>
+  <data name="Members_MemberEmailLabel" xml:space="preserve">
+    <value>Email člana</value>
+  </data>
+  <data name="Error_GroupDoesNotExist" xml:space="preserve">
+    <value>Grupa ne postoji</value>
+  </data>
+  <data name="Email_Subject_JoinGroup" xml:space="preserve">
+    <value>MOTB - Pridružite se grupi {0}</value>
+  </data>
+  <data name="Success_InvitationSent" xml:space="preserve">
+    <value>Pozivnica je uspešno poslata {0}</value>
+  </data>
+  <data name="Success_InvitationResent" xml:space="preserve">
+    <value>Pozivnica ponovo poslata na {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitation" xml:space="preserve">
+    <value>Nije moguće poslati pozivnicu: {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
+    <value>Nije moguće poslati pozivnicu na email {0}, {1}</value>
+  </data>
+  <data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
+    <value>Greška pri preuzimanju maksimalnog broja besplatnih igrača: {0}</value>
+  </data>
+  <data name="Members_OptionalUpgrade" xml:space="preserve">
+    <value>Opciona nadogradnja</value>
+  </data>
+  <data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
+    <value>Pridruživanje grupe turniru nije uspelo: {0}</value>
+  </data>
+  <data name="Error_SubscribingFailed" xml:space="preserve">
+    <value>Došlo je do greške pri pretplati.</value>
+  </data>
+  <data name="Pricing_SingleTournament" xml:space="preserve">
+    <value>Po turniru</value>
+  </data>
+  <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
+    <value>Kupite neograničen pristup za turnir za privatnu grupu</value>
+  </data>
+  <data name="Pricing_OneSport" xml:space="preserve">
+    <value>Jedan sport</value>
+  </data>
+  <data name="Pricing_OneTournament" xml:space="preserve">
+    <value>Jedan turnir</value>
+  </data>
+  <data name="Pricing_OneGameMode" xml:space="preserve">
+    <value>Jedan način igre</value>
+  </data>
+  <data name="Pricing_UnlimitedMembers" xml:space="preserve">
+    <value>Neograničen broj članova</value>
+  </data>
+  <data name="Pricing_Unlimited" xml:space="preserve">
+    <value>Neograničeno</value>
+  </data>
+  <data name="Pricing_UnlimitedEverything" xml:space="preserve">
+    <value>Sve neograničeno</value>
+  </data>
+  <data name="Pricing_AllSports" xml:space="preserve">
+    <value>Svi sportovi</value>
+  </data>
+  <data name="Pricing_UnlimitedTournaments" xml:space="preserve">
+    <value>Neograničeni turniri</value>
+  </data>
+  <data name="Pricing_AllGameTypes" xml:space="preserve">
+    <value>Svi tipovi igre</value>
+  </data>
+  <data name="Pricing_Free" xml:space="preserve">
+    <value>Besplatno</value>
+  </data>
+  <data name="Pricing_FreeDescription" xml:space="preserve">
+    <value>Igrajte besplatno u zvaničnim turnirima i javnim grupama. Besplatne privatne grupe do {0} članova</value>
+  </data>
+  <data name="Pricing_AllTournaments" xml:space="preserve">
+    <value>Svi turniri</value>
+  </data>
+  <data name="Pricing_AllGameMode" xml:space="preserve">
+    <value>Svi načini igre</value>
+  </data>
+  <data name="Pricing_UpToMembers" xml:space="preserve">
+    <value>Do {0} članova</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlan" xml:space="preserve">
+    <value>Greška pri preuzimanju podataka o Stripe planu</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
+    <value>Greška pri preuzimanju podataka o Stripe planu {0}</value>
+  </data>
+  <data name="Pricing_PerTournament" xml:space="preserve">
+    <value>/ Turnir</value>
+  </data>
+  <data name="Pricing_PerYear" xml:space="preserve">
+    <value>/ Godinu</value>
+  </data>
+  <data name="Success_GroupDeleted" xml:space="preserve">
+    <value>Grupa je uspešno obrisana</value>
+  </data>
+  <data name="Error_GroupDeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspelo. {0}</value>
+  </data>
+  <data name="Error_GroupDeleteNotInList" xml:space="preserve">
+    <value>Brisanje nije uspelo. Element nije u listi</value>
+  </data>
+  <data name="Error_GroupDeleteFailedWithException" xml:space="preserve">
+    <value>Brisanje nije uspelo: {0}</value>
+  </data>
+  <data name="Error_EntryDeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspelo. {0}</value>
+  </data>
+  <data name="Error_EntryDeleteNotInList" xml:space="preserve">
+    <value>Brisanje nije uspelo. Element nije u listi</value>
+  </data>
+  <data name="Error_EntryDeleteFailedWithException" xml:space="preserve">
+    <value>Brisanje nije uspelo: {0}</value>
+  </data>
+  <data name="Error_InitializationFailedWithMessage" xml:space="preserve">
+    <value>Inicijalizacija nije uspela: {0}</value>
+  </data>
+  <data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
+    <value>Učitavanje podataka nije uspelo: {0}</value>
+  </data>
+  <data name="Leaderboard_ViewLeaderboard" xml:space="preserve">
+    <value>Prikaži rang listu</value>
+  </data>
+  <data name="Group_ShortName" xml:space="preserve">
+    <value>Kratko ime</value>
+  </data>
+  <data name="Success_TeamDeleted" xml:space="preserve">
+    <value>Tim je uspešno obrisan</value>
+  </data>
+  <data name="Success_TeamSaved" xml:space="preserve">
+    <value>Tim je uspešno sačuvan</value>
+  </data>
+  <data name="Error_TeamDeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspelo</value>
+  </data>
+  <data name="Error_TeamDeleteNotInList" xml:space="preserve">
+    <value>Brisanje nije uspelo. Element nije u listi</value>
+  </data>
+  <data name="Success_BannerDeleted" xml:space="preserve">
+    <value>Baner je uspešno obrisan</value>
+  </data>
+  <data name="Success_BannersSaved" xml:space="preserve">
+    <value>Baneri su uspešno sačuvani</value>
+  </data>
+  <data name="Success_BannersDeleted" xml:space="preserve">
+    <value>Baneri su uspešno obrisani</value>
+  </data>
+  <data name="Error_BannerDeleteFailed" xml:space="preserve">
+    <value>Brisanje nije uspelo</value>
+  </data>
+  <data name="Error_BannerDeleteNotInList" xml:space="preserve">
+    <value>Brisanje nije uspelo. Element nije u listi</value>
+  </data>
+  <data name="BannerStatus_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="BannerStatus_Active" xml:space="preserve">
+    <value>Aktivni</value>
+  </data>
+  <data name="BannerStatus_Inactive" xml:space="preserve">
+    <value>Neaktivni</value>
+  </data>
+</root>

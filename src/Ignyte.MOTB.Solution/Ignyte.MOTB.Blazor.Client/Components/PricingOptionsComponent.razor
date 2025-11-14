@@ -1,6 +1,9 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
 
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @if (PricingOptionMode == PricingOptionsEnum.CreateEdit)
 {
     <PricingOptionsCreateEditComponent

@@ -1,0 +1,55 @@
+@page "/privacypolicy"
+@inherits CustomComponentBase
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Server.Services.ContactUs
+@inject IContactUsService EmailService
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["Privacy_PageTitle"]</PageTitle>
+
+<div class="container">
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="individual-group-section-title">
+                <h1 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Privacy_Heading"]</h1>
+                <p class="text-muted">@Localizer["Privacy_LastUpdated"]</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mt-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="privacypolicy-content">
+                    <p class="lead">@Localizer["Privacy_Introduction"]</p>
+
+                    <h3 class="mt-5">@Localizer["Privacy_Section1_Title"]</h3>
+                    <p>@Localizer["Privacy_Section1_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Privacy_Section2_Title"]</h3>
+                    <p>@Localizer["Privacy_Section2_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Privacy_Section3_Title"]</h3>
+                    <p>@Localizer["Privacy_Section3_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Privacy_Section4_Title"]</h3>
+                    <p>@Localizer["Privacy_Section4_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Privacy_Section5_Title"]</h3>
+                    <p>@Localizer["Privacy_Section5_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Privacy_Section6_Title"]</h3>
+                    <p>@Localizer["Privacy_Section6_Content"]</p>
+
+                    <div class="mt-5 p-3 bg-light border-start border-primary border-4">
+                        <p class="mb-0"><strong>@Localizer["Privacy_Contact", EmailService.GetContactEmail()]</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

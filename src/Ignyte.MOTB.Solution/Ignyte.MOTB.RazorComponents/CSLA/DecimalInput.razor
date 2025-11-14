@@ -1,4 +1,7 @@
-﻿<div>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div>
     <input @bind-value="DecimalValue" @bind-value:event="oninput"
            disabled="@(!Property.CanWrite)" type="number" step="0.01" /><br />
     <span class="text-danger">@Property.ErrorText</span>

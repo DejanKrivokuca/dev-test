@@ -1,13 +1,16 @@
-﻿@page "/administrator/createuser"
+@page "/administrator/createuser"
 @attribute [Authorize(Roles = "Administrator")]
 
 @inherits UserCreatorComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
 @using Ignyte.MOTB.DataAccess.UserRoles
 
-<PageTitle>Create user</PageTitle>
+<PageTitle>@Localizer["Admin_CreateUser_PageTitle"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p style="background-color:red;color:white">@userVm.ViewModelErrorText</p>
@@ -18,26 +21,26 @@
 @if (userCreateIdentityValidator.Model == null || identityUserRole.Model == null)
 {
     <StaticText>
-        <p>Loading ...</p>
+        <p>@Localizer["Common_Loading"]</p>
     </StaticText>
 }
 else
 {
     <section class="individual-group-table-section group-create-section">
         <div class="container">
-            <FadeInUpTitle>Create user</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Admin_CreateUser"]</FadeInUpTitle>
             <div class="row wow fadeInLeft  pt-5 mt-4 group-user-profile-form" data-wow-delay="500ms">
                 <div class="col-lg-12 col-md-6">
                     <div class="row">
                         <div class="col-lg-4 col-md-12">
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Username)) />
+                                <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_Username"] Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Username)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Email)) />
+                                <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_Email"] Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.Email)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
-                                <TextInputRow UseInternalCss="false" Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.PhoneNumber)) />
+                                <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Common_PhoneNumber"] Property=@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.PhoneNumber)) />
                             </div>
                             <div class="group-name-short-name-field-input-label">
                                 <MaskedInput Property=@(userPasswordValidator.GetPropertyInfo(() => userPasswordValidator.Model.Password))/>
@@ -53,24 +56,24 @@ else
                             <div class="row">
                                 <div class="col-lg-6 col-md-12">
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.FirstName))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_FirstName"] Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.FirstName))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.LastName))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_LastName"] Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.LastName))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.City))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_City"] IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.City))" />
                                     </div>
                                 </div>
                                 <div class="col-lg-6 col-md-12">
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress1))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_StreetAddress1"] IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress1))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress2))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_StreetAddress2"] IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.StreetAddress2))" />
                                     </div>
                                     <div class="group-name-short-name-field-input-label">
-                                        <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.ZipPostalCode))" />
+                                        <TextInputRow UseInternalCss="false" InputHeader=@Localizer["Table_Zip"] IsRequired="false" Property="@(userCreateIdentityValidator.GetPropertyInfo(() => userCreateIdentityValidator.Model.ZipPostalCode))" />
                                     </div>
                                 </div>
                             </div>
@@ -80,8 +83,8 @@ else
             </div>
             <div class="row">
                 <div class="group-create-cancel-create-btn">
-                    <a class="back-btn" title="Back to Users" href="/administrator/users">Back to Users</a>
-                    <button class="create-btn" title="Create" @onclick="() => CreateNewUserAsync(CustomerRoleId)" disabled="@(!(userCreateIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Create</button>
+                    <a class="back-btn" title="Back to Users" href="/administrator/users">@Localizer["Admin_BackToUsers"]</a>
+                    <button class="create-btn" title="Create" @onclick="() => CreateNewUserAsync(CustomerRoleId)" disabled="@(!(userCreateIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">@Localizer["Button_Create"]</button>
                 </div>
             </div>
         </div>

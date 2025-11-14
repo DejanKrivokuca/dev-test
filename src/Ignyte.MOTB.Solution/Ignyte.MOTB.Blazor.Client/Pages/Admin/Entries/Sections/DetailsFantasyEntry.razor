@@ -1,7 +1,10 @@
-﻿@page "/administrator/detailsFantasyEntry/{Key:guid}"
+@page "/administrator/detailsFantasyEntry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.FantasyEntries
 @using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
@@ -34,13 +37,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Fantasy Entry App...</p>
+        <p>@Localizer["Common_LoadingFantasyEntryApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null || CurrentTournament == null || vmGroup.Model == null)
 {
     <StaticText>
-        <p>Loading Fantasy Entry Data...</p>
+        <p>@Localizer["Common_LoadingFantasyEntryData"]</p>
     </StaticText>
 }
 else
@@ -50,7 +53,7 @@ else
         {
             <section class="individual-group-table-section">
                 <div class="container">
-                    <div>Subscription not active for this entry</div>
+                    <div>@Localizer["Entry_SubscriptionNotActive"]</div>
                 </div>
             </section>
         }
@@ -60,9 +63,9 @@ else
                     <div class="col-lg-7 col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
+                                <h4 class="mb-3">@CurrentTournament?.Name @Localizer["Entry_FantasyTournamentEntry"]</h4>
                                 <div class="below-title-btn-container btn-group-responsive-max-768">
-                                    <button type="button" title="To All Entries" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                    <button type="button" title="@Localizer["Entry_Button_ToAllEntries"]" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">@Localizer["Entry_Button_ToAllEntries"]</button>
                                 </div>
                             </div>
 
@@ -83,7 +86,7 @@ else
                         <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
                             <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
                                 <div class="group-create-entry-left-side-title">
-                                    <h4>Draft Your Teams</h4>
+                                    <h4>@Localizer["Entry_DraftYourTeams"]</h4>
                                 </div>
                                 <div class="group-dashboard-chatbox-left-side-contact-search-btn">
                                     <button class="c-sky-blue" title="Info"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>

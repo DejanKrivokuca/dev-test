@@ -1,12 +1,15 @@
-﻿@page "/login"
+@page "/login"
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Commands
 
 @inject IHttpContextAccessor httpContextAccessor
 @inject IDataPortal<UserValidation> portal
 @inject ILogger<Login> Logger
 
-<PageTitle>Sign up</PageTitle>
+<PageTitle>@Localizer["Auth_SignUp"]</PageTitle>
 
 <PageScript Src="./Components/Pages/Public/Users/Login.razor.js" />
 
@@ -22,7 +25,7 @@
                     <div class="col-xl-5 col-lg-8 col-md-9 col-12">
                         <div class="login-card">
                             <div class="login-card-title mb-3">
-                                <h5>Login</h5>
+                                <h5>@Localizer["Auth_Login"]</h5>
                             </div>
                             <StatusMessage MessageData="@MessageData" />
                             <EditForm Model="loginModel" OnValidSubmit="LoginUser" FormName="loginform" class="login-form">
@@ -30,22 +33,22 @@
                                 <ValidationSummary />
 
                                 <div class="login-form-input mb-4">
-                                    <InputText @bind-Value="loginModel.Identifier" type="text" placeholder="Username or E-mail" class="form-control" />
+                                    <InputText @bind-Value="loginModel.Identifier" type="text" placeholder="@Localizer["Auth_UsernameOrEmail"]" class="form-control" />
                                 </div>
                                 <div class="login-form-input">
                                     <div class="password-show-hide-eye-icon">
                                         <span id="togglePassword" class="fa-regular fa-eye-slash field-icon toggle-password"></span>
                                     </div>
-                                    <InputText id="passwordInput" @bind-Value="loginModel.Password" type="password" placeholder="Password" class="form-control pe-4" />
+                                    <InputText id="passwordInput" @bind-Value="loginModel.Password" type="password" placeholder="@Localizer["Auth_Password"]" class="form-control pe-4" />
                                 </div>
                                 <div class="forgot-password-checkbox">
-                                    <a class="sign-up-text-button" href="/ForgotPassword">Forgot Password?</a>
+                                    <a class="sign-up-text-button" href="/ForgotPassword">@Localizer["Auth_ForgotPassword"]</a>
                                 </div>
                                 <div class="d-grid login-btn">
-                                    <button class="btn btn-primary btn-lg" title="Login">Login</button>
+                                    <button class="btn btn-primary btn-lg" title="@Localizer["Auth_Login"]">@Localizer["Auth_Login"]</button>
                                 </div>
                                 <div class="sign-up-now-text-btn">
-                                    <p>Don’t have an account? <a class="sign-up-text-button" href="/signup">Sign up Now</a></p>
+                                    <p>@Localizer["Auth_DontHaveAccount"] <a class="sign-up-text-button" href="/signup">@Localizer["Auth_SignUpNow"]</a></p>
                                 </div>
                             </EditForm>
                         </div>

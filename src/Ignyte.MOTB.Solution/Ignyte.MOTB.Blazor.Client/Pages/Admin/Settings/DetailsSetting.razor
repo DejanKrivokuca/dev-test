@@ -1,8 +1,11 @@
-﻿@page "/administrator/detailssetting/{Key:guid}"
+@page "/administrator/detailssetting/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Settings
 
 @inject IDataPortal<Setting> settingPortal
@@ -14,20 +17,20 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Setting App...</p>
+        <p>@Localizer["Common_LoadingSettingApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Setting Data...</p>
+        <p>@Localizer["Common_LoadingSettingData"]</p>
     </StaticText>
 }
 else
 {
     <section class="individual-group-table-section group-create-section">
         <div class="container">
-            <FadeInUpTitle>Details of Setting</FadeInUpTitle>
+            <FadeInUpTitle>@Localizer["Admin_DetailsOfSetting"]</FadeInUpTitle>
             <div class="row wow fadeInLeft" data-wow-delay="500ms">
                 <div class="col-md-12">
                     <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -50,7 +53,7 @@ else
                 </div>
                 <div class="col-md-12">
                     <div class="group-create-cancel-create-btn">
-                        <a class="back-btn" title="Back to Settings" data-testid="settingBack" href="/administrator/settings">Back to Settings</a>
+                        <a class="back-btn" title="Back to Settings" data-testid="settingBack" href="/administrator/settings">@Localizer["Admin_BackToSettings"]</a>
                     </div>
                 </div>
             </div>

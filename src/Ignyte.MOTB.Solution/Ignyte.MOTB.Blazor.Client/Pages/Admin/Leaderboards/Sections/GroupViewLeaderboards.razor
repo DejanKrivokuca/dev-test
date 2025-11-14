@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GroupLeaderboards
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.GroupLeaderboards
 
 @rendermode InteractiveAuto
 
@@ -13,14 +16,14 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group Leaderboard App...</p>
+            <p>@Localizer["Loading_GroupLeaderboardApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Group Leaderboard View...</p>
+        <p>@Localizer["Loading_GroupLeaderboardView"]</p>
     </StaticText>
 }
 else
@@ -29,7 +32,7 @@ else
         <div class="container">
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
                 <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
-                <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                <FilterInput FilterName="Name" FilterHeader=@Localizer["Filter_Name"] ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                 <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
             </div>
 
@@ -39,7 +42,7 @@ else
                         <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.Players)" Title="@Players" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.AvgPoints)" Format="N2" Title="@AvgPoints" class="align-middle text-start name-width"/>
-                        <TemplateColumn Title="Public Group?" Align="Align.Center" Context="groupLeaderboard" class="align-middle text-center is-public-col" Sortable="true">
+                        <TemplateColumn Title="@Localizer["Table_PublicGroup"]" Align="Align.Center" Context="groupLeaderboard" class="align-middle text-center is-public-col" Sortable="true">
                             @if (groupLeaderboard.IsPublic != null && groupLeaderboard.IsPublic.Value)
                             {
                                 <i class="fa-solid fa-xl fa-check"></i>

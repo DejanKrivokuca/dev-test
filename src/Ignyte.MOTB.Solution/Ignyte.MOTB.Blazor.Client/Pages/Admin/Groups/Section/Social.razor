@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Groups
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.Messages
 
 @inherits CustomComponentBase
@@ -22,7 +25,7 @@
 {
    <StaticText>
        <h4>
-            <p>Loading Group Messages App...</p>
+            <p>@Localizer["Common_LoadingGroupMessagesApp"]</p>
        </h4>
    </StaticText>
 }
@@ -30,7 +33,7 @@ else if (messageListViewModel.Model == null || messageViewModel.Model == null ||
 
 {
     <StaticText>
-        <p>Loading Group Messages Data...</p>
+        <p>@Localizer["Common_LoadingGroupMessagesData"]</p>
     </StaticText>
 }
 else
@@ -44,7 +47,7 @@ else
                 <img src="assets/images/chat-user-image.png" alt="">
             </div> *@
             <div class="chat-user-name-text ms-0">
-                <h5>Messages</h5>
+                <h5>@Localizer["Admin_Messages"]</h5>
             </div>
         </div>
         <div class="chat-text-section">
@@ -57,7 +60,7 @@ else
                         <TemplateColumn Context="message" class="align-middle text-start name-width">
                             <div class="@GetMessageCssClass(@message.TIdentityUserId, @CurrentUserId)">
                                 <span class="avatar">
-                                    <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
+                                    <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]">
                                 </span>
 
                                 <div class="motb-message-container">

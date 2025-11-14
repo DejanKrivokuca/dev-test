@@ -24,7 +24,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.ContactUs
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error initializing map: {ex.Message}");
+                Logger.LogError("Error initializing map: {ExceptionObject}", ex.Message);
             }
         }
 

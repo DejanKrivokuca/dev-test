@@ -1,6 +1,9 @@
-﻿@page "/customer/leaderboards"
+@page "/customer/leaderboards"
 @attribute [Authorize(Roles = "Customer")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -20,18 +23,18 @@
                 <div class="row align-items-center mb-5">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Leaderboards</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Leaderboards"]</h4>
                         </div>
                     </div>
                 </div>
                 <div class="view-toggle">
                     <label class="form-check-label me-3">
-                <input type="radio" name="viewOption" title="Show Individaul Leaderboard" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
-                        <span>Individual</span>
+                <input type="radio" name="viewOption" title="@Localizer["Tooltip_ShowIndividualLeaderboard"]" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
+                        <span>@Localizer["Leaderboard_Individual"]</span>
                     </label>
                     <label class="form-check-label">
-                <input type="radio" title="Show Group Leaderboard" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
-                        <span>Group</span>
+                <input type="radio" title="@Localizer["Tooltip_ShowGroupLeaderboard"]" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
+                        <span>@Localizer["Leaderboard_Group"]</span>
                     </label>
                 </div>
 

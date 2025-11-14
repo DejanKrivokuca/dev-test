@@ -1,8 +1,11 @@
-﻿@page "/administrator/leaderboards"
+@page "/administrator/leaderboards"
 @attribute [Authorize(Roles = "Administrator")]
 
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @inject ILogger<ListLeaderboards> Logger
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
@@ -15,18 +18,18 @@
             <div class="row align-items-center mb-5">
                 <div class="col-md-12">
                     <div class="individual-group-section-title">
-                        <h4 class="wow fadeInUp" data-wow-duration="500ms">Leaderboards</h4>
+                        <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Leaderboards"]</h4>
                     </div>
                 </div>
             </div>
             <div class="view-toggle">
                 <label class="form-check-label me-3">
-                    <input type="radio" title="Individual" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
-                    <span>Individual</span>
+                    <input type="radio" title="@Localizer["Leaderboard_Individual"]" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
+                    <span>@Localizer["Leaderboard_Individual"]</span>
                 </label>
                 <label class="form-check-label">
-                    <input type="radio" title="Group" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
-                    <span>Group</span>
+                    <input type="radio" title="@Localizer["Leaderboard_Group"]" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
+                    <span>@Localizer["Leaderboard_Group"]</span>
                 </label>
             </div>
 

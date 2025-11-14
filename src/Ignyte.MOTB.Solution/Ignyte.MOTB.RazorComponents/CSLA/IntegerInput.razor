@@ -1,4 +1,7 @@
-﻿﻿<div>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+﻿<div>
     <input @bind-value="IntegerValue" @bind-value:event="oninput"
            disabled="@(!Property.CanWrite)" />
 </div>

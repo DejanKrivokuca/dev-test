@@ -36,9 +36,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Title => string.IsNullOrEmpty(_titleFilter) ? "Title" : "Title (F)";
-        private string Description => string.IsNullOrEmpty(_descriptionFilter) ? "Description" : "Description (F)";
-        private string IsActive => string.IsNullOrEmpty(_descriptionFilter) ? "IsActive" : "IsActive (F)";
+        private string Title => string.IsNullOrEmpty(_titleFilter) ? Localizer["Table_Title"] : $"{Localizer["Table_Title"]} (F)";
+        private string Description => string.IsNullOrEmpty(_descriptionFilter) ? Localizer["Table_Description"] : $"{Localizer["Table_Description"]} (F)";
+        private string IsActive => string.IsNullOrEmpty(_isActiveFilter) ? Localizer["Table_IsActive"] : $"{Localizer["Table_IsActive"]} (F)";
 
         GridItemsProvider<Banner>? _bannerListProvider;
 
@@ -134,24 +134,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
 
                     if (vmBanner.Exception == null)
                     {
-                        TNS.ShowSuccess($"Successfully deleted banner");
+                        TNS.ShowSuccess(Localizer["Success_BannerDeleted"]);
                     }
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmBanner.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmBanner.ViewModelErrorText}");
+                        TNS.ShowError($"{Localizer["Error_BannerDeleteFailed"]}. {vmBanner.ViewModelErrorText}");
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError(Localizer["Error_BannerDeleteNotInList"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_DeleteFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
             finally
@@ -190,18 +190,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
 
                 if (successSave)
                 {
-                    TNS.ShowSuccess("Successfully saved banners");
+                    TNS.ShowSuccess(Localizer["Success_BannersSaved"]);
                 }
 
                 if (successDelete)
                 {
-                    TNS.ShowSuccess("Successfully deleted banners");
+                    TNS.ShowSuccess(Localizer["Success_BannersDeleted"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -248,7 +248,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Banner>(
                         items: (List<Banner>)[],
@@ -262,13 +262,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
             bool? result = null;
             switch (_isActiveFilter)
             {
-                case BannerStatus.Active:
+                case BannerStatus.ActiveValue:
                     result = true;
                     break;
-                case BannerStatus.Inactive:
+                case BannerStatus.InactiveValue:
                     result = false;
                     break;
-                case BannerStatus.All:
+                case BannerStatus.AllValue:
                 default:
                     result = null;
                     break;
@@ -278,9 +278,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
 
         private struct BannerStatus
         {
-            public const string All = "All";
-            public const string Active = "Active";
-            public const string Inactive = "Inactive";
+            public const string AllValue = "All";
+            public const string ActiveValue = "Active";
+            public const string InactiveValue = "Inactive";
+        }
+
+        private string GetBannerStatusText(string statusValue)
+        {
+            return statusValue switch
+            {
+                BannerStatus.AllValue => Localizer["BannerStatus_All"],
+                BannerStatus.ActiveValue => Localizer["BannerStatus_Active"],
+                BannerStatus.InactiveValue => Localizer["BannerStatus_Inactive"],
+                _ => statusValue
+            };
         }
     }
 }

@@ -1,4 +1,7 @@
-﻿@using System.Security.Claims
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using System.Security.Claims
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inherits CustomComponentBase
 
@@ -8,11 +11,11 @@
             <header class="header">
                 <div class="container">
                     <nav class="navbar">
-                        <NavLink class="brand" href="/administrator" title="Logo">
+                        <NavLink class="brand" href="/administrator" title="@Localizer["Common_Logo"]">
                             <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                         </NavLink>
                         <div class="burger-phone-icon-section">
-                            <button type="button" class="burger" id="burger" title="Menu">
+                            <button type="button" class="burger" id="burger" title="@Localizer["Common_Menu"]">
                                 <span class="burger-line"></span>
                                 <span class="burger-line"></span>
                                 <span class="burger-line"></span>
@@ -22,56 +25,60 @@
                         <div class="menu menu-section has-user-avatar" id="menu">
                             <ul class="menu-block">
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/dashboard">Dashboard</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/dashboard">@Localizer["Nav_Dashboard"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/users">Users</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/users">@Localizer["Admin_Users"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/groups">Groups</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/groups">@Localizer["Nav_Groups"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/entries">Entries</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/entries">@Localizer["Admin_Entries"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/tournaments">Tournaments</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/tournaments">@Localizer["Nav_Tournaments"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/leaderboards">Leaderboards</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/leaderboards">@Localizer["Admin_Leaderboards"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/Teams">Teams</NavLink>
+                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/administrator/Teams">@Localizer["Admin_Teams"]</NavLink>
                                 </li>
+
                                 <li class="menu-item">
                                     <div class="dropdown">
-                                        <button type="button" title="Other" class="btn btn-secondary dropdown-toggle menu-link" data-bs-toggle="dropdown" aria-expanded="false">
-                                            Other
+                                        <button type="button" title="@Localizer["Common_Other"]" class="btn btn-secondary dropdown-toggle menu-link" data-bs-toggle="dropdown" aria-expanded="false">
+                                            @Localizer["Common_Other"]
                                         </button>
 
                                         <ul class="dropdown-menu dropdown-menu-end">
-                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/messages">Messages</NavLink>
-                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/settings">Settings</NavLink>
-                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/paymentRecords">Payment records</NavLink>
-                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/createFakeUser">Fake users</NavLink>
-                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/banners">Banners</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/messages">@Localizer["Admin_Messages"]</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/settings">@Localizer["Admin_Settings"]</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/paymentRecords">@Localizer["Admin_PaymentRecords"]</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/createFakeUser">@Localizer["Admin_FakeUsers"]</NavLink>
+                                            <NavLink class="menu-link dropdown-item" ActiveClass="menu-link active-header-link" href="/administrator/banners">@Localizer["Admin_Banners"]</NavLink>
                                         </ul>
                                     </div>
+                                </li>
+                                <li class="menu-item">
+                                    <LanguageSwitcher />
                                 </li>
                             </ul>
                             <div class="header-user-avatar-section">
                                 <div class="dropdown user-avatar">
-                                    <button title="Account" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <button title="@Localizer["Common_Account"]" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                         <span class="avatar">VS</span>
                                     </button>
                                     <div class="dropdown-menu">
                                         <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                         <span class="avatar-big">VS</span>
                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
-                                        <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
+                                        <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
+                                        <LanguageSwitcher />
                                         <div class="user-avatar-dropdown-links btn-block-vertical">
-                                            <a class="btn-base btn-logout" title="Sign Out" href="/logout">Sign Out</a>
+                                            <a class="btn-base btn-logout" title="@Localizer["Auth_SignOut"]" href="/logout">@Localizer["Auth_SignOut"]</a>
                                         </div>
-
                                     </div>
                                 </div>
                             </div>
@@ -87,7 +94,7 @@
                         <div class="row align-items-center">
                             <div class="col-sm-6 col-5">
                                 <div class="dashboard-mobile-version-nav-logo">
-                                    <NavLink href="/administrator" title="Logo">
+                                    <NavLink href="/administrator" title="@Localizer["Common_Logo"]">
                                         <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                                     </NavLink>
                                 </div>
@@ -99,24 +106,24 @@
                                             <div class="col-10 navbar justify-content-end">
 
                                                 <div class="dropdown user-avatar">
-                                                    <button class="btn btn-lg dropdown-toggle" title="Account" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <button class="btn btn-lg dropdown-toggle" title="@Localizer["Common_Account"]" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <span class="avatar">VS</span>
                                                     </button>
                                                     <div class="dropdown-menu">
                                                         <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                                         <span class="avatar-big">VS</span>
                                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
-                                                        <h5 class="avatar-name">Role: @GetClaim("ActiveRole")</h5>
+                                                        <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
                                                         <div class="user-avatar-dropdown-links btn-block-vertical">
-                                                            <a class="btn-base btn-logout" title="Sign Out" href="/logout">Sign Out</a>
+                                                            <a class="btn-base btn-logout" title="@Localizer["Auth_SignOut"]" href="/logout">@Localizer["Auth_SignOut"]</a>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-2">
                                                 <div class="dashboard-mobile-version-bars-icon">
-                                                    <a class="menu-open-btn" title="Menu Expand" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
-                                                    <a class="menu-close-btn" title="Menu Collapse" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                                    <a class="menu-open-btn" title="@Localizer["Common_MenuExpand"]" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                                    <a class="menu-close-btn" title="@Localizer["Common_MenuCollapse"]" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -134,40 +141,43 @@
                             <div class="dashboard-mobile-version-nav-link">
                                 <ul>
                                     <li>
-                                        <a href="/administrator/dashboard">DASHBOARD</a>
+                                        <a href="/administrator/dashboard">@Localizer["Nav_Dashboard"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <a href="/administrator/users">USERS</a>
+                                        <a href="/administrator/users">@Localizer["Admin_Users"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/groups">GROUPS</NavLink>
+                                        <NavLink href="/administrator/groups">@Localizer["Nav_Groups"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li>
-                                        <a href="/administrator/entries">ENTRIES</a>
+                                        <a href="/administrator/entries">@Localizer["Admin_Entries"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <a href="/administrator/tournaments">TOURNAMENTS</a>
+                                        <a href="/administrator/tournaments">@Localizer["Nav_Tournaments"].Value.ToUpper()</a>
                                     </li>
                                     <li class="menu-item">
-                                        <a class="menu-link" href="/administrator/leaderboards">LEADER BOARDS</a>
+                                        <a class="menu-link" href="/administrator/leaderboards">@Localizer["Admin_Leaderboards"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/teams">TEAMS</NavLink>
+                                        <NavLink href="/administrator/teams">@Localizer["Admin_Teams"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/messages">MESSAGES</NavLink>
+                                        <NavLink href="/administrator/messages">@Localizer["Admin_Messages"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/settings">SETTINGS</NavLink>
+                                        <NavLink href="/administrator/settings">@Localizer["Admin_Settings"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li class="menu-item">
-                                        <NavLink href="/administrator/paymentRecords">PAYMENT RECORDS</NavLink>
+                                        <NavLink href="/administrator/paymentRecords">@Localizer["Admin_PaymentRecords"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/createFakeUser">FAKE USERS</NavLink>
+                                        <NavLink href="/administrator/createFakeUser">@Localizer["Admin_FakeUsers"].Value.ToUpper()</NavLink>
                                     </li>
                                     <li>
-                                        <NavLink href="/administrator/banners">BANNERS</NavLink>
+                                        <NavLink href="/administrator/banners">@Localizer["Admin_Banners"].Value.ToUpper()</NavLink>
+                                    </li>
+                                    <li>
+                                        <LanguageSwitcher />
                                     </li>
                                 </ul>
                             </div>

@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Messages
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Messages
 @inherits CustomComponentBase
 @implements IAsyncDisposable
 @inject IJSRuntime JS
@@ -16,7 +19,7 @@
 
 {
     <StaticText>
-        <p>Loading Official Tournament Messages...</p>
+        <p>@Localizer["Loading_OfficialTournamentMessages"]</p>
     </StaticText>
 }
 else
@@ -31,7 +34,7 @@ else
                 <img src="assets/images/chat-user-image.png" alt="">
             </div> *@
             <div class="chat-user-name-text ms-0">
-                <h5>Messages</h5>
+                <h5>@Localizer["Admin_Messages"]</h5>
             </div>
         </div>
         <div class="chat-text-section">
@@ -44,7 +47,7 @@ else
                         <TemplateColumn Context="message" class="align-middle text-start name-width">
                             <div class="@GetMessageCssClass(@message.TIdentityUserId,@CurrentUserId)">
                                 <span class="avatar">
-                                    <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="Avatar image">
+                                    <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Alt_AvatarImage"]">
                                 </span>
 
                                 <div class="motb-message-container">
@@ -64,7 +67,7 @@ else
                     <a><i class="fa-regular fa-face-laugh"></i></a>
                 </div>
                 <div class="chat-type-send-icon">
-                    <button @onclick="ClickSaveAsync" title="Send Message"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                    <button @onclick="ClickSaveAsync" title="@Localizer["Tooltip_SendMessage"]"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
                 </div>
                 <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
             </div>

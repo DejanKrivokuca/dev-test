@@ -1,8 +1,11 @@
-﻿@page "/customer/fantasyEntry/{Key:guid}"
+@page "/customer/fantasyEntry/{Key:guid}"
 @page "/customer/fantasyEntry"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.FantasyEntries
@@ -41,13 +44,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Fantasy Entry App...</p>
+        <p>@Localizer["Entry_LoadingFantasyEntryApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null || CurrentTournament == null || isSaveEntryActionAllowed == null || vmGroup.Model == null)
 {
     <StaticText>
-        <p>Loading Fantasy Entry Data...</p>
+        <p>@Localizer["Entry_LoadingFantasyEntryData"]</p>
     </StaticText>
 }
 else
@@ -63,11 +66,11 @@ else
                             <div class="col-lg-7 col-xl-8">
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
-                                        <h4 class="mb-3">@CurrentTournament?.Name Fantasy Tournament Entry</h4>
+                                        <h4 class="mb-3">@CurrentTournament?.Name @Localizer["Entry_Heading_FantasyTournamentEntry"]</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
-                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())" Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>Pick For Me</TelerikButton>
+                                                <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())" Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>@Localizer["Entry_Button_PickForMe"]</TelerikButton>
                                                 <TelerikPopup @ref="@PopupRef"
                                                               AnchorSelector=".popup-target"
                                                               AnimationType="@AnimationType.SlideDown"
@@ -80,14 +83,14 @@ else
                                                     <RandomizePicks OnGenerateClicked="PickForMe" OnClose="@(() => PopupRef?.Hide())"></RandomizePicks>
                                                 </TelerikPopup>
 
-                                                <button type="button" class="btn-base btn-default" title="Copy Existing Entry" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">Copy Existing Entry</button>
+                                                <button type="button" class="btn-base btn-default" title="@Localizer["Tooltip_CopyExistingEntry"]" data-bs-toggle="modal" data-bs-target="#existingFanatasyEntriesModal" @onclick="CopyExistingEntry">@Localizer["Entry_CopyExistingEntry"]</button>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" title="Pick For Me Is Not Allowed TOOLTIP" disabled>Pick For Me</button>
-                                                <button type="button" class="btn-base btn-secondary" title="Copy Existing Entry Is Not Allowed" disabled>Copy Existing Entry</button>
+                                                <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_PickForMeNotAllowed"]" disabled>@Localizer["Entry_Button_PickForMe"]</button>
+                                                <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_CopyExistingEntryNotAllowed"]" disabled>@Localizer["Entry_CopyExistingEntry"]</button>
                                             }
-                                            <button type="button" class="btn-base btn-turquoise" title="Go To My Entries" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">To My Entries</button>
+                                            <button type="button" class="btn-base btn-turquoise" title="@Localizer["Entry_Tooltip_GoToMyEntries"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">@Localizer["Entry_Button_ToMyEntries"]</button>
                                         </div>
                                     </div>
 
@@ -105,11 +108,11 @@ else
                                             <span class="d-block">&nbsp;</span>
                                             @if (EnabledForNewEntry() && selectedTeams.Count > 0)
                                             {
-                                                <button class="create-btn" @onclick="SaveEntry" title="Save Entry" disabled="@(!vm.Model.IsSavable)">Save</button>
+                                                <button class="create-btn" @onclick="SaveEntry" title="@Localizer["Entry_Tooltip_SaveEntry"]" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                                             }
                                             else
                                             {
-                                                <button class="create-btn" title="Save Entry Is Not Allowed" disabled>Save</button>
+                                                <button class="create-btn" title="@Localizer["Entry_Tooltip_SaveEntryNotAllowed"]" disabled>@Localizer["Button_Save"]</button>
                                             }
                                         </div>
                                     </div>
@@ -121,10 +124,10 @@ else
                                 <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
                                     <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
                                         <div class="group-create-entry-left-side-title">
-                                            <h4>Draft Your Teams</h4>
+                                            <h4>@Localizer["Entry_DraftYourTeams"]</h4>
                                         </div>
                                         <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                                            <button class="c-sky-blue" title="Select Teams Up To Allowed Budget"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                            <button class="c-sky-blue" title="@Localizer["Entry_Tooltip_SelectTeamsUpToBudget"]"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
                                         </div>
                                     </div>
                                     <div class="group-create-entry-list">
@@ -140,8 +143,8 @@ else
                                                                         <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
                                                                     </div>
                                                                     <div class="col-md-4 d-flex-items-vh-center text-center entry-info">
-                                                                        <span class="d-inline-block mx-1">Overall @team.OverallRecord</span>
-                                                                        <span class="d-inline-block mx-1">SEC @team.ConferenceRecord</span>
+                                                                        <span class="d-inline-block mx-1">@Localizer["Entry_Label_Overall"] @team.OverallRecord</span>
+                                                                        <span class="d-inline-block mx-1">@Localizer["Entry_Label_SEC"] @team.ConferenceRecord</span>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -160,14 +163,14 @@ else
                                                             <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
                                                                 @if (EnabledForNewEntry())
                                                                 {
-                                                                    <button type="button" title="Add Team" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
-                                                                        <i class=@IsTeamSelectedIClass(team) title="Add Team"></i>
+                                                                    <button type="button" title="@Localizer["Entry_Tooltip_AddTeam"]" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
+                                                                        <i class=@IsTeamSelectedIClass(team) title="@Localizer["Entry_Tooltip_AddTeam"]"></i>
                                                                     </button>
                                                                 }
                                                                 else
                                                                 {
                                                                     <div class="official-tournament-card-team-icon">
-                                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Add Team Is Not Allowed"></i>
+                                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Entry_Tooltip_AddTeamNotAllowed"]"></i>
                                                                     </div>
                                                                 }
                                                             </div>
@@ -191,14 +194,14 @@ else
                                             <div class="col-2">
                                                 @if (EnabledForNewEntry())
                                                 {
-                                                    <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="Remove all teams">
-                                                        <i class="fa-sharp fa-solid fa-minus fa-xl" title="Remove all teams"></i>
+                                                    <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="@Localizer["Entry_Tooltip_RemoveAllTeams"]">
+                                                        <i class="fa-sharp fa-solid fa-minus fa-xl" title="@Localizer["Entry_Tooltip_RemoveAllTeams"]"></i>
                                                     </button>
                                                 }
                                                 else
                                                 {
                                                     <div class="official-tournament-card-team-icon">
-                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Remove All Teams Is Not Allowed"></i>
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Entry_Tooltip_RemoveAllTeamsNotAllowed"]"></i>
                                                     </div>
                                                 }
                                             </div>
@@ -215,14 +218,14 @@ else
                                                 <div class="col-2">
                                                     @if (EnabledForNewEntry())
                                                     {
-                                                        <button type="button" title="Remove Team" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
-                                                            <i class="fa-sharp fa-solid fa-minus fa-xl" title="Remove Team"></i>
+                                                        <button type="button" title="@Localizer["Entry_Tooltip_RemoveTeam"]" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
+                                                            <i class="fa-sharp fa-solid fa-minus fa-xl" title="@Localizer["Entry_Tooltip_RemoveTeam"]"></i>
                                                         </button>
                                                     }
                                                     else
                                                     {
                                                         <div class="official-tournament-card-team-icon">
-                                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="Remove Team Is Not Allowed"></i>
+                                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Entry_Tooltip_RemoveTeamNotAllowed"]"></i>
                                                         </div>
                                                     }
                                                 </div>
@@ -241,10 +244,10 @@ else
                         <div class="modal-content">
                             <div class="modal-header modal-header-blue">
                                 <div class="modal-title" id="existingFanatasyEntriesModalLabel">
-                                    <h5>Fantasy entries for tournament</h5>
+                                    <h5>@Localizer["Entry_Modal_FantasyEntriesForTournament"]</h5>
                                     <h4>@CurrentTournament?.Name</h4>
                                 </div>
-                                <button type="button" title="Close" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                <button type="button" title="@Localizer["Tooltip_Close"]" class="close" data-bs-dismiss="modal" aria-label="Close">
                                     <span aria-hidden="true">
                                         <i class="fa fa-times fa-2x"></i>
                                     </span>
@@ -255,15 +258,15 @@ else
                                     <div class="group-dashboard-chatbox-contact-user-btn">
                                         @if (IsModalLoading)
                                         {
-                                            <p>Loading...</p>
+                                            <p>@Localizer["Common_Loading"]</p>
                                         }
                                         else if (fantasyEntries != null && fantasyEntries.Any())
                                         {
                                             <table class="table table-striped table-hover table-bordered align-middle individual-group-table-sm">
                                                 <thead class="table-primary">
                                                 <tr>
-                                                    <th scope="col" class="col-title">Name</th>
-                                                    <th scope="col" class="text-center col-title">Action</th>
+                                                    <th scope="col" class="col-title">@Localizer["Table_Name"]</th>
+                                                    <th scope="col" class="text-center col-title">@Localizer["Table_Action"]</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -273,11 +276,11 @@ else
 
                                                     <tr>
                                                         <td>
-                                                            @fantasyEntry.Name (@teamsCount @teamText, value: @teamsValue)
+                                                            @fantasyEntry.Name (@teamsCount @teamText, @Localizer["Entry_Label_Value"] @teamsValue)
                                                         </td>
                                                         <td class="text-center">
-                                                                <button type="button" title="Select Fantasy Entry" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
-                                                                <i class="fa-sharp fa-solid fa-plus" title="Select Fantasy Entry"></i>
+                                                                <button type="button" title="@Localizer["Entry_Tooltip_SelectFantasyEntry"]" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
+                                                                <i class="fa-sharp fa-solid fa-plus" title="@Localizer["Entry_Tooltip_SelectFantasyEntry"]"></i>
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -287,7 +290,7 @@ else
                                         }
                                         else
                                         {
-                                            <p>No items available</p>
+                                            <p>@Localizer["Label_NoItemsAvailable"]</p>
                                         }
                                     </div>
                                 </div>
@@ -308,7 +311,7 @@ else
         <TelerikRootComponent>
             <section class="individual-group-table-section">
                 <div class="container">
-                    <div>Subscription not active</div>
+                    <div>@Localizer["Entry_Message_SubscriptionNotActive"]</div>
                 </div>
             </section>
         </TelerikRootComponent>

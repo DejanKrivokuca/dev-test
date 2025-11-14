@@ -1,7 +1,10 @@
-﻿@page "/administrator/dashboard"
+@page "/administrator/dashboard"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.AdministratorDashboards
 @using Ignyte.MOTB.BusinessLayer.Groups
 
@@ -19,21 +22,21 @@
 @inject ViewModel<AdministratorDashboardList> vmAdministratorDashboardList
 
 
-<PageTitle>Dashboard</PageTitle>
+<PageTitle>@Localizer["Nav_Dashboard"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Administrator Dashboard App...</p>
+            <p>@Localizer["Loading_AdminDashboardApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vmAdministratorDashboardList.Model == null)
 {
     <StaticText>
-        <p> Loading Administrator Dashboard Data...</p>
+        <p>@Localizer["Loading_AdminDashboardData"]</p>
     </StaticText>
 }
 else
@@ -46,7 +49,7 @@ else
         <div class="row mt-4">
             <div class="col-md-12">
                 <div class="individual-group-section-title">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms">Dashboard</h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Nav_Dashboard"]</h4>
                 </div>
             </div>
         </div>
@@ -57,35 +60,35 @@ else
                 <div class="dashboard-rectangle-container">
                     <div class="dashboard-rectangle">
                         <div class="value">@vmAdministratorDashboardList.Model[0].ActiveUsers</div>
-                        <div class="label">Active Users</div>
+                        <div class="label">@Localizer["Admin_Dashboard_ActiveUsers"]</div>
                     </div>
                     <div class="dashboard-rectangle notdefined">
                         <div class="value">@vmAdministratorDashboardList.Model[0].OnlineUsers</div>
-                        <div class="label">Online Users</div>
+                        <div class="label">@Localizer["Admin_Dashboard_OnlineUsers"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@StripePlanCurrentCurrencySign@vmAdministratorDashboardList.Model[0].TotalRevenue</div>
-                        <div class="label">Total Revenue</div>
+                        <div class="label">@Localizer["Admin_Dashboard_TotalRevenue"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@StripePlanCurrentCurrencySign@vmAdministratorDashboardList.Model[0].MonthlyRevenue</div>
-                        <div class="label">Monthly Revenue</div>
+                        <div class="label">@Localizer["Admin_Dashboard_MonthlyRevenue"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@vmAdministratorDashboardList.Model[0].PublicGroupCount</div>
-                        <div class="label">Public Groups</div>
+                        <div class="label">@Localizer["Admin_Dashboard_PublicGroups"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@vmAdministratorDashboardList.Model[0].PrivateGroupCount</div>
-                        <div class="label">Private Groups</div>
+                        <div class="label">@Localizer["Admin_Dashboard_PrivateGroups"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@vmAdministratorDashboardList.Model[0].GroupsPayingFor</div>
-                        <div class="label">Groups Playing for $</div>
+                        <div class="label">@Localizer["Admin_Dashboard_PaidGroups"]</div>
                     </div>
                     <div class="dashboard-rectangle">
                         <div class="value">@StripePlanCurrentCurrencySign@vmAdministratorDashboardList.Model[0].YearlyRevenue</div>
-                        <div class="label">Yearly Revenue</div>
+                        <div class="label">@Localizer["Admin_Dashboard_YearlyRevenue"]</div>
                     </div>
                 </div>
 

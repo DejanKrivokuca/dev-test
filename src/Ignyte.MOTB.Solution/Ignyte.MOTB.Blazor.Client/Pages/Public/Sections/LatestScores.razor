@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.TournamentGameScores
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.TournamentGameScores
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @inject IDataPortal<TournamentGameScoreList> tournamentGameScoreListPortal
@@ -14,7 +17,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="section-title-text">
-                                <h4 class="wow fadeInUp" data-wow-duration="1500ms">Latest Scores</h4>
+                                <h4 class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["Public_LatestScores"]</h4>
                             </div>
                         </div>
                     </div>
@@ -27,7 +30,7 @@
                                     <div class="latest-scores-inner-card-section">
                                         <div class="score-title-text">
                                             <h5>@sport.SportName</h5>
-                                            <h5>(@sport.Scores.Count scores)</h5>
+                                            <h5>(@sport.Scores.Count @Localizer["Label_Scores"])</h5>
                                         </div>
                                         <div class="total-score">
                                             @foreach (var score in sport.Scores)

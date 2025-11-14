@@ -1,6 +1,9 @@
-﻿@page "/administrator/tournaments"
+@page "/administrator/tournaments"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @* @attribute [StreamRendering] *@
@@ -22,7 +25,7 @@
 
 @inject ILogger<ListTournament> Logger
 
-<PageTitle>Tournaments</PageTitle>
+<PageTitle>@Localizer["Nav_Tournaments"]</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -30,7 +33,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Tournaments...</p>
+            <p>@Localizer["Loading_TournamentsData"]</p>
         </h4>
     </StaticText>
 }
@@ -39,14 +42,14 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Tournaments</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Nav_Tournaments"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft mt-4 align-items-center" data-wow-delay="500ms">
                     <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
-                    <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                    <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked"></FilterInput>
-                    <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked"></FilterInput>
+                    <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked" FilterHeader="@Localizer["Filter_Name"]"></FilterInput>
+                    <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked" FilterHeader="@Localizer["Filter_Sport"]"></FilterInput>
+                    <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked" FilterHeader="@Localizer["Filter_BracketSize"]"></FilterInput>
                     <div class="col-md view-bracket-button-section">
-                        <button title="Add Tournament" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createtournament"))">Add Tournament</button>
+                        <button title="@Localizer["Admin_AddTournament"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createtournament"))">@Localizer["Admin_AddTournament"]</button>
                     </div>
                 </div>
 
@@ -57,7 +60,7 @@ else
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.SportName)" Title="@Sport" class="align-middle text-start" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.BracketSize)" Title="@BracketSize" class="align-middle text-start" Sortable="true" />
-                                <PropertyColumn Property="@(p => p.TournamentToTeamItems.Count)" Title="Team count" class="align-middle text-start"/>
+                                <PropertyColumn Property="@(p => p.TournamentToTeamItems.Count)" Title="@Localizer["Table_TeamCount"]" class="align-middle text-start"/>
                                 <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.DateTimeStart)" Title="@DateTimeStart" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.DateTimeEnd)" Title="@DateTimeEnd" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
@@ -65,15 +68,13 @@ else
                                 <PropertyColumn Property="@(p => p.EntryStartDateTime)" Title="@EntryStartDateTime" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.EntryEndDateTime)" Title="@EntryEndDateTime" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
                                 <TemplateColumn Context="tournament" class="text-center multi-button-rounded popup-target">
-                                    <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">Edit</div>
-                                    <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">Details</div>
-                                    <div type="button" title="Delete"
+                                    <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">@Localizer["Button_Edit"]</div>
+                                    <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">@Localizer["Common_Details"]</div>
+                                    <div type="button" title="@Localizer["Button_Delete"]"
                                          class="btn btn-outline-danger m-1 rounded-3"
                                          data-bs-toggle="modal"
                                          data-bs-target="#confirmDeleteModal"
-                                         @onclick="@(() => ConfirmForDelete(tournament.Name, tournament.Key))">
-                                        Delete
-                                    </div>
+                                         @onclick="@(() => ConfirmForDelete(tournament.Name, tournament.Key))">@Localizer["Button_Delete"]</div>
 
                                 </TemplateColumn>
                             </QuickGrid>
@@ -90,7 +91,7 @@ else
             <div class="modal-content">
                 <div class="modal-header modal-header-blue">
                     <div class="modal-title" id="confirmDeleteModalLabel">
-                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> @Localizer["Admin_Modal_ConfirmDelete"]</h5>
                     </div>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">
@@ -100,32 +101,28 @@ else
                 </div>
                 <div class="modal-body body-page-color">
                     <div class="text-center">
-                        <h4 class="c-dark mb-3">Are You sure that You want to delete tournament @_tournamentNameForDelete ?</h4>
+                        <h4 class="c-dark mb-3">@string.Format(Localizer["Admin_Modal_ConfirmDeleteTournament"], _tournamentNameForDelete)</h4>
                         <div class="py-3 form-check-group">
                             <div class="form-check d-inline-block px-3">
-                                <input class="form-check-input-lg align-text-top cursor-pointer" title="Delete YES" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
+                                <input class="form-check-input-lg align-text-top cursor-pointer" title="@Localizer["Tooltip_DeleteYES"]" type="radio" id=@Localizer["Button_Delete"] name="confirmDelete" value="true" @onchange="OnRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for=@Localizer["Button_Delete"]>@Localizer["Admin_Modal_DeleteYes"]</label>
                             </div>
                             <div class="form-check d-inline-block px-3">
-                                <input class="form-check-input-lg align-text-top cursor-pointer" title="Delete NO" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
+                                <input class="form-check-input-lg align-text-top cursor-pointer" title="@Localizer["Tooltip_DeleteNO"]" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">@Localizer["Admin_Modal_DeleteNo"]</label>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer justify-content-center all-buttons-min-w-120">
-                    <button type="button" title="Delete"
+                    <button type="button" title="@Localizer["Button_Delete"]"
                             class="btn btn-danger px-4"
                         data-bs-dismiss="modal"
                         disabled="@_deleteDisabled"
-                        @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">
-                        Delete
-                    </button>
-                    <button type="button" title="Cancel"
+                        @onclick="@(() => DeleteTournament(_tournamentKeyForDelete))">@Localizer["Button_Delete"]</button>
+                    <button type="button" title="@Localizer["Button_Cancel"]"
                             class="btn btn-success px-4"
-                        data-bs-dismiss="modal">
-                        Cancel
-                    </button>
+                        data-bs-dismiss="modal">@Localizer["Button_Cancel"]</button>
                 </div>
             </div>
         </div>

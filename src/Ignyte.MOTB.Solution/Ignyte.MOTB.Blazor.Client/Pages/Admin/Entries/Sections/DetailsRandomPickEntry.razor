@@ -1,6 +1,9 @@
-﻿@page "/administrator/detailsRandomPickEntry/{Key:guid}"
+@page "/administrator/detailsRandomPickEntry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.RandomPickEntries
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
@@ -37,13 +40,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Random Pick Entry App...</p>
+        <p>@Localizer["Loading_RandomPickEntryApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null || CurrentTournament == null || vmGroup.Model == null)
 {
     <StaticText>
-        <p>Loading Random Pick Entry Entry Data...</p>
+        <p>@Localizer["Loading_RandomPickEntryData"]</p>
     </StaticText>
 }
 else
@@ -56,9 +59,9 @@ else
                             <div class="col-lg-7 col-xl-8">
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
-                                        <h4 class="mb-3">@CurrentTournament.Name Random Pick Tournament Entry</h4>
+                                        <h4 class="mb-3">@CurrentTournament.Name @Localizer["Admin_Heading_RandomPickTournamentEntry"]</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                    <button type="button" title="To All EntriesTo All Entries" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                    <button type="button" title="@Localizer["Admin_Button_ToAllEntries"]" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">@Localizer["Admin_Button_ToAllEntries"]</button>
                                         </div>
                                     </div>
 
@@ -82,7 +85,7 @@ else
                                 <div class="group-create-entry-right-section">
                                     <div class="create-entry-title-section">
                                         <div class="entry-total">
-                                            <h4><span>Team Selected</span></h4>
+                                            <h4><span>@Localizer["Admin_Heading_TeamSelected"]</span></h4>
                                         </div>
                                     </div>
                                     @if (SelectedTeam != null)

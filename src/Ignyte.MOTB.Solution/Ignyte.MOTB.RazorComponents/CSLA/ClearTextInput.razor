@@ -1,4 +1,7 @@
-﻿
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
     <input @bind-value="TextValue" @bind-value:event="oninput"
            disabled="@(!Property.CanWrite)" />
 <CSLAMessages Property="@Property"></CSLAMessages>

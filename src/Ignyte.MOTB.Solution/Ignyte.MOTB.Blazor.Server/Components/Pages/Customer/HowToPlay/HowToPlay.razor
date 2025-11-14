@@ -1,0 +1,124 @@
+@page "/customer/howtoplay"
+@attribute [Authorize(Roles = "Customer")]
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Server.Services.ContactUs
+@inject IContactUsService EmailService
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["HowToPlay_PageTitle"]</PageTitle>
+
+<section class="how-to-play-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="section-title-text">
+                    <h1 class="wow fadeInUp" data-wow-duration="1000ms">@Localizer["HowToPlay_Heading"]</h1>
+                    <p class="wow fadeInUp" data-wow-duration="1200ms">@Localizer["HowToPlay_Introduction"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="how-to-play-step">
+                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step1_Title"]</h3>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step1_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-step">
+                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step2_Title"]</h3>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step2_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-step">
+                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step3_Title"]</h3>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step3_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-step">
+                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step4_Title"]</h3>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step4_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-step">
+                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step5_Title"]</h3>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step5_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Understanding Scoring -->
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="how-to-play-section-content">
+                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Scoring_Title"]</h2>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Scoring_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Progress -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-section-content">
+                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Leaderboard_Title"]</h2>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Leaderboard_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscriptions -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-section-content">
+                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Subscriptions_Title"]</h2>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Subscriptions_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="how-to-play-section-content">
+                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Tips_Title"]</h2>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Tips_Content"]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support -->
+        <div class="row mt-4 mb-5">
+            <div class="col-md-12">
+                <div class="how-to-play-section-content">
+                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Support_Title"]</h2>
+                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Support_Content", EmailService.GetContactEmail()]</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

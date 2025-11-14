@@ -1,10 +1,13 @@
-﻿@page "/customer/traditionalEntry/{Key:guid}"
+@page "/customer/traditionalEntry/{Key:guid}"
 @page "/customer/traditionalEntry"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @if (BracketGenerationMode == MOTBBracketGenerationMode.SVG)
 {
     <CreateTraditionalEntrySVG Key="Key"></CreateTraditionalEntrySVG>

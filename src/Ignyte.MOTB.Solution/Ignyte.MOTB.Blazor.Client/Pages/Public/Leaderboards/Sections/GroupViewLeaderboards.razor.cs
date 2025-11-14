@@ -35,9 +35,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 
         private string _renderMode = "unknown";
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Players => "Players";
-        private string AvgPoints => "Avg. Points";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Players => Localizer["Table_Players"];
+        private string AvgPoints => Localizer["Table_AvgPoints"];
 
         private GridItemsProvider<GroupLeaderboard>? _groupListProvider;
         public bool IsInteractive { get; set; }
@@ -112,7 +112,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 
                 if (successSave)
                 {
-                    TNS.ShowSuccess("Successfully saved group");
+                    TNS.ShowSuccess(Localizer["Success_GroupSaved"]);
                 }
 
                 DefineItemsProviderLambda();

@@ -7,6 +7,8 @@ namespace Ignyte.MOTB.Blazor.Server.Services.ContactUs
         Task<EmailResult> SendContactFormEmailAsync(ContactModel contactModelData);
         Task<EmailResult> SendEmailAsync(string to, string subject, string body, string? replyTo = null);
         List<StateOption> GetStates();
+
+        public string GetContactEmail();
     }
 
     public class EmailResult

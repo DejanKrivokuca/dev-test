@@ -1,5 +1,8 @@
 @page "/administrator/detailsFakeUser/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
 @using Ignyte.MOTB.BusinessLayer.FakeUsers
@@ -13,13 +16,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading FakeUser App...</p>
+        <p>@Localizer["Loading_FakeUserApp"]</p>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading FakeUser Data...</p>
+        <p>@Localizer["Loading_FakeUserData"]</p>
     </StaticText>
 }
 else
@@ -27,7 +30,7 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Details of FakeUser</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_FakeUser_DetailsTitle"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="col-md-12">
                         <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -45,7 +48,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back to FakeUsers" href="/administrator/fakeUsers">Back to FakeUsers</a>
+                            <a class="back-btn" title="@Localizer["Admin_BackToFakeUsers"]" href="/administrator/fakeUsers">@Localizer["Admin_BackToFakeUsers"]</a>
                         </div>
                     </div>
                 </div>

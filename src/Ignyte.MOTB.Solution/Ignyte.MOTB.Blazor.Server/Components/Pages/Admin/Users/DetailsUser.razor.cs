@@ -32,7 +32,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError(Localizer["Error_InitializationFailedWithMessage", ex.Message]);
                 // Optionally log the error
             }
         }

@@ -2,6 +2,9 @@
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Teams
 @using Team = Ignyte.MOTB.BusinessLayer.Teams.Team
 
@@ -15,14 +18,14 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Team App...</p>
+            <p>@Localizer["Common_LoadingTeamApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading Team Data...</p>
+        <p>@Localizer["Common_LoadingTeamData"]</p>
     </StaticText>
 }
 else
@@ -30,7 +33,7 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Details of Team</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_DetailsOfTeam"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="col-md-12">
                         <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -57,7 +60,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back to Teams" href="/administrator/teams">Back to Teams</a>
+                            <a class="back-btn" title="Back to Teams" href="/administrator/teams">@Localizer["Admin_BackToTeams"]</a>
                         </div>
                     </div>
                 </div>

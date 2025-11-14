@@ -1,4 +1,7 @@
-﻿<page-script src="@Src"></page-script>
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<page-script src="@Src"></page-script>
 
 @code {
     [Parameter]

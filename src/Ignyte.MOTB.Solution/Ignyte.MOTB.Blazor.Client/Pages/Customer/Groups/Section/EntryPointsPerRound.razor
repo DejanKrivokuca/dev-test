@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.LeaderboardRecordPerRounds
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.LeaderboardRecordPerRounds
 @using Ignyte.MOTB.BusinessLayer.Leaderboards
 
 @inject IDataPortal<LeaderboardList> leaderboardListPortal
@@ -12,14 +15,14 @@
 
 
 <div class="group-dashboard-home-table-title mb-3">
-    <h5>Points Per Round</h5>
+    <h5>@Localizer["Section_PointsPerRound"]</h5>
 </div>
 
 @if (!IsInteractive)
 {
    <StaticText>
        <h4>
-           <p>Loading Entry Points Per Round App...</p>
+           <p>@Localizer["Customer_Loading_PointsPerRoundApp"]</p>
        </h4>
    </StaticText>
 }
@@ -27,7 +30,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Entry Points Per Round Data...</p>
+            <p>@Localizer["Customer_Loading_PointsPerRoundData"]</p>
         </h4>
     </StaticText>
 }
@@ -46,7 +49,7 @@ else
             <ChartCategoryAxis Categories="@_xAxisItems"></ChartCategoryAxis>
         </ChartCategoryAxes>
 
-        <ChartTitle Text="Points per round"></ChartTitle>
+        <ChartTitle Text="@Localizer["Section_PointsPerRound"]"></ChartTitle>
         <ChartLegend Position="ChartLegendPosition.Right">
         </ChartLegend>
     </TelerikChart>

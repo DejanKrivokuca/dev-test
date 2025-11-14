@@ -35,8 +35,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Messages
 
         private string _renderMode = "unknown";
 
-        private string MessageTitle => string.IsNullOrEmpty(_messageFilter) ? "Message" : "Message (F)";
-        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "GroupName" : "GroupName (F)";
+        private string MessageTitle => string.IsNullOrEmpty(_messageFilter) ? Localizer["Table_Message"] : $"{Localizer["Table_Message"]} (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
         //private string DateCreated => string.IsNullOrEmpty(_dateCreatedFilter) ? "GroupName" : "GroupName (F)";
 
         private GridItemsProvider<Message>? _messageListProvider;

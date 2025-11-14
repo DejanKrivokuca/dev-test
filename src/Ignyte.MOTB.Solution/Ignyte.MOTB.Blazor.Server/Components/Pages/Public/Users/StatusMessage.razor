@@ -1,4 +1,7 @@
-﻿@using Microsoft.AspNetCore.Http
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Microsoft.AspNetCore.Http
 
 @if (!string.IsNullOrEmpty(DisplayMessage))
 {

@@ -1,10 +1,17 @@
-﻿@page "/termsandconditions"
+@page "/termsandconditions"
 @inherits CustomComponentBase
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["Terms_PageTitle"]</PageTitle>
+
 <div class="container">
     <div class="row mt-4">
         <div class="col-md-12">
             <div class="individual-group-section-title">
-                <h4 class="wow fadeInUp" data-wow-duration="500ms">Terms And Conditions</h4>
+                <h1 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Terms_Heading"]</h1>
+                <p class="text-muted">@Localizer["Terms_LastUpdated"]</p>
             </div>
         </div>
     </div>
@@ -13,88 +20,31 @@
 <section class="mt-4">
     <div class="container">
         <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="privacypolicy-content">
-                    <h5>
-                        At @CompanyName our terms and conditions are simple:  you can cancel our service at any time!  Your subscription will end when the current billing period ends.  You will never be billed again.
-                    </h5>
+            <div class="col-md-12">
+                <div class="terms-content">
+                    <h3 class="mt-4">@Localizer["Terms_Section1_Title"]</h3>
+                    <p>@Localizer["Terms_Section1_Content"]</p>
 
-                    <h4><i class="fa fa-square" aria-hidden="true"></i>Information Sharing and Disclosure</h4>
+                    <h3 class="mt-4">@Localizer["Terms_Section2_Title"]</h3>
+                    <p>@Localizer["Terms_Section2_Content"]</p>
 
-                    <p>@CompanyName does not rent, sell, or share personal information about users with other people or third-party companies                            except under the following circumstances:</p>
+                    <h3 class="mt-4">@Localizer["Terms_Section3_Title"]</h3>
+                    <p>@Localizer["Terms_Section3_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section4_Title"]</h3>
+                    <p>@Localizer["Terms_Section4_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section5_Title"]</h3>
+                    <p>@Localizer["Terms_Section5_Content"]</p>
+
+                    <h3 class="mt-4">@Localizer["Terms_Section6_Title"]</h3>
+                    <p>@Localizer["Terms_Section6_Content"]</p>
+
+                    <div class="mt-5 p-3 bg-light border-start border-warning border-4">
+                        <p class="mb-0"><em>@Localizer["Terms_LastUpdated"]</em></p>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="row my-2">
-            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-12 col-xs-12 privacy-img d-md-flex justify-content-md-center mb-3 mb-md-0">
-                <img src="@($"/assets/{EnvironmentPath}images/privacypolicy_pic.jpg")" class="img-responsive">
-
-            </div>
-
-            <div class="col-xl-10 col-lg-9 col-md-8 col-sm-12 col-xs-12 privacy-content d-md-flex justify-content-md-center flex-md-column">
-
-                
-                <p><i class="fa fa-arrow-right" aria-hidden="true"></i> We respond to subpoenas, court orders, or legal process, or to establish or exercise our legal rights or defend against                       legalclaims.</p>
-
-
-                <p><i class="fa fa-arrow-right" aria-hidden="true"></i> There may be instances where, at our sole discretion, we believe it                        becomes necessary to share information in order to investigate,prevent, or take action regarding illegal activities,                        suspected fraud, situations involving potential threats to the physical safety of any person, violations of @CompanyName's EULA                       (End User License Agreement), or as otherwise required by law.</p>
-
-                <p><i class="fa fa-arrow-right" aria-hidden="true"></i> In the event one of our products or services is sold in entirety to a                      third party, all information regarding users (i.e., registered customers, download / demo users, mailing list users, etc.) may also                      be transferred to the new owners, for purposes of continued product support and upgrade notification. In such an event, all users                      will be notified and have the opportunity to be removed from the list</p>
-            </div>
-            <div class="col-md-12 col-sm-12 col-xs-12 mt-1 mt-md-3">
-                <p>either by @CompanyName prior to information transfer or by the third party after the transfer.</p>
-
-            </div>
-        </div>
-        <div class="row mb-2">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="privacypolicy-content">
-                    <h4><i class="fa fa-square" aria-hidden="true"></i>Information Security</h4>
-                    <p>In order to further protect customer information, certain forms on our web site are run on a secure server, utilizing                               encryption 				technology to safeguard all transactions (credit card/online purchases) from unauthorized viewing. We use                               standard SSL encryption, 				with a certificate from VeriSign.</p>
-                    <p>These measures, along with our belief that it is up to the individual to determine who receives and what may be done with                               their 				personal information, insure that any information submitted on our site will be kept confidential. We reserve the                               right to change 				or amend this policy at any time. If you have any questions or concerns regarding this matter,</p>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="privacypolicy-content">
-                    <h4><i class="fa fa-square" aria-hidden="true"></i>SMS Terms and Conditions</h4>
-
-                    <p>
-                        @CompanyName, also known as '@CompanyName Inc' offers SMS messages to support our custom apps and websites including things like contact page submissions, reminders, alerts, etc. Message frequency varies. Message and data rates may apply. Text HELP to (859) 429-2846 for help. Text STOP to (859) 429-2846 to cancel. Carriers are not liable for any delays or undelivered messages.
-                    </p>
-
-                </div>
-            </div>
-        </div>
-
-    </div> <!--container end-->
-
-    <div class="container contactbox-top">
-        <!-- containe start -->
-        <div class="row">
-            <div class="col-md-12 col-sm-12 col-xs-12">
-                <div class="ppcontactbox">
-                    <h4>Would you like to be notified of terms and condition changes, please</h4>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="button-contactbox">
-
-                <a href="/about" title="Contact Us" type="button" class="btn btn-default"><p>Contact Us</p></a>
-                <a href="tel: @CompanyPhone" type="button" class="btn btn-danger"><p>@CompanyPhone</p></a>
-
-            </div>
-        </div>
-
-        <div class="row">
-            <p class="orcall">or call</p>
-
-        </div>
-    </div> <!-- containe end -->
+    </div>
 </section>

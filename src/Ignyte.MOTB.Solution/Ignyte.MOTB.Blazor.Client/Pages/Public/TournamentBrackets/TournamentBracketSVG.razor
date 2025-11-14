@@ -1,5 +1,8 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @rendermode InteractiveWebAssembly *@
 @rendermode InteractiveAuto
 @inject IDataPortal<GroupJoinOfficial> groupJoinOfficialPortal
@@ -8,13 +11,15 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 
+<PageTitle>@Localizer["Public_Bracket_PageTitle"]</PageTitle>
+
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
         <h4>
-            <p>Loading Tournament Bracket App...</p>
+            <p>@Localizer["Loading_BracketView"]</p>
         </h4>
     </StaticText>
 }
@@ -22,7 +27,7 @@ else if (vm.Model == null || CurrentBracketData == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Tournament Bracket Data...</p>
+            <p>@Localizer["Loading_BracketData"]</p>
         </h4>
     </StaticText>
 }
@@ -40,8 +45,8 @@ else
                     </div>
                     <div class="col-md-5">
                         <div class="view-bracket-button-section">
-                            <button class="w-auto my-1" title="Join Now" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">Join Now</button>
-                            <button class="w-auto ms-1 my-1" title="View Leaderboard" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">View Leaderboard</button>
+                            <button class="w-auto my-1" title="@Localizer["Tooltip_JoinNow"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?joinGroupId={vm.Model.GroupKey}"))">@Localizer["Bracket_JoinNow"]</button>
+                            <button class="w-auto ms-1 my-1" title="@Localizer["Tooltip_ViewLeaderboard"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={Key}"))">@Localizer["Leaderboard_ViewLeaderboard"]</button>
                         </div>
                     </div>
                 </div>

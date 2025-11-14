@@ -1,6 +1,9 @@
-﻿@page "/administrator/detailsuser/{Key:guid}"
+@page "/administrator/detailsuser/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
 @inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
@@ -13,13 +16,13 @@
 @if (!IsInteractive)
 {
    <StaticText>
-    <p>Loading User App...</p>
+    <p>@Localizer["Loading_UserApp"]</p>
    </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p>Loading User Data...</p>
+        <p>@Localizer["Loading_UserData"]</p>
     </StaticText>
 }
 else
@@ -30,7 +33,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Details of User</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_User_DetailsTitle"]</h4>
                         </div>
                     </div>
                 </div>
@@ -104,7 +107,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back To Users" href="/administrator/users">Back To Users</a>
+                            <a class="back-btn" title="@Localizer["Admin_BackToUsers"]" href="/administrator/users">@Localizer["Admin_BackToUsers"]</a>
                         </div>
                     </div>
                 </div>

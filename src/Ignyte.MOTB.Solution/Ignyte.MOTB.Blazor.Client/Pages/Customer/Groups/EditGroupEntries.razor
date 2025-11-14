@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.Entries
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Entries
 @inherits CustomComponentBase
 
 @inject IDataPortal<EntryList> entryListPortal
@@ -16,14 +19,14 @@
 @if (!IsInteractive)
    {
        <StaticText>
-        <p>Loading Entries App...</p>
+        <p>@Localizer["Loading_EntriesApp"]</p>
     </StaticText>
    }
    else if (vmEntryList.Model == null)
 {
     <StaticText>
         <h4 class="wow fadeInUp" data-wow-duration="500ms">
-            <p>Loading Entries Data...</p>
+            <p>@Localizer["Loading_EntriesData"]</p>
         </h4>
     </StaticText>
 }
@@ -33,7 +36,7 @@ else
     <div class="group-dashboard-home-desktop-table-total-section">
         <div class="active-tournaments-table-section mt-5 px-2">
             <div class="group-dashboard-home-table-title">
-                <h5>My Entries</h5>
+                <h5>@Localizer["Entry_MyEntries"]</h5>
             </div>
             <div class="container-fluid mt-1 px-0">
                 <div class="select-view-bracket-section group-dashboard-stats-desktop-section mt-0">
@@ -45,14 +48,15 @@ else
                         <div class="col-lg">
                             <div class="official-tournament-dashboard-search-field-section">
                                 <div class="search-icon">
-                                    <button title="Search Entries"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button title="@Localizer["Tooltip_SearchEntries"]"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 </div>
                                 <input type="search"
-                                       placeholder="Search"
+                                       placeholder="@Localizer["Common_Search"]"
                                        class="form-control"
                                        aria-describedby="nameOrUsernameFilterInput2"
                                        @oninput="NameOrTournamentClicked"
-                                       @oninput:preventDefault>
+                                       @oninput:preventDefault
+                                       title="@Localizer["Tooltip_SearchEntries"]">
                             </div>
                         </div>
                     </div>
@@ -68,20 +72,20 @@ else
                 <div class="table-responsive mb-5 pb-2">
                     <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
                         <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
-                        <PropertyColumn Property="@(p => p.Type)" Title="Game type" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Type)" Title="@Localizer["Table_GameType"]" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.Name)" Title="@BracketName" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                        <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width" />
                         <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                             @if (IsEditAllowed(entry))
                             {
-                                <button type="button" title="Edit Entry" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
-                                <button type="button" title="Delete Entry" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                <button type="button" title="@Localizer["Tooltip_EditEntry"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">@Localizer["Button_Edit"]</button>
+                                <button type="button" title="@Localizer["Tooltip_DeleteEntry"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">@Localizer["Button_Delete"]</button>
                             }
                             else
                             {
-                                <button type="button" title="View Entry" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                <button type="button" title="@Localizer["Tooltip_ViewEntry"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">@Localizer["Group_DetailsButton"]</button>
                             }
                         </TemplateColumn>
                     </QuickGrid>
@@ -99,7 +103,7 @@ else
                     @foreach (var entry in _entryListResult.Items)
                     {
                         <li>
-                            <a href="javascript:void(0);" title="Show">
+                            <a href="javascript:void(0);" title="@Localizer["Tooltip_Show"]">
                                 <div class="team-name-pts-number-section">
                                     <div class="team-name">
                                         <h5>@entry.TournamentName</h5>
@@ -123,7 +127,7 @@ else
                                         <div class="team-details-inner-list-total-section">
                                             <div class="points-gametype-section">
                                                 <div class="points-text">
-                                                    <h5>Game type</h5>
+                                                    <h5>@Localizer["Table_GameType_Mobile"]</h5>
                                                 </div>
                                                 <div class="points-number">
                                                     <h5>@entry.Type</h5>
@@ -143,7 +147,7 @@ else
                                         <div class="team-details-inner-list-total-section">
                                             <div class="points-gametype-section">
                                                 <div class="points-text">
-                                                    <h5>Rank</h5>
+                                                    <h5>@Localizer["Table_Rank"]</h5>
                                                 </div>
                                                 <div class="points-number">
                                                     <h5>@entry.Rank</h5>
@@ -153,7 +157,7 @@ else
                                         <div class="team-details-inner-list-total-section">
                                             <div class="points-gametype-section">
                                                 <div class="points-text">
-                                                    <h5>Points</h5>
+                                                    <h5>@Localizer["Table_Points"]</h5>
                                                 </div>
                                                 <div class="points-number">
                                                     <h5>@entry.Points</h5>
@@ -163,7 +167,7 @@ else
                                         <div class="team-details-inner-list-total-section">
                                             <div class="points-gametype-section">
                                                 <div class="points-text">
-                                                    <h5>Possible points</h5>
+                                                    <h5>@Localizer["Table_PossiblePoints"]</h5>
                                                 </div>
                                                 <div class="points-number">
                                                     <h5>@entry.PossiblePoints</h5>
@@ -174,12 +178,12 @@ else
                                             <div class="join-group-table-btn">
                                                 @if (IsEditAllowed(entry))
                                                 {
-                                                    <button type="button" title="Edit Entry" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Edit</button>
-                                                    <button type="button" title="Delete Entry" class="btn btn-outline-danger m-1 rounded-4 btn-lg px-5" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                                    <button type="button" title="@Localizer["Tooltip_EditEntry"]" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">@Localizer["Button_Edit"]</button>
+                                                    <button type="button" title="@Localizer["Tooltip_DeleteEntry"]" class="btn btn-outline-danger m-1 rounded-4 btn-lg px-5" @onclick="@(() => DeleteEntry(entry))">@Localizer["Button_Delete"]</button>
                                                 }
                                                 else
                                                 {
-                                                    <button type="button" title="View Entry Details" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                    <button type="button" title="@Localizer["Tooltip_ViewEntryDetails"]" class="btn btn-outline-primary m-1 rounded-4 btn-lg px-5" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">@Localizer["Group_DetailsButton"]</button>
                                                 }
                                             </div>
                                         </div>

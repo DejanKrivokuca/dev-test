@@ -1,6 +1,11 @@
-﻿@using Ignyte.MOTB.Blazor.Server.Services
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.Blazor.Server.Services
 @using Ignyte.MOTB.Blazor.Server.Services.ContactUs
 @inject IContactUsService EmailService
+
+@inject ILogger<ContactForm> Logger
 
 @rendermode InteractiveServer
 
@@ -17,32 +22,32 @@
 
     <div class="form-row">
         <div class="form-group">
-            <label for="name">Name *</label>
+            <label for="name">@Localizer["Contact_Form_Name"]</label>
             <InputText @bind-Value="ContactModelData.Name" id="name" class="form-control" />
             <ValidationMessage For="() => ContactModelData.Name" />
         </div>
         <div class="form-group">
-            <label for="organization">Organization</label>
+            <label for="organization">@Localizer["Contact_Form_Organization"]</label>
             <InputText @bind-Value="ContactModelData.Organization" id="organization" class="form-control" />
         </div>
     </div>
 
     <div class="form-row">
         <div class="form-group">
-            <label for="address">Address</label>
+            <label for="address">@Localizer["Contact_Form_Address"]</label>
             <InputText @bind-Value="ContactModelData.Address" id="address" class="form-control" />
         </div>
         <div class="form-group">
-            <label for="city">City</label>
+            <label for="city">@Localizer["Contact_Form_City"]</label>
             <InputText @bind-Value="ContactModelData.City" id="city" class="form-control" />
         </div>
     </div>
 
     <div class="form-row">
         <div class="form-group">
-            <label for="state">State</label>
+            <label for="state">@Localizer["Contact_Form_State"]</label>
             <InputSelect id="state" class="form-control" @bind-Value="ContactModelData.State">
-                <option value="">Select State...</option>
+                <option value="">@Localizer["Contact_Form_SelectState"]</option>
                 @foreach (var state in EmailService.GetStates())
                 {
                     <option value="@state.Value">@state.Text</option>
@@ -50,18 +55,18 @@
             </InputSelect>
         </div>
         <div class="form-group">
-            <label for="zip">Zip</label>
+            <label for="zip">@Localizer["Contact_Form_Zip"]</label>
             <InputText @bind-Value="ContactModelData.Zip" id="zip" class="form-control" />
         </div>
     </div>
 
     <div class="form-row">
         <div class="form-group">
-            <label for="phone">Phone</label>
+            <label for="phone">@Localizer["Contact_Form_Phone"]</label>
             <InputText @bind-Value="ContactModelData.Phone" id="phone" class="form-control" />
         </div>
         <div class="form-group">
-            <label for="email">Email *</label>
+            <label for="email">@Localizer["Contact_Form_Email"]</label>
             <InputText @bind-Value="ContactModelData.Email" id="email" class="form-control" />
             <ValidationMessage For="() => ContactModelData.Email" />
         </div>
@@ -69,22 +74,22 @@
 
     <div class="form-row">
         <div class="form-group full-width">
-            <label for="message">Message *</label>
+            <label for="message">@Localizer["Contact_Form_Message"]</label>
             <InputTextArea @bind-Value="ContactModelData.Message" id="message" class="form-control" />
             <ValidationMessage For="() => ContactModelData.Message" />
         </div>
     </div>
 
     <div class="form-row">
-        <button type="submit" title="Send" class="btn btn-primary" disabled="@_isSubmitting">
+        <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary" disabled="@_isSubmitting">
             @if (_isSubmitting)
             {
                 <span class="spinner"></span>
-                <span>SENDING...</span>
+                <span>@Localizer["Common_Sending"]</span>
             }
             else
             {
-                <span>SEND</span>
+                <span>@Localizer["Button_Send"].Value.ToUpper()</span>
             }
         </button>
     </div>

@@ -1,4 +1,7 @@
-﻿@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.TournamentBracket.Blazor.View.AbsolutePosition
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.Boxes
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.TournamentHierarchyCells
 @using Ignyte.MOTB.RazorComponents.TournamentBracket.BracketData.InBracket
@@ -34,5 +37,5 @@
 }
 else
 {
-    <h2>Loading bracket...</h2>
+    <h2>@Localizer["Tournament_LoadingBracket"]</h2>
 }

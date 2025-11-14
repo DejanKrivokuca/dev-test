@@ -1,9 +1,12 @@
-﻿@page "/signup"
+@page "/signup"
 @inherits Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users.UserCreatorComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
-<PageTitle>Sign up</PageTitle>
+<PageTitle>@Localizer["Auth_SignUp"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p style="background-color:red;color:white">@userVm.ViewModelErrorText</p>
@@ -15,7 +18,7 @@
 {
     <StaticText UseMainWrapper="false">
         <h4>
-            <p>Loading ...</p>
+            <p>@Localizer["Common_Loading"]</p>
         </h4>
     </StaticText>
 }
@@ -28,8 +31,8 @@ else
                     <div class="row justify-content-md-center">
                         <div class="col-xl-5 col-lg-8 col-md-9 col-md-9 col-12">
                             <div class="login-card">
-                                <div class="login-card-title mb-4">
-                                    <h5 class="pb-2">Free Sign Up</h5>
+                                <div class="login-card-title">
+                                    <h5>@Localizer["Auth_FreeSignUp"]</h5>
                                 </div>
                                 <div class="login-form-input form-input-row-fix">
                                     <UserTextInputRow Property=@(userSignUpIdentityValidator.GetPropertyInfo(() => userSignUpIdentityValidator.Model.Username)) UsePlaceholder=true />
@@ -46,15 +49,15 @@ else
                                 <div class="form-check terms-and-privacy">
                                     <input class="form-check-input" type="checkbox" id="checkTermsAccepted" @bind="@userSignUpIdentityValidator.Model.TermsAccepted">
                                     <label class="form-check-label" for="checkTermsAccepted">
-                                        I have read and agree to Terms and Conditions and Privacy Policy
+                                        @Localizer["Auth_AgreeToTermsAndPrivacy"]
                                     </label>
                                 </div>
                                 <div class="d-grid gap-2 sign-up-btn">
-                                    <button class="btn btn-primary btn-lg" title="Sign Up" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">Sign Up</button>
+                                    <button class="btn btn-primary btn-lg" title="@Localizer["Auth_SignUp"]" @onclick="() => SignUpNewUserAsync(CustomerRoleId)" disabled="@(!(userSignUpIdentityValidator.Model.IsSavable && userPasswordValidator.Model.IsSavable))">@Localizer["Auth_SignUp"]</button>
                                 </div>
                                 <div class="sign-up-now-text-btn">
-                                    <p>Already have an account? <a class="sign-up-text-button docs-creator cursor-pointer" @onclick=GoToLogin>Login Now</a></p>
-                                    <p><span class="red-color">*A valid U.S. phone number will be required to receive a payout from this site. It must be tied to the name of the winner.</span></p>
+                                    <p>@Localizer["Auth_AlreadyHaveAccount"] <a class="sign-up-text-button docs-creator cursor-pointer" @onclick=GoToLogin>@Localizer["Auth_LoginNow"]</a></p>
+                                    <p><span class="red-color">@Localizer["Auth_USPhoneNumberRequiredNotice"]</span></p>
                                 </div>
                             </div>
                         </div>

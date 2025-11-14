@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GameTypes
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.Leaderboards
 @using Ignyte.MOTB.BusinessLayer.Sports
 
@@ -17,7 +20,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Leaderboards App...</p>
+            <p>@Localizer["Loading_LeaderboardsApp"]</p>
         </h4>
     </StaticText>
 }
@@ -25,7 +28,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Leaderboards...</p>
+            <p>@Localizer["Loading_LeaderboardsData"]</p>
         </h4>
     </StaticText>
 }
@@ -41,21 +44,21 @@ else
                             <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader="Entry name"></FilterInput>
+                            <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader="@Localizer["Filter_EntryName"]"></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="Tournament name" @ref="tournamentNameFilter"></FilterInput>
+                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="@Localizer["Filter_TournamentName"]" @ref="tournamentNameFilter"></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader="Player"></FilterInput>
+                            <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader="@Localizer["Filter_Player"]"></FilterInput>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate" for="gameTypeFilter">Game type</label>
+                                <label class="form-select-label text-truncate" for="gameTypeFilter">@Localizer["Label_GameType"]</label>
                                 <select @onchange="GameTypeFilterChanged" id="gameTypeFilter" class="form-select" aria-label=".form-select-sm">
-                                    <option selected value="@(Guid.Empty)">All</option>
+                                    <option selected value="@(Guid.Empty)">@Localizer["Dropdown_All"]</option>
                                     @foreach (var gameType in _gameTypeList.OrderBy(gt => gt.Name))
                                     {
                                         <option value="@gameType.Key">@gameType.Name</option>
@@ -65,9 +68,9 @@ else
                         </div>
                         <div class="col-md">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate" for="sportFilter">Sport</label>
+                                <label class="form-select-label text-truncate" for="sportFilter">@Localizer["Label_Sport"]</label>
                                 <select @onchange="SportFilterChanged" id="sportFilter" class="form-select" aria-label=".form-select-sm">
-                                    <option selected value="@(Guid.Empty)">All</option>
+                                    <option selected value="@(Guid.Empty)">@Localizer["Dropdown_All"]</option>
                                     @foreach (var sport in _sportList.OrderBy(s => s.Name))
                                     {
                                         <option value="@sport.Key">@sport.Name</option>
@@ -77,9 +80,9 @@ else
                         </div>
                         <div class="col-md">
                             <div class="form-select-compact my-3">
-                                <label class="form-select-label text-truncate" for="tournamentYearFilter">Tournament year</label>
+                                <label class="form-select-label text-truncate" for="tournamentYearFilter">@Localizer["Label_TournamentYear"]</label>
                                 <select @onchange="TournamentYearFilterChanged" id="tournamentYearFilter" class="form-select" aria-label=".form-select-sm">
-                                    <option selected value=null>All</option>
+                                    <option selected value=null>@Localizer["Dropdown_All"]</option>
                                     @foreach (var tournamentYear in _tournamentYearList.DistinctBy(ty => ty.TournamentYear).OrderByDescending(ty => ty.TournamentYear))
                                     {
                                         <option value="@tournamentYear.TournamentYear">@tournamentYear.TournamentYear</option>
@@ -99,15 +102,15 @@ else
                     <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                         <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Year)" Title="Year" class="align-middle text-start name-width" />
+                        <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                        <PropertyColumn Property="@(p => p.Position)" Title="Position" class="align-middle text-start phonecode-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start phonecode-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Points)" Title="@Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+                        <PropertyColumn Property="@(p => p.Position)" Title="@Position" class="align-middle text-start phonecode-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@PossiblePoints" class="align-middle text-start phonecode-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
-                        <TemplateColumn Context="leaderboard" Title="Action" Align="Align.Center">
-                            <button title="View Bracket" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{leaderboard.TournamentKey}"))">View Bracket</button>
+                        <TemplateColumn Context="leaderboard" Title="@Localizer["Table_Action"]" Align="Align.Center">
+                            <button title="View Bracket" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{leaderboard.TournamentKey}"))">@Localizer["Leaderboard_ViewBracket"]</button>
                         </TemplateColumn>
                     </QuickGrid>
                     <Paginator State="@_pagination" />

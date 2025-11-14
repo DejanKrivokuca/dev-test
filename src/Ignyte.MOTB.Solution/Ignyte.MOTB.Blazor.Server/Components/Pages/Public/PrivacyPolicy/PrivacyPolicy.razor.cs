@@ -1,6 +1,8 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.Pages.Public.PrivacyPolicy
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+
+namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.PrivacyPolicy
 {
-    public partial class PrivacyPolicy
+    public partial class PrivacyPolicy : CustomComponentBase
     {
         private string CompanyName = string.Empty;
         private string CompanyPhone = string.Empty;

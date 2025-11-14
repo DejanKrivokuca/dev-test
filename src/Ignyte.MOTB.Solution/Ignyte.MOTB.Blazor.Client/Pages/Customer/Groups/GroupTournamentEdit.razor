@@ -1,8 +1,11 @@
-﻿@page "/customer/grouptournamentedit/{Key:guid}"
+@page "/customer/grouptournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
 @inherits CustomComponentBase;
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Entries
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -53,7 +56,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group Tournament App...</p>
+            <p>@Localizer["Loading_GroupTournamentApp"]</p>
         </h4>
     </StaticText>
 }
@@ -61,7 +64,7 @@ else if (groupToTournamentViewModel.Model == null || CurrentTournament == null |
 {
     <StaticText>
         <h4>
-            <p>Loading Group Tournament Data...</p>
+            <p>@Localizer["Loading_GroupTournamentData"]</p>
         </h4>
     </StaticText>
 }
@@ -82,14 +85,14 @@ else
                                 <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
                                     @if (_isLeader)
                                     {
-                                        <a href="javascript:void(0);" title="Leader"><i class="fa-solid fa-rocket"></i></a>
+                                        <a href="javascript:void(0);" title="@Localizer["Tooltip_Leader"]"><i class="fa-solid fa-rocket"></i></a>
                                     }
                                     @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
                                     {
                                         @if (groupToTournamentViewModel.Model.IncludesPrizePool)
                                         {
-                                            <a class="pool-eight-icon mx-2 cursor-pointer" title="Price Per Entry"><img src="assets/images/dolar-icon-image.png" alt=""></a>
-                                            <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>per Entry</label></span>
+                                            <a class="pool-eight-icon mx-2 cursor-pointer" title="@Localizer["Tooltip_PricePerEntry"]"><img src="assets/images/dolar-icon-image.png" alt=""></a>
+                                            <span class="per-entry-notice"><span class="per-entry-value">@GetPrice()</span> <label>@Localizer["Group_PerEntry"]</label></span>
                                         }
                                     }
                                 </div>
@@ -101,31 +104,31 @@ else
                                 {
                                     @if (gameTypeName == "Traditional")
                                     {
-                                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" title="Create New Entry" class="me-1">New Entry</a>
-                                        <a class="btn-base btn-sky-blue" title="Back To Group" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" title="@Localizer["Entry_NewEntry"]" class="me-1">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" title="@Localizer["Group_BackToGroup"]" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">@Localizer["Group_BackToGroup"]</a>
                                     }
                                     else if (gameTypeName == "Fantasy")
                                     {
-                                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" title="Create New Entry" class="me-1">New Entry</a>
-                                        <a class="btn-base btn-sky-blue" title="Back To Group" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" title="@Localizer["Entry_NewEntry"]" class="me-1">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" title="@Localizer["Group_BackToGroup"]" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">@Localizer["Group_BackToGroup"]</a>
                                     }
                                     else
                                     {
-                                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" title="Create New Entry" class="me-1">New Entry</a>
-                                        <a class="btn-base btn-sky-blue" title="Back To Group" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" title="@Localizer["Entry_NewEntry"]" class="me-1">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" title="@Localizer["Group_BackToGroup"]" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">@Localizer["Group_BackToGroup"]</a>
                                     }
                                 }
                                 else
                                 {
-                                    <button type="button" class="btn-base btn-secondary" title="Create New Entry" disabled>New Entry</button>
-                                    <a class="btn-base btn-sky-blue" title="Back To Group" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">Back To Group</a>
+                                    <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_NewEntry"]" disabled>@Localizer["Entry_NewEntry"]</button>
+                                    <a class="btn-base btn-sky-blue" title="@Localizer["Group_BackToGroup"]" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey">@Localizer["Group_BackToGroup"]</a>
                                 }
                             </div>
                         </div>
                     </div>
 
                     <TelerikTabStrip Class="motb-tab-strip">
-                        <TabStripTab Title="Summary" Class="">
+                        <TabStripTab Title="@Localizer["Tab_Summary"]" Class="">
                             <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
                                 <div class="container px-lg-0">
                                     <div class="row">
@@ -140,7 +143,7 @@ else
                                             <div class="group-dashboard-home-desktop-table-total-section">
                                                 <div class="active-tournaments-table-section">
                                                     <div class="group-dashboard-home-table-title mt-5">
-                                                        <h5>Current Standings</h5>
+                                                        <h5>@Localizer["Group_CurrentStandings"]</h5>
                                                     </div>
                                                     <HomeCurrentStandings GroupToTournamentKey="Key"></HomeCurrentStandings>
                                                 </div>
@@ -151,7 +154,7 @@ else
                             </div>
                         </TabStripTab>
 
-                        <TabStripTab Title="Entries" Class="">
+                        <TabStripTab Title="@Localizer["Tab_Entries"]" Class="">
                             <section class="individual-group-table-section group-create-section">
                                 <div class="container-fluid mt-3 px-0">
                                     <div class="select-view-bracket-section group-dashboard-stats-desktop-section mt-0">
@@ -177,7 +180,7 @@ else
                                                         <button title="Search Entries"><i class="fa-solid fa-magnifying-glass"></i></button>
                                                     </div>
                                                     <input type="search"
-                                                           placeholder="Search"
+                                                           placeholder="@Localizer["Common_Search"]"
                                                            class="form-control"
                                                            aria-describedby="nameOrUsernameFilterInput2"
                                                            @oninput="NameOrUsernameClicked"
@@ -195,29 +198,29 @@ else
                                                 <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
                                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
                                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                                                <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible Points" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is Completed" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="@Localizer["Table_IsCompleted"]" class="align-middle text-start name-width"/>
                                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                                     @if (IsEditDisabled(entry))
                                                     {
                                                         <div class="official-tournament-card-team-icon">
-                                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="View Entry Is Not Allowed"></i>
+                                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Tooltip_ViewEntryNotAllowed"]"></i>
                                                         </div>
                                                     }
                                                     else
                                                     {
                                                         @if (EnabledEditForEntry())
                                                         {
-                                                            <button type="button" title="Edit Entry" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">Edit</button>
-                                                            <button type="button" title="Delete Entry" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">Delete</button>
+                                                            <button type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))">@Localizer["Button_Edit"]</button>
+                                                            <button type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))">@Localizer["Button_Delete"]</button>
 
                                                         }
                                                         else
                                                         {
-                                                            <button type="button" title="Details" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">Details</button>
+                                                            <button type="button" title="@Localizer["Group_DetailsButton"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))">@Localizer["Group_DetailsButton"]</button>
                                                         }
                                                     }
                                                 </TemplateColumn>
@@ -251,7 +254,7 @@ else
                                                         <div class="row">
                                                             <div class="col-12">
                                                                 <div class="group-name-short-name-field-input-label">
-                                                                    <label for="">Max Entries per Player<span class="red-color">*</span></label>
+                                                                    <label for="">@Localizer["Group_MaxEntriesPerPlayer"]<span class="red-color">*</span></label>
                                                                     <input @bind-value="groupToTournamentViewModel.Model.MaxEntriesPerPlayer"
                                                                            @bind-value:event="oninput"
                                                                            type="number"
@@ -281,21 +284,21 @@ else
                                                                 {
                                                                     <div class="col-12">
                                                                         <div class="group-name-short-name-field-input-label">
-                                                                            <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
+                                                                            <label for="">@Localizer["Group_PaymentDescription"]<span class="red-color">*</span></label>
                                                                             <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
                                                                                    @bind-value:event="oninput"
                                                                                    type="text"
-                                                                                   label="Enter Your Payment Description"/>
+                                                                                   label="@Localizer["Group_PaymentDescription"]"/>
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-12">
                                                                         <div class="group-name-short-name-field-input-label">
-                                                                            <label for="">Price per Entry<span class="red-color">*</span></label>
+                                                                            <label for="">@Localizer["Group_PricePerEntry"]<span class="red-color">*</span></label>
                                                                             <input @bind-value="groupToTournamentViewModel.Model.EntryPrice"
                                                                                    @bind-value:event="oninput"
                                                                                    type="number"
                                                                                    step="0.01"
-                                                                                   label="Entry Price"/>
+                                                                                   label="@Localizer["Group_PricePerEntry"]"/>
                                                                         </div>
                                                                     </div>
                                                                 }
@@ -304,8 +307,8 @@ else
                                                     }
                                                     <div class="col-md-12">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <a class="cancel-btn cursor-pointer" title="Cancel">Cancel</a>
-                                                            <button class="create-btn cursor-pointer" title="Save" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">Save</button>
+                                                            <a class="cancel-btn cursor-pointer" title="Cancel">@Localizer["Button_Cancel"]</a>
+                                                            <button class="create-btn cursor-pointer" title="Save" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">@Localizer["Button_Save"]</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -328,7 +331,7 @@ else
         <TelerikRootComponent>
             <section class="individual-group-table-section">
                 <div class="container">
-                    <div>Subscription not active</div>
+                    <div>@Localizer["Group_SubscriptionNotActive"]</div>
                 </div>
             </section>
         </TelerikRootComponent>

@@ -1,4 +1,7 @@
-﻿@using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.GroupLeaderboardUsers
 @inherits CustomComponentBase
 
 @inject IDataPortal<GroupLeaderboardUserList> groupLeaderboardUserListPortal
@@ -9,7 +12,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group Leaderboard App...</p>
+            <p>@Localizer["Loading_GroupLeaderboardApp"]</p>
         </h4>
     </StaticText>
 }
@@ -17,7 +20,7 @@ else if (listGroupLeaderboardUser == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Group Leaderboard Data...</p>
+            <p>@Localizer["Loading_GroupLeaderboardData"]</p>
         </h4>
     </StaticText>
 }
@@ -27,7 +30,7 @@ else
         <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
             <div class="all-time-leaderboard-card-section for-desktop">
                 <div class="all-time-leaderboard-card-section-title">
-                    <h5>All-Time Leaderboard</h5>
+                    <h5>@Localizer["Section_AllTimeLeaderboard"]</h5>
                 </div>
                 <div class="leader-board-pts-section">
                     @foreach (var groupLeaderboardUser in listGroupLeaderboardUser)
@@ -37,7 +40,7 @@ else
                                 <h5>@groupLeaderboardUser.Username</h5>
                             </div>
                             <div class="draft-teams-name-price">
-                                <h5>@groupLeaderboardUser.TotalPoints pts</h5>
+                                <h5>@groupLeaderboardUser.TotalPoints @Localizer["Label_Points_Short"]</h5>
                             </div>
                         </div>
                     }
@@ -51,7 +54,7 @@ else
                 <div class="row">
                     <div class="col-md-12 px-2">
                         <div class="group-dashboard-home-table-title">
-                            <h5>All-Time Leaderboard</h5>
+                            <h5>@Localizer["Section_AllTimeLeaderboard"]</h5>
                         </div>
                         <div class="all-time-leaderboard-card-section">
                             <div class="leader-board-pts-section">
@@ -63,7 +66,7 @@ else
                                             <h5>@groupLeaderboardUser.Username</h5>
                                         </div>
                                         <div class="draft-teams-name-price">
-                                            <h5>@groupLeaderboardUser.TotalPoints pts</h5>
+                                            <h5>@groupLeaderboardUser.TotalPoints @Localizer["Label_Points_Short"]</h5>
                                         </div>
                                     </div>
                                 }

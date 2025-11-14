@@ -33,9 +33,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
 
         private string _renderMode = "unknown";
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Players => "Players";
-        private string AvgPoints => "Avg. Points";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Players => Localizer["Table_Players"];
+        private string AvgPoints => Localizer["Table_AvgPoints"];
 
         private GridItemsProvider<GroupLeaderboard>? _groupListProvider;
 

@@ -1,6 +1,9 @@
-﻿@page "/administrator/groups"
+@page "/administrator/groups"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Groups
 
 @* @attribute [StreamRendering] *@
@@ -17,7 +20,7 @@
 @inject ILogger<ListGroup> Logger
 @inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
-<PageTitle>Groups</PageTitle>
+<PageTitle>@Localizer["Nav_Groups"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 
@@ -25,7 +28,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Groups App...</p>
+            <p>@Localizer["Loading_GroupsApp"]</p>
         </h4>
     </StaticText>
 }
@@ -33,7 +36,7 @@ else if (vm.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Groups Data...</p>
+            <p>@Localizer["Loading_GroupsData"]</p>
         </h4>
     </StaticText>
 }
@@ -45,29 +48,29 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Groups</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Nav_Groups"]</h4>
                         </div>
                     </div>
                 </div>
                 <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
 
                     <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
-                    <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                    <FilterInput FilterName="ShortName" FilterHeader="Short name" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+                    <FilterInput FilterName="Name" FilterHeader="@Localizer["Group_Name"]" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                    <FilterInput FilterName="ShortName" FilterHeader="@Localizer["Group_ShortName"]" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
                     <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
 
                     <div class="col-md">
                         <div class="form-select-compact my-3">
-                            <label class="form-select-label" for="selectIfOfficial">Official</label>
+                            <label class="form-select-label text-truncate fw-bold" for="selectIfOfficial">@Localizer["Label_Official"]</label>
                             <select @onchange="OfficialFilterChanged" id="selectIfOfficial" class="form-select">
-                                <option selected value="All">All</option>
-                                <option value="Official">Official</option>
-                                <option value="NonOfficial">Non Official</option>
+                                <option selected value="All">@Localizer["Option_All"]</option>
+                                <option value="Official">@Localizer["Option_Official"]</option>
+                                <option value="NonOfficial">@Localizer["Option_NonOfficial"]</option>
                             </select>
                         </div>
                     </div>
                     <div class="col-md view-bracket-button-section">
-                        <button type="button" title="Create Group" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/creategroup"))">Create Group</button>
+                        <button type="button" title="@Localizer["Tooltip_CreateGroup"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/creategroup"))">@Localizer["Button_CreateGroup"]</button>
                     </div>
                 </div>
 
@@ -77,19 +80,19 @@ else
                         <QuickGrid ItemsProvider="@_groupListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupListGrid">
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
                             <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true"/>
-                            <PropertyColumn Property="@(p => p.IsPublic)" Title="Is Public" class="align-middle text-start"/>
-                            <PropertyColumn Property="@(p => p.IsOfficial)" Title="Is Official" class="align-middle text-start"/>
-                            <PropertyColumn Property="@(p => p.IsSystem)" Title="Is System" class="align-middle text-start"/>
+                            <PropertyColumn Property="@(p => p.IsPublic)" Title="@Localizer["Table_IsPublic"]" class="align-middle text-start"/>
+                            <PropertyColumn Property="@(p => p.IsOfficial)" Title="@Localizer["Table_IsOfficial"]" class="align-middle text-start"/>
+                            <PropertyColumn Property="@(p => p.IsSystem)" Title="@Localizer["Table_IsSystem"]" class="align-middle text-start"/>
                             <TemplateColumn Context="group" class="text-center multi-button-rounded">
-                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">Edit</div>
-                                <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">Details</div>
+                                <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editgroup/{group.Key}"))">@Localizer["Button_Edit"]</div>
+                                <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsgroup/{group.Key}"))">@Localizer["Common_Details"]</div>
                                 @if (group.IsSystem)
                                 {
-                                    <button type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" disabled>Delete</button>
+                                    <button type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" disabled>@Localizer["Button_Delete"]</button>
                                 }
                                 else
                                 {
-                                    <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteGroup(group))">Delete</div>
+                                    <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(async () => await DeleteGroup(group))">@Localizer["Button_Delete"]</div>
                                 }
                             </TemplateColumn>
                         </QuickGrid>

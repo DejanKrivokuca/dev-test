@@ -178,6 +178,11 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             }
         }
 
+        public static class Localization
+        {
+            public const string CookieName = ".MOTB.Culture";
+        }
+
         public struct Banners 
         {
             public static string DefaultBannerImage = "default/Default-Banner.jpg";

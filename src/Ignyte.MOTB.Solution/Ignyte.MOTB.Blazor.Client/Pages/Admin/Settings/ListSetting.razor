@@ -1,6 +1,9 @@
-﻿@page "/administrator/settings"
+@page "/administrator/settings"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Settings
 
 @* @attribute [StreamRendering] *@
@@ -15,7 +18,7 @@
 @inject ViewModel<SettingList> vm
 @inject ILogger<ListSetting> Logger
 
-<PageTitle>Settings</PageTitle>
+<PageTitle>@Localizer["Nav_Settings"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 <p class="alert-danger">@vm.ViewModelErrorText</p>
@@ -28,14 +31,14 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Settings App...</p>
+            <p>@Localizer["Admin_Loading_SettingsApp"]</p>
         </h4>
     </StaticText>
 }
 else if (vm.Model == null)
 {
     <StaticText>
-        <p> Loading Settings Data...</p>
+        <p>@Localizer["Admin_Loading_SettingsData"]</p>
     </StaticText>
 }
 else
@@ -47,7 +50,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Settings</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Nav_Settings"]</h4>
                         </div>
                     </div>
                 </div>
@@ -57,12 +60,12 @@ else
 
                         <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
 
-                        <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
-                        <FilterInput FilterName="Value" ComponentId="valueFilterInput" OnChanged="ValueClicked"></FilterInput>
-                        <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked"></FilterInput>
+                        <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked" FilterHeader="@Localizer["Filter_Name"]"></FilterInput>
+                        <FilterInput FilterName="Value" ComponentId="valueFilterInput" OnChanged="ValueClicked" FilterHeader="@Localizer["Filter_Value"]"></FilterInput>
+                        <FilterInput FilterName="Description" ComponentId="descriptionFilterInput" OnChanged="DescriptionClicked" FilterHeader="@Localizer["Filter_Description"]"></FilterInput>
 
                         <div class="col-md view-bracket-button-section">
-                            <button title="Add Setting" data-testid="settingAdd" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createsetting"))">Add Setting</button>
+                            <button title="@Localizer["Admin_AddSetting"]" data-testid="settingAdd" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createsetting"))">@Localizer["Admin_AddSetting"]</button>
                         </div>
                     </div>
                 </div>
@@ -76,9 +79,9 @@ else
                             <PropertyColumn Property="@(p => p.Description)" Title="@Description" class="align-middle text-start description-width" Sortable="true" />
 
                             <TemplateColumn Context="setting" class="text-center multi-button-rounded">
-                                <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" data-testid="settingEdit" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting/{setting.Key}"))">Edit</div>
-                                <div type="button" title="Details" class="btn btn-outline-secondary m-1 rounded-3" data-testid="settingDetails" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailssetting/{setting.Key}"))">Details</div>
-                                <div type="button" title="Delete" class="btn btn-outline-danger m-1 rounded-3" data-testid="settingDelete" @onclick="@(async () => await DeleteSetting(setting.Key))">Delete</div>
+                                <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" data-testid="settingEdit" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editsetting/{setting.Key}"))">@Localizer["Button_Edit"]</div>
+                                <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" data-testid="settingDetails" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailssetting/{setting.Key}"))">@Localizer["Common_Details"]</div>
+                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" data-testid="settingDelete" @onclick="@(async () => await DeleteSetting(setting.Key))">@Localizer["Button_Delete"]</div>
                             </TemplateColumn>
                         </QuickGrid>
                         <Paginator State="@_pagination" />

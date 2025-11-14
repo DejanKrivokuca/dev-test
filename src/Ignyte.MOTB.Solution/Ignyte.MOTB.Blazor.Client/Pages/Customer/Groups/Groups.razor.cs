@@ -45,9 +45,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private string _renderMode = "unknown";
 
-        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? "GroupName" : "GroupName (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "Tournament name" : "Tournament name (F)";
-        private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? "Game type" : "Game type (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
 
 
         /// <summary>

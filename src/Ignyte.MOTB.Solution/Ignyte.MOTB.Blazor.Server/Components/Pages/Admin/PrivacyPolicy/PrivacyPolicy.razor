@@ -1,0 +1,9 @@
+@page "/administrator/privacypolicy"
+@attribute [Authorize(Roles = "Administrator")]
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Server.Services.ContactUs
+@inject IContactUsService EmailService
+@inject IStringLocalizer<SharedResources> Localizer
+<h1>@Localizer["Admin_Heading_PrivacyPolicyPage"]</h1>

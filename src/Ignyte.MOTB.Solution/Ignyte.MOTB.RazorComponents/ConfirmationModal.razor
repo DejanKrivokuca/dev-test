@@ -1,9 +1,12 @@
-﻿<div class="modal @(_modalOpen ? "fadeInAnimation" : "")" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true" style="display:@(_modalOpen ? " block" : "none")">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="modal @(_modalOpen ? "fadeInAnimation" : "")" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true" style="display:@(_modalOpen ? " block" : "none")">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="confirmationModalLabel">@Title</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @onclick="CloseModal"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Button_Close"]" @onclick="CloseModal"></button>
             </div>
             <div class="modal-body">
                 <p>@Content</p>

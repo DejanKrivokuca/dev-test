@@ -1,7 +1,10 @@
-﻿@page "/administrator/users"
+@page "/administrator/users"
 @page "/administrator/users/{OperationState:alpha}"
 @attribute [Authorize(Roles = "Administrator")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 @using Ignyte.MOTB.BusinessLayer.Commands
 @using Ignyte.MOTB.BusinessLayer.UserRoles
@@ -28,7 +31,7 @@
 
 @inject ILogger<ListUser> Logger
 
-<PageTitle>Users</PageTitle>
+<PageTitle>@Localizer["Admin_Users"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
@@ -38,7 +41,7 @@
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4>Users</h4>
+                            <h4>@Localizer["Admin_Users"]</h4>
                         </div>
                     </div>
                 </div>
@@ -46,20 +49,20 @@
                 <div class="row mt-3 align-items-center">
                     <div class="col-md">
                         <div class="form-select-compact my-3">
-                            <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
+                            <label for="selectPageSize" class="form-select-label text-truncate">@Localizer["Common_ItemsPerPage"]</label>
                             <select id="selectPageSize" class="form-select" aria-label=".form-select-sm">
                                 <option selected>10</option>
                             </select>
                         </div>
                     </div>
-                    
-                    <FilterInput FilterName="Username" ComponentId="usernameFilterInput"/>
-                    <FilterInput FilterName="Email" ComponentId="emailFilterInput"/>
-                    <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput"/>
-                    <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
+
+                <FilterInput FilterName="Username" FilterHeader="@Localizer["Filter_Username"]" ComponentId="usernameFilterInput" />
+                <FilterInput FilterName="Email" FilterHeader="@Localizer["Filter_Email"]" ComponentId="emailFilterInput" />
+                <FilterInput FilterName="FirstName" FilterHeader="@Localizer["Filter_FirstName"]" ComponentId="emailFilterInput" />
+                <FilterInput FilterName="LastName" FilterHeader="@Localizer["Filter_LastName"]" ComponentId="emailFilterInput" />
                     
                     <div class="col-md view-bracket-button-section">
-                    <button title="Add User">Add User</button>
+                    <button title="Add User">@Localizer["Admin_AddUser"]</button>
                     </div>
                 </div>
             </div>
@@ -72,7 +75,7 @@ else if (userListVm.Model == null)
             <div class="row align-items-center">
                 <div class="col-md-12">
                     <div class="individual-group-section-title">
-                        <h4>Users</h4>
+                        <h4>@Localizer["Admin_Users"]</h4>
                     </div>
                 </div>
             </div>
@@ -80,20 +83,20 @@ else if (userListVm.Model == null)
             <div class="row mt-3 align-items-center">
                 <div class="col-md">
                     <div class="form-select-compact my-3">
-                        <label for="selectPageSize" class="form-select-label text-truncate">Items per page</label>
+                        <label for="selectPageSize" class="form-select-label text-truncate">@Localizer["Common_ItemsPerPage"]</label>
                         <select id="selectPageSize" class="form-select" aria-label=".form-select-sm">
                             <option selected>10</option>
                         </select>
                     </div>
                 </div>
-                    
-                <FilterInput FilterName="Username" ComponentId="usernameFilterInput"/>
-                <FilterInput FilterName="Email" ComponentId="emailFilterInput"/>
-                <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput"/>
-                <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput"/>
+
+                <FilterInput FilterName="Username" FilterHeader="@Localizer["Filter_Username"]" ComponentId="usernameFilterInput" />
+                <FilterInput FilterName="Email" FilterHeader="@Localizer["Filter_Email"]" ComponentId="emailFilterInput" />
+                <FilterInput FilterName="FirstName" FilterHeader="@Localizer["Filter_FirstName"]" ComponentId="emailFilterInput" />
+                <FilterInput FilterName="LastName" FilterHeader="@Localizer["Filter_LastName"]" ComponentId="emailFilterInput" />
                     
                 <div class="col-md view-bracket-button-section">
-                    <button title="Add User">Add User</button>
+                    <button title="Add User">@Localizer["Admin_AddUser"]</button>
                 </div>
             </div>
         </div>
@@ -107,21 +110,21 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4>Users</h4>
+                            <h4>@Localizer["Admin_Users"]</h4>
                         </div>
                     </div>
                 </div>
                 
                 <div class="row mt-3 align-items-center">
                     <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
-                    <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged=@UsernameClicked/>
-                    <FilterInput FilterName="Email" ComponentId="emailFilterInput" OnChanged=@EmailClicked/>
-                    <FilterInput FilterName="FirstName" FilterHeader="First name" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
-                    <FilterInput FilterName="LastName" FilterHeader="Last name" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
+                    <FilterInput FilterName="Username" FilterHeader="@Localizer["Filter_Username"]" ComponentId="usernameFilterInput" OnChanged=@UsernameClicked />
+                    <FilterInput FilterName="Email" FilterHeader="@Localizer["Filter_Email"]" ComponentId="emailFilterInput" OnChanged=@EmailClicked />
+                    <FilterInput FilterName="FirstName" FilterHeader="@Localizer["Filter_FirstName"]" ComponentId="emailFilterInput" OnChanged=@FistNameClicked />
+                    <FilterInput FilterName="LastName" FilterHeader="@Localizer["Filter_LastName"]" ComponentId="emailFilterInput" OnChanged=@LastNameClicked />
                     <div class="col-md col-md-4-768-992">
                         <div class="form-select-compact my-3">
-                            <label class="form-select-label text-truncate fw-bold" for="userTypeFilter">User type</label>
-                            <select @onchange="UserTypeFilterChanged" id="userTypeFilter" data-testid="userTypeFilter" class="form-select" aria-label="Select user type">
+                            <label class="form-select-label text-truncate fw-bold" for="userTypeFilter">@Localizer["Admin_User_UserType"]</label>
+                            <select @onchange="UserTypeFilterChanged" id="userTypeFilter" data-testid="userTypeFilter" class="form-select" aria-label="@Localizer["Admin_User_UserType"]">
                                 <option value="@Constants.UserType.Value.All">@Constants.UserType.Name.All</option>
                                 <option value="@Constants.UserType.Value.Real">@Constants.UserType.Name.Real</option>
                                 <option value="@Constants.UserType.Value.Fake">@Constants.UserType.Name.Fake</option>
@@ -130,7 +133,7 @@ else
                     </div>
 
                     <div class="col-md view-bracket-button-section">
-                        <button title="Add User" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">Add User</button>
+                        <button title="Add User" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createuser"))">@Localizer["Admin_AddUser"]</button>
                     </div>
                 </div>
 
@@ -141,7 +144,7 @@ else
                                    @onchange="@(async () => await ToggleFakeUserDeleteOptions())"
                                    checked="@_showFakeUserDeleteOptions">
                             <label class="form-check-label v-al-02em-neg" for="showFakeUserOptions">
-                                Delete Options for Fake Users
+                                @Localizer["Admin_User_DeleteOptionsForFakeUsers"]
                             </label>
                         </div>
                     </div>
@@ -154,13 +157,13 @@ else
                             <button class="btn btn-base-big-default btn-danger w-100"
                                     data-bs-toggle="modal"
                                     data-bs-target="#confirmDeleteAllFakeUsersModal">
-                                Delete All Fake Users
+                                @Localizer["Admin_User_DeleteAllFakeUsers"]
                             </button>
                         </div>
 
                         <div class="col-sm-6 col-md-4 col-xl-3 mb-3">
-                            <select id="fakeUserTournaments" class="form-select" @bind="_selectedTournamentKey" data-testid="fakeUserTournaments" aria-label="Select fake user tournament">
-                                <option value="">Select Tournament...</option>
+                            <select id="fakeUserTournaments" class="form-select" @bind="_selectedTournamentKey" data-testid="fakeUserTournaments" aria-label="@Localizer["Admin_User_SelectTournament"]">
+                                <option value="">@Localizer["Admin_User_SelectTournament"]</option>
                                 @foreach (var tournament in _tournamentsWithFakeUsers)
                                 {
                                     <option value="@tournament.Key">@tournament.Name (@tournament.Year)</option>
@@ -174,7 +177,7 @@ else
                                     data-bs-target="#confirmDeleteFakeUsersForTournamentModal"
                                     @onclick="@(() => ConfirmForDeleteFakeUsersForTournament())"
                                     disabled="@(_selectedTournamentKey == null)">
-                                Delete Fake Users for Selected Tournament
+                                @Localizer["Admin_User_DeleteFakeUsersForTournament"]
                             </button>
                         </div>
                     </div>
@@ -190,18 +193,18 @@ else
                             <PropertyColumn Property="@(p => p.FirstName)" Title="@FistName" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.LastName)" Title="@LastName" class="align-middle text-start description-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.ActiveRole)" Title="@ActiveRole" class="align-middle text-start description-width" />
-                            <PropertyColumn Property="@(p => p.FakeUser)" Title="Is fake user" class="align-middle text-start description-width" Sortable="true" />
-                            <PropertyColumn Property="@(p => p.Tournaments)" Title="Tournaments" class="align-middle text-start description-width" />
+                            <PropertyColumn Property="@(p => p.FakeUser)" Title=@Localizer["Admin_User_IsFakeUser"] class="align-middle text-start description-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.Tournaments)" Title=@Localizer["Nav_Tournaments"] class="align-middle text-start description-width" />
 
                             <TemplateColumn Context="user" class="text-center multi-button-rounded">
-                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">Edit</div>
-                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">Details</div>
+                                <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">@Localizer["Button_Edit"]</div>
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">@Localizer["Common_Details"]</div>
                                 <div type="button"
                                      class="btn btn-outline-danger m-1"
                                      data-bs-toggle="modal"
                                      data-bs-target="#confirmDeleteModal"
                                      @onclick="@(() => ConfirmForDelete(user.Username, user.Id))">
-                                    Delete
+                                        @Localizer["Button_Delete"]
                                 </div>
                             </TemplateColumn>
                         </QuickGrid>                       
@@ -220,9 +223,9 @@ else
             <div class="modal-content">
                 <div class="modal-header modal-header-blue">
                     <div class="modal-title" id="confirmDeleteModalLabel">
-                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i>@Localizer["Admin_ConfirmDelete"]</h5>
                     </div>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="@Localizer["Common_Close"]">
                         <span aria-hidden="true">
                             <i class="fa fa-times fa-2x"></i>
                         </span>
@@ -230,15 +233,15 @@ else
                 </div>
                 <div class="modal-body body-page-color">
                     <div class="text-center">
-                        <h4 class="c-dark mb-3">Are You sure that You want to delete user @_usernameForDelete ?</h4>
+                        <h4 class="c-dark mb-3">@Localizer["Admin_User_ConfirmDeleteMessage"] @_usernameForDelete ?</h4>
                         <div class="py-3 form-check-group">
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="delete" name="confirmDelete" value="true" @onchange="OnRadioChange" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">@Localizer["Common_Yes"]</label>
                             </div>
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDelete" name="confirmDelete" value="false" @onchange="OnRadioChange" checked="@(!_confirmDelete)" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">@Localizer["Common_No"]</label>
                             </div>
                         </div>
                     </div>
@@ -267,9 +270,9 @@ else
             <div class="modal-content">
                 <div class="modal-header modal-header-blue">
                     <div class="modal-title" id="confirmDeleteModalLabel">
-                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i>@Localizer["Admin_ConfirmDelete"]</h5>
                     </div>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="@Localizer["Common_Close"]">
                         <span aria-hidden="true">
                             <i class="fa fa-times fa-2x"></i>
                         </span>
@@ -277,15 +280,15 @@ else
                 </div>
                 <div class="modal-body body-page-color">
                     <div class="text-center">
-                        <h4 class="c-dark mb-3">Are You sure that You want to delete all fake users ?</h4>
+                        <h4 class="c-dark mb-3">@Localizer["Admin_User_ConfirmDeleteAllFakeUsersMessage"]</h4>
                         <div class="py-3 form-check-group">
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="deleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="true" @onchange="OnAllFakeUsersRadioChange" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="deleteAllFakeUsers">Yes</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="deleteAllFakeUsers">@Localizer["Common_Yes"]</label>
                             </div>
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDeleteAllFakeUsers" name="confirmDeleteAllFakeUsers" value="false" @onchange="OnAllFakeUsersRadioChange" checked="@(!_confirmDeleteAllFakeUsers)" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="notDeleteAllFakeUsers">No</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDeleteAllFakeUsers">@Localizer["Common_No"]</label>
                             </div>
                         </div>
                     </div>
@@ -314,9 +317,9 @@ else
             <div class="modal-content">
                 <div class="modal-header modal-header-blue">
                     <div class="modal-title" id="confirmDeleteFakeUsersForTournamentModalLabel">
-                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i> Confirm Delete</h5>
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i>@Localizer["Admin_ConfirmDelete"]</h5>
                     </div>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="@Localizer["Common_Close"]">
                         <span aria-hidden="true">
                             <i class="fa fa-times fa-2x"></i>
                         </span>
@@ -324,15 +327,15 @@ else
                 </div>
                 <div class="modal-body body-page-color">
                     <div class="text-center">
-                        <h4 class="c-dark mb-3">Are You sure that You want to delete fake users for tournament @_fakeUserTournamentNameForDelete ?</h4>
+                        <h4 class="c-dark mb-3">@Localizer["Admin_User_ConfirmDeleteFakeUsersTournamentMessage"] @_fakeUserTournamentNameForDelete ?</h4>
                         <div class="py-3 form-check-group">
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="deleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="true" @onchange="OnFakeUsersForTournamentRadioChange" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">Yes</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="delete">@Localizer["Common_Yes"]</label>
                             </div>
                             <div class="form-check d-inline-block px-3">
                                 <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDeleteFakeUsersForTournament" name="confirmDeleteFakeUsersForTournament" value="false" @onchange="OnFakeUsersForTournamentRadioChange" checked="@(!_confirmDeleteFakeUsersForTournament)" />
-                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">No</label>
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDelete">@Localizer["Common_No"]</label>
                             </div>
                         </div>
                     </div>

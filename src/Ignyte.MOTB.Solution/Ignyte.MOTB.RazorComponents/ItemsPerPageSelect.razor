@@ -1,7 +1,10 @@
-﻿<div class="col-md">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="col-md">
     <div class="form-select-compact my-3">
-        <label for="selectPageSize" class="form-select-label text-truncate fw-bold">Items per page</label>
-        <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="Select number of items per table page">
+        <label for="selectPageSize" class="form-select-label text-truncate fw-bold">@Localizer["Table_ItemsPerPage"]</label>
+        <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="@Localizer["Table_SelectItemsPerPage"]">
             <option value="5">5</option>
             <option value="10">10</option>
             <option value="20">20</option>

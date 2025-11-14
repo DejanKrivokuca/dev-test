@@ -1,16 +1,15 @@
-﻿@page "/leaderboards"
-
-@* @attribute [StreamRendering] *@
-@* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
-@* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
-@* @rendermode InteractiveServer *@
-@* @rendermode InteractiveWebAssembly *@
+@page "/leaderboards"
 @rendermode InteractiveAuto
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 
 @inject ILogger<ListLeaderboards> Logger
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 
+<PageTitle>@Localizer["Public_Leaderboards_PageTitle"]</PageTitle>
 
 <section class="individual-group-table-section group-create-section">
             <div class="container">
@@ -18,18 +17,18 @@
                 <div class="row align-items-center mb-5">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">Leaderboards</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Nav_Leaderboards"]</h4>
                         </div>
                     </div>
                 </div>
                 <div class="view-toggle">
                     <label class="form-check-label me-3">
-                <input type="radio" title="Individual" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
-                        <span>Individual</span>
+                <input type="radio" title="@Localizer["Leaderboard_Individual"]" name="viewOption" value="individual" @onchange="OnViewChange" checked="@(_isIndividualView)" class="form-check-input" />
+                        <span>@Localizer["Leaderboard_Individual"]</span>
                     </label>
                     <label class="form-check-label">
-                <input type="radio" title="Group" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
-                        <span>Group</span>
+                <input type="radio" title="@Localizer["Leaderboard_Group"]" name="viewOption" value="group" @onchange="OnViewChange" class="form-check-input" />
+                        <span>@Localizer["Common_Group"]</span>
                     </label>
                 </div>
 

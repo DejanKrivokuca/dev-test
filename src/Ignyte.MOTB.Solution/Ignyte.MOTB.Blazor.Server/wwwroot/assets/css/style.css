@@ -2396,6 +2396,13 @@ body > .main-wrapper {
     padding: 0.75rem 0;
 }
 
+.flag-icon {
+    display: inline-block;
+    background-color: red;
+    height: 20px;
+    width: 30px;
+}
+
 .nav-btn {
     background: #33B6EF;
     color: #fff !important;
@@ -2495,7 +2502,7 @@ body > .main-wrapper {
     height: 100%;
     z-index: 999;
     opacity: 0;
-    overflow-y: auto;
+    /*overflow-y: auto;*/
     visibility: hidden;
     background: #fff;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -2610,6 +2617,157 @@ body > .main-wrapper {
     color: #008cd6;
 }
 
+/* Languages start */
+
+.avatar-languages .form-select {
+    background-color: #f1f2f9;
+    height: 36px;
+    width: auto;
+    margin: -5px auto 25px auto;
+    box-shadow: none !important;
+    padding-left: 10px;
+    border: solid 1px #dadae0;
+}
+
+    .avatar-languages .form-select:hover {
+        border-color: #c1c2c7;
+    }
+
+    .avatar-languages .form-select:active,
+    .avatar-languages .form-select:focus {
+        border-color: var(--col-basic);
+    }
+
+.avatar-languages {
+    display: none !important;
+}
+
+.dropdown.user-avatar .avatar-languages {
+    display: block !important;
+}
+
+.dropdown.user-avatar .menu-languages {
+    display: none !important;
+}
+
+.dropdown.menu-languages {
+    top: -1px;
+}
+
+.header .menu-item .dropdown.menu-languages .dropdown-toggle::after {
+    vertical-align: .2em;
+}
+
+    .dropdown.menu-languages .dropdown-menu {
+        min-width: 64px;
+    }
+
+        .dropdown.menu-languages .dropdown-toggle > *,
+        .dropdown.menu-languages .dropdown-menu .dropdown-item > * {
+            vertical-align: middle;
+            display: inline-block;
+            line-height: 1;
+        }
+
+.header .dropdown.menu-languages .dropdown-menu .dropdown-item {
+    padding: 4px 12px;
+}
+
+.header .dropdown.menu-languages .dropdown-menu .dropdown-item {
+    padding: 4px 12px;
+}
+
+    .header .dropdown.menu-languages .dropdown-menu .dropdown-item:hover,
+    .header .dropdown.menu-languages .dropdown-menu .dropdown-item:active {
+        background-color: #e9ecef;
+        color: #212529;
+    }
+
+.dropdown.menu-languages .dropdown-menu .dropdown-item img,
+.dropdown.menu-languages .dropdown-toggle img {
+    height: 10px;
+    width: 15px;
+    box-shadow: 0 0 5px 0 rgba(0,0,0,0.2);
+}
+
+.dropdown.menu-languages .dropdown-toggle span {
+    min-width: 20px;
+}
+
+.dropdown.menu-languages .dropdown-menu .dropdown-item span {
+    min-width: 18px;
+}
+
+.dashboard-mobile-version-nav-link .dropdown-toggle {
+    padding: 12px 10px;
+    width: 100%;
+    text-align: left;
+    font-size: 21px;
+    box-shadow: none !important;
+    background-color: #f1f1f2;
+    color: #434343;
+    border-color: #d9d9d9;
+}
+
+.dashboard-mobile-version-nav-link .dropdown-toggle.show {
+    border-radius: 3px 3px 0 0;
+}
+
+.dashboard-mobile-version-nav-link .dropdown-menu {
+    position: relative;
+    overflow-y: initial;
+    height: auto;
+}
+
+    .dashboard-mobile-version-nav-link .dropdown-menu.show {
+        border-radius: 0 0 3px 3px;
+        border-top:0;
+    }
+    .dashboard-mobile-version-nav-link .dropdown-menu .dropdown-item {
+        padding: 11px 10px;
+    }
+
+.dashboard-mobile-version-nav-link .dropdown-menu > li {
+    padding: 0;
+    border: 0;
+}
+
+.language-btn-group > .btn {
+    border-color: #d9d9d9;
+    color: #434343;
+    box-shadow: none !important;
+    padding-left: 15px;
+    padding-right: 15px;
+    min-width: 60px;
+}
+
+    .language-btn-group > .btn > img {
+        margin-left: 5px;
+    }
+
+    .dropdown.menu-languages .dropdown-toggle > img {
+        margin-left: 3px;
+    }
+
+    .language-btn-group > .btn:hover,
+    .language-btn-group > .btn:active,
+    .language-btn-group > .btn.active {
+        border-color: #d9d9d9;
+        background-color: #f1f1f2;
+        box-shadow: none !important;
+        color: #434343;
+    }
+    .language-btn-group > .btn.active {
+        border-color: var(--col-basic);
+    }
+
+@media (max-width: 1199.98px) {
+    .language-btn-group.justify-content-between.for-mobile,
+    .language-btn-group.justify-content-center.for-mobile {
+        display: flex !important;
+    }
+}
+/* Languages end */
 .header-phone-number-section a {
     font-weight: 400;
     font-size: 16px;

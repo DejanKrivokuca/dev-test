@@ -32,12 +32,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
         private int _totalCount = 0;
         private bool areAllTournamentsSame = true;
 
-        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? "TournamentName" : "Tournament name (F)";
-        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? "Player" : "Player (F)";
-
-        private string GameType => _gameTypeKey.Equals(Guid.Empty) ? "Game type" : "Game type (F)";
-        private string Sport => _sportKey.Equals(Guid.Empty) ? "Sport" : "Sport (F)";
+        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? Localizer["Table_EntryName"] : $"{Localizer["Table_EntryName"]} (F)";
+        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? Localizer["Table_Player"] : $"{Localizer["Table_Player"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string GameType => _gameTypeKey.Equals(Guid.Empty) ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
+        private string Sport => _sportKey.Equals(Guid.Empty) ? Localizer["Table_Sport"] : $"{Localizer["Table_Sport"]} (F)";
 
         GridItemsProvider<Leaderboard>? _leaderboardListProvider;
         private bool IsInteractive { get; set; }
@@ -185,7 +184,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_DeleteFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -221,7 +220,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -274,7 +273,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Leaderboard>(
                         items: (List<Leaderboard>)[],

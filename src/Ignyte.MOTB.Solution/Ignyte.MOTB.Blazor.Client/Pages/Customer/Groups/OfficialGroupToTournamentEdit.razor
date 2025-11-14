@@ -1,6 +1,9 @@
-﻿@page "/customer/officialtournamentedit/{Key:guid}"
+@page "/customer/officialtournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @rendermode InteractiveAuto
 @* @rendermode InteractiveServer *@
@@ -37,7 +40,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Group Tournament App...</p>
+            <p>@Localizer["Loading_GroupTournamentApp"]</p>
         </h4>
     </StaticText>
 }
@@ -45,7 +48,7 @@ else if (groupToTournamentViewModel.Model == null || CurrentTournament == null |
 {
     <StaticText>
         <h4>
-            <p>Loading Group Tournament Data...</p> 
+            <p>@Localizer["Loading_GroupTournamentData"]</p> 
         </h4>
     </StaticText>
 }
@@ -74,24 +77,24 @@ else
                         {
                             @if (gameTypeName == "Traditional")
                             {
-                                    <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2" title="Create New Traditional Entry">New Entry</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
+                                    <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewTraditionalEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
                             }
                             else if (gameTypeName == "Fantasy")
                             {
-                                    <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2" title="Create New Fantasy Entry">New Entry</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
+                                    <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewFantasyEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
                             }
                             else
                             {
-                                    <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2" title="Create New Entry">New Entry</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="Back to Dashboard">Back To Dashboard</a>
+                                    <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
                             }
                         }
                         else
                         {
-                                <button type="button" class="btn-base btn-secondary" disabled title="New Entry creation is not allowed">New Entry</button>
-                                <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey" title="Back To Group">Back To Group</a>
+                                <button type="button" class="btn-base btn-secondary" disabled title="@Localizer["Tooltip_NewEntryCreationNotAllowed"]">@Localizer["Entry_NewEntry"]</button>
+                                <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey" title="@Localizer["Tooltip_BackToGroup"]">@Localizer["Link_BackToGroup"]</a>
                         }
                         </div>
                     </div>
@@ -106,10 +109,10 @@ else
                                         <div class="group-dashboard-setting-filed-input">
                                         <div class="individual-group-select-section text-start m-0">
                                                 <div class="individual-group-radio-input-section">
-                                                    <input type="radio" id="myEntries" title="View My Entries Only" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
-                                                    <label for="myEntries" title="My Entries Only">My Entries Only</label>
-                                                    <input type="radio" title="All Entries" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
-                                                    <label for="allEntries" title="All Entries" class="select-group-label">All</label>
+                                                    <input type="radio" id="myEntries" title="@Localizer["Tooltip_ViewMyEntriesOnly"]" name="IsMyEntries" value="true" @onchange="MyEntriesChecked">
+                                                    <label for="myEntries" title="@Localizer["Tooltip_MyEntriesOnly"]">@Localizer["Label_MyEntriesOnly"]</label>
+                                                    <input type="radio" title="@Localizer["Tooltip_AllEntries"]" id="allEntries" name="IsMyEntries" value="false" @onchange="AllEntriesChecked" checked>
+                                                    <label for="allEntries" title="@Localizer["Tooltip_AllEntries"]" class="select-group-label">@Localizer["Label_All"]</label>
                                                 </div>
                                             </div>
                                         </div>
@@ -122,10 +125,10 @@ else
                                     <div class="col-lg">
                                         <div class="official-tournament-dashboard-search-field-section">
                                             <div class="search-icon">
-                                            <button title="Search Entries"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                            <button title="@Localizer["Tooltip_SearchEntries"]"><i class="fa-solid fa-magnifying-glass"></i></button>
                                             </div>
                                             <input type="search"
-                                                   placeholder="Search"
+                                                   placeholder="@Localizer["Common_Search"]"
                                                    class="form-control"
                                                    aria-describedby="nameOrUsernameFilterInput2"
                                                    @oninput="NameOrUsernameClicked"
@@ -145,16 +148,16 @@ else
                                             <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
                                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                                             <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
-                                            <PropertyColumn Property="@(p => p.TeamName)" Title="Team" class="align-middle text-start name-width" />
-                                            <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width" />
-                                            <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width" />
-                                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width" />
-                                            <PropertyColumn Property="@(p => p.IsCompleted)" Title="Is completed" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width" />
+                                            <PropertyColumn Property="@(p => p.IsCompleted)" Title="@Localizer["Table_IsCompleted"]" class="align-middle text-start name-width" />
                                             <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                                 @if (IsEditDisabled(entry))
                                                 {
                                                     <div class="official-tournament-card-team-icon">
-                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="Entry Edit Is Not Allowed"></i>
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Tooltip_EntryEditNotAllowed"]"></i>
                                                     </div>
                                                 }
                                                 else
@@ -162,11 +165,11 @@ else
                                                 {
                                                 @if (EnabledEditForEntry())
                                                     {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))" title="Edit Entry">Edit</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_EditEntry"]">@Localizer["Button_Edit"]</button>
                                                     }
                                                     else
                                                     {
-                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))" title="View Entry Details">Details</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_ViewEntryDetails"]">@Localizer["Button_Details"]</button>
                                                     }
                                                 }
                                             </TemplateColumn>

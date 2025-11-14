@@ -1,4 +1,7 @@
-﻿@page "/confirmemail"
+@page "/confirmemail"
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Microsoft.IdentityModel.Tokens
 
 @inject ILogger<ConfirmEmail> Logger
@@ -8,7 +11,7 @@
         <div class="row align-items-center mt-4 mb-5">
             <div class="col-12">
                 <div class="individual-group-section-title">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms">Email confirmation</h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Auth_EmailConfirmation"]</h4>
                 </div>
             </div>
         </div>
@@ -17,7 +20,7 @@
 {
             <div class="row">
                 <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-info text-info mr-2"></i> Email confirmation in progress ...</h4>
+                    <h4><i class="fa-solid fa-circle-info text-info mr-2"></i> @Localizer["Auth_EmailConfirmationInProgress"]</h4>
                 </div>
             </div>
 }
@@ -25,7 +28,7 @@ else if (_status == ConfirmationStatus.Success)
 {
             <div class="row">
                 <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-check text-success mr-2"></i> Email confirmation successful. You can <a href="/login" class="btn btn-lg btn-primary px-4 py-1 mx-2 ls-05 align-bottom">Log In</a></h4>
+                    <h4><i class="fa-solid fa-circle-check text-success mr-2"></i> @Localizer["Auth_EmailConfirmationSuccessful"] <a href="/login" class="btn btn-lg btn-primary px-4 py-1 mx-2 ls-05 align-bottom">@Localizer["Button_LogIn"]</a></h4>
                 </div>
             </div>
 }
@@ -33,7 +36,7 @@ else
 {
             <div class="row">
                 <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> Error in email confirmation.</h4>
+                    <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> @Localizer["Auth_EmailConfirmationError"]</h4>
                 </div>
             </div>
 }

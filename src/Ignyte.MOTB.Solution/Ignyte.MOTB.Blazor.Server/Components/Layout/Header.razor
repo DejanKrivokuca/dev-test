@@ -1,13 +1,17 @@
-﻿@inherits CustomComponentBase
+@inherits CustomComponentBase
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@using Ignyte.MOTB.RazorComponents
+@inject IStringLocalizer<SharedResources> Localizer
 <section class="nav">
     <header class="header">
         <div class="container">
             <nav class="navbar">
-                <NavLink class="brand" href="/" title="Logo">
+                <NavLink class="brand" href="/" title="@Localizer["Common_Logo"]">
                     <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                 </NavLink>
                 <div class="burger-phone-icon-section">
-                    <button type="button" class="burger" id="burger" title="Menu">
+                    <button type="button" class="burger" id="burger" title="@Localizer["Common_Menu"]">
                         <span class="burger-line"></span>
                         <span class="burger-line"></span>
                         <span class="burger-line"></span>
@@ -17,24 +21,27 @@
                 <div class="menu menu-section" id="menu">
                     <ul class="menu-block">
                         <li class="menu-item">
-                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/tournaments">Tournaments</NavLink>
+                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/tournaments">@Localizer["Nav_Tournaments"]</NavLink>
                         </li>
                         <li class="menu-item">
-                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/leaderboards">Leaderboards</NavLink>
+                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/leaderboards">@Localizer["Admin_Leaderboards"]</NavLink>
                         </li>
                         <li class="menu-item">
-                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/groups">Groups</NavLink>
+                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/groups">@Localizer["Nav_Groups"]</NavLink>
                         </li>
                         <li class="menu-item">
-                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/howtoplay">How to Play</NavLink>
+                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/howtoplay">@Localizer["Nav_HowToPlay"]</NavLink>
                         </li>
                         <li class="menu-item">
-                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/about">About</NavLink>
+                            <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/about">@Localizer["Nav_About"]</NavLink>
+                        </li>
+                        <li class="menu-item">
+                            <LanguageSwitcher />
                         </li>
                     </ul>
                     <div class="header-get-call-section">
-                        <a class="header-login-btn" title="Login" href="/login">Login</a>
-                        <a class="header-sign-up-btn" title="Free Sign up" href="/signup">Free Sign up</a>
+                        <a class="header-login-btn" title="@Localizer["Auth_Login"]" href="/login">@Localizer["Auth_Login"]</a>
+                        <a class="header-sign-up-btn" title="@Localizer["Auth_FreeSignUp"]" href="/signup">@Localizer["Auth_FreeSignUp"]</a>
                     </div>
                 </div>
             </nav>
@@ -48,7 +55,7 @@
                 <div class="row align-items-center">
                     <div class="col-sm-6 col-5">
                         <div class="dashboard-mobile-version-nav-logo">
-                            <NavLink href="/" title="Logo">
+                            <NavLink href="/" title="@Localizer["Common_Logo"]">
                                 <img src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                             </NavLink>
                         </div>
@@ -59,13 +66,13 @@
                                 <div class="row align-items-center">
                                     <div class="col-10">
                                         <div class="header-login-btn">
-                                            <a href="/login" title="Login">Login</a>
+                                            <a href="/login" title="@Localizer["Auth_Login"]">@Localizer["Auth_Login"]</a>
                                         </div>
                                     </div>
                                     <div class="col-2">
                                         <div class="dashboard-mobile-version-bars-icon">
-                                            <a class="menu-open-btn" title="Menu Expand" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
-                                            <a class="menu-close-btn" title="Menu Collapse" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
+                                            <a class="menu-open-btn" title="@Localizer["Common_MenuExpand"]" href="javascript:void(0)"><i class="fa-regular fa-bars"></i></a>
+                                            <a class="menu-close-btn" title="@Localizer["Common_MenuCollapse"]" href="javascript:void(0)" style="display: none;"><i class="fa-solid fa-xmark"></i></a>
                                         </div>
                                     </div>
                                 </div>
@@ -83,26 +90,29 @@
                     <div class="dashboard-mobile-version-nav-link">
                         <ul>
                             <li>
-                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/tournaments">TOURNAMENTS</NavLink>
+                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/tournaments">@Localizer["Nav_Tournaments"].Value.ToUpper()</NavLink>
                             </li>
                             <li>
-                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/leaderboards">LEADERBOARDS</NavLink>
+                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/leaderboards">@Localizer["Admin_Leaderboards"].Value.ToUpper()</NavLink>
                             </li>
                             <li>
-                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/groups">GROUPS</NavLink>
+                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/groups">@Localizer["Nav_Groups"].Value.ToUpper()</NavLink>
                             </li>
                             <li>
-                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/howtoplay">HOW TO PLAY</NavLink>
+                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/howtoplay">@Localizer["Nav_HowToPlay"].Value.ToUpper()</NavLink>
                             </li>
                             <li>
-                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/about">ABOUT</NavLink>
+                                <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/about">@Localizer["Nav_About"].Value.ToUpper()</NavLink>
+                            </li>
+                            <li>
+                                <LanguageSwitcher />
                             </li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-12">
                     <div class="nav-signup-btn">
-                        <a href="/signup" title="Free Sign up">Free Sign up</a>
+                        <a href="/signup" title="@Localizer["Auth_FreeSignUp"]">@Localizer["Auth_FreeSignUp"]</a>
                     </div>
                 </div>
             </div>

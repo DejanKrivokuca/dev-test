@@ -1,7 +1,10 @@
-﻿@page "/administrator/detailscountry/{Key:guid}"
+@page "/administrator/detailscountry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Countries
 
 @inject IDataPortal<Country> countryPortal
@@ -15,14 +18,14 @@
 {
    <StaticText>
        <h4>
-           <p>Loading Country App...</p>
+           <p>@Localizer["Loading_CountryApp"]</p>
        </h4>
    </StaticText>
 }
 else if (vm.Model == null)
 {
    <StaticText>
-       <p>Loading Country Data ...</p>
+       <p>@Localizer["Loading_CountryData"]</p>
    </StaticText>
 }
 else
@@ -30,7 +33,7 @@ else
     <TelerikRootComponent>
         <section class="individual-group-table-section group-create-section">
             <div class="container">
-                <FadeInUpTitle>Details of Country</FadeInUpTitle>
+                <FadeInUpTitle>@Localizer["Admin_DetailsOfCountry"]</FadeInUpTitle>
                 <div class="row wow fadeInLeft" data-wow-delay="500ms">
                     <div class="col-md-12">
                         <table class="table table-bordered individual-group-table mt-5 bg-white">
@@ -53,7 +56,7 @@ else
                     </div>
                     <div class="col-md-12">
                         <div class="group-create-cancel-create-btn">
-                            <a class="back-btn" title="Back to Countries" href="/administrator/countries">Back to Countries</a>
+                            <a class="back-btn" title="Back to Countries" href="/administrator/countries">@Localizer["Admin_BackToCountries"]</a>
                         </div>
                     </div>
                 </div>

@@ -379,31 +379,37 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (IsSubscriptionExtended())
             {
-                return
-                    $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members), remaining days: {_validToDays}"
-                        .AsMarkup();
+                //return
+                //    $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members), remaining days: {_validToDays}"
+                //        .AsMarkup();
+                return Localizer["Subscription_Extended", GroupMaxExtendedSubscriptionMembers, _validToDays].Value.AsMarkup();
             }
             else if (IsSubscriptionStandard())
             {
-                return
-                    $"Unlimited subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}"
-                        .AsMarkup();
+                //return
+                //    $"Unlimited subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}"
+                //        .AsMarkup();
+                return Localizer["Subscription_Unlimited", GroupMaxStandardSubscriptionMembers, _validToDays].Value.AsMarkup();
             }
             else if (IsOneTimeFeePaid())
             {
-                return $"Single Tournament subscription (unlimited members)".AsMarkup();
+                //return $"Single Tournament subscription (unlimited members)".AsMarkup();
+                return Localizer["Subscription_SingleTournament"].Value.AsMarkup();
             }
             else if (IsSubscriptionFree())
             {
-                return $"Free subscription (up to {GroupMaxFreeMembers} members)".AsMarkup();
+                //return $"Free subscription (up to {GroupMaxFreeMembers} members)".AsMarkup();
+                return Localizer["Subscription_Free", GroupMaxFreeMembers].Value.AsMarkup();
             }
             else if (GroupHasNoTournaments())
             {
-                return $" Free subscription, no tournaments selected".AsMarkup();
+                //return $"Free subscription, no tournaments selected".AsMarkup();
+                return Localizer["Subscription_FreeNoTournamentSelected"].Value.AsMarkup();
             }
             else
             {
-                return "Unknown subscription".AsMarkup();
+                //return "Unknown subscription".AsMarkup();
+                return Localizer["Subscription_Unknown"].Value.AsMarkup();
             }
         }
 
@@ -415,15 +421,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (IsSubscriptionExtended())
             {
+                var subscriptionTitle = Localizer["Tooltip_Subscription", GroupMaxExtendedSubscriptionMembers, _validToDays];
                 return
-                    $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"Subscription: {GroupMaxExtendedSubscriptionMembers}/{_validToDays}\">{CurrentSubscriptionCurrencyIcon()}</a>"
+                    $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"{subscriptionTitle}\">{CurrentSubscriptionCurrencyIcon()}</a>"
                         .AsMarkup();
+
             }
 
             if (IsSubscriptionStandard())
             {
+                var subscriptionTitle = Localizer["Tooltip_Subscription", GroupMaxStandardSubscriptionMembers, _validToDays];
                 return
-                    $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"Subscription: {GroupMaxStandardSubscriptionMembers}/{_validToDays}\">{CurrentSubscriptionCurrencyIcon()}</a>"
+                    $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"{subscriptionTitle}\">{CurrentSubscriptionCurrencyIcon()}</a>"
                         .AsMarkup();
             }
 

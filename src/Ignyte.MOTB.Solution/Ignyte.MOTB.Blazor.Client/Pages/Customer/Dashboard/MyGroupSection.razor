@@ -1,4 +1,7 @@
-﻿<!-- Shared/MyGroupSection.razor -->
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<!-- Shared/MyGroupSection.razor -->
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
 
@@ -7,7 +10,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="official-tournament-dashboard-inner-title-section">
-                    <h5>My Group</h5>
+                    <h5>@Localizer["Customer_Heading_MyGroups"]</h5>
                 </div>
             </div>
         </div>
@@ -19,7 +22,7 @@
                 {
                     <div class="@GetColumnClass()">
                         <div class="official-tournament-dashboard-group-card">
-                            <a href="@group.Link" title="Go To Group">
+                            <a href="@group.Link" title="@Localizer["Tooltip_GoToGroup"]">
                                 <div class="official-tournament-dashboard-group-card-title-section">
                                     <div class="official-tournament-dashboard-group-card-title-rocket-icon">
                                         <div class="official-tournament-dashboard-group-card-title">
@@ -35,7 +38,7 @@
                                         <div class="col-md-6 col-6">
                                             <div class="official-tournament-dashboard-icon-number">
                                                 <div class="official-tournament-dashboard-icon">
-                                                    <i class="fa-solid fa-user" title="Number Of Members In The Group"></i>
+                                                    <i class="fa-solid fa-user" title="@Localizer["Tooltip_NumberOfMembersInGroup"]"></i>
                                                 </div>
                                                 <div class="official-tournament-dashboard-number">
                                                     <h5>@group.UserCount</h5>
@@ -45,7 +48,7 @@
                                         <div class="col-md-6 col-6">
                                             <div class="official-tournament-dashboard-icon-number">
                                                 <div class="official-tournament-dashboard-icon">
-                                                    <img src="@group.ChartIcon" title="Group's Leaderboard Position" alt="Chart Icon">
+                                                    <img src="@group.ChartIcon" title="@Localizer["Tooltip_GroupLeaderboardPosition"]" alt="@Localizer["Placeholder_ChartIcon"]">
                                                 </div>
                                                 <div class="official-tournament-dashboard-number">
                                                     <h5>@group.Rank</h5>
@@ -70,13 +73,13 @@
                 }
                 <div class="@GetColumnClass()">
                     <div class="create-new-group">
-                        <a href="/group-create" title="Create A New Group">
+                        <a href="/group-create" title="@Localizer["Customer_Heading_CreateGroup"]">
                             <div class="create-new-group-plus-icon-text-section">
                                 <div class="create-new-group-plus-icon">
                                     <i class="fa-solid fa-circle-plus"></i>
                                 </div>
                                 <div class="create-new-group-text">
-                                    <h5>Create A New Group</h5>
+                                    <h5>@Localizer["Customer_Heading_CreateGroup"]</h5>
                                 </div>
                             </div>
                         </a>

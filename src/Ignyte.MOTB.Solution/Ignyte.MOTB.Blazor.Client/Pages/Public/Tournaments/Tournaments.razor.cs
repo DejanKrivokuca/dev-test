@@ -148,7 +148,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
             }
             catch (Exception ex)
             {
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 Logger.LogError("Initialization failed: {ExceptionObject}", ex);
             }
         }

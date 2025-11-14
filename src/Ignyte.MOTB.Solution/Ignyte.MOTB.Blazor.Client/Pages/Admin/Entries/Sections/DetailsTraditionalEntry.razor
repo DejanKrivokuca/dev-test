@@ -1,7 +1,10 @@
-﻿@page "/administrator/detailsTraditionalEntry/{Key:guid}"
+@page "/administrator/detailsTraditionalEntry/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
 @inherits CustomComponentBase
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.TournamentToTeams
 @using Ignyte.MOTB.BusinessLayer.Tournaments
@@ -35,13 +38,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Traditional Entry App...</p>
+        <p>@Localizer["Loading_TraditionalEntryApp"]</p>
     </StaticText>
 }
 else if (traditionalEntryViewModel.Model == null || CurrentTournament == null || vmGroup.Model == null)
 {
     <StaticText>
-        <p>Loading Traditional Entry Data...</p>
+        <p>@Localizer["Loading_TraditionalEntryData"]</p>
     </StaticText>
 }
 else
@@ -51,7 +54,7 @@ else
         {
             <section class="individual-group-table-section">
                 <div class="container">
-                    <div>Subscription not active for this entry</div>
+                    <div>@Localizer["Admin_Message_SubscriptionNotActive"]</div>
                 </div>
             </section>
         }
@@ -63,18 +66,18 @@ else
 
                         <h5>@dataAttributes[GameBox.DataProperty.NameOne]</h5>
                         <ul>
-                            <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
-                            <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
-                            <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
+                            <li>@Localizer["Admin_Heading_Seed"]: <span class="value">@dataAttributes[GameBox.DataProperty.SeedOne]</span></li>
+                            <li>@Localizer["Admin_Heading_ConferenceRecord"]: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordOne]</span></li>
+                            <li>@Localizer["Admin_Heading_OverallRecord"]: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordOne]</span></li>
                         </ul>
 
                         <p class="separator"><span>vs</span></p>
 
                         <h5>@dataAttributes[GameBox.DataProperty.NameTwo]</h5>
                         <ul>
-                            <li>Seed: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
-                            <li>Conference record: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
-                            <li>Overall record: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
+                            <li>@Localizer["Admin_Heading_Seed"]: <span class="value">@dataAttributes[GameBox.DataProperty.SeedTwo]</span></li>
+                            <li>@Localizer["Admin_Heading_ConferenceRecord"]: <span class="value">@dataAttributes[GameBox.DataProperty.ConferenceRecordTwo]</span></li>
+                            <li>@Localizer["Admin_Heading_OverallRecord"]: <span class="value">@dataAttributes[GameBox.DataProperty.OverallRecordTwo]</span></li>
                         </ul>
 
                     </div>
@@ -88,9 +91,9 @@ else
                     <div class="col-lg-7 col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section">
                             <div class="individual-group-section-title">
-                                <h4 class="mb-3">@CurrentTournament?.Name Traditional Tournament Entry</h4>
+                                <h4 class="mb-3">@CurrentTournament?.Name @Localizer["Admin_Heading_TraditionalTournamentEntry"]</h4>
                                 <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                    <button type="button" title="To All Entries" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">To All Entries</button>
+                                    <button type="button" title="@Localizer["Admin_Button_ToAllEntries"]" class="btn-base btn-turquoise" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/entries"))">@Localizer["Admin_Button_ToAllEntries"]</button>
                                 </div>
                             </div>
 

@@ -1,7 +1,12 @@
-﻿@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@rendermode InteractiveServer
 @using Ignyte.MOTB.Blazor.Server.Services.ContactUs
 
 @inject IJSRuntime JS
 @inject IMapService MapService
+
+@inject ILogger<MapView> Logger
 
 <div id="@_mapId" style="width:100%; height:@($"{Height}px");"></div>

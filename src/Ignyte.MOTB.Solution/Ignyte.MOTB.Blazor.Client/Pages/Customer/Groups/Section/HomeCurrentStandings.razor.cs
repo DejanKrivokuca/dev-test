@@ -26,8 +26,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? "Entry name" : "Entry name (F)";
-        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? "Player" : "Player (F)";
+        private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? Localizer["Table_EntryName"] : $"{Localizer["Table_EntryName"]} (F)";
+        private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? Localizer["Table_Player"] : $"{Localizer["Table_Player"]} (F)";
 
         GridItemsProvider<Leaderboard>? _leaderboardListProvider;
 
@@ -109,7 +109,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -154,7 +154,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
                     // Optionally log the error
                     return GridItemsProviderResult.From<Leaderboard>(
                         items: (List<Leaderboard>)[],

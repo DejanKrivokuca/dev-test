@@ -34,8 +34,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? "Short name" : "Short name (F)";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? Localizer["Table_ShortName"] : $"{Localizer["Table_ShortName"]} (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
 
@@ -100,24 +100,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
                     if (vmTeam.Exception == null)
                     {
-                        TNS.ShowSuccess($"Successfully deleted team");
+                        TNS.ShowSuccess(Localizer["Success_TeamDeleted"]);
                     }
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmTeam.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmTeam.ViewModelErrorText}");
+                        TNS.ShowError($"{Localizer["Error_TeamDeleteFailed"]}. {vmTeam.ViewModelErrorText}");
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError(Localizer["Error_TeamDeleteNotInList"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_DeleteFailed"]}: {ex.Message}");
             }
             finally
             {
@@ -154,19 +154,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
                 if (successSave)
                 {
-                    TNS.ShowSuccess("Successfully saved team");
+                    TNS.ShowSuccess(Localizer["Success_TeamSaved"]);
                 }
 
                 if (successDelete)
                 {
-                    TNS.ShowSuccess("Successfully deleted team");
+                    TNS.ShowSuccess(Localizer["Success_TeamDeleted"]);
                 }
 
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
         }
@@ -210,7 +210,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError($"{Localizer["Error_DataFetchFailed"]}: {ex.Message}");
 
                     // Optionally log the error
                     return GridItemsProviderResult.From<Team>(

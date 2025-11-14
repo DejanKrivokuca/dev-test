@@ -1,0 +1,677 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Chargement</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Common_Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="Common_Filter" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="Common_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Common_MenuExpand" xml:space="preserve">
+    <value>Développer le menu</value>
+  </data>
+  <data name="Common_MenuCollapse" xml:space="preserve">
+    <value>Réduire le menu</value>
+  </data>
+  <data name="Common_EnterValue" xml:space="preserve">
+    <value>Entrez la valeur…</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Auth_FreeSignUp" xml:space="preserve">
+    <value>Inscription gratuite</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Auth_Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Auth_Username" xml:space="preserve">
+    <value>Nom d’utilisateur</value>
+  </data>
+  <data name="Auth_UsernameOrEmail" xml:space="preserve">
+    <value>Nom d’utilisateur ou courriel</value>
+  </data>
+  <data name="Auth_ForgotPassword" xml:space="preserve">
+    <value>Mot de passe oublié ?</value>
+  </data>
+  <data name="Auth_ResetPassword" xml:space="preserve">
+    <value>Réinitialiser le mot de passe</value>
+  </data>
+  <data name="Auth_SignUpNow" xml:space="preserve">
+    <value>Inscrivez‑vous maintenant</value>
+  </data>
+  <data name="Auth_AlreadyHaveAccount" xml:space="preserve">
+    <value>Vous avez déjà un compte ?</value>
+  </data>
+  <data name="Auth_LoginNow" xml:space="preserve">
+    <value>Connectez‑vous maintenant</value>
+  </data>
+  <data name="Nav_HowToPlay" xml:space="preserve">
+    <value>Comment jouer</value>
+  </data>
+  <data name="Nav_About" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Button_Submit" xml:space="preserve">
+    <value>Soumettre</value>
+  </data>
+  <data name="Loading_AdminDashboard" xml:space="preserve">
+    <value>Chargement de l’application du tableau de bord administrateur…</value>
+  </data>
+  <data name="Loading_AdminDashboardData" xml:space="preserve">
+    <value>Chargement des données du tableau de bord administrateur…</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="Admin_Entries" xml:space="preserve">
+    <value>Entrées</value>
+  </data>
+  <data name="Admin_Other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="Admin_Messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Admin_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Admin_PaymentRecords" xml:space="preserve">
+    <value>Enregistrements de paiement</value>
+  </data>
+  <data name="Admin_FakeUsers" xml:space="preserve">
+    <value>Faux utilisateurs</value>
+  </data>
+  <data name="Admin_Banners" xml:space="preserve">
+    <value>Bannières</value>
+  </data>
+  <data name="Auth_SignOut" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+  <data name="Auth_Account" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="Auth_Role" xml:space="preserve">
+    <value>Rôle</value>
+  </data>
+  <data name="Language_English" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="Language_Serbian" xml:space="preserve">
+    <value>Serbe (latin)</value>
+  </data>
+  <data name="Language_Select" xml:space="preserve">
+    <value>Sélectionner la langue</value>
+  </data>
+  <data name="Language_Spanish" xml:space="preserve">
+    <value>Espagnol (Mexique)</value>
+  </data>
+  <data name="Language_French" xml:space="preserve">
+    <value>Français (Canada)</value>
+  </data>
+  <data name="Language_German" xml:space="preserve">
+    <value>Allemand</value>
+  </data>
+  <data name="Language_Portuguese" xml:space="preserve">
+    <value>Portugais (Brésil)</value>
+  </data>
+  <data name="Language_Japanese" xml:space="preserve">
+    <value>Japonais</value>
+  </data>
+  <data name="Leaderboard_Individual" xml:space="preserve">
+    <value>Individuel</value>
+  </data>
+  <data name="Leaderboard_Group" xml:space="preserve">
+    <value>Groupe</value>
+  </data>
+  <data name="Tournament_BracketFirstEdit" xml:space="preserve">
+    <value>Tournoi – première modification du bracket</value>
+  </data>
+  <data name="Tournament_BackToTournament" xml:space="preserve">
+    <value>Retour au tournoi</value>
+  </data>
+  <data name="Tournament_GoToPickWinners" xml:space="preserve">
+    <value>Aller à choisir les gagnants</value>
+  </data>
+  <data name="Tournament_SaveInitialTeamsPosition" xml:space="preserve">
+    <value>Enregistrer la position initiale des équipes</value>
+  </data>
+  <data name="Tournament_LoadingBracket" xml:space="preserve">
+    <value>Chargement du bracket…</value>
+  </data>
+  <data name="Tournament_TeamIcon" xml:space="preserve">
+    <value>Icône de l’équipe</value>
+  </data>
+  <data name="Tournament_TeamName" xml:space="preserve">
+    <value>Nom de l’équipe</value>
+  </data>
+  <data name="Tournament_ShortTeamName" xml:space="preserve">
+    <value>Nom court de l’équipe</value>
+  </data>
+  <data name="Tournament_Conference" xml:space="preserve">
+    <value>Conférence</value>
+  </data>
+  <data name="Tournament_ConferenceRecord" xml:space="preserve">
+    <value>Statistiques de la conférence</value>
+  </data>
+  <data name="Tournament_OverallRecord" xml:space="preserve">
+    <value>Statistiques globales</value>
+  </data>
+  <data name="Tournament_Seed" xml:space="preserve">
+    <value>Tête de série</value>
+  </data>
+  <data name="Tournament_FantasyValue" xml:space="preserve">
+    <value>Valeur fantasy</value>
+  </data>
+  <data name="Tournament_AddTournamentToTeam" xml:space="preserve">
+    <value>Ajouter tournoiÀÉquipe</value>
+  </data>
+  <data name="Tournament_LoadingTournaments" xml:space="preserve">
+    <value>Chargement des tournois…</value>
+  </data>
+  <data name="Tournament_LiveAndUpcoming" xml:space="preserve">
+    <value>Tournois en direct et à venir</value>
+  </data>
+  <data name="Tournament_Past" xml:space="preserve">
+    <value>Tournois passés</value>
+  </data>
+  <data name="Tournament_NoCurrentTournaments" xml:space="preserve">
+    <value>Aucun tournoi en cours. Revenez périodiquement pour des mises à jour.</value>
+  </data>
+  <data name="Tournament_NoPastTournaments" xml:space="preserve">
+    <value>Aucun tournoi passé.</value>
+  </data>
+  <data name="Tournament_Starts" xml:space="preserve">
+    <value>Commence</value>
+  </data>
+  <data name="Tournament_Started" xml:space="preserve">
+    <value>Commencé</value>
+  </data>
+  <data name="Tournament_DateTimeUntilStart" xml:space="preserve">
+    <value>Date/heure jusqu’au début du tournoi</value>
+  </data>
+  <data name="Tournament_PercentageFinished" xml:space="preserve">
+    <value>Pourcentage du tournoi terminé</value>
+  </data>
+  <data name="Tournament_Finished" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Tournament_NumberOfTeams" xml:space="preserve">
+    <value>Nombre d’équipes</value>
+  </data>
+  <data name="RandomPick_Spin" xml:space="preserve">
+    <value>Tourner</value>
+  </data>
+  <data name="RandomPick_ClickToStartSpinning" xml:space="preserve">
+    <value>Cliquez ici pour commencer à faire tourner</value>
+  </data>
+  <data name="RandomPick_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="RandomPick_ClickToStopSpinning" xml:space="preserve">
+    <value>Cliquez ici pour arrêter de faire tourner</value>
+  </data>
+  <data name="Group_LoadingGroup" xml:space="preserve">
+    <value>Chargement du groupe…</value>
+  </data>
+  <data name="Group_URL" xml:space="preserve">
+    <value>URL :</value>
+  </data>
+  <data name="Public_Previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="Public_Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Public_BiggestSportsTournaments" xml:space="preserve">
+    <value>Les plus grands tournois sportifs</value>
+  </data>
+  <data name="Public_PlayForFree" xml:space="preserve">
+    <value>Jouer gratuitement</value>
+  </data>
+  <data name="Public_NoAds" xml:space="preserve">
+    <value>Sans publicités</value>
+  </data>
+  <data name="Public_LatestScores" xml:space="preserve">
+    <value>Derniers scores</value>
+  </data>
+  <data name="Public_PlayerScores" xml:space="preserve">
+    <value>Scores des joueurs</value>
+  </data>
+  <data name="Table_ItemsPerPage" xml:space="preserve">
+    <value>Articles par page</value>
+  </data>
+  <data name="Table_SelectItemsPerPage" xml:space="preserve">
+    <value>Sélectionner le nombre d’articles par page du tableau</value>
+  </data>
+  <data name="Loading_GroupApp" xml:space="preserve">
+    <value>Chargement de l’application du groupe…</value>
+  </data>
+  <data name="Loading_GroupData" xml:space="preserve">
+    <value>Chargement des données du groupe…</value>
+  </data>
+  <data name="Loading_Group" xml:space="preserve">
+    <value>Chargement du groupe…</value>
+  </data>
+  <data name="Loading_GroupTournamentApp" xml:space="preserve">
+    <value>Chargement de l’application du tournoi du groupe…</value>
+  </data>
+  <data name="Loading_GroupTournamentData" xml:space="preserve">
+    <value>Chargement des données du tournoi du groupe…</value>
+  </data>
+  <data name="Loading_JoinGroupToTournamentApp" xml:space="preserve">
+    <value>Chargement de l’application Rejoindre le groupe au tournoi…</value>
+  </data>
+  <data name="Loading_JoinGroupToTournamentData" xml:space="preserve">
+    <value>Chargement des données Rejoindre le groupe au tournoi…</value>
+  </data>
+  <data name="Loading_GroupMessages" xml:space="preserve">
+    <value>Chargement des messages du groupe…</value>
+  </data>
+  <data name="Loading_OfficialTournamentMessages" xml:space="preserve">
+    <value>Chargement des messages officiels du tournoi…</value>
+  </data>
+  <data name="Group_CreateGroup" xml:space="preserve">
+    <value>Créer un groupe</value>
+  </data>
+  <data name="Group_CreateGroupHeading" xml:space="preserve">
+    <value>Créer le groupe</value>
+  </data>
+  <data name="Group_JoinTournamentFor" xml:space="preserve">
+    <value>Rejoindre un tournoi pour le {0}</value>
+  </data>
+  <data name="Group_JoinATournament" xml:space="preserve">
+    <value>Rejoindre un tournoi</value>
+  </data>
+  <data name="Group_BackToGroup" xml:space="preserve">
+    <value>Retour au groupe</value>
+  </data>
+  <data name="Group_BackToDashboard" xml:space="preserve">
+    <value>Retour au tableau de bord</value>
+  </data>
+  <data name="Group_Join" xml:space="preserve">
+    <value>Rejoindre</value>
+  </data>
+  <data name="Group_SaveGroup" xml:space="preserve">
+    <value>Enregistrer le groupe</value>
+  </data>
+  <data name="Group_Tournament" xml:space="preserve">
+    <value>Tournoi :</value>
+  </data>
+  <data name="Group_SelectTournament" xml:space="preserve">
+    <value>Sélectionnez le tournoi :</value>
+  </data>
+  <data name="Group_SelectATournament" xml:space="preserve">
+    <value>Sélectionnez un tournoi</value>
+  </data>
+  <data name="Group_GameType" xml:space="preserve">
+    <value>Type de jeu :</value>
+  </data>
+  <data name="Group_SelectAGameType" xml:space="preserve">
+    <value>Sélectionnez un type de jeu :</value>
+  </data>
+  <data name="Group_SelectGameType" xml:space="preserve">
+    <value>Sélectionnez un type de jeu</value>
+  </data>
+  <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
+    <value>Entrées maximales par joueur</value>
+  </data>
+  <data name="Group_PrizePoolManagement" xml:space="preserve">
+    <value>Inclure la gestion du pool de prix ? :</value>
+  </data>
+  <data name="Group_PaymentDescription" xml:space="preserve">
+    <value>Entrez votre description de paiement</value>
+  </data>
+  <data name="Group_PricePerEntry" xml:space="preserve">
+    <value>Prix par entrée</value>
+  </data>
+  <data name="Group_NumberOfMembers" xml:space="preserve">
+    <value>nombre de membres</value>
+  </data>
+  <data name="Group_PerEntry" xml:space="preserve">
+    <value>par entrée</value>
+  </data>
+  <data name="Tooltip_PublicGroup" xml:space="preserve">
+    <value>Groupe public</value>
+  </data>
+  <data name="Tooltip_PrivateGroup" xml:space="preserve">
+    <value>Groupe privé</value>
+  </data>
+  <data name="Tooltip_GroupLeader" xml:space="preserve">
+    <value>Chef de groupe</value>
+  </data>
+  <data name="Tooltip_Leader" xml:space="preserve">
+    <value>Chef</value>
+  </data>
+  <data name="Tooltip_PricePerEntry" xml:space="preserve">
+    <value>Prix par entrée</value>
+  </data>
+  <data name="Tooltip_SearchEntries" xml:space="preserve">
+    <value>Rechercher des entrées</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>Voir l’entrée</value>
+  </data>
+  <data name="Tooltip_ViewEntryDetails" xml:space="preserve">
+    <value>Voir les détails de l’entrée</value>
+  </data>
+  <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
+    <value>Modification d’entrée non autorisée</value>
+  </data>
+  <data name="Tooltip_ViewEntryNotAllowed" xml:space="preserve">
+    <value>Voir l’entrée non autorisé</value>
+  </data>
+  <data name="Tooltip_SendMessage" xml:space="preserve">
+    <value>Envoyer un message</value>
+  </data>
+  <data name="Tooltip_ShowTournament" xml:space="preserve">
+    <value>Afficher le tournoi</value>
+  </data>
+  <data name="Tooltip_ShowMember" xml:space="preserve">
+    <value>Afficher le membre</value>
+  </data>
+  <data name="Tooltip_Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Tooltip_Show" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
+  <data name="Tooltip_ReInvite" xml:space="preserve">
+    <value>Réinviter</value>
+  </data>
+  <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
+    <value>Re-Invite Is Not Allowed</value>
+  </data>
+  <data name="Table_GameType" xml:space="preserve">
+    <value>Type de jeu</value>
+  </data>
+  <data name="Table_BracketName" xml:space="preserve">
+    <value>Nom du bracket</value>
+  </data>
+  <data name="Table_Rank" xml:space="preserve">
+    <value>Rang</value>
+  </data>
+  <data name="Table_Points" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="Table_PossiblePoints" xml:space="preserve">
+    <value>Points possibles</value>
+  </data>
+  <data name="Table_Team" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="Table_IsCompleted" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Table_Username" xml:space="preserve">
+    <value>Nom d’utilisateur</value>
+  </data>
+  <data name="Table_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Table_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Table_BestFinish" xml:space="preserve">
+    <value>Meilleur résultat</value>
+  </data>
+  <data name="Table_FavoriteTeam" xml:space="preserve">
+    <value>Équipe favorite</value>
+  </data>
+  <data name="Table_MostPickedTeam" xml:space="preserve">
+    <value>Équipe la plus choisie</value>
+  </data>
+  <data name="Table_DateJoined" xml:space="preserve">
+    <value>Date d’inscription</value>
+  </data>
+  <data name="Table_EmailAddress" xml:space="preserve">
+    <value>Adresse courriel</value>
+  </data>
+  <data name="Table_LastInvited" xml:space="preserve">
+    <value>Dernier invité</value>
+  </data>
+  <data name="Table_NumberOfInvites" xml:space="preserve">
+    <value>Nombre d’invitations</value>
+  </data>
+  <data name="Table_IsAccepted" xml:space="preserve">
+    <value>Accepté</value>
+  </data>
+  <data name="Table_DateOfAcceptance" xml:space="preserve">
+    <value>Date d’acceptation</value>
+  </data>
+  <data name="Table_Player_Mobile" xml:space="preserve">
+    <value>Joueur :</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Type de jeu :</value>
+  </data>
+  <data name="Table_Tournament_Mobile" xml:space="preserve">
+    <value>Tournoi :</value>
+  </data>
+  <data name="Table_StatisticType" xml:space="preserve">
+    <value>Type de statistique</value>
+  </data>
+  <data name="Table_StatisticType_Mobile" xml:space="preserve">
+    <value>Type de statistique :</value>
+  </data>
+  <data name="Table_Year" xml:space="preserve">
+    <value>Année</value>
+  </data>
+  <data name="Table_Year_Mobile" xml:space="preserve">
+    <value>Année :</value>
+  </data>
+  <data name="Tab_Summary" xml:space="preserve">
+    <value>Résumé</value>
+  </data>
+  <data name="Tab_Entries" xml:space="preserve">
+    <value>Entrées</value>
+  </data>
+  <data name="Filter_MyEntriesOnly" xml:space="preserve">
+    <value>Mes seules entrées</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="Filter_EntryName" xml:space="preserve">
+    <value>Nom de l’entrée</value>
+  </data>
+  <data name="Filter_Player" xml:space="preserve">
+    <value>Joueur</value>
+  </data>
+  <data name="Filter_AllEntries" xml:space="preserve">
+    <value>Toutes les entrées</value>
+  </data>
+  <data name="Group_SubscriptionExpired" xml:space="preserve">
+    <value>Abonnement expiré. Contactez le propriétaire du groupe.</value>
+  </data>
+  <data name="Group_SubscriptionNotActive" xml:space="preserve">
+    <value>Abonnement non actif</value>
+  </data>
+  <data name="Group_PrizPoolNote" xml:space="preserve">
+    <value>Remarque : Master of the Bracket ne percevra aucun argent pour les groupes privés. La gestion du pool de prix vous aidera à gérer les entrées de votre tournoi.</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Remarque : Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton « Rejoindre le tournoi » du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois MOTB.</value>
+  </data>
+  <data name="Group_FreeTierNote" xml:space="preserve">
+    <value>Remarque : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous avez actuellement {1}. Vous pouvez éventuellement passer au forfait ParTournoi ou Illimité pour un nombre illimité de membres.</value>
+  </data>
+  <data name="Group_FreeTierLimitReached" xml:space="preserve">
+    <value>Remarque : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous avez actuellement {1}. Pour ajouter de nouveaux membres, payez le forfait ParTournoi ou Illimité.</value>
+  </data>
+  <data name="Group_OptionalUpgrade" xml:space="preserve">
+    <value>*Optionnel jusqu’à ce que la limite de membres soit atteinte</value>
+  </data>
+  <data name="Group_HardSystemLimit" xml:space="preserve">
+    <value>Il existe une limite système stricte fixée à {0}</value>
+  </data>
+  <data name="Payment_JoiningFree" xml:space="preserve">
+    <value>Rejoindre le tournoi est gratuit.</value>
+  </data>
+  <data name="Payment_MembersLimited" xml:space="preserve">
+    <value>Le nombre de membres est limité à {0}</value>
+  </data>
+  <data name="Payment_TournamentPaid" xml:space="preserve">
+    <value>Rejoindre le tournoi est payé.</value>
+  </data>
+  <data name="Payment_MembersUnlimited" xml:space="preserve">
+    <value>Le nombre de membres est illimité.&lt;sup&gt;*&lt;/sup&gt;</value>
+  </data>
+  <data name="Payment_TournamentMustBePaid" xml:space="preserve">
+    <value>Rejoindre le tournoi doit être payé.</value>
+  </data>
+  <data name="Payment_MembersUnlimitedAfterPayment" xml:space="preserve">
+    <value>Le nombre de membres sera illimité après le paiement.&lt;sup&gt;*&lt;/sup&gt;</value>
+  </data>
+  <data name="Payment_JoinRedirectsToPayment" xml:space="preserve">
+    <value>Cliquer sur Rejoindre vous redirigera vers la page de paiement.</value>
+  </data>
+  <data name="Payment_TournamentFree" xml:space="preserve">
+    <value>Le tournoi est payé.</value>
+  </data>
+  <data name="Payment_TournamentNotPaid" xml:space="preserve">
+    <value>Le tournoi n’est pas payé.</value>
+  </data>
+  <data name="Dropdown_Example1" xml:space="preserve">
+    <value>Exemple 1</value>
+  </data>
+  <data name="Dropdown_Example2" xml:space="preserve">
+    <value>Exemple 2</value>
+  </data>
+  <data name="Dropdown_Example3" xml:space="preserve">
+    <value>Exemple 3</value>
+  </data>
+  <data name="Dropdown_AllTimeLeaderboard" xml:space="preserve">
+    <value>Tableau de classement historique</value>
+  </data>
+  <data name="Dropdown_BestFinishes" xml:space="preserve">
+    <value>Meilleurs classements</value>
+  </data>
+  <data name="Mobile_Filter" xml:space="preserve">
+    <value>Filtrer</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="RandomizePicks_HowToRandomize" xml:space="preserve">
+    <value>Comment voulez‑vous randomiser vos sélections ?</value>
+  </data>
+  <data name="RandomizePicks_Underdogs" xml:space="preserve">
+    <value>Outsiders</value>
+  </data>
+  <data name="RandomizePicks_Favorites" xml:space="preserve">
+    <value>Favoris</value>
+  </data>
+  <data name="RandomizePicks_Generate" xml:space="preserve">
+    <value>Générer</value>
+  </data>
+  <data name="Filter_GameType" xml:space="preserve">
+    <value>Type de jeu</value>
+  </data>
+  <data name="Filter_SelectEntryType" xml:space="preserve">
+    <value>Sélectionner le type d’entrée</value>
+  </data>
+  <data name="Filter_GroupType" xml:space="preserve">
+    <value>Type de groupe</value>
+  </data>
+  <data name="Filter_SelectGroupType" xml:space="preserve">
+    <value>Sélectionner le type de groupe</value>
+  </data>
+  <data name="Table_Scoring" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Table_Round" xml:space="preserve">
+    <value>Manche</value>
+  </data>
+  <data name="Common_Role" xml:space="preserve">
+    <value>Rôle</value>
+  </data>
+  <data name="Common_Score" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+</root>

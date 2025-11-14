@@ -3,6 +3,9 @@
 
 @inherits CustomComponentBase;
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false)) *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -25,7 +28,7 @@
 
 @inject ILogger<ListEntry> Logger
 
-<PageTitle>Entries</PageTitle>
+<PageTitle>@Localizer["Admin_Entries"]</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -33,7 +36,7 @@
 {
     <StaticText>
         <h4>
-            <p>Loading Entries...</p>
+            <p>@Localizer["Entry_LoadingEntries"]</p>
         </h4>
     </StaticText>
 }
@@ -41,7 +44,7 @@ else if (vmEntryList.Model == null)
 {
     <StaticText>
         <h4>
-            <p>Loading Entries...</p>
+            <p>@Localizer["Entry_LoadingEntries"]</p>
         </h4>
     </StaticText>
 }
@@ -54,7 +57,7 @@ else
                 <div class="row align-items-center">
                     <div class="col-md-12">
                         <div class="individual-group-section-title">
-                            <h4 class="wow fadeInUp" data-wow-duration="500ms">My Entries</h4>
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Entry_MyEntries"]</h4>
                         </div>
                     </div>
                 </div>
@@ -63,17 +66,17 @@ else
                     <div class="row wow fadeInLeft mt-3 align-items-center form-input-force-mt-2" data-wow-delay="500ms">
                         <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
 
-                        <FilterInput FilterName="EntryName" FilterHeader="Entry name" ComponentId="entryNameFilterInput" OnChanged="NameClicked"></FilterInput>
-                        <FilterInput FilterName="GroupName" FilterHeader="Group name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
-                        <FilterInput FilterName="TournamentName" FilterHeader="Tournament name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+                        <FilterInput FilterName="EntryName" FilterHeader="@Localizer["Filter_EntryName"]" ComponentId="entryNameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        <FilterInput FilterName="GroupName" FilterHeader="@Localizer["Filter_GroupName"]" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                        <FilterInput FilterName="TournamentName" FilterHeader="@Localizer["Filter_TournamentName"]" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
                         
                         <GameTypeSelect SelectionChanged="@GameTypeChanged"></GameTypeSelect>
                         <GroupTypeSelect SelectionChanged="@GroupTypeChanged"></GroupTypeSelect>
 
                         <div class="col-md text-center">
                             <div class="d-inline-block mb-2">
-                                <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox" title="Show Completed Entries">Show Completed Entries</label>
-                                <input type="checkbox" class="form-check-input form-check-input-lg m-1" id="traditional-showteamrecords-checkbox" @bind:after="ShowCompletedEntriesClicked" @bind="@_showCompletedEntries" title="Show Completed Entries">
+                                <label class="d-inline-block my-1 text-nowrap" for="traditional-showteamrecords-checkbox" title="@Localizer["Form_ShowCompletedEntries"]">@Localizer["Form_ShowCompletedEntries"]</label>
+                                <input type="checkbox" class="form-check-input form-check-input-lg m-1" id="traditional-showteamrecords-checkbox" @bind:after="ShowCompletedEntriesClicked" @bind="@_showCompletedEntries" title="@Localizer["Form_ShowCompletedEntries"]">
                             </div>
                         </div>
                     </div>
@@ -89,11 +92,11 @@ else
                                     {
                                         @if (entry.IsGroupPublic.Value)
                                         {
-                                            <div>@entry.GroupName (public)</div>
+                                            <div>@entry.GroupName (@Localizer["Entry_Label_Public"])</div>
                                         }
                                         else
                                         {
-                                            <div>@entry.GroupName (private)</div>
+                                            <div>@entry.GroupName (@Localizer["Entry_Label_Private"])</div>
                                         }
 
                                     }
@@ -104,7 +107,7 @@ else
                                 </TemplateColumn>
                                 <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="Winners">
+                                <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="@Localizer["Table_Winners"]">
                                     @if (entry is { Type: Constants.Entry.Name.Fantasy or Constants.Entry.Name.Traditional })
                                     {
                                         var winnerList = entry.PackedWinnerList?.Split("|");
@@ -115,7 +118,7 @@ else
                                                     @string.Join(", ", winnerList, 0, 1)
                                                     <TelerikButton Class="popup-target ms-2"
                                                                    ButtonType="ButtonType.Button"
-                                                                   OnClick="@(() => OpenWinnersModal(entry.Name, winnerList))">...</TelerikButton>
+                                                                   OnClick="@(() => OpenWinnersModal(entry.Name, winnerList))">@Localizer["Button_MoreEllipsis"]</TelerikButton>
                                             }
                                             else
                                             {
@@ -128,26 +131,26 @@ else
                                         @entry.TeamName
                                     }
                                 </TemplateColumn>
-                                <PropertyColumn Property="@(p => p.Rank)" Title="Rank" class="align-middle text-start name-width"  />
-                                <PropertyColumn Property="@(p => p.Points)" Title="Points" class="align-middle text-start name-width"/>
-                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="Possible points" class="align-middle text-start name-width"  />
+                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width"  />
+                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width"/>
+                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width"  />
                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                     @if (IsEditLocked(entry))
                                     {
                                         <div class="official-tournament-card-team-icon">
-                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="Entry View Is Not Allowed"></i>
+                                            <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Entry_Tooltip_EntryViewNotAllowed"]"></i>
                                         </div>
                                     }
                                     else
                                     {
                                         @if (IsEditAllowed(entry))
                                         {
-                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))" title="Edit Entry">Edit</button>
-                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))" title="Delete Entry">Delete</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))" title="@Localizer["Entry_Tooltip_EditEntry"]">@Localizer["Button_Edit"]</button>
+                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))" title="@Localizer["Entry_Tooltip_DeleteEntry"]">@Localizer["Button_Delete"]</button>
                                         }
                                         else
                                         {
-                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))" title="View Entry Details">Details</button>
+                                            <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry))" title="@Localizer["Entry_Tooltip_ViewEntryDetails"]">@Localizer["Button_Details"]</button>
                                         }
                                     }
                                 </TemplateColumn> 
@@ -157,7 +160,7 @@ else
                             
                             <TelerikDialog @bind-Visible="@_isWinnersModalVisible" CloseOnOverlayClick="true" ShowCloseButton="false">
                                 <DialogTitle>
-                                    @(_modalEntryName is not null ? $"Winners for entry: {_modalEntryName}" : "Entry")
+                                    @(_modalEntryName is not null ? string.Format(Localizer["Modal_WinnersForEntry"], _modalEntryName) : "Entry")
                                 </DialogTitle>
 
                                 <DialogContent>
@@ -172,12 +175,12 @@ else
                                     }
                                     else
                                     {
-                                        <em>No additional teams.</em>
+                                        <em>@Localizer["EmptyState_NoAdditionalTeams"]</em>
                                     }
                                 </DialogContent>
             
                                 <DialogButtons>
-                                    <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@CloseWinnersModal">Close</TelerikButton>
+                                    <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@CloseWinnersModal">@Localizer["Button_Close"]</TelerikButton>
                                 </DialogButtons>
                             </TelerikDialog>
                         </div>

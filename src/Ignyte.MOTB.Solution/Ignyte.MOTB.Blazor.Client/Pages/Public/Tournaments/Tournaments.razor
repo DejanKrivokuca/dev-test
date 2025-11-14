@@ -1,6 +1,9 @@
-﻿@page "/tournaments"
+@page "/tournaments"
 @rendermode InteractiveAuto
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
 @using Ignyte.MOTB.Blazor.Client.Services
 @using Ignyte.MOTB.BusinessLayer.BracketSizes
@@ -15,20 +18,20 @@
 
 @inject ILogger<Tournaments> Logger
 
-<PageTitle>Tournaments</PageTitle>
+<PageTitle>@Localizer["Public_Tournaments_PageTitle"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Tournaments App...</p>
+        <p>@Localizer["Loading_TournamentsApp"]</p>
     </StaticText>
 }
 else if (vmCurrent.Model == null || vmPast.Model == null)
 @* else if (vm.Model == null) *@
 {
     <StaticText>
-        <p>Loading Tournaments Data...</p>
+        <p>@Localizer["Loading_TournamentsData"]</p>
     </StaticText>
 }
 else
@@ -44,8 +47,8 @@ else
                                 <div class="all-select-section">
                                     <div class="row select-view-bracket-field-section justify-content-center">
                                         <div class="col-md-3 mb-3">
-                                            <InputSelect TValue="int" name="year" id="sources" @bind-Value="@SelectedYear" class="form-select" placeholder="Select a Year">
-                                                <option value=-1>All years</option>
+                                            <InputSelect TValue="int" name="year" id="sources" @bind-Value="@SelectedYear" class="form-select" placeholder="@Localizer["Placeholder_SelectYear"]">
+                                                <option value=-1>@Localizer["Dropdown_AllYears"]</option>
                                                 @foreach (var year in GetDistinctYears().OrderByDescending(y => y))
                                                 {
                                                     <option value="@year">@year</option>
@@ -54,8 +57,8 @@ else
                                         </div>
 
                                         <div class="col-md-3 mb-3">
-                                            <InputSelect TValue="string" name="sport" id="sources" @bind-Value="@SelectedSport" class="form-select" placeholder="Select a Sport">
-                                                <option value="-1">All sports</option>
+                                            <InputSelect TValue="string" name="sport" id="sources" @bind-Value="@SelectedSport" class="form-select" placeholder="@Localizer["Placeholder_SelectSport"]">
+                                                <option value="-1">@Localizer["Dropdown_AllSports"]</option>
                                                 @foreach (var sport in _sportList.OrderBy(s => s.Name))
                                                 {
                                                     <option value="@sport.Name">@sport.Name</option>
@@ -64,8 +67,8 @@ else
                                         </div>
 
                                         <div class="col-md-3 mb-3">
-                                            <InputSelect TValue="int" name="bracketSize" id="sources" @bind-Value="SelectedBracketSize" class="form-select" placeholder="Select a Bracket Size">
-                                                <option value="-1">All bracket sizes</option>
+                                            <InputSelect TValue="int" name="bracketSize" id="sources" @bind-Value="SelectedBracketSize" class="form-select" placeholder="@Localizer["Placeholder_SelectBracketSize"]">
+                                                <option value="-1">@Localizer["Dropdown_AllBracketSizes"]</option>
                                                 @foreach (var bracketSize in _bracketSizeList.OrderBy(bs => bs.Size))
                                                 {
                                                     <option value="@bracketSize.Size">@bracketSize.Size</option>
@@ -74,7 +77,7 @@ else
                                         </div>
 
                                         <div class="col-auto mb-3 view-bracket-button-section">
-                                            <button type="button" title="Reset Filters" class="btn-gray-hover-red btn-padd-sm fs-20px" @onclick="@ResetFilters"><i class="fa-regular fa-arrows-rotate"></i></button>
+                                            <button type="button" title="@Localizer["Button_ResetFilters"]" class="btn-gray-hover-red btn-padd-sm fs-20px" @onclick="@ResetFilters"><i class="fa-regular fa-arrows-rotate"></i></button>
                                         </div>
 
                                     </div>

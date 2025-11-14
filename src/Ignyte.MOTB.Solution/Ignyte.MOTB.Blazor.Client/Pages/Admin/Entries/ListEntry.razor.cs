@@ -30,11 +30,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
-        private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Type" : "Type (F)";
-        private string Username => string.IsNullOrEmpty(_userNameFilter) ? "Username" : "Username (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? "Tournament name" : "Tournament name (F)";
-        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? "Group name" : "Group name (F)";
+        private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? Localizer["Table_Type"] : $"{Localizer["Table_Type"]} (F)";
+        private string Username => string.IsNullOrEmpty(_userNameFilter) ? Localizer["Table_Username"] : $"{Localizer["Table_Username"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameFilter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string GroupName => string.IsNullOrEmpty(_groupNameFilter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
         
@@ -299,24 +299,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
 
                     if (vmEntry.Exception == null)
                     {
-                        TNS.ShowSuccess($"Successfully deleted entry");
+                        TNS.ShowSuccess(Localizer["Success_EntryDeleted"]);
                     }
                     else
                     {
                         Logger.LogError("Delete failed. {ExceptionObject}", vmEntry.ViewModelErrorText);
-                        TNS.ShowError($"Delete failed. {vmEntry.ViewModelErrorText}");
+                        TNS.ShowError(Localizer["Error_EntryDeleteFailed", vmEntry.ViewModelErrorText]);
                     }
                 }
                 else
                 {
                     Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError($"Delete failed. Element not in list");
+                    TNS.ShowError(Localizer["Error_EntryDeleteNotInList"]);
                 }
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Delete failed.");
-                TNS.ShowError($"Delete failed: {ex.Message}");
+                TNS.ShowError(Localizer["Error_EntryDeleteFailedWithException", ex.Message]);
             }
             finally
             {
@@ -358,7 +358,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
             catch (Exception ex)
             {
                 Logger.LogError(ex, "Initialization failed.");
-                TNS.ShowError($"Initialization failed: {ex.Message}");
+                TNS.ShowError(Localizer["Error_InitializationFailedWithMessage", ex.Message]);
             }
         }
 
@@ -410,7 +410,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
                 catch (Exception ex)
                 {
                     Logger.LogError(ex, "Data fetch failed.");
-                    TNS.ShowError($"Data fetch failed: {ex.Message}");
+                    TNS.ShowError(Localizer["Error_DataFetchFailedWithMessage", ex.Message]);
                     return GridItemsProviderResult.From<Entry>(
                         items: (List<Entry>)[],
                         totalItemCount: 0);

@@ -1,7 +1,10 @@
-﻿@page "/customer/groups"
+@page "/customer/groups"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase;
 
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GameTypes
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
@@ -26,7 +29,7 @@
 @inject IDataPortal<GameTypeList> gameTypeListPortal
 @inject ILogger<Groups> Logger
 
-<PageTitle>Group list</PageTitle>
+<PageTitle>@Localizer["Customer_Heading_GroupList"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 
@@ -34,7 +37,7 @@
     <div class="row mt-4">
         <div class="col-md-12">
             <div class="individual-group-section-title">
-                <h4 class="wow fadeInUp" data-wow-duration="500ms">Group list</h4>
+                <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Customer_Heading_GroupList"]</h4>
             </div>
         </div>
     </div>
@@ -42,13 +45,13 @@
 @if (!IsInteractive)
 {
     <StaticText>
-        <p>Loading Groups App...</p>
+        <p>@Localizer["Loading_GroupsApp"]</p>
     </StaticText>
 }
 else if (vmView.Model == null || groupToUserViewModel.Model == null)
 {
     <StaticText>
-        <p>Loading Group List...</p>
+        <p>@Localizer["Customer_Loading_GroupList"]</p>
     </StaticText>
 }
 else
@@ -58,13 +61,13 @@ else
             <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
                 <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
 
-                <FilterInput FilterName="GroupName" FilterHeader="Group Name" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
+                <FilterInput FilterName="GroupName" FilterHeader="@Localizer["Filter_GroupName"]" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
 
-                <FilterInput FilterName="TournamentName" FilterHeader="Tournament Name" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+                <FilterInput FilterName="TournamentName" FilterHeader="@Localizer["Filter_TournamentName"]" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
 
                 <div class="col-md">
                     <div class="form-select-compact my-3">
-                        <label for="selectGameType" class="form-select-label text-truncate">Game Type</label>
+                        <label for="selectGameType" class="form-select-label text-truncate">@Localizer["Filter_GameType"]</label>
                         <select id="selectGameType" @onchange="GameTypeFilterChanged" class="form-select" data-testid="gameType" aria-label="Select game type">
                             @foreach (var gameType in _listGameTypes.OrderBy(gt => gt.Name))
                             {
@@ -74,7 +77,7 @@ else
                     </div>
                 </div>
                 <div class="col-md view-bracket-button-section">
-                    <button type="button" title="Create Group" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/creategroup"))">Create Group</button>
+                    <button type="button" title="@Localizer["Customer_Button_CreateGroup"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/creategroup"))">@Localizer["Customer_Button_CreateGroup"]</button>
                 </div>
             </div>
 
@@ -83,24 +86,24 @@ else
                     <div class="table-responsive pb-2">
                     <QuickGrid ItemsProvider="@_groupViewListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupViewListGrid">
                         <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width" Sortable="true" />
-                        <PropertyColumn Property="@(p => p.Players)" Title="Players" class="align-middle text-start name-width" Sortable="true" />
+                        <PropertyColumn Property="@(p => p.Players)" Title="@Localizer["Table_Players"]" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
                         <PropertyColumn Property="@(p => p.GameTypeName)" Title="@GameTypeName" class="align-middle text-start name-width" Sortable="true" />
-                        <TemplateColumn Title="Join Group" Context="groupToTournament" class="text-center multi-button-rounded">
+                        <TemplateColumn Title="@Localizer["Table_JoinGroup"]" Context="groupToTournament" class="text-center multi-button-rounded">
                             @if (_listGroupsForCurrentUser.All(userGroup => userGroup.Key != groupToTournament.TGroupKey))
                             {
                                 @if (groupToTournament.IsTournamentStarted != null && !groupToTournament.IsTournamentStarted.Value)
                                 {
-                                    <div type="button" title="Join Group" class="btn btn-info text-white m-1 @(groupToTournament.IsOfficial ? "group-is-official" : "")" @onclick="@(() => JoinGroup(groupToTournament.TGroupKey))">Join Group</div>
-                                } 
+                                    <div type="button" title="@Localizer["Customer_Button_JoinGroup"]" class="btn btn-info text-white m-1 @(groupToTournament.IsOfficial ? "group-is-official" : "")" @onclick="@(() => JoinGroup(groupToTournament.TGroupKey))">@Localizer["Customer_Button_JoinGroup"]</div>
+                                }
                                 else
                                 {
-                                    <span class="@(groupToTournament.IsOfficial ? "group-is-official" : "")">N/A</span>
+                                    <span class="@(groupToTournament.IsOfficial ? "group-is-official" : "")">@Localizer["Dropdown_NA"]</span>
                                 }
                             }
                             else
                             {
-                                    <span class="text-info fs-5 fw-semibold @(groupToTournament.IsOfficial ? "group-is-official" : "")">Joined</span>
+                                    <span class="text-info fs-5 fw-semibold @(groupToTournament.IsOfficial ? "group-is-official" : "")">@Localizer["Dropdown_Joined"]</span>
                             }
                         </TemplateColumn>
                     </QuickGrid>

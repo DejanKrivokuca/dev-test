@@ -1,4 +1,7 @@
-﻿@* <h3>EditGroupPrivate</h3> *@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@* <h3>EditGroupPrivate</h3> *@
 @inherits CustomComponentBase
 
 @using Ignyte.MOTB.BusinessLayer.Groups
@@ -17,7 +20,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>Loading Group ...</p></h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms"><p>@Localizer["Common_LoadingGroup"]</p></h4>
                 </div>
             </div>
         </div>
@@ -39,7 +42,7 @@ else
     </div>
     <div class="col-12">
         <div class="url-text">
-            <h5>URL: www.masterofthebracket.com/@vmGroupPrivate.Model.ShortName</h5>
+            <h5>@Localizer["Form_URLPrefix"]@vmGroupPrivate.Model.ShortName</h5>
         </div>
     </div>
                         
@@ -47,7 +50,7 @@ else
         <div class="row">
             <div class="col-md-12">
                 <div class="group-name-short-name-field-input-label">
-                    <label for="">Pricing<span class="red-color">*</span></label>
+                    <label for="">@Localizer["Admin_Label_Pricing"]<span class="red-color">*</span></label>
                 </div>
             </div>
             <div class="col-lg-4 col-md-6">
@@ -56,12 +59,12 @@ else
                     <label for="pricing1">
                         <div class="pricing-select-inner-section">
                             <div class="pricing-title-text">
-                                <h5>Free</h5>
+                                <h5>@Localizer["Payment_Free"]</h5>
                             </div>
                             <div class="pricing-offer-list">
                                 <ul>
-                                    <li>1-4 Members</li>
-                                    <li>Unlimited Tournaments</li>
+                                    <li>@Localizer["Group_Pricing_1to4Members"]</li>
+                                    <li>@Localizer["Group_Pricing_UnlimitedTournaments"]</li>
                                 </ul>
                             </div>
                         </div>
@@ -74,11 +77,11 @@ else
                     <label for="tournament">
                         <div class="pricing-select-inner-section">
                             <div class="pricing-title-text">
-                                <h5><sup><span class="sup-text">$</span></sup>2/<sub><span class="sub-text">Tournament</span></sub></h5>
+                                <h5><sup><span class="sup-text">$</span></sup>2/<sub><span class="sub-text">@Localizer["Payment_Tournament"]</span></sub></h5>
                             </div>
                             <div class="pricing-offer-list">
                                 <ul>
-                                    <li>Unlimited Members</li>
+                                    <li>@Localizer["Group_Pricing_UnlimitedMembers"]</li>
                                 </ul>
                             </div>
                         </div>
@@ -91,11 +94,11 @@ else
                     <label for="year">
                         <div class="pricing-select-inner-section">
                             <div class="pricing-title-text">
-                                <h5><sup><span class="sup-text">$</span></sup>5/<sub><span class="sub-text">Year</span></sub></h5>
+                                <h5><sup><span class="sup-text">$</span></sup>5/<sub><span class="sub-text">@Localizer["Payment_Year"]</span></sub></h5>
                             </div>
                             <div class="pricing-offer-list">
                                 <ul>
-                                    <li>Unlimited Everything</li>
+                                    <li>@Localizer["Group_Pricing_UnlimitedEverything"]</li>
                                 </ul>
                             </div>
                         </div>
@@ -106,8 +109,8 @@ else
     </div> 
     <div class="col-md-12">
     <div class="group-create-cancel-create-btn">
-            <a class="back-btn" href="/administrator/groups">Back to Groups</a>
-        <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroupPrivate.Model.IsSavable)">Save group</button>
+            <a class="back-btn" href="/administrator/groups">@Localizer["Group_BackToGroups"]</a>
+        <button class="create-btn" @onclick="ClickSave" disabled="@(!vmGroupPrivate.Model.IsSavable)">@Localizer["Group_Button_SaveGroup"]</button>
     </div>
 </div>
 

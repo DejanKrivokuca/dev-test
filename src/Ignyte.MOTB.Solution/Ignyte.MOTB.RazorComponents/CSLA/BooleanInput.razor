@@ -1,4 +1,7 @@
-﻿﻿<div style="text-align: left; padding-top: 14px;">
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.RazorComponents.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+﻿<div style="text-align: left; padding-top: 14px;">
     <input class="form-check-input p-0" style="height: 25px; width: 25px; margin-left: 1px;" type="checkbox" checked="@BooleanValue"
            @bind-value="BooleanValue" @bind-value:event="oninput" disabled="@(!Property.CanWrite)" />
 </div>
