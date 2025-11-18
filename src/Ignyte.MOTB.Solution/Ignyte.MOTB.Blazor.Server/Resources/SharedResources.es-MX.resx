@@ -1353,9 +1353,9 @@
   <data name="Auth_ResetPasswordConfirmation" xml:space="preserve">
     <value>Restablecer confirmación de contraseña</value>
   </data>
-  <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-    <value>Se requiere un número de teléfono de EE. UU., hay líneas gratuitas disponibles.</value>
-  </data>
+<data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
+  <value>Se requiere proporcionar una dirección y un número de teléfono válidos en Estados Unidos para recibir premios en efectivo.</value>
+</data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>Usuario creado</value>
   </data>

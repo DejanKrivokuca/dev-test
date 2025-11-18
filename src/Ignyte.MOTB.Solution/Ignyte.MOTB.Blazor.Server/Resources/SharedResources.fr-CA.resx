@@ -1372,9 +1372,9 @@
   <data name="Auth_ResetPasswordConfirmation" xml:space="preserve">
     <value>Confirmation de réinitialisation du mot de passe</value>
   </data>
-  <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-    <value>Numéro de téléphone américain requis, lignes sans frais disponibles.</value>
-  </data>
+<data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
+  <value>Vous devrez fournir une adresse et un numéro de téléphone valides aux États-Unis afin de recevoir des prix en argent.</value>
+</data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>Utilisateur créé</value>
   </data>

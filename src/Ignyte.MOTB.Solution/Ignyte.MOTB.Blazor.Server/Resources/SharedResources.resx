@@ -1345,7 +1345,7 @@
     <value>Reset password confirmation</value>
   </data>
   <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-    <value>US phone number required, toll free lines are available.</value>
+    <value>You will be required to provide a valid U.S. address and phone number in order to receive cash prizes.</value>
   </data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>User created</value>

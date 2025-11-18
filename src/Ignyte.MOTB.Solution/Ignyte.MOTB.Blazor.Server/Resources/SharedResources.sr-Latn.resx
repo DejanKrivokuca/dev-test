@@ -1344,9 +1344,9 @@
   <data name="Auth_ResetPasswordConfirmation" xml:space="preserve">
     <value>Potvrda resetovanja lozinke</value>
   </data>
-  <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-    <value>Potrebno je američko telefonsko broj, besplatne linije su dostupne.</value>
-  </data>
+ <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
+  <value>Morate da obezbedite važeću adresu i broj telefona u Srbiji-u da biste mogli da primite novčane nagrade.</value>
+</data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>Korisnik kreiran</value>
   </data>
