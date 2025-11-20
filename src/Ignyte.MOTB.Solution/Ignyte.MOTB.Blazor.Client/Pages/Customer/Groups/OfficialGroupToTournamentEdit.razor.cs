@@ -11,6 +11,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
@@ -60,6 +61,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter]
         [SupplyParameterFromQuery]
         public string? success { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public bool successSaveEntry { get; set; } = false;
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
         private bool? isEntryEditActionAllowed { get; set; }
@@ -119,17 +124,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     groupToTournamentViewModel.ModelPropertyChanged +=
                         async (s, e) => await InvokeAsync(() => StateHasChanged());
 
-                    if (success == "true")
-                    {
-                        TNS.ShowSuccess("Successfully added Group to Tournament");
-                    }
-
                     UserOnly = false;
 
                     await LoadEntries(0, 10, "Name", SortDirection.Ascending);
                     OnGridEntriesChanged();
 
                     await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
+
+                    await NotifyWithNavigate();
                 }
             }
             catch (Exception ex)
@@ -138,6 +140,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
+        }
+
+        private async Task NotifyWithNavigate()
+        {
+            if (success == "true")
+            {
+                TNS.ShowSuccess("Successfully added Group to Tournament");
+            }
+
+            if (successSaveEntry)
+            {
+                TNS.ShowSuccess("Entry is saved");
+
+            }
+
+            await JSRuntime.InvokeVoidAsync(
+                  "window.history.replaceState", null, "",
+                  NavigationManagerInstance.Uri.Split('?')[0]);
+
         }
 
         private void OnGridEntriesChanged()
@@ -235,7 +256,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
-            return  traditionalEntryAction.IsAllowed;
+            return traditionalEntryAction.IsAllowed;
         }
 
         private async Task<bool> IsEditActionAllowed(GroupToTournament groupToTournament, Guid gameTypeKey, BusinessLayer.OfficialTournamentToGameType.OfficialTournamentToGameType officialTournamentToGameType)
@@ -367,7 +388,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             return isEntryEditActionAllowed ?? false;
         }
 
-        
+
         /// <summary>
         /// 
         /// </summary>

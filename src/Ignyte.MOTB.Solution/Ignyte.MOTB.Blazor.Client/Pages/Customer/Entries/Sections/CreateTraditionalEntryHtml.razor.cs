@@ -56,7 +56,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private bool? isSaveEntryActionAllowed { get; set; }
 
         public bool? IsEntryOwner { get; set; } = true;
-        
+
         private Bracket tournamentBracket = new Bracket();
 
         private int _validToDays = -1;
@@ -127,7 +127,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         #endregion
 
         #region Actions
-        
+
         /// <summary>
         /// 
         /// </summary>
@@ -182,20 +182,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             switch (_currentOperation)
             {
                 case PageOperation.Add:
-                    NavigationManagerInstance.NavigateTo(NavigationManagerInstance.GetUriWithQueryParameters(
-                        $"/customer/traditionalEntryHtml/{traditionalEntryViewModel.Model.Key}",
-                        new Dictionary<string, object?> { ["successSave"] = true }));
-                    break;
                 case PageOperation.Edit:
-                    await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
-                    TNS.ShowSuccess("Traditional entry is saved.");
-                    ResetUI();
-                    StateHasChanged();
+                    await NavigateToOfficialTournamentDashboard();
                     break;
                 default:
                     break;
             }
         }
+
+        private async Task NavigateToOfficialTournamentDashboard()
+        {
+            await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
+            var groupToTournamentKey = traditionalEntryViewModel.Model.TGroupToTournamentKey;
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
+            
+            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
+            var groupToTournamentURL = vmGroup.Model.IsOfficial ? "/customer/officialtournamentedit/" : "/customer/grouptournamentedit/";
+
+            NavigationManagerInstance.NavigateTo(NavigationManagerInstance.GetUriWithQueryParameters(
+                $"{groupToTournamentURL}{traditionalEntryViewModel.Model.TGroupToTournamentKey}",
+                new Dictionary<string, object?> { ["successSaveEntry"] = true }));
+        }
+
+        private void NavigateToTheSamePageReload()
+        {
+            NavigationManagerInstance.NavigateTo(NavigationManagerInstance.GetUriWithQueryParameters(
+                $"/customer/traditionalEntryHtml/{traditionalEntryViewModel.Model.Key}",
+                new Dictionary<string, object?> { ["successSave"] = true }));
+        }
+
+        private async Task RefreshSamePage()
+        {
+            await traditionalEntryViewModel.RefreshAsync(() => traditionalEntryPortal.FetchAsync(traditionalEntryViewModel.Model.Key));
+            TNS.ShowSuccess("Traditional entry is saved.");
+            ResetUI();
+            StateHasChanged();
+        }
+
 
         /// <summary>
         /// 
@@ -462,7 +485,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             finally
             {
                 PopupRef?.Hide();
-            } 
+            }
         }
 
         /// <summary>
@@ -539,7 +562,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
             // Get Teams
             var tournamentTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey));
-            
+
             // Prepare bracket data
             CurrentBracketData = LoadDataToTheBracket(CurrentTournament, tournamentGames, tournamentTeams);
 
@@ -693,7 +716,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         }
 
         #region Bracket data communication
-        
+
         /// <summary>
         /// 
         /// </summary>

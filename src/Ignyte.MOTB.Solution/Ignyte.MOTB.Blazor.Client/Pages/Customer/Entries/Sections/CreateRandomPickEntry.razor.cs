@@ -174,24 +174,47 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             switch (_currentOperation)
             {
                 case PageOperation.Add:
-                    NavigationManagerInstance
-                   .NavigateTo(
-                       NavigationManagerInstance
-                           .GetUriWithQueryParameters($"/customer/randomPickEntry/{vm.Model.Key}",
-                               new Dictionary<string, object?>
-                               {
-                                   ["successSave"] = true
-                               }));
-                    break;
                 case PageOperation.Edit:
-                    await vm.RefreshAsync(() => randomPickEntryPortal.FetchAsync(vm.Model.Key));
-                    TNS.ShowSuccess("Random pick entry is saved.");
-                    StateHasChanged();
+                    await NavigateToOfficialTournamentDashboard();
                     break;
                 default:
                     break;
             }
         }
+
+        private async Task NavigateToOfficialTournamentDashboard()
+        {
+            await vm.RefreshAsync(() => randomPickEntryPortal.FetchAsync(vm.Model.Key));
+            var groupToTournamentKey = vm.Model.TGroupToTournamentKey;
+            var groupToTournament = await groupToTournamentPortal.FetchAsync(groupToTournamentKey);
+
+            await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
+            var groupToTournamentURL = vmGroup.Model.IsOfficial ? "/customer/officialtournamentedit/" : "/customer/grouptournamentedit/";
+
+            NavigationManagerInstance.NavigateTo(NavigationManagerInstance.GetUriWithQueryParameters(
+                $"{groupToTournamentURL}{vm.Model.TGroupToTournamentKey}",
+                new Dictionary<string, object?> { ["successSaveEntry"] = true }));
+        }
+
+        private void NavigateToTheSamePageReload()
+        {
+            NavigationManagerInstance
+                               .NavigateTo(
+                                   NavigationManagerInstance
+                                       .GetUriWithQueryParameters($"/customer/randomPickEntry/{vm.Model.Key}",
+                                           new Dictionary<string, object?>
+                                           {
+                                               ["successSave"] = true
+                                           }));
+        }
+
+        private async Task RefreshSamePage()
+        {
+            await vm.RefreshAsync(() => randomPickEntryPortal.FetchAsync(vm.Model.Key));
+            TNS.ShowSuccess("Random pick entry is saved.");
+            StateHasChanged();
+        }
+                
 
         /// <summary>
         /// 

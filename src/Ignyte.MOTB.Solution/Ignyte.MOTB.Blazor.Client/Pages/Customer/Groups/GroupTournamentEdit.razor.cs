@@ -13,6 +13,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
@@ -26,6 +27,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private Task<AuthenticationState>? AuthenticationState { get; set; }
 
         [Parameter][SupplyParameterFromQuery(Name = "success")] public bool Success { get; set; } = false;
+        [Parameter][SupplyParameterFromQuery(Name = "successSaveEntry")] public bool SuccessSaveEntry { get; set; } = false;
 
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
@@ -111,11 +113,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                     await vmGroupToTournamentListForGroup.RefreshAsync(() =>
                         groupToTournamentListForGroupPortal.FetchAsync(Key));
-                    
+
                     var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                     tournamentKey = groupToTournament.TTournamentKey;
                     gameTypeKey = groupToTournament.TGameTypeKey;
-                    
+
                     if (groupToTournament != null)
                     {
                         CurrentGroupToTournament = groupToTournament;
@@ -149,10 +151,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     DefineItemsProviderLambda();
                 }
 
-                if (Success)
-                {
-                    TNS.ShowSuccess("Successfully added Group to Tournament");
-                }
+                await NotifyWithNavigate();
 
             }
             catch (Exception ex)
@@ -161,6 +160,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 TNS.ShowError($"Initialization failed: {ex.Message}");
                 // Optionally log the error
             }
+        }
+
+        private async Task NotifyWithNavigate()
+        {
+            if (Success)
+            {
+                TNS.ShowSuccess("Successfully added Group to Tournament");
+            }
+
+            if (SuccessSaveEntry)
+            {
+                TNS.ShowSuccess("Entry is saved");
+            }
+
+            await JSRuntime.InvokeVoidAsync(
+                   "window.history.replaceState", null, "",
+                   NavigationManagerInstance.Uri.Split('?')[0]);
         }
 
 
