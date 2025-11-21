@@ -67,14 +67,14 @@ else
                                     <div class="individual-group-section-title">
                                         <h4 class="mb-3">@CurrentTournament.Name @Localizer["Entry_Heading_RandomPickTournamentEntry"]</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                            @if (EnabledForNewEntry())
+                                            @* @if (EnabledForNewEntry())
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="PickForMeAction" Title="@Localizer["Entry_Tooltip_RandomlySelectTeam"]">@Localizer["Entry_Button_PickForMe"]</TelerikButton>
                                             }
                                             else
                                             {
                                                 <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_PickForMeNotAllowed"]" disabled>@Localizer["Entry_Button_PickForMe"]</button>
-                                            }
+                                            } *@
                                             <button type="button" class="btn-base btn-turquoise" title="@Localizer["Entry_Tooltip_GoToMyEntries"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">@Localizer["Entry_Button_ToMyEntries"]</button>
                                         </div>
                                     </div>

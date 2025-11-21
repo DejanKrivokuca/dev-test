@@ -177,13 +177,16 @@ input, select, textarea {
 .bracket-control {
     background-color: var(--col-bracket-control-bg);
     padding: 10px 0;
-    min-height: calc(100vh - 320px);
+    min-height: calc(100vh - 480px);
 }
 
-    .bracket-control > .individual-group-table-section,
-    .tournamentbracket-bracket-scrollable-down-lg {
+    .bracket-control > .individual-group-table-sectiong {
         margin: 0 !important;
     }
+
+.tournamentbracket-bracket-scrollable-down-lg {
+    margin: 0 auto !important;
+}
 
 .bracket-control .bracket-dd-footer {
     border-bottom: 0;
@@ -1397,21 +1400,21 @@ input, select, textarea {
             border-radius: 2px;
         }
 
-        .bracket-team.final-game-winner::after {
-            content: "";
-            display: block;
-            background-image: url("../images/favicon.png");
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: 100%;
-            height: 20px;
-            width: 20px;
-            position: absolute;
-            left: calc(100% + 4px);
-            top: 50%;
-            transform: translateY(-50%);
-            margin-top: -1px;
-        }
+    .bracket-team.final-game-winner::after {
+        content: "";
+        display: block;
+        background-image: url("../../images/favicon.png");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100%;
+        height: 20px;
+        width: 20px;
+        position: absolute;
+        left: calc(100% + 4px);
+        top: 50%;
+        transform: translateY(-50%);
+        margin-top: -1px;
+    }
 
 .bracket-desktop-rtl .bracket-team.final-game-winner::after {
     left: -30px;

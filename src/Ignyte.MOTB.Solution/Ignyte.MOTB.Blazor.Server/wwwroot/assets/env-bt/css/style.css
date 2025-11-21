@@ -30,6 +30,27 @@
 :root {
     --col-white: #ffffff;
     --col-black: #000000;
+    --bs-blue: #0d6efd;
+    --bs-indigo: #6610f2;
+    --bs-purple: #6f42c1;
+    --bs-pink: #d63384;
+    --bs-red: #dc3545;
+    --bs-orange: #fd7e14;
+    --bs-yellow: #ffc107;
+    --bs-green: #198754;
+    --bs-teal: #20c997;
+    --bs-cyan: #0dcaf0;
+    --bs-white: #fff;
+    --bs-gray: #6c757d;
+    --bs-gray-dark: #343a40;
+    --bs-primary: #0d6efd;
+    --bs-secondary: #6c757d;
+    --bs-success: #198754;
+    --bs-info: #0dcaf0;
+    --bs-warning: #ffc107;
+    --bs-danger: #dc3545;
+    --bs-light: #f8f9fa;
+    --bs-dark: #212529;
     --col-lightest-gray: #f0f1f2;
     --col-lighter-gray: #e3e4e5;
     --col-light-gray-mid: #c5c6c7;
@@ -2850,6 +2871,10 @@ body > .main-wrapper {
         border-color: #afb0b3;
     }
 
+.btn-bracket-icon img {
+    max-width: 48px;
+}
+
 @media (max-width: 767.98px) {
     .btn-group-responsive-max-768 {
         display: flex !important;
@@ -4611,6 +4636,10 @@ select option:hover {
     }
 }
 
+.my-group-row .official-tournament-dashboard-group-card {
+    height: auto;
+}
+
 .official-tournament-dashboard-group-card a {
     width: 100%;
     background: var(--col-darker-gray);
@@ -5518,6 +5547,32 @@ h6.group-subtitle {
     justify-content: center;
     flex-shrink: 0 !important;
 }
+
+.ico-remove {
+    display: none;
+}
+
+.btn-success.btn-circle.btn-select-remove-team:hover,
+.btn-success.btn-circle.btn-select-remove-team:active {
+    background-color: var(--bs-danger);
+    border-color: var(--bs-danger);
+}
+
+    .btn-success.btn-circle.btn-select-remove-team:hover:focus,
+    .btn-success.btn-circle.btn-select-remove-team:active:focus {
+        box-shadow: 0 0 0 .25rem rgba(225, 83, 97, .5);
+    }
+
+    .btn-success.btn-circle.btn-select-remove-team:hover .ico-remove,
+    .btn-success.btn-circle.btn-select-remove-team:active .ico-remove {
+        display: block;
+    }
+
+    .btn-success.btn-circle.btn-select-remove-team:hover .ico-selected,
+    .btn-success.btn-circle.btn-select-remove-team:active .ico-selected {
+        display: none;
+    }
+
 
 .team-title h3 {
     color: var(--col-white);

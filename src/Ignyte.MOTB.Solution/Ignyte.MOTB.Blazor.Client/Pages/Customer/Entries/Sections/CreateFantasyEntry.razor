@@ -66,7 +66,7 @@ else
                             <div class="col-lg-7 col-xl-8">
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
-                                        <h4 class="mb-3">@CurrentTournament?.Name @Localizer["Entry_Heading_FantasyTournamentEntry"]</h4>
+                                        <h4 class="mb-3 d-flex align-items-center">@CurrentTournament?.Name @Localizer["Entry_Heading_FantasyTournamentEntry"] @* <button type="button" class="ms-3 btn-base btn-primary btn-bracket-icon p-2" title="Open Bracket"><img src="@($"/assets/{EnvironmentPath}images/bracket-Icon-white-130.png")" alt=""></button> *@</h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
@@ -127,7 +127,13 @@ else
                                             <h4>@Localizer["Entry_DraftYourTeams"]</h4>
                                         </div>
                                         <div class="group-dashboard-chatbox-left-side-contact-search-btn">
-                                            <button class="c-sky-blue" title="@Localizer["Entry_Tooltip_SelectTeamsUpToBudget"]"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                            <button class="c-sky-blue" data-bs-toggle="tooltip" title="@Localizer["Entry_Tooltip_SelectTeamsUpToBudget"]"><i class="fa-sharp fa-solid fa-circle-info fa-xl"></i></button>
+                                            <script>
+                                                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                                                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                                                  return new bootstrap.Tooltip(tooltipTriggerEl)
+                                                })
+                                            </script>
                                         </div>
                                     </div>
                                     <div class="group-create-entry-list">
@@ -165,6 +171,7 @@ else
                                                                 {
                                                                     <button type="button" title="@Localizer["Entry_Tooltip_AddTeam"]" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
                                                                         <i class=@IsTeamSelectedIClass(team) title="@Localizer["Entry_Tooltip_AddTeam"]"></i>
+                                                                        <i class="fa-sharp fa-solid fa-minus fa-xl ico-remove" title="Remove Team"></i>
                                                                     </button>
                                                                 }
                                                                 else
@@ -264,27 +271,27 @@ else
                                         {
                                             <table class="table table-striped table-hover table-bordered align-middle individual-group-table-sm">
                                                 <thead class="table-primary">
-                                                <tr>
-                                                    <th scope="col" class="col-title">@Localizer["Table_Name"]</th>
-                                                    <th scope="col" class="text-center col-title">@Localizer["Table_Action"]</th>
-                                                </tr>
+                                                    <tr>
+                                                        <th scope="col" class="col-title">@Localizer["Table_Name"]</th>
+                                                        <th scope="col" class="text-center col-title">@Localizer["Table_Action"]</th>
+                                                    </tr>
                                                 </thead>
                                                 <tbody>
-                                                @foreach (var fantasyEntry in fantasyEntries)
-                                                {
-                                                    var teamsCount = TeamsCountAndValues(fantasyEntry, out var teamText, out var teamsValue);
+                                                    @foreach (var fantasyEntry in fantasyEntries)
+                                                    {
+                                                        var teamsCount = TeamsCountAndValues(fantasyEntry, out var teamText, out var teamsValue);
 
-                                                    <tr>
-                                                        <td>
-                                                            @fantasyEntry.Name (@teamsCount @teamText, @Localizer["Entry_Label_Value"] @teamsValue)
-                                                        </td>
-                                                        <td class="text-center">
+                                                        <tr>
+                                                            <td>
+                                                                @fantasyEntry.Name (@teamsCount @teamText, @Localizer["Entry_Label_Value"] @teamsValue)
+                                                            </td>
+                                                            <td class="text-center">
                                                                 <button type="button" title="@Localizer["Entry_Tooltip_SelectFantasyEntry"]" class="btn btn-outline-primary btn-sm rounded-circle" @onclick="() => SelectFantasyEntry(fantasyEntry)" data-bs-dismiss="modal">
-                                                                <i class="fa-sharp fa-solid fa-plus" title="@Localizer["Entry_Tooltip_SelectFantasyEntry"]"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                }
+                                                                    <i class="fa-sharp fa-solid fa-plus" title="@Localizer["Entry_Tooltip_SelectFantasyEntry"]"></i>
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    }
                                                 </tbody>
                                             </table>
                                         }

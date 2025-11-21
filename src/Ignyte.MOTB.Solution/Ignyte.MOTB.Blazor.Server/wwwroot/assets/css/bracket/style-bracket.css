@@ -174,15 +174,16 @@ textarea {
 .bracket-control {
     padding: 10px 0;
     background-color: var(--col-bracket-control-bg);
-    min-height: calc(100vh - 320px);
-    border: solid 1px #d1d6dd;
-    border-width: 1px 0;
+    min-height: calc(100vh - 480px);
 }
 
-    .bracket-control > .individual-group-table-section,
-    .tournamentbracket-bracket-scrollable-down-lg {
+    .bracket-control > .individual-group-table-sectiong {
         margin: 0 !important;
     }
+
+.tournamentbracket-bracket-scrollable-down-lg {
+    margin: 0 auto !important;
+}
 
     .bracket-control .bracket-dd-footer {
         border-bottom: 0;
@@ -1541,7 +1542,7 @@ textarea {
     .bracket-team.final-game-winner::after {
         content: "";
         display: block;
-        background-image: url("../images/favicon.png");
+        background-image: url("../../images/favicon.png");
         background-position: center;
         background-repeat: no-repeat;
         background-size: 100%;

@@ -756,10 +756,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             if (selectedTeams.Contains(tournamentToTeam))
             {
                 return "btn btn-success btn-circle";
+                //support red hover on selected player-team
+                //return "btn btn-success btn-circle btn-select-remove-team";
             }
             else
             {
                 return "btn btn-outline-primary btn-circle border-2";
+                //support red hover on selected player-team
+                //return "btn btn-outline-primary btn-circle btn-select-remove-team border-2";
             }
         }
 
@@ -772,11 +776,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             if (selectedTeams.Contains(tournamentToTeam))
             {
-                return "fa-sharp fa-solid fa-check  fa-xl";
+                return "fa-sharp fa-solid fa-check fa-xl ico-selected";
             }
             else
             {
-                return "fa-sharp fa-solid fa-plus fa-xl";
+                return "fa-sharp fa-solid fa-plus fa-xl ico-add";
             }
         }
 
