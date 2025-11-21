@@ -4110,7 +4110,7 @@
   <data name="Group_CreateGroupHeading" xml:space="preserve">
     <value>Crear grupo</value>
   </data>
-  <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Nota: Puedes comprar torneos adicionales uniéndote a ellos desde el panel del grupo mediante el botón “Unirse al torneo”, o pagar el plan Ilimitado para tener acceso ilimitado a todos los torneos MOTB.</value>
+  <data name="Entry_Open_Official_Bracket" xml:space="preserve">
+    <value>Abrir el Bracket Oficial</value>
   </data>
 </root>

@@ -4110,7 +4110,7 @@
   <data name="Group_CreateGroupHeading" xml:space="preserve">
     <value>Kreiraj grupu</value>
   </data>
-  <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Join Tournament' na kontrolnoj tabli grupe ili platiti Unlimited plan za neograničen pristup svim MOTB turnirima.</value>
+  <data name="Entry_Open_Official_Bracket" xml:space="preserve">
+    <value>Otvori zvanični raspored</value>
   </data>
 </root>

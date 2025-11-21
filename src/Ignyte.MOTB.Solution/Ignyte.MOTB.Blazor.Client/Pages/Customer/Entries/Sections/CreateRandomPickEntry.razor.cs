@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.RandomPickEntries;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.RandomPickEntries;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
@@ -8,6 +9,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
@@ -45,6 +47,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         private bool? IsEntryOwner { get; set; } = true;
         private TelerikPopup? PopupRef { get; set; }
+        private string officialTournamentURL = string.Empty;
 
         //private Guid SelectedTeamKey { get; set; }
         //private String? SelectedTeamName { get; set; } = null;
@@ -303,6 +306,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
+            officialTournamentURL = string.Format(UrlService.Customer.BracketViewTemplate, tournamentKey);
             await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
             CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
@@ -336,6 +340,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
                 var groupToTournament = await groupToTournamentPortal.FetchAsync(randomPickEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;
+                officialTournamentURL = string.Format(UrlService.Customer.BracketViewTemplate, tournamentKey);
                 await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
@@ -373,6 +378,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private void TeamSelected()
         {
             SelectedTeam = randomPickSpinner!.SelectedTeam;
+        }
+
+        private async Task OpenOfficialBracket()
+        {
+            await JS.InvokeVoidAsync("openInNewTab", officialTournamentURL);
         }
     }
 }

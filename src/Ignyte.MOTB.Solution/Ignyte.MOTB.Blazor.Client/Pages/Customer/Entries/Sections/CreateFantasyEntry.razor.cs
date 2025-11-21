@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.Logging;
+using Microsoft.JSInterop;
 using Newtonsoft.Json;
 using Telerik.Blazor.Components;
 
@@ -60,6 +61,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public bool? IsEntryOwner { get; set; } = true;
         private TelerikPopup? PopupRef { get; set; }
+        private string officialTournamentURL = string.Empty;
 
         #region Component Events
 
@@ -643,6 +645,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             var gameTypeKey = groupToTournament.TGameTypeKey;
             var tournamentKey = groupToTournament.TTournamentKey;
+            officialTournamentURL = string.Format(UrlService.Customer.BracketViewTemplate,tournamentKey);
             await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
             CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
@@ -677,6 +680,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 officialTournamentToGameTypeKey = vm.Model.TOfficialTournamentToGameTypeKey;
                 var groupToTournament = await groupToTournamentPortal.FetchAsync(fantasyEntry.TGroupToTournamentKey);
                 var tournamentKey = groupToTournament.TTournamentKey;
+                officialTournamentURL = string.Format(UrlService.Customer.BracketViewTemplate, tournamentKey);
                 await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
 
@@ -796,6 +800,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private List<TournamentToTeam> ReorderTeams(List<TournamentToTeam> teams)
         {
             return teams.OrderBy(t => t.Seed).ThenBy(t => t.TeamName).ToList();
+        }
+
+        private async Task OpenOfficialBracket() { 
+            await JS.InvokeVoidAsync("openInNewTab", officialTournamentURL);
         }
     }
 }

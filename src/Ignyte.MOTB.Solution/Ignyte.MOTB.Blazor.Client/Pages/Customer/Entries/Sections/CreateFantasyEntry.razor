@@ -37,6 +37,7 @@
 @inject ViewModel<PaymentRecordList> vmPaymentRecordList
 
 @inject ILogger<CreateFantasyEntry> Logger
+@inject IJSRuntime JS
 
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -66,7 +67,14 @@ else
                             <div class="col-lg-7 col-xl-8">
                                 <div class="group-dashboard-home-desktop-top-title-icon-section">
                                     <div class="individual-group-section-title">
-                                        <h4 class="mb-3 d-flex align-items-center">@CurrentTournament?.Name @Localizer["Entry_Heading_FantasyTournamentEntry"] @* <button type="button" class="ms-3 btn-base btn-primary btn-bracket-icon p-2" title="Open Bracket"><img src="@($"/assets/{EnvironmentPath}images/bracket-Icon-white-130.png")" alt=""></button> *@</h4>
+                                        <h4 class="mb-3 d-flex align-items-center">
+                                            @CurrentTournament?.Name @Localizer["Entry_Heading_FantasyTournamentEntry"]
+                                            <button type="button" class="ms-3 btn-base btn-primary btn-bracket-icon p-2"
+                                                    title="@Localizer["Entry_Open_Official_Bracket"]"
+                                                    @onclick="OpenOfficialBracket">
+                                                <img src="@($"/assets/{EnvironmentPath}images/bracket-Icon-white-130.png")" alt="">
+                                            </button>
+                                        </h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
                                             @if (EnabledForNewEntry())
                                             {
