@@ -17,8 +17,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public List<Tournament> listTournaments = new List<Tournament>();
         public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
         
-        private bool _showPerTournamentPricingNotification = false;
-
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
@@ -80,17 +78,5 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             CurrentGroupState = GroupState.Private;
         }
 
-        
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="pricingModel"></param>
-        /// <returns></returns>
-        private Task OnPricingChanged(string pricingModel)
-        {
-            _showPerTournamentPricingNotification = pricingModel == Constants.StripeExtensions.Type.PerTournamentFee;
-
-            return Task.CompletedTask;
-        }
     }
 }

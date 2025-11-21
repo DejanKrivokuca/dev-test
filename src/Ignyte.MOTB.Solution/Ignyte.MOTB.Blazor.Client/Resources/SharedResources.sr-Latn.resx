@@ -481,7 +481,10 @@
     <value>Privatno</value>
   </data>
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
-    <value>Možete kupiti dodatne turnire tako što ćete im se pridružiti putem dugmeta „Pridruži se turniru“ na kontrolnoj tabli grupe ili platiti Unlimited paket za neograničen pristup svim MOTB turnirima.</value>
+    <value>Možete kupiti dodatne turnire tako što ćete im se pridružiti putem dugmeta „Pridruži se turniru" na kontrolnoj tabli grupe ili platiti Unlimited paket za neograničen pristup svim MOTB turnirima.</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Pridruži se turniru' na kontrolnoj tabli grupe ili platiti neograničenu verziju za neograničen pristup svim MOTB turnirima.</value>
   </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Pridruži se turniru</value>

@@ -2,7 +2,6 @@
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
-@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.Blazor.Client.Components
 
@@ -14,6 +13,7 @@
 @inject IDataPortal<GroupPrivateJoinToTournament> groupPrivateJoinToTournamentPortal
 @inject ViewModel<GroupPrivateJoinToTournament> vmGroupPrivateJoinToTournament
 
+@inject IStringLocalizer<SharedResources> Localizer
 @inject ILogger<EditGroupPrivate> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -28,8 +28,7 @@
 }
 else
 {
-
-    <TextInputRow Property="@GetGroupNameParameter()"/>
+    <TextInputRow Property="@GetGroupNameParameter()" />
     <TextInputRow Property="@GetGroupShortNameParameter()" />
 
     <div class="col-12">
@@ -41,8 +40,8 @@ else
     <PricingOptionsCreateEditComponent
         @ref="@PricingRef"
         PricingChanged="OnPricingChanged"
-        ValidSelectionChanged="OnValidSelectionChanged">
-    </PricingOptionsCreateEditComponent>
+        ValidSelectionChanged="OnValidSelectionChanged" />
+    
 
     <div class="col-md-12">
         <div class="group-create-cancel-create-btn">

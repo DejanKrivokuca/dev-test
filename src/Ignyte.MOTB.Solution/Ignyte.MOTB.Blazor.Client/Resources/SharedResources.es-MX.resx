@@ -121,10 +121,10 @@
     <value>Cargando...</value>
   </data>
   <data name="Payment_LoadingApp" xml:space="preserve">
-    <value>Cargando Payment App...</value>
+    <value>Cargando Aplicación de Pago...</value>
   </data>
   <data name="Payment_LoadingData" xml:space="preserve">
-    <value>Cargando Payment Data...</value>
+    <value>Cargando Datos de Pago...</value>
   </data>
   <data name="Payment_PricingOptions" xml:space="preserve">
     <value>Opciones de precios</value>
@@ -349,10 +349,10 @@
     <value>Cargando aplicación de torneos...</value>
   </data>
   <data name="Loading_TournamentsData" xml:space="preserve">
-    <value>Cargando Torneos Data...</value>
+    <value>Cargando Datos de Torneos...</value>
   </data>
   <data name="Loading_LeaderboardsApp" xml:space="preserve">
-    <value>Cargando Leaderboards App...</value>
+    <value>Cargando Aplicación de Clasificaciones...</value>
   </data>
   <data name="Loading_LeaderboardsData" xml:space="preserve">
     <value>Cargando Leaderboards...</value>
@@ -483,6 +483,9 @@
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
     <value>Puede comprar torneos adicionales uniéndose a ellos a través del botón 'Unirse al torneo' en el panel del grupo o pagar por el plan Ilimitado para acceso sin restricciones a todos los torneos de MOTB.</value>
   </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Nota: Puede comprar torneos adicionales uniéndose a ellos a través del botón 'Unirse al torneo' del panel del grupo o pagar por el plan Ilimitado para acceso ilimitado a todos los torneos de MOTB.</value>
+  </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Unirse a un torneo</value>
   </data>
@@ -553,10 +556,10 @@
     <value>Volver a Grupos</value>
   </data>
   <data name="Loading_MembersApp" xml:space="preserve">
-    <value>Cargando Members App</value>
+    <value>Cargando Aplicación de Miembros</value>
   </data>
   <data name="Loading_MembersData" xml:space="preserve">
-    <value>Cargando Members Data</value>
+    <value>Cargando Datos de Miembros</value>
   </data>
   <data name="Table_Player" xml:space="preserve">
     <value>Jugador</value>
@@ -574,19 +577,19 @@
     <value>Fecha de incorporación</value>
   </data>
   <data name="Loading_Messages" xml:space="preserve">
-    <value>Cargando Group Messages...</value>
+    <value>Cargando Mensajes del Grupo...</value>
   </data>
   <data name="Button_SendMessage" xml:space="preserve">
     <value>Enviar mensaje</value>
   </data>
   <data name="Loading_ActiveTournamentsApp" xml:space="preserve">
-    <value>Cargando Active Torneos App...</value>
+    <value>Cargando Aplicación de Torneos Activos...</value>
   </data>
   <data name="Loading_ActiveTournamentsData" xml:space="preserve">
-    <value>Cargando Active Torneos Data...</value>
+    <value>Cargando Datos de Torneos Activos...</value>
   </data>
   <data name="Tournament_ActiveTournaments" xml:space="preserve">
-    <value>Active Torneos</value>
+    <value>Torneos Activos</value>
   </data>
   <data name="Table_MaxEntries" xml:space="preserve">
     <value>Máx. Entradas</value>
@@ -1018,7 +1021,7 @@
     <value>¿Le gustaría recibir notificaciones sobre los cambios en los términos y condiciones?</value>
   </data>
   <data name="Loading_GroupLeaderboardView" xml:space="preserve">
-    <value>Cargando Group Leaderboard View...</value>
+    <value>Cargando Vista de Clasificación del Grupo...</value>
   </data>
   <data name="Leaderboard_ViewBracket" xml:space="preserve">
     <value>Ver bracket</value>
@@ -1057,7 +1060,7 @@
     <value>Volver a Grupos</value>
   </data>
   <data name="Loading_MessageApp" xml:space="preserve">
-    <value>Cargando Message App...</value>
+    <value>Cargando Aplicación de Mensajes...</value>
   </data>
   <data name="Loading_MessageData" xml:space="preserve">
     <value>Cargando datos del mensaje...</value>
@@ -1105,16 +1108,16 @@
     <value>Volver a equipos</value>
   </data>
   <data name="Loading_TournamentApp" xml:space="preserve">
-    <value>Cargando Torneo App...</value>
+    <value>Cargando Aplicación de Torneo...</value>
   </data>
   <data name="Loading_TournamentData" xml:space="preserve">
-    <value>Cargando Torneo Data...</value>
+    <value>Cargando Datos del Torneo...</value>
   </data>
   <data name="Admin_DetailsOfTournament" xml:space="preserve">
     <value>Detalles del torneo</value>
   </data>
   <data name="Admin_BackToTournaments" xml:space="preserve">
-    <value>Back to Torneos</value>
+    <value>Volver a Torneos</value>
   </data>
   <data name="Entry_SubscriptionNotActive" xml:space="preserve">
     <value>Suscripción no activa para esta entrada</value>
@@ -1135,7 +1138,7 @@
     <value>Editar equipo</value>
   </data>
   <data name="Admin_EditTournament" xml:space="preserve">
-    <value>Edit Torneo</value>
+    <value>Editar Torneo</value>
   </data>
   <data name="Button_Update" xml:space="preserve">
     <value>Actualizar</value>
@@ -1153,7 +1156,7 @@
     <value>Crear configuración</value>
   </data>
   <data name="Group_ActiveTournaments" xml:space="preserve">
-    <value>Active Torneos</value>
+    <value>Torneos Activos</value>
   </data>
   <data name="Table_Tournament" xml:space="preserve">
     <value>Torneo</value>
@@ -1246,7 +1249,7 @@
     <value>Agregar equipo</value>
   </data>
   <data name="Admin_Title_AddTournament" xml:space="preserve">
-    <value>Add Torneo</value>
+    <value>Agregar Torneo</value>
   </data>
   <data name="Admin_Title_AddSetting" xml:space="preserve">
     <value>Agregar configuración</value>
@@ -1273,7 +1276,7 @@
     <value>Guardar</value>
   </data>
   <data name="Admin_Title_BackToTournament" xml:space="preserve">
-    <value>Back to Torneo</value>
+    <value>Volver al Torneo</value>
   </data>
   <data name="Admin_Title_GoToPickWinners" xml:space="preserve">
     <value>Ir a elegir ganadores</value>
@@ -1672,7 +1675,7 @@
     <value>Seleccione sus equipos</value>
   </data>
   <data name="Customer_Heading_ActiveTournaments" xml:space="preserve">
-    <value>{0} Active Torneos</value>
+    <value>{0} Torneos Activos</value>
   </data>
   <data name="Customer_Heading_CurrentStandings" xml:space="preserve">
     <value>Clasificación actual</value>
@@ -1693,7 +1696,7 @@
     <value>Estadísticas</value>
   </data>
   <data name="Customer_Heading_LiveTournaments" xml:space="preserve">
-    <value>Live and Upcoming Torneos</value>
+    <value>Torneos en Vivo y Próximos</value>
   </data>
   <data name="Customer_Heading_PastTournaments" xml:space="preserve">
     <value>Torneos pasados</value>
@@ -1717,10 +1720,10 @@
     <value>Buscar torneos oficiales</value>
   </data>
   <data name="Customer_Loading_DashboardApp" xml:space="preserve">
-    <value>Cargando Dashboard App...</value>
+    <value>Cargando Aplicación del Panel...</value>
   </data>
   <data name="Customer_Loading_DashboardData" xml:space="preserve">
-    <value>Cargando Dashboard Data...</value>
+    <value>Cargando Datos del Panel...</value>
   </data>
   <data name="Customer_Loading_GroupsApp" xml:space="preserve">
     <value>Cargando aplicación de grupos...</value>
@@ -1747,13 +1750,13 @@
     <value>Cargando aplicación de torneos...</value>
   </data>
   <data name="Customer_Loading_TournamentsData" xml:space="preserve">
-    <value>Cargando Torneos Data...</value>
+    <value>Cargando Datos de Torneos...</value>
   </data>
   <data name="Customer_Loading_LeaderboardsApp" xml:space="preserve">
-    <value>Cargando Leaderboards App...</value>
+    <value>Cargando Aplicación de Clasificaciones...</value>
   </data>
   <data name="Customer_Loading_LeaderboardsData" xml:space="preserve">
-    <value>Cargando Leaderboards Data...</value>
+    <value>Cargando Datos de Clasificaciones...</value>
   </data>
   <data name="Customer_Loading_Bracket" xml:space="preserve">
     <value>Cargando bracket...</value>
@@ -1906,7 +1909,7 @@
     <value>Tipo de estadística</value>
   </data>
   <data name="Form_SelectTournament" xml:space="preserve">
-    <value>Select Torneo:</value>
+    <value>Seleccionar Torneo:</value>
   </data>
   <data name="Form_SelectGameType" xml:space="preserve">
     <value>Seleccione un tipo de juego:</value>
@@ -2026,7 +2029,7 @@
     <value>o</value>
   </data>
   <data name="Section_ActiveTournaments" xml:space="preserve">
-    <value>Active Torneos</value>
+    <value>Torneos Activos</value>
   </data>
   <data name="Section_DraftTeamsBudget" xml:space="preserve">
     <value>${0}/{1}</value>
@@ -2035,7 +2038,7 @@
     <value>{0} equipos</value>
   </data>
   <data name="Section_FantasyTournamentEntry" xml:space="preserve">
-    <value>{0} Fantasy Torneo Entry</value>
+    <value>{0} Entrada de Torneo de Fantasía</value>
   </data>
   <data name="Section_Starts" xml:space="preserve">
     <value>Comienza {0}</value>
@@ -2053,7 +2056,7 @@
     <value>{0} puntos</value>
   </data>
   <data name="Section_ActiveTournamentsCount" xml:space="preserve">
-    <value>{0} Active Torneos</value>
+    <value>{0} Torneos Activos</value>
   </data>
   <data name="EmptyState_NoAdditionalTeams" xml:space="preserve">
     <value>Sin equipos adicionales.</value>
@@ -2077,10 +2080,10 @@
     <value>Cargando datos de puntos por ronda de entrada...</value>
   </data>
   <data name="Customer_Loading_GroupLeaderboardApp" xml:space="preserve">
-    <value>Cargando Group Leader Board App...</value>
+    <value>Cargando Aplicación de Clasificación del Grupo...</value>
   </data>
   <data name="Customer_Loading_GroupLeaderboardData" xml:space="preserve">
-    <value>Cargando Group Leader Board Data...</value>
+    <value>Cargando Datos de Clasificación del Grupo...</value>
   </data>
   <data name="Tooltip_NumberOfPlayers" xml:space="preserve">
     <value>Número de jugadores</value>
@@ -2092,7 +2095,7 @@
     <value>Bolsa de premios</value>
   </data>
   <data name="Tooltip_NumberOfSpinsAllowed" xml:space="preserve">
-    <value>Number of Spins Allowed</value>
+    <value>Número de Giros Permitidos</value>
   </data>
   <data name="Tooltip_NumberOfEntriesAllowed" xml:space="preserve">
     <value>Número de entradas permitidas</value>
@@ -2125,13 +2128,13 @@
     <value>número de miembros</value>
   </data>
   <data name="Tooltip_ShowTournament" xml:space="preserve">
-    <value>Show Torneo</value>
+    <value>Mostrar Torneo</value>
   </data>
   <data name="Tooltip_ShowMember" xml:space="preserve">
     <value>Mostrar miembro</value>
   </data>
   <data name="Tooltip_FilterTournaments" xml:space="preserve">
-    <value>Filter Torneos</value>
+    <value>Filtrar Torneos</value>
   </data>
   <data name="Tooltip_SearchTournaments" xml:space="preserve">
     <value>Buscar torneos</value>
@@ -2155,7 +2158,7 @@
     <value>Selecciona un deporte</value>
   </data>
   <data name="Placeholder_SearchForGroups" xml:space="preserve">
-    <value>Search For Groups</value>
+    <value>Buscar Grupos</value>
   </data>
   <data name="Placeholder_SelectBracketSize" xml:space="preserve">
     <value>Seleccione un tamaño de soporte</value>
@@ -2335,7 +2338,7 @@
     <value>Grupo no encontrado</value>
   </data>
   <data name="Error_TournamentNotFound" xml:space="preserve">
-    <value>Torneo not found</value>
+    <value>Torneo no encontrado</value>
   </data>
   <data name="Error_EntryNotFound" xml:space="preserve">
     <value>Entrada no encontrada</value>
@@ -2416,7 +2419,7 @@
     <value>Presupuesto excedido</value>
   </data>
   <data name="Warning_TournamentStartingSoon" xml:space="preserve">
-    <value>Torneo is starting soon</value>
+    <value>El Torneo comenzará pronto</value>
   </data>
   <data name="Confirm_DeleteEntry" xml:space="preserve">
     <value>¿Estás seguro de que deseas eliminar esta entrada?</value>
@@ -2617,7 +2620,7 @@
     <value>Planes de suscripción</value>
   </data>
   <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
-    <value>Free tier allows limited group members. Upgrade to PerTorneo or Unlimited plans for additional members and premium features. Group leaders manage subscriptions for their groups.</value>
+    <value>El nivel gratuito permite un número limitado de miembros del grupo. Actualice a los planes PorTorneo o Ilimitado para obtener miembros adicionales y funciones premium. Los líderes de grupo administran las suscripciones para sus grupos.</value>
   </data>
   <data name="HowToPlay_Tips_Title" xml:space="preserve">
     <value>Consejos para el éxito</value>
@@ -2656,7 +2659,7 @@
     <value>Tablas de clasificación - MOTB</value>
   </data>
   <data name="Public_Bracket_PageTitle" xml:space="preserve">
-    <value>Torneo Bracket - MOTB</value>
+    <value>Bracket del Torneo - MOTB</value>
   </data>
   <data name="Public_Bracket_Heading" xml:space="preserve">
     <value>Torneo Bracket</value>
@@ -2665,10 +2668,10 @@
     <value>Tipo de juego</value>
   </data>
   <data name="Loading_PublicGroupsApp" xml:space="preserve">
-    <value>Cargando public groups application...</value>
+    <value>Cargando aplicación de grupos públicos...</value>
   </data>
   <data name="Loading_PublicGroupsData" xml:space="preserve">
-    <value>Cargando public groups data...</value>
+    <value>Cargando datos de grupos públicos...</value>
   </data>
   <data name="Loading_BracketView" xml:space="preserve">
     <value>Cargando bracket view...</value>
@@ -2719,7 +2722,7 @@
     <value>Mejora</value>
   </data>
   <data name="Loading_SubscriptionUpgradeApp" xml:space="preserve">
-    <value>Cargando Subscription Upgrade App...</value>
+    <value>Cargando Aplicación de Actualización de Suscripción...</value>
   </data>
   <data name="Entry_LoadingFantasyEntryApp" xml:space="preserve">
     <value>Cargando aplicación de entrada de fantasía...</value>
@@ -2728,10 +2731,10 @@
     <value>Cargando datos de entrada de fantasía...</value>
   </data>
   <data name="Entry_LoadingRandomPickEntryApp" xml:space="preserve">
-    <value>Cargando Random Pick Entry App...</value>
+    <value>Cargando Aplicación de Entrada de Selección Aleatoria...</value>
   </data>
   <data name="Entry_LoadingRandomPickEntryData" xml:space="preserve">
-    <value>Cargando Random Pick Entry Entry Data...</value>
+    <value>Cargando Datos de Entrada de Selección Aleatoria...</value>
   </data>
   <data name="Entry_LoadingTraditionalEntryApp" xml:space="preserve">
     <value>Cargando aplicación de entrada tradicional...</value>
@@ -2830,7 +2833,7 @@
     <value>Entrada de torneo de fantasía</value>
   </data>
   <data name="Entry_Heading_RandomPickTournamentEntry" xml:space="preserve">
-    <value>Random Pick Torneo Entry</value>
+    <value>Entrada de Torneo de Selección Aleatoria</value>
   </data>
   <data name="Entry_Heading_TraditionalTournamentEntry" xml:space="preserve">
     <value>Entrada de torneo tradicional</value>
@@ -2881,7 +2884,7 @@
     <value>Suscripción no activa</value>
   </data>
   <data name="Bracket_Loading_App" xml:space="preserve">
-    <value>Cargando Torneo Bracket App...</value>
+    <value>Cargando Aplicación de Bracket del Torneo...</value>
   </data>
   <data name="Bracket_Loading_Data" xml:space="preserve">
     <value>Cargando Torneo Bracket Data...</value>
@@ -2896,7 +2899,7 @@
     <value>Maestro del bracket</value>
   </data>
   <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
-    <value>Your Ultimate Torneo Challenge Destination!</value>
+    <value>¡Tu Destino Definitivo para el Desafío de Torneos!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
     <value>¡Bienvenido al apasionante mundo de Master of the Bracket, donde la emoción de la temporada de torneos se combina con la estrategia de las predicciones de brackets! Nuestra plataforma ofrece tres tipos de juegos emocionantes, cada uno de ellos diseñado para satisfacer diversas preferencias y niveles de habilidad.</value>
@@ -2932,7 +2935,7 @@
     <value>Grupos públicos y privados (hasta 4 miembros)</value>
   </data>
   <data name="Marketing_Pricing_Free_Feature3" xml:space="preserve">
-    <value>Any Torneo</value>
+    <value>Cualquier Torneo</value>
   </data>
   <data name="Marketing_Pricing_Free_Feature4" xml:space="preserve">
     <value>Cualquier modo de juego</value>
@@ -2959,7 +2962,7 @@
     <value>Grupos privados ilimitados</value>
   </data>
   <data name="Marketing_Pricing_Unlimited_Feature2" xml:space="preserve">
-    <value>Unlimited Torneos</value>
+    <value>Torneos Ilimitados</value>
   </data>
   <data name="Marketing_Pricing_Unlimited_Feature3" xml:space="preserve">
     <value>Modelos de juego ilimitados</value>
@@ -2974,10 +2977,10 @@
     <value>Suscríbete ahora</value>
   </data>
   <data name="Marketing_Pricing_PerTournament_Heading" xml:space="preserve">
-    <value>Per Torneo</value>
+    <value>Por Torneo</value>
   </data>
   <data name="Marketing_Pricing_PerTournament_Description" xml:space="preserve">
-    <value>Purchase unlimited access per Torneo for a private group</value>
+    <value>Compre acceso ilimitado por Torneo para un grupo privado</value>
   </data>
   <data name="Marketing_Pricing_PerTournament_Price" xml:space="preserve">
     <value>$5</value>
@@ -2992,7 +2995,7 @@
     <value>Miembros ilimitados</value>
   </data>
   <data name="Marketing_Pricing_PerTournament_Feature3" xml:space="preserve">
-    <value>One Torneo</value>
+    <value>Un Torneo</value>
   </data>
   <data name="Marketing_Pricing_PerTournament_Feature4" xml:space="preserve">
     <value>Un modo de juego</value>
@@ -3031,10 +3034,10 @@
     <value>Cargando Group Leaderboard App...</value>
   </data>
   <data name="Loading_BracketApp" xml:space="preserve">
-    <value>Cargando Bracket App...</value>
+    <value>Cargando Aplicación de Bracket...</value>
   </data>
   <data name="Admin_Heading_RandomPickTournamentEntry" xml:space="preserve">
-    <value>Random Pick Torneo Entry</value>
+    <value>Entrada de Torneo de Selección Aleatoria</value>
   </data>
   <data name="Admin_Heading_TeamSelected" xml:space="preserve">
     <value>Equipo seleccionado</value>
@@ -3100,7 +3103,7 @@
     <value>Resultados del cuadro y ganadores</value>
   </data>
   <data name="Admin_Button_BackToTournamentCreate" xml:space="preserve">
-    <value>Back to Torneo Create</value>
+    <value>Volver al Torneo Create</value>
   </data>
   <data name="Admin_Heading_PrivacyPolicyPage" xml:space="preserve">
     <value>Página de política de privacidad</value>
@@ -3151,7 +3154,7 @@
     <value>1-4 miembros</value>
   </data>
   <data name="Group_Pricing_UnlimitedTournaments" xml:space="preserve">
-    <value>Unlimited Torneos</value>
+    <value>Torneos Ilimitados</value>
   </data>
   <data name="Group_Pricing_UnlimitedMembers" xml:space="preserve">
     <value>Miembros ilimitados</value>
@@ -3175,7 +3178,7 @@
     <value>Fecha de creación</value>
   </data>
   <data name="Group_Label_SelectTournament" xml:space="preserve">
-    <value>Select Torneo:</value>
+    <value>Seleccionar Torneo:</value>
   </data>
   <data name="Group_Placeholder_SelectTournament" xml:space="preserve">
     <value>Seleccionar un torneo</value>
@@ -3190,7 +3193,7 @@
     <value>¿Es un grupo oficial?</value>
   </data>
   <data name="Group_NumberOfMembers" xml:space="preserve">
-    <value>Number of group members</value>
+    <value>Número de miembros del grupo</value>
   </data>
   <data name="Common_LoadingFantasyEntryApp" xml:space="preserve">
     <value>Cargando aplicación de entrada de fantasía...</value>
@@ -3445,7 +3448,7 @@
     <value>N / A</value>
   </data>
   <data name="Admin_PageTitle_EditTournament" xml:space="preserve">
-    <value>Edit Torneo</value>
+    <value>Editar Torneo</value>
   </data>
   <data name="Admin_Heading_CreateEditTournament" xml:space="preserve">
     <value>{0} Torneo</value>
@@ -3529,10 +3532,10 @@
     <value>Casilla de verificación de fantasía grupal</value>
   </data>
   <data name="Tooltip_GoToTournaments" xml:space="preserve">
-    <value>Go To Torneos</value>
+    <value>Ir a Torneos</value>
   </data>
   <data name="Link_GoToTournaments" xml:space="preserve">
-    <value>Go To Torneos</value>
+    <value>Ir a Torneos</value>
   </data>
   <data name="Tooltip_GoToBracketSVG" xml:space="preserve">
     <value>Ir al soporte SVG</value>
@@ -3556,7 +3559,7 @@
     <value>Eliminar SÍ</value>
   </data>
   <data name="Tooltip_DeleteIncompleteBrackets" xml:space="preserve">
-    <value>Delete Incomplete Brackets</value>
+    <value>Eliminar Brackets Incompletos</value>
   </data>
   <data name="Label_Yes" xml:space="preserve">
     <value>Sí</value>
@@ -3655,7 +3658,7 @@
     <value>Deporte</value>
   </data>
   <data name="Label_TournamentYear" xml:space="preserve">
-    <value>Torneo year</value>
+    <value>Año del Torneo</value>
   </data>
   <data name="Tooltip_ViewBracket" xml:space="preserve">
     <value>Ver bracket</value>
@@ -3676,7 +3679,7 @@
     <value>-- Seleccionar equipo --</value>
   </data>
   <data name="Button_BackToTournamentToTeams" xml:space="preserve">
-    <value>Back to TorneoToTeams</value>
+    <value>Volver al TorneoToTeams</value>
   </data>
   <data name="Button_AddBanner" xml:space="preserve">
     <value>Agregar banner</value>
@@ -3886,7 +3889,7 @@
     <value>Abrace la imprevisibilidad de los deportes con nuestro Random Pick Bracket. Invierte $2 para el premio acumulado y deja que el destino decida tu equipo. ¡Podrías terminar con un caballo oscuro o un favorito del torneo! Compite contra otros que confían en la suerte del sorteo y, si tu equipo asignado al azar sale victorioso, compartirás el premio acumulado con otros que asuman riesgos. ¡Es una apuesta emocionante en la que cualquiera puede convertirse en el maestro del grupo!</value>
   </data>
   <data name="Public_BiggestSportsTournaments" xml:space="preserve">
-    <value>Biggest Sports Torneos</value>
+    <value>Los Torneos Deportivos Más Grandes</value>
   </data>
   <data name="Public_PlayForFree" xml:space="preserve">
     <value>Juega gratis</value>

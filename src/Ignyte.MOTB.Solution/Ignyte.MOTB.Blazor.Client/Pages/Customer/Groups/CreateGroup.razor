@@ -57,14 +57,6 @@ else
                             <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Group_CreateGroupHeading"]</h4>
                         </div>
                     </div>
-                    @if (_showPerTournamentPricingNotification)
-                    {
-                        <div class="col-md-12 mt-3">
-                            <div class="alert alert-danger motb-danger-note">
-                                @((MarkupString)Localizer["Group_PerTournamentNote"].Value)
-                            </div>
-                        </div>
-                    }
                     <div class="col-md-12">
                         <div class="individual-group-select-section">
                             <div class="individual-group-radio-input-section">
@@ -83,10 +75,10 @@ else
                         @switch (CurrentGroupState)
                         {
                             case GroupState.Public:
-                                <EditGroupPublic></EditGroupPublic>
+                                <EditGroupPublic />
                                 break;
                             case GroupState.Private:
-                                <EditGroupPrivate  PricingChanged="OnPricingChanged" ></EditGroupPrivate>
+                                <EditGroupPrivate />
                                 break;
                             default:
                                 throw new ArgumentOutOfRangeException();

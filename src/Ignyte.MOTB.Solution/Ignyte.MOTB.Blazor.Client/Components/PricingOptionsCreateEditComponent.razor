@@ -61,6 +61,18 @@ else
                 </div>
             </div>
         }
+        @if (_showPerTournamentPricingNotification)
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="alert alert-danger motb-danger-note">
+                            @((MarkupString)Localizer["Group_PerTournamentNote"].Value)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
         <div class="container container-max-w-1400">
             <div class="row justify-content-center g-lg-0 pricing-option-cards-row">
                 @foreach (var subscriptionOption in _subscriptionOptions.Select((sub, idx) => new { sub, idx }))

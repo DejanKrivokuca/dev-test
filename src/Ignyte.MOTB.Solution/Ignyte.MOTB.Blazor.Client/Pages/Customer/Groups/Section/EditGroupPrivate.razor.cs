@@ -1,13 +1,10 @@
 ﻿using Csla.Blazor;
 
 using Ignyte.MOTB.Blazor.Client.Components;
-using Ignyte.MOTB.Blazor.Client.Resources;
-using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.DataAccess.Groups.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
-using Microsoft.Extensions.Localization;
 
 using Newtonsoft.Json;
 
@@ -15,7 +12,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class EditGroupPrivate : CustomComponentBase
     {
-        [Parameter] public EventCallback<string> PricingChanged { get; set; }
         public string WarningMessage { get; set; } = "";
 
         private string _renderMode = "unknown";
@@ -215,7 +211,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// </summary>
         /// <param name="pricingModel"></param>
         /// <returns></returns>
-        private async Task OnPricingChanged(string pricingModel)
+        private void OnPricingChanged(string pricingModel)
         {
             if (pricingModel == Constants.StripeExtensions.Type.PerTournamentFee)
             {
@@ -238,7 +234,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
 
             SelectedPricing = pricingModel;
-            await PricingChanged.InvokeAsync(pricingModel);
         }
 
         /// <summary>

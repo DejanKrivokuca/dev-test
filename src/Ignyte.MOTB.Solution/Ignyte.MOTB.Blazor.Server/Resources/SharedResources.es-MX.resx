@@ -435,10 +435,10 @@
     <value>Facebook</value>
   </data>
   <data name="Tournament_BracketFirstEdit" xml:space="preserve">
-    <value>Torneo - Bracket first edit</value>
+    <value>Torneo - Primera edición del bracket</value>
   </data>
   <data name="Tournament_BackToTournament" xml:space="preserve">
-    <value>Back to Torneo</value>
+    <value>Volver al Torneo</value>
   </data>
   <data name="Tournament_GoToPickWinners" xml:space="preserve">
     <value>Ir a elegir ganadores</value>
@@ -477,7 +477,7 @@
     <value>Agregar torneo al equipo</value>
   </data>
   <data name="Tournament_LoadingTournaments" xml:space="preserve">
-    <value>Loading Torneos...</value>
+    <value>Cargando Torneos...</value>
   </data>
   <data name="Tournament_LiveAndUpcoming" xml:space="preserve">
     <value>Torneos en vivo y próximos</value>
@@ -659,7 +659,7 @@
     <value>Cargando mensajes grupales...</value>
   </data>
   <data name="Loading_OfficialTournamentMessages" xml:space="preserve">
-    <value>Loading Official Torneo Messages...</value>
+    <value>Cargando Mensajes Oficiales del Torneo...</value>
   </data>
   <data name="Group_CreateGroup" xml:space="preserve">
     <value>Crear grupo</value>
@@ -668,7 +668,7 @@
     <value>Crear grupo</value>
   </data>
   <data name="Group_JoinTournamentFor" xml:space="preserve">
-    <value>Join a Torneo for the {0}</value>
+    <value>Unirse a un Torneo para el {0}</value>
   </data>
   <data name="Group_JoinATournament" xml:space="preserve">
     <value>Unirse a un torneo</value>
@@ -689,14 +689,14 @@
     <value>Torneo:</value>
   </data>
   <data name="Group_ShortName" xml:space="preserve">
-    <value>Short Name</value>
+    <value>Nombre Corto</value>
   </data>
 <data name="Group_Name" xml:space="preserve">
   <value>Nombre</value>
 </data>
 
   <data name="Group_SelectTournament" xml:space="preserve">
-    <value>Select Torneo:</value>
+    <value>Seleccionar Torneo:</value>
   </data>
   <data name="Group_SelectATournament" xml:space="preserve">
     <value>Seleccionar un torneo</value>
@@ -762,7 +762,7 @@
     <value>Enviar mensaje</value>
   </data>
   <data name="Tooltip_ShowTournament" xml:space="preserve">
-    <value>Show Torneo</value>
+    <value>Mostrar Torneo</value>
   </data>
   <data name="Tooltip_ShowMember" xml:space="preserve">
     <value>Mostrar miembro</value>
@@ -783,7 +783,7 @@
     <value>Volver a invitar</value>
   </data>
   <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
-    <value>Re-Invite Is Not Allowed</value>
+    <value>No se permite volver a invitar</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
     <value>Tipo de juego</value>
@@ -862,7 +862,7 @@
     <value>Mejor acabado</value>
   </data>
   <data name="Table_ActiveRole" xml:space="preserve">
-    <value>Active Role</value>
+    <value>Rol Activo</value>
   </data>
   <data name="Table_FavoriteTeam" xml:space="preserve">
     <value>Equipo favorito</value>
@@ -940,13 +940,13 @@
     <value>Nota: Master of the Bracket no cobrará dinero para los grupos privados. Price Pool Management te ayudará a gestionar las entradas para tu torneo.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Torneo' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+    <value>Nota: Puede comprar torneos adicionales uniéndose a ellos a través del botón 'Unirse al torneo' del panel del grupo o pagar por el plan Ilimitado para acceso ilimitado a todos los torneos de MOTB.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to PerTorneo on Unlimited plan for unlimited members.</value>
+    <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tiene {1}. Opcionalmente actualice a PerTorneo o plan Ilimitado para miembros ilimitados.</value>
   </data>
   <data name="Group_FreeTierLimitReached" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for PerTorneo or Unlimited plan.</value>
+    <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tiene {1}. Para agregar nuevos miembros, pague el plan PerTorneo o Ilimitado.</value>
   </data>
   <data name="Group_OptionalUpgrade" xml:space="preserve">
     <value>*Opcional hasta que se alcance el límite de miembros</value>
@@ -1039,7 +1039,7 @@
     <value>Crear usuarios falsos</value>
   </data>
   <data name="Admin_FakeUser_SelectTournament" xml:space="preserve">
-    <value>Select Torneo:</value>
+    <value>Seleccionar Torneo:</value>
   </data>
   <data name="Admin_FakeUser_SelectTournamentPlaceholder" xml:space="preserve">
     <value>Seleccionar un torneo</value>
@@ -1117,10 +1117,10 @@
     <value>Eliminar todos los usuarios falsos</value>
   </data>
   <data name="Admin_User_DeleteFakeUsersForTournament" xml:space="preserve">
-    <value>Delete Fake Users for Selected Torneo</value>
+    <value>Eliminar Usuarios Falsos para el Torneo Seleccionado</value>
   </data>
   <data name="Admin_User_SelectTournament" xml:space="preserve">
-    <value>Select Torneo...</value>
+    <value>Seleccionar Torneo...</value>
   </data>
   <data name="Admin_User_UserType" xml:space="preserve">
     <value>Tipo de usuario</value>

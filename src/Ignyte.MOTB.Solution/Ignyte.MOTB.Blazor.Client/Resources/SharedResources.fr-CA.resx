@@ -483,6 +483,9 @@
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
     <value>Vous pouvez acheter des tournois supplémentaires en les rejoignant via le tableau de bord du groupe « Rejoindre le tournoi » ou payer le niveau Illimité pour un accès sans restriction à tous les tournois MOTB.</value>
   </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Remarque : Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton « Rejoindre le tournoi » du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois MOTB.</value>
+  </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Rejoindre un tournoi</value>
   </data>

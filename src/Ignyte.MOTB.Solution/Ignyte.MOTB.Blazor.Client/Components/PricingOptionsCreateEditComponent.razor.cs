@@ -45,7 +45,8 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         private List<GameType> _listGameTypes = [];
         private List<GameType> _listGameTypesAll = [];
         private List<TournamentPaid> _tournamentListWithPaymentStatus = [];
-        
+        private bool _showPerTournamentPricingNotification = false;
+
         private bool _tournamentSelected = false;
         private bool _gameTypeSelected = false;
         private bool _maxEntriesPerPlayerSelected = false;
@@ -99,9 +100,12 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             _tournamentSelected = false;
             _gameTypeSelected = false;
             _maxEntriesPerPlayerSelected = false;
-
+            
+            _showPerTournamentPricingNotification = subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee;
+            
             if (subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee && GroupHasNoTournaments())
             {
+
                 await ValidSelectionChanged.InvokeAsync(GetValidSelectionState());
             }
             else
