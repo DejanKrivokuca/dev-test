@@ -4104,4 +4104,10 @@
   <data name="BannerStatus_Inactive" xml:space="preserve">
     <value>Inactive</value>
   </data>
+  <data name="Group_CreateGroupHeading" xml:space="preserve">
+    <value>Create Group</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+  </data>
 </root>

@@ -141,14 +141,12 @@
   <data name="Payment_Year" xml:space="preserve">
     <value>Año</value>
   </data>
-<data name="Loading_HomeCurrentStandingsApp" xml:space="preserve">
-  <value>Cargando la aplicación de clasificaciones actuales...</value>
-</data>
-
-<data name="Loading_HomeCurrentStandingsData" xml:space="preserve">
-  <value>Cargando los datos de clasificaciones actuales...</value>
-</data>
-
+  <data name="Loading_HomeCurrentStandingsApp" xml:space="preserve">
+    <value>Cargando la aplicación de clasificaciones actuales...</value>
+  </data>
+  <data name="Loading_HomeCurrentStandingsData" xml:space="preserve">
+    <value>Cargando los datos de clasificaciones actuales...</value>
+  </data>
   <data name="Group_InviteMembers" xml:space="preserve">
     <value>Invitar miembros</value>
   </data>
@@ -791,18 +789,15 @@
   <data name="Common_NoItemsAvailable" xml:space="preserve">
     <value>No hay artículos disponibles</value>
   </data>
-<data name="Loading_RandomPickEntryApp" xml:space="preserve">
-  <value>Cargando la aplicación de selección aleatoria...</value>
-</data>
-
-<data name="Loading_RandomPickEntryData" xml:space="preserve">
-  <value>Cargando los datos de selección aleatoria...</value>
-</data>
-
-<data name="Entry_RandomPickTournamentEntry" xml:space="preserve">
-  <value>Entrada de torneo por selección aleatoria</value>
-</data>
-
+  <data name="Loading_RandomPickEntryApp" xml:space="preserve">
+    <value>Cargando la aplicación de selección aleatoria...</value>
+  </data>
+  <data name="Loading_RandomPickEntryData" xml:space="preserve">
+    <value>Cargando los datos de selección aleatoria...</value>
+  </data>
+  <data name="Entry_RandomPickTournamentEntry" xml:space="preserve">
+    <value>Entrada de torneo por selección aleatoria</value>
+  </data>
   <data name="Entry_RandomlySelectTeam" xml:space="preserve">
     <value>Seleccionar equipo al azar</value>
   </data>
@@ -977,14 +972,12 @@
   <data name="Dashboard_NoOfficialTournaments" xml:space="preserve">
     <value>Actualmente no hay torneos oficiales.</value>
   </data>
-<data name="Loading_TournamentBracketApp" xml:space="preserve">
-  <value>Cargando la aplicación del Bracket del torneo...</value>
-</data>
-
-<data name="Loading_TournamentBracketData" xml:space="preserve">
-  <value>Cargando los datos del Bracket del torneo...</value>
-</data>
-
+  <data name="Loading_TournamentBracketApp" xml:space="preserve">
+    <value>Cargando la aplicación del Bracket del torneo...</value>
+  </data>
+  <data name="Loading_TournamentBracketData" xml:space="preserve">
+    <value>Cargando los datos del Bracket del torneo...</value>
+  </data>
   <data name="Bracket_JoinNow" xml:space="preserve">
     <value>Únete ahora</value>
   </data>
@@ -1033,28 +1026,24 @@
   <data name="Leaderboard_PublicGroup" xml:space="preserve">
     <value>¿Grupo público?</value>
   </data>
-<data name="Loading_BannerApp" xml:space="preserve">
-  <value>Cargando la aplicación de banners...</value>
-</data>
-
-<data name="Loading_BannerData" xml:space="preserve">
-  <value>Cargando los datos de banners...</value>
-</data>
-
+  <data name="Loading_BannerApp" xml:space="preserve">
+    <value>Cargando la aplicación de banners...</value>
+  </data>
+  <data name="Loading_BannerData" xml:space="preserve">
+    <value>Cargando los datos de banners...</value>
+  </data>
   <data name="Admin_DetailsOfBanner" xml:space="preserve">
     <value>Detalles del banner</value>
   </data>
   <data name="Admin_BackToBanners" xml:space="preserve">
     <value>Volver a pancartas</value>
   </data>
-<data name="Loading_CountryApp" xml:space="preserve">
-  <value>Cargando la aplicación de países...</value>
-</data>
-
-<data name="Loading_CountryData" xml:space="preserve">
-  <value>Cargando los datos de países...</value>
-</data>
-
+  <data name="Loading_CountryApp" xml:space="preserve">
+    <value>Cargando la aplicación de países...</value>
+  </data>
+  <data name="Loading_CountryData" xml:space="preserve">
+    <value>Cargando los datos de países...</value>
+  </data>
   <data name="Admin_DetailsOfCountry" xml:space="preserve">
     <value>Detalles del país</value>
   </data>
@@ -1079,42 +1068,36 @@
   <data name="Admin_BackToMessages" xml:space="preserve">
     <value>Volver a Mensajes</value>
   </data>
-<data name="Loading_PaymentRecordApp" xml:space="preserve">
-  <value>Cargando la aplicación de registros de pago...</value>
-</data>
-
-<data name="Loading_PaymentRecordData" xml:space="preserve">
-  <value>Cargando los datos de registros de pago...</value>
-</data>
-
+  <data name="Loading_PaymentRecordApp" xml:space="preserve">
+    <value>Cargando la aplicación de registros de pago...</value>
+  </data>
+  <data name="Loading_PaymentRecordData" xml:space="preserve">
+    <value>Cargando los datos de registros de pago...</value>
+  </data>
   <data name="Admin_DetailsOfPaymentRecord" xml:space="preserve">
     <value>Detalles del registro de pago</value>
   </data>
   <data name="Admin_BackToPaymentRecords" xml:space="preserve">
     <value>Volver a Registros de Pago</value>
   </data>
-<data name="Loading_SettingApp" xml:space="preserve">
-  <value>Cargando la aplicación de configuración...</value>
-</data>
-
-<data name="Loading_SettingData" xml:space="preserve">
-  <value>Cargando los datos de configuración...</value>
-</data>
-
+  <data name="Loading_SettingApp" xml:space="preserve">
+    <value>Cargando la aplicación de configuración...</value>
+  </data>
+  <data name="Loading_SettingData" xml:space="preserve">
+    <value>Cargando los datos de configuración...</value>
+  </data>
   <data name="Admin_DetailsOfSetting" xml:space="preserve">
     <value>Detalles de configuración</value>
   </data>
   <data name="Admin_BackToSettings" xml:space="preserve">
     <value>Volver a configuración</value>
   </data>
-<data name="Loading_TeamApp" xml:space="preserve">
-  <value>Cargando la aplicación de equipos...</value>
-</data>
-
-<data name="Loading_TeamData" xml:space="preserve">
-  <value>Cargando los datos de equipos...</value>
-</data>
-
+  <data name="Loading_TeamApp" xml:space="preserve">
+    <value>Cargando la aplicación de equipos...</value>
+  </data>
+  <data name="Loading_TeamData" xml:space="preserve">
+    <value>Cargando los datos de equipos...</value>
+  </data>
   <data name="Admin_DetailsOfTeam" xml:space="preserve">
     <value>Detalles del equipo</value>
   </data>
@@ -1127,10 +1110,9 @@
   <data name="Loading_TournamentData" xml:space="preserve">
     <value>Cargando Torneo Data...</value>
   </data>
-<data name="Admin_DetailsOfTournament" xml:space="preserve">
-  <value>Detalles del torneo</value>
-</data>
-
+  <data name="Admin_DetailsOfTournament" xml:space="preserve">
+    <value>Detalles del torneo</value>
+  </data>
   <data name="Admin_BackToTournaments" xml:space="preserve">
     <value>Back to Torneos</value>
   </data>
@@ -1182,14 +1164,12 @@
   <data name="Common_PerPlayer" xml:space="preserve">
     <value>/Jugador</value>
   </data>
-<data name="Loading_StandingsApp" xml:space="preserve">
-  <value>Cargando la aplicación de clasificaciones actuales...</value>
-</data>
-
-<data name="Loading_StandingsData" xml:space="preserve">
-  <value>Cargando los datos de clasificaciones actuales...</value>
-</data>
-
+  <data name="Loading_StandingsApp" xml:space="preserve">
+    <value>Cargando la aplicación de clasificaciones actuales...</value>
+  </data>
+  <data name="Loading_StandingsData" xml:space="preserve">
+    <value>Cargando los datos de clasificaciones actuales...</value>
+  </data>
   <data name="Error_AccessDenied" xml:space="preserve">
     <value>Acceso denegado</value>
   </data>
@@ -1334,14 +1314,12 @@
   <data name="Admin_PageTitle_EditBanner" xml:space="preserve">
     <value>Editar banner</value>
   </data>
-<data name="Admin_PageTitle_TournamentBracketFirstEdit" xml:space="preserve">
-  <value>Torneo - Primera edición del bracket</value>
-</data>
-
-<data name="Admin_Heading_CreateBanner" xml:space="preserve">
-  <value>Crear banner</value>
-</data>
-
+  <data name="Admin_PageTitle_TournamentBracketFirstEdit" xml:space="preserve">
+    <value>Torneo - Primera edición del bracket</value>
+  </data>
+  <data name="Admin_Heading_CreateBanner" xml:space="preserve">
+    <value>Crear banner</value>
+  </data>
   <data name="Admin_Heading_EditBanner" xml:space="preserve">
     <value>Editar banner</value>
   </data>
@@ -1354,10 +1332,9 @@
   <data name="Admin_Heading_MessageList" xml:space="preserve">
     <value>Lista de mensajes</value>
   </data>
-<data name="Admin_Heading_TournamentBracketFirstEdit" xml:space="preserve">
-  <value>Torneo {0} - Primera edición del bracket</value>
-</data>
-
+  <data name="Admin_Heading_TournamentBracketFirstEdit" xml:space="preserve">
+    <value>Torneo {0} - Primera edición del bracket</value>
+  </data>
   <data name="Admin_Modal_ConfirmDelete" xml:space="preserve">
     <value>Confirmar eliminación</value>
   </data>
@@ -1377,49 +1354,41 @@
     <value>Cancelar</value>
   </data>
   <data name="Admin_Loading_BannerApp" xml:space="preserve">
-  <value>Cargando la aplicación de banners...</value>
-</data>
-
-<data name="Admin_Loading_BannerData" xml:space="preserve">
-  <value>Cargando los datos de banners...</value>
-</data>
-
-<data name="Admin_Loading_PaymentRecordsApp" xml:space="preserve">
-  <value>Cargando la aplicación de registros de pago...</value>
-</data>
-
-<data name="Admin_Loading_PaymentRecordsData" xml:space="preserve">
-  <value>Cargando los datos de registros de pago...</value>
-</data>
-
-<data name="Admin_Loading_MessageListApp" xml:space="preserve">
-  <value>Cargando la aplicación de lista de mensajes...</value>
-</data>
-
-<data name="Admin_Loading_MessageListData" xml:space="preserve">
-  <value>Cargando los datos de la lista de mensajes...</value>
-</data>
-
+    <value>Cargando la aplicación de banners...</value>
+  </data>
+  <data name="Admin_Loading_BannerData" xml:space="preserve">
+    <value>Cargando los datos de banners...</value>
+  </data>
+  <data name="Admin_Loading_PaymentRecordsApp" xml:space="preserve">
+    <value>Cargando la aplicación de registros de pago...</value>
+  </data>
+  <data name="Admin_Loading_PaymentRecordsData" xml:space="preserve">
+    <value>Cargando los datos de registros de pago...</value>
+  </data>
+  <data name="Admin_Loading_MessageListApp" xml:space="preserve">
+    <value>Cargando la aplicación de lista de mensajes...</value>
+  </data>
+  <data name="Admin_Loading_MessageListData" xml:space="preserve">
+    <value>Cargando los datos de la lista de mensajes...</value>
+  </data>
   <data name="Admin_Loading_SettingsApp" xml:space="preserve">
     <value>Cargando aplicación de configuración...</value>
   </data>
   <data name="Admin_Loading_SettingsData" xml:space="preserve">
     <value>Cargando datos de configuración...</value>
   </data>
-<data name="Admin_Loading_Bracket" xml:space="preserve">
-  <value>Cargando el bracket...</value>
-</data>
-
+  <data name="Admin_Loading_Bracket" xml:space="preserve">
+    <value>Cargando el bracket...</value>
+  </data>
   <data name="Table_FullUserName" xml:space="preserve">
     <value>Usuario</value>
   </data>
   <data name="Table_GroupName" xml:space="preserve">
     <value>Grupo</value>
   </data>
-<data name="Table_TournamentName" xml:space="preserve">
-  <value>Nombre del torneo</value>
-</data>
-
+  <data name="Table_TournamentName" xml:space="preserve">
+    <value>Nombre del torneo</value>
+  </data>
   <data name="Table_PaymentType" xml:space="preserve">
     <value>Tipo de pago</value>
   </data>
@@ -1525,10 +1494,9 @@
   <data name="Team_Name" xml:space="preserve">
     <value>Nombre</value>
   </data>
-<data name="Team_ShortName" xml:space="preserve">
-  <value>Nombre corto</value>
-</data>
-
+  <data name="Team_ShortName" xml:space="preserve">
+    <value>Nombre corto</value>
+  </data>
   <data name="Group_Name" xml:space="preserve">
     <value>Nombre</value>
   </data>
@@ -1919,10 +1887,9 @@
   <data name="Filter_EntryName" xml:space="preserve">
     <value>Nombre de entrada</value>
   </data>
-<data name="Filter_TournamentName" xml:space="preserve">
-  <value>Nombre del torneo</value>
-</data>
-
+  <data name="Filter_TournamentName" xml:space="preserve">
+    <value>Nombre del torneo</value>
+  </data>
   <data name="Filter_Player" xml:space="preserve">
     <value>Jugador</value>
   </data>
@@ -1932,10 +1899,9 @@
   <data name="Filter_GameType" xml:space="preserve">
     <value>Tipo de juego</value>
   </data>
-<data name="Filter_TournamentYear" xml:space="preserve">
-  <value>Año del torneo</value>
-</data>
-
+  <data name="Filter_TournamentYear" xml:space="preserve">
+    <value>Año del torneo</value>
+  </data>
   <data name="Filter_StatisticType" xml:space="preserve">
     <value>Tipo de estadística</value>
   </data>
@@ -2047,10 +2013,9 @@
   <data name="Section_ViewMyEntries" xml:space="preserve">
     <value>Ver mis entradas</value>
   </data>
- <data name="Section_Pending" xml:space="preserve">
-  <value>Pendiente</value>
-</data>
-
+  <data name="Section_Pending" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
   <data name="Section_SearchForGroups" xml:space="preserve">
     <value>Buscar grupos</value>
   </data>
@@ -2237,10 +2202,9 @@
   <data name="Subscription_Note" xml:space="preserve">
     <value>Nota:</value>
   </data>
-<data name="Subscription_Unknown" xml:space="preserve">
-  <value>Suscripción desconocida</value>
-</data>
-
+  <data name="Subscription_Unknown" xml:space="preserve">
+    <value>Suscripción desconocida</value>
+  </data>
   <data name="Subscription_ThisGroupInFreeTier" xml:space="preserve">
     <value>Este grupo está en el plan gratuito con un límite de {0} miembros. Actualmente tiene {1}.</value>
   </data>
@@ -2619,10 +2583,9 @@
   <data name="HowToPlay_Step2_Content" xml:space="preserve">
     <value>Únase a un grupo público existente o cree su propio grupo privado. Invita a tus amigos por correo electrónico a competir juntos. Los grupos pueden participar en múltiples torneos simultáneamente.</value>
   </data>
-<data name="HowToPlay_Step3_Title" xml:space="preserve">
-  <value>Paso 3: Explora los torneos disponibles</value>
-</data>
-
+  <data name="HowToPlay_Step3_Title" xml:space="preserve">
+    <value>Paso 3: Explora los torneos disponibles</value>
+  </data>
   <data name="HowToPlay_Step3_Content" xml:space="preserve">
     <value>Explora torneos en vivo, próximos y pasados. Filtra por deporte, año o tamaño de grupo para encontrar torneos que te interesen.</value>
   </data>
@@ -3115,10 +3078,9 @@
   <data name="Admin_Label_EntryName" xml:space="preserve">
     <value>Nombre de la entrada</value>
   </data>
-<data name="Admin_Label_TournamentName" xml:space="preserve">
-  <value>Nombre del torneo</value>
-</data>
-
+  <data name="Admin_Label_TournamentName" xml:space="preserve">
+    <value>Nombre del torneo</value>
+  </data>
   <data name="Admin_Label_GroupName" xml:space="preserve">
     <value>Nombre del grupo</value>
   </data>
@@ -3155,42 +3117,33 @@
   <data name="Public_PlayerScores" xml:space="preserve">
     <value>Puntuaciones de jugadores</value>
   </data>
- <data name="Common_LoadingTeamApp" xml:space="preserve">
-  <value>Cargando la aplicación de equipos...</value>
-</data>
-
-<data name="Common_LoadingTeamData" xml:space="preserve">
-  <value>Cargando los datos de equipos...</value>
-</data>
-
-<data name="Common_LoadingSettingApp" xml:space="preserve">
-  <value>Cargando la aplicación de configuración...</value>
-</data>
-
-<data name="Common_LoadingSettingData" xml:space="preserve">
-  <value>Cargando los datos de configuración...</value>
-</data>
-
-<data name="Common_LoadingGroupMessagesApp" xml:space="preserve">
-  <value>Cargando la aplicación de mensajes del grupo...</value>
-</data>
-
-<data name="Common_LoadingGroupMessagesData" xml:space="preserve">
-  <value>Cargando los datos de mensajes del grupo...</value>
-</data>
-
-<data name="Common_LoadingOfficialTournamentMessagesApp" xml:space="preserve">
-  <value>Cargando la aplicación de mensajes del torneo oficial...</value>
-</data>
-
-<data name="Common_LoadingOfficialTournamentMessagesData" xml:space="preserve">
-  <value>Cargando los datos de mensajes del torneo oficial...</value>
-</data>
-
-<data name="Common_LoadingGroup" xml:space="preserve">
-  <value>Cargando el grupo...</value>
-</data>
-
+  <data name="Common_LoadingTeamApp" xml:space="preserve">
+    <value>Cargando la aplicación de equipos...</value>
+  </data>
+  <data name="Common_LoadingTeamData" xml:space="preserve">
+    <value>Cargando los datos de equipos...</value>
+  </data>
+  <data name="Common_LoadingSettingApp" xml:space="preserve">
+    <value>Cargando la aplicación de configuración...</value>
+  </data>
+  <data name="Common_LoadingSettingData" xml:space="preserve">
+    <value>Cargando los datos de configuración...</value>
+  </data>
+  <data name="Common_LoadingGroupMessagesApp" xml:space="preserve">
+    <value>Cargando la aplicación de mensajes del grupo...</value>
+  </data>
+  <data name="Common_LoadingGroupMessagesData" xml:space="preserve">
+    <value>Cargando los datos de mensajes del grupo...</value>
+  </data>
+  <data name="Common_LoadingOfficialTournamentMessagesApp" xml:space="preserve">
+    <value>Cargando la aplicación de mensajes del torneo oficial...</value>
+  </data>
+  <data name="Common_LoadingOfficialTournamentMessagesData" xml:space="preserve">
+    <value>Cargando los datos de mensajes del torneo oficial...</value>
+  </data>
+  <data name="Common_LoadingGroup" xml:space="preserve">
+    <value>Cargando el grupo...</value>
+  </data>
   <data name="Admin_Label_Pricing" xml:space="preserve">
     <value>Precios</value>
   </data>
@@ -3209,10 +3162,9 @@
   <data name="Group_Button_SaveGroup" xml:space="preserve">
     <value>Guardar grupo</value>
   </data>
- <data name="Common_LoadingMessageApp" xml:space="preserve">
-  <value>Cargando la aplicación de mensajes...</value>
-</data>
-
+  <data name="Common_LoadingMessageApp" xml:space="preserve">
+    <value>Cargando la aplicación de mensajes...</value>
+  </data>
   <data name="Common_LoadingMessageData" xml:space="preserve">
     <value>Cargando datos del mensaje...</value>
   </data>
@@ -3250,21 +3202,17 @@
     <value>A todas las entradas</value>
   </data>
   <data name="Common_LoadingTournamentToTeamApp" xml:space="preserve">
-  <value>Cargando la aplicación de Torneo a Equipo...</value>
-</data>
-
-<data name="Common_LoadingTournamentToTeamData" xml:space="preserve">
-  <value>Cargando los datos de Torneo a Equipo...</value>
-</data>
-
-<data name="Admin_DetailsOfTournamentToTeam" xml:space="preserve">
-  <value>Detalles de Torneo a Equipo</value>
-</data>
-
-<data name="Admin_BackToTournamentToTeams" xml:space="preserve">
-  <value>Volver a Torneo a Equipos</value>
-</data>
-
+    <value>Cargando la aplicación de Torneo a Equipo...</value>
+  </data>
+  <data name="Common_LoadingTournamentToTeamData" xml:space="preserve">
+    <value>Cargando los datos de Torneo a Equipo...</value>
+  </data>
+  <data name="Admin_DetailsOfTournamentToTeam" xml:space="preserve">
+    <value>Detalles de Torneo a Equipo</value>
+  </data>
+  <data name="Admin_BackToTournamentToTeams" xml:space="preserve">
+    <value>Volver a Torneo a Equipos</value>
+  </data>
   <data name="Error_InitializationFailed" xml:space="preserve">
     <value>La inicialización falló</value>
   </data>
@@ -3275,21 +3223,17 @@
     <value>Error al eliminar</value>
   </data>
   <data name="Error_DeleteElementNotInList" xml:space="preserve">
-  <value>El elemento no está en la lista</value>
-</data>
-
-<data name="PageTitle_TournamentDetails" xml:space="preserve">
-  <value>Detalles del torneo</value>
-</data>
-
-<data name="Admin_Heading_DetailsOfTournament" xml:space="preserve">
-  <value>Detalles del torneo</value>
-</data>
-
-<data name="Admin_Link_BackToTournamentsTitle" xml:space="preserve">
-  <value>Volver a los torneos</value>
-</data>
-
+    <value>El elemento no está en la lista</value>
+  </data>
+  <data name="PageTitle_TournamentDetails" xml:space="preserve">
+    <value>Detalles del torneo</value>
+  </data>
+  <data name="Admin_Heading_DetailsOfTournament" xml:space="preserve">
+    <value>Detalles del torneo</value>
+  </data>
+  <data name="Admin_Link_BackToTournamentsTitle" xml:space="preserve">
+    <value>Volver a los torneos</value>
+  </data>
   <data name="Tooltip_SendMessage" xml:space="preserve">
     <value>Enviar mensaje</value>
   </data>
@@ -3341,18 +3285,15 @@
   <data name="Admin_Tooltip_Delete" xml:space="preserve">
     <value>Eliminar</value>
   </data>
- <data name="Admin_PageTitle_TournamentEditWinners" xml:space="preserve">
-  <value>Torneo - Editar equipos ganadores</value>
-</data>
-
-<data name="Loading_TournamentWinnerSelectionApp" xml:space="preserve">
-  <value>Cargando la aplicación de selección de ganadores del torneo...</value>
-</data>
-
-<data name="Loading_TournamentWinnerSelectionData" xml:space="preserve">
-  <value>Cargando los datos de selección de ganadores del torneo...</value>
-</data>
-
+  <data name="Admin_PageTitle_TournamentEditWinners" xml:space="preserve">
+    <value>Torneo - Editar equipos ganadores</value>
+  </data>
+  <data name="Loading_TournamentWinnerSelectionApp" xml:space="preserve">
+    <value>Cargando la aplicación de selección de ganadores del torneo...</value>
+  </data>
+  <data name="Loading_TournamentWinnerSelectionData" xml:space="preserve">
+    <value>Cargando los datos de selección de ganadores del torneo...</value>
+  </data>
   <data name="Admin_Heading_TournamentEditWinners" xml:space="preserve">
     <value>Editar equipos ganadores</value>
   </data>
@@ -3897,25 +3838,20 @@
     <value>Invitar miembro</value>
   </data>
   <data name="Admin_EditTournamentToTeam" xml:space="preserve">
-  <value>Editar Torneo a Equipo</value>
-</data>
-
-<data name="Loading_TournamentToTeamApp" xml:space="preserve">
-  <value>Cargando la aplicación de Torneo a Equipo...</value>
-</data>
-
-<data name="Loading_TournamentToTeamData" xml:space="preserve">
-  <value>Cargando los datos de Torneo a Equipo...</value>
-</data>
-
-<data name="Admin_TournamentToTeams" xml:space="preserve">
-  <value>Torneo a Equipos</value>
-</data>
-
-<data name="Loading_TournamentToTeams" xml:space="preserve">
-  <value>Cargando Torneo a Equipos...</value>
-</data>
-
+    <value>Editar Torneo a Equipo</value>
+  </data>
+  <data name="Loading_TournamentToTeamApp" xml:space="preserve">
+    <value>Cargando la aplicación de Torneo a Equipo...</value>
+  </data>
+  <data name="Loading_TournamentToTeamData" xml:space="preserve">
+    <value>Cargando los datos de Torneo a Equipo...</value>
+  </data>
+  <data name="Admin_TournamentToTeams" xml:space="preserve">
+    <value>Torneo a Equipos</value>
+  </data>
+  <data name="Loading_TournamentToTeams" xml:space="preserve">
+    <value>Cargando Torneo a Equipos...</value>
+  </data>
   <data name="Admin_Button_AddTournamentToTeam" xml:space="preserve">
     <value>Agregar torneo al equipo</value>
   </data>
@@ -3967,224 +3903,171 @@
   <data name="Table_MessageText" xml:space="preserve">
     <value>Mensaje</value>
   </data>
- <data name="Button_NewEntry" xml:space="preserve">
-  <value>Nueva entrada</value>
-</data>
-
-<data name="Group_JoinATournament" xml:space="preserve">
-  <value>Unirse a un torneo</value>
-</data>
-
-<data name="Subscription_Extended" xml:space="preserve">
-  <value>Suscripción extendida (hasta {0} miembros), días restantes: {1}</value>
-</data>
-
-<data name="Subscription_Unlimited" xml:space="preserve">
-  <value>Suscripción ilimitada (hasta {0} miembros), días restantes: {1}</value>
-</data>
-
-<data name="Subscription_SingleTournament" xml:space="preserve">
-  <value>Suscripción por torneo único (miembros ilimitados)</value>
-</data>
-
-<data name="Subscription_Free" xml:space="preserve">
-  <value>Suscripción gratuita (hasta {0} miembros)</value>
-</data>
-
-<data name="Subscription_FreeNoTournamentSelected" xml:space="preserve">
-  <value>Suscripción gratuita, ningún torneo seleccionado</value>
-</data>
-
-<data name="Group_ReInvite" xml:space="preserve">
-  <value>Reenviar invitación</value>
-</data>
-
-<data name="Tooltip_ReInvite" xml:space="preserve">
-  <value>Reenviar invitación</value>
-</data>
-
-<data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
-  <value>No se permite reenviar la invitación</value>
-</data>
-
-<data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
-  <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tienes {1}. Puedes actualizar opcionalmente al plan PorTorneo o Ilimitado para obtener miembros ilimitados.</value>
-</data>
-
-<data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
-  <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tienes {1}. Para agregar nuevos miembros, paga por el plan PorTorneo o Ilimitado.</value>
-</data>
-
-<data name="Members_OptionalUntilLimit" xml:space="preserve">
-  <value>*Opcional hasta alcanzar el límite de miembros</value>
-</data>
-
-<data name="Members_MemberEmailLabel" xml:space="preserve">
-  <value>Correo del miembro</value>
-</data>
-
-<data name="Error_GroupDoesNotExist" xml:space="preserve">
-  <value>El grupo no existe</value>
-</data>
-<data name="Email_Subject_JoinGroup" xml:space="preserve">
-  <value>MOTB - Unirse al grupo {0}</value>
-</data>
-
+  <data name="Button_NewEntry" xml:space="preserve">
+    <value>Nueva entrada</value>
+  </data>
+  <data name="Group_JoinATournament" xml:space="preserve">
+    <value>Unirse a un torneo</value>
+  </data>
+  <data name="Subscription_Extended" xml:space="preserve">
+    <value>Suscripción extendida (hasta {0} miembros), días restantes: {1}</value>
+  </data>
+  <data name="Subscription_Unlimited" xml:space="preserve">
+    <value>Suscripción ilimitada (hasta {0} miembros), días restantes: {1}</value>
+  </data>
+  <data name="Subscription_SingleTournament" xml:space="preserve">
+    <value>Suscripción por torneo único (miembros ilimitados)</value>
+  </data>
+  <data name="Subscription_Free" xml:space="preserve">
+    <value>Suscripción gratuita (hasta {0} miembros)</value>
+  </data>
+  <data name="Subscription_FreeNoTournamentSelected" xml:space="preserve">
+    <value>Suscripción gratuita, ningún torneo seleccionado</value>
+  </data>
+  <data name="Group_ReInvite" xml:space="preserve">
+    <value>Reenviar invitación</value>
+  </data>
+  <data name="Tooltip_ReInvite" xml:space="preserve">
+    <value>Reenviar invitación</value>
+  </data>
+  <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
+    <value>No se permite reenviar la invitación</value>
+  </data>
+  <data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
+    <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tienes {1}. Puedes actualizar opcionalmente al plan PorTorneo o Ilimitado para obtener miembros ilimitados.</value>
+  </data>
+  <data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
+    <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tienes {1}. Para agregar nuevos miembros, paga por el plan PorTorneo o Ilimitado.</value>
+  </data>
+  <data name="Members_OptionalUntilLimit" xml:space="preserve">
+    <value>*Opcional hasta alcanzar el límite de miembros</value>
+  </data>
+  <data name="Members_MemberEmailLabel" xml:space="preserve">
+    <value>Correo del miembro</value>
+  </data>
+  <data name="Error_GroupDoesNotExist" xml:space="preserve">
+    <value>El grupo no existe</value>
+  </data>
+  <data name="Email_Subject_JoinGroup" xml:space="preserve">
+    <value>MOTB - Unirse al grupo {0}</value>
+  </data>
   <data name="Success_InvitationSent" xml:space="preserve">
     <value>Invitación enviada exitosamente {0}</value>
   </data>
- <data name="Success_InvitationResent" xml:space="preserve">
-  <value>Invitación reenviada a {0}</value>
-</data>
-
-<data name="Error_UnableToSendInvitation" xml:space="preserve">
-  <value>No se pudo enviar la invitación: {0}</value>
-</data>
-
-<data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
-  <value>No se pudo enviar la invitación al correo {0}, {1}</value>
-</data>
-
-<data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
-  <value>Error al obtener MaxFreePlayers: {0}</value>
-</data>
-
-<data name="Members_OptionalUpgrade" xml:space="preserve">
-  <value>Actualización opcional</value>
-</data>
-
-<data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
-  <value>Error al unir el grupo al torneo: {0}</value>
-</data>
-
-<data name="Error_SubscribingFailed" xml:space="preserve">
-  <value>Ocurrió un error al suscribirse.</value>
-</data>
-
-<data name="Pricing_SingleTournament" xml:space="preserve">
-  <value>Torneo único</value>
-</data>
-
-<data name="Pricing_SingleTournamentDescription" xml:space="preserve">
-  <value>Compra acceso ilimitado por torneo para un grupo privado</value>
-</data>
-
-<data name="Pricing_OneSport" xml:space="preserve">
-  <value>Un deporte</value>
-</data>
-
-<data name="Pricing_OneTournament" xml:space="preserve">
-  <value>Un torneo</value>
-</data>
-
-<data name="Pricing_OneGameMode" xml:space="preserve">
-  <value>Un modo de juego</value>
-</data>
-
-<data name="Pricing_UnlimitedMembers" xml:space="preserve">
-  <value>Miembros ilimitados</value>
-</data>
-
-<data name="Pricing_Unlimited" xml:space="preserve">
-  <value>Ilimitado</value>
-</data>
-
- <data name="Pricing_UnlimitedEverything" xml:space="preserve">
-  <value>Todo ilimitado</value>
-</data>
-
-<data name="Pricing_AllSports" xml:space="preserve">
-  <value>Todos los deportes</value>
-</data>
-
-<data name="Pricing_UnlimitedTournaments" xml:space="preserve">
-  <value>Torneos ilimitados</value>
-</data>
-
-<data name="Pricing_AllGameTypes" xml:space="preserve">
-  <value>Todos los tipos de juego</value>
-</data>
-
-<data name="Pricing_Free" xml:space="preserve">
-  <value>Gratis</value>
-</data>
-
-<data name="Pricing_FreeDescription" xml:space="preserve">
-  <value>Juega gratis en torneos oficiales y grupos públicos. Grupos privados gratuitos hasta {0} miembros</value>
-</data>
-
-<data name="Pricing_AllTournaments" xml:space="preserve">
-  <value>Todos los torneos</value>
-</data>
-
-<data name="Pricing_AllGameMode" xml:space="preserve">
-  <value>Todos los modos de juego</value>
-</data>
-
-<data name="Pricing_UpToMembers" xml:space="preserve">
-  <value>Hasta {0} miembros</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlan" xml:space="preserve">
-  <value>Error al obtener los datos del plan de Stripe</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
-  <value>Error al obtener los datos del plan de Stripe: {0}</value>
-</data>
-
-<data name="Pricing_PerTournament" xml:space="preserve">
-  <value>/ torneo</value>
-</data>
-
-<data name="Pricing_PerYear" xml:space="preserve">
-  <value>/ año</value>
-</data>
-
-<data name="Success_GroupDeleted" xml:space="preserve">
-  <value>Grupo eliminado con éxito</value>
-</data>
-
-<data name="Error_GroupDeleteFailed" xml:space="preserve">
-  <value>Error al eliminar. {0}</value>
-</data>
-
-<data name="Error_GroupDeleteNotInList" xml:space="preserve">
-  <value>Error al eliminar. El elemento no está en la lista</value>
-</data>
-
-<data name="Error_GroupDeleteFailedWithException" xml:space="preserve">
-  <value>Error al eliminar: {0}</value>
-</data>
-
-<data name="Error_EntryDeleteFailed" xml:space="preserve">
-  <value>Error al eliminar. {0}</value>
-</data>
-
+  <data name="Success_InvitationResent" xml:space="preserve">
+    <value>Invitación reenviada a {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitation" xml:space="preserve">
+    <value>No se pudo enviar la invitación: {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
+    <value>No se pudo enviar la invitación al correo {0}, {1}</value>
+  </data>
+  <data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
+    <value>Error al obtener MaxFreePlayers: {0}</value>
+  </data>
+  <data name="Members_OptionalUpgrade" xml:space="preserve">
+    <value>Actualización opcional</value>
+  </data>
+  <data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
+    <value>Error al unir el grupo al torneo: {0}</value>
+  </data>
+  <data name="Error_SubscribingFailed" xml:space="preserve">
+    <value>Ocurrió un error al suscribirse.</value>
+  </data>
+  <data name="Pricing_SingleTournament" xml:space="preserve">
+    <value>Torneo único</value>
+  </data>
+  <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
+    <value>Compra acceso ilimitado por torneo para un grupo privado</value>
+  </data>
+  <data name="Pricing_OneSport" xml:space="preserve">
+    <value>Un deporte</value>
+  </data>
+  <data name="Pricing_OneTournament" xml:space="preserve">
+    <value>Un torneo</value>
+  </data>
+  <data name="Pricing_OneGameMode" xml:space="preserve">
+    <value>Un modo de juego</value>
+  </data>
+  <data name="Pricing_UnlimitedMembers" xml:space="preserve">
+    <value>Miembros ilimitados</value>
+  </data>
+  <data name="Pricing_Unlimited" xml:space="preserve">
+    <value>Ilimitado</value>
+  </data>
+  <data name="Pricing_UnlimitedEverything" xml:space="preserve">
+    <value>Todo ilimitado</value>
+  </data>
+  <data name="Pricing_AllSports" xml:space="preserve">
+    <value>Todos los deportes</value>
+  </data>
+  <data name="Pricing_UnlimitedTournaments" xml:space="preserve">
+    <value>Torneos ilimitados</value>
+  </data>
+  <data name="Pricing_AllGameTypes" xml:space="preserve">
+    <value>Todos los tipos de juego</value>
+  </data>
+  <data name="Pricing_Free" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="Pricing_FreeDescription" xml:space="preserve">
+    <value>Juega gratis en torneos oficiales y grupos públicos. Grupos privados gratuitos hasta {0} miembros</value>
+  </data>
+  <data name="Pricing_AllTournaments" xml:space="preserve">
+    <value>Todos los torneos</value>
+  </data>
+  <data name="Pricing_AllGameMode" xml:space="preserve">
+    <value>Todos los modos de juego</value>
+  </data>
+  <data name="Pricing_UpToMembers" xml:space="preserve">
+    <value>Hasta {0} miembros</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlan" xml:space="preserve">
+    <value>Error al obtener los datos del plan de Stripe</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
+    <value>Error al obtener los datos del plan de Stripe: {0}</value>
+  </data>
+  <data name="Pricing_PerTournament" xml:space="preserve">
+    <value>/ torneo</value>
+  </data>
+  <data name="Pricing_PerYear" xml:space="preserve">
+    <value>/ año</value>
+  </data>
+  <data name="Success_GroupDeleted" xml:space="preserve">
+    <value>Grupo eliminado con éxito</value>
+  </data>
+  <data name="Error_GroupDeleteFailed" xml:space="preserve">
+    <value>Error al eliminar. {0}</value>
+  </data>
+  <data name="Error_GroupDeleteNotInList" xml:space="preserve">
+    <value>Error al eliminar. El elemento no está en la lista</value>
+  </data>
+  <data name="Error_GroupDeleteFailedWithException" xml:space="preserve">
+    <value>Error al eliminar: {0}</value>
+  </data>
+  <data name="Error_EntryDeleteFailed" xml:space="preserve">
+    <value>Error al eliminar. {0}</value>
+  </data>
   <data name="Error_EntryDeleteNotInList" xml:space="preserve">
-  <value>Error al eliminar. El elemento no está en la lista</value>
-</data>
-
-<data name="Error_EntryDeleteFailedWithException" xml:space="preserve">
-  <value>Error al eliminar: {0}</value>
-</data>
-
-<data name="Error_InitializationFailedWithMessage" xml:space="preserve">
-  <value>La inicialización falló: {0}</value>
-</data>
-
-<data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
-  <value>Error al obtener los datos: {0}</value>
-</data>
-
-<data name="Leaderboard_ViewLeaderboard" xml:space="preserve">
-  <value>Ver tabla de clasificación</value>
-</data>
-
-<data name="Group_ShortName" xml:space="preserve">
-  <value>Nombre corto</value>
-</data>
-
+    <value>Error al eliminar. El elemento no está en la lista</value>
+  </data>
+  <data name="Error_EntryDeleteFailedWithException" xml:space="preserve">
+    <value>Error al eliminar: {0}</value>
+  </data>
+  <data name="Error_InitializationFailedWithMessage" xml:space="preserve">
+    <value>La inicialización falló: {0}</value>
+  </data>
+  <data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
+    <value>Error al obtener los datos: {0}</value>
+  </data>
+  <data name="Leaderboard_ViewLeaderboard" xml:space="preserve">
+    <value>Ver tabla de clasificación</value>
+  </data>
+  <data name="Group_ShortName" xml:space="preserve">
+    <value>Nombre corto</value>
+  </data>
   <data name="Success_TeamDeleted" xml:space="preserve">
     <value>Equipo eliminado exitosamente</value>
   </data>
@@ -4220,5 +4103,11 @@
   </data>
   <data name="BannerStatus_Inactive" xml:space="preserve">
     <value>Inactivos</value>
+  </data>
+  <data name="Group_CreateGroupHeading" xml:space="preserve">
+    <value>Crear grupo</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Nota: Puedes comprar torneos adicionales uniéndote a ellos desde el panel del grupo mediante el botón “Unirse al torneo”, o pagar el plan Ilimitado para tener acceso ilimitado a todos los torneos MOTB.</value>
   </data>
 </root>

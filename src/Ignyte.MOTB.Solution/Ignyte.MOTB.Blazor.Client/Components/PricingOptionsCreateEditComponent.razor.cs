@@ -26,7 +26,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
     public partial class PricingOptionsCreateEditComponent : CustomComponentBase
     {
         [Parameter] public Guid? GroupKey { get; set; }
-        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.None;
+        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Free;
         [Parameter][SupplyParameterFromQuery(Name = "tournament")] public Guid TournamentKey { get; set; }
         [Parameter][SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
         [Parameter] public EventCallback<string> PricingChanged { get; set; }

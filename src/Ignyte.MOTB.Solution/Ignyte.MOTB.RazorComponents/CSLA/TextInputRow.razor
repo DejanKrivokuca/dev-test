@@ -13,7 +13,7 @@
                     <label for="">@InputHeader</label>
 
                 }
-                <TextInput Property="@Property" />
+                <TextInput IsReadonly="@IsReadonly" Property="@Property" />
             </div>
         </div>
     }
@@ -28,7 +28,7 @@
             <label for="">@InputHeader</label>
 
         }
-        <TextInput Property="@Property" />
+        <TextInput IsReadonly="@IsReadonly" Property="@Property" />
     }
 }
 
@@ -42,6 +42,7 @@
     public string InputHeader { get; set; }
 
     [Parameter] public bool IsRequired { get; set; } = true;
+    [Parameter] public bool IsReadonly { get; set; } = false;
 
     [Parameter]
     public bool UseInternalCss { get; set; } = true;

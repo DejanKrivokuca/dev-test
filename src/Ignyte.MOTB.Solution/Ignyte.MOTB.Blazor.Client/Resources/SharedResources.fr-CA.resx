@@ -627,18 +627,15 @@
   <data name="Common_EntryName" xml:space="preserve">
     <value>Nom de l’inscription</value>
   </data>
-<data name="Table_Points" xml:space="preserve">
-  <value>Points</value>
-</data>
-
-<data name="Table_Position" xml:space="preserve">
-  <value>Position</value>
-</data>
-
-<data name="Table_PossiblePoints" xml:space="preserve">
-  <value>Points possibles</value>
-</data>
-
+  <data name="Table_Points" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="Table_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Table_PossiblePoints" xml:space="preserve">
+    <value>Points possibles</value>
+  </data>
   <data name="Loading_TournamentMessages" xml:space="preserve">
     <value>Chargement des messages du tournoi officiel…</value>
   </data>
@@ -822,10 +819,9 @@
   <data name="Entry_TraditionalTournamentEntry" xml:space="preserve">
     <value>Entrée de tournoi traditionnel</value>
   </data>
-<data name="Entry_Seed" xml:space="preserve">
-  <value>Tête de série</value>
-</data>
-
+  <data name="Entry_Seed" xml:space="preserve">
+    <value>Tête de série</value>
+  </data>
   <data name="Entry_ConferenceRecord" xml:space="preserve">
     <value>Dossier de conférence</value>
   </data>
@@ -1498,10 +1494,9 @@
   <data name="Team_Name" xml:space="preserve">
     <value>Nom</value>
   </data>
-<data name="Team_ShortName" xml:space="preserve">
-  <value>Nom abrégé</value>
-</data>
-
+  <data name="Team_ShortName" xml:space="preserve">
+    <value>Nom abrégé</value>
+  </data>
   <data name="Group_Name" xml:space="preserve">
     <value>Nom</value>
   </data>
@@ -2207,10 +2202,9 @@
   <data name="Subscription_Note" xml:space="preserve">
     <value>Remarque :</value>
   </data>
-<data name="Subscription_Unknown" xml:space="preserve">
-  <value>Abonnement inconnu</value>
-</data>
-
+  <data name="Subscription_Unknown" xml:space="preserve">
+    <value>Abonnement inconnu</value>
+  </data>
   <data name="Subscription_ThisGroupInFreeTier" xml:space="preserve">
     <value>Ce groupe est au niveau gratuit avec une limite de {0} membres. Vous avez actuellement {1}.</value>
   </data>
@@ -2898,10 +2892,9 @@
   <data name="Bracket_Tooltip_ViewLeaderboard" xml:space="preserve">
     <value>Voir le classement</value>
   </data>
-<data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
-  <value>Maître du Bracket</value>
-</data>
-
+  <data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
+    <value>Maître du Bracket</value>
+  </data>
   <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
     <value>Votre destination ultime de défi de tournoi !</value>
   </data>
@@ -3910,218 +3903,165 @@
   <data name="Table_MessageText" xml:space="preserve">
     <value>Message</value>
   </data>
-<data name="Button_NewEntry" xml:space="preserve">
-  <value>Nouvelle entrée</value>
-</data>
-
+  <data name="Button_NewEntry" xml:space="preserve">
+    <value>Nouvelle entrée</value>
+  </data>
   <data name="Group_JoinATournament" xml:space="preserve">
-  <value>Joindre un tournoi</value>
-</data>
-
-<data name="Subscription_Extended" xml:space="preserve">
-  <value>Abonnement étendu (jusqu’à {0} membres), jours restants : {1}</value>
-</data>
-
-<data name="Subscription_Unlimited" xml:space="preserve">
-  <value>Abonnement illimité (jusqu’à {0} membres), jours restants : {1}</value>
-</data>
-
-<data name="Subscription_SingleTournament" xml:space="preserve">
-  <value>Abonnement tournoi unique (membres illimités)</value>
-</data>
-
-<data name="Subscription_Free" xml:space="preserve">
-  <value>Abonnement gratuit (jusqu’à {0} membres)</value>
-</data>
-
-<data name="Subscription_FreeNoTournamentSelected" xml:space="preserve">
-  <value>Abonnement gratuit, aucun tournoi sélectionné</value>
-</data>
-
-<data name="Group_ReInvite" xml:space="preserve">
-  <value>Renvoyer l’invitation</value>
-</data>
-
-<data name="Tooltip_ReInvite" xml:space="preserve">
-  <value>Renvoyer l’invitation</value>
-</data>
-
-<data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
-  <value>Le renvoi de l’invitation n’est pas permis</value>
-</data>
-
-<data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
-  <value>Note : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous en avez actuellement {1}. Vous pouvez optionnellement passer au forfait ParTournoi ou Illimité pour avoir des membres illimités.</value>
-</data>
-
-<data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
-  <value>Note : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous en avez actuellement {1}. Pour ajouter de nouveaux membres, achetez le forfait ParTournoi ou Illimité.</value>
-</data>
-
-<data name="Members_OptionalUntilLimit" xml:space="preserve">
-  <value>*Optionnel jusqu’à ce que la limite de membres soit atteinte</value>
-</data>
-
-<data name="Members_MemberEmailLabel" xml:space="preserve">
-  <value>Courriel du membre</value>
-</data>
-
-<data name="Error_GroupDoesNotExist" xml:space="preserve">
-  <value>Le groupe n’existe pas</value>
-</data>
-
-<data name="Email_Subject_JoinGroup" xml:space="preserve">
-  <value>MOTB - Joindre le groupe {0}</value>
-</data>
-
-<data name="Success_InvitationSent" xml:space="preserve">
-  <value>Invitation envoyée avec succès à {0}</value>
-</data>
-
-<data name="Success_InvitationResent" xml:space="preserve">
-  <value>Invitation renvoyée à {0}</value>
-</data>
-
-<data name="Error_UnableToSendInvitation" xml:space="preserve">
-  <value>Impossible d’envoyer l’invitation : {0}</value>
-</data>
-
-<data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
-  <value>Impossible d’envoyer l’invitation au courriel {0}, {1}</value>
-</data>
-
-<data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
-  <value>Échec de l’obtention de MaxFreePlayers : {0}</value>
-</data>
-
- <data name="Members_OptionalUpgrade" xml:space="preserve">
-  <value>Mise à niveau optionnelle</value>
-</data>
-
-<data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
-  <value>Échec de l’adhésion du groupe au tournoi : {0}</value>
-</data>
-
-<data name="Error_SubscribingFailed" xml:space="preserve">
-  <value>Une erreur est survenue lors de l’abonnement.</value>
-</data>
-
-<data name="Pricing_SingleTournament" xml:space="preserve">
-  <value>Tournoi unique</value>
-</data>
-
-<data name="Pricing_SingleTournamentDescription" xml:space="preserve">
-  <value>Achetez un accès illimité par tournoi pour un groupe privé</value>
-</data>
-
-<data name="Pricing_OneSport" xml:space="preserve">
-  <value>Un sport</value>
-</data>
-
-<data name="Pricing_OneTournament" xml:space="preserve">
-  <value>Un tournoi</value>
-</data>
-
-<data name="Pricing_OneGameMode" xml:space="preserve">
-  <value>Un mode de jeu</value>
-</data>
-
-<data name="Pricing_UnlimitedMembers" xml:space="preserve">
-  <value>Membres illimités</value>
-</data>
-
-<data name="Pricing_Unlimited" xml:space="preserve">
-  <value>Illimité</value>
-</data>
-
-<data name="Pricing_UnlimitedEverything" xml:space="preserve">
-  <value>Tout illimité</value>
-</data>
-
-<data name="Pricing_AllSports" xml:space="preserve">
-  <value>Tous les sports</value>
-</data>
-
-<data name="Pricing_UnlimitedTournaments" xml:space="preserve">
-  <value>Tournois illimités</value>
-</data>
-
-<data name="Pricing_AllGameTypes" xml:space="preserve">
-  <value>Tous les types de jeu</value>
-</data>
-
-<data name="Pricing_Free" xml:space="preserve">
-  <value>Gratuit</value>
-</data>
-
-<data name="Pricing_FreeDescription" xml:space="preserve">
-  <value>Jouez gratuitement dans les tournois officiels et les groupes publics. Groupes privés gratuits jusqu’à {0} membres</value>
-</data>
-
-<data name="Pricing_AllTournaments" xml:space="preserve">
-  <value>Tous les tournois</value>
-</data>
-
-<data name="Pricing_AllGameMode" xml:space="preserve">
-  <value>Tous les modes de jeu</value>
-</data>
-
-<data name="Pricing_UpToMembers" xml:space="preserve">
-  <value>Jusqu’à {0} membres</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlan" xml:space="preserve">
-  <value>Échec de la récupération des données du plan Stripe</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
-  <value>Échec de la récupération des données du plan Stripe : {0}</value>
-</data>
-
+    <value>Joindre un tournoi</value>
+  </data>
+  <data name="Subscription_Extended" xml:space="preserve">
+    <value>Abonnement étendu (jusqu’à {0} membres), jours restants : {1}</value>
+  </data>
+  <data name="Subscription_Unlimited" xml:space="preserve">
+    <value>Abonnement illimité (jusqu’à {0} membres), jours restants : {1}</value>
+  </data>
+  <data name="Subscription_SingleTournament" xml:space="preserve">
+    <value>Abonnement tournoi unique (membres illimités)</value>
+  </data>
+  <data name="Subscription_Free" xml:space="preserve">
+    <value>Abonnement gratuit (jusqu’à {0} membres)</value>
+  </data>
+  <data name="Subscription_FreeNoTournamentSelected" xml:space="preserve">
+    <value>Abonnement gratuit, aucun tournoi sélectionné</value>
+  </data>
+  <data name="Group_ReInvite" xml:space="preserve">
+    <value>Renvoyer l’invitation</value>
+  </data>
+  <data name="Tooltip_ReInvite" xml:space="preserve">
+    <value>Renvoyer l’invitation</value>
+  </data>
+  <data name="Tooltip_ReInviteNotAllowed" xml:space="preserve">
+    <value>Le renvoi de l’invitation n’est pas permis</value>
+  </data>
+  <data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
+    <value>Note : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous en avez actuellement {1}. Vous pouvez optionnellement passer au forfait ParTournoi ou Illimité pour avoir des membres illimités.</value>
+  </data>
+  <data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
+    <value>Note : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous en avez actuellement {1}. Pour ajouter de nouveaux membres, achetez le forfait ParTournoi ou Illimité.</value>
+  </data>
+  <data name="Members_OptionalUntilLimit" xml:space="preserve">
+    <value>*Optionnel jusqu’à ce que la limite de membres soit atteinte</value>
+  </data>
+  <data name="Members_MemberEmailLabel" xml:space="preserve">
+    <value>Courriel du membre</value>
+  </data>
+  <data name="Error_GroupDoesNotExist" xml:space="preserve">
+    <value>Le groupe n’existe pas</value>
+  </data>
+  <data name="Email_Subject_JoinGroup" xml:space="preserve">
+    <value>MOTB - Joindre le groupe {0}</value>
+  </data>
+  <data name="Success_InvitationSent" xml:space="preserve">
+    <value>Invitation envoyée avec succès à {0}</value>
+  </data>
+  <data name="Success_InvitationResent" xml:space="preserve">
+    <value>Invitation renvoyée à {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitation" xml:space="preserve">
+    <value>Impossible d’envoyer l’invitation : {0}</value>
+  </data>
+  <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
+    <value>Impossible d’envoyer l’invitation au courriel {0}, {1}</value>
+  </data>
+  <data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
+    <value>Échec de l’obtention de MaxFreePlayers : {0}</value>
+  </data>
+  <data name="Members_OptionalUpgrade" xml:space="preserve">
+    <value>Mise à niveau optionnelle</value>
+  </data>
+  <data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
+    <value>Échec de l’adhésion du groupe au tournoi : {0}</value>
+  </data>
+  <data name="Error_SubscribingFailed" xml:space="preserve">
+    <value>Une erreur est survenue lors de l’abonnement.</value>
+  </data>
+  <data name="Pricing_SingleTournament" xml:space="preserve">
+    <value>Tournoi unique</value>
+  </data>
+  <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
+    <value>Achetez un accès illimité par tournoi pour un groupe privé</value>
+  </data>
+  <data name="Pricing_OneSport" xml:space="preserve">
+    <value>Un sport</value>
+  </data>
+  <data name="Pricing_OneTournament" xml:space="preserve">
+    <value>Un tournoi</value>
+  </data>
+  <data name="Pricing_OneGameMode" xml:space="preserve">
+    <value>Un mode de jeu</value>
+  </data>
+  <data name="Pricing_UnlimitedMembers" xml:space="preserve">
+    <value>Membres illimités</value>
+  </data>
+  <data name="Pricing_Unlimited" xml:space="preserve">
+    <value>Illimité</value>
+  </data>
+  <data name="Pricing_UnlimitedEverything" xml:space="preserve">
+    <value>Tout illimité</value>
+  </data>
+  <data name="Pricing_AllSports" xml:space="preserve">
+    <value>Tous les sports</value>
+  </data>
+  <data name="Pricing_UnlimitedTournaments" xml:space="preserve">
+    <value>Tournois illimités</value>
+  </data>
+  <data name="Pricing_AllGameTypes" xml:space="preserve">
+    <value>Tous les types de jeu</value>
+  </data>
+  <data name="Pricing_Free" xml:space="preserve">
+    <value>Gratuit</value>
+  </data>
+  <data name="Pricing_FreeDescription" xml:space="preserve">
+    <value>Jouez gratuitement dans les tournois officiels et les groupes publics. Groupes privés gratuits jusqu’à {0} membres</value>
+  </data>
+  <data name="Pricing_AllTournaments" xml:space="preserve">
+    <value>Tous les tournois</value>
+  </data>
+  <data name="Pricing_AllGameMode" xml:space="preserve">
+    <value>Tous les modes de jeu</value>
+  </data>
+  <data name="Pricing_UpToMembers" xml:space="preserve">
+    <value>Jusqu’à {0} membres</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlan" xml:space="preserve">
+    <value>Échec de la récupération des données du plan Stripe</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
+    <value>Échec de la récupération des données du plan Stripe : {0}</value>
+  </data>
   <data name="Pricing_PerTournament" xml:space="preserve">
-  <value>/ tournoi</value>
-</data>
-
-<data name="Pricing_PerYear" xml:space="preserve">
-  <value>/ année</value>
-</data>
-
-<data name="Success_GroupDeleted" xml:space="preserve">
-  <value>Groupe supprimé avec succès</value>
-</data>
-
-<data name="Error_GroupDeleteFailed" xml:space="preserve">
-  <value>Échec de la suppression. {0}</value>
-</data>
-
-<data name="Error_GroupDeleteNotInList" xml:space="preserve">
-  <value>Échec de la suppression. L’élément ne figure pas dans la liste</value>
-</data>
-
-<data name="Error_GroupDeleteFailedWithException" xml:space="preserve">
-  <value>Échec de la suppression : {0}</value>
-</data>
-
-<data name="Error_EntryDeleteFailed" xml:space="preserve">
-  <value>Échec de la suppression. {0}</value>
-</data>
-
-<data name="Error_EntryDeleteNotInList" xml:space="preserve">
-  <value>Échec de la suppression. L’élément ne figure pas dans la liste</value>
-</data>
-
-<data name="Error_EntryDeleteFailedWithException" xml:space="preserve">
-  <value>Échec de la suppression : {0}</value>
-</data>
-
-<data name="Error_InitializationFailedWithMessage" xml:space="preserve">
-  <value>L’initialisation a échoué : {0}</value>
-</data>
-
-<data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
-  <value>Échec de la récupération des données : {0}</value>
-</data>
-
+    <value>/ tournoi</value>
+  </data>
+  <data name="Pricing_PerYear" xml:space="preserve">
+    <value>/ année</value>
+  </data>
+  <data name="Success_GroupDeleted" xml:space="preserve">
+    <value>Groupe supprimé avec succès</value>
+  </data>
+  <data name="Error_GroupDeleteFailed" xml:space="preserve">
+    <value>Échec de la suppression. {0}</value>
+  </data>
+  <data name="Error_GroupDeleteNotInList" xml:space="preserve">
+    <value>Échec de la suppression. L’élément ne figure pas dans la liste</value>
+  </data>
+  <data name="Error_GroupDeleteFailedWithException" xml:space="preserve">
+    <value>Échec de la suppression : {0}</value>
+  </data>
+  <data name="Error_EntryDeleteFailed" xml:space="preserve">
+    <value>Échec de la suppression. {0}</value>
+  </data>
+  <data name="Error_EntryDeleteNotInList" xml:space="preserve">
+    <value>Échec de la suppression. L’élément ne figure pas dans la liste</value>
+  </data>
+  <data name="Error_EntryDeleteFailedWithException" xml:space="preserve">
+    <value>Échec de la suppression : {0}</value>
+  </data>
+  <data name="Error_InitializationFailedWithMessage" xml:space="preserve">
+    <value>L’initialisation a échoué : {0}</value>
+  </data>
+  <data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
+    <value>Échec de la récupération des données : {0}</value>
+  </data>
   <data name="Leaderboard_ViewLeaderboard" xml:space="preserve">
     <value>Voir le classement</value>
   </data>
@@ -4163,5 +4103,11 @@
   </data>
   <data name="BannerStatus_Inactive" xml:space="preserve">
     <value>Inactifs</value>
+  </data>
+  <data name="Group_CreateGroupHeading" xml:space="preserve">
+    <value>Créer un groupe</value>
+  </data>
+  <data name="Group_PerTournamentNote" xml:space="preserve">
+    <value>Remarque: Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton 'Rejoindre le tournoi' du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois MOTB.</value>
   </data>
 </root>

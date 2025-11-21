@@ -23,7 +23,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private PageOperation _currentOperation = PageOperation.Edit;
         private bool _validSelection;
 
-        private string SelectedPricing { get; set; } = "free";
+        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Free;
         private PricingOptionsCreateEditComponent? PricingRef { get; set; }
 
         public EditGroupPrivate()
@@ -217,6 +217,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private async Task OnPricingChanged(string pricingModel)
         {
+            if (pricingModel == Constants.StripeExtensions.Type.PerTournamentFee)
+            {
+                if (vmGroupPrivateJoinToTournament.Model != null && 
+                    SelectedPricing != Constants.StripeExtensions.Type.PerTournamentFee)
+                {
+                    vmGroupPrivateJoinToTournament.Model.Name = vmGroupPrivate.Model.Name;
+                    vmGroupPrivateJoinToTournament.Model.ShortName = vmGroupPrivate.Model.ShortName;
+                }
+            }
+            else
+            {
+                if (vmGroupPrivate.Model != null && 
+                    SelectedPricing != Constants.StripeExtensions.Type.Standard && 
+                    SelectedPricing != Constants.StripeExtensions.Type.Free)
+                {
+                    vmGroupPrivate.Model.Name = vmGroupPrivateJoinToTournament.Model.Name;
+                    vmGroupPrivate.Model.ShortName = vmGroupPrivateJoinToTournament.Model.ShortName;
+                }
+            }
+
             SelectedPricing = pricingModel;
             await PricingChanged.InvokeAsync(pricingModel);
         }
