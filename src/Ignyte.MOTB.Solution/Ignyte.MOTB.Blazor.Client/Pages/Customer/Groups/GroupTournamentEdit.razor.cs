@@ -69,6 +69,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private bool? isEntryEditActionAllowed { get; set; }
 
         private BracketSize? _selectedBracketSize = null;
+        private string ActiveTabId { get; set; } = Tabs.Summary;
+
+        private struct Tabs 
+        {
+            public const string Summary = "Summary";
+        }
 
         /// <summary>
         /// 
@@ -550,6 +556,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 Logger.LogError("GroupToTournament save failed: {ErrorObject}", groupToTournamentViewModel.ViewModelErrorText);
                 TNS.ShowError("GroupToTournament save failed");
             }
+        }
+
+        public void ClickCancel() 
+        {
+            ActiveTabId = Tabs.Summary;
         }
 
         /// <summary>

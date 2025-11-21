@@ -61,7 +61,7 @@
         </h4>
     </StaticText>
 }
-else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null || vmGroupToTournamentListForGroup.Model == null )
+else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null || vmGroupToTournamentListForGroup.Model == null)
 {
     <StaticText>
         <h4>
@@ -128,8 +128,8 @@ else
                         </div>
                     </div>
 
-                    <TelerikTabStrip Class="motb-tab-strip">
-                        <TabStripTab Title="@Localizer["Tab_Summary"]" Class="">
+                    <TelerikTabStrip Class="motb-tab-strip" @bind-ActiveTabId="@ActiveTabId">
+                        <TabStripTab Id="@Tabs.Summary" Title="@Localizer["Tab_Summary"]" Class="">
                             <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
                                 <div class="container px-lg-0">
                                     <div class="row">
@@ -173,7 +173,7 @@ else
                                                 </div>
                                             </div>
 
-                                            <div class="col-lg"><ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect></div>
+                                            <div class="col-lg"><ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect></div>
 
                                             <div class="col-lg">
                                                 <div class="official-tournament-dashboard-search-field-section">
@@ -196,14 +196,14 @@ else
                                     <div class="row wow fadeInLeft" data-wow-delay="500ms">
                                         <div class="individual-group-table-total-section table-responsive">
                                             <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
-                                                <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true"/>
-                                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
-                                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width"/>
-                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="@Localizer["Table_IsCompleted"]" class="align-middle text-start name-width"/>
+                                                <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
+                                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
+                                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="@Localizer["Table_IsCompleted"]" class="align-middle text-start name-width" />
                                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                                     @if (IsEditDisabled(entry))
                                                     {
@@ -226,7 +226,7 @@ else
                                                     }
                                                 </TemplateColumn>
                                             </QuickGrid>
-                                            <Paginator State="@_pagination"/>
+                                            <Paginator State="@_pagination" />
                                         </div>
                                     </div>
                                 </div>
@@ -260,21 +260,23 @@ else
                                                                            @bind-value:event="oninput"
                                                                            type="number"
                                                                            step="1"
-                                                                           label="Max Entries Per Player"/>
+                                                                           label="Max Entries Per Player" />
                                                                 </div>
                                                             </div>
-                                                            <div class="col-12 mb-4">
-                                                                <div class="form-check mb-2">
-                                                                    <input type="checkbox" title="Include Prize Pool Management?" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
-                                                                    <label class="form-check-label align-text-bottom" for="includesPrizePool">
-                                                                        Include Prize Pool Management?:
+                                                            @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
+                                                            {
+                                                                <div class="col-12 mb-4">
+                                                                    <div class="form-check mb-2">
+                                                                        <input type="checkbox" title="Include Prize Pool Management?" class="form-check-input" @bind="groupToTournamentViewModel.Model.IncludesPrizePool" id="includesPrizePool">
+                                                                        <label class="form-check-label align-text-bottom" for="includesPrizePool">
+                                                                            @Localizer["Group_IncludePrizePoolManagement"]
+                                                                        </label>
+                                                                    </div>
+                                                                    <label>
+                                                                        @Localizer["Label_PrizePoolNote"]
                                                                     </label>
                                                                 </div>
-                                                                <label>
-                                                                    Note: Master of the Bracket will not collect any money for the private groups.
-                                                                    Price Pool Management will help you manage entries for your tournament.
-                                                                </label>
-                                                            </div>
+                                                            }
                                                         </div>
                                                     </div>
                                                     @if (groupToTournamentViewModel.Model.IsPublic.HasValue && !groupToTournamentViewModel.Model.IsPublic.Value)
@@ -289,7 +291,7 @@ else
                                                                             <input @bind-value="groupToTournamentViewModel.Model.EntryPaymentMethod"
                                                                                    @bind-value:event="oninput"
                                                                                    type="text"
-                                                                                   label="@Localizer["Group_PaymentDescription"]"/>
+                                                                                   label="@Localizer["Group_PaymentDescription"]" />
                                                                         </div>
                                                                     </div>
                                                                     <div class="col-12">
@@ -299,7 +301,7 @@ else
                                                                                    @bind-value:event="oninput"
                                                                                    type="number"
                                                                                    step="0.01"
-                                                                                   label="@Localizer["Group_PricePerEntry"]"/>
+                                                                                   label="@Localizer["Group_PricePerEntry"]" />
                                                                         </div>
                                                                     </div>
                                                                 }
@@ -308,7 +310,7 @@ else
                                                     }
                                                     <div class="col-md-12">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <a class="cancel-btn cursor-pointer" title="Cancel">@Localizer["Button_Cancel"]</a>
+                                                            <a class="cancel-btn cursor-pointer" title="Cancel" @onclick="ClickCancel">@Localizer["Button_Cancel"]</a>
                                                             <button class="create-btn cursor-pointer" title="Save" @onclick="ClickSave" disabled="@(!groupToTournamentViewModel.Model.IsSavable)">@Localizer["Button_Save"]</button>
                                                         </div>
                                                     </div>
