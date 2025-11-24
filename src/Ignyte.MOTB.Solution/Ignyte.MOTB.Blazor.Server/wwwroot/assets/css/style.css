@@ -4614,11 +4614,33 @@ body > .main-wrapper {
 }
 
 .official-tournament-dashboard-group-card-total-section {
-    margin-top: 30px;
+    margin-top: 15px;
 }
 
 .official-tournament-dashboard-search-card-section {
     margin: 60px 0px;
+}
+
+.dashboard-official-tournament-container .official-tournament-dashboard-search-card-section > .container {
+    padding-left: 0 !important;
+    padding-right: 18px !important;
+}
+
+.dashboard-official-tournament-container .official-tournament-scroller > .container-fluid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.dashboard-official-tournament-container .official-tournament-scroller .official-tournament-dashboard-group-card-total-section > .container {
+    padding-left: 0 !important;
+    padding-right: 0.75rem !important;
+}
+
+@media (max-width: 1199.98px) {
+    .dashboard-official-tournament-container .official-tournament-scroller .official-tournament-dashboard-group-card-total-section > .container,
+    .dashboard-official-tournament-container .official-tournament-dashboard-search-card-section > .container {
+        padding-right: 0 !important;
+    }
 }
 
 .official-tournament-dashboard-search-field-section > label {

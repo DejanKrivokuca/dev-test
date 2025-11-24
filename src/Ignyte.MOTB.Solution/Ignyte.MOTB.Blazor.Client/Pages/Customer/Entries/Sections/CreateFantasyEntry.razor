@@ -177,9 +177,9 @@ else
                                                             <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
                                                                 @if (EnabledForNewEntry())
                                                                 {
-                                                                    <button type="button" title="@Localizer["Entry_Tooltip_AddTeam"]" class=@IsTeamSelectedClass(team) @onclick="() => AddTeam(team)">
+                                                                    <button type="button" title="@Localizer["Entry_Tooltip_AddTeam"]" class=@IsTeamSelectedClass(team) @onclick="() => AddRemoveTeam(team)">
                                                                         <i class=@IsTeamSelectedIClass(team) title="@Localizer["Entry_Tooltip_AddTeam"]"></i>
-                                                                        <i class="fa-sharp fa-solid fa-minus fa-xl ico-remove" title="Remove Team"></i>
+                                                                        <i class="fa-sharp fa-solid fa-minus fa-xl ico-remove" title="@Localizer["Entry_Tooltip_RemoveTeam"]"></i>
                                                                     </button>
                                                                 }
                                                                 else

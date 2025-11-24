@@ -1679,7 +1679,7 @@
     }
 
     .official-tournament-dashboard-group-card-total-section {
-        margin-top: 17px;
+        margin-top: 10px;
     }
 
     .official-tournament-dashboard-search-card-section {
@@ -2627,10 +2627,6 @@
 
     .official-tournament-dashboard-group-card-title h4 {
         font-size: 19px;
-    }
-
-    .official-tournament-dashboard-inner-title-section p {
-        margin-bottom: 12px;
     }
 
     .official-tournament-dashboard-search-card-section {
