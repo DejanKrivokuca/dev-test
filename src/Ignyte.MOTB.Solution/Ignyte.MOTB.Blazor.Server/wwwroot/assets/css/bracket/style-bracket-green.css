@@ -1599,6 +1599,11 @@ textarea {
         border-radius: 2px;
     }
 
+    .bracket-team.winner-correct-choice.final-game-winner > *,
+    .bracket-team.winner-wrong-choice.final-game-winner > * {
+        color: var(--col-black);
+    }
+
 /* correctly-wrong winner chosen end */
 
 

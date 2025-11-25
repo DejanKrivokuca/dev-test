@@ -28,7 +28,7 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.6" />
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="9.0.6" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Stripe.net" Version="48.2.0" />
+    <PackageReference Include="Stripe.net" Version="50.0.0" />
     <PackageReference Include="System.Private.Uri" Version="4.3.2" />
     <PackageReference Include="System.Text.Json" Version="9.0.6" />
     <PackageReference Include="Telerik.UI.for.Blazor" Version="9.0.0" PrivateAssets="none" />
