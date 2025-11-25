@@ -87,7 +87,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
                         Team1Score = g.Team1Score,
                         Team2Score = g.Team2Score,
                         RoundNumber = g.RoundNumber,
-                        GameNumber = g.GameNumber
+                        GameNumber = g.GameNumber,
+                        ShowScores = g.WinnerTTeamKey != null
                     }).ToList(),
                     Teams = tournamentTeams.Select(tt => new iSolModels.Team
                     {

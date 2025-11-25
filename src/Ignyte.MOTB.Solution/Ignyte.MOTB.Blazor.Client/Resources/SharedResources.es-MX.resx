@@ -4113,4 +4113,7 @@
   <data name="Entry_Open_Official_Bracket" xml:space="preserve">
     <value>Abrir el Bracket Oficial</value>
   </data>
+  <data name="Admin_PageTitle_Tournament" xml:space="preserve">
+    <value>Torneo</value>
+  </data>
 </root>

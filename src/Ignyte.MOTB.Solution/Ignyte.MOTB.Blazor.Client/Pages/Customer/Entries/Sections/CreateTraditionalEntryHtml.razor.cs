@@ -614,6 +614,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                     game.MasterBracketWinnerTTeamKey = masterGame?.WinnerTTeamKey ?? Guid.Empty;
                     game.Team1Score = masterGame?.Team1Score;
                     game.Team2Score = masterGame?.Team2Score;
+                    game.ShowScores = (game.WinnerTTeamKey != null) && (game.Team1TTeamKey == masterGame?.Team1TTeamKey) && (game.Team2TTeamKey == masterGame?.Team2TTeamKey);
                 }
 
                 // Validate if update action is allowed            
