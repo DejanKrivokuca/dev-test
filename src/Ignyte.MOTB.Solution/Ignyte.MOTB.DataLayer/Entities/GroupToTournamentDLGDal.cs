@@ -64,7 +64,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
-                             IsTournamentStarted  = DateTime.Now > t.DateTimeStart,
+                             IsSystem = g.IsSystem ?? false,
+                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
                              IsEntryInputActive =
                                  t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
                          };
@@ -117,6 +118,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
+                             IsSystem = g.IsSystem ?? false,
                              IsTournamentStarted = DateTime.Now > t.DateTimeStart,
                              IsEntryInputActive =
                              t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
@@ -148,6 +150,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 {
                     Name = groupToTournament.Name,
                     IsPublic = groupToTournament.IsPublic,
+                    IsSystem = groupToTournament.IsSystem,
                     ShortName = groupToTournament.ShortName,
                     LeaderTIdentityUserId = groupToTournament.GroupLeaderId,
                     TMessageBoardKey = dbGroupMessageBoard.Key!.Value,
@@ -342,6 +345,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              GameTypeName = gt.Name,
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
+                             IsSystem = g.IsSystem ?? false,
                              IsTournamentStarted = DateTime.Now > t.DateTimeStart,
                              IsEntryInputActive =
                              t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
@@ -443,7 +447,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         Tournament = temp.tournament,
                         GameTypeName = temp.gameType.Name,
                         LeaderTIdentityUserId = temp.group.LeaderTIdentityUserId,
-                        IsPublic = temp.group.IsPublic
+                        IsPublic = temp.group.IsPublic,
+                        IsSystem = temp.group.IsPublic,
                     })
                     .GroupBy(x => new { x.GroupToTournament.TGroupKey, x.GroupToTournament.TTournamentKey })
                     .Select(group =>
@@ -483,6 +488,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             Players = uniqueCreatedBy,
                             LeaderTIdentityUserId = group.First().Group.LeaderTIdentityUserId,
                             IsPublic = group.First().Group.IsPublic ?? false,
+                            IsSystem = group.First().Group.IsSystem ?? false,
                             IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart,
                             IsEntryInputActive =
                                 group.First().Tournament.EntryStartDateTime <= DateTime.Now && group.First().Tournament.EntryEndDateTime >= DateTime.Now,
@@ -733,6 +739,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 GameTypeName = dbGameType.Name,
                 LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
                 IsPublic = dbGroup.IsPublic ?? false,
+                IsSystem = dbGroup.IsSystem ?? false,
                 IsTournamentStarted = DateTime.Now > dbTournament.DateTimeStart,
                 IsEntryInputActive = dbTournament!.EntryStartDateTime <= DateTime.Now &&
                                      dbTournament.EntryEndDateTime >= DateTime.Now
@@ -888,6 +895,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     GameTypeName = gameType?.Name ?? string.Empty,
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId,
                     IsPublic = group.IsPublic ?? false,
+                    IsSystem = group.IsSystem ?? false,
                     IsTournamentStarted = DateTime.Now > tournament!.DateTimeStart,
                     IsEntryInputActive = tournament!.EntryStartDateTime <= DateTime.Now &&
                                          tournament.EntryEndDateTime >= DateTime.Now

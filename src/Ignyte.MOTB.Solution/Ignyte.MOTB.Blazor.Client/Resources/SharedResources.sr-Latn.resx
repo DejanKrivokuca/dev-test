@@ -3364,7 +3364,7 @@
     <value>Pozivni kod</value>
   </data>
   <data name="Label_Tournament" xml:space="preserve">
-    <value>Turnir:</value>
+    <value>Turnir</value>
   </data>
   <data name="Label_MaxEntries" xml:space="preserve">
     <value>Maks. unosa:</value>
@@ -4115,5 +4115,14 @@
   </data>
   <data name="Admin_PageTitle_Tournament" xml:space="preserve">
     <value>Turnir</value>
+  </data>
+  <data name="Tooltip_Spins_Used_Vs_Available" xml:space="preserve">
+    <value>Iskorišćeni spinovi i dostupni</value>
+  </data>
+  <data name="Tooltip_Entries_Created_Vs_Available" xml:space="preserve">
+    <value>Kreirane prijave i dostupne</value>
+  </data>
+  <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
+    <value>Ukupno unosa</value>
   </data>
 </root>

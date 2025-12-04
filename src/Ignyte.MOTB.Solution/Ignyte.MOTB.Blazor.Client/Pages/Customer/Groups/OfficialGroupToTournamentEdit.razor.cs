@@ -20,13 +20,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
     public partial class OfficialGroupToTournamentEdit : CustomComponentBase
     {
 
+        [Parameter] public Guid? Key { get; set; }
+        [CascadingParameter] private Task<AuthenticationState>? AuthenticationState { get; set; }
+        [Parameter] [SupplyParameterFromQuery] public string? success { get; set; }
+        [Parameter] [SupplyParameterFromQuery] public bool successSaveEntry { get; set; } = false;
+
         private const int TimerValue = 300;
-        private string groupToTournamentTitle = String.Empty;
+        private string _groupToTournamentTitle = string.Empty;
         private Timer? _timerNameOrUsername;
 
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
-        QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private QuickGrid<BusinessLayer.Entries.Entry> _entryListGrid = new();
         public bool IsInteractive { get; set; }
         public bool UserOnly { get; set; }
 
@@ -34,37 +39,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private string _nameOrUsernameFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
+        private int _prizePool = 0;
 
-        public GroupToTournament? CurrentGroupToTournament { get; set; }
-        private Tournament? CurrentTournament { get; set; }
+        private string Name => string.IsNullOrEmpty(_nameOrUsernameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
+        private string Username => string.IsNullOrEmpty(_nameOrUsernameFilter) ? Localizer["Table_Username"] : $"{Localizer["Table_Username"]} (F)";
 
-        private string Name => string.IsNullOrEmpty(_nameOrUsernameFilter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
-        private string Username => string.IsNullOrEmpty(_nameOrUsernameFilter) ? "Username" : "Username (F)";
-
-        GridItemsProvider<Entry>? _entryListProvider;
+        private GridItemsProvider<Entry>? _entryListProvider;
 
         public List<Group> listGroups = new List<Group>();
 
-        public Guid? gameTypeKey { get; set; }
         public string? gameTypeName { get; set; }
-        public Guid? tournamentKey { get; set; }
 
         private readonly Dictionary<string, bool> _entryEditStates = new();
 
-        [Parameter]
-        public Guid? Key { get; set; }
-
-        [CascadingParameter]
-        private Task<AuthenticationState>? AuthenticationState { get; set; }
-
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public string? success { get; set; }
-
-        [Parameter]
-        [SupplyParameterFromQuery]
-        public bool successSaveEntry { get; set; } = false;
 
         private bool? isNewEntryCreateActionAllowed { get; set; }
         private bool? isEntryEditActionAllowed { get; set; }
@@ -103,33 +91,49 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
-                    tournamentKey = groupToTournament?.TTournamentKey;
-                    gameTypeKey = groupToTournament?.TGameTypeKey;
-
-                    if (groupToTournament != null)
-                    {
-                        CurrentGroupToTournament = groupToTournament;
-                        CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
-                        groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
-
-                        await AreCreateAndEditActionsAllowed(groupToTournament);
-                    }
-
-                    var gameTypeItem = await gameTypePortal.FetchAsync(gameTypeKey);
-                    gameTypeName = gameTypeItem.Name;
 
                     groupToTournamentViewModel.Saved +=
                         () => NavigationManagerInstance.NavigateTo("/customer/dashboard?success=true");
+                    
                     groupToTournamentViewModel.ModelPropertyChanged +=
                         async (s, e) => await InvokeAsync(() => StateHasChanged());
+                    
+                    var userId = await GetUserId();
+                    await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key, userId));
+
+                    if (groupToTournamentViewModel.Model != null)
+                    {
+                        await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(groupToTournamentViewModel.Model.TTournamentKey));
+                        _groupToTournamentTitle = $"{groupToTournamentViewModel.Model.Name} {groupToTournamentViewModel.Model.TournamentName}";
+
+                        if (vmTournament.Model != null)
+                        {
+                            if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.Fantasy)
+                            {
+                                _prizePool = (int)vmTournament.Model.OfficialFantasyTournamentPrizepool;
+                            }
+
+                            if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.Traditional)
+                            {
+                                _prizePool = (int)vmTournament.Model.OfficialTraditionalTournamentPrizepool;
+                            }
+
+                            if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.RandomPick)
+                            {
+                                _prizePool = (int)vmTournament.Model.OfficialRandomPickTournamentPrizepool;
+                            }
+                        }
+
+                        await AreCreateAndEditActionsAllowed(groupToTournamentViewModel.Model);
+                    }
+
+                    var gameTypeItem = await gameTypePortal.FetchAsync(groupToTournamentViewModel.Model?.TGameTypeKey);
+                    gameTypeName = gameTypeItem.Name;
 
                     UserOnly = false;
 
                     await LoadEntries(0, 10, "Name", SortDirection.Ascending);
                     OnGridEntriesChanged();
-
-                    await groupToTournamentViewModel.RefreshAsync(() => groupToTournamentEditPortal.FetchAsync(Key));
 
                     await NotifyWithNavigate();
                 }
@@ -446,6 +450,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+        /// <summary>
+        /// Retrieves the title of the icon based on the game type associated with the specified group-to-tournament mapping.
+        /// </summary>
+        /// <param name="groupToTournament">
+        /// The <see cref="GroupToTournament"/> instance containing the game type information.
+        /// </param>
+        /// <returns>
+        /// A string representing the title of the icon. Returns "Spins used vs available" if the game type is RandomPick;
+        /// otherwise, returns "Entries created vs available".
+        /// </returns>
+        private string GetIconTitle(GroupToTournament groupToTournament)
+        {
+            var result = string.Empty;
+
+            if (groupToTournament.TGameTypeKey == Constants.GameTypes.RandomPick)
+            {
+                result = Localizer["Tooltip_Spins_Used_Vs_Available"];
+            }
+            else
+            {
+                result = Localizer["Tooltip_Entries_Created_Vs_Available"];
+            }
+
+            return result;
         }
     }
 }

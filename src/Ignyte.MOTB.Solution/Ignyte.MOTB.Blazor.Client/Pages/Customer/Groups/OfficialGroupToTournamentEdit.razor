@@ -1,14 +1,11 @@
 @page "/customer/officialtournamentedit/{Key:guid}"
 @attribute [Authorize(Roles = "Customer")]
 
+@rendermode InteractiveAuto
+@inherits CustomComponentBase;
+
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
-@inject IStringLocalizer<SharedResources> Localizer
-@* @attribute [StreamRendering] *@
-@rendermode InteractiveAuto
-@* @rendermode InteractiveServer *@
-
-@inherits CustomComponentBase;
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 @using Ignyte.MOTB.BusinessLayer.Entries
@@ -20,9 +17,11 @@
 
 @inject IDataPortal<GroupToTournament> groupToTournamentEditPortal
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject ViewModel<GroupToTournament> groupToTournamentViewModel
+
 @inject IDataPortal<GameType> gameTypePortal
 @inject IDataPortal<Tournament> tournamentPortal
-@inject ViewModel<GroupToTournament> groupToTournamentViewModel
+@inject ViewModel<Tournament> vmTournament
 
 @inject IDataPortal<EntryList> entryListPortal
 @inject IDataPortal<ReadOnlyEntryListTotalCount> readOnlyEntryListTotalCount
@@ -33,6 +32,7 @@
 @inject IDataPortal<EntryAction> entryActionPortal
 
 @inject ILogger<OfficialGroupToTournamentEdit> Logger
+@inject IStringLocalizer<SharedResources> Localizer
 @inject IJSRuntime JSRuntime
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -45,7 +45,7 @@
         </h4>
     </StaticText>
 }
-else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null)
+else if (groupToTournamentViewModel.Model == null || isNewEntryCreateActionAllowed == null || vmTournament.Model == null)
 {
     <StaticText>
         <h4>
@@ -63,40 +63,58 @@ else
                     <div class="col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section flex-column align-items-start flex-md-row align-items-md-center">
                             <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
-                                <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName<span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span></h4>
-                                </div>
-                       @*      <div class="group-dashboard-home-desktop-top-icon ms-0 d-md-inline-flex text-nowrap">
-                                <a title="Group Leader" class="cursor-pointer"><i class="fa-solid fa-rocket"></i></a>
-                                <a class="pool-eight-icon mx-2 cursor-pointer" title="Price: Total / Per Entry"><img src="assets/images/dolar-icon-image.png" alt=""></a>
-                                    <span class="per-entry-notice"><span class="per-entry-value">$150/$5</span> <label>per Entry</label></span>
-                                </div> *@
+                                <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName @gameTypeName @Localizer["Label_Tournament"] 
+                                    <span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span>
+                                    <i class="fa-solid fa-user tooltip-target-total-entries-number tooltip-target-total-entries-number sky-blue-color" title="@Localizer["Tooltip_TotalEntriesNumber"]"></i> @_totalCount
+                                    <i class="fa-sharp fa-regular fa-money-bill-1 fa-xl tooltip-target-prizepool sky-blue-color" title="@Localizer["Tooltip_PrizePool"]"></i> @StripePlanCurrentCurrencySign@_prizePool
+                                </h4>
+                            </div>
                         </div>
                     </div>
                     <div class="col-xl">
                         <div class="view-bracket-button-section">
-                        @if (EnabledForNewEntry())
-                        {
-                            @if (gameTypeName == "Traditional")
+                            @if (EnabledForNewEntry())
                             {
-                                    <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewTraditionalEntry"]">@Localizer["Entry_NewEntry"]</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
-                            }
-                            else if (gameTypeName == "Fantasy")
-                            {
-                                    <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewFantasyEntry"]">@Localizer["Entry_NewEntry"]</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
+                                @switch (gameTypeName)
+                                {
+                                    case "Traditional":
+                                        <a href="/customer/traditionalEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewTraditionalEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
+                                        break;
+                                    case "Fantasy":
+                                        <a href="/customer/fantasyEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewFantasyEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
+                                        break;
+                                    default:
+                                        <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewEntry"]">@Localizer["Entry_NewEntry"]</a>
+                                        <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
+                                        break;
+                                }
                             }
                             else
                             {
-                                    <a href="/customer/randomPickEntry?groupToTournamentId=@Key" class="me-2" title="@Localizer["Tooltip_CreateNewEntry"]">@Localizer["Entry_NewEntry"]</a>
-                                    <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
-                            }
-                        }
-                        else
-                        {
                                 <button type="button" class="btn-base btn-secondary" disabled title="@Localizer["Tooltip_NewEntryCreationNotAllowed"]">@Localizer["Entry_NewEntry"]</button>
-                                <a class="btn-base btn-sky-blue" href="/customer/editgroup/@groupToTournamentViewModel.Model.TGroupKey" title="@Localizer["Tooltip_BackToGroup"]">@Localizer["Link_BackToGroup"]</a>
-                        }
+                                <a class="btn-base btn-sky-blue" href="/customer/dashboard" title="@Localizer["Tooltip_BackToDashboard"]">@Localizer["Link_BackToDashboard"]</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-1">
+                        <div class="official-tournament-dashboard-icon-number" title="@GetIconTitle(groupToTournamentViewModel.Model)">
+                            <div class="official-tournament-dashboard-icon">
+                                @if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.RandomPick)
+                                {
+                                    <img src="assets/images/spinning-wheel-white-24.png" title="@Localizer["Tooltip_NumberOfSpinsAllowed"]" alt="Spinning icon">
+                                }
+                                else
+                                {
+                                    <img src="assets/images/star-icon-image.png" title="@Localizer["Tooltip_NumberOfEntriesAllowed"]" alt="Star Icon">
+                                }
+                            </div>
+                            <div class="official-tournament-dashboard-number">
+                                <h5>@groupToTournamentViewModel.Model.CreatedEntriesPerPlayer / @groupToTournamentViewModel.Model.MaxEntriesPerPlayer</h5>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -179,7 +197,7 @@ else
                                     </div>
                                 </div>
                                <div class="col-lg-3 ps-lg-4 tabstrip-chat-sm-up-lg">
-                                        <SocialForGroupToTournament CurrentGroupToTournament="CurrentGroupToTournament"></SocialForGroupToTournament>
+                                <SocialForGroupToTournament CurrentGroupToTournament="@groupToTournamentViewModel.Model"></SocialForGroupToTournament>
                                 </div>
                             </div>
                     </div>
@@ -210,6 +228,10 @@ else
 
     #demo-runner {
         height: 320px;
+    }
+
+    .sky-blue-color {
+        color:#008cd6;
     }
 </style>
 

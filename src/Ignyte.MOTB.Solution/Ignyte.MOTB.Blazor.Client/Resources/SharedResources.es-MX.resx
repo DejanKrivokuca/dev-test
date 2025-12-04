@@ -3364,7 +3364,7 @@
     <value>Código Telefónico</value>
   </data>
   <data name="Label_Tournament" xml:space="preserve">
-    <value>Torneo:</value>
+    <value>Torneo</value>
   </data>
   <data name="Label_MaxEntries" xml:space="preserve">
     <value>Máx. Entradas:</value>
@@ -4115,5 +4115,14 @@
   </data>
   <data name="Admin_PageTitle_Tournament" xml:space="preserve">
     <value>Torneo</value>
+  </data>
+  <data name="Tooltip_Spins_Used_Vs_Available" xml:space="preserve">
+    <value>Giros usados vs disponibles</value>
+  </data>
+  <data name="Tooltip_Entries_Created_Vs_Available" xml:space="preserve">
+    <value>Entradas creadas vs disponibles</value>
+  </data>
+  <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
+    <value>Total entries</value>
   </data>
 </root>

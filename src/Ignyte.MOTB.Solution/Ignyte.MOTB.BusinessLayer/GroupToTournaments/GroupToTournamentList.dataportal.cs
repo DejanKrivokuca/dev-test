@@ -114,7 +114,6 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                 }
             }
         }
-
     }
 
     [Serializable]

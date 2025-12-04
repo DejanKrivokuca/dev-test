@@ -1,8 +1,16 @@
 ﻿using Csla;
+
+using Ignyte.MOTB.BusinessLayer.Entries;
 using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
+using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
+using Ignyte.MOTB.DataAccess.Tournaments;
+
+using System.Text.Json;
 
 namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
 {
@@ -46,6 +54,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             Players = data.Players;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
             IsPublic = data.IsPublic;
+            IsSystem = data.IsSystem;
             IsTournamentStarted = data.IsTournamentStarted;
             IsEntryInputActive = data.IsEntryInputActive;
             IsOfficial = data.IsOfficial;
@@ -64,6 +73,29 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             BusinessRules.CheckRules();
         }
 
+        [Fetch]
+        private void Fetch(Guid key, Guid currentUserId, [Inject] IGroupToTournamentDal dal, [Inject] IChildDataPortal<EntryAction> entryActionPortal, [Inject] IOfficialTournamentToGameTypeDal officialTournamentToGameTypeDal)
+        {
+            var data = dal.Fetch(key);
+            using (BypassPropertyChecks)
+            {
+                Csla.Data.DataMapper.Map(data, this, GroupToTournamentDTO.PropertyIgnoreList);
+
+                var officialTournamentToGameTypeKey =
+                    officialTournamentToGameTypeDal.Fetch(data.TGameTypeKey, data.TTournamentKey).Key ?? Guid.Empty;
+                var tournamentForGroup = new TournamentForGroupDTO()
+                {
+                    UserKey = currentUserId,
+                    GroupToTournamentKey = data.Key ?? Guid.Empty,
+                    GameTypeKey = data.TGameTypeKey,
+                    OfficialTournamentToGameTypeKey = officialTournamentToGameTypeKey
+                };
+                var entryAction = entryActionPortal.CreateChild(tournamentForGroup);
+                LoadProperty(CreatedEntriesPerPlayerProperty, entryAction.CreatedEntriesForUser);
+            }
+
+            BusinessRules.CheckRules();
+        }
         [Insert]
         private async Task InsertPublicGroupToTournament([Inject] IGroupToTournamentDal dal)
         {
@@ -83,6 +115,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
                     GroupLeaderId = GroupLeaderId.Equals(Guid.Empty) ? UserService.CurrentUserId(this.ApplicationContext) : GroupLeaderId,
                     IsOfficial = IsOfficial ?? false,
+                    IsSystem = IsSystem ?? false,
                     IsTournamentStarted = IsTournamentStarted
                 };
 

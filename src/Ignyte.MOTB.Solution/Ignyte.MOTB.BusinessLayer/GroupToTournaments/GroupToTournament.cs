@@ -100,6 +100,13 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(IsPublicProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsSystemProperty = RegisterProperty<bool>(c => c.IsSystem);
+        public bool? IsSystem
+        {
+            get => GetProperty(IsSystemProperty);
+            set => SetProperty(IsSystemProperty, value);
+        }
+
         public static readonly PropertyInfo<string?> ShortNameProperty = RegisterProperty<string?>(c => c.ShortName, friendlyName: "Short Name");
         public string? ShortName
         {

@@ -38,6 +38,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
 
         public string Name { get; set; } = "";
         public bool? IsPublic { get; set; }
+        public bool? IsSystem { get; set; }
         public string ShortName { get; set; } = "";
         public string TournamentName { get; set; } = "";
         public DateTime TournamentDateTimeStart { get; set; } = DateTime.UtcNow;
