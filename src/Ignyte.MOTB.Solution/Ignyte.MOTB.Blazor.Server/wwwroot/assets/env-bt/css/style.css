@@ -1476,6 +1476,7 @@ body > .main-wrapper {
     flex-shrink: 0;
     margin-right: 20px;
     position: relative;
+    max-width: 480px;
 }
 
 .bracket-right-image-text-card-section .bracket-image {
