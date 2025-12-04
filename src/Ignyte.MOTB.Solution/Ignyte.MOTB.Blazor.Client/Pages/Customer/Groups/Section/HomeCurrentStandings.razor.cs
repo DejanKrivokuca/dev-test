@@ -10,9 +10,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class HomeCurrentStandings : ComponentBase
     {
-        [Parameter]
-        public Guid? GroupToTournamentKey { get; set; }
-        
+        [Parameter] public Guid? GroupToTournamentKey { get; set; }
+
+        [Parameter] public bool ScoringStarted { get; set; } = false;
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new();

@@ -48,6 +48,9 @@
 @inject IDataPortal<GroupToTournamentListForGroup> groupToTournamentListForGroupPortal
 @inject ViewModel<GroupToTournamentListForGroup> vmGroupToTournamentListForGroup
 
+@inject IDataPortal<Ignyte.MOTB.BusinessLayer.Games.GameList> gameListPortal
+@inject ViewModel<Ignyte.MOTB.BusinessLayer.Games.GameList> vmGameList
+
 @inject ILogger<GroupTournamentEdit> Logger
 @inject IJSRuntime JSRuntime
 
@@ -61,7 +64,7 @@
         </h4>
     </StaticText>
 }
-else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null || vmGroupToTournamentListForGroup.Model == null)
+else if (groupToTournamentViewModel.Model == null || CurrentTournament == null || isNewEntryCreateActionAllowed == null || vmGroup.Model == null || vmGroupToTournamentListForGroup.Model == null || vmGameList.Model == null)
 {
     <StaticText>
         <h4>
@@ -133,20 +136,23 @@ else
                             <div class="individual-group-table-total-section group-dashboard-home-desktop-table-leader-board-chat-section">
                                 <div class="container px-lg-0">
                                     <div class="row">
-                                        <div class="col-12">
-                                            <div class="group-dashboard-home-desktop-table-total-section">
-                                                <div class="active-tournaments-table-section">
-                                                    <EntryPointsPerRound GroupToTournamentKey="Key"></EntryPointsPerRound>
+                                        @if (_scoringStarted)
+                                        {
+                                            <div class="col-12">
+                                                <div class="group-dashboard-home-desktop-table-total-section">
+                                                    <div class="active-tournaments-table-section">
+                                                        <EntryPointsPerRound GroupToTournamentKey="Key"></EntryPointsPerRound>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        }
                                         <div class="col-12">
                                             <div class="group-dashboard-home-desktop-table-total-section">
                                                 <div class="active-tournaments-table-section">
                                                     <div class="group-dashboard-home-table-title mt-5">
                                                         <h5>@Localizer["Group_CurrentStandings"]</h5>
                                                     </div>
-                                                    <HomeCurrentStandings GroupToTournamentKey="Key"></HomeCurrentStandings>
+                                                    <HomeCurrentStandings  ScoringStarted="@_scoringStarted" GroupToTournamentKey="Key"></HomeCurrentStandings>
                                                 </div>
                                             </div>
                                         </div>

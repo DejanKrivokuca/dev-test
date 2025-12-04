@@ -56,8 +56,28 @@ else
                 <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                     <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                 <PropertyColumn Property="@(p => p.Username)" Title="@Localizer["Table_Username"]" class="align-middle text-start code-width" Sortable="true" />
-                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                <PropertyColumn Property="@(p => p.Position)" Title="@Localizer["Table_Position"]" class="align-middle text-start phonecode-width" Sortable="true" />
+                    @*<PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" /> *@
+                    @*<PropertyColumn Property="@(p => p.Position)" Title="@Localizer["Table_Position"]" class="align-middle text-start phonecode-width" Sortable="true" /> *@
+                <TemplateColumn Context="entry" Title="@Localizer["Table_Points"]" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending">
+                        @if (ScoringStarted)
+                        {
+                            <div>@entry.Points</div>
+                        }
+                        else
+                        {
+                            <div>0</div>
+                        }
+                    </TemplateColumn>
+                <TemplateColumn Context="entry" Title="@Localizer["Table_Position"]" class="align-middle text-start phonecode-width" Sortable="true">
+                        @if (ScoringStarted)
+                        {
+                            <div>@entry.Position</div>
+                        }
+                        else
+                        {
+                            <div>-</div>
+                        }
+                    </TemplateColumn>
                 <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start phonecode-width" Sortable="true" />
                 </QuickGrid>
                 <Paginator State="@_pagination" />

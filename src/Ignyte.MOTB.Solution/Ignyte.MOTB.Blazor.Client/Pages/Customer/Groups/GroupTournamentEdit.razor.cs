@@ -32,6 +32,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private const int TimerValue = 300;
         private string groupToTournamentTitle = String.Empty;
         private int _validToDays = -1;
+        private bool _scoringStarted = false;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -128,6 +129,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     {
                         CurrentGroupToTournament = groupToTournament;
                         CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                        var masterBracketKey = CurrentTournament?.MasterTBracketKey;
+                        if (masterBracketKey != null)
+                        {
+                            await vmGameList.RefreshAsync(() => gameListPortal.FetchAsync(masterBracketKey));
+                            _scoringStarted = vmGameList.Model?.Any(game => game.WinnerTTeamKey != null) ?? false;
+                        }
                         groupToTournamentTitle = $"{groupToTournament.Name} {groupToTournament.TournamentName}";
                         await vmGroup.RefreshAsync(() => groupDataPortal.FetchAsync(groupToTournament.TGroupKey));
 
