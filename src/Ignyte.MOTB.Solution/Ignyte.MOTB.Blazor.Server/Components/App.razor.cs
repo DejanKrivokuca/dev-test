@@ -11,7 +11,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components
         {
             var assembly = Assembly.GetExecutingAssembly();
             var versionAttribute = assembly.GetCustomAttribute<AssemblyFileVersionAttribute>();
-            applicationVersion = versionAttribute?.Version ?? "Unknown";
+            applicationVersion = (versionAttribute?.Version ?? "Unknown").Replace(".", string.Empty);
         }
     }
 }
