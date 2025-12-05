@@ -6474,6 +6474,63 @@ h6.group-subtitle {
 .view-entries-section .official-tournament-dashboard-icon-number {
     background: #fff;
 }
+
+.title-icon-with-info {
+    display: inline-flex;
+}
+
+    .title-icon-with-info.official-tournament-dashboard-icon-number {
+        min-height: 36px;
+    }
+
+    .title-icon-with-info .official-tournament-dashboard-icon {
+        width: 36px;
+        position: relative;
+        left: auto;
+        top: auto;
+        height: auto;
+        border-radius: 5px 0px 0px 5px;
+    }
+
+    .title-icon-with-info .official-tournament-dashboard-icon i {
+        font-size: 18px;
+    }
+.title-with-square-icons .group-dashboard-home-desktop-sub-text {
+    white-space: nowrap;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.title-icon-with-info .official-tournament-dashboard-number {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    padding: 0 6px;
+    min-width: 30px;
+}
+
+.square-icons-container {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 0;
+}
+
+.title-with-square-icons .title-icon-with-info {
+    margin-left: 10px;
+}
+
+.title-with-square-icons .square-icons-container .title-icon-with-info:first-child {
+    margin-left: 0;
+}
+
+    .title-icon-with-info .official-tournament-dashboard-number h5 {
+        font-weight: 600;
+        color: var(--col-black);
+        font-size: 20px;
+        line-height: 1;
+    }
 /* view entries page css end*/
 /* spin css start */
 .individual-group-section-title p {

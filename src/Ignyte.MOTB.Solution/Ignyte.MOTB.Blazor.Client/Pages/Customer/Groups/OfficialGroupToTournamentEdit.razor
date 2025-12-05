@@ -63,10 +63,38 @@ else
                     <div class="col-xl-8">
                         <div class="group-dashboard-home-desktop-top-title-icon-section flex-column align-items-start flex-md-row align-items-md-center">
                             <div class="individual-group-section-title me-3 me-lg-4 d-md-inline-flex">
-                                <h4>@groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName @gameTypeName @Localizer["Label_Tournament"] 
+                                <h4 class="title-with-square-icons">
+                                    @groupToTournamentViewModel.Model.Name @groupToTournamentViewModel.Model.TournamentName @gameTypeName @Localizer["Label_Tournament"]
                                     <span class="group-dashboard-home-desktop-sub-text"> est. @groupToTournamentViewModel.Model.DateCreated.Year</span>
-                                    <i class="fa-solid fa-user tooltip-target-total-entries-number tooltip-target-total-entries-number sky-blue-color" title="@Localizer["Tooltip_TotalEntriesNumber"]"></i> @_totalCount
-                                    <i class="fa-sharp fa-regular fa-money-bill-1 fa-xl tooltip-target-prizepool sky-blue-color" title="@Localizer["Tooltip_PrizePool"]"></i> @StripePlanCurrentCurrencySign@_prizePool
+
+                                    <div class="square-icons-container">
+                                    <div class="official-tournament-dashboard-icon-number title-icon-with-info" title="@Localizer["Tooltip_TotalEntriesNumber"]">
+                                        <div class="official-tournament-dashboard-icon"><i class="fa-solid fa-user" title="@Localizer["Tooltip_TotalEntriesNumber"]"></i></div>
+                                        <div class="official-tournament-dashboard-number"><h5>@_totalCount</h5></div>
+                                    </div>
+
+                                    <div class="official-tournament-dashboard-icon-number title-icon-with-info" title="@Localizer["Tooltip_PrizePool"]">
+                                        <div class="official-tournament-dashboard-icon"><img src="assets/images/dolar-icon-image.png" title="@Localizer["Tooltip_PrizePool"]" alt=""></div>
+                                        <div class="official-tournament-dashboard-number"><h5>@_prizePool</h5></div>
+                                    </div>
+
+                                            <div class="official-tournament-dashboard-icon-number title-icon-with-info" title="@GetIconTitle(groupToTournamentViewModel.Model)">
+                                                <div class="official-tournament-dashboard-icon">
+                                                    @if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.RandomPick)
+                                                    {
+                                                        <img src="assets/images/spinning-wheel-white-24.png" title="@Localizer["Tooltip_NumberOfSpinsAllowed"]" alt="Spinning icon">
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="assets/images/star-icon-image.png" title="@Localizer["Tooltip_NumberOfEntriesAllowed"]" alt="Star Icon">
+                                                    }
+                                                </div>
+                                                <div class="official-tournament-dashboard-number">
+                                                    <h5>@groupToTournamentViewModel.Model.CreatedEntriesPerPlayer/@groupToTournamentViewModel.Model.MaxEntriesPerPlayer</h5>
+                                                </div>
+                                            </div>
+                                    </div>
+
                                 </h4>
                             </div>
                         </div>
@@ -99,25 +127,7 @@ else
                         </div>
                     </div>
                 </div>
-                <div class="row align-items-center">
-                    <div class="col-1">
-                        <div class="official-tournament-dashboard-icon-number" title="@GetIconTitle(groupToTournamentViewModel.Model)">
-                            <div class="official-tournament-dashboard-icon">
-                                @if (groupToTournamentViewModel.Model.TGameTypeKey == Constants.GameTypes.RandomPick)
-                                {
-                                    <img src="assets/images/spinning-wheel-white-24.png" title="@Localizer["Tooltip_NumberOfSpinsAllowed"]" alt="Spinning icon">
-                                }
-                                else
-                                {
-                                    <img src="assets/images/star-icon-image.png" title="@Localizer["Tooltip_NumberOfEntriesAllowed"]" alt="Star Icon">
-                                }
-                            </div>
-                            <div class="official-tournament-dashboard-number">
-                                <h5>@groupToTournamentViewModel.Model.CreatedEntriesPerPlayer / @groupToTournamentViewModel.Model.MaxEntriesPerPlayer</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
             
                 <section class="individual-group-table-section group-create-section">
 
@@ -228,10 +238,6 @@ else
 
     #demo-runner {
         height: 320px;
-    }
-
-    .sky-blue-color {
-        color:#008cd6;
     }
 </style>
 
