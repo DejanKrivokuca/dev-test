@@ -83,7 +83,7 @@
                     <div class="container-fluid">
                         @foreach (var bracket in Brackets)
                         {
-                            <img id="@GetImageId(bracket)" src="@bracket.ImageBigUrl" class="img-fluid mx-auto" alt="" style="display:none;" />
+                            <img loading="lazy" id="@GetImageId(bracket)" src="@bracket.ImageBigUrl" class="img-fluid mx-auto" alt="" style="display:none;" />
                         }
                     </div>
                 </div>
