@@ -1,0 +1,10 @@
+@inherits LayoutComponentBase
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+<div class="main-wrapper">
+    <Header></Header>
+    @Body
+</div>
+<Footer></Footer>

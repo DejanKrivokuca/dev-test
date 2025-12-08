@@ -1,29 +1,30 @@
 @page "/"
 @page "/administrator"
 @page "/customer"
+
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
+
 @inject IStringLocalizer<SharedResources> Localizer
 @* @inject Csla.Blazor.State.StateManager StateManager *@
 @inject IJSRuntime JS
 
-@using Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
-
 <PageTitle>@Localizer["Nav_Home"]</PageTitle>
 <!doctype html>
 <html>
-<body>
+    <body>
 
-    <RenderModeComponent>@_renderMode</RenderModeComponent>
-    <div class="banner-wrap">
-        <BannerBootstrap></BannerBootstrap>
-        <BannerMarquee></BannerMarquee>
-        <TournamentChallenge></TournamentChallenge>
-        <PricingOptions></PricingOptions>
-        <PlayerScores></PlayerScores>
-        <LatestScores></LatestScores>
-    </div>
-</body>
+        <RenderModeComponent>@_renderMode</RenderModeComponent>
+        <div class="banner-wrap">
+            <BannerBootstrap></BannerBootstrap>
+            <BannerMarquee></BannerMarquee>
+            <TournamentChallenge></TournamentChallenge>
+            <PricingOptions></PricingOptions>
+            <PlayerScores></PlayerScores>
+            <LatestScores></LatestScores>
+        </div>
+    </body>
 </html>
 
 

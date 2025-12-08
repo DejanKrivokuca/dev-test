@@ -2,9 +2,7 @@
 @using Ignyte.MOTB.Blazor.Server.Resources
 @inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.Blazor.Server.Components.Layout
-@using Microsoft.AspNetCore.Components.Routing
-@inject NavigationManager NavigationManager
-@using Microsoft.AspNetCore.Components
+
 
 <RouteView RouteData="RouteData" DefaultLayout="SelectedLayout" />
 
@@ -15,7 +13,7 @@
     {
         get
         {
-            var uri = NavigationManager.Uri;
+            var uri = NavigationManagerInstance.Uri;
 
             if (uri.Contains("/administrator", StringComparison.OrdinalIgnoreCase))
             {
@@ -24,6 +22,10 @@
             else if (uri.Contains("/customer", StringComparison.OrdinalIgnoreCase))
             {
                 return typeof(MainLayoutCustomer); // Use MainLayoutCustomer for URLs containing /customer
+            }
+            else if (uri.Contains("/about", StringComparison.OrdinalIgnoreCase) || uri.Contains("/howtoplay", StringComparison.OrdinalIgnoreCase) || uri == NavigationManagerInstance.BaseUri)
+            {
+                return typeof(MainLayoutPublic); // Use MainLayoutPublic for URLs containing /about, /howtoplay, or the base URL
             }
             else
             {
