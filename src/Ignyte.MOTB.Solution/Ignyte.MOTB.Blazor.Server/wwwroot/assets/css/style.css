@@ -1421,8 +1421,8 @@ body > .main-wrapper {
         font-size: 23px;
         font-weight: 600;
         margin-bottom: 15px;
-        opacity: 0.7;
-        text-shadow: 2px 3px 3px rgba(0,0,0,0.5);
+        color: rgba(255,255,255,0.7);
+        text-shadow: 2px 2px rgba(0,0,0,0.5);
     }
 
     .bracket-text p {
@@ -1515,9 +1515,19 @@ body > .main-wrapper {
     background-color: #00407e;
 }
 
+.bracket-colored-panels > [class^="col-12 bracket-"] .bracket-text h6 {
+    color: #80ffb5;
+}
 
+.bracket-colored-panels > [class^="col-12 bracket-"]:nth-child(2) .bracket-text h6,
+.bracket-colored-panels > [class^="col-12 bracket-"]:nth-child(5) .bracket-text h6 {
+    color: #ffdc73;
+}
 
-
+.bracket-colored-panels > [class^="col-12 bracket-"]:nth-child(3) .bracket-text h6,
+.bracket-colored-panels > [class^="col-12 bracket-"]:nth-child(6) .bracket-text h6 {
+    color: #52c4ff;
+}
 
 @media (min-width: 768px) and (max-width: 991.98px) {
     .tournament-challenge-destination-section .bracket-image {
