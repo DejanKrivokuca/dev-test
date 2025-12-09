@@ -203,13 +203,22 @@ else
                                         <div class="individual-group-table-total-section table-responsive">
                                             <QuickGrid ItemsProvider="@_entryListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_entryListGrid">
                                                 <PropertyColumn Property="@(p => p.Username)" Title="@Username" class="align-middle text-start name-width" />
-                                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
-                                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true" />
-                                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-start name-width" />
-                                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-start name-width" />
-                                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start name-width" />
-                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start name-width" />
-                                                <PropertyColumn Property="@(p => p.IsCompleted)" Title="@Localizer["Table_IsCompleted"]" class="align-middle text-start name-width" />
+                                                <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-center name-width" Sortable="true" />
+                                                <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-center name-width" Sortable="true" />
+                                                <PropertyColumn Property="@(p => p.TeamName)" Title="@Localizer["Table_Team"]" class="align-middle text-center name-width" />
+                                                <PropertyColumn Property="@(p => p.Rank)" Title="@Localizer["Table_Rank"]" class="align-middle text-center name-width" />
+                                                <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-center name-width" />
+                                                <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-center name-width" />
+                                                <TemplateColumn Title="@Localizer["Table_IsCompleted"]" Align="Align.Center" Context="entry" class="align-middle text-center is-public-col" Sortable="true">
+                                                    @if (entry.IsCompleted)
+                                                    {
+                                                        <i class="fa-solid fa-xl fa-check"></i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="fa-solid fa-xl fa-ban"></i>
+                                                    }
+                                                </TemplateColumn>
                                                 <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                                     @if (IsEditDisabled(entry))
                                                     {

@@ -6873,6 +6873,10 @@ h6.group-subtitle {
     background: rgba(0,0,0,0.1);
 }
 
+.individual-group-table th.text-center .col-title {
+    justify-content: center;
+}
+
 .paginator {
     border-top: 0 !important;
     font-size: 16px;
