@@ -107,5 +107,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments.Sections
             }
             return result;
         }
+
+        private string GetSportImage(Tournament tournament)
+        {
+            var imageName = "tournament-card-image-default.jpg";
+            if (!string.IsNullOrWhiteSpace(tournament.SportName))
+            {
+                imageName = string.Format("tournament-card-image-{0}.jpg", tournament.SportName.ToLower());
+            }
+            return imageName;
+        }
     }
 }

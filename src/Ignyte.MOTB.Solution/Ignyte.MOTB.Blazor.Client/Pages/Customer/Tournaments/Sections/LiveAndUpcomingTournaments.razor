@@ -46,10 +46,10 @@ else
 
                             <div role="button" class="tournament-card cursor-pointer-blue-line" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(TournamentRedirectionRoute, tournament.Key)))">
                                 <div class="tournament-card-image">
-                                    <img src="assets/images/tournament-card-image-03.jpg" alt="@Localizer["Placeholder_TournamentImage"]">
+                                        <img src="assets/images/@GetSportImage(tournament)" alt="@Localizer["Placeholder_TournamentImage"]">
                                 </div>
                                 <div class="tournament-card-team-name">
-                                    <h4>@tournament.Name</h4>
+                                        <h4>@tournament.Name</h4>
                                 </div>
                                 <div class="tournament-card-timing-date">
                                     @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
