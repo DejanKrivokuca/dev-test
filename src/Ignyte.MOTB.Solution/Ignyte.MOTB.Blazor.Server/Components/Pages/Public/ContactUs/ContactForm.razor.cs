@@ -1,11 +1,12 @@
 ﻿using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
-
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.ContactUs
 {
     public partial class ContactForm : ComponentBase
     {
+        [Parameter] public CustomComponentBase.MOTBEnvironment Environment { get; set; } = CustomComponentBase.MOTBEnvironment.Motb;
         private ContactModel ContactModelData { get; set; } = new();
         private bool _isSubmitting = false;
         private string _submitMessage = string.Empty;

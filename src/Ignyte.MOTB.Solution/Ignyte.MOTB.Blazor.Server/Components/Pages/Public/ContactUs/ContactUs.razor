@@ -7,7 +7,6 @@
 @inject IStringLocalizer<SharedResources> Localizer
 @inject IConfiguration Config
 
-
 <PageTitle>@Localizer["Footer_ContactUs"]</PageTitle>
 
 <div class="contact-container">
@@ -18,59 +17,40 @@
             </div>
         </div>
     </div>
-    <div class="intro-text">
-        <p>@Localizer["Contact_IntroText"]</p>
-    </div>
 
-    <div class="content-wrapper">
-        <!-- Contact Form Section -->
-        <div class="form-section">
-            <h2 class="section-title">@Localizer["Contact_SendUsMessage"]</h2>
-            <ContactForm/>
+    @if (Environment == MOTBEnvironment.Motb)
+    {
+
+        <div class="intro-text">
+            <p>@Localizer["Contact_IntroTextOnlyEmail"]</p>
         </div>
-        
 
-        <!-- Office Info Section -->
-        <div class="office-section">
-            <h2 class="section-title">@Localizer["Contact_OurOffice"]</h2>
-            @if (Environment == MOTBEnvironment.Motb)
-            {
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon mail-icon">📧</div>
-                        <div class="contact-details">
-                            <div class="contact-label">@Localizer["Contact_MailingAddress"]</div>
-                            <div class="contact-value">1029 Old Wood Ct</div>
-                            <div class="contact-value">Lexington, KY 40515</div>
-                        </div>
-                    </div>
+        <div class="content-wrapper">
+            <!-- Contact Form Section -->
+            <div class="form-section">
+                <h2 class="section-title">@Localizer["Contact_SendUsMessage"]</h2>
+                <ContactForm Environment="MOTBEnvironment.Motb"/>
+            </div>
+        </div>
+    }
+    else
+    {
 
-                    <div class="contact-item">
-                        <div class="contact-icon phone-icon">📞</div>
-                        <div class="contact-details">
-                            <div class="contact-label">@Localizer["Contact_Phone"]</div>
-                            <div class="contact-value">(859) 429-2846</div>
-                        </div>
-                    </div>
+        <div class="intro-text">
+            <p>@Localizer["Contact_IntroText"]</p>
+        </div>
 
-                    <div class="contact-item">
-                        <div class="contact-icon fax-icon">📠</div>
-                        <div class="contact-details">
-                            <div class="contact-label">@Localizer["Contact_Fax"]</div>
-                            <div class="contact-value">(859) 559-0125</div>
-                        </div>
-                    </div>
+        <div class="content-wrapper">
+            <!-- Contact Form Section -->
+            <div class="form-section">
+                <h2 class="section-title">@Localizer["Contact_SendUsMessage"]</h2>
+                <ContactForm Environment="MOTBEnvironment.BracketTeam"/>
+            </div>
 
-                    <div class="contact-item">
-                        <div class="contact-icon map-icon">📍</div>
-                        <div class="contact-details">
-                            <div class="contact-label">@Localizer["Contact_Map"]</div>
-                        </div>
-                    </div>
-                </div>
-            }
-            else
-            {
+            <!-- Office Info Section -->
+            <div class="office-section">
+                <h2 class="section-title">@Localizer["Contact_OurOffice"]</h2>
+
                 <div class="contact-info">
                     <div class="contact-item">
                         <div class="contact-icon mail-icon">📧</div>
@@ -96,12 +76,12 @@
                         </div>
                     </div>
                 </div>
-            }
 
-            <!-- Interactive Map -->
-            <div class="map-container">
-                <MapView/>
+                <!-- Interactive Map -->
+                <div class="map-container">
+                    <MapView/>
+                </div>
             </div>
         </div>
-    </div>
+    }
 </div>

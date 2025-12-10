@@ -1344,9 +1344,9 @@
   <data name="Auth_ResetPasswordConfirmation" xml:space="preserve">
     <value>Potvrda resetovanja lozinke</value>
   </data>
- <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-  <value>Morate da obezbedite važeću adresu i broj telefona u Srbiji-u da biste mogli da primite novčane nagrade.</value>
-</data>
+  <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
+    <value>Morate da obezbedite važeću adresu i broj telefona u Srbiji-u da biste mogli da primite novčane nagrade.</value>
+  </data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>Korisnik kreiran</value>
   </data>
@@ -1637,5 +1637,8 @@
   </data>
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
     <value>Nije moguće poslati pozivnicu na email </value>
+  </data>
+  <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
+    <value>Hvala što ste posetili naš veb sajt. Rado ćemo odgovoriti na sva pitanja koja imate. Slobodno nas kontaktirajte putem e‑maila koristeći obrazac ispod.</value>
   </data>
 </root>

@@ -1426,7 +1426,7 @@
     <value>Zip</value>
   </data>
   <data name="Contact_IntroText" xml:space="preserve">
-    <value>Thank you for visiting our website. We would love to answer any questions you may have. Please feel free to give us a call or contact us by email us using the form below.</value>
+    <value>Thank you for visiting our website. We would love to answer any questions you may have. Please feel free to give us a call or contact us by email using the form below.</value>
   </data>
   <data name="Contact_MailingAddress" xml:space="preserve">
     <value>Mailing Address</value>
@@ -1637,5 +1637,8 @@
   </data>
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
     <value>Unable to send invitation to email</value>
+  </data>
+  <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
+    <value>Thank you for visiting our website. We would love to answer any questions you may have. Please feel free to contact us by email  using the form below.</value>
   </data>
 </root>

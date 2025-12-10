@@ -129,10 +129,9 @@
   <data name="Common_Details" xml:space="preserve">
     <value>Détails</value>
   </data>
- <data name="Common_Actions" xml:space="preserve">
-  <value>Actions</value>
-</data>
-
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
   <data name="Common_Search" xml:space="preserve">
     <value>Recherche</value>
   </data>
@@ -370,25 +369,21 @@
   <data name="Common_FirstName" xml:space="preserve">
     <value>Prénom</value>
   </data>
-<data name="Filter_FirstName" xml:space="preserve">
-  <value>Prénom</value>
-</data>
-
-<data name="Table_FirstName" xml:space="preserve">
-  <value>Prénom</value>
-</data>
-
+  <data name="Filter_FirstName" xml:space="preserve">
+    <value>Prénom</value>
+  </data>
+  <data name="Table_FirstName" xml:space="preserve">
+    <value>Prénom</value>
+  </data>
   <data name="Common_LastName" xml:space="preserve">
     <value>Nom de famille</value>
   </data>
-<data name="Filter_LastName" xml:space="preserve">
-  <value>Nom de famille</value>
-</data>
-
-<data name="Table_LastName" xml:space="preserve">
-  <value>Nom de famille</value>
-</data>
-
+  <data name="Filter_LastName" xml:space="preserve">
+    <value>Nom de famille</value>
+  </data>
+  <data name="Table_LastName" xml:space="preserve">
+    <value>Nom de famille</value>
+  </data>
   <data name="Auth_EmailConfirmationNeededTitle" xml:space="preserve">
     <value>Confirmation du courriel requise</value>
   </data>
@@ -686,14 +681,12 @@
   <data name="Group_Tournament" xml:space="preserve">
     <value>Tournoi :</value>
   </data>
-<data name="Group_ShortName" xml:space="preserve">
-  <value>Nom abrégé</value>
-</data>
-
-<data name="Group_Name" xml:space="preserve">
-  <value>Nom</value>
-</data>
-
+  <data name="Group_ShortName" xml:space="preserve">
+    <value>Nom abrégé</value>
+  </data>
+  <data name="Group_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
   <data name="Group_SelectTournament" xml:space="preserve">
     <value>Sélectionnez le tournoi :</value>
   </data>
@@ -769,14 +762,12 @@
   <data name="Tooltip_Email" xml:space="preserve">
     <value>Courriel</value>
   </data>
-<data name="Filter_Email" xml:space="preserve">
-  <value>Courriel</value>
-</data>
-
-<data name="Table_Email" xml:space="preserve">
-  <value>Courriel</value>
-</data>
-
+  <data name="Filter_Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
+  <data name="Table_Email" xml:space="preserve">
+    <value>Courriel</value>
+  </data>
   <data name="Tooltip_Show" xml:space="preserve">
     <value>Afficher</value>
   </data>
@@ -811,69 +802,53 @@
     <value>Nom d’utilisateur</value>
   </data>
   <data name="Table_Name" xml:space="preserve">
-  <value>Nom</value>
-</data>
-
-<data name="Filter_Name" xml:space="preserve">
-  <value>Nom</value>
-</data>
-
-<data name="Filter_Sport" xml:space="preserve">
-  <value>Sport</value>
-</data>
-
-<data name="TAble_Sport" xml:space="preserve">
-  <value>Sport</value>
-</data>
-
-<data name="Table_ShortName" xml:space="preserve">
-  <value>Nom abrégé</value>
-</data>
-
-<data name="Filter_Username" xml:space="preserve">
-  <value>Nom d’utilisateur</value>
-</data>
-
-<data name="Filter_FromDateTimeEntered" xml:space="preserve">
-  <value>Depuis la date d’entrée</value>
-</data>
-
-<data name="Filter_ToDateTimeEntered" xml:space="preserve">
-  <value>Jusqu’à la date d’entrée</value>
-</data>
-
-<data name="Filter_FromDateTimeUpdated" xml:space="preserve">
-  <value>Depuis la date de mise à jour</value>
-</data>
-
-<data name="Filter_ToDateTimeUpdated" xml:space="preserve">
-  <value>Jusqu’à la date de mise à jour</value>
-</data>
-
-<data name="Filter_GroupName" xml:space="preserve">
-  <value>Nom du groupe</value>
-</data>
-
-<data name="Table_GroupName" xml:space="preserve">
-  <value>Nom du groupe</value>
-</data>
-
-<data name="Filter_TournamentName" xml:space="preserve">
-  <value>Nom du tournoi</value>
-</data>
-
-<data name="Table_TournamentName" xml:space="preserve">
-  <value>Nom du tournoi</value>
-</data>
-
-<data name="Table_Type" xml:space="preserve">
-  <value>Type</value>
-</data>
-
-<data name="Table_Position" xml:space="preserve">
-  <value>Position</value>
-</data>
-
+    <value>Nom</value>
+  </data>
+  <data name="Filter_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Filter_Sport" xml:space="preserve">
+    <value>Sport</value>
+  </data>
+  <data name="TAble_Sport" xml:space="preserve">
+    <value>Sport</value>
+  </data>
+  <data name="Table_ShortName" xml:space="preserve">
+    <value>Nom abrégé</value>
+  </data>
+  <data name="Filter_Username" xml:space="preserve">
+    <value>Nom d’utilisateur</value>
+  </data>
+  <data name="Filter_FromDateTimeEntered" xml:space="preserve">
+    <value>Depuis la date d’entrée</value>
+  </data>
+  <data name="Filter_ToDateTimeEntered" xml:space="preserve">
+    <value>Jusqu’à la date d’entrée</value>
+  </data>
+  <data name="Filter_FromDateTimeUpdated" xml:space="preserve">
+    <value>Depuis la date de mise à jour</value>
+  </data>
+  <data name="Filter_ToDateTimeUpdated" xml:space="preserve">
+    <value>Jusqu’à la date de mise à jour</value>
+  </data>
+  <data name="Filter_GroupName" xml:space="preserve">
+    <value>Nom du groupe</value>
+  </data>
+  <data name="Table_GroupName" xml:space="preserve">
+    <value>Nom du groupe</value>
+  </data>
+  <data name="Filter_TournamentName" xml:space="preserve">
+    <value>Nom du tournoi</value>
+  </data>
+  <data name="Table_TournamentName" xml:space="preserve">
+    <value>Nom du tournoi</value>
+  </data>
+  <data name="Table_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Table_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
   <data name="Table_BestFinish" xml:space="preserve">
     <value>Meilleur résultat</value>
   </data>
@@ -997,18 +972,15 @@
   <data name="Payment_TournamentNotPaid" xml:space="preserve">
     <value>Le tournoi n’est pas payé.</value>
   </data>
-<data name="Dropdown_Example1" xml:space="preserve">
-  <value>Exemple 1</value>
-</data>
-
-<data name="Dropdown_Example2" xml:space="preserve">
-  <value>Exemple 2</value>
-</data>
-
-<data name="Dropdown_Example3" xml:space="preserve">
-  <value>Exemple 3</value>
-</data>
-
+  <data name="Dropdown_Example1" xml:space="preserve">
+    <value>Exemple 1</value>
+  </data>
+  <data name="Dropdown_Example2" xml:space="preserve">
+    <value>Exemple 2</value>
+  </data>
+  <data name="Dropdown_Example3" xml:space="preserve">
+    <value>Exemple 3</value>
+  </data>
   <data name="Dropdown_AllTimeLeaderboard" xml:space="preserve">
     <value>Classement de tous les temps</value>
   </data>
@@ -1372,9 +1344,9 @@
   <data name="Auth_ResetPasswordConfirmation" xml:space="preserve">
     <value>Confirmation de réinitialisation du mot de passe</value>
   </data>
-<data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
-  <value>Vous devrez fournir une adresse et un numéro de téléphone valides aux États-Unis afin de recevoir des prix en argent.</value>
-</data>
+  <data name="Auth_USPhoneNumberRequiredNotice" xml:space="preserve">
+    <value>Vous devrez fournir une adresse et un numéro de téléphone valides aux États-Unis afin de recevoir des prix en argent.</value>
+  </data>
   <data name="Auth_UserCreated" xml:space="preserve">
     <value>Utilisateur créé</value>
   </data>
@@ -1508,29 +1480,23 @@
     <value>Échec de l’initialisation</value>
   </data>
   <data name="Error_FailedToSaveGroup" xml:space="preserve">
-  <value>Échec de l’enregistrement du groupe</value>
-</data>
-
-<data name="Error_FailedToJoinGroup" xml:space="preserve">
-  <value>Échec de l’adhésion au groupe</value>
-</data>
-
-<data name="Error_FailedToCreateEntry" xml:space="preserve">
-  <value>Échec de la création de l’entrée</value>
-</data>
-
-<data name="Error_FailedToSendInvitation" xml:space="preserve">
-  <value>Échec de l’envoi de l’invitation</value>
-</data>
-
-<data name="Error_FailedToLoadTournamentScores" xml:space="preserve">
-  <value>Échec du chargement des scores du tournoi.</value>
-</data>
-
-<data name="Error_PaymentFailed" xml:space="preserve">
-  <value>Le paiement a échoué. Veuillez réessayer.</value>
-</data>
-
+    <value>Échec de l’enregistrement du groupe</value>
+  </data>
+  <data name="Error_FailedToJoinGroup" xml:space="preserve">
+    <value>Échec de l’adhésion au groupe</value>
+  </data>
+  <data name="Error_FailedToCreateEntry" xml:space="preserve">
+    <value>Échec de la création de l’entrée</value>
+  </data>
+  <data name="Error_FailedToSendInvitation" xml:space="preserve">
+    <value>Échec de l’envoi de l’invitation</value>
+  </data>
+  <data name="Error_FailedToLoadTournamentScores" xml:space="preserve">
+    <value>Échec du chargement des scores du tournoi.</value>
+  </data>
+  <data name="Error_PaymentFailed" xml:space="preserve">
+    <value>Le paiement a échoué. Veuillez réessayer.</value>
+  </data>
   <data name="Error_DataFetchFailed" xml:space="preserve">
     <value>Échec de la récupération des données.</value>
   </data>
@@ -1538,44 +1504,35 @@
     <value>Échec de la suppression</value>
   </data>
   <data name="Error_FailedToGetMaxFreePlayers" xml:space="preserve">
-  <value>Échec de l’obtention de MaxFreePlayers : {0}</value>
-</data>
-
-<data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
-  <value>Échec de l’adhésion du groupe au tournoi : {0}</value>
-</data>
-
-<data name="Error_SubscribingFailed" xml:space="preserve">
-  <value>Une erreur est survenue lors de l’abonnement.</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlan" xml:space="preserve">
-  <value>Échec de la récupération des données du plan Stripe</value>
-</data>
-
-<data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
-  <value>Échec de la récupération des données du plan Stripe : {0}</value>
-</data>
-
-<data name="Success_UserSaved" xml:space="preserve">
-  <value>Utilisateur enregistré avec succès</value>
-</data>
-
-<data name="Success_UserCreated" xml:space="preserve">
-  <value>Utilisateur créé avec succès</value>
-</data>
-
-<data name="Error_InitializationFailedWithMessage" xml:space="preserve">
-  <value>L’initialisation a échoué : {0}</value>
-</data>
-
+    <value>Échec de l’obtention de MaxFreePlayers : {0}</value>
+  </data>
+  <data name="Error_GroupJoinToTournamentFailed" xml:space="preserve">
+    <value>Échec de l’adhésion du groupe au tournoi : {0}</value>
+  </data>
+  <data name="Error_SubscribingFailed" xml:space="preserve">
+    <value>Une erreur est survenue lors de l’abonnement.</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlan" xml:space="preserve">
+    <value>Échec de la récupération des données du plan Stripe</value>
+  </data>
+  <data name="Error_FailedToFetchStripePlanWithMessage" xml:space="preserve">
+    <value>Échec de la récupération des données du plan Stripe : {0}</value>
+  </data>
+  <data name="Success_UserSaved" xml:space="preserve">
+    <value>Utilisateur enregistré avec succès</value>
+  </data>
+  <data name="Success_UserCreated" xml:space="preserve">
+    <value>Utilisateur créé avec succès</value>
+  </data>
+  <data name="Error_InitializationFailedWithMessage" xml:space="preserve">
+    <value>L’initialisation a échoué : {0}</value>
+  </data>
   <data name="Error_DataFetchFailedWithMessage" xml:space="preserve">
     <value>Échec de la récupération des données : {0}</value>
   </data>
-<data name="Success_UserDeleted" xml:space="preserve">
-  <value>Utilisateur supprimé avec succès</value>
-</data>
-
+  <data name="Success_UserDeleted" xml:space="preserve">
+    <value>Utilisateur supprimé avec succès</value>
+  </data>
   <data name="Error_DeleteFailedWithMessage" xml:space="preserve">
     <value>Échec de la suppression : {0}</value>
   </data>
@@ -1585,22 +1542,18 @@
   <data name="Error_DeleteFailedWithException" xml:space="preserve">
     <value>Échec de la suppression : {0}</value>
   </data>
-<data name="Success_DeletedFakeUsers" xml:space="preserve">
-  <value>{0} faux utilisateurs ont été supprimés avec succès</value>
-</data>
-
-<data name="Warning_SelectTournament" xml:space="preserve">
-  <value>Veuillez sélectionner un tournoi</value>
-</data>
-
-<data name="Success_DeletedFakeUsersForTournament" xml:space="preserve">
-  <value>{0} faux utilisateurs ont été supprimés avec succès pour le tournoi {1}</value>
-</data>
-
-<data name="Error_LoadTournamentsFailed" xml:space="preserve">
-  <value>Échec du chargement des tournois : {0}</value>
-</data>
-
+  <data name="Success_DeletedFakeUsers" xml:space="preserve">
+    <value>{0} faux utilisateurs ont été supprimés avec succès</value>
+  </data>
+  <data name="Warning_SelectTournament" xml:space="preserve">
+    <value>Veuillez sélectionner un tournoi</value>
+  </data>
+  <data name="Success_DeletedFakeUsersForTournament" xml:space="preserve">
+    <value>{0} faux utilisateurs ont été supprimés avec succès pour le tournoi {1}</value>
+  </data>
+  <data name="Error_LoadTournamentsFailed" xml:space="preserve">
+    <value>Échec du chargement des tournois : {0}</value>
+  </data>
   <data name="Admin_FakeUser_FakeUsersToCreate" xml:space="preserve">
     <value>Faux utilisateurs à créer</value>
   </data>
@@ -1640,10 +1593,9 @@
   <data name="Admin_FakeUser_Numbers5" xml:space="preserve">
     <value>Environ 25 000 entrées traditionnelles (selon la répartition des groupes Fantasy/Traditionnels)</value>
   </data>
-<data name="Group_Public" xml:space="preserve">
-  <value>Public</value>
-</data>
-
+  <data name="Group_Public" xml:space="preserve">
+    <value>Public</value>
+  </data>
   <data name="Group_Private" xml:space="preserve">
     <value>Privé</value>
   </data>
@@ -1662,36 +1614,31 @@
   <data name="Error_EntryNotFound" xml:space="preserve">
     <value>L’entrée est introuvable</value>
   </data>
-<data name="Error_GroupNotFound" xml:space="preserve">
-  <value>Groupe introuvable</value>
-</data>
-
-<data name="Error_TournamentNotFound" xml:space="preserve">
-  <value>Tournoi introuvable</value>
-</data>
-
-<data name="Error_InvalidData" xml:space="preserve">
-  <value>Données invalides</value>
-</data>
-
-<data name="Error_UnexpectedError" xml:space="preserve">
-  <value>Erreur inattendue</value>
-</data>
-
-<data name="Error_LoadingData" xml:space="preserve">
-  <value>Chargement des données</value>
-</data>
-
-<data name="Error_GroupDoesNotExist" xml:space="preserve">
-  <value>Le groupe n’existe pas</value>
-</data>
-
-<data name="Error_UnableToSendInvitation" xml:space="preserve">
-  <value>Impossible d’envoyer le courriel d’invitation</value>
-</data>
-
-<data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
-  <value>Impossible d’envoyer l’invitation au courriel</value>
-</data>
-
+  <data name="Error_GroupNotFound" xml:space="preserve">
+    <value>Groupe introuvable</value>
+  </data>
+  <data name="Error_TournamentNotFound" xml:space="preserve">
+    <value>Tournoi introuvable</value>
+  </data>
+  <data name="Error_InvalidData" xml:space="preserve">
+    <value>Données invalides</value>
+  </data>
+  <data name="Error_UnexpectedError" xml:space="preserve">
+    <value>Erreur inattendue</value>
+  </data>
+  <data name="Error_LoadingData" xml:space="preserve">
+    <value>Chargement des données</value>
+  </data>
+  <data name="Error_GroupDoesNotExist" xml:space="preserve">
+    <value>Le groupe n’existe pas</value>
+  </data>
+  <data name="Error_UnableToSendInvitation" xml:space="preserve">
+    <value>Impossible d’envoyer le courriel d’invitation</value>
+  </data>
+  <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
+    <value>Impossible d’envoyer l’invitation au courriel</value>
+  </data>
+  <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
+    <value>Merci de votre visite sur notre site web. Nous serions ravis de répondre à vos questions. N'hésitez pas à nous contacter par courriel en utilisant le formulaire ci-dessous.</value>
+  </data>
 </root>
