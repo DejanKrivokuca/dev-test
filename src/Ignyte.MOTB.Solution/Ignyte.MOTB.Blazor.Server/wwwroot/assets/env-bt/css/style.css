@@ -4561,6 +4561,14 @@ select option:hover {
     font-size: 24px;
 }
 
+/*.chart-wrapper div.k-chart {
+    --kendo-chart-bg: var(--col-gray-form-control);
+    --kendo-chart-text: var(--col-white);
+    --kendo-chart-series-1: var(--col-white);
+    --kendo-color-surface: var(--col-darker-gray);
+    color: var(--col-white);
+}*/
+
 /* tournament-entry-desktop css end*/
 
 /* official-tournament-dashboard-desktop css start */
@@ -7035,7 +7043,7 @@ h6.group-subtitle {
 
     .form-select-compact .form-select-label {
         position: absolute;
-        top: 0;
+        top: 2px;
         font-size: 11px;
         padding-left: 7.5px;
         padding-right: 5px;

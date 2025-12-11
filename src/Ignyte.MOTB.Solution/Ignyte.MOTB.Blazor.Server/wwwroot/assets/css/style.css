@@ -6725,6 +6725,7 @@ h6.group-subtitle {
     justify-content: center;
 }
 
+/*pa old*/
 .paginator {
     border-top: 0 !important;
     font-size: 16px;
@@ -6776,6 +6777,125 @@ h6.group-subtitle {
             margin: 0 2px;
         }
 }
+/*pag old end*/
+
+/* paginator start */
+.paginator {
+    border-top: 0 !important;
+    font-size: 16px;
+    color: #000;
+    position: sticky;
+    left: 0;
+}
+
+    .paginator .pagination-text strong {
+        background-color: #fff;
+        padding: 1px 10px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px 0 rgba(0,0,0,0.1);
+        margin: 0 5px;
+        color: #000;
+    }
+
+    .paginator .go-next, .paginator .go-last {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23000000' d='M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z'/%3E%3C/svg%3E") !important;
+    }
+
+    .paginator .go-previous, .paginator .go-first {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23000000' d='M7.4 273.4C2.7 268.8 0 262.6 0 256s2.7-12.8 7.4-17.4l176-168c9.6-9.2 24.8-8.8 33.9 .8s8.8 24.8-.8 33.9L83.9 232 424 232c13.3 0 24 10.7 24 24s-10.7 24-24 24L83.9 280 216.6 406.6c9.6 9.2 9.9 24.3 .8 33.9s-24.3 9.9-33.9 .8l-176-168z'/%3E%3C/svg%3E") !important;
+    }
+
+    .paginator .go-first, .paginator .go-last {
+        position: relative;
+    }
+
+        .paginator .go-first::after,
+        .paginator .go-last::after {
+            position: absolute;
+            content: "";
+            left: 4px;
+            width: 1px;
+            height: 14px;
+            border-radius: 1px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #000;
+        }
+
+        .paginator .go-last::after {
+            left: auto;
+            right: 4px;
+        }
+
+    .paginator .go-next, .paginator .go-previous, .paginator .go-first, .paginator .go-last {
+        transform: none !important;
+    }
+
+        .paginator .go-next:disabled, .paginator .go-previous:disabled, .paginator .go-first:disabled, .paginator .go-last:disabled,
+        .paginator .go-next[disabled], .paginator .go-previous[disabled], .paginator .go-first[disabled], .paginator .go-last[disabled] {
+            pointer-events: none;
+        }
+
+
+        .paginator .go-next:hover, 
+        .paginator .go-previous:hover, 
+        .paginator .go-first:hover, 
+        .paginator .go-last:hover {
+            background-color: var(--col-basic) !important;
+            border-radius: 2px;
+        }
+
+        .paginator .go-next:hover,
+        .paginator .go-last:hover {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23ffffff' d='M440.6 273.4c4.7-4.5 7.4-10.8 7.4-17.4s-2.7-12.8-7.4-17.4l-176-168c-9.6-9.2-24.8-8.8-33.9 .8s-8.8 24.8 .8 33.9L364.1 232 24 232c-13.3 0-24 10.7-24 24s10.7 24 24 24l340.1 0L231.4 406.6c-9.6 9.2-9.9 24.3-.8 33.9s24.3 9.9 33.9 .8l176-168z'/%3E%3C/svg%3E") !important;
+        }
+
+        .paginator .go-previous:hover,
+        .paginator .go-first:hover {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath fill='%23ffffff' d='M7.4 273.4C2.7 268.8 0 262.6 0 256s2.7-12.8 7.4-17.4l176-168c9.6-9.2 24.8-8.8 33.9 .8s8.8 24.8-.8 33.9L83.9 232 424 232c13.3 0 24 10.7 24 24s-10.7 24-24 24L83.9 280 216.6 406.6c9.6 9.2 9.9 24.3 .8 33.9s-24.3 9.9-33.9 .8l-176-168z'/%3E%3C/svg%3E") !important;
+        }
+
+        .paginator .go-first:hover::after,
+        .paginator .go-last:hover::after {
+            background-color: #fff;
+        }
+
+@media (max-width: 575.98px) {
+    .paginator {
+        font-size: 14px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+}
+
+@media (max-width: 480px) {
+    .paginator {
+        font-size: 13px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 4px;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+}
+
+@media (max-width: 360px) {
+    .paginator {
+        font-size: 12px;
+    }
+
+        .paginator .pagination-text strong {
+            padding: 1px 3px;
+            border-radius: 3px;
+            margin: 0 2px;
+        }
+}
+/* paginator end */
 
 .is-public-col .fa-check {
     color: #00983d;

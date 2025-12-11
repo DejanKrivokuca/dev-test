@@ -36,21 +36,25 @@ else if (vm.Model == null)
 }
 else
 {
-    <TelerikChart>
-        <ChartSeriesItems>
-            @foreach(var item in SeriesList)
-            {
-                <ChartSeries Type="ChartSeriesType.Line" Name="@item.Name" Data="@item.Data">
-                </ChartSeries>
-            }
-        </ChartSeriesItems>
 
-        <ChartCategoryAxes>
-            <ChartCategoryAxis Categories="@_xAxisItems"></ChartCategoryAxis>
-        </ChartCategoryAxes>
+    <div class="chart-wrapper">
+        <TelerikChart>
+            <ChartSeriesItems>
+                @foreach (var item in SeriesList)
+                {
+                    <ChartSeries Type="ChartSeriesType.Line" Name="@item.Name" Data="@item.Data">
+                    </ChartSeries>
+                }
+            </ChartSeriesItems>
 
-        <ChartTitle Text="@Localizer["Section_PointsPerRound"]"></ChartTitle>
-        <ChartLegend Position="ChartLegendPosition.Right">
-        </ChartLegend>
-    </TelerikChart>
+            <ChartCategoryAxes>
+                <ChartCategoryAxis Categories="@_xAxisItems"></ChartCategoryAxis>
+            </ChartCategoryAxes>
+
+            <ChartTitle Text="@Localizer["Section_PointsPerRound"]"></ChartTitle>
+            <ChartLegend Position="ChartLegendPosition.Right">
+            </ChartLegend>
+        </TelerikChart>
+    </div>
+
 }
