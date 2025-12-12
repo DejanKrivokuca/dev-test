@@ -158,17 +158,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         break;
 
                     case Constants.StripeExtensions.Type.PerTournamentFee:
-                        // standard → tournament‐level checkout
-                        NavigationManagerInstance
-                            .NavigateTo(TournamentKey == Guid.Empty
-                                ? $"/customer/stripePaymentStandardPerTournament/{GroupKey}"
-                                : $"/customer/stripePaymentStandardPerTournament/{GroupKey}?tournament={TournamentKey}");
+                        // per-tournament-fee → checkout with Base64URL token
+                        {
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.PerTournament,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = GroupKey,
+                                TournamentId = TournamentKey == Guid.Empty ? null : TournamentKey
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
+                        }
                         break;
 
                     case Constants.StripeExtensions.Type.Standard:
-                        // standard → tournament‐level checkout
-                        NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentStandard/{GroupKey}");
+                        // standard → subscription checkout with Base64URL token
+                        {
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.Subscription,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = GroupKey
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
+                        }
                         break;
 
                     case Constants.StripeExtensions.Type.Extended:

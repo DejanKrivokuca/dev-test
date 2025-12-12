@@ -130,10 +130,16 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static class Metadata
             {
                 public const string GroupIDKey = "GroupID";
+                public const string GroupName = "GroupName";
+                public const string ShortGroupName = "ShortGroupName";
                 public const string UserIDKey = "UserID";
                 public const string TournamentIDListKey = "TournamentIDList";
+                public const string TournamentIDKey = "TournamentID";
+                public const string TGameTypeKey = "TGameTypeKey";
+                public const string MaxEntriesPerPlayer = "MaxEntriesPerPlayer";
                 public const string SubscriptionTypeKey = "Type";
                 public const string PaymentTypeKey = "PaymentType";
+                public const string GroupOperation = "GroupOperation";
             }
 
             public static class Currency
@@ -143,7 +149,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string SignPlaceHolder = "$";
                 public const string ISOPlaceHolder = "USD";
                 public const string USD = "$";
-                public const string EUR = "€";
+                public const string EUR = "ï¿½";
             }
 
             public static class Type
@@ -175,6 +181,12 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static class Status
             {
                 public const string Complete = "complete";
+            }
+
+            public static class GroupOperations
+            {
+                public const int Edit = 1;
+                public const int Create = 2;
             }
         }
 

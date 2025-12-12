@@ -135,9 +135,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         break;
 
                     case Constants.StripeExtensions.Type.Standard:
-                        // standard → tournament‐level checkout
-                        NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentStandard/{Key}");
+                        // standard → subscription checkout with Base64URL token
+                        {
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.Subscription,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = Key
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
+                        }
                         break;
 
                     case Constants.StripeExtensions.Type.Extended:

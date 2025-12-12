@@ -20,6 +20,12 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords.Query
         public DateTime? ToDateTimePurchased { get; set; }
         public string WasSuccessSearchTerm { get; set; } = "All";
         public decimal StripeAmountSearchTerm { get; set; }
+
+        /// <summary>
+        /// Exact match filter by Stripe session/payment ID
+        /// Used for post-checkout redirect to find the created group
+        /// </summary>
+        public string? StripeIdSearchTerm { get; set; }
     }
 }
 

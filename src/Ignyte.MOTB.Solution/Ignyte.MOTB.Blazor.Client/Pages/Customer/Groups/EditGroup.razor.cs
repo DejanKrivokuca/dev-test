@@ -46,6 +46,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery(Name = "successSave")]
         public bool SuccessSave { get; set; } = false;
 
+        // Stripe session ID for post-checkout redirect lookup
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "session_id")]
+        public string? SessionId { get; set; }
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "paymentCancelled")]
+        public bool PaymentCancelled { get; set; } = false;
+
+        // Detect if this is a post-checkout redirect that needs group lookup
+        private bool IsCheckoutSuccessRedirect => !string.IsNullOrEmpty(SessionId);
+
         private List<Guid> _paidTournamentList = [];
         private List<Guid> _joinedTournamentList = [];
 
@@ -83,20 +95,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             await vmGroup.SaveAsync();
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
-        {
-            if (firstRender)
-            {
-                await NotifyWithNavigate();
-            }
+        ///// <summary>
+        ///// 
+        ///// </summary>
+        ///// <param name="firstRender"></param>
+        ///// <returns></returns>
+        //protected override async Task OnAfterRenderAsync(bool firstRender)
+        //{
+        //    if (firstRender)
+        //    {
+        //        await NotifyWithNavigate();
+        //    }
 
-            await base.OnAfterRenderAsync(firstRender);
-        }
+        //    await base.OnAfterRenderAsync(firstRender);
+        //}
 
         protected override async Task OnInitializedAsync()
         {
@@ -106,6 +118,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
+
+                // Handle post-checkout redirect - lookup group by Stripe session ID
+                if (IsCheckoutSuccessRedirect)
+                {
+                    var paymentRecord = await LookupPaymentRecordBySessionId(SessionId!);
+
+                    if (paymentRecord?.TGroupKey != null && paymentRecord.TGroupKey != Guid.Empty)
+                    {
+                        // Redirect to the actual group page with appropriate query params
+                        var queryParams = new Dictionary<string, object?>();
+                        if (Subscribed) queryParams["subscribed"] = true;
+                        if (OneTimeFeePaid) queryParams["oneTimeFeePaid"] = true;
+
+                        var actualGroupUrl = NavigationManagerInstance.GetUriWithQueryParameters(
+                            $"/customer/editgroup/{paymentRecord.TGroupKey}",
+                            queryParams);
+                        NavigationManagerInstance.NavigateTo(actualGroupUrl, replace: true);
+                        return;
+                    }
+                    else
+                    {
+                        // Payment record not found yet - may need to wait for webhook
+                        // Show error and redirect to dashboard
+                        TNS.ShowError("Payment record not found. Please check your groups on the dashboard.");
+                        NavigationManagerInstance.NavigateTo("/customer/dashboard", replace: true);
+                        return;
+                    }
+                }
 
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
@@ -160,6 +200,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         vmGroupJoinToTournament.Model.EntryPaymentMethod = "stripe";
                         vmGroupJoinToTournament.Model.TGroupKey = vmGroup.Model.Key ?? Guid.Empty;
                     }
+
+                    await NotifyWithNavigate();
                 }
             }
             catch (Exception ex)
@@ -176,7 +218,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private async Task NotifyWithNavigate()
         {
             // Check all relevant flags at once
-            if (SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success)
+            if (SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success || PaymentCancelled)
             {
                 ShowNotifications();
 
@@ -282,6 +324,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (AlreadyJoined)
             {
                 TNS.ShowInfo("Group is already joined");
+            }
+
+            if (PaymentCancelled)
+            {
+                TNS.ShowInfo("Did not join tournament, payment process cancelled");
             }
         }
 
@@ -707,24 +754,41 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     await GroupToTournamentJoinMethodAsync();
                     break;
                 case Constants.StripeExtensions.Type.PerTournamentFee:
-                    // standard → tournament‐level checkout
-
-                    if (vmGroupJoinToTournament.Model.TTournamentKey == Guid.Empty)
+                    // PerTournamentFee: DO NOT save before payment - navigate with Base64URL encoded data
+                    // GroupToTournament will be created in webhook AFTER payment is confirmed
                     {
-                        await GroupToTournamentPayAndJoinMethodAsync(
-                            $"/customer/stripePaymentStandardPerTournament/{GroupKey}");
-                    }
-                    else
-                    {
-                        await GroupToTournamentPayAndJoinMethodAsync(
-                            $"/customer/stripePaymentStandardPerTournament/{GroupKey}?tournament={vmGroupJoinToTournament.Model.TTournamentKey}");
+                        var model = vmGroupJoinToTournament.Model;
+                        var paymentData = new PaymentSessionData
+                        {
+                            Type = PaymentDataType.PerTournament,
+                            Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                            GroupKey = GroupKey,
+                            TournamentId = model.TTournamentKey,
+                            GameTypeKey = model.TGameTypeKey,
+                            MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
+                        };
+                        var token = PaymentTokenHelper.Encode(paymentData);
+                        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
                     }
                     break;
 
                 case Constants.StripeExtensions.Type.Standard:
-                    // standard → tournament‐level checkout
-                    await GroupToTournamentPayAndJoinMethodAsync(
-                        $"/customer/stripePaymentStandard/{GroupKey}");
+                    // Standard upgrade: DO NOT save before payment - pass tournament data via Base64URL token
+                    // GroupToTournament will be created in webhook AFTER payment is confirmed
+                    {
+                        var model = vmGroupJoinToTournament.Model;
+                        var paymentData = new PaymentSessionData
+                        {
+                            Type = PaymentDataType.Subscription,
+                            Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                            GroupKey = GroupKey,
+                            TournamentId = model.TTournamentKey,
+                            GameTypeKey = model.TGameTypeKey,
+                            MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
+                        };
+                        var token = PaymentTokenHelper.Encode(paymentData);
+                        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
+                    }
                     break;
             }
         }
@@ -914,25 +978,40 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// 
+        /// Lookup PaymentRecord by Stripe session ID (exact match)
+        /// Used for post-checkout redirect to find the created group
         /// </summary>
-        /// <returns></returns>
-        private async Task GroupToTournamentPayAndJoinMethodAsync(string pathToPaymentOption)
+        /// <param name="sessionId">The Stripe checkout session ID</param>
+        /// <returns>PaymentRecord if found, null otherwise</returns>
+        private async Task<PaymentRecord?> LookupPaymentRecordBySessionId(string sessionId)
         {
-            WarningMessage = string.Empty;
-            await vmGroupJoinToTournament.SaveAsync();
+            var query = new PaymentRecordListQueryPageObject
+            {
+                Skip = 0,
+                Take = 1,
+                StripeIdSearchTerm = sessionId
+            };
 
-            if (vmGroupJoinToTournament.Exception is null)
+            var jsonData = JsonConvert.SerializeObject(query);
+            await vmPaymentRecordList.RefreshAsync(() => paymentRecordListPortal.FetchAsync(jsonData, ""));
+
+            return vmPaymentRecordList.Model?.FirstOrDefault();
+        }
+
+        /// <summary>
+        /// Navigate to subscription payment page with Base64URL token
+        /// Used when subscription has expired
+        /// </summary>
+        private void NavigateToSubscriptionPayment()
+        {
+            var paymentData = new PaymentSessionData
             {
-                Logger.LogInformation("GroupToTournament saved successfully.");
-                NavigationManagerInstance.NavigateTo(pathToPaymentOption);
-            }
-            else
-            {
-                Logger.LogError(vmGroupJoinToTournament.Exception, "Failed to save GroupToTournament.");
-                TNS.ShowError(
-                    $"Failed to save GroupToTournament.{vmGroupJoinToTournament.ViewModelErrorText}");
-            }
+                Type = PaymentDataType.Subscription,
+                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                GroupKey = GroupKey
+            };
+            var token = PaymentTokenHelper.Encode(paymentData);
+            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
         }
     }
 }

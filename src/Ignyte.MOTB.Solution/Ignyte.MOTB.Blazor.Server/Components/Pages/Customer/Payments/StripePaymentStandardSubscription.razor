@@ -1,8 +1,10 @@
-@page "/customer/stripePaymentStandard/{GroupKey:guid}"
+@page "/customer/stripePayment/Subscription"
 @attribute [Authorize(Roles = "Customer")]
+@rendermode InteractiveServer
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Server.Resources
+@using Ignyte.MOTB.RazorComponents.SharedClasses
 @inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.StripePlans
 @inherits CustomComponentBase;
@@ -18,7 +20,7 @@
 
 <PageTitle>@Localizer["Payment_StandardSubscription_Title"]</PageTitle>
 
-@if (SubscriptionPrice != null && vmGroup.Model != null && vmStripePlan.Model != null)
+@if (SubscriptionPrice != null && vmStripePlan.Model != null) 
 {
     <TelerikRootComponent>
         <section class="individual-group-table-section">
@@ -27,7 +29,8 @@
                 <div class="row align-items-center">
                     <div class="col-md-12 mb-5">
                         <div class="individual-group-section-title">
-                            <h4>@string.Format(Localizer["Payment_GroupSubscriptionLabel"], vmGroup.Model.Name)</h4>
+                            @* <h4>@string.Format(Localizer["Payment_GroupSubscriptionLabel"], vmGroup.Model.Name)</h4> *@
+                            <h4>@string.Format(Localizer["Payment_GroupSubscriptionLabel"], GroupName)</h4>
                             <span>@Localizer["Payment_YearlySubscription_Description"]</span>
                         </div>
                     </div>
@@ -51,7 +54,7 @@
                             </div>
                             <div class="col-md-12 mb-1">
                                 <div class="group-create-cancel-create-btn mt-4-025">
-                                    <a class="cancel-btn mx-0 w-100-down-md" title="@Localizer["Button_Cancel_Title"]" href="/customer/dashboard">@Localizer["Button_Cancel"]</a>
+                                    <a class="cancel-btn mx-0 w-100-down-md" title="@Localizer["Button_Cancel_Title"]" @onclick="PaymentCancelled">@Localizer["Button_Cancel"]</a>
                                 </div>
                             </div>
 

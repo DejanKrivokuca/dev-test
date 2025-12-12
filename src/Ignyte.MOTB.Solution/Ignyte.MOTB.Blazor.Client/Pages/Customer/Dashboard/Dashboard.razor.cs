@@ -18,6 +18,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
         [SupplyParameterFromQuery(Name = "successDelete")]
         public bool SuccessDelete { get; set; } = false;
 
+
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "paymentCancelled")]
+        public bool PaymentCancelled { get; set; } = false;
+
         private AuthenticationState authState = null!;
         private string _renderMode = "unknown";
         private Guid currentUserId = Guid.Empty;
@@ -87,6 +92,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
                     if (SuccessDelete)
                     {
                         TNS.ShowSuccess("Successfully delete group");
+                    }
+
+                    if (PaymentCancelled)
+                    {
+                        TNS.ShowInfo("Did not create group, payment process cancelled");
                     }
                 }
             }

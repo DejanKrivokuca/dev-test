@@ -1,4 +1,5 @@
 @page "/customer/editgroup/{GroupKey:guid}"
+@page "/customer/editgroup/checkout-success"
 @attribute [Authorize(Roles = "Customer")]
 @inherits CustomComponentBase
 
@@ -284,7 +285,7 @@ else
     {
         @if (_isLeader)
         {
-            NavigationManagerInstance.NavigateTo($"/customer/stripePaymentStandard/{GroupKey}");
+            NavigateToSubscriptionPayment();
         }
         else
         {

@@ -1,6 +1,8 @@
 ﻿using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.Settings;
+using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
@@ -17,8 +19,10 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         private readonly IConfiguration _configuration;
         private readonly ILogger<StripeController> _logger;
         private readonly IGroupDal _groupDal;
+        private readonly IGroupToTournamentDal _groupToTournamentDal;
         private readonly IPaymentRecordDal _paymentRecordDal;
         private readonly ISettingDal _settingDal;
+        private readonly IUserDal _userDal;
         private Guid? StripePlanKey { get; set; } = null;
 
 
@@ -30,13 +34,15 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
             [Constants.StripeExtensions.Type.PerTournamentFee] = Constants.Settings.StripePlanStandardPerTournamentFeeKey
         };
 
-        public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal, IPaymentRecordDal paymentRecordDal, ISettingDal settingDal)
+        public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal, IGroupToTournamentDal groupToTournamentDal, IPaymentRecordDal paymentRecordDal, ISettingDal settingDal, IUserDal userDal)
         {
             _configuration = configuration;
             _logger = logger;
             _groupDal = groupDal;
+            _groupToTournamentDal = groupToTournamentDal;
             _paymentRecordDal = paymentRecordDal;
             _settingDal = settingDal;
+            _userDal = userDal;
         }
 
         [HttpPost("webhooks")]
@@ -60,8 +66,14 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                     if (session?.Metadata != null)
                     {
                         var groupIdString = GetMetadataValue(session, GroupIDKey);
+                        var groupNameString = GetMetadataValue(session, GroupName);
+                        var shortGroupNameString = GetMetadataValue(session, ShortGroupName);
+                        var groupOperationString = GetMetadataValue(session, GroupOperation);
                         var userIdString = GetMetadataValue(session, UserIDKey);
                         var tournamentIdListString = GetMetadataValue(session, TournamentIDListKey);
+                        var tournamentIdString = GetMetadataValue(session, TournamentIDKey);
+                        var gameTypeKeyString = GetMetadataValue(session, TGameTypeKey);
+                        var maxEntriesPerPlayerString = GetMetadataValue(session, MaxEntriesPerPlayer);
                         var subscriptionTypeString = GetMetadataValue(session, SubscriptionTypeKey);
                         var paymentTypeString = GetMetadataValue(session, PaymentTypeKey);
 
@@ -71,20 +83,83 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                             tournamentIdList = JsonConvert.DeserializeObject<List<Guid>>(tournamentIdListString);
                         }
 
-                        var groupId = Guid.Parse(groupIdString);
+                        // Parse groupOperation and userId FIRST (before trying to parse GroupId)
+                        var groupOperation = int.Parse(groupOperationString);
                         var userId = Guid.Parse(userIdString);
 
                         var paymentType = string.IsNullOrEmpty(paymentTypeString) ? PaymentType.Unknown :
                             Enum.TryParse<PaymentType>(paymentTypeString, out var parsedType) ? parsedType :
                             PaymentType.Unknown;
-                        var groupToUnlock = await _groupDal.FetchAsync(groupId);
 
-                        var stripeId = session.Mode switch
+                        // Handle group based on operation type
+                        GroupDTO? groupToUnlock = null;
+                        Guid groupId = Guid.Empty;
+
+                        if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit)
                         {
-                            "subscription" => session.SubscriptionId,
-                            "payment" => session.Id, // For one-time payments, use the session ID directly
-                            _ => session.Id
-                        };
+                            // Edit existing group - parse GUID and fetch
+                            groupId = Guid.Parse(groupIdString);
+                            groupToUnlock = await _groupDal.FetchAsync(groupId);
+                        }
+                        else if (groupOperation == Constants.StripeExtensions.GroupOperations.Create)
+                        {
+                            // Get username for CreatedBy field
+                            var user = await _userDal.FetchAsync(userId);
+                            var createdByUsername = user?.Username ?? userId.ToString();
+
+                            if (paymentType == PaymentType.OneTimeFee &&
+                                subscriptionTypeString == Constants.StripeExtensions.Type.PerTournamentFee)
+                            {
+                                // PerTournamentFee: Create group with tournament association
+                                var tournamentId = string.IsNullOrEmpty(tournamentIdString) ? Guid.Empty : Guid.Parse(tournamentIdString);
+                                var gameTypeKey = string.IsNullOrEmpty(gameTypeKeyString) ? Guid.Empty : Guid.Parse(gameTypeKeyString);
+                                var maxEntries = string.IsNullOrEmpty(maxEntriesPerPlayerString) ? 1 : int.Parse(maxEntriesPerPlayerString);
+
+                                var newGroup = new GroupDTO
+                                {
+                                    Name = groupNameString,
+                                    ShortName = shortGroupNameString,
+                                    IsPublic = false,
+                                    LeaderTIdentityUserId = userId,
+                                    SubscriptionTStripePlanKey = null,  // PerTournamentFee doesn't use subscription plan
+                                    IsOfficial = false,
+                                    IsSystem = false,
+                                    CreatedBy = createdByUsername,
+                                    TTournamentKey = tournamentId,
+                                    TGameTypeKey = gameTypeKey,
+                                    MaxEntriesPerPlayer = maxEntries
+                                };
+
+                                groupToUnlock = await _groupDal.InsertPrivateGroupJoinToTournamentAsync(newGroup);
+                                groupId = groupToUnlock.Key ?? Guid.Empty;
+                                _logger.LogInformation("Created new private group (PerTournamentFee) {GroupName} with Key {GroupId} for Tournament {TournamentId} by {CreatedBy}",
+                                    groupNameString, groupId, tournamentId, createdByUsername);
+                            }
+                            else
+                            {
+                                // Standard Subscription: Create simple private group
+                                var newGroup = new GroupDTO
+                                {
+                                    Name = groupNameString,
+                                    ShortName = shortGroupNameString,
+                                    IsPublic = false,
+                                    LeaderTIdentityUserId = userId,
+                                    SubscriptionTStripePlanKey = null,  // Will be set during UpdateAsync after payment
+                                    IsOfficial = false,
+                                    IsSystem = false,
+                                    CreatedBy = createdByUsername
+                                };
+
+                                groupToUnlock = await _groupDal.InsertPrivateGroupAsync(newGroup);
+                                groupId = groupToUnlock.Key ?? Guid.Empty;
+                                _logger.LogInformation("Created new private group (Subscription) {GroupName} with Key {GroupId} by {CreatedBy}",
+                                    groupNameString, groupId, createdByUsername);
+                            }
+                        }
+
+                        // Always use session.Id (cs_*) for StripeId - enables post-checkout lookup
+                        // Note: subscription.Id (sub_*) is still available via subscription object if needed for Stripe API calls
+                        var stripeId = session.Id;
                         
                         if (StripePlanKeyDictionary.TryGetValue(subscriptionTypeString, out var settingsKey))
                         {
@@ -140,6 +215,35 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
 
                                         await _groupDal.UpdateAsync(groupToUnlock);
 
+                                        // For Standard EDIT with new tournament (upgrade scenario):
+                                        // Create GroupToTournament AFTER payment is confirmed
+                                        if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit &&
+                                            !string.IsNullOrEmpty(tournamentIdString) &&
+                                            !string.IsNullOrEmpty(gameTypeKeyString) &&
+                                            !string.IsNullOrEmpty(maxEntriesPerPlayerString))
+                                        {
+                                            var editTournamentId = Guid.Parse(tournamentIdString);
+                                            var editGameTypeKey = Guid.Parse(gameTypeKeyString);
+                                            var editMaxEntries = int.Parse(maxEntriesPerPlayerString);
+
+                                            // Get username for CreatedBy field
+                                            var user = await _userDal.FetchAsync(userId);
+                                            var createdByUsername = user?.Username ?? userId.ToString();
+
+                                            var groupToTournament = new GroupToTournamentDTO
+                                            {
+                                                TGroupKey = groupId,
+                                                TTournamentKey = editTournamentId,
+                                                TGameTypeKey = editGameTypeKey,
+                                                MaxEntriesPerPlayer = editMaxEntries,
+                                                CreatedBy = createdByUsername
+                                            };
+
+                                            await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
+                                            _logger.LogInformation("Created GroupToTournament for Standard upgrade: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
+                                                groupId, editTournamentId, createdByUsername);
+                                        }
+
                                         await InsertPaymentRecord(userId, null, groupId, paymentType, stripeId, session, 1, subscriptionItem);
                                         break;
                                     }
@@ -147,8 +251,39 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                     {
                                         groupToUnlock.IsSubscriptionActive = false;
                                         groupToUnlock.IsExtendedSubscriptionActive = false;
+                                        // PerTournamentFee doesn't use StripePlan subscription - set to null to avoid FK constraint error
+                                        groupToUnlock.SubscriptionTStripePlanKey = null;
 
                                         await _groupDal.UpdateAsync(groupToUnlock);
+
+                                        // For EDIT operation: Create GroupToTournament record AFTER payment is confirmed
+                                        // (previously this was done before payment, causing data to be saved even when payment was canceled)
+                                        if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit &&
+                                            !string.IsNullOrEmpty(tournamentIdString) &&
+                                            !string.IsNullOrEmpty(gameTypeKeyString) &&
+                                            !string.IsNullOrEmpty(maxEntriesPerPlayerString))
+                                        {
+                                            var editTournamentId = Guid.Parse(tournamentIdString);
+                                            var editGameTypeKey = Guid.Parse(gameTypeKeyString);
+                                            var editMaxEntries = int.Parse(maxEntriesPerPlayerString);
+
+                                            // Get username for CreatedBy field
+                                            var user = await _userDal.FetchAsync(userId);
+                                            var createdByUsername = user?.Username ?? userId.ToString();
+
+                                            var groupToTournament = new GroupToTournamentDTO
+                                            {
+                                                TGroupKey = groupId,
+                                                TTournamentKey = editTournamentId,
+                                                TGameTypeKey = editGameTypeKey,
+                                                MaxEntriesPerPlayer = editMaxEntries,
+                                                CreatedBy = createdByUsername
+                                            };
+
+                                            await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
+                                            _logger.LogInformation("Created GroupToTournament for EDIT operation: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
+                                                groupId, editTournamentId, createdByUsername);
+                                        }
 
                                         foreach (var tournamentId in tournamentIdList)
                                         {

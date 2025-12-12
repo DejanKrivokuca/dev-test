@@ -80,15 +80,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var gameTypes = new List<GameType>();
             if (tournament.GroupTraditionalTournament)
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Traditional).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.Traditional));
             }
             if (tournament.GroupFantasyTournament)
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.Fantasy).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.Fantasy));
             }
             if (tournament.GroupRandomPickTournament)
             {
-                gameTypes.Add(gameTypesAllList.Where(gt => gt.Key == Constants.GameTypes.RandomPick).First());
+                gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.RandomPick));
             }
             return gameTypes;
         }
@@ -289,9 +289,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         }
                         else
                         {
-                            NavigationManagerInstance
-                                .NavigateTo(
-                                    $"/customer/upgradesubscriptionfromfree/{GroupKey}?tournament={vmGroupJoinToTournament.Model.TTournamentKey}");
+                            // PerTournamentFee EDIT: Navigate directly to payment page with Base64URL encoded data
+                            // DO NOT save GroupToTournament here - it will be created in webhook after payment
+                            var model = vmGroupJoinToTournament.Model;
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.PerTournament,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = GroupKey,
+                                TournamentId = model.TTournamentKey,
+                                GameTypeKey = model.TGameTypeKey,
+                                MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
                         }
                     }
                     else

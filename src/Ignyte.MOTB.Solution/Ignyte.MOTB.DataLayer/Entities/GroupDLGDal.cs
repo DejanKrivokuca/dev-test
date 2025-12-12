@@ -104,7 +104,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// 
         /// </summary>
         /// <param name="key"></param>
-        /// <returns></returns>
+        /// <returns></returns>stripePaymentStandard
         /// <exception cref="DataNotFoundException"></exception>
         public GroupDTO Fetch(Guid key)
         {

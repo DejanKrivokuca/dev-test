@@ -627,6 +627,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
             }
 
+            // Exact match filter by Stripe session/payment ID (for post-checkout redirect)
+            if (!string.IsNullOrEmpty(paymentRecordListQueryPageObject.StripeIdSearchTerm))
+            {
+                var dbWhere = $"({TPaymentRecordFields.StripeId} = '{paymentRecordListQueryPageObject.StripeIdSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             return predict;
         }
     }

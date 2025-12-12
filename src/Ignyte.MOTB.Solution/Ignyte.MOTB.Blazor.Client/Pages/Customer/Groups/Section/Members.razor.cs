@@ -497,36 +497,43 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             return returnValue;
         }
 
-        public async Task ClickPay()
+        public Task ClickPay()
         {
             try
             {
                 switch (SelectedPricing)
                 {
                     case Constants.StripeExtensions.Type.PerTournamentFee:
-                        // standard → tournament‐level checkout
-                        if (GroupShouldJoinTournament())
+                        // PerTournamentFee: DO NOT save before payment - navigate with Base64URL encoded data
+                        // GroupToTournament will be created in webhook AFTER payment is confirmed
                         {
-                            await vmGroupJoinToTournament.SaveAsync();
-                        }
-                        
-                        if (vmGroupJoinToTournament.Exception == null)
-                        {
-                            NavigationManagerInstance
-                                .NavigateTo($"/customer/stripePaymentStandardPerTournament/{GroupKey}");
-                        }
-                        else
-                        {
-                            Logger.LogError("Group join to tournament failed: '{ExceptionObject}'",
-                                vmGroupPrivate.ViewModelErrorText);
-                            TNS.ShowError(string.Format(Localizer["Error_GroupJoinToTournamentFailed"], vmGroupJoinToTournament.ViewModelErrorText));
+                            var model = vmGroupJoinToTournament.Model;
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.PerTournament,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = GroupKey,
+                                TournamentId = model.TTournamentKey,
+                                GameTypeKey = model.TGameTypeKey,
+                                MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
                         }
                         break;
 
                     case Constants.StripeExtensions.Type.Standard:
-                        // standard → tournament‐level checkout
-                        NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentStandard/{GroupKey}");
+                        // standard → subscription checkout with Base64URL token
+                        {
+                            var paymentData = new PaymentSessionData
+                            {
+                                Type = PaymentDataType.Subscription,
+                                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                                GroupKey = GroupKey
+                            };
+                            var token = PaymentTokenHelper.Encode(paymentData);
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
+                        }
                         break;
                 }
 
@@ -537,6 +544,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error subscribing.");
                 TNS.ShowError(Localizer["Error_SubscribingFailed"]);
             }
+
+            return Task.CompletedTask;
         }
 
 

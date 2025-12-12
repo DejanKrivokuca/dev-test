@@ -1,8 +1,11 @@
-@page "/customer/stripePaymentStandardPerTournament/{GroupKey:guid}"
+@page "/customer/stripePayment/PerTournament"
 @attribute [Authorize(Roles = "Customer")]
+
+@rendermode InteractiveServer
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Server.Resources
+@using Ignyte.MOTB.RazorComponents.SharedClasses
 @inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
@@ -34,12 +37,8 @@
 
 <PageTitle>@Localizer["Payment_PerTournamentFee"]</PageTitle>
 
-@if (OneTimeFeePrice != null && 
-     vmGroup.Model != null && 
-     vmStripePlan.Model != null && 
-     vmGroupToTournamentList != null && 
-     vmActiveTournamentListForGroup != null && 
-     vmInactiveTournamentListForGroup != null)
+@if (OneTimeFeePrice != null && vmStripePlan.Model != null &&
+     (IsCreateOperation || (vmGroup.Model != null && vmActiveTournamentListForGroup != null && vmInactiveTournamentListForGroup != null)))
 {
     <TelerikRootComponent>
         <section class="individual-group-table-section">
@@ -97,7 +96,7 @@
 
                     <div class="col-md-12 mb-1">
                         <div class="group-create-cancel-create-btn mt-4-025">
-                            <a class="cancel-btn mx-0 w-100-down-md" title="@Localizer["Button_Cancel_Title"]" href="/customer/dashboard">@Localizer["Button_Cancel"]</a>
+                            <a class="cancel-btn mx-0 w-100-down-md" title="@Localizer["Button_Cancel_Title"]" @onclick="PaymentCancelled">@Localizer["Button_Cancel"]</a>
                         </div>
                     </div>
                 </div>

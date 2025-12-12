@@ -96,17 +96,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
-                        {
-                            vmGroupPrivateJoinToTournament.Model.CreatedBy = await GetUserName();
-                            await vmGroupPrivateJoinToTournament.SaveAsync();
-                        }
-                        else
+                        // For paid pricing types (Standard, PerTournamentFee), we don't save here.
+                        // Group will be created in the Stripe webhook after successful payment.
+                        // For FREE pricing, we must save now since there's no payment/webhook.
+                        if (SelectedPricing == Constants.StripeExtensions.Type.Free)
                         {
                             vmGroupPrivate.Model.CreatedBy = await GetUserName();
                             await vmGroupPrivate.SaveAsync();
                         }
-
                         break;
                     case PageOperation.Edit:
                         vmGroupPrivate.Model.LastUpdatedBy = await GetUserName();
@@ -170,7 +167,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         private void NavigateOnGroupCreate()
         {
@@ -189,18 +186,37 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     break;
 
                 case Constants.StripeExtensions.Type.PerTournamentFee:
-                    // standard → tournament‐level checkout
-                    NavigationManagerInstance.NavigateTo(
-                        $"/customer/stripePaymentStandardPerTournament/{vmGroupPrivateJoinToTournament.Model.Key}");
+                    // per-tournament-fee → checkout with group data for creation in webhook
+                    var groupData = vmGroupPrivateJoinToTournament.Model;
+                    var perTournamentData = new PaymentSessionData
+                    {
+                        Type = PaymentDataType.PerTournament,
+                        Operation = Constants.StripeExtensions.GroupOperations.Create,
+                        GroupName = groupData.Name,
+                        ShortGroupName = groupData.ShortName,
+                        TournamentId = groupData.TTournamentKey,
+                        GameTypeKey = groupData.TGameTypeKey,
+                        MaxEntriesPerPlayer = groupData.MaxEntriesPerPlayer
+                    };
+                    var perTournamentToken = PaymentTokenHelper.Encode(perTournamentData);
+                    NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={perTournamentToken}");
                     break;
 
                 case Constants.StripeExtensions.Type.Standard:
-                    // standard → tournament‐level checkout
-                    NavigationManagerInstance.NavigateTo($"/customer/stripePaymentStandard/{vmGroupPrivate.Model.Key}");
+                    // standard subscription → checkout with group name and short name (create route)
+                    var subscriptionData = new PaymentSessionData
+                    {
+                        Type = PaymentDataType.Subscription,
+                        Operation = Constants.StripeExtensions.GroupOperations.Create,
+                        GroupName = vmGroupPrivate.Model.Name,
+                        ShortGroupName = vmGroupPrivate.Model.ShortName
+                    };
+                    var subscriptionToken = PaymentTokenHelper.Encode(subscriptionData);
+                    NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={subscriptionToken}");
                     break;
 
                 case Constants.StripeExtensions.Type.Extended:
-                    // extended → yearly checkout
+                    // extended → yearly checkout (obsolete, but keep for backward compatibility)
                     NavigationManagerInstance.NavigateTo($"/customer/stripePaymentExtended/{vmGroupPrivate.Model.Key}");
                     break;
             }
