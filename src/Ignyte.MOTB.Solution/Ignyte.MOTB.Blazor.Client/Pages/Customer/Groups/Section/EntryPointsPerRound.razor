@@ -38,7 +38,7 @@ else
 {
 
     <div class="chart-wrapper">
-        <TelerikChart>
+      <TelerikChart>
             <ChartSeriesItems>
                 @foreach (var item in SeriesList)
                 {
@@ -48,8 +48,18 @@ else
             </ChartSeriesItems>
 
             <ChartCategoryAxes>
-                <ChartCategoryAxis Categories="@_xAxisItems"></ChartCategoryAxis>
+                <ChartCategoryAxis Categories="@_xAxisItems" Color="#91959940">
+                    <ChartCategoryAxisMajorGridLines Color="#91959940" Width="1" />
+                    <ChartCategoryAxisLabels Color="#919599" />
+                </ChartCategoryAxis>
             </ChartCategoryAxes>
+
+            <ChartValueAxes>
+                <ChartValueAxis MajorUnit="1" Color="#91959940">
+                    <ChartValueAxisMajorGridLines Color="#91959940" Width="1" />
+                    <ChartValueAxisLabels Color="#919599" Format="{0:n0}" />
+                </ChartValueAxis>
+            </ChartValueAxes>
 
             <ChartTitle Text="@Localizer["Section_PointsPerRound"]"></ChartTitle>
             <ChartLegend Position="ChartLegendPosition.Right">

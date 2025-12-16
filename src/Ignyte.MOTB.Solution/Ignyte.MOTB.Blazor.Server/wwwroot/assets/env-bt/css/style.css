@@ -4561,13 +4561,13 @@ select option:hover {
     font-size: 24px;
 }
 
-/*.chart-wrapper div.k-chart {
-    --kendo-chart-bg: var(--col-gray-form-control);
+.chart-wrapper div.k-chart {
+    --kendo-chart-bg: var(--col-darker-gray);
     --kendo-chart-text: var(--col-white);
     --kendo-chart-series-1: var(--col-white);
     --kendo-color-surface: var(--col-darker-gray);
     color: var(--col-white);
-}*/
+}
 
 /* tournament-entry-desktop css end*/
 
