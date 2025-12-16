@@ -5433,6 +5433,10 @@ h6.group-subtitle {
         margin-bottom: 0px;
     }
 
+textarea.contact-textarea, .contact-textarea {
+    min-height: 180px;
+}
+
 .chatbox-user-total-section {
     display: flex;
     align-items: center;
@@ -7648,9 +7652,9 @@ h6.group-subtitle {
 
 .section-title {
     font-size: 18px;
-    color: #333;
+    color: var(--col-lightest-gray);
     margin-bottom: 20px;
-    border-bottom: 2px solid #ff6600;
+    border-bottom: 2px solid var(--col-basic);
     padding-bottom: 5px;
 }
 
@@ -7673,7 +7677,7 @@ h6.group-subtitle {
     .form-group label {
         margin-bottom: 5px;
         font-weight: bold;
-        color: #333;
+        color: var(--col-lightest-gray);
         font-size: 14px;
     }
 
@@ -7770,7 +7774,7 @@ h6.group-subtitle {
 }
 
 .contact-value {
-    color: #666;
+    color: var(--col-white);
     font-size: 13px;
     line-height: 1.4;
 }
@@ -8173,6 +8177,33 @@ ul.blue-dot {
     border-radius: 1rem !important
 }
 
+.min-w-180 {
+    min-width: 180px !important;
+}
+
+.z-0 {
+    z-index: 0 !important;
+}
+
+.z-1 {
+    z-index: 1 !important;
+}
+
+.z-2 {
+    z-index: 2 !important;
+}
+
+.z-3 {
+    z-index: 3 !important;
+}
+
+.z-4 {
+    z-index: 4 !important;
+}
+
+.z-5 {
+    z-index: 5 !important;
+}
 
 .cursor-pointer-blue-line:hover {
     border-color: var(--col-basic-secondary-lighter) !important;
@@ -8472,6 +8503,18 @@ ul.blue-dot {
     background: var(--col-basic);
     border-color: var(--col-basic);
 }
+
+.btn.ico-l {
+    position: relative;
+    padding-left: 32px !important;
+}
+
+    .btn.ico-l .ico, i {
+        position: absolute;
+        top: 50%;
+        left: 9px;
+        transform: translateY(-50%);
+    }
 
 .text-primary {
     color: var(--col-basic) !important;

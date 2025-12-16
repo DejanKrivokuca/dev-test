@@ -5315,6 +5315,10 @@ h6.group-subtitle {
         margin-bottom: 0px;
     }
 
+textarea.contact-textarea, .contact-textarea {
+    min-height: 180px;
+}
+
 .chatbox-user-total-section {
     display: flex;
     align-items: center;
@@ -7580,7 +7584,7 @@ h6.group-subtitle {
     font-size: 18px;
     color: #333;
     margin-bottom: 20px;
-    border-bottom: 2px solid #ff6600;
+    border-bottom: 2px solid #4bbaf2;
     padding-bottom: 5px;
 }
 
@@ -8116,6 +8120,10 @@ ul.blue-dot {
     border-radius: 1rem !important
 }
 
+.min-w-180 {
+    min-width: 180px !important;
+}
+
 .z-0 {
     z-index: 0 !important;
 }
@@ -8365,6 +8373,18 @@ ul.blue-dot {
         background: #008cd6;
         border-color: #008cd6;
     }
+
+.btn.ico-l {
+    position: relative;
+    padding-left:32px !important;
+}
+
+.btn.ico-l .ico, i {
+    position: absolute;
+    top: 50%;
+    left:9px;
+    transform: translateY(-50%);
+}
 
     .text-primary {
         color: #008cd6 !important;

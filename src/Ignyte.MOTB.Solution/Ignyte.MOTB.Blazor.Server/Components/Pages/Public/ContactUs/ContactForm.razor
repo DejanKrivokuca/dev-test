@@ -21,8 +21,6 @@
 
     <EditForm Model="@ContactModelData" OnValidSubmit="@HandleSubmit">
         <DataAnnotationsValidator/>
-        <ValidationSummary/>
-
         <div class="form-row">
             <div class="form-group">
                 <label for="name">@Localizer["Contact_Form_Name"]</label>
@@ -38,13 +36,14 @@
         <div class="form-row">
             <div class="form-group full-width">
                 <label for="message">@Localizer["Contact_Form_Message"]</label>
-                <InputTextArea @bind-Value="ContactModelData.Message" id="message" class="form-control"/>
+                <InputTextArea @bind-Value="ContactModelData.Message" id="message" rows="10" class="form-control contact-textarea" />
                 <ValidationMessage For="() => ContactModelData.Message"/>
             </div>
         </div>
 
-        <div class="form-row">
-            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary" disabled="@_isSubmitting">
+        <div class="form-row text-center justify-content-center">
+            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@_isSubmitting">
+                <i class="fa-solid fa-paper-plane-top fa-sm"></i>
                 @if (_isSubmitting)
                 {
                     <span class="spinner"></span>
@@ -62,8 +61,6 @@ else
 {
     <EditForm Model="@ContactModelData" OnValidSubmit="@HandleSubmit">
         <DataAnnotationsValidator />
-        <ValidationSummary />
-
         <div class="form-row">
             <div class="form-group">
                 <label for="name">@Localizer["Contact_Form_Name"]</label>
@@ -119,13 +116,14 @@ else
         <div class="form-row">
             <div class="form-group full-width">
                 <label for="message">@Localizer["Contact_Form_Message"]</label>
-                <InputTextArea @bind-Value="ContactModelData.Message" id="message" class="form-control" />
+                <InputTextArea @bind-Value="ContactModelData.Message" id="message" rows="10" class="form-control contact-textarea" />
                 <ValidationMessage For="() => ContactModelData.Message" />
             </div>
         </div>
 
-        <div class="form-row">
-            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary" disabled="@_isSubmitting">
+        <div class="form-row text-center justify-content-center">
+            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@_isSubmitting">
+                <i class="fa-solid fa-paper-plane-top fa-sm"></i>
                 @if (_isSubmitting)
                 {
                     <span class="spinner"></span>
