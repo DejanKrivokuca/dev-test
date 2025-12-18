@@ -1,16 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
-
   <PropertyGroup>
     <TargetFramework>net9.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-
-
   <ItemGroup>
     <SupportedPlatform Include="browser" />
   </ItemGroup>
-
   <ItemGroup>
     <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.7" />
     <PackageReference Include="Ignyte.AddressDataTree" Version="6.0.7" />
@@ -21,13 +17,13 @@
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.6" />
     <PackageReference Include="Microsoft.Extensions.Localization" Version="9.0.0" />
     <PackageReference Include="System.Text.Json" Version="9.0.6" />
-    <PackageReference Include="Telerik.UI.for.Blazor" Version="9.0.0" PrivateAssets="none" />
+    <PackageReference Include="Telerik.UI.for.Blazor">
+      <Version>12.0.0</Version>
+    </PackageReference>
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <Content Update="CSLA\MaskedInputWithPlaceholder.razor">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
@@ -45,9 +41,7 @@
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </Content>
   </ItemGroup>
-
   <ItemGroup>
     <None Include="wwwroot\Icons\shield-crossed-out.png" />
   </ItemGroup>
-
 </Project>

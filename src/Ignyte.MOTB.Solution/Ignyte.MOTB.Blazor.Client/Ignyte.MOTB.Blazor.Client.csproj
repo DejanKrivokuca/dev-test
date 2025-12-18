@@ -1,17 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
-
-    <PropertyGroup>
-        <TargetFramework>net9.0-windows</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-        <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
-        <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
-        <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
-        <AssemblyVersion>0.9.9.4</AssemblyVersion>
-        <FileVersion>$(AssemblyVersion)</FileVersion>
-        <ScopedCssEnabled>true</ScopedCssEnabled>
-    </PropertyGroup>
-
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+    <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AssemblyVersion>0.9.9.4</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <ScopedCssEnabled>true</ScopedCssEnabled>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.6" />
@@ -31,12 +29,12 @@
     <PackageReference Include="Stripe.net" Version="50.0.0" />
     <PackageReference Include="System.Private.Uri" Version="4.3.2" />
     <PackageReference Include="System.Text.Json" Version="9.0.6" />
-    <PackageReference Include="Telerik.UI.for.Blazor" Version="9.0.0" PrivateAssets="none" />
+    <PackageReference Include="Telerik.UI.for.Blazor">
+      <Version>12.0.0</Version>
+    </PackageReference>
   </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
-        <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
-    </ItemGroup>
-
+  <ItemGroup>
+    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
+  </ItemGroup>
 </Project>

@@ -1,81 +1,75 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
-    <PropertyGroup>
-        <TargetFramework>net9.0-windows</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <UserSecretsId>f7a03ac5-ecf2-4050-9bf9-82d211a9046e</UserSecretsId>
-        <AssemblyVersion>0.9.9.4</AssemblyVersion>
-        <FileVersion>$(AssemblyVersion)</FileVersion>
-        <ScopedCssEnabled>true</ScopedCssEnabled>
-        <NeutralLanguage>af-NA</NeutralLanguage>
-    </PropertyGroup>
-
-    <ItemGroup>
-      <Compile Remove="wwwroot\lib\**" />
-      <Content Remove="wwwroot\lib\**" />
-      <EmbeddedResource Remove="wwwroot\lib\**" />
-      <None Remove="wwwroot\lib\**" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <PackageReference Include="OpenAI" Version="2.5.0" />
-        <ProjectReference Include="..\Ignyte.MOTB.Blazor.Client\Ignyte.MOTB.Blazor.Client.csproj" />
-        <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
-        <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
-        <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
-        <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
-        <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.6" />
-        <PackageReference Include="Azure.Identity" Version="1.14.0" />
-        <PackageReference Include="Csla" Version="8.2.7" />
-        <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
-        <PackageReference Include="Csla.Blazor" Version="8.2.7" />
-        <PackageReference Include="SendGrid" Version="9.29.3" />
-        <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
-        <PackageReference Include="Serilog.Enrichers.AspNetCore" Version="1.0.0" />
-        <PackageReference Include="Serilog.Enrichers.HttpContext" Version="8.0.9" />
-        <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="8.2.0" />
-        <PackageReference Include="Serilog.Sinks.Seq" Version="9.0.0" />
-        <PackageReference Include="Stripe.net" Version="50.0.0" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <Folder Include="Resources\" />
-        <Folder Include="wwwroot\assets\env-motb\" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <Compile Update="Properties\Resources.Designer.cs">
-            <DesignTime>True</DesignTime>
-            <AutoGen>True</AutoGen>
-            <DependentUpon>Resources.resx</DependentUpon>
-        </Compile>
-    </ItemGroup>
-
-    <ItemGroup>
-        <Content Update="Components\Pages\Public\Users\EditUserSecure.razor">
-            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-        </Content>
-        <Content Update="wwwroot\assets\js\map.js">
-          <SubType>Code</SubType>
-        </Content>
-    </ItemGroup>
-
-    <ItemGroup>
-        <EmbeddedResource Update="Properties\Resources.resx">
-            <Generator>ResXFileCodeGenerator</Generator>
-            <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-        </EmbeddedResource>
-    </ItemGroup>
-
-    <ItemGroup>
-        <None Update="EmailTemplates\ConfirmationEmail.html">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </None>
-        <None Update="EmailTemplates\ResetPasswordEmail.html">
-            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </None>
-    </ItemGroup>
-
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>f7a03ac5-ecf2-4050-9bf9-82d211a9046e</UserSecretsId>
+    <AssemblyVersion>0.9.9.4</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <ScopedCssEnabled>true</ScopedCssEnabled>
+    <NeutralLanguage>af-NA</NeutralLanguage>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="wwwroot\lib\**" />
+    <Content Remove="wwwroot\lib\**" />
+    <EmbeddedResource Remove="wwwroot\lib\**" />
+    <None Remove="wwwroot\lib\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenAI" Version="2.5.0" />
+    <PackageReference Include="Telerik.UI.for.Blazor" Version="12.0.0">
+      <PrivateAssets>none</PrivateAssets>
+    </PackageReference>
+    <ProjectReference Include="..\Ignyte.MOTB.Blazor.Client\Ignyte.MOTB.Blazor.Client.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.DataLayer\Ignyte.MOTB.DataLayer.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
+    <ProjectReference Include="..\Ignyte.MOTB.DataAccess\Ignyte.MOTB.DataAccess.csproj" />
+    <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="9.0.6" />
+    <PackageReference Include="Azure.Identity" Version="1.14.0" />
+    <PackageReference Include="Csla" Version="8.2.7" />
+    <PackageReference Include="Csla.AspNetCore" Version="8.2.7" />
+    <PackageReference Include="Csla.Blazor" Version="8.2.7" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Enrichers.AspNetCore" Version="1.0.0" />
+    <PackageReference Include="Serilog.Enrichers.HttpContext" Version="8.0.9" />
+    <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="8.2.0" />
+    <PackageReference Include="Serilog.Sinks.Seq" Version="9.0.0" />
+    <PackageReference Include="Stripe.net" Version="50.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\" />
+    <Folder Include="wwwroot\assets\env-motb\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Components\Pages\Public\Users\EditUserSecure.razor">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="wwwroot\assets\js\map.js">
+      <SubType>Code</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="EmailTemplates\ConfirmationEmail.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="EmailTemplates\ResetPasswordEmail.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
