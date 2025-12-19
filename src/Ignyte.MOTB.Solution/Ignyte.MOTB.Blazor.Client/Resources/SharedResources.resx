@@ -4125,4 +4125,11 @@
   <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
     <value>Total entries</value>
   </data>
+  <data name="Tournament_Tournament" xml:space="preserve">
+    <value>Tournament</value>
+    <comment>Tournament</comment>
+  </data>
+  <data name="Tournament_BackToTournament" xml:space="preserve">
+    <value>Back to Tournament</value>
+  </data>
 </root>

@@ -4125,4 +4125,10 @@
   <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
     <value>Ukupno unosa</value>
   </data>
+  <data name="Tournament_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="Tournament_BackToTournament" xml:space="preserve">
+    <value>Nazad na turnir</value>
+  </data>
 </root>

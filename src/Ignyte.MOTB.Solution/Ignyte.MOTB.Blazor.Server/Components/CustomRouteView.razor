@@ -23,7 +23,11 @@
             {
                 return typeof(MainLayoutCustomer); // Use MainLayoutCustomer for URLs containing /customer
             }
-            else if (uri.Contains("/about", StringComparison.OrdinalIgnoreCase) || uri.Contains("/howtoplay", StringComparison.OrdinalIgnoreCase) || uri == NavigationManagerInstance.BaseUri)
+            else if (uri.Contains("/about", StringComparison.OrdinalIgnoreCase) ||
+                    uri.Contains("/howtoplay", StringComparison.OrdinalIgnoreCase) ||
+                    uri.Contains("/termsandconditions", StringComparison.OrdinalIgnoreCase) ||
+                    uri.Contains("/privacypolicy", StringComparison.OrdinalIgnoreCase) ||
+                    uri == NavigationManagerInstance.BaseUri)
             {
                 return typeof(MainLayoutPublic); // Use MainLayoutPublic for URLs containing /about, /howtoplay, or the base URL
             }
