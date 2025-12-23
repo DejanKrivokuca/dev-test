@@ -2826,34 +2826,34 @@ body > .main-wrapper {
     min-width: 60px;
 }
 
-.language-btn-group > .btn > img {
-    margin-left: 5px;
-}
+    .language-btn-group > .btn > img {
+        margin-left: 5px;
+    }
 
 .dropdown.menu-languages .dropdown-toggle > img {
     margin-left: 3px;
 }
 
-    .language-btn-group > .btn:hover,
-    .language-btn-group > .btn:active,
-    .language-btn-group > .btn.active {
-        border-color: var(--col-gray-form-control-lighter-10);
-        background-color: var(--col-darker-gray-mid);
-        box-shadow: none !important;
-        color: var(--col-white);
-    }
+.language-btn-group > .btn:hover,
+.language-btn-group > .btn:active,
+.language-btn-group > .btn.active {
+    border-color: var(--col-gray-form-control-lighter-10);
+    background-color: var(--col-darker-gray-mid);
+    box-shadow: none !important;
+    color: var(--col-white);
+}
 
-    .language-btn-group > .btn.active {
-        border-color: var(--col-basic);
-        background-color: var(--col-darkest-gray);
-    }
+.language-btn-group > .btn.active {
+    border-color: var(--col-basic);
+    background-color: var(--col-darkest-gray);
+}
 
-    @media (max-width: 1199.98px) {
-        .language-btn-group.justify-content-between.for-mobile,
-        .language-btn-group.justify-content-center.for-mobile {
-            display: flex !important;
-        }
+@media (max-width: 1199.98px) {
+    .language-btn-group.justify-content-between.for-mobile,
+    .language-btn-group.justify-content-center.for-mobile {
+        display: flex !important;
     }
+}
 
 /* Languages end */
 
@@ -4691,12 +4691,17 @@ select option:hover {
 @media (min-width: 1200px) {
     .official-tournament-dashboard-group-card {
         display: flex;
-        height: 100%;
     }
 }
 
 .my-group-row .official-tournament-dashboard-group-card {
     height: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .my-group-row .official-tournament-dashboard-group-card {
+        height: 100%;
+    }
 }
 
 .official-tournament-dashboard-group-card a {
@@ -4908,6 +4913,7 @@ select option:hover {
 
 .my-group-row {
     margin: 0;
+    justify-content: center;
 }
 
     .my-group-row .official-tournament-dashboard-icon-number-section {
@@ -4992,7 +4998,7 @@ select option:hover {
 
     .my-group-row {
         margin: 0 -8px;
-        height: calc(100vh - 550px);
+        height: calc(100vh - 535px);
         padding: 10px;
         scrollbar-width: thin;
         border: 1px solid var(--col-darker-gray);
@@ -5000,6 +5006,9 @@ select option:hover {
         overflow: auto;
         overflow-x: hidden;
         background-color: var(--col-dark-gray-mid);
+        flex-direction: column;
+        justify-content: start;
+        flex-wrap: nowrap;
     }
 
     .official-tournament-scroller {
@@ -7904,6 +7913,133 @@ html body .check-red, html body div .check-red, .check-red {
 html body .check-blue, html body div .check-blue, .check-blue {
     border: solid 3px blue !important;
 }
+
+.custom-dropdown {
+    border-color: #dcdde3;
+    background-color: var(--col-gray-form-control);
+    border-radius: 9px;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--col-white);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.025);
+    border-color: var(--col-gray-form-control);
+}
+
+    .custom-dropdown:hover, .custom-dropdown:focus {
+        border-color: var(--col-basic);
+        background-color: var(--col-gray-form-control);
+    }
+
+    .custom-dropdown:focus {
+        border-color: var(--col-basic-dark);
+    }
+
+    .custom-dropdown.rounded-sm {
+        border-radius: 3px !important;
+    }
+
+    .custom-dropdown.rounded-md {
+        border-radius: 6px !important;
+    }
+
+    .custom-dropdown.rounded-xl {
+        border-radius: 9px !important;
+    }
+
+    .custom-dropdown .k-input-inner {
+        padding: 5px 10px;
+        height: 46px;
+    }
+
+    .custom-dropdown .k-button-icon.k-icon svg {
+        display: none;
+    }
+
+    .custom-dropdown .k-button-icon.k-icon {
+        position: relative;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .custom-dropdown .k-button-icon.k-icon::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23008aa8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: 100%;
+        }
+
+    .custom-dropdown.k-dropdownlist[aria-expanded="true"] .k-button-icon.k-icon {
+        transform: rotate(180deg);
+        border-color: #4bb8ef;
+    }
+
+    .custom-dropdown .k-input-button {
+        width: 30px;
+        padding-left: 0;
+        justify-content: start;
+    }
+
+.k-animation-container.custom-dropdown-popup .k-popup {
+    height: auto !important;
+    max-height: calc(100vh - 260px) !important;
+    border: 0;
+    margin-top: 2px;
+    background-color: var(--col-gray-form-control);
+}
+
+        .k-animation-container.custom-dropdown-popup .k-popup .k-list-scroller {
+            min-height: initial !important;
+            max-height: initial !important;
+            height: auto !important;
+            background-color: var(--col-gray-form-control);
+        }
+
+        .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content {
+            padding: 2px;
+            background-color: var(--col-gray-form-control);
+        }
+
+
+            .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item {
+                background: var(--col-gray-form-control);
+                padding: 3px;
+                box-shadow: none;
+            }
+
+                .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item.k-selected {
+                    background: var(--col-gray-form-control);
+                }
+
+                .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item .k-list-item-text {
+                    display: block;
+                    border-radius: 4px;
+                    padding: 7px 10px;
+                    transition: all 0.2s ease-in-out;
+                    background-color: var(--col-darker-gray);
+                    color: var(--col-white);
+                }
+
+                .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item:hover .k-list-item-text {
+                    background-color: var(--col-basic);
+                }
+
+                .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item:active .k-list-item-text {
+                    background-color: var(--col-basic);
+                    color: var(--col-white);
+                }
+
+                .k-animation-container.custom-dropdown-popup .k-popup .k-list .k-list-content .k-list-ul .k-list-item.k-selected .k-list-item-text {
+                    background-color: var(--col-basic-dark);
+                }
+
 
 .icon-child-reset [class^="fa"] {
     position: initial;

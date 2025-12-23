@@ -37,4 +37,7 @@
     <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Pages\Public\Tournaments\Sections\" />
+  </ItemGroup>
 </Project>

@@ -10,12 +10,15 @@ using Microsoft.AspNetCore.Components;
 
 using Newtonsoft.Json;
 
+using System.Globalization;
 using System.Threading.Tasks;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
 {
     public partial class Tournaments : ComponentBase
     {
+        private sealed record DropDownOption<T>(T Value, string Text);
+
         private List<Tournament> _tournaments = [];
         private List<Sport> _sportList = [];
         private List<BracketSize> _bracketSizeList = [];
@@ -25,6 +28,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
         private int _selectedYear = -1;
         private string _selectedSport = "-1";
         private int _selectedBracketSize = -1;
+        private bool _initialFilterShown = false;
 
         private int SelectedYear
         {
@@ -55,7 +59,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
             get => _selectedBracketSize;
             set
             {
-                if(_selectedBracketSize == value) return;
+                if (_selectedBracketSize == value) return;
                 _selectedBracketSize = value;
                 _ = FilterTournamentsAsync();
             }
@@ -109,10 +113,37 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
             var jsonData = JsonConvert.SerializeObject(listQueryPageObject);
             await vmCurrent.RefreshAsync(() => tournamentListPortal.FetchAsync(jsonData, ""));
         }
-        
+
         private IEnumerable<int> GetDistinctYears()
         {
             return _tournaments.Select(t => t.DateTimeStart.Year).Distinct();
+        }
+
+        private IEnumerable<DropDownOption<int>> GetYearOptions()
+        {
+            yield return new DropDownOption<int>(-1, Localizer["Dropdown_AllYears"]);
+            foreach (var year in GetDistinctYears().OrderByDescending(y => y))
+            {
+                yield return new DropDownOption<int>(year, year.ToString(CultureInfo.InvariantCulture));
+            }
+        }
+
+        private IEnumerable<DropDownOption<string>> GetSportOptions()
+        {
+            yield return new DropDownOption<string>("-1", Localizer["Dropdown_AllSports"]);
+            foreach (var sport in _sportList.OrderBy(s => s.Name))
+            {
+                yield return new DropDownOption<string>(sport.Name, sport.Name);
+            }
+        }
+
+        private IEnumerable<DropDownOption<int>> GetBracketSizeOptions()
+        {
+            yield return new DropDownOption<int>(-1, Localizer["Dropdown_AllBracketSizes"]);
+            foreach (var bracketSize in _bracketSizeList.OrderBy(bs => bs.Size))
+            {
+                yield return new DropDownOption<int>(bracketSize.Size, bracketSize.Size.ToString(CultureInfo.InvariantCulture));
+            }
         }
 
         protected override async Task OnInitializedAsync()
@@ -130,20 +161,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
                 {
                     IsInteractive = true;
 
-                    (Task<SportList> task1, Task<BracketSizeList> task2, Task<TournamentList> task3) tasks = 
+                    (Task<SportList> task1, Task<BracketSizeList> task2, Task<TournamentList> task3) tasks =
                     (
                         sportListPortal.FetchAsync(),
                         bracketSizeListPortal.FetchAsync(),
                         tournamentListPortal.FetchAsync()
                     );
 
-                    await Task.WhenAll(tasks.task1, tasks.task2, tasks.task3 );
-                    
+                    await Task.WhenAll(tasks.task1, tasks.task2, tasks.task3);
+
                     _sportList = tasks.task1.Result.ToList();
                     _bracketSizeList = tasks.task2.Result.ToList();
                     _tournaments = tasks.task3.Result.ToList();
 
                     await (BuildAndRefreshCurrentTournamentQuery(), BuildAndRefreshPastTournamentsQuery());
+                    _initialFilterShown = vmCurrent.Model.Any() || vmPast.Model.Any();
                 }
             }
             catch (Exception ex)
@@ -163,13 +195,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
             SelectedYear = -1;
             SelectedSport = "-1";
             SelectedBracketSize = -1;
-            
+
             await FilterTournamentsAsync();
         }
 
+        /// <summary>
+        /// Filters should be shown if there are any tournaments in current or past lists, without any filters applied.
+        /// </summary>
+        /// <returns></returns>
         private bool ShowFilters()
         {
-            return vmCurrent.Model.Any() || vmPast.Model.Any();
+            return _initialFilterShown;
         }
     }
 }
