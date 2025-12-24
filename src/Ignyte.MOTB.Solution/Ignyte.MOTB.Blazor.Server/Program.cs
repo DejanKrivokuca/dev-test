@@ -28,13 +28,9 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-using Serilog;
-using Serilog.Sinks.MSSqlServer;
 
 using Stripe;
 
-using System.Collections.ObjectModel;
-using System.Data;
 
 const string BlazorClientPolicy = "AllowAllOrigins";
 
@@ -213,35 +209,8 @@ builder.Services.Configure<PasswordHasherOptions>(options =>
     options.IterationCount = 250_000;
 });
 
-// Logging
-// Configure Serilog to log to the database
-var logConnectionString = builder.Configuration.GetConnectionString("LogConnection");
+builder.ConfigureSerilogLogging();
 
-var columnOptions = new ColumnOptions
-{
-    AdditionalColumns = new Collection<SqlColumn>
-    {
-        new SqlColumn { ColumnName = UserConstantsClass.UserId, DataType = SqlDbType.NVarChar, DataLength = 50 }
-    }
-};
-
-Log.Logger = new LoggerConfiguration()
-    .Enrich.FromLogContext()
-    .Enrich.With(new UserIdEnricher(new HttpContextAccessor())) // Add UserId enricher
-    .WriteTo.Console()
-    //.WriteTo.Seq("<SEQ server address>")
-    .WriteTo.MSSqlServer(
-        logConnectionString,
-        sinkOptions: new MSSqlServerSinkOptions { TableName = "Logs", AutoCreateSqlTable = true },
-        columnOptions: columnOptions
-    )
-    .CreateLogger();
-
-
-builder.Logging.ClearProviders();
-builder.Logging.AddSerilog();
-builder.Logging.AddConsole();
-builder.Logging.SetMinimumLevel(LogLevel.Debug);
 Csla.Configuration.ConfigurationManager.AppSettings["CslaLoggingEnabled"] = "true";
 
 // Register the Telerik services.
