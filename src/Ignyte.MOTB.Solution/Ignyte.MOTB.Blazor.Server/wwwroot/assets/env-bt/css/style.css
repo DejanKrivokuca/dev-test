@@ -1899,7 +1899,15 @@ body > .main-wrapper {
 /* dashboard desktop css start */
 
 .individual-group-table-section {
-    margin: 50px 0px 70px 0;
+    margin: 23px 0px;
+}
+
+.individual-bracket-section {
+    margin: 0;
+}
+
+.individual-group-table-section.group-create-entry {
+    margin-bottom: 0;
 }
 
 .individual-group-section-title h4 {
@@ -5991,7 +5999,11 @@ textarea.contact-textarea, .contact-textarea {
     }
 
     .individual-group-table-section {
-        margin: 27px 0px;
+        margin: 21px 0px;
+    }
+
+    .individual-bracket-section {
+        margin: 0;
     }
 
     .draft-team-name-text h5 {

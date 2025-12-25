@@ -99,6 +99,14 @@
         margin: 20px 0px;
     }
 
+    .individual-bracket-section {
+        margin: 0;
+    }
+
+    .individual-group-table-section.group-create-entry {
+        margin-bottom: 0;
+    }
+
     .individual-group-section-title h4 {
         font-family: 'Tw Cen MT', sans-serif;
         font-weight: bold;
