@@ -1,27 +1,26 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
 		<Nullable>enable</Nullable>
-		<TargetFramework>net9.0-windows</TargetFramework>
+		<TargetFramework>net10.0-windows</TargetFramework>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Azure.Identity" Version="1.14.0" />
-		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Extensions.Identity.Core" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="9.0.6" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-		<PackageReference Include="Npgsql" Version="9.0.3" />
-		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.8.0" />
-		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.6" />
-		<PackageReference Include="System.Data.Odbc" Version="9.0.6" />
-		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
-		<PackageReference Include="System.Data.OleDb" Version="9.0.6" />
-		<PackageReference Include="System.Text.Json" Version="9.0.6" />
+		<PackageReference Include="Azure.Identity" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.UI" />
+		<PackageReference Include="Microsoft.Data.Sqlite" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Core" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Stores" />
+		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="Npgsql" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" />
+		<PackageReference Include="System.Data.Odbc" />
+		<PackageReference Include="Microsoft.Data.SqlClient" />
+		<PackageReference Include="System.Data.OleDb" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -29,3 +28,4 @@
 	</ItemGroup>
 
 </Project>
+

@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+  </Folder>
+  <Project Path="Ignyte.MOTB.Blazor.Client/Ignyte.MOTB.Blazor.Client.csproj" />
+  <Project Path="Ignyte.MOTB.Blazor.Server/Ignyte.MOTB.Blazor.Server.csproj" />
+  <Project Path="Ignyte.MOTB.BusinessLayer/Ignyte.MOTB.BusinessLayer.csproj" />
+  <Project Path="Ignyte.MOTB.DataAccess/Ignyte.MOTB.DataAccess.csproj" />
+  <Project Path="Ignyte.MOTB.Database/Ignyte.MOTB.Database.sqlproj" Id="42bf8018-6af6-4e74-8afc-e361534b3553">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Ignyte.MOTB.DataLayer/Ignyte.MOTB.DataLayer.csproj" />
+  <Project Path="Ignyte.MOTB.RazorComponents/Ignyte.MOTB.RazorComponents.csproj" />
+  <Project Path="Ignyte.MOTB.UnitTests/Ignyte.MOTB.UnitTests.csproj" />
+</Solution>

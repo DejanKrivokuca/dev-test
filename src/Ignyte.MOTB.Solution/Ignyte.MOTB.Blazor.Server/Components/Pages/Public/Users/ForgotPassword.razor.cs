@@ -9,11 +9,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
     public partial class ForgotPassword : CustomComponentBase
     {
         [SupplyParameterFromForm]
-        private InputModel Input { get; set; } = new();
+        private InputModel? Input { get; set; }
+
+        protected override void OnInitialized() => Input ??= new();
 
         private async Task OnValidSubmitAsync()
         {
-            var user = await UserManager.FindByEmailAsync(Input.Email);
+            var user = await UserManager.FindByEmailAsync(Input!.Email);
             if (user is null || !(await UserManager.IsEmailConfirmedAsync(user)))
             {
                 // Don't reveal that the user does not exist or is not confirmed

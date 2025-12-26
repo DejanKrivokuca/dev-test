@@ -13,13 +13,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
     {
 
         [SupplyParameterFromForm]
-        private LoginModel loginModel { get; set; } = new();
+        private LoginModel? loginModel { get; set; }
 
         [Parameter]
         [SupplyParameterFromQuery(Name = "successSave")]
         public bool SuccessSave { get; set; } = false;
-        
-        
+
+
         private string? returnUrl;
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -34,7 +34,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             MessageData.AlertType = StatusMessage.AlertType.Information;
 
             var startDate = DateTime.Now;
-            var userValidation = await portal.ExecuteAsync(loginModel.Identifier, loginModel.Password);
+            var userValidation = await portal.ExecuteAsync(loginModel!.Identifier, loginModel!.Password);
             Logger.LogInformation("LOG05: Time to validate user: {TimeSpent}ms", (DateTime.Now - startDate).TotalMilliseconds);
 
             if (userValidation.IsValid)
@@ -70,7 +70,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                     // If ReturnUrl exists, redirect to it
                     if (!string.IsNullOrEmpty(returnUrl))
                     {
-                        NavigationManagerInstance.NavigateTo(returnUrl, forceLoad: true);
+                        NavigateToSafe(returnUrl, forceLoad: true);
                     }
                     else
                     {
@@ -79,20 +79,21 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                         {
                             if (principal.IsInRole("Customer"))
                             {
-                                NavigationManagerInstance.NavigateTo("/customer/dashboard");
+                                NavigateToSafe("/customer/dashboard");
+
                             }
                             else if (principal.IsInRole("Administrator"))
                             {
-                                NavigationManagerInstance.NavigateTo("/administrator/dashboard");
+                                NavigateToSafe("/administrator/dashboard");
                             }
                             else
                             {
-                                NavigationManagerInstance.NavigateTo("/login");
+                                NavigateToSafe("/login");
                             }
                         }
                         else
                         {
-                            NavigationManagerInstance.NavigateTo("/login");
+                            NavigateToSafe("/login");
                         }
                     }
                 }
@@ -101,7 +102,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             {
                 MessageData.Message = "Confirm email before login.";
                 MessageData.AlertType = StatusMessage.AlertType.Information;
-                NavigationManagerInstance.NavigateTo("/emailconfirmationneeded");
+                NavigateToSafe("/emailconfirmationneeded");
             }
             else
             {
@@ -116,8 +117,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         /// <returns></returns>
         protected override void OnInitialized()
         {
+            loginModel ??= new LoginModel();
             try
             {
+                var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
+                _renderMode = localRenderMode.ToString();
+                IsInteractive = localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive;
+
                 // Parse ReturnUrl from query parameters if present
                 var httpContext = httpContextAccessor.HttpContext;
                 if (httpContext != null && httpContext.Request.Query.TryGetValue("ReturnUrl", out var returnUrlValues))
@@ -137,6 +143,24 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         private void TogglePasswordVisibility()
         {
             isPasswordVisible = !isPasswordVisible;
+        }
+
+        private void NavigateToSafe(string uri, bool forceLoad = false)
+        {
+            if (IsInteractive)
+            {
+                NavigationManagerInstance.NavigateTo(uri, forceLoad: forceLoad);
+                return;
+            }
+
+            var httpContext = httpContextAccessor.HttpContext;
+            if (httpContext is null)
+            {
+                return;
+            }
+
+            var absoluteUri = NavigationManagerInstance.ToAbsoluteUri(uri).ToString();
+            httpContext.Response.Redirect(absoluteUri);
         }
 
         public class LoginModel

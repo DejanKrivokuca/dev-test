@@ -1,6 +1,6 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
   <PropertyGroup>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
@@ -11,33 +11,27 @@
     <ScopedCssEnabled>true</ScopedCssEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Ignyte.Blazor.RandomPickers" Version="1.0.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.6" />
-    <PackageReference Include="Csla" Version="8.2.7" />
-    <PackageReference Include="Csla.Blazor" Version="8.2.7" />
-    <PackageReference Include="Csla.Blazor.WebAssembly" Version="8.2.7" />
-    <PackageReference Include="Ignyte.AddressDataTree" Version="6.0.7" />
-    <PackageReference Include="Ignyte.TournamentBracket" Version="6.0.7" />
-    <PackageReference Include="Ignyte.TournamentBracket.Blazor" Version="6.0.7" />
-    <PackageReference Include="Ignyte.TournamentBracket.Blazor.View" Version="6.0.7" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" Version="9.0.6" />
-    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="9.0.6" />
-    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.6" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.6" />
-    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="9.0.6" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Stripe.net" Version="50.0.0" />
-    <PackageReference Include="System.Private.Uri" Version="4.3.2" />
-    <PackageReference Include="System.Text.Json" Version="9.0.6" />
-    <PackageReference Include="Telerik.UI.for.Blazor">
-      <Version>12.0.0</Version>
-    </PackageReference>
+    <PackageReference Include="Ignyte.Blazor.RandomPickers" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Csla" />
+    <PackageReference Include="Csla.Blazor" />
+    <PackageReference Include="Csla.Blazor.WebAssembly" />
+    <PackageReference Include="Ignyte.AddressDataTree" />
+    <PackageReference Include="Ignyte.TournamentBracket" />
+    <PackageReference Include="Ignyte.TournamentBracket.Blazor" />
+    <PackageReference Include="Ignyte.TournamentBracket.Blazor.View" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="Stripe.net" />
+    <PackageReference Include="Telerik.UI.for.Blazor" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Ignyte.MOTB.BusinessLayer\Ignyte.MOTB.BusinessLayer.csproj" />
     <ProjectReference Include="..\Ignyte.MOTB.RazorComponents\Ignyte.MOTB.RazorComponents.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Pages\Public\Tournaments\Sections\" />
-  </ItemGroup>
 </Project>
+

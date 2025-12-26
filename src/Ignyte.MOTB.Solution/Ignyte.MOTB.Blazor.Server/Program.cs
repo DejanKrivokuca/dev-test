@@ -235,10 +235,11 @@ else
 
 app.UseHttpsRedirection();
 
-app.UseStaticFiles();
+//app.UseStaticFiles();
+app.MapStaticAssets();
 
 // Configure Request Localization
-var supportedCultures = new[] { "en-US", "sr-Latn", "es-MX", "fr-CA"};
+var supportedCultures = new[] { "en-US", "sr-Latn", "es-MX", "fr-CA" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture("en-US")
     .AddSupportedCultures(supportedCultures)

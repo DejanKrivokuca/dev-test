@@ -33,13 +33,13 @@
                                 <ValidationSummary />
 
                                 <div class="login-form-input mb-4">
-                                    <InputText @bind-Value="loginModel.Identifier" type="text" placeholder="@Localizer["Auth_UsernameOrEmail"]" class="form-control" />
+                                    <InputText @bind-Value="loginModel!.Identifier" type="text" placeholder="@Localizer["Auth_UsernameOrEmail"]" class="form-control" />
                                 </div>
                                 <div class="login-form-input">
                                     <div class="password-show-hide-eye-icon">
                                         <span id="togglePassword" class="fa-regular fa-eye-slash field-icon toggle-password"></span>
                                     </div>
-                                    <InputText id="passwordInput" @bind-Value="loginModel.Password" type="password" placeholder="@Localizer["Auth_Password"]" class="form-control pe-4" />
+                                    <InputText id="passwordInput" @bind-Value="loginModel!.Password" type="password" placeholder="@Localizer["Auth_Password"]" class="form-control pe-4" />
                                 </div>
                                 <div class="forgot-password-checkbox">
                                     <a class="sign-up-text-button" href="/ForgotPassword">@Localizer["Auth_ForgotPassword"]</a>
