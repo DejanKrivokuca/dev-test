@@ -3,13 +3,14 @@
 OBJECT NAME : gsp_TPaymentRecord_Insert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-06-03 14:52:37
+DATE	:	2025-12-16 21:18:57
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TIdentityUserId uniqueidentifier  
 		@TGroupKey uniqueidentifier  
 		@TTournamentKey uniqueidentifier = null  
+		@TGroupToTournamentKey uniqueidentifier = null  
 		@TStripePlanKey uniqueidentifier  
 		@PaymentType varchar (20)  
 		@StripeId nvarchar(500)  
@@ -36,6 +37,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Insert]
 @TIdentityUserId uniqueidentifier , 
 @TGroupKey uniqueidentifier , 
 @TTournamentKey uniqueidentifier = null , 
+@TGroupToTournamentKey uniqueidentifier = null , 
 @TStripePlanKey uniqueidentifier , 
 @PaymentType varchar (20) , 
 @StripeId nvarchar(500) , 
@@ -83,16 +85,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TGroupToTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TGroupToTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TGroupToTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TGroupToTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TPaymentRecord]( [Key],[TIdentityUserId],[TGroupKey],[TTournamentKey],[TGroupToTournamentKey],[TStripePlanKey],[PaymentType],[StripeId],[StripeStatus],[StripeAmount],[WasSuccess],[DateTimePurchased],[SubscriptionValidTo],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@TIdentityUserId,@TGroupKey,@TTournamentKey,@TGroupToTournamentKey,@TStripePlanKey,@PaymentType,@StripeId,@StripeStatus,@StripeAmount,@WasSuccess,@DateTimePurchased,@SubscriptionValidTo,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

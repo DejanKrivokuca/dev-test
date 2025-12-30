@@ -71,20 +71,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             private set => LoadProperty(IsSubscriptionActiveProperty, value);
         }
 
-        public static readonly PropertyInfo<bool> IsExtendedSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsExtendedSubscriptionActive);
-        public bool IsExtendedSubscriptionActive
-        {
-            get => GetProperty(IsExtendedSubscriptionActiveProperty);
-            private set => LoadProperty(IsExtendedSubscriptionActiveProperty, value);
-        }
-
-        public static readonly PropertyInfo<bool> IsSubscriptionExpireNotificationActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpireNotificationActive);
-        public bool IsSubscriptionExpireNotificationActive
-        {
-            get => GetProperty(IsSubscriptionExpireNotificationActiveProperty);
-            private set => LoadProperty(IsSubscriptionExpireNotificationActiveProperty, value);
-        }
-
         public static readonly PropertyInfo<bool> AllActiveTournamentsPaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPaid);
         public bool AllActiveTournamentsPaid
         {
@@ -98,6 +84,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             get => GetProperty(NumberOfActiveTournamentsProperty);
             private set => LoadProperty(NumberOfActiveTournamentsProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> AllActiveTournamentsPerGameTypePaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPerGameTypePaid);
+        public bool AllActiveTournamentsPerGameTypePaid
+        {
+            get => GetProperty(AllActiveTournamentsPerGameTypePaidProperty);
+            private set => LoadProperty(AllActiveTournamentsPerGameTypePaidProperty, value);
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Csla;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.DataAccess.Groups;
@@ -21,7 +22,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         }
 
         [FetchChild]
-        private void Fetch(GroupDTO data)
+        private void Fetch(GroupDTO data, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             Key = data.Key;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
@@ -37,20 +38,32 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             IsOfficial = data.IsOfficial;
             IsSystem = data.IsSystem;
             IsSubscriptionActive = data.IsSubscriptionActive;
-            IsExtendedSubscriptionActive = data.IsExtendedSubscriptionActive;
-            IsSubscriptionExpireNotificationActive = data.IsSubscriptionExpireNotificationActive;
             DateCreated = data.DateCreated;
             Place = data.Place;
             AllActiveTournamentsPaid = data.AllActiveTournamentsPaid;
+            AllActiveTournamentsPerGameTypePaid = data.AllActiveTournamentsPerGameTypePaid;
             NumberOfActiveTournaments = data.NumberOfActiveTournaments;
+
+            // Load child collection using CSLA pattern (like Tournament.dataportal.cs)
+            if (data.Key.HasValue)
+            {
+                var childDataPortal = childPortalFactory.GetPortal<UnpaidGroupToTournamentList>();
+                LoadProperty(UnpaidGroupToTournamentsProperty, childDataPortal.FetchChild(data.Key.Value));
+            }
         }
 
         [Fetch]
-        private void Fetch(Guid key, [Inject] IGroupDal dal)
+        private void Fetch(Guid key, [Inject] IGroupDal dal, [Inject] IChildDataPortalFactory childPortalFactory)
         {
             var data = dal.Fetch(key);
             using (BypassPropertyChecks)
-                Csla.Data.DataMapper.Map(data, this, ignoreList: ["TTournamentKey", "TGameTypeKey", "MaxEntriesPerPlayer"]);
+            {
+                Csla.Data.DataMapper.Map(data, this, ignoreList: ["TTournamentKey", "TGroupToTournamentKey", "TGameTypeKey", "MaxEntriesPerPlayer"]);
+
+                // Load child collection using CSLA pattern (like Tournament.dataportal.cs)
+                var childDataPortal = childPortalFactory.GetPortal<UnpaidGroupToTournamentList>();
+                LoadProperty(UnpaidGroupToTournamentsProperty, childDataPortal.FetchChild(key));
+            }
             BusinessRules.CheckRules();
         }
 
@@ -68,8 +81,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsSystem = IsSystem,
                     CreatedBy = CreatedBy,
                     IsSubscriptionActive = IsSubscriptionActive,
-                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
-                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     LeaderTIdentityUserId = UserService.CurrentUserId(this.ApplicationContext),
                     SubscriptionTStripePlanKey = Guid.Empty,
                 };
@@ -93,9 +104,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsOfficial = IsOfficial,
                     IsSystem = IsSystem,
                     IsSubscriptionActive = IsSubscriptionActive,
-                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
-                    SubscriptionTStripePlanKey = SubscriptionTStripePlanKey,
-                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive
+                    SubscriptionTStripePlanKey = SubscriptionTStripePlanKey
                 };
                 dal.UpdateAsync(data);
             }
@@ -137,8 +146,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
                     IsSystem = IsSystem,
                     LastUpdatedBy = LastUpdatedBy,
                     IsSubscriptionActive = IsSubscriptionActive,
-                    IsExtendedSubscriptionActive = IsExtendedSubscriptionActive,
-                    IsSubscriptionExpireNotificationActive = IsSubscriptionExpireNotificationActive,
                     SubscriptionTStripePlanKey = SubscriptionTStripePlanKey,
                     //GroupPricing = this.GroupPricing
                 };

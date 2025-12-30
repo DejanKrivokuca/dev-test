@@ -104,11 +104,9 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public static readonly Guid ShowStatisticTabsKey = new Guid("b13ceb16-df36-4056-a910-aa1f4acd84fe");
             public static readonly Guid ShowRenderModeKey = new Guid("18cf8e8f-f810-44ba-9b74-7d528d74a8d1");
             public static readonly Guid GroupMaxFreeMembersKey = new Guid("29D74E0F-3F24-F011-8820-9C6B008FD0FA");
-            public static readonly Guid GroupMaxStandardSubscriptionMembersKey = new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA");
-            public static readonly Guid GroupMaxExtendedSubscriptionMembersKey = new Guid("c0152f8c-7414-f011-8803-9c6b008fd0fa");
-            public static readonly Guid StripePlanExtendedYearlySubscriptionKey = new Guid("A2E0541C-2920-F011-881A-9C6B008FD0FA");
-            public static readonly Guid StripePlanStandardYearlySubscriptionKey = new Guid("4a1745ff-2025-f011-8821-9c6b008fd0fa");
-            public static readonly Guid StripePlanStandardPerTournamentFeeKey = new Guid("7a2eb294-953f-f011-885b-2c9c5897fcd6");
+            public static readonly Guid GroupMaxUnlimitedSubscriptionMembersKey = new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA");
+            public static readonly Guid StripePlanUnlimitedSubscriptionKey = new Guid("4a1745ff-2025-f011-8821-9c6b008fd0fa");
+            public static readonly Guid StripePlanTournamentPerGameTypeFeeKey = new Guid("3c5a6932-90db-f011-8b28-047f1e001ea6");
             public static readonly Guid StripePlanCurrentCurrencyKey = new Guid("7E253EA1-612A-F011-882D-9C6B008FD0FA");
             public static readonly Guid BracketModeKey = new Guid("44F717F7-7C40-46EA-A77A-EF68469753A6");
 
@@ -149,16 +147,15 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string SignPlaceHolder = "$";
                 public const string ISOPlaceHolder = "USD";
                 public const string USD = "$";
-                public const string EUR = "�";
+                public const string EUR = "€";
             }
 
             public static class Type
             {
                 public const string None = "none";
                 public const string Free = "free";
-                public const string Standard = "standard";
-                public const string Extended = "extended";
-                public const string PerTournamentFee = "perTournamentFee";
+                public const string Unlimited = "unlimited";
+                public const string PerTournamentPerGameTypeFee = "perTournamentPerGameTypeFee";
             }
 
             public static class Mode

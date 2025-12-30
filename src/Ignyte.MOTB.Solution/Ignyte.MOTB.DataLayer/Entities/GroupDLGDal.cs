@@ -15,6 +15,7 @@ using Newtonsoft.Json;
 using System.Diagnostics.CodeAnalysis;
 using System.Net.WebSockets;
 using System.Xml.Linq;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 namespace Ignyte.MOTB.DataLayer.Entities
@@ -348,8 +349,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsOfficial = g.IsOfficial ?? false,
                     IsSystem = g.IsSystem ?? false,
                     IsSubscriptionActive = g.IsSubscriptionActive ?? false,
-                    IsExtendedSubscriptionActive = g.IsExtendedSubscriptionActive ?? false,
-                    IsSubscriptionExpireNotificationActive = g.IsSubscriptionExpireNotificationActive ?? false,
                     LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                     SubscriptionTStripePlanKey = g.SubscrptionTStripePlanKey,
                     NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
@@ -360,13 +359,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TournamentEntryPrice = groupTournamentData.ContainsKey((Guid)g.Key) ? groupTournamentData[(Guid)g.Key].TournamentEntryPrice : 0m,
                     Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0,
                     AllActiveTournamentsPaid = AllActiveTournamentsPaid(g),
+                    AllActiveTournamentsPerGameTypePaid = AllActiveTournamentsPerGameTypePaid(g),
                     NumberOfActiveTournaments = GetNumberOfActiveTournaments(g)
                 };
 
             return dbGroups.ToList();
         }
-
-
 
         private int GetNumberOfActiveTournaments(TGroup group)
         {
@@ -386,7 +384,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
             return allActiveTournamentsForGroup.Count;
-            
         }
         
         /// <summary>
@@ -423,7 +420,164 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     .All(gtt => paidTournamentList.Contains(gtt.Key));
             }
 
-            return allTournamentsPaid && group is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+            return allTournamentsPaid && group is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// Determines whether all active GroupToTournament entries for the given group are paid.
+        /// Unlike AllActiveTournamentsPaid which checks at tournament level, this checks at
+        /// (Tournament + GameType) level via TGroupToTournamentKey.
+        /// </summary>
+        /// <param name="group">The group entity for which the check is performed.</param>
+        /// <returns>
+        /// <c>true</c> if all active GroupToTournament entries are paid; otherwise, <c>false</c>.
+        /// </returns>
+        private bool AllActiveTournamentsPerGameTypePaid(TGroup group)
+        {
+            // 1. Get all GroupToTournament entries for this group
+            var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(
+                new TGroupPrimaryKey(group.Key));
+
+            // 2. Filter to only those with ACTIVE tournaments (within entry date range)
+            List<Guid> activeGroupToTournamentKeys = [];
+
+            foreach (var gtt in groupToTournaments)
+            {
+                var tournament = TTournament.SelectOne(gtt.TTournamentKey);
+                if (tournament != null &&
+                    tournament.EntryStartDateTime <= DateTime.Now &&
+                    tournament.EntryEndDateTime >= DateTime.Now)
+                {
+                    // Store the GTT Key (not tournament key!)
+                    activeGroupToTournamentKeys.Add(gtt.Key!.Value);
+                }
+            }
+
+            // 3. Get all PaymentRecords for this group where TGroupToTournamentKey is set
+            var paidGroupToTournamentKeys = TPaymentRecord
+                .SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key))
+                .Where(pr => pr.TGroupToTournamentKey is not null &&
+                             IsPaymentTypeOneTimeFee(pr.PaymentType))
+                .Select(pr => pr.TGroupToTournamentKey!.Value)
+                .Distinct()
+                .ToList();
+
+            // 4. Check if ALL active GTT keys are in the paid list
+            // (Same pattern as AllActiveTournamentsPaid - if no paid records, return false)
+            var allPaid = false;
+            if (paidGroupToTournamentKeys is { Count: > 0 })
+            {
+                allPaid = activeGroupToTournamentKeys
+                    .All(gttKey => paidGroupToTournamentKeys.Contains(gttKey));
+            }
+
+            // 5. Return true only if all are paid AND group is NOT on subscription
+            return allPaid &&
+                   group is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// Returns list of unpaid (active) GroupToTournament entries for the given group.
+        /// Uses same logic as AllActiveTournamentsPerGameTypePaid but returns the unpaid list
+        /// instead of just a boolean.
+        /// </summary>
+        /// <param name="groupKey">The group key (nullable for internal usage)</param>
+        /// <returns>List of unpaid GTT data with TournamentKey, GameTypeKey, MaxEntriesPerPlayer, GTTKey</returns>
+        public List<UnpaidGroupToTournamentDTO> FetchUnpaidListByGroupId(Guid? groupKey)
+        {
+            var group = TGroup.SelectOne(groupKey);
+            if (group == null) return [];
+
+            // 1. Get all GroupToTournament entries for this group
+            var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(
+                new TGroupPrimaryKey(group.Key));
+
+            // 2. Get paid GTT keys (same logic as AllActiveTournamentsPerGameTypePaid)
+            var paidGroupToTournamentKeys = TPaymentRecord
+                .SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key))
+                .Where(pr => pr.TGroupToTournamentKey is not null &&
+                             IsPaymentTypeOneTimeFee(pr.PaymentType))
+                .Select(pr => pr.TGroupToTournamentKey!.Value)
+                .ToHashSet();
+
+            // 3. Filter to active AND unpaid GTTs
+            var unpaidList = new List<UnpaidGroupToTournamentDTO>();
+
+            foreach (var gtt in groupToTournaments)
+            {
+                var tournament = TTournament.SelectOne(gtt.TTournamentKey);
+
+                // Check if tournament is active (within entry date range)
+                if (tournament != null &&
+                    tournament.EntryStartDateTime <= DateTime.Now &&
+                    tournament.EntryEndDateTime >= DateTime.Now)
+                {
+                    // Check if NOT paid
+                    if (!paidGroupToTournamentKeys.Contains(gtt.Key!.Value))
+                    {
+                        unpaidList.Add(new UnpaidGroupToTournamentDTO
+                        {
+                            TournamentKey = gtt.TTournamentKey,
+                            GameTypeKey = gtt.TGameTypeKey,
+                            MaxEntriesPerPlayer = gtt.MaxEntriesPerPlayer,
+                            ExistingGTTKey = gtt.Key.Value
+                        });
+                    }
+                }
+            }
+
+            return unpaidList;
+        }
+
+        /// <summary>
+        /// Returns list of unpaid (active) GroupToTournament entries for the given group.
+        /// Async version that returns UnpaidGroupToTournamentDTO (optimized with 4 fields).
+        /// </summary>
+        /// <param name="groupId">The group key</param>
+        /// <returns>List of UnpaidGroupToTournamentDTO for unpaid, active tournaments</returns>
+        public async Task<List<UnpaidGroupToTournamentDTO>> FetchUnpaidListByGroupIdAsync(Guid? groupId)
+        {
+            var group = await TGroup.SelectOneAsync(new TGroupPrimaryKey(groupId));
+            if (group == null) return [];
+
+            // 1. Get all GroupToTournament entries for this group
+            var groupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTGroupKeyAsync(
+                new TGroupPrimaryKey(group.Key));
+
+            // 2. Get paid GTT keys (same logic as FetchUnpaidListByGroupId sync)
+            var paidGroupToTournaments = await TPaymentRecord
+                .SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(group.Key));
+            
+            var paidGroupToTournamentKeys = paidGroupToTournaments
+                .Where(pr => pr.TGroupToTournamentKey is not null &&
+                             IsPaymentTypeOneTimeFee(pr.PaymentType))
+                .Select(pr => pr.TGroupToTournamentKey!.Value)
+                .ToHashSet();
+
+            // 3. Filter to active AND unpaid GTTs
+            var result = new List<UnpaidGroupToTournamentDTO>();
+
+            foreach (var gtt in groupToTournaments)
+            {
+                var tournament = await TTournament.SelectOneAsync(gtt.TTournamentKey);
+
+                // Check if tournament is active (within entry date range) AND not paid
+                if (tournament != null &&
+                    tournament.EntryStartDateTime <= DateTime.Now &&
+                    tournament.EntryEndDateTime >= DateTime.Now &&
+                    !paidGroupToTournamentKeys.Contains(gtt.Key!.Value))
+                {
+                    result.Add(new UnpaidGroupToTournamentDTO
+                    {
+                        TournamentKey = gtt.TTournamentKey,
+                        GameTypeKey = gtt.TGameTypeKey,
+                        MaxEntriesPerPlayer = gtt.MaxEntriesPerPlayer,
+                        ExistingGTTKey = gtt.Key.Value
+                    });
+                }
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -526,9 +680,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = group.CreatedBy,
                     IsOfficial = group.IsOfficial,
                     IsSystem = group.IsSystem,
-                    IsSubscriptionActive = group.IsSubscriptionActive,
-                    IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive ,
-                    IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive
+                    IsSubscriptionActive = group.IsSubscriptionActive
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -603,9 +755,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsOfficial = group.IsOfficial,
                     IsSystem = group.IsSystem,
                     CreatedBy = group.CreatedBy,
-                    IsSubscriptionActive = group.IsSubscriptionActive,
-                    IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive,
-                    IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive
+                    IsSubscriptionActive = group.IsSubscriptionActive
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -686,6 +836,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 };
                 await dbGroupToTournament.InsertAsync(true);
 
+                // Store the GroupToTournament key for payment record tracking
+                group.TGroupToTournamentKey = dbGroupToTournament.Key;
+
                 // Insert new row into TGroupToUser table
                 var dbGroupToUser = new TGroupToUser()
                 {
@@ -736,8 +889,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.IsOfficial = group.IsOfficial;
                         dbGroup.IsSystem = group.IsSystem;
                         dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
-                        dbGroup.IsExtendedSubscriptionActive = group.IsExtendedSubscriptionActive;
-                        dbGroup.IsSubscriptionExpireNotificationActive = group.IsSubscriptionExpireNotificationActive;
                         dbGroup.SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
@@ -930,14 +1081,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 SubscriptionTStripePlanKey = element.SubscrptionTStripePlanKey,
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
                 IsSubscriptionActive = element.IsSubscriptionActive ?? false,
-                IsExtendedSubscriptionActive = element.IsExtendedSubscriptionActive ?? false,
-                IsSubscriptionExpireNotificationActive = element.IsSubscriptionExpireNotificationActive ?? false,
                 NumberOfMembers = numberOfMembers,
                 NumberOfTournaments = numberOfTournaments,
                 TournamentName = tournamentName,
                 TournamentEntryPrice = tournamentEntryPrice,
                 AllActiveTournamentsPaid = AllActiveTournamentsPaid(element),
-                NumberOfActiveTournaments = GetNumberOfActiveTournaments(element),
+                AllActiveTournamentsPerGameTypePaid = AllActiveTournamentsPerGameTypePaid(element),
+                NumberOfActiveTournaments = GetNumberOfActiveTournaments(element)
             };
         }
 

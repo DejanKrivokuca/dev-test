@@ -20,13 +20,14 @@ using System.Collections.Generic;
 using System.Net.WebSockets;
 using Microsoft.Extensions.Localization;
 using Ignyte.MOTB.Blazor.Client.Resources;
+using Ignyte.MOTB.Blazor.Client.Services;
 
 namespace Ignyte.MOTB.Blazor.Client.Components
 {
     public partial class PricingOptionsCreateEditComponent : CustomComponentBase
     {
         [Parameter] public Guid? GroupKey { get; set; }
-        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Free;
+        [Parameter] public string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Unlimited;
         [Parameter][SupplyParameterFromQuery(Name = "tournament")] public Guid TournamentKey { get; set; }
         [Parameter][SupplyParameterFromQuery(Name = "oneTimeFeePaid")] public bool OneTimeFeePaid { get; set; }
         [Parameter] public EventCallback<string> PricingChanged { get; set; }
@@ -45,18 +46,20 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         private List<GameType> _listGameTypes = [];
         private List<GameType> _listGameTypesAll = [];
         private List<TournamentPaid> _tournamentListWithPaymentStatus = [];
-        private bool _showPerTournamentPricingNotification = false;
+        private bool _showTournamentPerGameModePricingNotification = false;
 
         private bool _tournamentSelected = false;
         private bool _gameTypeSelected = false;
         private bool _maxEntriesPerPlayerSelected = false;
         private int _validToDays = -1;
         private string _renderMode = "unknown";
+        private readonly ISubscriptionOptionService _subscriptionOptionService;
 
-        public PricingOptionsCreateEditComponent()
+        public PricingOptionsCreateEditComponent(ISubscriptionOptionService subscriptionOptionService)
         {
             _subscriptionOptions = [];
             this.Http = new HttpClient();
+            _subscriptionOptionService = subscriptionOptionService;
         }
 
         /// <summary>
@@ -101,11 +104,10 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             _gameTypeSelected = false;
             _maxEntriesPerPlayerSelected = false;
             
-            _showPerTournamentPricingNotification = subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee;
-            
-            if (subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentFee && GroupHasNoTournaments())
-            {
+            _showTournamentPerGameModePricingNotification = subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee;
 
+            if ((subscriptionOption?.SubscriptionType == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee) && GroupHasNoTournaments())
+            {
                 await ValidSelectionChanged.InvokeAsync(GetValidSelectionState());
             }
             else
@@ -168,6 +170,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 {
                     IsOpenForNewEntriesSearchTerm = true
                 };
+                
                 var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
                 _listTournaments = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
 
@@ -193,7 +196,13 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 {
                     await PaymentsInitialSetup();
                 }
-                
+
+                // Notify parent of the default selected pricing option
+                if (!string.IsNullOrEmpty(SelectedPricing) && SelectedPricing != Constants.StripeExtensions.Type.None)
+                {
+                    await PricingChanged.InvokeAsync(SelectedPricing);
+                }
+
                 //Initially none option is selected
                 await ValidSelectionChanged.InvokeAsync(false);
             }
@@ -209,109 +218,41 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 return _tournamentSelected && _gameTypeSelected && _maxEntriesPerPlayerSelected;
         }
 
-
         /// <summary>
         /// 
         /// </summary>
         /// <param name="isFreeOption"></param>
         /// <returns></returns>
-        private async Task<List<SubscriptionOption>> GetSubscriptionOptions(bool isFreeOption)
+        public async Task<List<SubscriptionOption>> GetSubscriptionOptions(bool isFreeOption)
         {
             List<SubscriptionOption> returnValue;
-            
+
+            var unlimitedSubscriptionPrice = await GetPriceForSubscription(StripePlanUnlimitedSubscription);
+            var tournamentPerGameTypePrice = await GetPriceForSubscription(StripePlanTournamentPerGameTypeFee);
+
             if (isFreeOption)
             {
                 returnValue =
                 [
-                    new SubscriptionOption
-                    {
-                        PaymentOptionName = Localizer["Pricing_SingleTournament"],
-                        Description = Localizer["Pricing_SingleTournamentDescription"],
-                        SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
-                        MembersUpTo = -1,
-                        Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
-                        ActiveOptions =
-                            [
-                                Localizer["Pricing_OneSport"],
-                                Localizer["Pricing_OneTournament"],
-                                Localizer["Pricing_OneGameMode"],
-                                Localizer["Pricing_UnlimitedMembers"]
-                            ]
-                    },
+                    _subscriptionOptionService.CreateUnlimitedSubscriptionOption(unlimitedSubscriptionPrice,
+                        GroupMaxStandardSubscriptionMembers),
+                    _subscriptionOptionService.CreateTournamentPerGameTypeOption(tournamentPerGameTypePrice, -1)
 
-                    new SubscriptionOption
-                    {
-                        PaymentOptionName = Localizer["Pricing_Unlimited"],
-                        Description = Localizer["Pricing_UnlimitedEverything"],
-                        SubscriptionType = Constants.StripeExtensions.Type.Standard,
-                        MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                        Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
-                        ActiveOptions =
-                            [
-                                Localizer["Pricing_AllSports"],
-                                Localizer["Pricing_UnlimitedTournaments"],
-                                Localizer["Pricing_AllGameTypes"],
-                                Localizer["Pricing_UnlimitedMembers"]
-                            ]
-                    }
                 ];
             }
             else
             {
                 returnValue =
                 [
-                    new SubscriptionOption
-                    {
-                        PaymentOptionName = Localizer["Pricing_Free"],
-                        Description = string.Format(Localizer["Pricing_FreeDescription"], GroupMaxFreeMembers),
-                        SubscriptionType = Constants.StripeExtensions.Type.Free,
-                        MembersUpTo = GroupMaxFreeMembers,
-                        Price = await GetPriceForSubscription(),
-                        ActiveOptions =
-                            [
-                                Localizer["Pricing_AllSports"],
-                                Localizer["Pricing_AllTournaments"],
-                                Localizer["Pricing_AllGameMode"],
-                                string.Format(Localizer["Pricing_UpToMembers"], GroupMaxFreeMembers)
-                            ]
-                    },
-                    new SubscriptionOption
-                    {
-                        PaymentOptionName = Localizer["Pricing_SingleTournament"],
-                        Description = Localizer["Pricing_SingleTournamentDescription"],
-                        SubscriptionType = Constants.StripeExtensions.Type.PerTournamentFee,
-                        MembersUpTo = -1,
-                        Price = await GetPriceForSubscription(StripePlanStandardPerTournamentFee),
-                        ActiveOptions =
-                            [
-                                Localizer["Pricing_OneSport"],
-                                Localizer["Pricing_OneTournament"],
-                                Localizer["Pricing_OneGameMode"],
-                                Localizer["Pricing_UnlimitedMembers"]
-                            ]
-                    },
-
-                    new SubscriptionOption
-                    {
-                        PaymentOptionName = Localizer["Pricing_Unlimited"],
-                        Description = Localizer["Pricing_UnlimitedEverything"],
-                        SubscriptionType = Constants.StripeExtensions.Type.Standard,
-                        MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                        Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription),
-                        ActiveOptions =
-                            [
-                                Localizer["Pricing_AllSports"],
-                                Localizer["Pricing_UnlimitedTournaments"],
-                                Localizer["Pricing_AllGameTypes"],
-                                Localizer["Pricing_UnlimitedMembers"]
-                            ]
-                    }
+                    _subscriptionOptionService.CreateFreeOption(await GetPriceForSubscription(), GroupMaxFreeMembers),
+                    _subscriptionOptionService.CreateUnlimitedSubscriptionOption(unlimitedSubscriptionPrice,
+                        GroupMaxStandardSubscriptionMembers),
+                    _subscriptionOptionService.CreateTournamentPerGameTypeOption(tournamentPerGameTypePrice, -1)
                 ];
             }
 
             return returnValue;
         }
-
 
         /// <summary>
         /// 
@@ -404,11 +345,10 @@ namespace Ignyte.MOTB.Blazor.Client.Components
                 var currencySign = stripePlanPrice.Currency.ToCurrencySign();
                 var amountDecimal = stripePlanPrice.UnitAmountDecimal / 100;
 
-                if (stripePlanKey == StripePlanStandardPerTournamentFee)
+                if (stripePlanKey == StripePlanTournamentPerGameTypeFee)
                 {
                     return
-                        $"{currencySign} {amountDecimal} <span>/ Tournament</span>".AsMarkup();
-
+                        $"{currencySign} {amountDecimal} <span>/ Tournament Per Game Mode</span>".AsMarkup();
                 }
                 else
                 {
@@ -489,8 +429,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
             return vmGroup.Model.AllActiveTournamentsPaid is false &&
                    vmGroup.Model is
                    {
-                       IsSubscriptionActive: false,
-                       IsExtendedSubscriptionActive: false
+                       IsSubscriptionActive: false
                    } &&
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
         }
@@ -502,7 +441,16 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         private bool IsOneTimeFee()
         {
 
-            return vmGroup.Model.AllActiveTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+            return vmGroup.Model.AllActiveTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private bool IsPerTournamentPerGameTypeFee()
+        {
+            return vmGroup.Model.AllActiveTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false};
         }
 
         /// <summary>
@@ -549,7 +497,7 @@ namespace Ignyte.MOTB.Blazor.Client.Components
         /// <returns></returns>
         private bool IsSubscriptionStandard()
         {
-            return vmGroup.Model is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
+            return vmGroup.Model is { IsSubscriptionActive: true } &&
                          _validToDays >= 0;
         }
 

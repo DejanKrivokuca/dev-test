@@ -1,5 +1,6 @@
-﻿using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
@@ -16,7 +17,11 @@ using System.Text;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
 {
-    public partial class StripePaymentStandardPerTournamentFee : CustomComponentBase
+    /// <summary>
+    /// Payment page for PerTournamentPerGameType fee model.
+    /// Charges per tournament AND per game type combination.
+    /// </summary>
+    public partial class StripePaymentStandardPerTournamentPerGameTypeFee : CustomComponentBase
     {
         // Token parameter (Base64 encoded PaymentSessionData) - all data comes through this
         [Parameter][SupplyParameterFromQuery(Name = "d")] public string? DataToken { get; set; }
@@ -30,6 +35,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         private Guid? GameTypeKey { get; set; }
         private int? MaxEntriesPerPlayer { get; set; }
 
+
         // CREATE = Operation == 2 (Constants.StripeExtensions.GroupOperations.Create)
         // EDIT = Operation == 1 (Constants.StripeExtensions.GroupOperations.Edit)
         private bool IsCreateOperation => Operation == Constants.StripeExtensions.GroupOperations.Create;
@@ -40,10 +46,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         private decimal? totalAmount = 0m;
 
         private IEnumerable<GroupToTournament> _listOfElements = default!;
-        private List<Guid> _unpaidActiveTournamentList = [];
-        private List<Guid> _paidActiveTournamentList = [];
-        private List<Guid> _inactiveTournamentList = [];
+
+        // For PerTournamentPerGameType, we track (TournamentKey, GameTypeKey) combinations
+        private List<(Guid TournamentKey, Guid GameTypeKey)> _unpaidActiveList = [];
+        private List<(Guid TournamentKey, Guid GameTypeKey)> _paidActiveList = [];
+        private List<(Guid TournamentKey, Guid GameTypeKey)> _inactiveList = [];
+        private List<UnpaidTournamentGameType>? _unpaidPairsFromToken;
+
         private string _newTournamentName = string.Empty;
+        private string _newGameTypeName = string.Empty;
 
         protected override async Task OnInitializedAsync()
         {
@@ -66,6 +77,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         TournamentId = data.TournamentId;
                         GameTypeKey = data.GameTypeKey;
                         MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
+                        _unpaidPairsFromToken = data.UnpaidPairs;
                     }
                     else
                     {
@@ -83,8 +95,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     return;
                 }
 
-                // Fetch Stripe plan first (needed for both Create and Edit)
-                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanStandardPerTournamentFee));
+                // Fetch Stripe plan for PerTournamentPerGameType
+                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanTournamentPerGameTypeFee));
                 if (vmStripePlan.Exception != null)
                 {
                     Logger.LogError(vmStripePlan.Exception, "Failed to fetch data.");
@@ -97,7 +109,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 if (IsCreateOperation)
                 {
                     // CREATE operation - group doesn't exist yet
-                    // Just need to load the tournament name for display
+                    // Just need to load the tournament and game type names for display
                     if (TournamentId.HasValue && TournamentId != Guid.Empty)
                     {
                         await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(TournamentId.Value));
@@ -112,8 +124,22 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         }
                     }
 
-                    // For create operation, we have 1 tournament to pay for
-                    _unpaidActiveTournamentList = new List<Guid> { TournamentId ?? Guid.Empty };
+                    if (GameTypeKey.HasValue && GameTypeKey != Guid.Empty)
+                    {
+                        await vmGameType.RefreshAsync(() => gameTypePortal.FetchAsync(GameTypeKey.Value));
+                        if (vmGameType.Exception != null)
+                        {
+                            Logger.LogError(vmGameType.Exception, "Failed to fetch game mode data.");
+                            TNS.ShowError($"Failed to fetch game type {vmGameType.Exception.Message}");
+                        }
+                        else
+                        {
+                            _newGameTypeName = vmGameType.Model.Name;
+                        }
+                    }
+
+                    // For create operation, we have 1 tournament+gametype to pay for
+                    _unpaidActiveList = [(TournamentId ?? Guid.Empty, GameTypeKey ?? Guid.Empty)];
                     quantity = 1;
                     totalAmount = (OneTimeFeePrice.UnitAmountDecimal * quantity) / 100;
 
@@ -133,27 +159,50 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 await FetchActiveTournamentsForGroup();
                 await FetchInactiveTournamentsForGroup();
 
-               _listOfElements =
+                _listOfElements =
                     vmActiveTournamentListForGroup.Model.Where(element => element.TTournamentKey != Guid.Empty).ToList();
-                var activeTournamentList = _listOfElements.Select(x => x.TTournamentKey).Distinct().ToList();
 
-                var paidTournamentList = vmPaymentRecordList.Model
-                    .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
-                    .Select(pr => pr.TTournamentKey!.Value).ToList();
-
-                _unpaidActiveTournamentList = activeTournamentList
-                    .Where(tid => paidTournamentList.Contains(tid) is false)
+                // Get all active (Tournament, GameType) combinations
+                var activeList = _listOfElements
+                    .Select(x => (x.TTournamentKey, x.TGameTypeKey))
+                    .Distinct()
                     .ToList();
 
-                // For EDIT operation with new tournament from token (not yet in DB)
-                // Add the new tournament to unpaid list so it gets included in quantity and payment
-                if (TournamentId.HasValue && TournamentId != Guid.Empty)
+                // Get paid (Tournament, GameType) combinations via TGroupToTournamentKey
+                var paidGroupToTournamentKeys = vmPaymentRecordList.Model
+                    .Where(pr => pr.TGroupToTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
+                    .Select(pr => pr.TGroupToTournamentKey!.Value)
+                    .ToList();
+
+                // Find the (Tournament, GameType) pairs that correspond to paid GroupToTournament keys
+                var paidPairs = _listOfElements
+                    .Where(gtt => gtt.Key.HasValue && paidGroupToTournamentKeys.Contains(gtt.Key.Value))
+                    .Select(gtt => (gtt.TTournamentKey, gtt.TGameTypeKey))
+                    .Distinct()
+                    .ToList();
+
+                _unpaidActiveList = activeList
+                    .Where(pair => !paidPairs.Contains(pair))
+                    .ToList();
+
+                // Use unpaid pairs from token if available (already populated from decoded token above)
+                if (_unpaidPairsFromToken != null && _unpaidPairsFromToken.Count > 0)
                 {
-                    if (!_unpaidActiveTournamentList.Contains(TournamentId.Value))
+                    quantity = _unpaidPairsFromToken.Count;
+                }
+
+                // For EDIT operation with new tournament+gametype from token (not yet in DB)
+                // Add the new combination to unpaid list so it gets included in quantity and payment
+                if (TournamentId.HasValue && TournamentId != Guid.Empty &&
+                    GameTypeKey.HasValue && GameTypeKey != Guid.Empty)
+                {
+                    var newPair = (TournamentId.Value, GameTypeKey.Value);
+                    if (!_unpaidActiveList.Contains(newPair))
                     {
-                        _unpaidActiveTournamentList.Add(TournamentId.Value);  // Add to unpaid list for payment
-                        activeTournamentList.Add(TournamentId.Value);
+                        _unpaidActiveList.Add(newPair);
+                        activeList.Add(newPair);
                     }
+
                     await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(TournamentId.Value));
                     if (vmTournament.Exception != null)
                     {
@@ -164,20 +213,31 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     {
                         _newTournamentName = vmTournament.Model.Name;
                     }
+
+                    await vmGameType.RefreshAsync(() => gameTypePortal.FetchAsync(GameTypeKey.Value));
+                    if (vmGameType.Exception != null)
+                    {
+                        Logger.LogError(vmGameType.Exception, "Failed to fetch game mode data.");
+                        TNS.ShowError($"Failed to fetch game type {vmGameType.Exception.Message}");
+                    }
+                    else
+                    {
+                        _newGameTypeName = vmGameType.Model.Name;
+                    }
                 }
 
-                _paidActiveTournamentList = activeTournamentList
-                    .Where(tid => paidTournamentList.Contains(tid))
+                _paidActiveList = activeList
+                    .Where(pair => paidPairs.Contains(pair))
                     .ToList();
 
-                _inactiveTournamentList = vmInactiveTournamentListForGroup.Model
+                _inactiveList = vmInactiveTournamentListForGroup.Model
                     .Where(element => element.TTournamentKey != Guid.Empty)
-                    .Select(x => x.TTournamentKey)
+                    .Select(x => (x.TTournamentKey, x.TGameTypeKey))
                     .Distinct()
                     .ToList();
 
-                quantity = _unpaidActiveTournamentList.Distinct().Count();
-                totalAmount = (OneTimeFeePrice.UnitAmountDecimal * quantity)/100;
+                quantity = _unpaidActiveList.Count;
+                totalAmount = (OneTimeFeePrice.UnitAmountDecimal * quantity) / 100;
 
                 StateHasChanged();
             }
@@ -185,49 +245,50 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
             {
                 Logger.LogError(ex, "Initialization failed.");
                 TNS.ShowError($"Initialization failed: {ex.Message}");
-                // Optionally log the error
             }
         }
 
         /// <summary>
-        /// 
+        /// Prepares markup for unpaid active tournament+gametype combinations
         /// </summary>
-        /// <returns></returns>
         private MarkupString PrepareUnpaidActiveMarkup()
         {
             StringBuilder markupBuilder = new StringBuilder();
             markupBuilder.Append("<ul class=\"list-group\">");
 
-            // For Create operation, show the new tournament name directly (no existing group data)
+            // For Create operation, show the new tournament+gametype directly
             if (IsCreateOperation)
             {
-                if (!string.IsNullOrEmpty(_newTournamentName))
+                if (!string.IsNullOrEmpty(_newTournamentName) && !string.IsNullOrEmpty(_newGameTypeName))
                 {
-                    markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName}</li>");
+                    markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName} - {_newGameTypeName}</li>");
                 }
             }
             else
             {
-                // Edit operation - first show the NEW tournament from token (if any)
-                // This tournament is not yet associated with the group in DB, so it won't be in vmActiveTournamentListForGroup
-                if (TournamentId.HasValue && TournamentId != Guid.Empty && !string.IsNullOrEmpty(_newTournamentName))
+                // Edit operation - first show the NEW tournament+gametype from token (if any)
+                if (TournamentId.HasValue && TournamentId != Guid.Empty &&
+                    GameTypeKey.HasValue && GameTypeKey != Guid.Empty &&
+                    !string.IsNullOrEmpty(_newTournamentName) && !string.IsNullOrEmpty(_newGameTypeName))
                 {
-                    markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName}</li>");
+                    markupBuilder.Append($"<li class=\"list-group-item\">{_newTournamentName} - {_newGameTypeName}</li>");
                 }
 
-                // Then show other unpaid tournaments from existing group data
-                foreach (var tournamentKey in _unpaidActiveTournamentList)
+                // Then show other unpaid combinations from existing group data
+                foreach (var (tournamentKey, gameTypeKey) in _unpaidActiveList)
                 {
-                    // Skip the new tournament from token - already displayed above
-                    if (TournamentId.HasValue && tournamentKey == TournamentId.Value)
+                    // Skip the new combination from token - already displayed above
+                    if (TournamentId.HasValue && tournamentKey == TournamentId.Value &&
+                        GameTypeKey.HasValue && gameTypeKey == GameTypeKey.Value)
                     {
                         continue;
                     }
 
-                    var tournament = vmActiveTournamentListForGroup.Model?.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
-                    if (tournament != null)
+                    var gtt = vmActiveTournamentListForGroup.Model?.FirstOrDefault(
+                        element => element.TTournamentKey == tournamentKey && element.TGameTypeKey == gameTypeKey);
+                    if (gtt != null)
                     {
-                        markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                        markupBuilder.Append($"<li class=\"list-group-item\">{gtt.TournamentName} - {gtt.GameTypeName}</li>");
                     }
                 }
             }
@@ -236,66 +297,63 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
             return markupBuilder.ToString().AsMarkup();
         }
 
-
         /// <summary>
-        /// 
+        /// Prepares markup for paid active tournament+gametype combinations
         /// </summary>
-        /// <returns></returns>
         private MarkupString PreparePaidActiveMarkup()
         {
             StringBuilder markupBuilder = new StringBuilder();
             markupBuilder.Append("<ul class=\"list-group\">");
-            // For Create operation, _paidActiveTournamentList is empty so this won't iterate
-            foreach (var tournamentKey in _paidActiveTournamentList)
+
+            foreach (var (tournamentKey, gameTypeKey) in _paidActiveList)
             {
-                var tournament = vmActiveTournamentListForGroup.Model?.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
-                if (tournament != null)
+                var gtt = vmActiveTournamentListForGroup.Model?.FirstOrDefault(
+                    element => element.TTournamentKey == tournamentKey && element.TGameTypeKey == gameTypeKey);
+                if (gtt != null)
                 {
-                    markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                    markupBuilder.Append($"<li class=\"list-group-item\">{gtt.TournamentName} - {gtt.GameTypeName}</li>");
                 }
             }
+
             markupBuilder.Append("</ul>");
             return markupBuilder.ToString().AsMarkup();
         }
 
-
         /// <summary>
-        /// 
+        /// Prepares markup for inactive tournament+gametype combinations
         /// </summary>
-        /// <returns></returns>
         private MarkupString PrepareInactiveMarkup()
         {
             StringBuilder markupBuilder = new StringBuilder();
             markupBuilder.Append("<ul class=\"list-group\">");
-            // For Create operation, _inactiveTournamentList is empty so this won't iterate
-            foreach (var tournamentKey in _inactiveTournamentList)
+
+            foreach (var (tournamentKey, gameTypeKey) in _inactiveList)
             {
-                var tournament = vmInactiveTournamentListForGroup.Model?.FirstOrDefault(element => element.TTournamentKey == tournamentKey);
-                if (tournament != null)
+                var gtt = vmInactiveTournamentListForGroup.Model?.FirstOrDefault(
+                    element => element.TTournamentKey == tournamentKey && element.TGameTypeKey == gameTypeKey);
+                if (gtt != null)
                 {
-                    markupBuilder.Append($"<li class=\"list-group-item\">{tournament.TournamentName}</li>");
+                    markupBuilder.Append($"<li class=\"list-group-item\">{gtt.TournamentName} - {gtt.GameTypeName}</li>");
                 }
             }
+
             markupBuilder.Append("</ul>");
             return markupBuilder.ToString().AsMarkup();
         }
 
         /// <summary>
-        /// 
+        /// Fetches the Stripe price for the PerTournamentPerGameType plan
         /// </summary>
-        /// <returns></returns>
         private async Task FetchOneTimeFeePrice()
         {
-            // Initialize the Stripe API with your secret key
             StripeConfiguration.ApiKey = Configuration.GetValue<string>(Constants.Payment.Stripe.SecretKey);
             var service = new PriceService();
             OneTimeFeePrice = await service.GetAsync(vmStripePlan.Model.StripeKey);
         }
 
         /// <summary>
-        /// 
+        /// Fetches payment records for the group
         /// </summary>
-        /// <returns></returns>
         private async Task FetchPaymentRecordList()
         {
             var paymentRecordListQueryPageObject = new PaymentRecordListQueryPageObject()
@@ -314,9 +372,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         }
 
         /// <summary>
-        /// 
+        /// Fetches inactive tournaments for the group
         /// </summary>
-        /// <returns></returns>
         private async Task FetchInactiveTournamentsForGroup()
         {
             var inactiveTournamentListForGroupQueryPageObject = new GroupToTournamentListQueryPageObject()
@@ -333,9 +390,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         }
 
         /// <summary>
-        /// 
+        /// Fetches active tournaments for the group
         /// </summary>
-        /// <returns></returns>
         private async Task FetchActiveTournamentsForGroup()
         {
             var activeTournamentListForGroupQueryPageObject = new GroupToTournamentListQueryPageObject()
@@ -352,12 +408,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
         }
 
         /// <summary>
-        ///
+        /// Creates Stripe checkout session and navigates to payment
         /// </summary>
-        /// <returns></returns>
         private async Task Checkout()
         {
-            Logger.LogInformation("checking out!");
+            Logger.LogInformation("Checking out for PerTournamentPerGameType!");
 
             var domain = NavigationManagerInstance.BaseUri;
 
@@ -366,13 +421,10 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 ? Constants.StripeExtensions.GroupOperations.Create
                 : Constants.StripeExtensions.GroupOperations.Edit;
 
-            var tournamentListJson = JsonConvert.SerializeObject(_unpaidActiveTournamentList);
-
             var metadata = new Dictionary<string, string>
             {
                 [Constants.StripeExtensions.Metadata.GroupOperation] = $"{groupOperation}",
-                [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.PerTournamentFee,
-                [Constants.StripeExtensions.Metadata.TournamentIDListKey] = tournamentListJson,
+                [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee,
                 [Constants.StripeExtensions.Metadata.PaymentTypeKey] = nameof(PaymentType.OneTimeFee)
             };
 
@@ -390,14 +442,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 metadata[Constants.StripeExtensions.Metadata.MaxEntriesPerPlayer] = $"{MaxEntriesPerPlayer}";
 
                 // For create: Use {CHECKOUT_SESSION_ID} placeholder - Stripe auto-replaces with actual session ID
-                successUrl = domain + "customer/editgroup/checkout-success?session_id={CHECKOUT_SESSION_ID}&oneTimeFeePaid=true";
+                successUrl = domain + "customer/editgroup/checkout-success?session_id={CHECKOUT_SESSION_ID}&oneTimeFeePaid=true&paymentType=PerTournamentPerGameType";
             }
             else
             {
                 // EDIT operation metadata - include data needed to create GroupToTournament in webhook
                 metadata[Constants.StripeExtensions.Metadata.GroupIDKey] = $"{GroupKey}";
                 metadata[Constants.StripeExtensions.Metadata.UserIDKey] = $"{vmGroup.Model.LeaderTIdentityUserId}";
-                // Pass tournament data for GroupToTournament creation in webhook
+                // Pass tournament+gametype data for GroupToTournament creation in webhook
                 metadata[Constants.StripeExtensions.Metadata.TournamentIDKey] = $"{TournamentId}";
                 metadata[Constants.StripeExtensions.Metadata.TGameTypeKey] = $"{GameTypeKey}";
                 metadata[Constants.StripeExtensions.Metadata.MaxEntriesPerPlayer] = $"{MaxEntriesPerPlayer}";
@@ -407,9 +459,24 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                         .GetUriWithQueryParameters($"customer/editgroup/{GroupKey}",
                             new Dictionary<string, object?>
                             {
-                                ["oneTimeFeePaid"] = true
+                                ["oneTimeFeePaid"] = true,
+                                ["paymentType"] = "PerTournamentPerGameType"
                             });
             }
+
+            // Add all unpaid pairs to metadata with automatic chunking for Stripe limits
+            // If _unpaidPairsFromToken is null, create a single pair for backward compatibility
+            var pairsToSend = _unpaidPairsFromToken ?? new List<UnpaidTournamentGameType>
+            {
+                new()
+                {
+                    TournamentKey = TournamentId ?? Guid.Empty,
+                    GameTypeKey = GameTypeKey ?? Guid.Empty,
+                    MaxEntriesPerPlayer = MaxEntriesPerPlayer ?? 1,
+                    ExistingGTTKey = null
+                }
+            };
+            StripeMetadataHelper.AddUnpaidPairsToMetadata(metadata, pairsToSend);
 
             var options = new SessionCreateOptions
             {
@@ -417,7 +484,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 [
                     new SessionLineItemOptions
                     {
-                        // Provide the exact Price ID (for example, price_1234) of the product you want to sell
                         Price = vmStripePlan.Model.StripeKey,
                         Quantity = quantity,
                     }
@@ -432,6 +498,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
             NavigationManagerInstance.NavigateTo(session.Url);
         }
 
+        /// <summary>
+        /// Handles payment cancellation
+        /// </summary>
         private void PaymentCancelled()
         {
             if (IsCreateOperation)
@@ -442,7 +511,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                             .GetUriWithQueryParameters($"/customer/dashboard",
                                 new Dictionary<string, object?>
                                 {
-                                    ["paymentCancelled"] = true
+                                    ["paymentCancelled"] = true,
+                                    ["paymentType"] = "PerTournamentPerGameType"
                                 }));
             }
             else
@@ -453,7 +523,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                             .GetUriWithQueryParameters($"customer/editgroup/{GroupKey}",
                                 new Dictionary<string, object?>
                                 {
-                                    ["paymentCancelled"] = true
+                                    ["paymentCancelled"] = true,
+                                    ["paymentType"] = "PerTournamentPerGameType"
                                 }));
             }
         }

@@ -19,7 +19,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private PageOperation _currentOperation = PageOperation.Edit;
         private bool _validSelection;
 
-        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Free;
+        private string? SelectedPricing { get; set; }
         private PricingOptionsCreateEditComponent? PricingRef { get; set; }
 
         public EditGroupPrivate()
@@ -49,16 +49,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             _currentOperation = PageOperation.Add;
         }
 
-
-
-        
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
         public async Task ClickSave()
         {
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
                 var shortNameExist = await CheckIfShortNameExist(vmGroupPrivateJoinToTournament.Model.ShortName ?? string.Empty);
 
@@ -96,7 +93,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        // For paid pricing types (Standard, PerTournamentFee), we don't save here.
+                        // For paid pricing types (Unlimited, PerTournamentFee), we don't save here.
                         // Group will be created in the Stripe webhook after successful payment.
                         // For FREE pricing, we must save now since there's no payment/webhook.
                         if (SelectedPricing == Constants.StripeExtensions.Type.Free)
@@ -185,24 +182,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                                     }));
                     break;
 
-                case Constants.StripeExtensions.Type.PerTournamentFee:
-                    // per-tournament-fee → checkout with group data for creation in webhook
-                    var groupData = vmGroupPrivateJoinToTournament.Model;
-                    var perTournamentData = new PaymentSessionData
+                case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
+                    // per-tournament-per-game-type-fee → checkout with group data for creation in webhook
                     {
-                        Type = PaymentDataType.PerTournament,
-                        Operation = Constants.StripeExtensions.GroupOperations.Create,
-                        GroupName = groupData.Name,
-                        ShortGroupName = groupData.ShortName,
-                        TournamentId = groupData.TTournamentKey,
-                        GameTypeKey = groupData.TGameTypeKey,
-                        MaxEntriesPerPlayer = groupData.MaxEntriesPerPlayer
-                    };
-                    var perTournamentToken = PaymentTokenHelper.Encode(perTournamentData);
-                    NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={perTournamentToken}");
+                        var groupData = vmGroupPrivateJoinToTournament.Model;
+                        var perTournamentPerGameTypeData = new PaymentSessionData
+                        {
+                            Type = PaymentDataType.TournamentPerGameType,
+                            Operation = Constants.StripeExtensions.GroupOperations.Create,
+                            GroupName = groupData.Name,
+                            ShortGroupName = groupData.ShortName,
+                            TournamentId = groupData.TTournamentKey,
+                            GameTypeKey = groupData.TGameTypeKey,
+                            MaxEntriesPerPlayer = groupData.MaxEntriesPerPlayer
+                        };
+                        var perTournamentPerGameTypeToken = PaymentTokenHelper.Encode(perTournamentPerGameTypeData);
+                        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournamentPerGameType?d={perTournamentPerGameTypeToken}");
+                    }
                     break;
 
-                case Constants.StripeExtensions.Type.Standard:
+                case Constants.StripeExtensions.Type.Unlimited:
                     // standard subscription → checkout with group name and short name (create route)
                     var subscriptionData = new PaymentSessionData
                     {
@@ -214,11 +213,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     var subscriptionToken = PaymentTokenHelper.Encode(subscriptionData);
                     NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={subscriptionToken}");
                     break;
-
-                case Constants.StripeExtensions.Type.Extended:
-                    // extended → yearly checkout (obsolete, but keep for backward compatibility)
-                    NavigationManagerInstance.NavigateTo($"/customer/stripePaymentExtended/{vmGroupPrivate.Model.Key}");
-                    break;
             }
         }
 
@@ -229,10 +223,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private void OnPricingChanged(string pricingModel)
         {
-            if (pricingModel == Constants.StripeExtensions.Type.PerTournamentFee)
+            if ( pricingModel == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
-                if (vmGroupPrivateJoinToTournament.Model != null && 
-                    SelectedPricing != Constants.StripeExtensions.Type.PerTournamentFee)
+                if (vmGroupPrivateJoinToTournament.Model != null &&  SelectedPricing != Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
                 {
                     vmGroupPrivateJoinToTournament.Model.Name = vmGroupPrivate.Model.Name;
                     vmGroupPrivateJoinToTournament.Model.ShortName = vmGroupPrivate.Model.ShortName;
@@ -240,8 +233,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
             else
             {
-                if (vmGroupPrivate.Model != null && 
-                    SelectedPricing != Constants.StripeExtensions.Type.Standard && 
+                if (vmGroupPrivate.Model != null &&
+                    SelectedPricing != Constants.StripeExtensions.Type.Unlimited &&
                     SelectedPricing != Constants.StripeExtensions.Type.Free)
                 {
                     vmGroupPrivate.Model.Name = vmGroupPrivateJoinToTournament.Model.Name;
@@ -274,13 +267,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private bool ClickSaveDisabled()
         {
             var isDisabled = true;
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+
+            switch (SelectedPricing)
             {
-                isDisabled = !(_validSelection && vmGroupPrivateJoinToTournament.Model.IsSavable);
-            }
-            else
-            {
-                isDisabled = !(_validSelection && vmGroupPrivate.Model.IsSavable);
+                case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
+                    isDisabled = !(_validSelection && vmGroupPrivateJoinToTournament.Model.IsSavable);
+                    break;
+                case Constants.StripeExtensions.Type.Unlimited:
+                case Constants.StripeExtensions.Type.Free:
+                    isDisabled = !(vmGroupPrivate.Model.IsSavable);
+                    break;
+                default:
+                    isDisabled = true;
+                    break;
             }
 
             return isDisabled;
@@ -292,7 +291,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private IPropertyInfo GetGroupNameParameter()
         {
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
                 return vmGroupPrivateJoinToTournament.GetPropertyInfo(() => vmGroupPrivateJoinToTournament.Model.Name);
             }
@@ -308,7 +307,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private IPropertyInfo GetGroupShortNameParameter()
         {
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
                 return vmGroupPrivateJoinToTournament.GetPropertyInfo(() => vmGroupPrivateJoinToTournament.Model.ShortName);
             }
@@ -325,7 +324,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private string GetGroupShortName()
         {
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee)
+            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
                 return vmGroupPrivateJoinToTournament.Model.ShortName ?? string.Empty;
             }

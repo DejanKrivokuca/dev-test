@@ -86,7 +86,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                     }
                 }
 
-                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanStandardYearlySubscription));
+                await vmStripePlan.RefreshAsync(() => stripePlanPortal.FetchAsync(StripePlanUnlimitedSubscription));
                 if (vmStripePlan.Exception != null)
                 {
                     Logger.LogError(vmStripePlan.Exception, "Failed to fetch group data.");
@@ -157,7 +157,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.Payments
                 [Constants.StripeExtensions.Metadata.ShortGroupName] = $"{ShortGroupName}",
                 [Constants.StripeExtensions.Metadata.UserIDKey] = $"{userId}",
                 [Constants.StripeExtensions.Metadata.GroupOperation] = $"{(IsCreateOperation ? Constants.StripeExtensions.GroupOperations.Create : Constants.StripeExtensions.GroupOperations.Edit)}",
-                [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.Standard,
+                [Constants.StripeExtensions.Metadata.SubscriptionTypeKey] = Constants.StripeExtensions.Type.Unlimited,
                 [Constants.StripeExtensions.Metadata.TournamentIDListKey] = "",
                 [Constants.StripeExtensions.Metadata.PaymentTypeKey] = nameof(PaymentType.Subscription),
             };

@@ -129,8 +129,23 @@
   <data name="Payment_PricingOptions" xml:space="preserve">
     <value>Opciones de precios</value>
   </data>
+  <data name="Payment_GroupUnlimitedSubscriptionMessage" xml:space="preserve">
+    <value>El grupo {0} tiene suscripción ilimitada. Todos los torneos están pagados por los próximos {1} días.</value>
+  </data>
   <data name="Payment_NoTournamentsJoined" xml:space="preserve">
     <value>No se ha unido a ningún torneo</value>
+  </data>
+  <data name="Payment_CancelledPerTournament" xml:space="preserve">
+    <value>No se unió al torneo, proceso de pago cancelado</value>
+  </data>
+  <data name="Payment_CancelledPerTournamentPerGameType" xml:space="preserve">
+    <value>No se unió al torneo y modo de juego, proceso de pago cancelado</value>
+  </data>
+  <data name="Payment_SuccessPerTournament" xml:space="preserve">
+    <value>Suscripción de torneo único pagada exitosamente</value>
+  </data>
+  <data name="Payment_SuccessPerTournamentPerGameType" xml:space="preserve">
+    <value>Suscripción de torneo y modo de juego pagada exitosamente</value>
   </data>
   <data name="Payment_NoActiveTournamentsJoined" xml:space="preserve">
     <value>No se ha unido a ningún torneo ACTIVO</value>
@@ -526,7 +541,7 @@
     <value>Seleccionar un torneo</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Seleccionar un tipo de juego</value>
+    <value>Seleccionar un modo de juego</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Máximo de entradas por jugador</value>
@@ -1162,7 +1177,7 @@
     <value>Torneo</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Tipo de juego</value>
+    <value>Modo de juego</value>
   </data>
   <data name="Common_PerPlayer" xml:space="preserve">
     <value>/Jugador</value>
@@ -1900,7 +1915,7 @@
     <value>Players</value>
   </data>
   <data name="Filter_GameType" xml:space="preserve">
-    <value>Tipo de juego</value>
+    <value>Modo de juego</value>
   </data>
   <data name="Filter_TournamentYear" xml:space="preserve">
     <value>Año del torneo</value>
@@ -1912,7 +1927,7 @@
     <value>Seleccionar Torneo:</value>
   </data>
   <data name="Form_SelectGameType" xml:space="preserve">
-    <value>Seleccione un tipo de juego:</value>
+    <value>Seleccione un modo de juego:</value>
   </data>
   <data name="Form_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Máximo de entradas por jugador</value>
@@ -1933,7 +1948,7 @@
     <value>Seleccionar un torneo</value>
   </data>
   <data name="Form_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Seleccionar un tipo de juego</value>
+    <value>Seleccionar un modo de juego</value>
   </data>
   <data name="Form_Placeholder_SelectYear" xml:space="preserve">
     <value>Seleccione un año</value>
@@ -1948,7 +1963,7 @@
     <value>Pick a Torneo</value>
   </data>
   <data name="Form_Placeholder_PickGameType" xml:space="preserve">
-    <value>Elige un tipo de juego</value>
+    <value>Elige un modo de juego</value>
   </data>
   <data name="Form_Placeholder_PickYear" xml:space="preserve">
     <value>Elige un año</value>
@@ -2334,6 +2349,9 @@
   <data name="Error_AlreadyJoinedGroup" xml:space="preserve">
     <value>Ya te has unido a este grupo</value>
   </data>
+  <data name="Error_AlreadyJoinedTournamentGameType" xml:space="preserve">
+    <value>El grupo ya se ha unido a este torneo para el tipo de juego seleccionado</value>
+  </data>
   <data name="Error_GroupNotFound" xml:space="preserve">
     <value>Grupo no encontrado</value>
   </data>
@@ -2665,7 +2683,7 @@
     <value>Torneo Bracket</value>
   </data>
   <data name="Label_GameType" xml:space="preserve">
-    <value>Tipo de juego</value>
+    <value>Modo de juego</value>
   </data>
   <data name="Loading_PublicGroupsApp" xml:space="preserve">
     <value>Cargando aplicación de grupos públicos...</value>
@@ -2902,10 +2920,10 @@
     <value>¡Tu Destino Definitivo para el Desafío de Torneos!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>¡Bienvenido al apasionante mundo de Master of the Bracket, donde la emoción de la temporada de torneos se combina con la estrategia de las predicciones de brackets! Nuestra plataforma ofrece tres tipos de juegos emocionantes, cada uno de ellos diseñado para satisfacer diversas preferencias y niveles de habilidad.</value>
+    <value>¡Bienvenido al apasionante mundo de Master of the Bracket, donde la emoción de la temporada de torneos se combina con la estrategia de las predicciones de brackets! Nuestra plataforma ofrece tres modos de juegos emocionantes, cada uno de ellos diseñado para satisfacer diversas preferencias y niveles de habilidad.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Únase a Master of the Bracket para vivir una experiencia de torneo incomparable, donde la estrategia, la intuición y el azar chocan para crear la aventura de juego definitiva. Ya seas un veterano experimentado o un fanático ocasional, hay un tipo de juego para todos. ¡No pierdas la oportunidad de ganar a lo grande y reclamar tu estatus como el verdadero Maestro del cuadro y dejar que comiencen los juegos!</value>
+    <value>Únase a Master of the Bracket para vivir una experiencia de torneo incomparable, donde la estrategia, la intuición y el azar chocan para crear la aventura de juego definitiva. Ya seas un veterano experimentado o un fanático ocasional, hay un modo de juego para todos. ¡No pierdas la oportunidad de ganar a lo grande y reclamar tu estatus como el verdadero Maestro del cuadro y dejar que comiencen los juegos!</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Imagen de soporte</value>
@@ -3184,10 +3202,10 @@
     <value>Seleccionar un torneo</value>
   </data>
   <data name="Group_Label_SelectGameType" xml:space="preserve">
-    <value>Seleccione un tipo de juego:</value>
+    <value>Seleccione un modo de juego:</value>
   </data>
   <data name="Group_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Seleccionar un tipo de juego</value>
+    <value>Seleccionar un modo de juego</value>
   </data>
   <data name="Group_Label_IsOfficial" xml:space="preserve">
     <value>¿Es un grupo oficial?</value>
@@ -3388,7 +3406,7 @@
     <value>Seleccionar un torneo</value>
   </data>
   <data name="Select_GameType" xml:space="preserve">
-    <value>Seleccionar un tipo de juego</value>
+    <value>Seleccionar un modo de juego</value>
   </data>
   <data name="Tooltip_Free" xml:space="preserve">
     <value>GRATIS</value>
@@ -3490,7 +3508,7 @@
     <value>Eliminar</value>
   </data>
   <data name="Admin_Heading_SelectPlayableGameTypes" xml:space="preserve">
-    <value>Seleccionar tipos de juegos jugables</value>
+    <value>Seleccionar modos de juegos jugables</value>
   </data>
   <data name="Admin_Heading_OfficialTournaments" xml:space="preserve">
     <value>Torneos oficiales</value>
@@ -3901,7 +3919,7 @@
     <value>Tablas de clasificación</value>
   </data>
   <data name="Table_GameTypeName" xml:space="preserve">
-    <value>Tipo de juego</value>
+    <value>Modo de juego</value>
   </data>
   <data name="Table_MessageText" xml:space="preserve">
     <value>Mensaje</value>
@@ -3912,14 +3930,14 @@
   <data name="Group_JoinATournament" xml:space="preserve">
     <value>Unirse a un torneo</value>
   </data>
-  <data name="Subscription_Extended" xml:space="preserve">
-    <value>Suscripción extendida (hasta {0} miembros), días restantes: {1}</value>
-  </data>
   <data name="Subscription_Unlimited" xml:space="preserve">
     <value>Suscripción ilimitada (hasta {0} miembros), días restantes: {1}</value>
   </data>
   <data name="Subscription_SingleTournament" xml:space="preserve">
     <value>Suscripción por torneo único (miembros ilimitados)</value>
+  </data>
+  <data name="Subscription_PerGameType" xml:space="preserve">
+    <value>Suscripción por Modo de Juego (miembros ilimitados, por modo de juego)</value>
   </data>
   <data name="Subscription_Free" xml:space="preserve">
     <value>Suscripción gratuita (hasta {0} miembros)</value>
@@ -3984,6 +4002,12 @@
   <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
     <value>Compra acceso ilimitado por torneo para un grupo privado</value>
   </data>
+  <data name="Pricing_TournamentPerGameType" xml:space="preserve">
+    <value>Torneo por modos de juego</value>
+  </data>
+  <data name="Pricing_TournamentPerGameTypeDescription" xml:space="preserve">
+    <value>Compra acceso por torneo y modo de juego para un grupo privado</value>
+  </data>
   <data name="Pricing_OneSport" xml:space="preserve">
     <value>Un deporte</value>
   </data>
@@ -4009,7 +4033,7 @@
     <value>Torneos ilimitados</value>
   </data>
   <data name="Pricing_AllGameTypes" xml:space="preserve">
-    <value>Todos los tipos de juego</value>
+    <value>Todos los modos de juego</value>
   </data>
   <data name="Pricing_Free" xml:space="preserve">
     <value>Gratis</value>
@@ -4125,10 +4149,16 @@
   <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
     <value>Total entries</value>
   </data>
+  <data name="Payment_ModelLockedInfo" xml:space="preserve">
+    <value>Este grupo utiliza el modelo de pago {0} y no puede cambiar a otro modelo de tarifa única.</value>
+  </data>
   <data name="Tournament_Tournament" xml:space="preserve">
     <value>Torneo</value>
   </data>
   <data name="Tournament_BackToTournament" xml:space="preserve">
     <value>Volver al Torneo</value>
+  </data>
+  <data name="Group_FirstSelectTournament" xml:space="preserve">
+    <value>Primero seleccione el torneo para mostrar los modos de juego disponibles</value>
   </data>
 </root>

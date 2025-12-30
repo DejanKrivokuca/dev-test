@@ -445,13 +445,13 @@
     <value>Select a tournament</value>
   </data>
   <data name="Group_GameType" xml:space="preserve">
-    <value>Game Type:</value>
+    <value>Game Mode:</value>
   </data>
   <data name="Group_SelectAGameType" xml:space="preserve">
-    <value>Select a Game Type:</value>
+    <value>Select a Game Mode:</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Select a game type</value>
+    <value>Select a game mode</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Max Entries per Player</value>
@@ -523,7 +523,7 @@
     <value>Re-Invite Is Not Allowed</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Game type</value>
+    <value>Game mode</value>
   </data>
   <data name="Table_BracketName" xml:space="preserve">
     <value>Bracket Name</value>
@@ -583,7 +583,7 @@
     <value>Player:</value>
   </data>
   <data name="Table_GameType_Mobile" xml:space="preserve">
-    <value>Game Type:</value>
+    <value>Game Mode:</value>
   </data>
   <data name="Table_Tournament_Mobile" xml:space="preserve">
     <value>Tournament:</value>
@@ -634,10 +634,10 @@
     <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to PerTournament on Unlimited plan for unlimited members.</value>
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to TournamentPerGameType on Unlimited plan for unlimited members.</value>
   </data>
   <data name="Group_FreeTierLimitReached" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for PerTournament or Unlimited plan.</value>
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for TournamentPerGameType or Unlimited plan.</value>
   </data>
   <data name="Group_OptionalUpgrade" xml:space="preserve">
     <value>*Optional Until Member Limit is reached</value>
@@ -706,7 +706,7 @@
     <value>Generate</value>
   </data>
   <data name="Filter_GameType" xml:space="preserve">
-    <value>Game type</value>
+    <value>Game mode</value>
   </data>
   <data name="Filter_SelectEntryType" xml:space="preserve">
     <value>Select entry type</value>

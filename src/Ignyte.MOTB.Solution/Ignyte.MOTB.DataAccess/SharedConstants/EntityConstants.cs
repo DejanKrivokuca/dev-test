@@ -45,9 +45,8 @@ namespace Ignyte.MOTB.DataAccess.SharedConstants
 
         public struct StripePlans
         {
-            public static Guid ExtendedSubscription = Guid.Parse("BB11318C-531D-F011-8814-9C6B008FD0FA");
-            public static Guid StandardPerTournamentFee = Guid.Parse("9D081A1C-A43F-F011-885B-2C9C5897FCD6");
-            public static Guid StandardSubscription = Guid.Parse("B57BB1AA-2025-F011-8821-9C6B008FD0FA");
+            public static Guid TournamentPerGameTypeFee = Guid.Parse("9D081A1C-A43F-F011-885B-2C9C5897FCD6");
+            public static Guid UnlimitedSubscription = Guid.Parse("B57BB1AA-2025-F011-8821-9C6B008FD0FA");
         }
 
         public struct DefaultUsers

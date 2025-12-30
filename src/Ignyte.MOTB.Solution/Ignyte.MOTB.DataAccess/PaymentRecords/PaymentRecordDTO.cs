@@ -15,6 +15,24 @@ namespace Ignyte.MOTB.DataAccess.PaymentRecords
 
         public Guid? TTournamentKey { get; set; }
 
+        /// <summary>
+        /// Direct link to TGroupToTournament.
+        /// Null for backward compatibility with old records and subscription payments.
+        /// </summary>
+        public Guid? TGroupToTournamentKey { get; set; }
+
+        /// <summary>
+        /// Tournament Key from joined TGroupToTournament (for validation queries).
+        /// Populated via JOIN in DAL.
+        /// </summary>
+        public Guid? GTT_TTournamentKey { get; set; }
+
+        /// <summary>
+        /// GameType Key from joined TGroupToTournament (for validation queries).
+        /// Populated via JOIN in DAL.
+        /// </summary>
+        public Guid? GTT_TGameTypeKey { get; set; }
+
         [Required]
         public Guid TStripePlanKey { get; set; }
 

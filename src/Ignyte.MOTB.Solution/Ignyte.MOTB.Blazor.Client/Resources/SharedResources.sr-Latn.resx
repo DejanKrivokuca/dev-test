@@ -129,8 +129,23 @@
   <data name="Payment_PricingOptions" xml:space="preserve">
     <value>Opcije cena</value>
   </data>
+  <data name="Payment_GroupUnlimitedSubscriptionMessage" xml:space="preserve">
+    <value>Grupa {0} ima neograničenu pretplatu. Svi turniri su plaćeni za narednih {1} dana.</value>
+  </data>
   <data name="Payment_NoTournamentsJoined" xml:space="preserve">
     <value>Nema učestvovanih turnira</value>
+  </data>
+  <data name="Payment_CancelledPerTournament" xml:space="preserve">
+    <value>Niste se pridružili turniru, proces plaćanja je otkazan</value>
+  </data>
+  <data name="Payment_CancelledPerTournamentPerGameType" xml:space="preserve">
+    <value>Niste se pridružili turniru i modu igre, proces plaćanja je otkazan</value>
+  </data>
+  <data name="Payment_SuccessPerTournament" xml:space="preserve">
+    <value>Uspešno ste platili pretplatu za turnir</value>
+  </data>
+  <data name="Payment_SuccessPerTournamentPerGameType" xml:space="preserve">
+    <value>Uspešno ste platili pretplatu za turnir i mod igre</value>
   </data>
   <data name="Payment_NoActiveTournamentsJoined" xml:space="preserve">
     <value>Nema AKTIVNIH turnira</value>
@@ -526,7 +541,7 @@
     <value>Izaberi turnir</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Izaberi tip igre</value>
+    <value>Izaberi mod igre</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Maksimalno unosa po igraču</value>
@@ -1162,7 +1177,7 @@
     <value>Turnir</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Common_PerPlayer" xml:space="preserve">
     <value>/Igrač</value>
@@ -1900,7 +1915,7 @@
     <value>Igrači</value>
   </data>
   <data name="Filter_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Filter_TournamentYear" xml:space="preserve">
     <value>Godina turnira</value>
@@ -1912,7 +1927,7 @@
     <value>Izaberite turnir:</value>
   </data>
   <data name="Form_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre:</value>
+    <value>Izaberite mod igre:</value>
   </data>
   <data name="Form_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Maksimalno unosa po igraču</value>
@@ -1933,7 +1948,7 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Form_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Form_Placeholder_SelectYear" xml:space="preserve">
     <value>Izaberite godinu</value>
@@ -1948,7 +1963,7 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Form_Placeholder_PickGameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Form_Placeholder_PickYear" xml:space="preserve">
     <value>Izaberite godinu</value>
@@ -2334,6 +2349,9 @@
   <data name="Error_AlreadyJoinedGroup" xml:space="preserve">
     <value>Već ste se pridružili ovoj grupi</value>
   </data>
+  <data name="Error_AlreadyJoinedTournamentGameType" xml:space="preserve">
+    <value>Grupa je već pridružena ovom turniru za izabrani mod igre</value>
+  </data>
   <data name="Error_GroupNotFound" xml:space="preserve">
     <value>Grupa nije pronađena</value>
   </data>
@@ -2620,7 +2638,7 @@
     <value>Planovi pretplate</value>
   </data>
   <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
-    <value>Besplatni nivo omogućava ograničen broj članova u grupi. Nadogradite na PerTournament ili neograničene planove za dodatne članove i premium funkcije. Lideri grupa upravljaju pretplatama za svoje grupe.</value>
+    <value>Besplatni nivo omogućava ograničen broj članova u grupi. Nadogradite na TournamentPerGameType ili neograničene planove za dodatne članove i premium funkcije. Lideri grupa upravljaju pretplatama za svoje grupe.</value>
   </data>
   <data name="HowToPlay_Tips_Title" xml:space="preserve">
     <value>Saveti za uspeh</value>
@@ -2665,7 +2683,7 @@
     <value>Turnirski žreb</value>
   </data>
   <data name="Label_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Loading_PublicGroupsApp" xml:space="preserve">
     <value>Učitavanje aplikacije javnih grupa...</value>
@@ -2902,10 +2920,10 @@
     <value>Vaša krajnja destinacija za turnirski izazov!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>Dobrodošli u uzbudljiv svet Master of the Bracket, gde uzbuđenje sezone turnira susreće strategiju predviđanja žrebova! Naša platforma nudi tri uzbudljiva tipa igre, svaki osmišljen da zadovolji različite preference i nivoe veština.</value>
+    <value>Dobrodošli u uzbudljiv svet Master of the Bracket, gde uzbuđenje sezone turnira susreće strategiju predviđanja žrebova! Naša platforma nudi tri uzbudljiva moda igre, svaki osmišljen da zadovolji različite preference i nivoe veština.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Pridružite se Master of the Bracket za neuporedivo iskustvo turnira, gde se strategija, intuicija i sreća sudaraju i stvaraju ultimativnu gaming avanturu. Bilo da ste iskusni veteran žrebova ili povremeni fan, postoji tip igre za svakoga. Ne propustite šansu da osvojite veliko i dokažete svoj status pravog Master of the Bracket i neka igre počnu!</value>
+    <value>Pridružite se Master of the Bracket za neuporedivo iskustvo turnira, gde se strategija, intuicija i sreća sudaraju i stvaraju ultimativnu gaming avanturu. Bilo da ste iskusni veteran žrebova ili povremeni fan, postoji mod igre za svakoga. Ne propustite šansu da osvojite veliko i dokažete svoj status pravog Master of the Bracket i neka igre počnu!</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Slika žreb</value>
@@ -3184,10 +3202,10 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Group_Label_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre:</value>
+    <value>Izaberite mod igre:</value>
   </data>
   <data name="Group_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Group_Label_IsOfficial" xml:space="preserve">
     <value>Da li je zvanična grupa?</value>
@@ -3388,7 +3406,7 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Select_GameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Tooltip_Free" xml:space="preserve">
     <value>BESPLATNO</value>
@@ -3490,7 +3508,7 @@
     <value>Obriši</value>
   </data>
   <data name="Admin_Heading_SelectPlayableGameTypes" xml:space="preserve">
-    <value>Odaberi tipove igara koje se mogu igrati</value>
+    <value>Odaberi modove igara koje se mogu igrati</value>
   </data>
   <data name="Admin_Heading_OfficialTournaments" xml:space="preserve">
     <value>Zvanični turniri</value>
@@ -3901,7 +3919,7 @@
     <value>Rang liste</value>
   </data>
   <data name="Table_GameTypeName" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Table_MessageText" xml:space="preserve">
     <value>Poruka</value>
@@ -3912,14 +3930,14 @@
   <data name="Group_JoinATournament" xml:space="preserve">
     <value>Pridruži se turniru</value>
   </data>
-  <data name="Subscription_Extended" xml:space="preserve">
-    <value>Produžena pretplata (do {0} članova), preostalo dana: {1}</value>
-  </data>
   <data name="Subscription_Unlimited" xml:space="preserve">
     <value>Neograničena pretplata (do {0} članova), preostalo dana: {1}</value>
   </data>
   <data name="Subscription_SingleTournament" xml:space="preserve">
     <value>Pretplata na jedan turnir (neograničen broj članova)</value>
+  </data>
+  <data name="Subscription_PerGameType" xml:space="preserve">
+    <value>Pretplata po modu igre (neograničen broj članova, po modu igre)</value>
   </data>
   <data name="Subscription_Free" xml:space="preserve">
     <value>Besplatan pristup (do {0} članova)</value>
@@ -3984,6 +4002,12 @@
   <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
     <value>Kupite neograničen pristup za turnir za privatnu grupu</value>
   </data>
+  <data name="Pricing_TournamentPerGameType" xml:space="preserve">
+    <value>Turnir po modovi igre</value>
+  </data>
+  <data name="Pricing_TournamentPerGameTypeDescription" xml:space="preserve">
+    <value>Kupite pristup po turniru i modu igre za privatnu grupu</value>
+  </data>
   <data name="Pricing_OneSport" xml:space="preserve">
     <value>Jedan sport</value>
   </data>
@@ -4009,7 +4033,7 @@
     <value>Neograničeni turniri</value>
   </data>
   <data name="Pricing_AllGameTypes" xml:space="preserve">
-    <value>Svi tipovi igre</value>
+    <value>Svi modovi igre</value>
   </data>
   <data name="Pricing_Free" xml:space="preserve">
     <value>Besplatno</value>
@@ -4125,10 +4149,16 @@
   <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
     <value>Ukupno unosa</value>
   </data>
+  <data name="Payment_ModelLockedInfo" xml:space="preserve">
+    <value>Ova grupa koristi {0} model plaćanja i ne može preći na drugi model jednokratne naknade.</value>
+  </data>
   <data name="Tournament_Tournament" xml:space="preserve">
     <value>Turnir</value>
   </data>
   <data name="Tournament_BackToTournament" xml:space="preserve">
     <value>Nazad na turnir</value>
+  </data>
+  <data name="Group_FirstSelectTournament" xml:space="preserve">
+    <value>Prvo izaberite turnir da biste prikazali dostupne modove igre</value>
   </data>
 </root>

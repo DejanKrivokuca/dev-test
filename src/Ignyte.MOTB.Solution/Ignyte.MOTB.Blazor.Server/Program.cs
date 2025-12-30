@@ -1,9 +1,10 @@
 using Csla.Configuration;
 
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.Blazor.Server;
 using Ignyte.MOTB.Blazor.Server.Components;
-using Ignyte.MOTB.Blazor.Server.Configuration;
 using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
+using Ignyte.MOTB.Blazor.Server.Configuration;
 using Ignyte.MOTB.Blazor.Server.Hubs;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Services;
@@ -58,6 +59,7 @@ builder.Services.AddScoped<ActiveCircuitState>();
 builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
 builder.Services.AddScoped<TelerikNotificationService>();
 builder.Services.AddScoped<BracketStateService>();
+builder.Services.AddScoped<ISubscriptionOptionService, SubscriptionOptionService>();
 
 builder.Services.TryAddScoped<IWebAssemblyHostEnvironment, ServerHostEnvironment>();
 

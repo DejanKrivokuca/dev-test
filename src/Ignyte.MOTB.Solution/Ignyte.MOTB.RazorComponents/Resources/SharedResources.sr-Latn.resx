@@ -445,13 +445,13 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Group_GameType" xml:space="preserve">
-    <value>Tip igre:</value>
+    <value>Mod igre:</value>
   </data>
   <data name="Group_SelectAGameType" xml:space="preserve">
-    <value>Izaberite tip igre:</value>
+    <value>Izaberite mod igre:</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Maksimalno prijava po igraču</value>
@@ -523,7 +523,7 @@
     <value>Ponovno pozivanje nije dozvoljeno</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Table_BracketName" xml:space="preserve">
     <value>Naziv žreba</value>
@@ -583,7 +583,7 @@
     <value>Igrač:</value>
   </data>
   <data name="Table_GameType_Mobile" xml:space="preserve">
-    <value>Tip igre:</value>
+    <value>Mod igre:</value>
   </data>
   <data name="Table_Tournament_Mobile" xml:space="preserve">
     <value>Turnir:</value>
@@ -706,7 +706,7 @@
     <value>Generiši</value>
   </data>
   <data name="Filter_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Filter_SelectEntryType" xml:space="preserve">
     <value>Izaberite tip prijave</value>

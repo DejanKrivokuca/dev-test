@@ -68,7 +68,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         {
             if (await IsAlreadyJoined(vm.Model))
             {
-                WarningMessage = $"The tournament/game type is already joined.";
+                WarningMessage = $"The tournament/game mode is already joined.";
                 TNS.ShowError(WarningMessage);
             }
             else

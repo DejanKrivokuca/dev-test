@@ -129,8 +129,23 @@
   <data name="Payment_PricingOptions" xml:space="preserve">
     <value>Pricing Options</value>
   </data>
+  <data name="Payment_GroupUnlimitedSubscriptionMessage" xml:space="preserve">
+    <value>Group {0} is on Unlimited subscription. All tournaments are paid for next {1} days.</value>
+  </data>
   <data name="Payment_NoTournamentsJoined" xml:space="preserve">
     <value>No tournaments joined</value>
+  </data>
+  <data name="Payment_CancelledPerTournament" xml:space="preserve">
+    <value>Did not join tournament, payment process cancelled</value>
+  </data>
+  <data name="Payment_CancelledPerTournamentPerGameType" xml:space="preserve">
+    <value>Did not join tournament and game mode, payment process cancelled</value>
+  </data>
+  <data name="Payment_SuccessPerTournament" xml:space="preserve">
+    <value>Successfully paid single tournament subscription</value>
+  </data>
+  <data name="Payment_SuccessPerTournamentPerGameType" xml:space="preserve">
+    <value>Successfully paid tournament and game mode subscription</value>
   </data>
   <data name="Payment_NoActiveTournamentsJoined" xml:space="preserve">
     <value>No ACTIVE tournaments joined</value>
@@ -526,7 +541,7 @@
     <value>Select a tournament</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Select a game type</value>
+    <value>Select a game mode</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Max Entries per Player</value>
@@ -1162,7 +1177,7 @@
     <value>Tournament</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Game Type</value>
+    <value>Game Mode</value>
   </data>
   <data name="Common_PerPlayer" xml:space="preserve">
     <value>/Player</value>
@@ -1900,7 +1915,7 @@
     <value>Players</value>
   </data>
   <data name="Filter_GameType" xml:space="preserve">
-    <value>Game type</value>
+    <value>Game Mode</value>
   </data>
   <data name="Filter_TournamentYear" xml:space="preserve">
     <value>Tournament year</value>
@@ -1912,7 +1927,7 @@
     <value>Select Tournament:</value>
   </data>
   <data name="Form_SelectGameType" xml:space="preserve">
-    <value>Select a Game Type:</value>
+    <value>Select a Game Mode:</value>
   </data>
   <data name="Form_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Max Entries per Player</value>
@@ -1933,7 +1948,7 @@
     <value>Select a tournament</value>
   </data>
   <data name="Form_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Select a game type</value>
+    <value>Select a game mode</value>
   </data>
   <data name="Form_Placeholder_SelectYear" xml:space="preserve">
     <value>Select a Year</value>
@@ -1948,7 +1963,7 @@
     <value>Pick a Tournament</value>
   </data>
   <data name="Form_Placeholder_PickGameType" xml:space="preserve">
-    <value>Pick a Game Type</value>
+    <value>Pick a Game Mode</value>
   </data>
   <data name="Form_Placeholder_PickYear" xml:space="preserve">
     <value>Pick a Year</value>
@@ -2212,10 +2227,10 @@
     <value>This group is in the free tier with a limit of {0} members. You currently have {1}.</value>
   </data>
   <data name="Subscription_OptionallyUpgrade" xml:space="preserve">
-    <value>Optionally upgrade to PerTournament on Unlimited plan for unlimited members.</value>
+    <value>Optionally upgrade to TournamentPerGameType on Unlimited plan for unlimited members.</value>
   </data>
   <data name="Subscription_ToAddNewMembers" xml:space="preserve">
-    <value>To add new members pay for PerTournament or Unlimited plan.</value>
+    <value>To add new members pay for TournamentPerGameType or Unlimited plan.</value>
   </data>
   <data name="Subscription_OptionalUntilLimitReached" xml:space="preserve">
     <value>*Optional Until Member Limit is reached</value>
@@ -2333,6 +2348,9 @@
   </data>
   <data name="Error_AlreadyJoinedGroup" xml:space="preserve">
     <value>You have already joined this group</value>
+  </data>
+  <data name="Error_AlreadyJoinedTournamentGameType" xml:space="preserve">
+    <value>The group has already joined this tournament for the selected game mode</value>
   </data>
   <data name="Error_GroupNotFound" xml:space="preserve">
     <value>Group not found</value>
@@ -2620,7 +2638,7 @@
     <value>Subscription Plans</value>
   </data>
   <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
-    <value>Free tier allows limited group members. Upgrade to PerTournament or Unlimited plans for additional members and premium features. Group leaders manage subscriptions for their groups.</value>
+    <value>Free tier allows limited group members. Upgrade to TournamentPerGameType or Unlimited plans for additional members and premium features. Group leaders manage subscriptions for their groups.</value>
   </data>
   <data name="HowToPlay_Tips_Title" xml:space="preserve">
     <value>Tips for Success</value>
@@ -2665,7 +2683,7 @@
     <value>Tournament Bracket</value>
   </data>
   <data name="Label_GameType" xml:space="preserve">
-    <value>Game Type</value>
+    <value>Game Mode</value>
   </data>
   <data name="Loading_PublicGroupsApp" xml:space="preserve">
     <value>Loading public groups application...</value>
@@ -2698,7 +2716,7 @@
     <value>Upgrade Options From Free</value>
   </data>
   <data name="Subscription_UpgradeFromStandard_Heading" xml:space="preserve">
-    <value>Upgrade Options From Standard</value>
+    <value>Upgrade Options From Unlimited</value>
   </data>
   <data name="Subscription_UpgradeNoTournament_Heading" xml:space="preserve">
     <value>Upgrade Options From Free</value>
@@ -2902,10 +2920,10 @@
     <value>Your Ultimate Tournament Challenge Destination!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>Welcome to the thrilling world of Master of the Bracket, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game types, each designed to cater to diverse preferences and skill levels.</value>
+    <value>Welcome to the thrilling world of Master of the Bracket, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game modes, each designed to cater to diverse preferences and skill levels.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Join Master of the Bracket for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game type for everyone. Don't miss the chance to win big and claim your status as the true Master of the Bracket and let the games begin!</value>
+    <value>Join Master of the Bracket for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game mode for everyone. Don't miss the chance to win big and claim your status as the true Master of the Bracket and let the games begin!</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Bracket Image</value>
@@ -3184,10 +3202,10 @@
     <value>Select a tournament</value>
   </data>
   <data name="Group_Label_SelectGameType" xml:space="preserve">
-    <value>Select a Game Type:</value>
+    <value>Select a Game Mode:</value>
   </data>
   <data name="Group_Placeholder_SelectGameType" xml:space="preserve">
-    <value>Select a game type</value>
+    <value>Select a game mode</value>
   </data>
   <data name="Group_Label_IsOfficial" xml:space="preserve">
     <value>Is Official Group?</value>
@@ -3388,7 +3406,7 @@
     <value>Select a tournament</value>
   </data>
   <data name="Select_GameType" xml:space="preserve">
-    <value>Select a game type</value>
+    <value>Select a game mode</value>
   </data>
   <data name="Tooltip_Free" xml:space="preserve">
     <value>FREE</value>
@@ -3490,7 +3508,7 @@
     <value>Delete</value>
   </data>
   <data name="Admin_Heading_SelectPlayableGameTypes" xml:space="preserve">
-    <value>Select Playable Game Types</value>
+    <value>Select Playable Game Modes</value>
   </data>
   <data name="Admin_Heading_OfficialTournaments" xml:space="preserve">
     <value>Official Tournaments</value>
@@ -3901,7 +3919,7 @@
     <value>Leaderboards</value>
   </data>
   <data name="Table_GameTypeName" xml:space="preserve">
-    <value>Game type</value>
+    <value>Game Mode</value>
   </data>
   <data name="Table_MessageText" xml:space="preserve">
     <value>Message</value>
@@ -3912,14 +3930,14 @@
   <data name="Group_JoinATournament" xml:space="preserve">
     <value>Join A Tournament</value>
   </data>
-  <data name="Subscription_Extended" xml:space="preserve">
-    <value>Extended subscription (up to {0} members), remaining days: {1}</value>
-  </data>
   <data name="Subscription_Unlimited" xml:space="preserve">
     <value>Unlimited subscription (up to {0} members), remaining days: {1}</value>
   </data>
   <data name="Subscription_SingleTournament" xml:space="preserve">
     <value>Single Tournament subscription (unlimited members)</value>
+  </data>
+  <data name="Subscription_PerGameType" xml:space="preserve">
+    <value>Per Game Mode subscription (unlimited members, per game mode)</value>
   </data>
   <data name="Subscription_Free" xml:space="preserve">
     <value>Free subscription (up to {0} members)</value>
@@ -3937,10 +3955,10 @@
     <value>Re-Invite Is Not Allowed</value>
   </data>
   <data name="Members_FreeTierOptionalUpgrade" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to PerTournament on Unlimited plan for unlimited members.</value>
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to TournamentPerGameType on Unlimited plan for unlimited members.</value>
   </data>
   <data name="Members_FreeTierRequiredUpgrade" xml:space="preserve">
-    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for PerTournament or Unlimited plan.</value>
+    <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. To add new members pay for TournamentPerGameType or Unlimited plan.</value>
   </data>
   <data name="Members_OptionalUntilLimit" xml:space="preserve">
     <value>*Optional Until Member Limit is reached</value>
@@ -3984,6 +4002,12 @@
   <data name="Pricing_SingleTournamentDescription" xml:space="preserve">
     <value>Purchase unlimited access per Tournament for a private group</value>
   </data>
+  <data name="Pricing_TournamentPerGameType" xml:space="preserve">
+    <value>Tournament Per Game Mode</value>
+  </data>
+  <data name="Pricing_TournamentPerGameTypeDescription" xml:space="preserve">
+    <value>Purchase access per Tournament and Game Mode for a private group</value>
+  </data>
   <data name="Pricing_OneSport" xml:space="preserve">
     <value>One Sport</value>
   </data>
@@ -4009,7 +4033,7 @@
     <value>Unlimited Tournaments</value>
   </data>
   <data name="Pricing_AllGameTypes" xml:space="preserve">
-    <value>All Game Types</value>
+    <value>All Game Modes</value>
   </data>
   <data name="Pricing_Free" xml:space="preserve">
     <value>Free</value>
@@ -4125,11 +4149,17 @@
   <data name="Tooltip_TotalEntriesNumber" xml:space="preserve">
     <value>Total entries</value>
   </data>
+  <data name="Payment_ModelLockedInfo" xml:space="preserve">
+    <value>This group uses {0} payment model and cannot switch to another one-time fee model.</value>
+  </data>
   <data name="Tournament_Tournament" xml:space="preserve">
     <value>Tournament</value>
     <comment>Tournament</comment>
   </data>
   <data name="Tournament_BackToTournament" xml:space="preserve">
     <value>Back to Tournament</value>
+  </data>
+  <data name="Group_FirstSelectTournament" xml:space="preserve">
+    <value>First select tournament to show available game modes</value>
   </data>
 </root>

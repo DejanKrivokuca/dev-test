@@ -29,9 +29,8 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         // 1. Prepare a lookup from subscription type to settings key
         private static readonly IReadOnlyDictionary<string, Guid> StripePlanKeyDictionary = new Dictionary<string, Guid>
         {
-            [Constants.StripeExtensions.Type.Extended] = Constants.Settings.StripePlanExtendedYearlySubscriptionKey,
-            [Constants.StripeExtensions.Type.Standard] = Constants.Settings.StripePlanStandardYearlySubscriptionKey,
-            [Constants.StripeExtensions.Type.PerTournamentFee] = Constants.Settings.StripePlanStandardPerTournamentFeeKey
+            [Constants.StripeExtensions.Type.Unlimited] = Constants.Settings.StripePlanUnlimitedSubscriptionKey,
+            [Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee] = Constants.Settings.StripePlanTournamentPerGameTypeFeeKey
         };
 
         public StripeController(IConfiguration configuration, ILogger<StripeController> logger, IGroupDal groupDal, IGroupToTournamentDal groupToTournamentDal, IPaymentRecordDal paymentRecordDal, ISettingDal settingDal, IUserDal userDal)
@@ -107,60 +106,31 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                             var user = await _userDal.FetchAsync(userId);
                             var createdByUsername = user?.Username ?? userId.ToString();
 
-                            if (paymentType == PaymentType.OneTimeFee &&
-                                subscriptionTypeString == Constants.StripeExtensions.Type.PerTournamentFee)
+
+                            var newGroup = new GroupDTO
                             {
-                                // PerTournamentFee: Create group with tournament association
-                                var tournamentId = string.IsNullOrEmpty(tournamentIdString) ? Guid.Empty : Guid.Parse(tournamentIdString);
-                                var gameTypeKey = string.IsNullOrEmpty(gameTypeKeyString) ? Guid.Empty : Guid.Parse(gameTypeKeyString);
-                                var maxEntries = string.IsNullOrEmpty(maxEntriesPerPlayerString) ? 1 : int.Parse(maxEntriesPerPlayerString);
+                                Name = groupNameString,
+                                ShortName = shortGroupNameString,
+                                IsPublic = false,
+                                LeaderTIdentityUserId = userId,
+                                SubscriptionTStripePlanKey = null, // Will be set during UpdateAsync after payment
+                                IsOfficial = false,
+                                IsSystem = false,
+                                CreatedBy = createdByUsername
+                            };
 
-                                var newGroup = new GroupDTO
-                                {
-                                    Name = groupNameString,
-                                    ShortName = shortGroupNameString,
-                                    IsPublic = false,
-                                    LeaderTIdentityUserId = userId,
-                                    SubscriptionTStripePlanKey = null,  // PerTournamentFee doesn't use subscription plan
-                                    IsOfficial = false,
-                                    IsSystem = false,
-                                    CreatedBy = createdByUsername,
-                                    TTournamentKey = tournamentId,
-                                    TGameTypeKey = gameTypeKey,
-                                    MaxEntriesPerPlayer = maxEntries
-                                };
+                            groupToUnlock = await _groupDal.InsertPrivateGroupAsync(newGroup);
+                            groupId = groupToUnlock.Key ?? Guid.Empty;
+                            _logger.LogInformation(
+                                "Created new private group ({SubscriptionType}) {GroupName} with Key {GroupId} by {CreatedBy}",
+                                subscriptionTypeString, groupNameString, groupId, createdByUsername);
 
-                                groupToUnlock = await _groupDal.InsertPrivateGroupJoinToTournamentAsync(newGroup);
-                                groupId = groupToUnlock.Key ?? Guid.Empty;
-                                _logger.LogInformation("Created new private group (PerTournamentFee) {GroupName} with Key {GroupId} for Tournament {TournamentId} by {CreatedBy}",
-                                    groupNameString, groupId, tournamentId, createdByUsername);
-                            }
-                            else
-                            {
-                                // Standard Subscription: Create simple private group
-                                var newGroup = new GroupDTO
-                                {
-                                    Name = groupNameString,
-                                    ShortName = shortGroupNameString,
-                                    IsPublic = false,
-                                    LeaderTIdentityUserId = userId,
-                                    SubscriptionTStripePlanKey = null,  // Will be set during UpdateAsync after payment
-                                    IsOfficial = false,
-                                    IsSystem = false,
-                                    CreatedBy = createdByUsername
-                                };
-
-                                groupToUnlock = await _groupDal.InsertPrivateGroupAsync(newGroup);
-                                groupId = groupToUnlock.Key ?? Guid.Empty;
-                                _logger.LogInformation("Created new private group (Subscription) {GroupName} with Key {GroupId} by {CreatedBy}",
-                                    groupNameString, groupId, createdByUsername);
-                            }
                         }
 
                         // Always use session.Id (cs_*) for StripeId - enables post-checkout lookup
                         // Note: subscription.Id (sub_*) is still available via subscription object if needed for Stripe API calls
                         var stripeId = session.Id;
-                        
+
                         if (StripePlanKeyDictionary.TryGetValue(subscriptionTypeString, out var settingsKey))
                         {
                             var setting = await _settingDal.FetchAsync(settingsKey);
@@ -190,7 +160,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                             subscriptionItem = subscription.Items.First(item =>
                                 item.Object.Equals(Constants.StripeExtensions.Object.SubscriptionItem));
                         }
-                        
+
                         if (groupToUnlock != null)
                         {
                             if (tournamentIdList != null)
@@ -203,19 +173,14 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                         groupToUnlock.IsSubscriptionActive = true;
                                         switch (subscriptionTypeString)
                                         {
-                                            case Constants.StripeExtensions.Type.Standard:
+                                            case Constants.StripeExtensions.Type.Unlimited:
                                                 groupToUnlock.IsSubscriptionActive = true;
-                                                groupToUnlock.IsExtendedSubscriptionActive = false;
-                                                break;
-                                            case Constants.StripeExtensions.Type.Extended:
-                                                groupToUnlock.IsSubscriptionActive = false;
-                                                groupToUnlock.IsExtendedSubscriptionActive = true;
                                                 break;
                                         }
 
                                         await _groupDal.UpdateAsync(groupToUnlock);
 
-                                        // For Standard EDIT with new tournament (upgrade scenario):
+                                        // For Unlimited EDIT with new tournament (upgrade scenario):
                                         // Create GroupToTournament AFTER payment is confirmed
                                         if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit &&
                                             !string.IsNullOrEmpty(tournamentIdString) &&
@@ -240,54 +205,138 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                                             };
 
                                             await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
-                                            _logger.LogInformation("Created GroupToTournament for Standard upgrade: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
+                                            _logger.LogInformation(
+                                                "Created GroupToTournament for Unlimited upgrade: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
                                                 groupId, editTournamentId, createdByUsername);
                                         }
 
-                                        await InsertPaymentRecord(userId, null, groupId, paymentType, stripeId, session, 1, subscriptionItem);
+                                        await InsertPaymentRecord(
+                                            userId,
+                                            null,
+                                            null,
+                                            groupId,
+                                            paymentType,
+                                            stripeId,
+                                            session,
+                                            1,
+                                            subscriptionItem);
                                         break;
                                     }
                                     case PaymentType.OneTimeFee:
                                     {
-                                        groupToUnlock.IsSubscriptionActive = false;
-                                        groupToUnlock.IsExtendedSubscriptionActive = false;
-                                        // PerTournamentFee doesn't use StripePlan subscription - set to null to avoid FK constraint error
+                                        // PerTournamentPerGroupTypeFee doesn't use StripePlan subscription - set to null to avoid FK constraint error
                                         groupToUnlock.SubscriptionTStripePlanKey = null;
 
                                         await _groupDal.UpdateAsync(groupToUnlock);
 
-                                        // For EDIT operation: Create GroupToTournament record AFTER payment is confirmed
-                                        // (previously this was done before payment, causing data to be saved even when payment was canceled)
-                                        if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit &&
-                                            !string.IsNullOrEmpty(tournamentIdString) &&
-                                            !string.IsNullOrEmpty(gameTypeKeyString) &&
-                                            !string.IsNullOrEmpty(maxEntriesPerPlayerString))
-                                        {
-                                            var editTournamentId = Guid.Parse(tournamentIdString);
-                                            var editGameTypeKey = Guid.Parse(gameTypeKeyString);
-                                            var editMaxEntries = int.Parse(maxEntriesPerPlayerString);
+                                        // Try to get unpaid pairs from new chunked metadata format
+                                        var unpaidPairs = StripeMetadataHelper.GetUnpaidPairsFromMetadata(session.Metadata);
 
-                                            // Get username for CreatedBy field
+                                        if (unpaidPairs != null && unpaidPairs.Count > 0)
+                                        {
+                                            // NEW: Process ALL unpaid pairs from metadata
                                             var user = await _userDal.FetchAsync(userId);
                                             var createdByUsername = user?.Username ?? userId.ToString();
 
-                                            var groupToTournament = new GroupToTournamentDTO
+                                            _logger.LogInformation(
+                                                "Processing {Count} unpaid tournament-gametype pairs for Group {GroupId}",
+                                                unpaidPairs.Count, groupId);
+
+                                            foreach (var pair in unpaidPairs)
                                             {
-                                                TGroupKey = groupId,
-                                                TTournamentKey = editTournamentId,
-                                                TGameTypeKey = editGameTypeKey,
-                                                MaxEntriesPerPlayer = editMaxEntries,
-                                                CreatedBy = createdByUsername
-                                            };
+                                                Guid gttKey;
 
-                                            await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
-                                            _logger.LogInformation("Created GroupToTournament for EDIT operation: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
-                                                groupId, editTournamentId, createdByUsername);
+                                                if (pair.ExistingGTTKey.HasValue && pair.ExistingGTTKey.Value != Guid.Empty)
+                                                {
+                                                    // GTT already exists (was free join) - just use existing key
+                                                    gttKey = pair.ExistingGTTKey.Value;
+                                                    _logger.LogInformation(
+                                                        "Using existing GTT {GTTKey} for Tournament {TournamentId}, GameType {GameTypeKey}",
+                                                        gttKey, pair.TournamentKey, pair.GameTypeKey);
+                                                }
+                                                else
+                                                {
+                                                    // Create NEW GTT record
+                                                    var groupToTournament = new GroupToTournamentDTO
+                                                    {
+                                                        TGroupKey = groupId,
+                                                        TTournamentKey = pair.TournamentKey,
+                                                        TGameTypeKey = pair.GameTypeKey,
+                                                        MaxEntriesPerPlayer = pair.MaxEntriesPerPlayer,
+                                                        CreatedBy = createdByUsername
+                                                    };
+                                                    var newGTT = await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
+                                                    gttKey = newGTT.Key ?? Guid.Empty;
+                                                    _logger.LogInformation(
+                                                        "Created new GTT {GTTKey} for Tournament {TournamentId}, GameType {GameTypeKey}",
+                                                        gttKey, pair.TournamentKey, pair.GameTypeKey);
+                                                }
+
+                                                // Create PaymentRecord for this GTT
+                                                await InsertPaymentRecord(
+                                                    userId,
+                                                    pair.TournamentKey,
+                                                    gttKey,
+                                                    groupId,
+                                                    paymentType,
+                                                    stripeId,
+                                                    session,
+                                                    unpaidPairs.Count,
+                                                    subscriptionItem);
+                                            }
                                         }
-
-                                        foreach (var tournamentId in tournamentIdList)
+                                        else
                                         {
-                                            await InsertPaymentRecord(userId, tournamentId, groupId, paymentType, stripeId, session, tournamentIdList.Count, subscriptionItem);
+                                            // BACKWARD COMPATIBILITY: Old single-tournament flow
+                                            // For CREATE operation: GroupToTournamentKey is already set by InsertPrivateGroupJoinToTournamentAsync
+                                            Guid? newGroupToTournamentKey = groupToUnlock.TGroupToTournamentKey;
+
+                                            // For EDIT operation: Create GroupToTournament record AFTER payment is confirmed
+                                            if (groupOperation == Constants.StripeExtensions.GroupOperations.Edit &&
+                                                !string.IsNullOrEmpty(tournamentIdString) &&
+                                                !string.IsNullOrEmpty(gameTypeKeyString) &&
+                                                !string.IsNullOrEmpty(maxEntriesPerPlayerString))
+                                            {
+                                                var editTournamentId = Guid.Parse(tournamentIdString);
+                                                var editGameTypeKey = Guid.Parse(gameTypeKeyString);
+                                                var editMaxEntries = int.Parse(maxEntriesPerPlayerString);
+
+                                                var user = await _userDal.FetchAsync(userId);
+                                                var createdByUsername = user?.Username ?? userId.ToString();
+
+                                                var groupToTournament = new GroupToTournamentDTO
+                                                {
+                                                    TGroupKey = groupId,
+                                                    TTournamentKey = editTournamentId,
+                                                    TGameTypeKey = editGameTypeKey,
+                                                    MaxEntriesPerPlayer = editMaxEntries,
+                                                    CreatedBy = createdByUsername
+                                                };
+
+                                                var newGTT = await _groupToTournamentDal.InsertGroupToTournamentAsync(groupToTournament);
+                                                newGroupToTournamentKey = newGTT.Key;
+                                                _logger.LogInformation(
+                                                    "Created GroupToTournament for EDIT operation: Group {GroupId}, Tournament {TournamentId}, by {CreatedBy}",
+                                                    groupId, editTournamentId, createdByUsername);
+                                            }
+
+                                            _logger.LogInformation(
+                                                "PerTournamentPerGameTypeFee (legacy): Setting TGroupToTournamentKey={GTTKey} in payment record for Group {GroupId}",
+                                                newGroupToTournamentKey, groupId);
+
+                                            foreach (var tournamentId in tournamentIdList)
+                                            {
+                                                await InsertPaymentRecord(
+                                                    userId,
+                                                    tournamentId,
+                                                    newGroupToTournamentKey,
+                                                    groupId,
+                                                    paymentType,
+                                                    stripeId,
+                                                    session,
+                                                    tournamentIdList.Count,
+                                                    subscriptionItem);
+                                            }
                                         }
 
                                         break;
@@ -329,7 +378,6 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
                 return BadRequest();
             }
         }
-        
 
         [HttpGet("price/{priceId}")]
         public async Task<IActionResult> GetPrice(string priceId)
@@ -366,6 +414,7 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         /// </summary>
         /// <param name="userId"></param>
         /// <param name="tournamentId"></param>
+        /// <param name="groupToTournamentKey"></param>
         /// <param name="groupId"></param>
         /// <param name="paymentType"></param>
         /// <param name="stripeId"></param>
@@ -373,13 +422,22 @@ namespace Ignyte.MOTB.Blazor.Server.Controllers
         /// <param name="count"></param>
         /// <param name="subscriptionItem"></param>
         /// <returns></returns>
-        private async Task InsertPaymentRecord(Guid userId, Guid? tournamentId, Guid groupId, PaymentType paymentType,
-            string stripeId, Session session, int count, SubscriptionItem? subscriptionItem)
+        private async Task InsertPaymentRecord(
+            Guid userId, 
+            Guid? tournamentId,
+            Guid? groupToTournamentKey,
+            Guid groupId, 
+            PaymentType paymentType,
+            string stripeId, 
+            Session session, 
+            int count, 
+            SubscriptionItem? subscriptionItem)
         {
             var paymentRecord = new PaymentRecordDTO
             {
                 TIdentityUserId = userId,
                 TTournamentKey = tournamentId,
+                TGroupToTournamentKey = groupToTournamentKey,
                 TGroupKey = groupId,
                 TStripePlanKey = StripePlanKey ?? Guid.Empty,
                 PaymentType = paymentType,

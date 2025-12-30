@@ -54,7 +54,7 @@ public partial class CreateFakeUser
         var enabledGameTypes = GetEnabledGroupGameTypes();
         if (enabledGameTypes.Count == 0)
         {
-            const string message = "Selected tournament does not have any enabled group game types.";
+            const string message = "Selected tournament does not have any enabled group game modes.";
             Logger.LogError(message);
             TNS.ShowError(message, NotificationTarget.Server);
             return [];

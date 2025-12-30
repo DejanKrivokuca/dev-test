@@ -9,39 +9,29 @@ public class DatabaseTStripePlansController
 
     public enum TStripePlanKeys
     {
-        MOTBExtendedSubscription,
-        MOTBStandardPerTournamentFee,
-        MOTBStandardSubscription
+        TournamentPerGameTypeFee,
+        UnlimitedSubscription
     }
 
     private static readonly Dictionary<TStripePlanKeys, StripePlan> TStripePlans = new Dictionary<TStripePlanKeys, StripePlan>
     {
-        { TStripePlanKeys.MOTBExtendedSubscription, new StripePlan(
-            "MOTB Extended Subscription",
-            "MOTB Extended Yearly subscription",
-            "price_1RDmlwP9kIfSZlTLUviSNFD2",
-            true,
-            false,
-            true,
-            EntityConstants.StripePlans.ExtendedSubscription
-        )},
-        { TStripePlanKeys.MOTBStandardPerTournamentFee, new StripePlan(
-            "MOTB Standard Per Torunament Fee",
-            "MOTB Standard Per Torunament Fee",
-            "price_1S0LxBP9kIfSZlTLKzUKxbbX",
+        { TStripePlanKeys.TournamentPerGameTypeFee, new StripePlan(
+            "Torunament Per GameType",
+            "MOTB Torunament Per GameType Fee",
+            "price_1Sf5gxH2jVthHTxW8wwruaPQ",
             false,
             true,
             true,
-            EntityConstants.StripePlans.StandardPerTournamentFee
+            EntityConstants.StripePlans.TournamentPerGameTypeFee
         )},
-        { TStripePlanKeys.MOTBStandardSubscription, new StripePlan(
-            "MOTB Standard Subscription",
-            "MOTB Standard Yearly Subscription",
+        { TStripePlanKeys.UnlimitedSubscription, new StripePlan(
+            "Unlimited Subscription",
+            "MOTB Unlimited Subscription",
             "price_1S0M03P9kIfSZlTL3xtWwJV0",
             true,
             false,
             true,
-            EntityConstants.StripePlans.StandardSubscription
+            EntityConstants.StripePlans.UnlimitedSubscription
         )}
     };
 

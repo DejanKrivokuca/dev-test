@@ -543,6 +543,27 @@
   <data name="Payment_PerTournamentFee" xml:space="preserve">
     <value>Frais par tournoi</value>
   </data>
+  <data name="Payment_PerTournamentPerGameTypeFee" xml:space="preserve">
+    <value>Frais par tournoi et mode de jeu</value>
+  </data>
+  <data name="Payment_PerTournamentPerGameType_Description" xml:space="preserve">
+    <value>Payez pour chaque combinaison de tournoi et mode de jeu</value>
+  </data>
+  <data name="Payment_SubscriptionPerTournamentPerGameTypeLabel" xml:space="preserve">
+    <value>Frais par tournoi et mode de jeu :</value>
+  </data>
+  <data name="Payment_NumberOfGameTypesLabel" xml:space="preserve">
+    <value>Nombre de modes de jeu :</value>
+  </data>
+  <data name="Payment_CoversActiveTournamentGameTypes" xml:space="preserve">
+    <value>Le paiement couvre les combinaisons actives suivantes de tournois et modes de jeu :</value>
+  </data>
+  <data name="Payment_AlreadyPaidTournamentGameTypes" xml:space="preserve">
+    <value>Combinaisons de tournois et modes de jeu déjà payées :</value>
+  </data>
+  <data name="Payment_InactiveTournamentGameTypesNotCharged" xml:space="preserve">
+    <value>Les combinaisons inactives de tournois et modes de jeu ne seront pas facturées :</value>
+  </data>
   <data name="Payment_SingleTournamentMessage" xml:space="preserve">
     <value>Pour commencer à jouer, veuillez payer l’abonnement d’un seul tournoi.</value>
   </data>
@@ -694,13 +715,13 @@
     <value>Sélectionnez un tournoi</value>
   </data>
   <data name="Group_GameType" xml:space="preserve">
-    <value>Type de jeu :</value>
+    <value>Mode de jeu :</value>
   </data>
   <data name="Group_SelectAGameType" xml:space="preserve">
-    <value>Sélectionnez un type de jeu :</value>
+    <value>Sélectionnez un mode de jeu :</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Sélectionnez un type de jeu</value>
+    <value>Sélectionnez un mode de jeu</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Entrées maximales par joueur</value>
@@ -778,7 +799,7 @@
     <value>Re-Invite Is Not Allowed</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Type de jeu</value>
+    <value>Mode de jeu</value>
   </data>
   <data name="Table_BracketName" xml:space="preserve">
     <value>Nom du bracket</value>
@@ -883,7 +904,7 @@
     <value>Joueur :</value>
   </data>
   <data name="Table_GameType_Mobile" xml:space="preserve">
-    <value>Type de jeu :</value>
+    <value>Mode de jeu :</value>
   </data>
   <data name="Table_Tournament_Mobile" xml:space="preserve">
     <value>Tournoi :</value>
@@ -1250,9 +1271,6 @@
   </data>
   <data name="Payment_AlreadyPaidTournaments" xml:space="preserve">
     <value>Tournois actifs déjà payés :</value>
-  </data>
-  <data name="Payment_ExtendedSubscription_Title" xml:space="preserve">
-    <value>Abonnement prolongé</value>
   </data>
   <data name="Payment_GroupSubscriptionLabel" xml:space="preserve">
     <value>Abonnement du groupe, {0}</value>
@@ -1640,5 +1658,9 @@
   </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Merci de votre visite sur notre site web. Nous serions ravis de répondre à vos questions. N'hésitez pas à nous contacter par courriel en utilisant le formulaire ci-dessous.</value>
+  </data>
+  <data name="Payment_BackToDashboard" xml:space="preserve">
+    <value>Retour au tableau de bord</value>
+    <comment>Payment_ReturnToDashboard</comment>
   </data>
 </root>

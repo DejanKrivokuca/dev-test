@@ -339,11 +339,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
                 return true;
 
-            // 3-B. Private groups: subscription must be active *and* not expired.
-            //         ( _validToDays >= 0  ➜ still within the paid period )
-            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
-                return true;
-
             // 4.     Anything else is inactive.
             return false;
         }

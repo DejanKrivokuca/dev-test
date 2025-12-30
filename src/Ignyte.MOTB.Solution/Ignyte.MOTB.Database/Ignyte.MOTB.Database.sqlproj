@@ -1086,6 +1086,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_IsSystem_One.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_ExistsByUQ_TGroup_IsSystem_One.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByUQ_TGroup_IsSystem_One.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllCountByForeignKeyTGroupToTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTGroupToTournamentKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTGroupToTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_DeleteAllByForeignKeyTGroupToTournamentKey.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

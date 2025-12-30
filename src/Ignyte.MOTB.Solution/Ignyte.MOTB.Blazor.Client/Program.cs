@@ -1,9 +1,12 @@
 using Csla.Configuration;
 
 using Ignyte.MOTB.Blazor.Client;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedServices;
+
 using iSolutions.TournamentBracket.Services;
+
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
@@ -16,6 +19,8 @@ builder.Services.AddScoped<ActiveCircuitState>();
 
 builder.Services.AddScoped<TelerikNotificationService>();
 builder.Services.AddScoped<BracketStateService>();
+
+builder.Services.AddScoped<ISubscriptionOptionService, SubscriptionOptionService>();
 
 builder.Services.AddMemoryCache();
 

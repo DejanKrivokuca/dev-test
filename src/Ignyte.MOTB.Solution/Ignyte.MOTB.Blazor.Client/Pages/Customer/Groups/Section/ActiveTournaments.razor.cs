@@ -125,7 +125,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     break;
                 default:
                     throw new Exception(
-                        $"Group id:{GroupKey} and tournament id: {tournamentKey} not allowed game type {gameType}");
+                        $"Group id:{GroupKey} and tournament id: {tournamentKey} not allowed game mode {gameType}");
             }
         }
     }

@@ -31,11 +31,9 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         public bool ShowRenderMode { get; private set; }
         public int GroupMaxFreeMembers { get; private set; }
         public int GroupMaxStandardSubscriptionMembers { get; private set; }
-        public int GroupMaxExtendedSubscriptionMembers { get; private set; }
         public bool ShowStatsTab { get; private set; }
-        public Guid? StripePlanExtendedYearlySubscription { get; set; }
-        public Guid? StripePlanStandardYearlySubscription { get; set; }
-        public Guid? StripePlanStandardPerTournamentFee { get; set; }
+        public Guid? StripePlanUnlimitedSubscription { get; set; }
+        public Guid? StripePlanTournamentPerGameTypeFee { get; set; }  // NEW
 
         public MOTBEnvironment Environment { get; private set; }
         public MOTBBracketGenerationMode BracketGenerationMode { get; private set; }
@@ -123,17 +121,13 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
                 SetGroupMaxStandardSubscriptionMembers(settings);
 
-                SetGroupMaxExtendedSubscriptionMembers(settings);
+                SetStripePlanUnlimitedSubscription(settings);
 
-                SetStripePlanExtendedYearlySubscription(settings);
-
-                SetStripePlanStandardYearlySubscription(settings);
-
-                SetStripePlanStandardPerTournamentFee(settings);
+                SetStripePlanTournamentPerGameType(settings);
 
                 SetStripePlanCurrentCurrency(settings);
 
-                SetBracketComonentMode(settings);
+                SetBracketComponentMode(settings);
             }
             else
             {
@@ -141,7 +135,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             }
         }
 
-        private void SetBracketComonentMode(List<Setting> settings)
+        private void SetBracketComponentMode(List<Setting> settings)
         {
             var bracketMode = settings.FirstOrDefault(s => s.Key == Constants.Settings.BracketModeKey);
             if (bracketMode != null)
@@ -161,8 +155,6 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 CustomComponentBaseLogger.LogError("BracketModeKey: {SettingsKey} does not exist", Constants.Settings.BracketModeKey);
             }
         }
-
-
 
         /// <summary>
         /// 
@@ -197,93 +189,52 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetStripePlanStandardYearlySubscription(List<Setting> settings)
+        private void SetStripePlanUnlimitedSubscription(List<Setting> settings)
         {
-            var stripePlanStandardYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardYearlySubscriptionKey);
-            if (stripePlanStandardYearlySubscription != null)
+            var stripePlanUnlimitedSubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanUnlimitedSubscriptionKey);
+            if (stripePlanUnlimitedSubscription != null)
             {
                 try
                 {
-                    StripePlanStandardYearlySubscription = Guid.Parse(stripePlanStandardYearlySubscription.Value);
+                    StripePlanUnlimitedSubscription = Guid.Parse(stripePlanUnlimitedSubscription.Value);
                 }
                 catch (Exception ex)
                 {
                     CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
-                    StripePlanStandardYearlySubscription = null;
+                    StripePlanUnlimitedSubscription = null;
                 }
             }
             else
             {
-                CustomComponentBaseLogger.LogError("StripePlanStandardYearlySubscriptionKey: {SettingsKey} does not exist", Constants.Settings.StripePlanStandardYearlySubscriptionKey);
-                StripePlanStandardYearlySubscription = null;
+                CustomComponentBaseLogger.LogError("StripePlanUnlimitedSubscriptionKey: {SettingsKey} does not exist", Constants.Settings.StripePlanUnlimitedSubscriptionKey);
+                StripePlanUnlimitedSubscription = null;
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="settings"></param>
-        private void SetStripePlanExtendedYearlySubscription(List<Setting> settings)
+        private void SetStripePlanTournamentPerGameType(List<Setting> settings)
         {
-            var stripePlanExtendedYearlySubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
-            if (stripePlanExtendedYearlySubscription != null)
+            var stripePlanTournamentPerGameType = settings.FirstOrDefault(s =>
+                s.Key == Constants.Settings.StripePlanTournamentPerGameTypeFeeKey);
+
+            if (stripePlanTournamentPerGameType != null)
             {
                 try
                 {
-                    StripePlanExtendedYearlySubscription = Guid.Parse(stripePlanExtendedYearlySubscription.Value);
+                    StripePlanTournamentPerGameTypeFee = Guid.Parse(stripePlanTournamentPerGameType.Value);
                 }
                 catch (Exception ex)
                 {
-                    CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
-                    StripePlanExtendedYearlySubscription = null;
+                    CustomComponentBaseLogger.LogError(
+                        "Error parsing StripePlanTournamentPerGameType: {ExceptionObject}", ex);
+                    StripePlanTournamentPerGameTypeFee = null;
                 }
             }
             else
             {
-                CustomComponentBaseLogger.LogError("StripePlanExtendedYearlySubscription: {SettingsKey} does not exist", Constants.Settings.StripePlanExtendedYearlySubscriptionKey);
-                StripePlanExtendedYearlySubscription = null;
-            }
-        }
-
-        private void SetStripePlanStandardPerTournamentFee(List<Setting> settings)
-        {
-            var stripePlanStandardPerTournamentFee = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanStandardPerTournamentFeeKey);
-            if (stripePlanStandardPerTournamentFee != null)
-            {
-                try
-                {
-                    StripePlanStandardPerTournamentFee = Guid.Parse(stripePlanStandardPerTournamentFee.Value);
-                }
-                catch (Exception ex)
-                {
-                    CustomComponentBaseLogger.LogError("Error in parsing: {ExceptionObject}", ex);
-                    StripePlanStandardPerTournamentFee = null;
-                }
-            }
-            else
-            {
-                CustomComponentBaseLogger.LogError("StripePlanStandardPerTournamentFee: {SettingsKey} does not exist", Constants.Settings.StripePlanStandardPerTournamentFeeKey);
-                StripePlanStandardPerTournamentFee = null;
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="settings"></param>
-        private void SetGroupMaxExtendedSubscriptionMembers(List<Setting> settings)
-        {
-            var extendPlayersCountInGroupSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
-            if (extendPlayersCountInGroupSetting != null && int.TryParse(extendPlayersCountInGroupSetting.Value, out int extendPlayersCountInGroup))
-            {
-                GroupMaxExtendedSubscriptionMembers = extendPlayersCountInGroup;
-            }
-            else
-            {
-                CustomComponentBaseLogger.LogError(
-                    "GroupMaxExtendedSubscriptionMembersKey: {SettingsKey} does not exist",
-                    Constants.Settings.GroupMaxExtendedSubscriptionMembersKey);
-                GroupMaxExtendedSubscriptionMembers = int.MaxValue;
+                CustomComponentBaseLogger.LogWarning(
+                    "StripePlanTournamentPerGameType setting not found: {SettingsKey}",
+                    Constants.Settings.StripePlanTournamentPerGameTypeFeeKey);
+                StripePlanTournamentPerGameTypeFee = null;
             }
         }
 
@@ -293,14 +244,14 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// <param name="settings"></param>
         private void SetGroupMaxStandardSubscriptionMembers(List<Setting> settings)
         {
-            var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
+            var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxUnlimitedSubscriptionMembersKey);
             if (playersOnGroupCreateSetting != null && int.TryParse(playersOnGroupCreateSetting.Value, out int playersOnGroupCreate))
             {
                 GroupMaxStandardSubscriptionMembers = playersOnGroupCreate;
             }
             else
             {
-                CustomComponentBaseLogger.LogError("GroupMaxStandardSubscriptionMembersKey: {SettingsKey} does not exist", Constants.Settings.GroupMaxStandardSubscriptionMembersKey);
+                CustomComponentBaseLogger.LogError("GroupMaxUnlimitedSubscriptionMembersKey: {SettingsKey} does not exist", Constants.Settings.GroupMaxUnlimitedSubscriptionMembersKey);
                 GroupMaxStandardSubscriptionMembers = int.MaxValue;
             }
         }

@@ -38,6 +38,36 @@ namespace Ignyte.MOTB.BusinessLayer.PaymentRecords
             set => SetProperty(TTournamentKeyProperty, value);
         }
 
+        // NEW: Direct link to TGroupToTournament
+        public static readonly PropertyInfo<Guid?> TGroupToTournamentKeyProperty =
+            RegisterProperty<Guid?>(c => c.TGroupToTournamentKey);
+        /// <summary>
+        /// Direct link to TGroupToTournament.
+        /// </summary>
+        public Guid? TGroupToTournamentKey
+        {
+            get => GetProperty(TGroupToTournamentKeyProperty);
+            set => SetProperty(TGroupToTournamentKeyProperty, value);
+        }
+
+        // NEW: GTT Tournament Key (from JOIN)
+        public static readonly PropertyInfo<Guid?> GTT_TTournamentKeyProperty =
+            RegisterProperty<Guid?>(c => c.GTT_TTournamentKey);
+        public Guid? GTT_TTournamentKey
+        {
+            get => GetProperty(GTT_TTournamentKeyProperty);
+            set => SetProperty(GTT_TTournamentKeyProperty, value);
+        }
+
+        // NEW: GTT GameType Key (from JOIN)
+        public static readonly PropertyInfo<Guid?> GTT_TGameTypeKeyProperty =
+            RegisterProperty<Guid?>(c => c.GTT_TGameTypeKey);
+        public Guid? GTT_TGameTypeKey
+        {
+            get => GetProperty(GTT_TGameTypeKeyProperty);
+            set => SetProperty(GTT_TGameTypeKeyProperty, value);
+        }
+
         public static readonly PropertyInfo<Guid> TStripePlanKeyProperty = RegisterProperty<Guid>(c => c.TStripePlanKey, friendlyName:"Stripe plan key");
         [Required]
         public Guid TStripePlanKey

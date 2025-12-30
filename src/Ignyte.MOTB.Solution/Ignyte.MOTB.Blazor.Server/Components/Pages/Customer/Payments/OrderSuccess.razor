@@ -1,0 +1,25 @@
+@page "/customer/OrderSuccess"
+@attribute [Authorize(Roles = "Customer")]
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@* @rendermode InteractiveServer *@
+
+<PageTitle>@Localizer["Payment_Success_Title"]</PageTitle>
+
+<TelerikRootComponent>
+    <section class="individual-group-table-section">
+        <div class="container">
+
+            <h3>@Localizer["Payment_Success_Title"]</h3>
+            <p>@Localizer["Payment_Success_Message"]</p>
+            <div class="col-md-12">
+                <div class="group-create-cancel-create-btn">
+                    <a class="back-btn mb-3" title="@Localizer["Payment_BackToDashboard"]" href="/customer/dashboard">@Localizer["Payment_BackToDashboard"]</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</TelerikRootComponent>

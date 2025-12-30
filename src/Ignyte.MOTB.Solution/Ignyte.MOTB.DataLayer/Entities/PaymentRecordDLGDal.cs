@@ -254,6 +254,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         TIdentityUserId = paymentRecord.TIdentityUserId,
                         TGroupKey = paymentRecord.TGroupKey,
                         TTournamentKey = paymentRecord.TTournamentKey, // Nullable, can be null
+                        TGroupToTournamentKey = paymentRecord.TGroupToTournamentKey,
                         TStripePlanKey = paymentRecord.TStripePlanKey,
                         PaymentType =  paymentRecord.PaymentType.ToString(),
                         StripeId = paymentRecord.StripeId,
@@ -363,15 +364,24 @@ namespace Ignyte.MOTB.DataLayer.Entities
             // Fetch all required tables synchronously
             var dbPaymentRecords = await TPaymentRecord.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupId));
 
-            return dbPaymentRecords.Select(paymentRecord =>
+            return  dbPaymentRecords.Select(paymentRecord =>
             {
                 if (paymentRecord == null) return null;
+
+                TGroupToTournament? gtt = null;
+                if (paymentRecord.TGroupToTournamentKey.HasValue)
+                {
+                    gtt = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(paymentRecord.TGroupToTournamentKey.Value));
+                }
 
                 return new PaymentRecordDTO()
                 {
                     TIdentityUserId = paymentRecord.TIdentityUserId,
                     TGroupKey = paymentRecord.TGroupKey,
                     TTournamentKey = paymentRecord.TTournamentKey, // Nullable, can be null
+                    TGroupToTournamentKey = paymentRecord.TGroupToTournamentKey,  // NEW
+                    GTT_TTournamentKey = gtt?.TTournamentKey,         // NEW - from JOIN
+                    GTT_TGameTypeKey = gtt?.TGameTypeKey,             // NEW - from JOIN
                     TStripePlanKey = paymentRecord.TStripePlanKey,
                     PaymentType = Enum.TryParse<PaymentType>(paymentRecord.PaymentType, out var paymentType) ? paymentType : PaymentType.Unknown,
                     StripeId = paymentRecord.StripeId,
@@ -447,13 +457,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (predict.IsNullOrEmpty())
             {
                 return TPaymentRecord.SelectAllPaged(goToPage, pageSize, sortByWithDirection)
-                    .Select(CreateDTO)
+                    .Select(element => CreateDTO(element))
                     .ToList();
             }
             else
             {
                 return TPaymentRecord.SelectByPredictPaged(predict, (int)goToPage, (int)pageSize, sortByWithDirection)
-                    .Select(CreateDTO)
+                    .Select(element => CreateDTO(element))
                     .ToList();
             }
         }
@@ -472,13 +482,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (predict.IsNullOrEmpty())
             {
                 return (await TPaymentRecord.SelectAllPagedAsync(goToPage, pageSize, sortByWithDirection))
-                    .Select(CreateDTO)
+                    .Select(element => CreateDTO(element))
                     .ToList();
             }
             else
             {
                 return (await TPaymentRecord.SelectByPredictPagedAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection))
-                    .Select(CreateDTO)
+                    .Select(element => CreateDTO(element))
                     .ToList();
             }
         }
@@ -487,8 +497,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// Creates a PaymentRecordDTO from a TPaymentRecord entity.
         /// </summary>
         /// <param name="r">The TPaymentRecord entity.</param>
+        /// <param name="gtt"></param>
         /// <returns>A new PaymentRecordDTO instance.</returns>
-        private static PaymentRecordDTO CreateDTO(TPaymentRecord r)
+        private static PaymentRecordDTO CreateDTO(TPaymentRecord r, TGroupToTournament? gtt = null)
         {
             var user = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(r.TIdentityUserId));
             var group = TGroup.SelectOne(new TGroupPrimaryKey(r.TGroupKey));
@@ -505,7 +516,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Key = r.Key!.Value,
                 TIdentityUserId = r.TIdentityUserId,
                 TGroupKey = r.TGroupKey,
-                TTournamentKey = r.TTournamentKey, // Nullable, can be null
+                TTournamentKey = r.TTournamentKey, // Nullable, can be null,
+                TGroupToTournamentKey = r.TGroupToTournamentKey,  // NEW
+                GTT_TTournamentKey = gtt?.TTournamentKey,         // NEW - from JOIN
+                GTT_TGameTypeKey = gtt?.TGameTypeKey,             // NEW - from JOIN
                 TStripePlanKey = r.TStripePlanKey,
                 PaymentType = Enum.TryParse<PaymentType>(r.PaymentType, out var paymentType) ? paymentType : PaymentType.Unknown,
                 StripeId = r.StripeId,

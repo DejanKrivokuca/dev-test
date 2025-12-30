@@ -1,6 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Csla;
+﻿using Csla;
+
+using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.Groups;
+using Ignyte.MOTB.DataAccess.GroupToTournaments;
+
+using System.ComponentModel.DataAnnotations;
+using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 
 namespace Ignyte.MOTB.BusinessLayer.Groups
 {
@@ -141,21 +146,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             get => GetProperty(IsSubscriptionActiveProperty);
             set => SetProperty(IsSubscriptionActiveProperty, value);
         }
-
-        public static readonly PropertyInfo<bool> IsExtendedSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsExtendedSubscriptionActive);
-        public bool IsExtendedSubscriptionActive
-        {
-            get => GetProperty(IsExtendedSubscriptionActiveProperty);
-            set => SetProperty(IsExtendedSubscriptionActiveProperty, value);
-        }
-
-        public static readonly PropertyInfo<bool> IsSubscriptionExpireNotificationActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpireNotificationActive);
-        public bool IsSubscriptionExpireNotificationActive
-        {
-            get => GetProperty(IsSubscriptionExpireNotificationActiveProperty);
-            set => SetProperty(IsSubscriptionExpireNotificationActiveProperty, value);
-        }
-        
+      
         public static readonly PropertyInfo<bool> AllActiveTournamentsPaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPaid);
         public bool AllActiveTournamentsPaid
         {
@@ -171,6 +162,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(NumberOfActiveTournamentsProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> AllActiveTournamentsPerGameTypePaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPerGameTypePaid);
+        public bool AllActiveTournamentsPerGameTypePaid
+        {
+            get => GetProperty(AllActiveTournamentsPerGameTypePaidProperty);
+            set => SetProperty(AllActiveTournamentsPerGameTypePaidProperty, value);
+        }
+
         public static readonly PropertyInfo<DateTime> DateCreatedProperty = RegisterProperty<DateTime>(c => c.DateCreated);
         public DateTime DateCreated
         {
@@ -184,6 +182,16 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             get => GetProperty(PlaceProperty);
             set => SetProperty(PlaceProperty, value);
+        }
+
+        // Add property for unpaid GTT list
+        public static readonly PropertyInfo<UnpaidGroupToTournamentList> UnpaidGroupToTournamentsProperty = RegisterProperty<UnpaidGroupToTournamentList>(c => c.UnpaidGroupToTournaments, RelationshipTypes.LazyLoad);
+
+        public UnpaidGroupToTournamentList UnpaidGroupToTournaments
+        {
+            get =>
+                LazyGetProperty(UnpaidGroupToTournamentsProperty,
+                    () => ApplicationContext.GetRequiredService<IChildDataPortal<UnpaidGroupToTournamentList>>().CreateChild());
         }
     }
 }

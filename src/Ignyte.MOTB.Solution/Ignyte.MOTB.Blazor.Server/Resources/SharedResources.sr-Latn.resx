@@ -543,6 +543,27 @@
   <data name="Payment_PerTournamentFee" xml:space="preserve">
     <value>Naknada po turniru</value>
   </data>
+  <data name="Payment_PerTournamentPerGameTypeFee" xml:space="preserve">
+    <value>Naknada po turniru i modu igre</value>
+  </data>
+  <data name="Payment_PerTournamentPerGameType_Description" xml:space="preserve">
+    <value>Platite za svaku kombinaciju turnira i moda igre</value>
+  </data>
+  <data name="Payment_SubscriptionPerTournamentPerGameTypeLabel" xml:space="preserve">
+    <value>Naknada po turniru i modu igre:</value>
+  </data>
+  <data name="Payment_NumberOfGameTypesLabel" xml:space="preserve">
+    <value>Broj modova igara:</value>
+  </data>
+  <data name="Payment_CoversActiveTournamentGameTypes" xml:space="preserve">
+    <value>Plaćanje pokriva sledeće aktivne kombinacije turnira i modova igara:</value>
+  </data>
+  <data name="Payment_AlreadyPaidTournamentGameTypes" xml:space="preserve">
+    <value>Već plaćene kombinacije turnira i modova igara:</value>
+  </data>
+  <data name="Payment_InactiveTournamentGameTypesNotCharged" xml:space="preserve">
+    <value>Neaktivne kombinacije turnira i modova igara neće biti naplaćene:</value>
+  </data>
   <data name="Payment_SingleTournamentMessage" xml:space="preserve">
     <value>Da biste započeli igrati turnir, molimo platite pretplatu za pojedinačni turnir.</value>
   </data>
@@ -694,13 +715,13 @@
     <value>Izaberite turnir</value>
   </data>
   <data name="Group_GameType" xml:space="preserve">
-    <value>Tip igre:</value>
+    <value>Mod igre:</value>
   </data>
   <data name="Group_SelectAGameType" xml:space="preserve">
-    <value>Izaberite tip igre:</value>
+    <value>Izaberite mod igre:</value>
   </data>
   <data name="Group_SelectGameType" xml:space="preserve">
-    <value>Izaberite tip igre</value>
+    <value>Izaberite mod igre</value>
   </data>
   <data name="Group_MaxEntriesPerPlayer" xml:space="preserve">
     <value>Maksimalno unosa po igraču</value>
@@ -778,7 +799,7 @@
     <value>Ponovno pozivanje nije dozvoljeno</value>
   </data>
   <data name="Table_GameType" xml:space="preserve">
-    <value>Tip igre</value>
+    <value>Mod igre</value>
   </data>
   <data name="Table_BracketName" xml:space="preserve">
     <value>Naziv žreb</value>
@@ -883,7 +904,7 @@
     <value>Igrač:</value>
   </data>
   <data name="Table_GameType_Mobile" xml:space="preserve">
-    <value>Tip igre:</value>
+    <value>Mod igre:</value>
   </data>
   <data name="Table_Tournament_Mobile" xml:space="preserve">
     <value>Turnir:</value>
@@ -934,10 +955,10 @@
     <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Join Tournament' na kontrolnoj tabli grupe ili platiti Unlimited plan za neograničen pristup svim MOTB turnirima.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
-    <value>Napomena: Ova grupa je u besplatnoj verziji sa ograničenjem od {0} članova. Trenutno imate {1}. Opcionalno nadogradite na PerTournament ili Unlimited plan za neograničen broj članova.</value>
+    <value>Napomena: Ova grupa je u besplatnoj verziji sa ograničenjem od {0} članova. Trenutno imate {1}. Opcionalno nadogradite na TournamentPerGameType ili Unlimited plan za neograničen broj članova.</value>
   </data>
   <data name="Group_FreeTierLimitReached" xml:space="preserve">
-    <value>Napomena: Ova grupa je u besplatnoj verziji sa ograničenjem od {0} članova. Trenutno imate {1}. Da biste dodali nove članove, platite plan PerTournament ili Unlimited.</value>
+    <value>Napomena: Ova grupa je u besplatnoj verziji sa ograničenjem od {0} članova. Trenutno imate {1}. Da biste dodali nove članove, platite plan TournamentPerGameType ili Unlimited.</value>
   </data>
   <data name="Group_OptionalUpgrade" xml:space="preserve">
     <value>*Opcionalno dok se ne dostigne limit članova</value>
@@ -1250,9 +1271,6 @@
   </data>
   <data name="Payment_AlreadyPaidTournaments" xml:space="preserve">
     <value>Već plaćeni aktivni turniri:</value>
-  </data>
-  <data name="Payment_ExtendedSubscription_Title" xml:space="preserve">
-    <value>Produžena pretplata</value>
   </data>
   <data name="Payment_GroupSubscriptionLabel" xml:space="preserve">
     <value>Pretplata grupe, {0}</value>
@@ -1640,5 +1658,8 @@
   </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Hvala što ste posetili naš veb sajt. Rado ćemo odgovoriti na sva pitanja koja imate. Slobodno nas kontaktirajte putem e‑maila koristeći obrazac ispod.</value>
+  </data>
+  <data name="Payment_BackToDashboard" xml:space="preserve">
+    <value>Nazad na kontrolnu tablu</value>
   </data>
 </root>

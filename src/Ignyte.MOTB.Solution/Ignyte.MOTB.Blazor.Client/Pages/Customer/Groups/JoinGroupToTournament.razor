@@ -175,7 +175,7 @@ else
 
                         <div class="col-md-6 mb-4">
                             <div class="dropdown-section">
-                                <h5>Game Type: <span class="red-color">*</span></h5>
+                                <h5>Game Mode: <span class="red-color">*</span></h5>
                                 <select class="form-select mt-3" @bind="vmGroupJoinToTournament.Model.TGameTypeKey">
                                     <option selected value="@(Guid.Empty)" disabled>@Localizer["Group_SelectGameType"]</option>
                                     @foreach (var gameType in _listGameTypes)

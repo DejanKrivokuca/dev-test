@@ -1,5 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.SharedModels;
+
+using System.ComponentModel.DataAnnotations;
 
 namespace Ignyte.MOTB.DataAccess.Groups
 {
@@ -19,14 +21,18 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public bool IsOfficial { get; set; } = false;
         public bool IsSystem { get; set; } = false;
         public bool AllActiveTournamentsPaid { get; set; } = false;
+        public bool AllActiveTournamentsPerGameTypePaid { get; set; } = false;
         public int NumberOfActiveTournaments { get; set; } = 0;
         public bool IsSubscriptionActive { get; set; } = false;
-        public bool IsExtendedSubscriptionActive { get; set; } = false;
-        public bool IsSubscriptionExpireNotificationActive { get; set; } = false;
         public DateTime DateCreated { get; set; }
         public int Place { get; set; } = 0;
         public Guid? TTournamentKey { get; set; }
         public Guid? TGameTypeKey { get; set; }
         public int MaxEntriesPerPlayer { get; set; } = 1;
+        /// <summary>
+        /// Key of the GroupToTournament record created during InsertPrivateGroupJoinToTournamentAsync.
+        /// Used to track the specific tournament+gameType association for payment records.
+        /// </summary>
+        public Guid? TGroupToTournamentKey { get; set; }
     }
 }

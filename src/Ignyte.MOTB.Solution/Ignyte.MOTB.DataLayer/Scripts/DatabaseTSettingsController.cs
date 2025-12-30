@@ -9,49 +9,29 @@ public class DatabaseTSettingsController
 
     public enum TSettingKeys
     {
-        StripePlanStandardPerTournamentFee,
         ShowRenderMode,
-        GroupMaxStandardSubscriptionMembers,
-        GroupMaxExtendedSubscriptionMembers,
-        StripePlanExtendedYearlySubscription,
+        GroupMaxUnlimitedSubscriptionMembers,
         GroupMaxFreeMembers,
-        StripePlanStandardYearlySubscription,
+        StripePlanUnlimitedSubscription,
+        StripePlanTournamentPerGameTypeFee,
         StripePlanCurrentCurrency,
-        ShowStatistictabs,
+        ShowStatisticTabs,
         BracketMode
     }
 
     private static readonly Dictionary<TSettingKeys, SettingData> TSettings = new Dictionary<TSettingKeys, SettingData>
     {
-        { TSettingKeys.StripePlanStandardPerTournamentFee, new SettingData(
-            "StripePlanStandardPerTournamentFee",
-            "9d081a1c-a43f-f011-885b-2c9c5897fcd6",
-            "TStripePlan Key for MOTB Standard Per Tournament Fee",
-            new Guid("7A2EB294-953F-F011-885B-2C9C5897FCD6")
-        )},
         { TSettingKeys.ShowRenderMode, new SettingData(
             "Show render mode",
             "OFF",
-            "It is usufull to turn on or off render mode. Default value is OFF, ON if it is need to be seen.",
+            "It is useful to turn on or off render mode. Default value is OFF, ON if it is need to be seen.",
             new Guid("18CF8E8F-F810-44BA-9B74-7D528D74A8D1")
         )},
-        { TSettingKeys.GroupMaxStandardSubscriptionMembers, new SettingData(
-            "GroupMaxStandardSubscriptionMembers",
+        { TSettingKeys.GroupMaxUnlimitedSubscriptionMembers, new SettingData(
+            "GroupMaxUnlimitedSubscriptionMembers",
             "5",
-            "Group - Max standard subscription members",
+            "Group - Max unlimited subscription members",
             new Guid("A7D4A960-9113-F011-8802-9C6B008FD0FA")
-        )},
-        { TSettingKeys.GroupMaxExtendedSubscriptionMembers, new SettingData(
-            "GroupMaxExtendedSubscriptionMembers",
-            "7",
-            "Group - Max extended subscription members",
-            new Guid("C0152F8C-7414-F011-8803-9C6B008FD0FA")
-        )},
-        { TSettingKeys.StripePlanExtendedYearlySubscription, new SettingData(
-            "StripePlanExtendedYearlySubscription",
-            "BB11318C-531D-F011-8814-9C6B008FD0FA",
-            "TStripePlan Key for  MOTB Extended Yearly Subscription",
-            new Guid("A2E0541C-2920-F011-881A-9C6B008FD0FA")
         )},
         { TSettingKeys.GroupMaxFreeMembers, new SettingData(
             "GroupMaxFreeMembers",
@@ -59,11 +39,17 @@ public class DatabaseTSettingsController
             "Group - Max free members",
             new Guid("29D74E0F-3F24-F011-8820-9C6B008FD0FA")
         )},
-        { TSettingKeys.StripePlanStandardYearlySubscription, new SettingData(
-            "StripePlanStandardYearlySubscription",
+        { TSettingKeys.StripePlanUnlimitedSubscription, new SettingData(
+            "StripePlanUnlimitedSubscription",
             "b57bb1aa-2025-f011-8821-9c6b008fd0fa",
-            "TStripePlan Key for  MOTB Standard Yearly Subscription",
+            "TStripePlan Key for MOTB Unlimited Subscription",
             new Guid("4A1745FF-2025-F011-8821-9C6B008FD0FA")
+        )},
+        { TSettingKeys.StripePlanTournamentPerGameTypeFee, new SettingData(
+            "StripePlanTournamentPerGameTypeFee",
+            "8B3FC395-A64F-F011-886C-3D9C6898FED7",
+            "TStripePlan Key for MOTB Tournament PerGameType Fee",
+            new Guid("3C5A6932-90DB-F011-8B28-047F1E001EA6")
         )},
         { TSettingKeys.StripePlanCurrentCurrency, new SettingData(
             "StripePlanCurrentCurrency",
@@ -71,10 +57,10 @@ public class DatabaseTSettingsController
             "Stripe Plan current currency",
             new Guid("7E253EA1-612A-F011-882D-9C6B008FD0FA")
         )},
-        { TSettingKeys.ShowStatistictabs, new SettingData(
-            "Show Statisctic tabs",
+        { TSettingKeys.ShowStatisticTabs, new SettingData(
+            "Show Statistic tabs",
             "OFF",
-            "Show statisctic tabs. If it is set to ON it will be shown, any other value put it to OFF",
+            "Show statistic tabs. If it is set to ON it will be shown, any other value put it to OFF",
             new Guid("B13CEB16-DF36-4056-A910-AA1F4ACD84FE")
         )},
         { TSettingKeys.BracketMode, new SettingData(

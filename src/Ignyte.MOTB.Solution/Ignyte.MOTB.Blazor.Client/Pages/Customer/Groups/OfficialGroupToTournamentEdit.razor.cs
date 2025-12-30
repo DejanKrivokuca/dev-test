@@ -256,7 +256,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
             else
             {
-                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+                throw new InvalidOperationException($"Game mode is not supported id={gameTypeKey}");
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
@@ -285,7 +285,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
             else
             {
-                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+                throw new InvalidOperationException($"Game mode is not supported id={gameTypeKey}");
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);

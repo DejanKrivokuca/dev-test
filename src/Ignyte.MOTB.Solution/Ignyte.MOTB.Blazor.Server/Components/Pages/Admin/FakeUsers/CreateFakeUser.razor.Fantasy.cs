@@ -45,7 +45,7 @@ public partial class CreateFakeUser
         if (TournamentToFantasyGameTypeKey == null)
         {
             Logger.LogWarning(
-                "Fantasy entries generation skipped because tournament lacks a fantasy game type mapping.");
+                "Fantasy entries generation skipped because tournament lacks a fantasy game mode mapping.");
             return;
         }
 

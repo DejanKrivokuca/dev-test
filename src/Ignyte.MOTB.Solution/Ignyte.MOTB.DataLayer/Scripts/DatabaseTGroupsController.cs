@@ -462,8 +462,6 @@ public class DatabaseTGroupsController
             IsPublic = group.IsPublic,     // Always true for System Groups
             TournamentCredits = 0,
             IsSubscriptionActive = false,
-            IsExtendedSubscriptionActive = false,
-            IsSubscriptionExpireNotificationActive = false,
             DateCreated = DateTime.UtcNow,
             CreatedBy = SeederClassName,
             LastUpdatedBy = SeederClassName,

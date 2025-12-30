@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TPaymentRecord_DeleteAllByForeignKeyTGroupKey
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-06-03 14:52:37
+DATE	:	2025-12-16 21:18:57
 
 INPUTS	: 
 		@Key uniqueidentifier 

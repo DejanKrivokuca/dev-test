@@ -3,6 +3,7 @@
     [TIdentityUserId]     UNIQUEIDENTIFIER NOT NULL,
     [TGroupKey]           UNIQUEIDENTIFIER NOT NULL,
     [TTournamentKey]      UNIQUEIDENTIFIER NULL,
+    [TGroupToTournamentKey] UNIQUEIDENTIFIER NULL,
     [TStripePlanKey]      UNIQUEIDENTIFIER NOT NULL,
     [PaymentType]         VARCHAR (20)     CONSTRAINT [DF_TPaymentRecord_PaymentType] DEFAULT ('Subscription') NOT NULL,
     [StripeId]            NVARCHAR (500)   NOT NULL,
@@ -22,7 +23,8 @@
     CONSTRAINT [FK_TPaymentRecord_TGroup] FOREIGN KEY ([TGroupKey]) REFERENCES [dbo].[TGroup] ([Key]),
     CONSTRAINT [FK_TPaymentRecord_TIdentityUser] FOREIGN KEY ([TIdentityUserId]) REFERENCES [dbo].[TIdentityUser] ([Id]),
     CONSTRAINT [FK_TPaymentRecord_TStripePlan] FOREIGN KEY ([TStripePlanKey]) REFERENCES [dbo].[TStripePlan] ([Key]),
-    CONSTRAINT [FK_TPaymentRecord_TTournament] FOREIGN KEY ([TTournamentKey]) REFERENCES [dbo].[TTournament] ([Key])
+    CONSTRAINT [FK_TPaymentRecord_TTournament] FOREIGN KEY ([TTournamentKey]) REFERENCES [dbo].[TTournament] ([Key]),
+    CONSTRAINT [FK_TPaymentRecord_TGroupToTournament] FOREIGN KEY ([TGroupToTournamentKey]) REFERENCES [dbo].[TGroupToTournament] ([Key])
 );
 
 
@@ -51,5 +53,9 @@ CREATE NONCLUSTERED INDEX [IDX_TPaymentRecord_TTournamentKey]
 GO
 CREATE NONCLUSTERED INDEX [IDX_TPaymentRecord_PaymentType]
     ON [dbo].[TPaymentRecord]([PaymentType] ASC);
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TPaymentRecord_TGroupToTournamentKey]
+    ON [dbo].[TPaymentRecord]([TGroupToTournamentKey] ASC);
 
 GO

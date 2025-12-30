@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private readonly DebounceFilterString _nameOrUsernameDebounceString = new DebounceFilterString();
 
         private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game Type" : "Game Type (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game Mode" : "Game Mode (F)";
         private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Username" : "Username (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;
@@ -232,7 +232,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
             else
             {
-                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+                throw new InvalidOperationException($"Game mode is not supported id={gameTypeKey}");
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
@@ -261,7 +261,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
             else
             {
-                throw new InvalidOperationException($"Game type is not supported id={gameTypeKey}");
+                throw new InvalidOperationException($"Game mode is not supported id={gameTypeKey}");
             }
 
             var traditionalEntryAction = await entryActionPortal.FetchAsync(ea);
@@ -326,14 +326,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
                 return true;
 
-            // 3-B. Private groups: subscription must be active *and* not expired.
-            //         ( _validToDays >= 0  ➜ still within the paid period )
-            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
-                return true;
+
 
             if (vmGroup.Model.NumberOfMembers > GroupMaxFreeMembers &&
-                vmGroup.Model!.IsSubscriptionActive is false &&
-                vmGroup.Model!.IsExtendedSubscriptionActive is false)
+                vmGroup.Model!.IsSubscriptionActive is false)
             {
                 var paidTournamentList = vmPaymentRecordList.Model
                     .Where(pr => pr.TTournamentKey is not null && pr.PaymentType == PaymentType.OneTimeFee)

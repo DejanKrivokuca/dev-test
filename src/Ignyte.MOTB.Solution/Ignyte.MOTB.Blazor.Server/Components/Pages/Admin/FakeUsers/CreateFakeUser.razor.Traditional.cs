@@ -45,7 +45,7 @@ public partial class CreateFakeUser
     {
         if (TournamentToTraditionalGameTypeKey == null)
         {
-            Logger.LogWarning("Traditional entries generation skipped because tournament lacks a traditional game type mapping.");
+            Logger.LogWarning("Traditional entries generation skipped because tournament lacks a traditional game mode mapping.");
             return;
         }
 

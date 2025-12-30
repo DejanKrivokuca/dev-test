@@ -116,20 +116,6 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             set => SetProperty(IsSubscriptionActiveProperty, value);
         }
 
-        public static readonly PropertyInfo<bool> IsExtendedSubscriptionActiveProperty = RegisterProperty<bool>(c => c.IsExtendedSubscriptionActive);
-        public bool IsExtendedSubscriptionActive
-        {
-            get => GetProperty(IsExtendedSubscriptionActiveProperty);
-            set => SetProperty(IsExtendedSubscriptionActiveProperty, value);
-        }
-
-        public static readonly PropertyInfo<bool> IsSubscriptionExpireNotificationActiveProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpireNotificationActive);
-        public bool IsSubscriptionExpireNotificationActive
-        {
-            get => GetProperty(IsSubscriptionExpireNotificationActiveProperty);
-            set => SetProperty(IsSubscriptionExpireNotificationActiveProperty, value);
-        }
-
         public static readonly PropertyInfo<bool> AllActiveTournamentsPaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPaid);
         public bool AllActiveTournamentsPaid
         {
@@ -143,6 +129,13 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             get => GetProperty(NumberOfActiveTournamentsProperty);
             set => SetProperty(NumberOfActiveTournamentsProperty, value);
+        }
+
+        public static readonly PropertyInfo<bool> AllActiveTournamentsPerGameTypePaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPerGameTypePaid);
+        public bool AllActiveTournamentsPerGameTypePaid
+        {
+            get => GetProperty(AllActiveTournamentsPerGameTypePaidProperty);
+            set => SetProperty(AllActiveTournamentsPerGameTypePaidProperty, value);
         }
 
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");

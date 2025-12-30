@@ -47,7 +47,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private readonly DebounceFilterString _nameOrUsernameDebounceString = new DebounceFilterString();
 
         private string Name => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Name" : "Name (F)";
-        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game type" : "Game type (F)";
+        private string Type => string.IsNullOrEmpty(_typeFilter) ? "Game mode" : "Game mode (F)";
         private string Username => string.IsNullOrEmpty(_nameOrUsernameDebounceString.Filter) ? "Username" : "Username (F)";
 
         GridItemsProvider<Entry>? _entryListProvider;

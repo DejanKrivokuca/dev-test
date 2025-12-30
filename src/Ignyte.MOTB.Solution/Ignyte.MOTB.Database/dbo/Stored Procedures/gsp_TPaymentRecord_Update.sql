@@ -3,13 +3,14 @@
 OBJECT NAME : gsp_TPaymentRecord_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-06-03 14:52:37
+DATE	:	2025-12-16 21:18:57
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TIdentityUserId uniqueidentifier  
 		@TGroupKey uniqueidentifier  
 		@TTournamentKey uniqueidentifier = null  
+		@TGroupToTournamentKey uniqueidentifier = null  
 		@TStripePlanKey uniqueidentifier  
 		@PaymentType varchar (20)  
 		@StripeId nvarchar(500)  
@@ -36,6 +37,7 @@ CREATE PROCEDURE [dbo].[gsp_TPaymentRecord_Update]
 @TIdentityUserId uniqueidentifier , 
 @TGroupKey uniqueidentifier , 
 @TTournamentKey uniqueidentifier = null , 
+@TGroupToTournamentKey uniqueidentifier = null , 
 @TStripePlanKey uniqueidentifier , 
 @PaymentType varchar (20) , 
 @StripeId nvarchar(500) , 
@@ -72,6 +74,7 @@ SET
 	[TIdentityUserId] = @TIdentityUserId ,
 	[TGroupKey] = @TGroupKey ,
 	[TTournamentKey] = @TTournamentKey ,
+	[TGroupToTournamentKey] = @TGroupToTournamentKey ,
 	[TStripePlanKey] = @TStripePlanKey ,
 	[PaymentType] = @PaymentType ,
 	[StripeId] = @StripeId ,

@@ -63,7 +63,7 @@ else
 
 <div class="dropdown-section">
         <h5>@Localizer["Group_Label_SelectGameType"] <span class="red-color">*</span></h5>
-    <select class="form-select mt-3" aria-label="Select a game type" @bind="vmGroupToTournament.Model.TGameTypeKey">
+    <select class="form-select mt-3" aria-label="Select a game mode" @bind="vmGroupToTournament.Model.TGameTypeKey">
         <option selected disabled>@Localizer["Group_Placeholder_SelectGameType"]</option>
         @foreach (var gameType in listGameTypes)
         {

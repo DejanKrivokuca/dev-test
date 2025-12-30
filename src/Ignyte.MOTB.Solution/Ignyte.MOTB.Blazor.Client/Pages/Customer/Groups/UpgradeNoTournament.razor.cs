@@ -20,7 +20,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public HttpClient Http { get; set; }
 
-        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Standard;
+        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.Unlimited;
 
         public bool IsInteractive { get; set; }
 
@@ -43,18 +43,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             [
                 new SubscriptionOption
                 {
-                    SubscriptionType = Constants.StripeExtensions.Type.Standard,
+                    SubscriptionType = Constants.StripeExtensions.Type.Unlimited,
                     MembersUpTo = GroupMaxStandardSubscriptionMembers,
-                    Price = await GetPriceForSubscription(StripePlanStandardYearlySubscription)
+                    Price = await GetPriceForSubscription(StripePlanUnlimitedSubscription)
                 }
-
-                //new SubscriptionOption
-                //{
-                //    SubscriptionType = Constants.StripeExtensions.Type.Extended,
-                //    MembersUpTo = GroupMaxExtendedSubscriptionMembers,
-                //    Price =  await GetPriceForSubscription(StripePlanExtendedYearlySubscription)
-                //}
-
             ];
 
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
@@ -119,11 +111,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 var currencySign = stripePlanPrice.Currency.ToCurrencySign();
                 var amountDecimal = stripePlanPrice.UnitAmountDecimal / 100;
 
-                if (stripePlanKey == StripePlanStandardPerTournamentFee)
+                if (stripePlanKey == StripePlanTournamentPerGameTypeFee)
                 {
                     return
-                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Tournament</span></sub></h5>".AsMarkup();
-
+                        $"<h5><sup><span class=\"sup-text\">{currencySign}</span></sup>{amountDecimal}/<sub><span class=\"sub-text\">Tournament Per Game Mode</span></sub></h5>".AsMarkup();
                 }
                 else
                 {
@@ -150,22 +141,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         // free → just go to dashboard
                         NavigationManagerInstance.NavigateTo("/customer/dashboard");
                         break;
-
-                    case Constants.StripeExtensions.Type.PerTournamentFee:
-                        // per-tournament-fee → checkout with Base64URL token
+                    case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
+                        // per-tournament-per-game-type-fee → checkout with Base64URL token
                         {
                             var paymentData = new PaymentSessionData
                             {
-                                Type = PaymentDataType.PerTournament,
+                                Type = PaymentDataType.TournamentPerGameType,
                                 Operation = Constants.StripeExtensions.GroupOperations.Edit,
                                 GroupKey = GroupKey
                             };
                             var token = PaymentTokenHelper.Encode(paymentData);
-                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournamentPerGameType?d={token}");
                         }
                         break;
 
-                    case Constants.StripeExtensions.Type.Standard:
+                    case Constants.StripeExtensions.Type.Unlimited:
                         // standard → subscription checkout with Base64URL token
                         {
                             var paymentData = new PaymentSessionData
@@ -177,12 +167,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                             var token = PaymentTokenHelper.Encode(paymentData);
                             NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
                         }
-                        break;
-
-                    case Constants.StripeExtensions.Type.Extended:
-                        // extended → yearly checkout
-                        NavigationManagerInstance
-                            .NavigateTo($"/customer/stripePaymentExtended/{GroupKey}");
                         break;
                 }
 

@@ -49,7 +49,7 @@ else
                     <div class="col-md">
                         <div class="form-select-compact my-3">
                             <label for="selectGameType" class="form-select-label text-truncate">@Localizer["Label_GameType"]</label>
-                            <select id="selectGameType" @onchange="GameTypeFilterChanged" class="form-select" data-testid="gameType" aria-label="Select game type">
+                            <select id="selectGameType" @onchange="GameTypeFilterChanged" class="form-select" data-testid="gameType" aria-label="Select game mode">
                                 @foreach (var gameType in _listGameTypes.OrderBy(gt => gt.Name))
 
                                 {

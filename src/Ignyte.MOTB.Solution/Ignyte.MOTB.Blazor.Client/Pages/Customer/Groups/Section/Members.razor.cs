@@ -379,7 +379,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 return true;
 
             // 3. Absolute HARD CAP for private group type.
-            if (GroupMembersCount >= GroupMaxExtendedSubscriptionMembers)
+            if (GroupMembersCount >= GroupMaxStandardSubscriptionMembers)
                 return false;
 
             // 4. -------- Private group branch below --------
@@ -402,15 +402,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             if (IsSubscriptionStandard())
                 return true;
 
-            // 4-C. Extended subscription tier.
-            if (IsSubscriptionExtended())
-                return true;
-
-
             if (GroupMembersCount >= GroupMaxFreeMembers &&
                 GroupMembersCount < GroupMaxStandardSubscriptionMembers &&
                 vmGroup.Model!.IsSubscriptionActive is false &&
-                vmGroup.Model!.IsExtendedSubscriptionActive is false &&
                 vmGroup.Model!.AllActiveTournamentsPaid
                 )
             {
@@ -457,7 +451,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private bool ClickSaveDisabled()
         {
             var isDisabled = true;
-            if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentFee && GroupShouldJoinTournament())
+            if ((SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee) && GroupShouldJoinTournament())
             {
                 isDisabled = !(_validSelection && vmGroupJoinToTournament.Model.IsSavable);
             }
@@ -503,14 +497,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             {
                 switch (SelectedPricing)
                 {
-                    case Constants.StripeExtensions.Type.PerTournamentFee:
-                        // PerTournamentFee: DO NOT save before payment - navigate with Base64URL encoded data
+                    case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
+                        // PerTournamentPerGameTypeFee: DO NOT save before payment - navigate with Base64URL encoded data
                         // GroupToTournament will be created in webhook AFTER payment is confirmed
                         {
                             var model = vmGroupJoinToTournament.Model;
                             var paymentData = new PaymentSessionData
                             {
-                                Type = PaymentDataType.PerTournament,
+                                Type = PaymentDataType.TournamentPerGameType,
                                 Operation = Constants.StripeExtensions.GroupOperations.Edit,
                                 GroupKey = GroupKey,
                                 TournamentId = model.TTournamentKey,
@@ -518,11 +512,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                                 MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
                             };
                             var token = PaymentTokenHelper.Encode(paymentData);
-                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
+                            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournamentPerGameType?d={token}");
                         }
                         break;
 
-                    case Constants.StripeExtensions.Type.Standard:
+                    case Constants.StripeExtensions.Type.Unlimited:
                         // standard → subscription checkout with Base64URL token
                         {
                             var paymentData = new PaymentSessionData
@@ -606,8 +600,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             return hasOneTimeFeeTournaments is false &&
                    vmGroup.Model is
                    {
-                       IsSubscriptionActive: false,
-                       IsExtendedSubscriptionActive: false
+                       IsSubscriptionActive: false
                    } &&
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
         }
@@ -618,7 +611,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private bool IsPerTournament()
         {
-            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } &&
+            return vmGroup.Model is { IsSubscriptionActive: false } &&
                    GroupMembersCount > GroupMaxFreeMembers;
         }
 
@@ -628,18 +621,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <returns></returns>
         private bool IsSubscriptionStandard()
         {
-            return vmGroup.Model is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
+            return vmGroup.Model is { IsSubscriptionActive: true } &&
                    GroupMembersCount < GroupMaxStandardSubscriptionMembers;
-        }
-
-        /// <summary>
-        /// Returns true if the group is a private group with an active extended subscription.
-        /// </summary>
-        /// <returns></returns>
-        private bool IsSubscriptionExtended()
-        {
-            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: true } &&
-                   GroupMembersCount < GroupMaxExtendedSubscriptionMembers;
         }
 
         /// <summary>
@@ -650,7 +633,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
 
             bool hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
-            return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+            return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false };
         }
     }
 }

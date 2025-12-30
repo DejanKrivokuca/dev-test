@@ -20,6 +20,9 @@ public partial class PaymentRecord
         TIdentityUserId = data.TIdentityUserId;
         TGroupKey = data.TGroupKey;
         TTournamentKey = data.TTournamentKey;
+        TGroupToTournamentKey = data.TGroupToTournamentKey; // NEW
+        GTT_TTournamentKey = data.GTT_TTournamentKey; // NEW
+        GTT_TGameTypeKey = data.GTT_TGameTypeKey; // NEW
         TStripePlanKey = data.TStripePlanKey;
         PaymentType = data.PaymentType;
         StripeId = data.StripeId;
@@ -52,6 +55,7 @@ public partial class PaymentRecord
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
                 TTournamentKey = TTournamentKey,
+                TGroupToTournamentKey = TGroupToTournamentKey,
                 TStripePlanKey = TStripePlanKey,
                 PaymentType = PaymentType,
                 StripeId = StripeId,
@@ -79,6 +83,7 @@ public partial class PaymentRecord
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
                 TTournamentKey = TTournamentKey,
+                TGroupToTournamentKey = TGroupToTournamentKey,
                 TStripePlanKey = TStripePlanKey,
                 PaymentType = PaymentType,
                 StripeId = StripeId,
@@ -126,6 +131,7 @@ public partial class PaymentRecord
                 TIdentityUserId = TIdentityUserId,
                 TGroupKey = TGroupKey,
                 TTournamentKey = TTournamentKey,
+                TGroupToTournamentKey = TGroupToTournamentKey,
                 TStripePlanKey = TStripePlanKey,
                 PaymentType = PaymentType,
                 StripeId = StripeId,

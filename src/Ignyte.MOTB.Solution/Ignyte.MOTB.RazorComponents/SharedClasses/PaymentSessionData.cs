@@ -7,7 +7,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses;
 public class PaymentSessionData
 {
     /// <summary>
-    /// Type of payment: Subscription or PerTournament
+    /// Type of payment: Subscription or TournamentPerGameType
     /// </summary>
     public PaymentDataType Type { get; set; }
 
@@ -27,17 +27,17 @@ public class PaymentSessionData
     public string? ShortGroupName { get; set; }
 
     /// <summary>
-    /// Tournament ID for PerTournament payment
+    /// Tournament ID for TournamentPerGameType payment
     /// </summary>
     public Guid? TournamentId { get; set; }
 
     /// <summary>
-    /// Game type key for PerTournament payment
+    /// Game type key for TournamentPerGameType payment
     /// </summary>
     public Guid? GameTypeKey { get; set; }
 
     /// <summary>
-    /// Max entries per player for PerTournament payment
+    /// Max entries per player for TournamentPerGameType payment
     /// </summary>
     public int? MaxEntriesPerPlayer { get; set; }
 
@@ -45,6 +45,12 @@ public class PaymentSessionData
     /// Group key for EDIT operations (when group already exists)
     /// </summary>
     public Guid? GroupKey { get; set; }
+
+    /// <summary>
+    /// All unpaid tournament-gametype pairs that need payment
+    /// Used when switching from Free to PerTournamentPerGameTypeFee
+    /// </summary>
+    public List<UnpaidTournamentGameType>? UnpaidPairs { get; set; }
 }
 
 /// <summary>
@@ -53,12 +59,12 @@ public class PaymentSessionData
 public enum PaymentDataType
 {
     /// <summary>
-    /// Standard yearly subscription payment
+    /// Unlimited yearly subscription payment
     /// </summary>
     Subscription = 0,
 
     /// <summary>
     /// Per-tournament one-time fee payment
     /// </summary>
-    PerTournament = 1
+    TournamentPerGameType = 1
 }

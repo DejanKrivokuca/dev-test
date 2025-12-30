@@ -4,6 +4,7 @@ using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.PaymentRecords;
+using Ignyte.MOTB.DataAccess.Groups;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.DataAccess.PaymentRecords.Query;
@@ -55,6 +56,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery(Name = "paymentCancelled")]
         public bool PaymentCancelled { get; set; } = false;
 
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "paymentType")]
+        public string? PaymentTypeQuery { get; set; }
+
         // Detect if this is a post-checkout redirect that needs group lookup
         private bool IsCheckoutSuccessRedirect => !string.IsNullOrEmpty(SessionId);
 
@@ -75,13 +80,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         private HttpClient Http { get; set; }
         private PricingOptionsJoinTournamentComponent? PricingRef { get; set; }
-        private string SelectedPricing { get; set; } = Constants.StripeExtensions.Type.None;
+        private string? SelectedPricing { get; set; }
         private bool _validSelection;
 
         private PageOperation _currentOperation = PageOperation.Edit;
 
         private bool IsInteractive { get; set; }
-        private bool ExtendedSubscriptionAvailable { get; set; } = false;
 
         public EditGroup()
         {
@@ -129,7 +133,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         // Redirect to the actual group page with appropriate query params
                         var queryParams = new Dictionary<string, object?>();
                         if (Subscribed) queryParams["subscribed"] = true;
-                        if (OneTimeFeePaid) queryParams["oneTimeFeePaid"] = true;
+                        if (OneTimeFeePaid)
+                        {
+                            queryParams["oneTimeFeePaid"] = true;
+                            if (!string.IsNullOrEmpty(PaymentTypeQuery))
+                            {
+                                queryParams["paymentType"] = PaymentTypeQuery;
+                            }
+                        }
 
                         var actualGroupUrl = NavigationManagerInstance.GetUriWithQueryParameters(
                             $"/customer/editgroup/{paymentRecord.TGroupKey}",
@@ -164,6 +175,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                     await NotifyWithNavigate();
                     await FetchPaymentRecordListAsync();
+                    
                     _validToDays = GetSubscriptionValidTo(vmPaymentRecordList);
                     await FetchActiveTournamentsForGroup();
                     
@@ -313,7 +325,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             if (OneTimeFeePaid)
             {
-                TNS.ShowSuccess("Successfully paid single tournament subscription ");
+                if (PaymentTypeQuery == "PerTournamentPerGameType")
+                {
+                    TNS.ShowSuccess(Localizer["Payment_SuccessPerTournamentPerGameType"]);
+                }
+                else
+                {
+                    TNS.ShowSuccess(Localizer["Payment_SuccessPerTournament"]);
+                }
             }
 
             if (Success)
@@ -328,7 +347,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             if (PaymentCancelled)
             {
-                TNS.ShowInfo("Did not join tournament, payment process cancelled");
+                if (PaymentTypeQuery == "PerTournamentPerGameType")
+                {
+                    TNS.ShowInfo(Localizer["Payment_CancelledPerTournamentPerGameType"]);
+                }
             }
         }
 
@@ -384,16 +406,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (vmGroup.Model.IsSubscriptionActive && _validToDays >= 0)
                 return true;
 
-            // 3-B. Private groups: subscription must be active *and* not expired.
-            //         ( _validToDays >= 0  ➜ still within the paid period )
-            if (vmGroup.Model.IsExtendedSubscriptionActive && _validToDays >= 0)
-                return true;
-
-
             if (vmGroup.Model!.NumberOfMembers > GroupMaxFreeMembers &&
                 vmGroup.Model!.NumberOfMembers <= GroupMaxStandardSubscriptionMembers &&
                 vmGroup.Model!.IsSubscriptionActive is false &&
-                vmGroup.Model!.IsExtendedSubscriptionActive is false &&
                 vmGroup.Model!.AllActiveTournamentsPaid
                )
             {
@@ -424,24 +439,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private MarkupString CurrentSubscription()
         {
-            if (IsSubscriptionExtended())
-            {
-                //return
-                //    $"Extended subscription (up to {GroupMaxExtendedSubscriptionMembers} members), remaining days: {_validToDays}"
-                //        .AsMarkup();
-                return Localizer["Subscription_Extended", GroupMaxExtendedSubscriptionMembers, _validToDays].Value.AsMarkup();
-            }
-            else if (IsSubscriptionStandard())
+            if (IsSubscriptionStandard())
             {
                 //return
                 //    $"Unlimited subscription (up to {GroupMaxStandardSubscriptionMembers} members), remaining days: {_validToDays}"
                 //        .AsMarkup();
-                return Localizer["Subscription_Unlimited", GroupMaxStandardSubscriptionMembers, _validToDays].Value.AsMarkup();
+                return Localizer["Subscription_Unlimited", GroupMaxStandardSubscriptionMembers, _validToDays].Value
+                    .AsMarkup();
             }
-            else if (IsOneTimeFeePaid())
+            else if (IsPerGameTypeFeePaid())
             {
-                //return $"Single Tournament subscription (unlimited members)".AsMarkup();
-                return Localizer["Subscription_SingleTournament"].Value.AsMarkup();
+                return Localizer["Subscription_PerGameType"].Value.AsMarkup();
             }
             else if (IsSubscriptionFree())
             {
@@ -466,15 +474,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private MarkupString CurrentSubscriptionToolTip()
         {
-            if (IsSubscriptionExtended())
-            {
-                var subscriptionTitle = Localizer["Tooltip_Subscription", GroupMaxExtendedSubscriptionMembers, _validToDays];
-                return
-                    $"<a class=\"icon-subscription\" href=\"javascript:void(0);\" title=\"{subscriptionTitle}\">{CurrentSubscriptionCurrencyIcon()}</a>"
-                        .AsMarkup();
-
-            }
-
             if (IsSubscriptionStandard())
             {
                 var subscriptionTitle = Localizer["Tooltip_Subscription", GroupMaxStandardSubscriptionMembers, _validToDays];
@@ -485,7 +484,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             return "".AsMarkup();
         }
-
 
         /// <summary>
         /// Returns the current subscription status as a formatted string.
@@ -504,34 +502,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 "eur" => "<img src=\"assets/images/subscription-euro-white.png\" alt=\"\">".AsMarkup(),
                 _ => Constants.StripeExtensions.Currency.ISONotAvailable.AsMarkup()
             };
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private void UpgradeSubscription()
-        {
-
-            if (IsOneTimeFeePaid())
-            {
-                NavigationManagerInstance
-                    .NavigateTo($"/customer/upgradepertournament/{GroupKey}");
-
-            }
-
-            if (IsSubscriptionFree())
-            {
-                NavigationManagerInstance
-                    .NavigateTo($"/customer/upgradesubscriptionfromfree/{GroupKey}");
-
-            }
-
-            if (GroupHasNoTournaments())
-            {
-                NavigationManagerInstance
-                    .NavigateTo($"/customer/upgradenotournament/{GroupKey}");
-
-            }
         }
 
         private async Task OnDeleteClickHandler()
@@ -674,7 +644,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                             break;
                     }
 
-                    if (vmGroup.Exception != null)
+                    if (vmGroup.Exception == null)
+                    {
+                        TNS.ShowSuccess("Successfully saved group");
+                    } 
+                    else
                     {
                         Logger.LogError(vmGroup.Exception, "Group save failed.");
                         TNS.ShowError($"Country save failed: {vmGroup.ViewModelErrorText}");
@@ -692,7 +666,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             if (await IsAlreadyJoined(vmGroupJoinToTournament.Model))
             {
-                WarningMessage = $"The tournament/game type is already joined.";
+                WarningMessage = $"The tournament/game mode is already joined.";
                 TNS.ShowError(WarningMessage);
                 Logger.LogError("Error: {ErrorMessage}", WarningMessage);
                 return;
@@ -708,11 +682,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         {
                             // If we are on Free subscription we have Free, Per Tournament or Unlimited option to chose from
                             await GroupToTournamentMethodAsync();
-                        } else if (
+                        } 
+                        else if (
                             // If we are on Unlimited subscription or on per Tournament and fee for selected tournament is paid, we simply join that tournament
                             IsSubscriptionStandard() ||
-                            IsSubscriptionExtended() ||
-                            (IsOneTimeFee() && IsTournamentOneTimeFeePaid()))
+                            IsOneTimeFeeAndPaid())
                         {
                             await GroupToTournamentJoinMethodAsync();
                         }
@@ -753,27 +727,48 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     // standard → tournament‐level checkout
                     await GroupToTournamentJoinMethodAsync();
                     break;
-                case Constants.StripeExtensions.Type.PerTournamentFee:
-                    // PerTournamentFee: DO NOT save before payment - navigate with Base64URL encoded data
+                case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
+                    // PerTournamentPerGameTypeFee: DO NOT save before payment - navigate with Base64URL encoded data
                     // GroupToTournament will be created in webhook AFTER payment is confirmed
                     {
                         var model = vmGroupJoinToTournament.Model;
+
+                        // Get unpaid GTTs from CSLA business object (already fetched via DataPortal)
+                        var unpaidPairs = vmGroup.Model.UnpaidGroupToTournaments
+                            .Select(gtt => new UnpaidTournamentGameType
+                            {
+                                TournamentKey = gtt.TournamentKey,
+                                GameTypeKey = gtt.GameTypeKey,
+                                MaxEntriesPerPlayer = gtt.MaxEntriesPerPlayer,
+                                ExistingGTTKey = gtt.ExistingGTTKey
+                            }).ToList();
+
+                        // Add the NEW tournament being joined (no GTT yet)
+                        unpaidPairs.Add(new UnpaidTournamentGameType
+                        {
+                            TournamentKey = model.TTournamentKey,
+                            GameTypeKey = model.TGameTypeKey,
+                            MaxEntriesPerPlayer = model.MaxEntriesPerPlayer,
+                            ExistingGTTKey = null  // Will be created in webhook
+                        });
+                        
                         var paymentData = new PaymentSessionData
                         {
-                            Type = PaymentDataType.PerTournament,
+                            Type = PaymentDataType.TournamentPerGameType,
                             Operation = Constants.StripeExtensions.GroupOperations.Edit,
                             GroupKey = GroupKey,
                             TournamentId = model.TTournamentKey,
                             GameTypeKey = model.TGameTypeKey,
-                            MaxEntriesPerPlayer = model.MaxEntriesPerPlayer
+                            MaxEntriesPerPlayer = model.MaxEntriesPerPlayer,
+                            UnpaidPairs = unpaidPairs
                         };
                         var token = PaymentTokenHelper.Encode(paymentData);
-                        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournament?d={token}");
+                        NavigationManagerInstance.NavigateTo($"/customer/stripePayment/PerTournamentPerGameType?d={token}");
                     }
                     break;
 
-                case Constants.StripeExtensions.Type.Standard:
-                    // Standard upgrade: DO NOT save before payment - pass tournament data via Base64URL token
+                case Constants.StripeExtensions.Type.Unlimited:
+                    // Unlimited upgrade: DO NOT save before payment - pass tournament data via Base64URL token
                     // GroupToTournament will be created in webhook AFTER payment is confirmed
                     {
                         var model = vmGroupJoinToTournament.Model;
@@ -821,8 +816,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     case Constants.StripeExtensions.Type.Free:
                         returnValue = "Join";
                         break;
-                    case Constants.StripeExtensions.Type.Standard:
-                    case Constants.StripeExtensions.Type.PerTournamentFee:
+                    case Constants.StripeExtensions.Type.Unlimited:
+                    case Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee:
                         returnValue = "Pay";
                         break;
                 }
@@ -863,42 +858,97 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             return vmGroup.Model.AllActiveTournamentsPaid is false &&
                    vmGroup.Model is
                    {
-                       IsSubscriptionActive: false,
-                       IsExtendedSubscriptionActive: false
+                       IsSubscriptionActive: false
                    } &&
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
         }
 
         /// <summary>
-        /// Returns true if the group is a private group with free subscription.
+        /// Legacy method - checks if ANY one-time fee is paid (either per-tournament or per-game-type).
         /// </summary>
         /// <returns></returns>
         private bool IsOneTimeFeePaid()
         {
-            var allTournamentsPaid = false;
-            if (_paidTournamentList is { Count: > 0 })
-            {
-                // 5. If all tournaments in the group are paid, we can invite new members.
-                allTournamentsPaid = vmActiveTournamentListForGroup.Model
-                    .All(gtt => _paidTournamentList.Contains(gtt.TTournamentKey));
-            }
-
-            return allTournamentsPaid && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false } ;
+            return IsPerGameTypeFeePaid();
         }
 
         /// <summary>
-        /// Returns true if selected tournament does not exist in GroupToTournament list for current group
+        /// Checks if group uses PerTournamentPerGameTypeFee model (pays separately for each game type).
+        /// NEW STYLE: PaymentRecords have TGroupToTournamentKey set (links to specific GTT).
+        /// </summary>
+        private bool IsPerGameTypeFeePaid()
+        {
+            // Filter payment records that are NEW STYLE (TGroupToTournamentKey is NOT NULL)
+            var paidGroupToTournamentKeys = vmPaymentRecordList.Model
+                .Where(pr => pr.TGroupToTournamentKey.HasValue &&
+                             pr.PaymentType == PaymentType.OneTimeFee)
+                .Select(pr => pr.TGroupToTournamentKey!.Value)
+                .Distinct()
+                .ToList();
+
+            if (paidGroupToTournamentKeys.Count == 0)
+                return false;
+
+            // Check if ALL active GTT records are paid
+            var allGameTypesPaid = vmActiveTournamentListForGroup.Model
+                .All(gtt => gtt.Key.HasValue && paidGroupToTournamentKeys.Contains(gtt.Key.Value));
+
+            return allGameTypesPaid &&
+                   vmGroup.Model is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// Checks if the specific Tournament+GameType combination is paid for PerTournamentPerGameTypeFee model.
+        /// </summary>
+        private bool IsTournamentGameTypePaid(Guid tournamentKey, Guid gameTypeKey)
+        {
+            Logger.LogInformation("IsTournamentGameTypePaid: Checking Tournament={TournamentKey}, GameType={GameTypeKey}",
+                tournamentKey, gameTypeKey);
+
+            // Find existing TGroupToTournament record for this tournament+gameType combination
+            var existingGTT = vmGroupToTournamentListForGroup.Model
+                .FirstOrDefault(gtt => gtt.TTournamentKey == tournamentKey && gtt.TGameTypeKey == gameTypeKey);
+
+            if (existingGTT?.Key == null)
+            {
+                Logger.LogInformation("IsTournamentGameTypePaid: No GTT record found - NOT paid");
+                return false;
+            }
+
+            // Check if there's a payment record for this specific GTT
+            bool isPaid = vmPaymentRecordList.Model
+                .Any(pr => pr.TGroupToTournamentKey.HasValue &&
+                           pr.TGroupToTournamentKey.Value == existingGTT.Key.Value &&
+                           pr.PaymentType == PaymentType.OneTimeFee);
+
+            Logger.LogInformation("IsTournamentGameTypePaid: GTT Key={GTTKey}, IsPaid={IsPaid}",
+                existingGTT.Key, isPaid);
+
+            return isPaid;
+        }
+
+        /// <summary>
+        /// Returns true if selected tournament+gameType combination requires payment.
         /// </summary>
         /// <returns></returns>
         private bool IsNewTournament()
         {
             Guid? tournamentKey = vmGroupJoinToTournament.Model?.TTournamentKey;
+            Guid gameTypeKey = vmGroupJoinToTournament.Model?.TGameTypeKey ?? Guid.Empty;
 
-           var returnValue = tournamentKey.HasValue &&
-                   tournamentKey.Value != Guid.Empty &&
-                   (_joinedTournamentList.Count == 0 ||
-                    _joinedTournamentList.Contains(tournamentKey.Value) is false);
-           return returnValue;
+            Logger.LogInformation("IsNewTournament: Checking Tournament={TournamentKey}, GameType={GameTypeKey}",
+                tournamentKey, gameTypeKey);
+
+            if (!tournamentKey.HasValue || tournamentKey.Value == Guid.Empty || gameTypeKey == Guid.Empty)
+            {
+                Logger.LogInformation("IsNewTournament: Invalid keys - returning false");
+                return false;
+            }
+
+            // PerTournamentPerGameTypeFee: Check specific Tournament+GameType combination
+            var isNotPaid = !IsTournamentGameTypePaid(tournamentKey.Value, gameTypeKey);
+            Logger.LogInformation("IsNewTournament: PerTournamentPerGameTypeFee - IsNotPaid={IsNotPaid}", isNotPaid);
+            return isNotPaid;
         }
 
         /// <summary>
@@ -907,17 +957,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private bool IsSubscriptionStandard()
         {
-            return vmGroup.Model is { IsSubscriptionActive: true, IsExtendedSubscriptionActive: false } &&
-                   _validToDays >= 0;
-        }
-
-        /// <summary>
-        /// Returns true if the group is a private group with an active extended subscription.
-        /// </summary>
-        /// <returns></returns>
-        private bool IsSubscriptionExtended()
-        {
-            return vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: true } &&
+            return vmGroup.Model is { IsSubscriptionActive: true } &&
                    _validToDays >= 0;
         }
 
@@ -936,13 +976,34 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         private bool IsOneTimeFee()
         {
             bool hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
-            return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false, IsExtendedSubscriptionActive: false };
+            return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// Returns true if group uses OneTimeFee payment AND the current tournament+gameType is paid.
+        /// Respects payment model: PerTournamentFee (tournament-level) vs PerTournamentPerGameTypeFee (game-type-level).
+        /// </summary>
+        private bool IsOneTimeFeeAndPaid()
+        {
+            if (!IsOneTimeFee())
+                return false;
+
+            Guid? tournamentKey = vmGroupJoinToTournament.Model?.TTournamentKey;
+            Guid gameTypeKey = vmGroupJoinToTournament.Model?.TGameTypeKey ?? Guid.Empty;
+
+            if (!tournamentKey.HasValue || tournamentKey.Value == Guid.Empty || gameTypeKey == Guid.Empty)
+                return false;
+
+            // PerTournamentPerGameTypeFee: Check specific tournament+gameType combination
+            bool isPaid = IsTournamentGameTypePaid(tournamentKey.Value, gameTypeKey);
+            Logger.LogInformation("IsOneTimeFeeAndPaid: PerTournamentPerGameTypeFee - IsPaid={IsPaid}", isPaid);
+            return isPaid;
         }
 
         /// <summary>

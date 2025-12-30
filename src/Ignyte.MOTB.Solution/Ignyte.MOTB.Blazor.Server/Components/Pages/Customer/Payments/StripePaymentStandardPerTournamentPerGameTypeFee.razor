@@ -1,4 +1,4 @@
-@page "/customer/stripePayment/PerTournament"
+@page "/customer/stripePayment/PerTournamentPerGameType"
 @attribute [Authorize(Roles = "Customer")]
 
 @rendermode InteractiveServer
@@ -11,6 +11,7 @@
 @using Ignyte.MOTB.BusinessLayer.PaymentRecords
 @using Ignyte.MOTB.BusinessLayer.StripePlans
 @using Ignyte.MOTB.BusinessLayer.Tournaments
+@using Ignyte.MOTB.BusinessLayer.GameTypes
 @inherits CustomComponentBase;
 
 @inject IDataPortal<MOTB.BusinessLayer.Groups.Group> groupEditPortal
@@ -29,13 +30,16 @@
 @inject IDataPortal<Tournament> tournamentPortal
 @inject ViewModel<Tournament> vmTournament
 
+@inject IDataPortal<GameType> gameTypePortal
+@inject ViewModel<GameType> vmGameType
+
 @inject IDataPortal<StripePlan> stripePlanPortal
 @inject ViewModel<StripePlan> vmStripePlan
 
 @inject IConfiguration Configuration
-@inject ILogger<StripePaymentStandardPerTournamentFee> Logger
+@inject ILogger<StripePaymentStandardPerTournamentPerGameTypeFee> Logger
 
-<PageTitle>@Localizer["Payment_PerTournamentFee"]</PageTitle>
+<PageTitle>@Localizer["Payment_PerTournamentPerGameTypeFee"]</PageTitle>
 
 @if (OneTimeFeePrice != null && vmStripePlan.Model != null &&
      (IsCreateOperation || (vmGroup.Model != null && vmActiveTournamentListForGroup != null && vmInactiveTournamentListForGroup != null)))
@@ -47,32 +51,32 @@
                 <div class="row align-items-center">
                     <div class="col-md-12 mb-5">
                         <div class="individual-group-section-title">
-                            <h4>@Localizer["Payment_PerTournamentFee"]</h4>
-                            <span>@Localizer["Payment_PerTournament_Description"]</span>
+                            <h4>@Localizer["Payment_PerTournamentPerGameTypeFee"]</h4>
+                            <span>@Localizer["Payment_PerTournamentPerGameType_Description"]</span>
                         </div>
                     </div>
                 </div>
                 <div class="row px-2-05">
                     <div class="col-md-12 panel-root">
-                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_SubscriptionPerTournamentLabel"]</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
-                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_NumberOfTournamentsLabel"]</span> <b class="bill-value c-motb-dark">@quantity</b></p>
+                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_SubscriptionPerTournamentPerGameTypeLabel"]</span> <b class="bill-value c-motb-dark">@(OneTimeFeePrice.UnitAmountDecimal / 100) @OneTimeFeePrice.Currency</b></p>
+                        <p class="bill-description mb-4"><span class="bill-label">@Localizer["Payment_NumberOfGameTypesLabel"]</span> <b class="bill-value c-motb-dark">@quantity</b></p>
 
-                        <div class="mb-2">@Localizer["Payment_CoversActiveTournaments"]</div>
+                        <div class="mb-2">@Localizer["Payment_CoversActiveTournamentGameTypes"]</div>
                         <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                         @PrepareUnpaidActiveMarkup()
                         </div>
 
-                        @if (_paidActiveTournamentList.Count > 0)
+                        @if (_paidActiveList.Count > 0)
                         {
-                            <div class="mb-2">@Localizer["Payment_AlreadyPaidTournaments"]</div>
+                            <div class="mb-2">@Localizer["Payment_AlreadyPaidTournamentGameTypes"]</div>
                             <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PreparePaidActiveMarkup()
                             </div>
                         }
 
-                        @if (_inactiveTournamentList.Count > 0)
+                        @if (_inactiveList.Count > 0)
                         {
-                            <div class="mb-2">@Localizer["Payment_InactiveTournamentsNotCharged"]</div>
+                            <div class="mb-2">@Localizer["Payment_InactiveTournamentGameTypesNotCharged"]</div>
                             <div class="fee-tournament-list col-12 col-sm-8 col-md-6">
                             @PrepareInactiveMarkup()
                             </div>
