@@ -19,7 +19,7 @@ using Newtonsoft.Json;
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class GroupTournamentEdit : CustomComponentBase
-    {        
+    {
         [Parameter]
         public Guid? Key { get; set; }
 
@@ -72,7 +72,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private BracketSize? _selectedBracketSize = null;
         private string ActiveTabId { get; set; } = Tabs.Summary;
 
-        private struct Tabs 
+        private struct Tabs
         {
             public const string Summary = "Summary";
         }
@@ -118,15 +118,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     string mainJsonData = JsonConvert.SerializeObject(mainEntryListQueryPageObject);
                     await vmEntryList.RefreshAsync(() => entryListPortal.FetchAsync(mainJsonData, ""));
 
-                    await vmGroupToTournamentListForGroup.RefreshAsync(() =>
-                        groupToTournamentListForGroupPortal.FetchAsync(Key));
-
                     var groupToTournament = await groupToTournamentEditPortal.FetchAsync(Key);
                     tournamentKey = groupToTournament.TTournamentKey;
                     gameTypeKey = groupToTournament.TGameTypeKey;
 
+
                     if (groupToTournament != null)
                     {
+                        // Get all group to tournaments for group
+                        await vmGroupToTournamentListForGroup.RefreshAsync(() =>
+                            groupToTournamentListForGroupPortal.FetchAsync(groupToTournament.TGroupKey));
+
                         CurrentGroupToTournament = groupToTournament;
                         CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                         var masterBracketKey = CurrentTournament?.MasterTBracketKey;
@@ -162,9 +164,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     await GetSubscriptionValidTo();
 
                     DefineItemsProviderLambda();
-                }
 
-                await NotifyWithNavigate();
+                    await NotifyWithNavigate();
+                }
 
             }
             catch (Exception ex)
@@ -187,9 +189,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 TNS.ShowSuccess("Entry is saved");
             }
 
-            await JSRuntime.InvokeVoidAsync(
+            if (Success || SuccessSaveEntry)
+            {
+                await JSRuntime.InvokeVoidAsync(
                    "window.history.replaceState", null, "",
                    NavigationManagerInstance.Uri.Split('?')[0]);
+            }
         }
 
 
@@ -561,7 +566,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
         }
 
-        public void ClickCancel() 
+        public void ClickCancel()
         {
             ActiveTabId = Tabs.Summary;
         }
