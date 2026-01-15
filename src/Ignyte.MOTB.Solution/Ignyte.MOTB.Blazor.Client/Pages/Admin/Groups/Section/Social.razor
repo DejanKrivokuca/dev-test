@@ -82,7 +82,7 @@ else
                 <div class="chat-type-send-icon">
                     <button @onclick="ClickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
                 </div>
-                <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
+                <ClearTextInputRow Property="@(messageViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
             </div>
         </div>
     </div>

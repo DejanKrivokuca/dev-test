@@ -2901,6 +2901,9 @@
   <data name="Entry_Message_SubscriptionNotActive" xml:space="preserve">
     <value>Abonnement non actif</value>
   </data>
+  <data name="Entry_SubscriptionRequiredForEdit" xml:space="preserve">
+    <value>Abonnement requis pour la modification</value>
+  </data>
   <data name="Bracket_Loading_App" xml:space="preserve">
     <value>Chargement de l’application du bracket du tournoi...</value>
   </data>
@@ -3631,10 +3634,10 @@
     <value>Modification de l’entrée non autorisée</value>
   </data>
   <data name="Tooltip_EditEntry" xml:space="preserve">
-    <value>Modifier l’entrée</value>
+    <value>Modifier l'entrée</value>
   </data>
   <data name="Tooltip_ViewEntryDetails" xml:space="preserve">
-    <value>Voir les détails de l’entrée</value>
+    <value>Voir les détails de l'entrée</value>
   </data>
   <data name="Tooltip_Rocket" xml:space="preserve">
     <value>Rocket</value>
@@ -4160,5 +4163,47 @@
   </data>
   <data name="Group_FirstSelectTournament" xml:space="preserve">
     <value>Sélectionnez d'abord un tournoi pour afficher les modes de jeu disponibles</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Mode de jeu</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>Voir l'entrée</value>
+  </data>
+  <data name="Button_RenewSubscription" xml:space="preserve">
+    <value>Renouveler l'abonnement</value>
+  </data>
+  <data name="Warning_SubscriptionExpired" xml:space="preserve">
+    <value>Abonnement expiré!</value>
+  </data>
+  <data name="Tooltip_SubscriptionExpired_ActivateToUse" xml:space="preserve">
+    <value>Abonnement expiré - activez pour utiliser cette fonctionnalité</value>
+  </data>
+  <data name="Group_ViewOnlyMode" xml:space="preserve">
+    <value>Mode lecture seule - renouvellement d'abonnement requis pour les modifications.</value>
+  </data>
+  <data name="Group_SubscriptionRequired" xml:space="preserve">
+    <value>Un abonnement est requis pour accéder à toutes les fonctionnalités de ce groupe.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotAddMember" xml:space="preserve">
+    <value>Impossible d'ajouter des membres : l'abonnement a expiré.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotCreateEntry" xml:space="preserve">
+    <value>Impossible de créer une entrée : l'abonnement a expiré.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotJoinTournament" xml:space="preserve">
+    <value>Impossible de rejoindre le tournoi : l'abonnement a expiré.</value>
+  </data>
+  <data name="Group_SubscriptionExpiredMessage" xml:space="preserve">
+    <value>L'abonnement de votre groupe a expiré. Certaines fonctionnalités sont désactivées jusqu'au renouvellement de l'abonnement.</value>
+  </data>
+  <data name="Group_ContactLeaderForRenewal" xml:space="preserve">
+    <value>Veuillez contacter le responsable de votre groupe pour renouveler l'abonnement.</value>
+  </data>
+  <data name="Subscription_Expired_Owner" xml:space="preserve">
+    <value>Abonnement expiré.</value>
   </data>
 </root>

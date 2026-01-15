@@ -21,6 +21,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             ShortName = data.ShortName;
             SubscrptionTStripePlanKey = data.SubscriptionTStripePlanKey;
             IsSubscriptionActive = data.IsSubscriptionActive;
+            IsSubscriptionExpired = data.IsSubscriptionExpired;
             AllActiveTournamentsPaid = data.AllActiveTournamentsPaid;
             AllActiveTournamentsPerGameTypePaid = data.AllActiveTournamentsPerGameTypePaid;
             NumberOfActiveTournaments = data.NumberOfActiveTournaments;

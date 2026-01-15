@@ -55,6 +55,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public bool? IsEntryOwner { get; set; } = true;
         private int _validToDays = -1;
+        private bool _isLeader = false;
 
         TournamentBracketLeftToRightV2 tournamentBracket = new TournamentBracketLeftToRightV2();
 
@@ -318,12 +319,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
 
         /// <summary>
-        /// Determines whether the group is considered “subscription–active”.
+        /// Determines whether the group is considered "subscription–active".
         /// </summary>
         private bool GroupSubscriptionActive()
         {
             // 1.     Fail fast if the view-model or its Model is missing.
             if (vmGroup?.Model == null)
+                return false;
+
+            // 1-B. Block if subscription is expired (only applies to subscription-mode groups)
+            if (vmGroup.Model.IsSubscriptionExpired)
                 return false;
 
             // 2.     Public groups are always treated as active.
@@ -341,6 +346,40 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
             // 4.     Anything else is inactive.
             return false;
+        }
+
+        /// <summary>
+        /// Determines whether the entry content should be shown (active OR expired for readonly view).
+        /// </summary>
+        private bool ShouldShowEntryContent()
+        {
+            if (vmGroup?.Model == null) return false;
+            return GroupSubscriptionActive() || vmGroup.Model.IsSubscriptionExpired;
+        }
+
+        /// <summary>
+        /// Determines whether the page should be in read-only mode (subscription expired).
+        /// </summary>
+        private bool IsReadOnlyMode()
+        {
+            if (vmGroup?.Model == null) return false;
+            return vmGroup.Model.IsSubscriptionExpired;
+        }
+
+        /// <summary>
+        /// Navigate to subscription payment page with Base64URL token
+        /// Used when subscription has expired
+        /// </summary>
+        private void NavigateToSubscriptionPayment()
+        {
+            var paymentData = new PaymentSessionData
+            {
+                Type = PaymentDataType.Subscription,
+                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                GroupKey = vmGroup.Model.Key
+            };
+            var token = PaymentTokenHelper.Encode(paymentData);
+            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
         }
         #endregion
 
@@ -532,6 +571,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
 
+            if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
+            {
+                _isLeader = true;
+            }
+
             // Get Games
             var games = (await gameListPortal.FetchAsync(CurrentTournament.MasterTBracketKey)).ToList();
             BrockeConnectionWithOldBracketAndGames(games);
@@ -569,6 +613,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
                 officialTournamentToGameTypeKey = traditionalEntry.TOfficialTournamentToGameTypeKey;
+
+                if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
+                {
+                    _isLeader = true;
+                }
 
                 // Get Games
                 var games = (await gameListPortal.FetchAsync(traditionalEntry.TBracketKey)).ToList();

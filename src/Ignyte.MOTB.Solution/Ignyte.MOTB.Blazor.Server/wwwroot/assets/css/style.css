@@ -9148,3 +9148,9 @@ ul.blue-dot {
 tr:has(.group-is-official), tr:has(.group-is-official) td {
     background-color: #c1f7d0 !important;
 }
+
+.disabled-link, a:disabled {
+    border-color: #6c757d !important;
+    background: #6c757d !important;
+    pointer-events: none !important;
+}

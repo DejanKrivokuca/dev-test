@@ -59,7 +59,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
 
-
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
@@ -69,6 +68,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
                     await LoadMessages(0, 10);
                     await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+                    messageViewModel.ModelPropertyChanged += async (s, e) =>
+                    {
+                        await InvokeAsync(StateHasChanged);
+                    };
 
                     await Chat();
 

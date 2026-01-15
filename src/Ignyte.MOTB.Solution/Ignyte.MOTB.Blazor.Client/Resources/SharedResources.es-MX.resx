@@ -2901,6 +2901,9 @@
   <data name="Entry_Message_SubscriptionNotActive" xml:space="preserve">
     <value>Suscripción no activa</value>
   </data>
+  <data name="Entry_SubscriptionRequiredForEdit" xml:space="preserve">
+    <value>Se requiere suscripción para editar</value>
+  </data>
   <data name="Bracket_Loading_App" xml:space="preserve">
     <value>Cargando Aplicación de Bracket del Torneo...</value>
   </data>
@@ -4160,5 +4163,47 @@
   </data>
   <data name="Group_FirstSelectTournament" xml:space="preserve">
     <value>Primero seleccione el torneo para mostrar los modos de juego disponibles</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Modo de juego</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>Ver entrada</value>
+  </data>
+  <data name="Button_RenewSubscription" xml:space="preserve">
+    <value>Renovar suscripción</value>
+  </data>
+  <data name="Warning_SubscriptionExpired" xml:space="preserve">
+    <value>¡Suscripción vencida!</value>
+  </data>
+  <data name="Tooltip_SubscriptionExpired_ActivateToUse" xml:space="preserve">
+    <value>Suscripción caducada - actívela para usar esta función</value>
+  </data>
+  <data name="Group_ViewOnlyMode" xml:space="preserve">
+    <value>Modo de solo lectura - se requiere renovación de suscripción para cambios.</value>
+  </data>
+  <data name="Group_SubscriptionRequired" xml:space="preserve">
+    <value>Se requiere una suscripción para acceder a todas las funciones de este grupo.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotAddMember" xml:space="preserve">
+    <value>No se pueden agregar miembros: la suscripción ha vencido.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotCreateEntry" xml:space="preserve">
+    <value>No se puede crear entrada: la suscripción ha vencido.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotJoinTournament" xml:space="preserve">
+    <value>No se puede unir al torneo: la suscripción ha vencido.</value>
+  </data>
+  <data name="Group_SubscriptionExpiredMessage" xml:space="preserve">
+    <value>La suscripción de su grupo ha vencido. Algunas funciones están deshabilitadas hasta que se renueve la suscripción.</value>
+  </data>
+  <data name="Group_ContactLeaderForRenewal" xml:space="preserve">
+    <value>Por favor contacte al líder de su grupo para renovar la suscripción.</value>
+  </data>
+  <data name="Subscription_Expired_Owner" xml:space="preserve">
+    <value>Suscripción expirada.</value>
   </data>
 </root>

@@ -70,6 +70,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                     await LoadMessages(0, 10);
 
                     await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+                    messageViewModel.ModelPropertyChanged += async (s, e) =>
+                    {
+                        await InvokeAsync(StateHasChanged);
+                    };
 
                     CurrentGroupToTournamentId = CurrentGroupToTournament!.Key ?? Guid.Empty;
                     CurrentUserId = await GetUserId();

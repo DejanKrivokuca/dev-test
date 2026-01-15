@@ -4,7 +4,7 @@
 <div class="col-md">
     <div class="form-select-compact my-3">
         <label for="selectPageSize" class="form-select-label text-truncate fw-bold">@Localizer["Table_ItemsPerPage"]</label>
-        <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="@Localizer["Table_SelectItemsPerPage"]">
+        <select @onchange="OnSelectedValueChanged" id="selectPageSize" value="@_value" class="form-select" data-testid="pageSize" aria-label="@Localizer["Table_SelectItemsPerPage"]" disabled="@IsReadOnly">
             <option value="5">5</option>
             <option value="10">10</option>
             <option value="20">20</option>
@@ -22,6 +22,7 @@
 
     // Event callback to notify the parent of changes
     [Parameter] public EventCallback<int> SelectionChanged { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
 
     private async Task OnSelectedValueChanged(ChangeEventArgs e)
     // private void OnSelectedValueChanged(ChangeEventArgs e)

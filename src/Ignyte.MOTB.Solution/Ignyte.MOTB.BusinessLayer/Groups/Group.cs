@@ -146,7 +146,14 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             get => GetProperty(IsSubscriptionActiveProperty);
             set => SetProperty(IsSubscriptionActiveProperty, value);
         }
-      
+
+        public static readonly PropertyInfo<bool> IsSubscriptionExpiredProperty = RegisterProperty<bool>(c => c.IsSubscriptionExpired);
+        public bool IsSubscriptionExpired
+        {
+            get => GetProperty(IsSubscriptionExpiredProperty);
+            set => SetProperty(IsSubscriptionExpiredProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> AllActiveTournamentsPaidProperty = RegisterProperty<bool>(c => c.AllActiveTournamentsPaid);
         public bool AllActiveTournamentsPaid
         {

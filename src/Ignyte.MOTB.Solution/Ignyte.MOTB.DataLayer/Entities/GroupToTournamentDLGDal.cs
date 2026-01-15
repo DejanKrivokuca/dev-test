@@ -250,12 +250,32 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
+        /// Checks if the group's subscription is expired.
+        /// Returns true only if group is in subscription mode AND subscription is not active.
+        /// Free groups return false.
+        /// </summary>
+        private bool IsGroupSubscriptionExpired(Guid groupKey)
+        {
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(groupKey));
+            if (dbGroup?.SubscrptionTStripePlanKey == null) return false;
+
+            var records = TPaymentRecord.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(dbGroup.Key));
+            return !(records?.Any(pr => pr.PaymentType == "Subscription" && pr.SubscriptionValidTo > DateTime.Now) ?? false);
+        }
+
+        /// <summary>
         /// Async insert
         /// </summary>
         /// <param name="groupToTournament"></param>
         /// <returns></returns>
         public async Task<GroupToTournamentDTO> InsertGroupToTournamentAsync(GroupToTournamentDTO groupToTournament)
         {
+            // Check subscription expiration before allowing join
+            if (IsGroupSubscriptionExpired(groupToTournament.TGroupKey))
+            {
+                throw new InvalidOperationException("Cannot join tournament: group subscription has expired.");
+            }
+
             TransactionHelper.BeginTransaction();
 
             try

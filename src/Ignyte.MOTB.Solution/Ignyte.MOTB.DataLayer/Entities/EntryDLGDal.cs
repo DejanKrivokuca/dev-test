@@ -3,6 +3,8 @@ using Ignyte.MOTB.DataAccess.Entries;
 using Ignyte.MOTB.DataAccess.Entries.Model;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.PaymentRecords;
+using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 
 using Microsoft.AspNetCore.Components.QuickGrid;
@@ -12,8 +14,6 @@ using Microsoft.IdentityModel.Tokens;
 using System.Data.Common;
 using System.Data.Odbc;
 using System.Diagnostics.CodeAnalysis;
-using Ignyte.MOTB.DataAccess.SharedConstants;
-using Microsoft.VisualBasic;
 
 namespace Ignyte.MOTB.DataLayer.Entities
 {
@@ -302,7 +302,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="pageSize"></param>
         /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        private static async Task<List<EntryDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
+        private async Task<List<EntryDTO>> CreateListOverPredictAsync(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
             if (predict.IsNullOrEmpty())
@@ -327,7 +327,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="pageSize"></param>
         /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        private static List<EntryDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
+        private List<EntryDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
             if (predict.IsNullOrEmpty())
@@ -344,12 +344,49 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
         }
 
+
+        /// <summary>
+        /// Returns true only if group is in subscription mode AND subscription is not active.
+        /// Free groups (SubscriptionTStripePlanKey == null) return false.
+        /// </summary>
+        /// <param name="dbGroup"></param>
+        /// <returns>true if subscription is expired; false for free groups or active subscriptions</returns>
+        private bool IsReadOnly(TGroup? dbGroup)
+        {
+            var subscriptionActiveOnGroup = false;
+
+            if (dbGroup == null) return true;
+            if (dbGroup.SubscrptionTStripePlanKey == null) return false;
+
+            var allPaymentRecordsForGroup = TPaymentRecord.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(dbGroup.Key));
+
+            if (allPaymentRecordsForGroup is { Count: > 0 })
+            {
+                subscriptionActiveOnGroup = allPaymentRecordsForGroup.Any(paymentRecord =>
+                    GetPaymentType(paymentRecord.PaymentType) == PaymentType.Subscription &&
+                    paymentRecord.SubscriptionValidTo > DateTime.Now);
+            }
+
+            return !subscriptionActiveOnGroup;
+        }
+
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="paymentTypeDb"></param>
+        /// <returns></returns>
+        private PaymentType GetPaymentType(string? paymentTypeDb)
+        {
+            return Enum.TryParse<PaymentType>(paymentTypeDb, out var paymentType) ? paymentType : PaymentType.Unknown;
+        }
+
         /// <summary>
         /// Creates a EntryDTO from a VEntry entity.
         /// </summary>
         /// <param name="item">The VEntry entity.</param>
         /// <returns>A new EntryDTO instance.</returns>
-        private static EntryDTO CreateDTO(VEntry item)
+        private EntryDTO CreateDTO(VEntry item)
         {
             var dbUser = TIdentityUser.SelectOne(new TIdentityUserPrimaryKey(item.TIdentityUserId));
 
@@ -360,6 +397,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var isCompleted = false;
             var isGroupPublic = false;
             var isEntryValidForEdit = true;
+            var isSubscriptionExpired = false;
 
             if (item.TOfficialTournamentToGameTypeKey != null)
             {
@@ -388,6 +426,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(dbGroupToTournament.TGroupKey));
                     if (dbGroup != null)
                     {
+                        isSubscriptionExpired = IsReadOnly(dbGroup);
                         isGroupPublic = dbGroup.IsPublic ?? false;
                         groupName = dbGroup.Name;
 
@@ -482,7 +521,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Points = 0,
                 PossiblePoints = 0,
                 IsCompleted = isCompleted,
-                IsEntryValidForEdit = isEntryValidForEdit,
+                IsEntryValidForEdit = isEntryValidForEdit && !isSubscriptionExpired,
                 PackedWinnerList = dbPackedWinners
             };
         }

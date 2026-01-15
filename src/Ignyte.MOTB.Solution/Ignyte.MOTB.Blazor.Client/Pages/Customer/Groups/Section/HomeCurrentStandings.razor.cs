@@ -14,6 +14,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         [Parameter] public bool ScoringStarted { get; set; } = false;
 
+        [Parameter] public bool IsReadOnly { get; set; } = false;
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new();

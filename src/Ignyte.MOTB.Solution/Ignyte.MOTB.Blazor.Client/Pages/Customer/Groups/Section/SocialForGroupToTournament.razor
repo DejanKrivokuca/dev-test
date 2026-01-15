@@ -62,14 +62,21 @@ else
             </div>
         </div>
         <div class="chat-type-section">
-            <div class="chat-type-section-input">
+            <div class="chat-type-section-input @(IsReadOnly ? "disabled-input-section" : "")">
                 <div class="chat-type-emoji-icon">
-                    <a><i class="fa-regular fa-face-laugh"></i></a>
+                    <a class="@(IsReadOnly ? "disabled-link" : "")">
+                        <i class="fa-regular fa-face-laugh"></i>
+                    </a>
                 </div>
                 <div class="chat-type-send-icon">
-                    <button @onclick="ClickSaveAsync" title="@Localizer["Tooltip_SendMessage"]"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                    <button class="@(IsReadOnly ? "disabled-link" : "")"
+                            title="@(IsReadOnly ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Tooltip_SendMessage"])"
+                            disabled="@IsReadOnly"
+                            @onclick="ClickSaveAsync">
+                        <i class="fa-sharp fa-solid fa-paper-plane-top"></i>
+                    </button>
                 </div>
-                <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
+                <ClearTextInputRow Property="@(messageViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
             </div>
         </div>
     </div>

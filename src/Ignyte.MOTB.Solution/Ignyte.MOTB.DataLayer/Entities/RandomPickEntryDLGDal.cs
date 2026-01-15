@@ -582,8 +582,31 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return IsAllowed(entryActionCheck);
         }
 
+        /// <summary>
+        /// Checks if the group's subscription is expired.
+        /// Returns true only if group is in subscription mode AND subscription is not active.
+        /// Free groups return false.
+        /// </summary>
+        private bool IsGroupSubscriptionExpired(Guid groupToTournamentKey)
+        {
+            var dbGTT = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(groupToTournamentKey));
+            if (dbGTT == null) return false;
+
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(dbGTT.TGroupKey));
+            if (dbGroup?.SubscrptionTStripePlanKey == null) return false;
+
+            var records = TPaymentRecord.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(dbGroup.Key));
+            return !(records?.Any(pr => pr.PaymentType == "Subscription" && pr.SubscriptionValidTo > DateTime.Now) ?? false);
+        }
+
         private EntryActionModel IsAllowed(EntryActionCheck entryActionCheck)
         {
+            // Check subscription expiration first - block entry creation/update if expired
+            if (IsGroupSubscriptionExpired(entryActionCheck.GroupToTournamentKey))
+            {
+                return new EntryActionModel() { IsAllowed = false, CreatedEntries = 0, MaxEntries = 0 };
+            }
+
             var isAllowed = false;
             var dbGroupToTournament = TGroupToTournament.SelectOne(new TGroupToTournamentPrimaryKey(entryActionCheck.GroupToTournamentKey));
             var predict = $"[{TRandomPickEntryFields.TIdentityUserId}]='{entryActionCheck.UserId}' " +

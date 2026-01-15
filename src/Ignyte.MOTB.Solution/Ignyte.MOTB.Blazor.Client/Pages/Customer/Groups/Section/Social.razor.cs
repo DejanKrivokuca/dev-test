@@ -11,21 +11,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
     public partial class Social : CustomComponentBase
     {
+        [Parameter] public Group? CurrentGroup { get; set; }
+        [Parameter] public bool IsReadOnly { get; set; } = false;
+        
         private string _renderMode = "unknown";
-        GridItemsProvider<Message>? _messageListProvider;
+        private GridItemsProvider<Message>? _messageListProvider;
         private int _totalCount;
 
         // Paging
-        readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
+        private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
-        QuickGrid<Message> _messageListGrid = new();
-        string _messageFilter = string.Empty;
-        string _groupNameFilter = string.Empty;
+        private QuickGrid<Message> _messageListGrid = new();
+        private string _messageFilter = string.Empty;
+        private string _groupNameFilter = string.Empty;
 
         public Guid CurrentGroupId { get; set; }
-        [Parameter]
-        public Group? CurrentGroup { get; set; }
-        public Guid CurrentUserId { get; set; }
+        private Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
 
         /// <summary>
@@ -54,13 +55,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            await LoadMessages(0, 10);
-
-            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
-
+            // Get user info FIRST, before using it
             CurrentGroupId = CurrentGroup!.Key ?? Guid.Empty;
             CurrentUserId = await GetUserId();
             _username = await GetUserName();
+
+            await LoadMessages(0, 10);
+
+            await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+            
+            messageViewModel.ModelPropertyChanged += async (s, e) =>
+            {
+                await InvokeAsync(StateHasChanged);
+            };
+            
+            if (messageViewModel.Model != null)
+            {
+                messageViewModel.Model.MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty;
+                messageViewModel.Model.TIdentityUserId = CurrentUserId;
+            }
 
             await Chat();
 
@@ -138,12 +151,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// </remarks>
         private async void MessageReceived()
         {
-            // Ensure UI updates are performed on the Blazor Dispatcher
-            await InvokeAsync(async () =>
+            try
             {
-                // Inform Blazor the UI needs updating
-                await _messageListGrid.RefreshDataAsync();
-            });
+                // Ensure UI updates are performed on the Blazor Dispatcher
+                await InvokeAsync(async () =>
+                {
+                    // Inform Blazor the UI needs updating
+                    await _messageListGrid.RefreshDataAsync();
+                });
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError("[MessageReceived] Error {ExceptionObject}", ex);
+                TNS.ShowError($"[MessageReceived] Error {ex.Message}");
+            }
         }
 
         /// <summary>
@@ -203,32 +224,53 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// 
         /// </summary>
         /// <returns></returns>
-        public async Task ClickSaveAsync()
+        private async Task ClickSaveAsync()
         {
             try
             {
-                messageViewModel.Model.MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty;
-                messageViewModel.Model.TIdentityUserId = CurrentUserId;
+                // Ensure required fields are set before save (defensive programming)
+                if (messageViewModel.Model != null)
+                {
+                    messageViewModel.Model.MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty;
+                    messageViewModel.Model.TIdentityUserId = CurrentUserId;
+                }
                 await messageViewModel.SaveAsync();
                 var key = messageViewModel.Model?.Key;
                 if (key != Guid.Empty)
                 {
                     // reset message view model
                     await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
-                    var keyEmpty = messageViewModel.Model?.Key?.ToString();
+                    if (messageViewModel.Model != null)
+                    {
+                        messageViewModel.Model.MessageBoardKey = CurrentGroup!.MessageBoardKey ?? Guid.Empty;
+                        messageViewModel.Model.TIdentityUserId = CurrentUserId;
+                    }
+
+                    //var keyEmpty = messageViewModel.Model?.Key?.ToString();
                     // refresh message grid
                     await _messageListGrid.RefreshDataAsync().ConfigureAwait(false);
                     await SendAsync();
                 }
                 else
                 {
-                    TNS.ShowError($"Error! Message is not added");
+                    Logger.LogError("[ClickSaveAsync] Error! Message is not added {ViewModelErrorText}", messageViewModel.ViewModelErrorText);
+                    TNS.ShowError($"Error! Message is not added: {messageViewModel.ViewModelErrorText}");
                 }
             }
             catch (Exception ex)
             {
-                TNS.ShowError($"Message add error{ex.Message}");
+                Logger.LogError("[ClickSaveAsync] Error {ExceptionObject}", ex);
+                TNS.ShowError($"Message add error {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        private bool IsMessageDisabled()
+        {
+            return IsReadOnly || !messageViewModel.Model.IsSavable;
         }
 
         /// <summary>

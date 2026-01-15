@@ -16,7 +16,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         [Parameter] public Guid? GroupKey { get; set; }
         [Parameter] public EventCallback<TournamentToTeamDTO> OnDeleteClick { get; set; }
-        
+
         private const int TimerValue = 300;
         private readonly DebounceFilterString _nameOrTournamentNameDebounceString = new();
 

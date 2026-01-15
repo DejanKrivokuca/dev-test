@@ -310,12 +310,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// Determines whether the group is considered “subscription–active”.
+        /// Determines whether the group is considered "subscription–active".
         /// </summary>
         private bool GroupSubscriptionActive()
         {
             // 1.     Fail fast if the view-model or its Model is missing.
             if (vmGroup?.Model == null)
+                return false;
+
+            // 1-B. Block if subscription is expired (only applies to subscription-mode groups)
+            if (vmGroup.Model.IsSubscriptionExpired)
                 return false;
 
             // 2.     Public groups are always treated as active.
@@ -354,6 +358,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
             // 4.     Anything else is inactive.
             return false;
+        }
+
+        /// <summary>
+        /// Returns true when group is in read-only mode (subscription expired but data visible)
+        /// </summary>
+        private bool IsReadOnlyMode()
+        {
+            if (vmGroup?.Model == null) return false;
+            return vmGroup.Model.IsSubscriptionExpired;
+        }
+
+        /// <summary>
+        /// Returns true if group content should be displayed (active OR read-only mode)
+        /// </summary>
+        private bool ShouldShowContent()
+        {
+            if (vmGroup?.Model == null) return false;
+            // Show content if: subscription active OR subscription expired (read-only)
+            return GroupSubscriptionActive() || vmGroup.Model.IsSubscriptionExpired;
         }
 
         /// <summary>
@@ -630,6 +653,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+        /// <summary>
+        /// Navigate to subscription payment page with Base64URL token.
+        /// Used when subscription has expired and user clicks "Renew Subscription".
+        /// </summary>
+        private void NavigateToSubscriptionPayment()
+        {
+            var paymentData = new PaymentSessionData
+            {
+                Type = PaymentDataType.Subscription,
+                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                GroupKey = vmGroup.Model?.Key
+            };
+            var token = PaymentTokenHelper.Encode(paymentData);
+            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
         }
     }
 }

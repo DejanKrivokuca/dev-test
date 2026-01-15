@@ -46,6 +46,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private List<TournamentIdWithPurchaseDate> _paidTournamentListWithDate = [];
         private List<TournamentPaid> _tournamentListWithPaymentStatus = [];
         private List<(Guid TournamentKey, Guid GameTypeKey)> _paidTournamentGameTypeCombinations = [];
+        private bool _isLeader = false;
+
+        /// <summary>
+        /// Returns true when group is in read-only mode (subscription expired but data visible)
+        /// </summary>
+        private bool IsReadOnlyMode()
+        {
+            if (vmGroup?.Model == null) return false;
+            return vmGroup.Model.IsSubscriptionExpired;
+        }
 
         private void TournamentChanged(ChangeEventArgs args)
         {
@@ -158,6 +168,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 IsInteractive = true;
                 vmGroupJoinToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
                 await vmGroup.RefreshAsync(() => groupEditPortal.FetchAsync(GroupKey));
+
+                // Determine if current user is the group leader
+                if (vmGroup.Model != null && vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()))
+                {
+                    _isLeader = true;
+                }
+
                 _listGameTypesAll = (await gameTypeListPortal.FetchAsync()).ToList();
                 
                 var tournamentListQueryPageObject = new TournamentListQueryPageObject()
@@ -272,11 +289,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         private async Task ClickJoin()
         {
+            // Fail fast if model is not loaded
+            if (vmGroup?.Model == null) return;
+
+            // Block join if subscription expired
+            if (vmGroup.Model.IsSubscriptionExpired)
+            {
+                WarningMessage = Localizer["Error_SubscriptionExpired_CannotJoinTournament"];
+                TNS.ShowError(WarningMessage);
+                Logger.LogError("Error: {ErrorMessage}", WarningMessage);
+                return;
+            }
+
             if (await IsAlreadyJoined(vmGroupJoinToTournament.Model))
             {
                 WarningMessage = $"The tournament/game mode is already joined.";
@@ -501,6 +530,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             }
 
             return Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Navigate to subscription payment page with Base64URL token.
+        /// Used when subscription has expired and user clicks "Renew Subscription".
+        /// </summary>
+        private void NavigateToSubscriptionPayment()
+        {
+            var paymentData = new PaymentSessionData
+            {
+                Type = PaymentDataType.Subscription,
+                Operation = Constants.StripeExtensions.GroupOperations.Edit,
+                GroupKey = GroupKey
+            };
+            var token = PaymentTokenHelper.Encode(paymentData);
+            NavigationManagerInstance.NavigateTo($"/customer/stripePayment/Subscription?d={token}");
         }
     }
 }

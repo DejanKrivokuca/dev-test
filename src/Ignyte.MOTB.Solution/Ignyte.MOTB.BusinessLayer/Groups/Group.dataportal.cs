@@ -38,6 +38,7 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
             IsOfficial = data.IsOfficial;
             IsSystem = data.IsSystem;
             IsSubscriptionActive = data.IsSubscriptionActive;
+            IsSubscriptionExpired = data.IsSubscriptionExpired;
             DateCreated = data.DateCreated;
             Place = data.Place;
             AllActiveTournamentsPaid = data.AllActiveTournamentsPaid;

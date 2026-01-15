@@ -2901,6 +2901,9 @@
   <data name="Entry_Message_SubscriptionNotActive" xml:space="preserve">
     <value>Subscription not active</value>
   </data>
+  <data name="Entry_SubscriptionRequiredForEdit" xml:space="preserve">
+    <value>Subscription required for editing</value>
+  </data>
   <data name="Bracket_Loading_App" xml:space="preserve">
     <value>Loading Tournament Bracket App...</value>
   </data>
@@ -4161,5 +4164,47 @@
   </data>
   <data name="Group_FirstSelectTournament" xml:space="preserve">
     <value>First select tournament to show available game modes</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Game Mode</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>View Entry</value>
+  </data>
+  <data name="Button_RenewSubscription" xml:space="preserve">
+    <value>Renew Subscription</value>
+  </data>
+  <data name="Warning_SubscriptionExpired" xml:space="preserve">
+    <value>Subscription Expired!</value>
+  </data>
+  <data name="Tooltip_SubscriptionExpired_ActivateToUse" xml:space="preserve">
+    <value>Subscription expired - activate to use this feature</value>
+  </data>
+  <data name="Group_ViewOnlyMode" xml:space="preserve">
+    <value>View-only mode - subscription renewal required for changes.</value>
+  </data>
+  <data name="Group_SubscriptionRequired" xml:space="preserve">
+    <value>A subscription is required to access this group's full features.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotAddMember" xml:space="preserve">
+    <value>Cannot add members: subscription expired.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotCreateEntry" xml:space="preserve">
+    <value>Cannot create entry: subscription expired.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotJoinTournament" xml:space="preserve">
+    <value>Cannot join tournament: subscription expired.</value>
+  </data>
+  <data name="Group_SubscriptionExpiredMessage" xml:space="preserve">
+    <value>Your group's subscription has expired. Some features are disabled until the subscription is renewed.</value>
+  </data>
+  <data name="Group_ContactLeaderForRenewal" xml:space="preserve">
+    <value>Please contact your group leader to renew the subscription.</value>
+  </data>
+  <data name="Subscription_Expired_Owner" xml:space="preserve">
+    <value>Subscription Expired</value>
   </data>
 </root>

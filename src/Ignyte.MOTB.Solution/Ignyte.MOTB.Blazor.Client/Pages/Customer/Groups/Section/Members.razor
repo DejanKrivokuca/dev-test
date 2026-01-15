@@ -109,7 +109,13 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" title="@Localizer["Button_InviteMembers"]" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">@Localizer["Button_InviteMembers"]</a>
+                                    <a class="@(IsReadOnlyMode() ? "disabled-link" : "cursor-pointer")"
+                                       title="@(IsReadOnlyMode() ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Button_InviteMembers"])"
+                                       data-bs-toggle="@(IsReadOnlyMode() ? "" : "modal")"
+                                       data-bs-target="@(IsReadOnlyMode() ? "" : "#callMemberWithEmailModal")"
+                                       disabled="@IsReadOnlyMode()"
+                                       @onclick="PrepareMember"
+                                       @onclick:preventDefault="@IsReadOnlyMode()">@Localizer["Button_InviteMembers"]</a>
                                 </div>
                             </div>
 
@@ -380,7 +386,12 @@ else
                         {
                             <div class="group-dashboard-member-invite-btn">
                                 <div class="view-bracket-button-section">
-                                    <a data-bs-toggle="modal" title="@Localizer["Button_InviteMembers"]" data-bs-target="#callMemberWithEmailModal" @onclick="PrepareMember" class="cursor-pointer">@Localizer["Button_InviteMembers"]</a>
+                                    <a class="@(IsReadOnlyMode() ? "disabled-link" : "cursor-pointer")"
+                                       title="@(IsReadOnlyMode() ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Button_InviteMembers"])"
+                                       data-bs-toggle="@(IsReadOnlyMode() ? "" : "modal")"
+                                       data-bs-target="@(IsReadOnlyMode() ? "" : "#callMemberWithEmailModal")"
+                                       @onclick="PrepareMember"
+                                       @onclick:preventDefault="@IsReadOnlyMode()">@Localizer["Button_InviteMembers"]</a>
                                 </div>
                             </div>
                             <div class="faq-blocks">

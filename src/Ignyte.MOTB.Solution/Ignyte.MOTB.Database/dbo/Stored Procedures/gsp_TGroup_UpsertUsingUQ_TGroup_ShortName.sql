@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TGroup_UpsertUsingUQ_TGroup_ShortName
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-09-19 12:12:53
+DATE	:	2025-12-26 19:10:49
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -14,9 +14,6 @@ INPUTS	:
 		@ShortName nvarchar(20)  
 		@IsPublic bit  
 		@TournamentCredits int  
-		@IsSubscriptionActive bit  
-		@IsExtendedSubscriptionActive bit  
-		@IsSubscriptionExpireNotificationActive bit  
 		@IsOfficial bit  
 		@IsSystem bit  
 		@IsActive bit  
@@ -43,9 +40,6 @@ CREATE PROCEDURE [dbo].[gsp_TGroup_UpsertUsingUQ_TGroup_ShortName]
 @ShortName nvarchar(20) , 
 @IsPublic bit , 
 @TournamentCredits int , 
-@IsSubscriptionActive bit , 
-@IsExtendedSubscriptionActive bit , 
-@IsSubscriptionExpireNotificationActive bit , 
 @IsOfficial bit , 
 @IsSystem bit , 
 @IsActive bit , 
@@ -66,9 +60,6 @@ SET NOCOUNT ON
 --since t-sql does not support this in stored procedures
 SET @IsPublic = ISNULL(@IsPublic, ((1)));
 SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
-SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
-SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
-SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
 SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
 SET @IsSystem = ISNULL(@IsSystem, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
@@ -82,9 +73,6 @@ SET @Source = ISNULL(@Source, (app_name()));
 --since t-sql does not support this in stored procedures
 SET @IsPublic = ISNULL(@IsPublic, ((1)));
 SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
-SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
-SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
-SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
 SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
 SET @IsSystem = ISNULL(@IsSystem, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
@@ -98,9 +86,6 @@ SET @Source = ISNULL(@Source, (app_name()));
 --since t-sql does not support this in stored procedures
 SET @IsPublic = ISNULL(@IsPublic, ((1)));
 SET @TournamentCredits = ISNULL(@TournamentCredits, ((0)));
-SET @IsSubscriptionActive = ISNULL(@IsSubscriptionActive, ((0)));
-SET @IsExtendedSubscriptionActive = ISNULL(@IsExtendedSubscriptionActive, ((0)));
-SET @IsSubscriptionExpireNotificationActive = ISNULL(@IsSubscriptionExpireNotificationActive, ((0)));
 SET @IsOfficial = ISNULL(@IsOfficial, ((0)));
 SET @IsSystem = ISNULL(@IsSystem, ((0)));
 SET @IsActive = ISNULL(@IsActive, ((1)));
@@ -112,12 +97,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TGroup_Insert @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TGroup_Insert @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TGroup WHERE [ShortName] = @ShortName)
-	EXEC gsp_TGroup_Update @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TGroup_Update @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TGroup_Insert @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsSubscriptionActive,@IsExtendedSubscriptionActive,@IsSubscriptionExpireNotificationActive,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TGroup_Insert @Key,@LeaderTIdentityUserId,@SubscrptionTStripePlanKey,@TMessageBoardKey,@Name,@ShortName,@IsPublic,@TournamentCredits,@IsOfficial,@IsSystem,@IsActive,@DateTimeLastViewed,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

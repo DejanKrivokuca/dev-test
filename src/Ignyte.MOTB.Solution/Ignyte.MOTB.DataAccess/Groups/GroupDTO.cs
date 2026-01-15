@@ -24,6 +24,7 @@ namespace Ignyte.MOTB.DataAccess.Groups
         public bool AllActiveTournamentsPerGameTypePaid { get; set; } = false;
         public int NumberOfActiveTournaments { get; set; } = 0;
         public bool IsSubscriptionActive { get; set; } = false;
+        public bool IsSubscriptionExpired { get; set; } = false;
         public DateTime DateCreated { get; set; }
         public int Place { get; set; } = 0;
         public Guid? TTournamentKey { get; set; }

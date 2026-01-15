@@ -381,9 +381,6 @@
     <Build Include="dbo\Stored Procedures\gsp_TGroup_UpsertUsingUQ_TGroup_ShortName.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_UpsertUsingUQ_TGroup_Name.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_Upsert.sql" />
-    <Build Include="dbo\Stored Procedures\gsp_TGroup_Update.sql" />
-    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_ShortName.sql" />
-    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_Name.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByPrimaryKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByFieldPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByField.sql" />
@@ -396,7 +393,6 @@
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectAllByForeignKeySubscrptionTStripePlanKeyPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectAllByForeignKeySubscrptionTStripePlanKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectAll.sql" />
-    <Build Include="dbo\Stored Procedures\gsp_TGroup_Insert.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByUQ_TGroup_ShortName.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByUQ_TGroup_Name.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByField.sql" />
@@ -1083,13 +1079,17 @@
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_GetWinnerTeamsUnique.sql" />
     <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_GetWinnerTeamsUnique.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_UpsertUsingUQ_TGroup_IsSystem_One.sql" />
-    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_IsSystem_One.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_ExistsByUQ_TGroup_IsSystem_One.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_DeleteByUQ_TGroup_IsSystem_One.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllCountByForeignKeyTGroupToTournamentKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTGroupToTournamentKeyPaged.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_SelectAllByForeignKeyTGroupToTournamentKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TPaymentRecord_DeleteAllByForeignKeyTGroupToTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_Insert.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_IsSystem_One.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_Name.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_ShortName.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TGroup_Update.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

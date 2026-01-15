@@ -333,12 +333,26 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 })
                 .ToDictionary(x => x.TGroupKey, x => x.Place);
 
+            // Pre-fetch subscription status for all user's groups to avoid multiple DB calls
+            var userGroupKeys = dbGroupsToUser
+                .Where(gu => gu.TIdentityUserId == userIdFilter)
+                .Select(gu => gu.TGroupKey)
+                .Distinct()
+                .ToList();
 
+            var groupSubscriptionStatus = userGroupKeys.ToDictionary(
+                gKey => gKey,
+                gKey => IsSubscriptionActiveOnGroup(gKey)
+            );
 
+            // Helper to get subscription active status from pre-fetched dictionary
+            bool GetSubscriptionActive(Guid groupKey) =>
+                groupSubscriptionStatus.TryGetValue(groupKey, out var isActive) && isActive;
 
             var dbGroups = from gu in dbGroupsToUser
                 join g in TGroup.SelectAll() on gu.TGroupKey equals g.Key
                 where gu.TIdentityUserId == userIdFilter
+                let isSubActive = GetSubscriptionActive((Guid)g.Key)
                 select new GroupDTO
                 {
                     Key = g.Key,
@@ -348,7 +362,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     ShortName = g.ShortName,
                     IsOfficial = g.IsOfficial ?? false,
                     IsSystem = g.IsSystem ?? false,
-                    IsSubscriptionActive = g.IsSubscriptionActive ?? false,
+                    IsSubscriptionActive = isSubActive,
+                    IsSubscriptionExpired = IsSubscriptionExpiredOnGroup(g.SubscrptionTStripePlanKey, isSubActive),
                     LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                     SubscriptionTStripePlanKey = g.SubscrptionTStripePlanKey,
                     NumberOfMembers = groupMemberCounts.ContainsKey((Guid)g.Key) ? groupMemberCounts[(Guid)g.Key] : 0,
@@ -360,7 +375,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Place = groupLeaderboardData.ContainsKey((Guid)g.Key) ? groupLeaderboardData[(Guid)g.Key] : 0,
                     AllActiveTournamentsPaid = AllActiveTournamentsPaid(g),
                     AllActiveTournamentsPerGameTypePaid = AllActiveTournamentsPerGameTypePaid(g),
-                    NumberOfActiveTournaments = GetNumberOfActiveTournaments(g)
+                    NumberOfActiveTournaments = GetNumberOfActiveTournaments(g),
                 };
 
             return dbGroups.ToList();
@@ -419,8 +434,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 allTournamentsPaid = allActiveTournamentsForGroup
                     .All(gtt => paidTournamentList.Contains(gtt.Key));
             }
-
-            return allTournamentsPaid && group is { IsSubscriptionActive: false };
+            var isSubscriptionActive = IsSubscriptionActiveOnGroup(group.Key);
+            return allTournamentsPaid && !isSubscriptionActive;
         }
 
         /// <summary>
@@ -471,9 +486,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     .All(gttKey => paidGroupToTournamentKeys.Contains(gttKey));
             }
 
+            var isSubscriptionActive = IsSubscriptionActiveOnGroup(group.Key);
+
             // 5. Return true only if all are paid AND group is NOT on subscription
-            return allPaid &&
-                   group is { IsSubscriptionActive: false };
+            return allPaid && !isSubscriptionActive;
         }
 
         /// <summary>
@@ -591,7 +607,41 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
-        /// 
+        /// Determines whether an active subscription exists for the specified group.
+        /// </summary>
+        /// <param name="groupId">The unique identifier of the group to check for an active subscription.</param>
+        /// <returns>true if the group has an active subscription; otherwise, false.</returns>
+        bool IsSubscriptionActiveOnGroup(Guid? groupId)
+        {
+            var returnValue = false;
+
+            var allPaymentRecordsForGroup = TPaymentRecord.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(groupId));
+            if (allPaymentRecordsForGroup != null)
+            {
+                returnValue = allPaymentRecordsForGroup.Any(paymentRecord =>
+                    GetPaymentType(paymentRecord.PaymentType) == PaymentType.Subscription &&
+                    paymentRecord.SubscriptionValidTo > DateTime.Now);
+            }
+
+            return returnValue;
+        }
+
+        /// <summary>
+        /// Returns true only if group is in subscription mode AND subscription is not active.
+        /// Free groups (SubscriptionTStripePlanKey == null) return false.
+        /// </summary>
+        /// <param name="subscriptionTStripePlanKey">The subscription plan key (null for free groups)</param>
+        /// <param name="isSubscriptionActive">Whether the subscription is currently active</param>
+        /// <returns>true if subscription is expired; false for free groups or active subscriptions</returns>
+        private bool IsSubscriptionExpiredOnGroup(Guid? subscriptionTStripePlanKey, bool isSubscriptionActive)
+        {
+            if (subscriptionTStripePlanKey == null)
+                return false;
+            return !isSubscriptionActive;
+        }
+
+        /// <summary>
+        ///
         /// </summary>
         /// <param name="paymentTypeDb"></param>
         /// <returns></returns>
@@ -679,8 +729,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     CreatedBy = group.CreatedBy,
                     IsOfficial = group.IsOfficial,
-                    IsSystem = group.IsSystem,
-                    IsSubscriptionActive = group.IsSubscriptionActive
+                    IsSystem = group.IsSystem
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -754,8 +803,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     TMessageBoardKey = dbMessageBoard.Key!.Value,
                     IsOfficial = group.IsOfficial,
                     IsSystem = group.IsSystem,
-                    CreatedBy = group.CreatedBy,
-                    IsSubscriptionActive = group.IsSubscriptionActive
+                    CreatedBy = group.CreatedBy
                 };
 
                 await dbGroup.InsertAsync(true);
@@ -888,7 +936,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbGroup.LastUpdatedBy = group.LastUpdatedBy;
                         dbGroup.IsOfficial = group.IsOfficial;
                         dbGroup.IsSystem = group.IsSystem;
-                        dbGroup.IsSubscriptionActive = group.IsSubscriptionActive;
                         dbGroup.SubscrptionTStripePlanKey = group.SubscriptionTStripePlanKey;
                         //Group.GroupPricing = Group.GroupPricing;
                         await dbGroup.UpdateAsync();
@@ -1068,6 +1115,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     tournamentEntryPrice = dbGroupToTournament.EntryPrice;
                 }
             }
+            var isSubscriptionActive = IsSubscriptionActiveOnGroup(element.Key);
             return new GroupDTO
             {
                 Key = element.Key,
@@ -1080,7 +1128,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 LeaderTIdentityUserId = element.LeaderTIdentityUserId,
                 SubscriptionTStripePlanKey = element.SubscrptionTStripePlanKey,
                 DateCreated = element.DateCreated ?? DateTime.MinValue,
-                IsSubscriptionActive = element.IsSubscriptionActive ?? false,
+                IsSubscriptionActive = isSubscriptionActive,
+                IsSubscriptionExpired = IsSubscriptionExpiredOnGroup(element.SubscrptionTStripePlanKey, isSubscriptionActive),
                 NumberOfMembers = numberOfMembers,
                 NumberOfTournaments = numberOfTournaments,
                 TournamentName = tournamentName,

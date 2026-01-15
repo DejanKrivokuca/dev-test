@@ -367,12 +367,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// Business rule for enabling the “Invite” button.
+        /// Business rule for enabling the "Invite" button.
         /// </summary>
         private bool CanInviteNewMembers()
         {
-            // 1. Fail-fast if we don’t have a group.
+            // 1. Fail-fast if we don't have a group.
             if (vmGroup.Model == null) return false;
+
+            // 1-B. Block if subscription is expired (only applies to subscription-mode groups)
+            if (vmGroup.Model.IsSubscriptionExpired)
+                return false;
 
             // 2. Public groups are always allowed (up to the hard cap above).
             if (vmGroup.Model!.IsPublic == true)
@@ -416,6 +420,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             // 5. Any other scenario fails.
             return false;
+        }
+
+        /// <summary>
+        /// Returns true when group is in read-only mode (subscription expired but data visible)
+        /// </summary>
+        private bool IsReadOnlyMode()
+        {
+            if (vmGroup?.Model == null) return false;
+            return vmGroup.Model.IsSubscriptionExpired;
         }
 
 

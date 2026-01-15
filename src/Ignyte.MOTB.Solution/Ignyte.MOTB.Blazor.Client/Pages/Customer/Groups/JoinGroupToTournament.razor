@@ -71,6 +71,26 @@ else
                         </div>
                     </div>
                 </div>
+                @if (IsReadOnlyMode())
+                {
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-warning mb-3" role="alert">
+                                <i class="fa-solid fa-lock me-2"></i>
+                                <strong>@Localizer["Warning_SubscriptionExpired"]</strong>
+                                @Localizer["Group_ViewOnlyMode"]
+                                @if (_isLeader)
+                                {
+                                    <button class="btn btn-primary btn-sm ms-2" @onclick="NavigateToSubscriptionPayment">@Localizer["Button_RenewSubscription"]</button>
+                                }
+                                else
+                                {
+                                    <span class="ms-2">@Localizer["Group_ContactLeaderForRenewal"]</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
             </div>
             <div class="group-name-short-name-pricing-field-section">
                 <div class="container">
@@ -78,7 +98,7 @@ else
                         <div class="col-md-6 mb-4">
                             <div class="tournament-names-section">
                                 <h5>Tournament: <span class="red-color">*</span></h5>
-                                <select class="form-select mt-3" aria-label="Select a tournament" @onchange="TournamentChanged">
+                                <select class="form-select mt-3" aria-label="Select a tournament" @onchange="TournamentChanged" disabled="@IsReadOnlyMode()">
                                     <option selected value="@(Guid.Empty)" disabled>@Localizer["Group_SelectATournament"]</option>
                                     @if (vmGroup.Model.IsPublic is false)
                                     {
@@ -176,7 +196,7 @@ else
                         <div class="col-md-6 mb-4">
                             <div class="dropdown-section">
                                 <h5>Game Mode: <span class="red-color">*</span></h5>
-                                <select class="form-select mt-3" @bind="vmGroupJoinToTournament.Model.TGameTypeKey">
+                                <select class="form-select mt-3" @bind="vmGroupJoinToTournament.Model.TGameTypeKey" disabled="@IsReadOnlyMode()">
                                     <option selected value="@(Guid.Empty)" disabled>@Localizer["Group_SelectGameType"]</option>
                                     @foreach (var gameType in _listGameTypes)
                                     {
@@ -207,7 +227,7 @@ else
                                 <label for="">@Localizer["Group_MaxEntriesPerPlayer"]<span class="red-color">*</span></label>
                                 <input @bind-value="vmGroupJoinToTournament.Model.MaxEntriesPerPlayer"
                                        @bind-value:event="oninput"
-                                       disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.MaxEntriesPerPlayer).CanWrite)"
+                                       disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.MaxEntriesPerPlayer).CanWrite || IsReadOnlyMode())"
                                        type="number"
                                        step="1"
                                        label="Max Entries Per Player"/>
@@ -225,7 +245,7 @@ else
                                         <label for="">@Localizer["Group_PricePerEntry"]<span class="red-color">*</span></label>
                                         <input @bind-value="vmGroupJoinToTournament.Model.EntryPrice"
                                                @bind-value:event="oninput"
-                                               disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.EntryPrice).CanWrite)"
+                                               disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.EntryPrice).CanWrite || IsReadOnlyMode())"
                                                type="number"
                                                step="0.01"
                                                label="Entry Price"/>
@@ -237,7 +257,7 @@ else
                                         <label for="">Enter Your Payment Description<span class="red-color">*</span></label>
                                         <input @bind-value="vmGroupJoinToTournament.Model.EntryPaymentMethod"
                                                @bind-value:event="oninput"
-                                               disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.EntryPaymentMethod).CanWrite)"
+                                               disabled="@(!vmGroupJoinToTournament.GetPropertyInfo(() => vmGroupJoinToTournament.Model.EntryPaymentMethod).CanWrite || IsReadOnlyMode())"
                                                type="text"
                                                label="Enter Your Payment Description"/>
                                     </div>
@@ -247,7 +267,7 @@ else
 
                             <div class="col-md-12 mb-4">
                                 <div class="form-check">
-                                    <input type="checkbox" title="@Localizer["Tooltip_IncludePrizePoolManagement"]" class="form-check-input" @bind="vmGroupJoinToTournament.Model.IncludesPrizePool" id="includesPrizePool">
+                                    <input type="checkbox" title="@Localizer["Tooltip_IncludePrizePoolManagement"]" class="form-check-input" @bind="vmGroupJoinToTournament.Model.IncludesPrizePool" id="includesPrizePool" disabled="@IsReadOnlyMode()">
                                     <label class="form-check-label" for="includesPrizePool">
                                         @Localizer["Label_IncludePrizePoolManagement"]
                                     </label>
@@ -264,7 +284,7 @@ else
                         <div class="col-md-12">
                             <div class="group-create-cancel-create-btn">
                                 <a class="back-btn" title="@Localizer["Button_Cancel"]" href="/customer/editgroup/@GroupKey">@Localizer["Button_Cancel"]</a>
-                                <button class="create-btn" title="@Localizer["Tooltip_Join"]" @onclick="ClickJoin" disabled="@(!vmGroupJoinToTournament.Model.IsSavable)">@Localizer["Button_Join"]</button>
+                                <button class="create-btn" title="@Localizer["Tooltip_Join"]" @onclick="ClickJoin" disabled="@(!vmGroupJoinToTournament.Model.IsSavable || IsReadOnlyMode())">@Localizer["Button_Join"]</button>
                             </div>
                         </div>
                     </div>

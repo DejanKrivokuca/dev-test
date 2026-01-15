@@ -66,11 +66,27 @@ else if (vmGroup.Model == null ||
 }
 else
 {
-    @if (GroupSubscriptionActive())
+    @if (ShouldShowGroupContent())
     {
         <TelerikRootComponent>
             <section class="individual-group-table-section">
                 <div class="container">
+                    @if (IsReadOnlyMode())
+                    {
+                        <div class="alert alert-warning mb-3" role="alert">
+                            <i class="fa-solid fa-lock me-2"></i>
+                            <strong>@Localizer["Warning_SubscriptionExpired"]</strong>
+                            @Localizer["Group_ViewOnlyMode"]
+                            @if (_isLeader)
+                            {
+                                <button class="btn btn-primary btn-sm ms-2" @onclick="NavigateToSubscriptionPayment">@Localizer["Button_RenewSubscription"]</button>
+                            }
+                            else
+                            {
+                                <span class="ms-2">@Localizer["Group_ContactLeaderForRenewal"]</span>
+                            }
+                        </div>
+                    }
                     <div class="row align-items-center mb-5">
                         <div class="col-md-7">
                             <div class="group-dashboard-home-desktop-top-title-icon-section">
@@ -113,11 +129,19 @@ else
                                 <div class="view-bracket-button-section">
                                     @if (vmGroup.Model.IsPublic is false)
                                     {
-                                        <a class=" my-2 cursor-pointer" title="@Localizer["Group_JoinATournament"]" data-bs-toggle="modal" data-bs-target="#callJoinTournamentModal" @onclick="PrepareMember">@Localizer["Group_JoinATournament"]</a>
+                                        <a class="my-2 @(IsReadOnlyMode() ? "disabled-link" : "cursor-pointer")"
+                                           title="@(IsReadOnlyMode() ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Group_JoinATournament"])"
+                                           data-bs-toggle="@(IsReadOnlyMode() ? "" : "modal")"
+                                           data-bs-target="@(IsReadOnlyMode() ? "" : "#callJoinTournamentModal")"
+                                           disabled="@IsReadOnlyMode()"
+                                           @onclick="PrepareMember"
+                                           @onclick:preventDefault="@IsReadOnlyMode()">@Localizer["Group_JoinATournament"]</a>
                                     }
                                     else
                                     {
-                                        <a class=" my-2" title="@Localizer["Group_JoinATournament"]" href="/customer/jointournament/@GroupKey">@Localizer["Group_JoinATournament"]</a>
+                                        <a class="my-2 @(IsReadOnlyMode() ? "disabled-link" : "")"
+                                           title="@(IsReadOnlyMode() ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Group_JoinATournament"])"
+                                           href="@(IsReadOnlyMode() ? "javascript:void(0);" : $"/customer/jointournament/{GroupKey}")">@Localizer["Group_JoinATournament"]</a>
                                     }
                                 </div>
                             }
@@ -141,14 +165,14 @@ else
                                             <div class="col-12 col-xl-9">
                                                 <div class="group-dashboard-home-desktop-table-total-section">
                                                     <ActiveTournaments GroupKey="GroupKey" @ref="@_activeTournamentsRef" ></ActiveTournaments>
-                                                    <EditGroupEntries OnDeleteClick="@OnDeleteClickHandler" GroupKey="GroupKey" ></EditGroupEntries>
+                                                    <EditGroupEntries OnDeleteClick="@OnDeleteClickHandler" GroupKey="GroupKey"></EditGroupEntries>
                                                 </div>
                                             </div>
                                             <div class="col-md px-4-down-xl">
                                                 <div class="group-dashboard-home-desktop-leader-board-chat-section-total-section">
                                                     <GroupLeaderboard GroupKey="GroupKey"></GroupLeaderboard>
                                                     <div class="tabstrip-chat-sm-up-xl">
-                                                        <Social CurrentGroup="vmGroup.Model"></Social>
+                                                        <Social CurrentGroup="vmGroup.Model" IsReadOnly="IsReadOnlyMode()"></Social>
                                                     </div>
                                                 </div>
                                             </div>
@@ -168,7 +192,7 @@ else
                         </TabStripTab>
 
                         <TabStripTab Title="@Localizer["Tab_Social"]">
-                            <Social CurrentGroup="vmGroup.Model"></Social>
+                            <Social CurrentGroup="vmGroup.Model" IsReadOnly="IsReadOnlyMode()"></Social>
                         </TabStripTab>
 
                         @if (_isLeader)
@@ -185,7 +209,7 @@ else
                                                             <label for="">
                                                                 @(vmGroup.GetPropertyInfo(() => vmGroup.Model.Name).FriendlyName)<span class="red-color">*</span>
                                                             </label>
-                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.Name))"></TextInput>
+                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.Name))" IsReadonly="IsReadOnlyMode()"></TextInput>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-6">
@@ -193,7 +217,7 @@ else
                                                             <label for="">
                                                                 @(vmGroup.GetPropertyInfo(() => vmGroup.Model.ShortName).FriendlyName)<span class="red-color">*</span>
                                                             </label>
-                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.ShortName))"></TextInput>
+                                                            <TextInput Property="@(vmGroup.GetPropertyInfo(() => vmGroup.Model.ShortName))" IsReadonly="IsReadOnlyMode()"></TextInput>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-12">
@@ -206,9 +230,9 @@ else
                                                             <label class="group-dashboard-setting-filed-input-label" for="">@Localizer["Label_HowToHandleIncompleteBrackets"]</label>
                                                             <div class="individual-group-select-section">
                                                                 <div class="individual-group-radio-input-section">
-                                                                    <input checked type="radio" title="@Localizer["Tooltip_DeleteIncompleteBrackets"]" id="individual" name="select">
+                                                                    <input checked type="radio" title="@Localizer["Tooltip_DeleteIncompleteBrackets"]" id="individual" name="select" disabled="@IsReadOnlyMode()">
                                                                     <label for="individual" title="@Localizer["Tooltip_DeleteIncompleteBrackets"]">@Localizer["Button_Delete"]</label>
-                                                                    <input type="radio" title="@Localizer["Tooltip_RandomlyComplete"]" id="group" name="select">
+                                                                    <input type="radio" title="@Localizer["Tooltip_RandomlyComplete"]" id="group" name="select" disabled="@IsReadOnlyMode()">
                                                                     <label for="group" title="@Localizer["Tooltip_RandomlyComplete"]" class="select-group-label">@Localizer["Customer_Button_RandomlyComplete"]</label>
                                                                 </div>
                                                             </div>
@@ -216,7 +240,7 @@ else
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="group-create-cancel-create-btn">
-                                                            <button class="create-btn" title="@Localizer["Tooltip_SaveGroup"]" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable)">@Localizer["Group_SaveGroup"]</button>
+                                                            <button class="create-btn" title="@Localizer["Tooltip_SaveGroup"]" @onclick="ClickSave" disabled="@(!vmGroup.Model.IsSavable || IsReadOnlyMode())">@Localizer["Group_SaveGroup"]</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -292,11 +316,12 @@ else
             <TelerikRootComponent>
                 <section class="individual-group-table-section">
                     <div class="container">
-                        <div>@Localizer["Group_SubscriptionExpired"]</div>
+                        <div class="alert alert-info" role="alert">
+                            @Localizer["Group_SubscriptionRequired"]
+                        </div>
                     </div>
                 </section>
             </TelerikRootComponent>
         }
-
     }
 }

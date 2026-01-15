@@ -385,12 +385,16 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// Determines whether the group is considered “subscription–active”.
+        /// Determines whether the group is considered "subscription–active".
         /// </summary>
         private bool GroupSubscriptionActive()
         {
             // 1.     Fail fast if the view-model or its Model is missing.
             if (vmGroup?.Model == null)
+                return false;
+
+            // 1-B. Block if subscription is expired (only applies to subscription-mode groups)
+            if (vmGroup.Model.IsSubscriptionExpired)
                 return false;
 
             // 2.     Public groups are always treated as active.
@@ -423,6 +427,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             return false;
         }
 
+        /// <summary>
+        /// Returns true when group is in read-only mode (subscription expired but data visible)
+        /// </summary>
+        private bool IsReadOnlyMode()
+        {
+            if (vmGroup?.Model == null) return false;
+            return vmGroup.Model.IsSubscriptionExpired;
+        }
+
+        /// <summary>
+        /// Returns true if group data should be displayed (active OR read-only mode)
+        /// </summary>
+        private bool ShouldShowGroupContent()
+        {
+            if (vmGroup?.Model == null) return false;
+            // Show content if: subscription active OR subscription expired (read-only)
+            return GroupSubscriptionActive() || vmGroup.Model.IsSubscriptionExpired;
+        }
+
 
         /// <summary>
         /// Returns true if the group is a private group with free subscription.
@@ -446,6 +469,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 //        .AsMarkup();
                 return Localizer["Subscription_Unlimited", GroupMaxStandardSubscriptionMembers, _validToDays].Value
                     .AsMarkup();
+            }
+            else if (IsReadOnlyMode())
+            {
+                return Localizer["Subscription_Expired_Owner"].Value.AsMarkup();
             }
             else if (IsPerGameTypeFeePaid())
             {

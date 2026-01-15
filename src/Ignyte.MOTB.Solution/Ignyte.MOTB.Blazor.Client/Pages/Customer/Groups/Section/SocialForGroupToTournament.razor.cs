@@ -27,6 +27,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         [Parameter]
         public GroupToTournament? CurrentGroupToTournament { get; set; }
 
+        [Parameter]
+        public bool IsReadOnly { get; set; } = false;
+
         public Guid CurrentUserId { get; set; }
         private IJSObjectReference? module;
 
@@ -59,6 +62,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             await LoadMessages(0, 10);
 
             await messageViewModel.RefreshAsync(() => messageEditPortal.CreateAsync());
+            messageViewModel.ModelPropertyChanged += async (s, e) =>
+            {
+                await InvokeAsync(StateHasChanged);
+            };
 
             CurrentGroupToTournamentId = CurrentGroupToTournament!.Key ?? Guid.Empty;
             CurrentUserId = await GetUserId();

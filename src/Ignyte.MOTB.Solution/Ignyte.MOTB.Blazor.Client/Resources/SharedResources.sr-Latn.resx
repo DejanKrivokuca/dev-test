@@ -2901,6 +2901,9 @@
   <data name="Entry_Message_SubscriptionNotActive" xml:space="preserve">
     <value>Pretplata nije aktivna</value>
   </data>
+  <data name="Entry_SubscriptionRequiredForEdit" xml:space="preserve">
+    <value>Za izmene je potrebna pretplata</value>
+  </data>
   <data name="Bracket_Loading_App" xml:space="preserve">
     <value>Učitavanje aplikacije turnirskog žreba...</value>
   </data>
@@ -4160,5 +4163,47 @@
   </data>
   <data name="Group_FirstSelectTournament" xml:space="preserve">
     <value>Prvo izaberite turnir da biste prikazali dostupne modove igre</value>
+  </data>
+  <data name="Group_DetailsButton" xml:space="preserve">
+    <value>Detalji</value>
+  </data>
+  <data name="Table_GameType_Mobile" xml:space="preserve">
+    <value>Mod igre</value>
+  </data>
+  <data name="Tooltip_ViewEntry" xml:space="preserve">
+    <value>Pogledaj prijavu</value>
+  </data>
+  <data name="Button_RenewSubscription" xml:space="preserve">
+    <value>Obnovi pretplatu</value>
+  </data>
+  <data name="Warning_SubscriptionExpired" xml:space="preserve">
+    <value>Pretplata je istekla!</value>
+  </data>
+  <data name="Tooltip_SubscriptionExpired_ActivateToUse" xml:space="preserve">
+    <value>Pretplata istekla - aktivirajte da biste koristili ovu funkciju</value>
+  </data>
+  <data name="Group_ViewOnlyMode" xml:space="preserve">
+    <value>Režim samo za pregled - potrebna obnova pretplate za izmene.</value>
+  </data>
+  <data name="Group_SubscriptionRequired" xml:space="preserve">
+    <value>Potrebna je pretplata za pristup svim funkcijama ove grupe.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotAddMember" xml:space="preserve">
+    <value>Nije moguće dodati članove: pretplata je istekla.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotCreateEntry" xml:space="preserve">
+    <value>Nije moguće kreirati prijavu: pretplata je istekla.</value>
+  </data>
+  <data name="Error_SubscriptionExpired_CannotJoinTournament" xml:space="preserve">
+    <value>Nije moguće pridružiti se turniru: pretplata je istekla.</value>
+  </data>
+  <data name="Group_SubscriptionExpiredMessage" xml:space="preserve">
+    <value>Pretplata vaše grupe je istekla. Neke funkcije su onemogućene dok se pretplata ne obnovi.</value>
+  </data>
+  <data name="Group_ContactLeaderForRenewal" xml:space="preserve">
+    <value>Molimo kontaktirajte vođu grupe da obnovi pretplatu.</value>
+  </data>
+  <data name="Subscription_Expired_Owner" xml:space="preserve">
+    <value>Pretplata je istekla.</value>
   </data>
 </root>

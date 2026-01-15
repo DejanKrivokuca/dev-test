@@ -1,6 +1,5 @@
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
-@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Messages
 
 @inherits CustomComponentBase
@@ -11,13 +10,14 @@
 @inject ViewModel<MessageList> messageListViewModel
 @inject IDataPortal<Message> messageEditPortal
 @inject ViewModel<Message> messageViewModel
-@inject ILogger<Social> Logger
 @inject IDataPortal<ReadOnlyMessageListTotalCount> readOnlyMessageListTotalCountPortal
+@inject IStringLocalizer<SharedResources> Localizer
+@inject ILogger<Social> Logger
+
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
 @if (messageListViewModel.Model == null || messageViewModel.Model == null)
-
 {
     <StaticText>
         <p>@Localizer["Loading_GroupMessages"]</p>
@@ -28,12 +28,6 @@ else
     <TelerikRootComponent>
         <div class="group-dashboard-home-desktop-table-chat-section mx-n1-down-lg">
             <div class="chat-user-name-image-section">
-                @* <div class="chat-left-arrow-btn">
-                <button><i class="fa-solid fa-arrow-left-long"></i></button>
-            </div>
-            <div class="chat-user-image">
-                <img src="assets/images/chat-user-image.png" alt="">
-            </div> *@
                 <div class="chat-user-name-text ms-0">
                     <h5>@Localizer["Admin_Messages"]</h5>
                 </div>
@@ -46,7 +40,7 @@ else
                                    Virtualize="true"
                                    @ref="_messageListGrid">
                             <TemplateColumn Context="message" class="align-middle text-start name-width">
-                                <div class="@GetMessageCssClass(@message.TIdentityUserId,@CurrentUserId)">
+                                <div class="@GetMessageCssClass(@message.TIdentityUserId, @CurrentUserId)">
                                     <span class="avatar">
                                         <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Alt_AvatarImage"]">
                                     </span>
@@ -63,14 +57,21 @@ else
                 </div>
             </div>
             <div class="chat-type-section">
-                <div class="chat-type-section-input">
+                <div class="chat-type-section-input @(IsReadOnly ? "disabled-input-section" : "")">
                     <div class="chat-type-emoji-icon">
-                        <a><i class="fa-regular fa-face-laugh"></i></a>
+                        <a class="@(IsReadOnly ? "disabled-link" : "")">
+                            <i class="fa-regular fa-face-laugh"></i>
+                        </a>
                     </div>
                     <div class="chat-type-send-icon">
-                        <button title="@Localizer["Tooltip_SendMessage"]" @onclick="ClickSaveAsync"><i class="fa-sharp fa-solid fa-paper-plane-top"></i></button>
+                        <button class="@(IsReadOnly ? "disabled-link" : "")"
+                                title="@(IsReadOnly ? Localizer["Tooltip_SubscriptionExpired_ActivateToUse"] : Localizer["Tooltip_SendMessage"])"
+                                disabled="@IsMessageDisabled()"
+                                @onclick="ClickSaveAsync">
+                            <i class="fa-sharp fa-solid fa-paper-plane-top"></i>
+                        </button>
                     </div>
-                    <ClearTextInputRow Property="@(messageListViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
+                    <ClearTextInputRow Property="@(messageViewModel.GetPropertyInfo(() => messageViewModel.Model.MessageText))" UseInternalCss="false"></ClearTextInputRow>
                 </div>
             </div>
         </div>

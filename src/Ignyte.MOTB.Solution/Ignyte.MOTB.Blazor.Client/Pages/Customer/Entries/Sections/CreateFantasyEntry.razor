@@ -56,8 +56,26 @@ else if (vm.Model == null || CurrentTournament == null || isSaveEntryActionAllow
 }
 else
 {
-    @if (GroupSubscriptionActive())
+    @if (ShouldShowEntryContent())
     {
+        @if (IsReadOnlyMode())
+        {
+            <div class="container">
+                <div class="alert alert-warning mb-3" role="alert">
+                    <i class="fa-solid fa-lock me-2"></i>
+                    <strong>@Localizer["Warning_SubscriptionExpired"]</strong>
+                    @Localizer["Group_ViewOnlyMode"]
+                    @if (_isLeader)
+                    {
+                        <button class="btn btn-primary btn-sm ms-2" @onclick="NavigateToSubscriptionPayment">@Localizer["Button_RenewSubscription"]</button>
+                    }
+                    else
+                    {
+                        <span class="ms-2">@Localizer["Group_ContactLeaderForRenewal"]</span>
+                    }
+                </div>
+            </div>
+        }
         @if (IsEntryOwner == true)
         {
             <TelerikRootComponent>
@@ -76,7 +94,7 @@ else
                                             </button>
                                         </h4>
                                         <div class="below-title-btn-container btn-group-responsive-max-768 d-flex">
-                                            @if (EnabledForNewEntry())
+                                            @if (EnabledForNewEntry() && !IsReadOnlyMode())
                                             {
                                                 <TelerikButton class="btn-base btn-sky-blue popup-target" @onclick="@(() => PopupRef?.Show())" Title=@($"Randomly select from available teams up to budget of {fantasyTournamentSalaryCap}")>@Localizer["Entry_Button_PickForMe"]</TelerikButton>
                                                 <TelerikPopup @ref="@PopupRef"
@@ -95,8 +113,8 @@ else
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_PickForMeNotAllowed"]" disabled>@Localizer["Entry_Button_PickForMe"]</button>
-                                                <button type="button" class="btn-base btn-secondary" title="@Localizer["Entry_Tooltip_CopyExistingEntryNotAllowed"]" disabled>@Localizer["Entry_CopyExistingEntry"]</button>
+                                                <button type="button" class="btn-base btn-secondary" title="@(IsReadOnlyMode() ? Localizer["Entry_SubscriptionRequiredForEdit"] : Localizer["Entry_Tooltip_PickForMeNotAllowed"])" disabled>@Localizer["Entry_Button_PickForMe"]</button>
+                                                <button type="button" class="btn-base btn-secondary" title="@(IsReadOnlyMode() ? Localizer["Entry_SubscriptionRequiredForEdit"] : Localizer["Entry_Tooltip_CopyExistingEntryNotAllowed"])" disabled>@Localizer["Entry_CopyExistingEntry"]</button>
                                             }
                                             <button type="button" class="btn-base btn-turquoise" title="@Localizer["Entry_Tooltip_GoToMyEntries"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/myentries"))">@Localizer["Entry_Button_ToMyEntries"]</button>
                                         </div>
@@ -114,13 +132,13 @@ else
                                     <div class="col-4 col-sm-3 col-lg-4 ps-0">
                                         <div class="view-bracket-button-section">
                                             <span class="d-block">&nbsp;</span>
-                                            @if (EnabledForNewEntry() && selectedTeams.Count > 0)
+                                            @if (EnabledForNewEntry() && !IsReadOnlyMode() && selectedTeams.Count > 0)
                                             {
                                                 <button class="create-btn" @onclick="SaveEntry" title="@Localizer["Entry_Tooltip_SaveEntry"]" disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
                                             }
                                             else
                                             {
-                                                <button class="create-btn" title="@Localizer["Entry_Tooltip_SaveEntryNotAllowed"]" disabled>@Localizer["Button_Save"]</button>
+                                                <button class="create-btn" title="@(IsReadOnlyMode() ? Localizer["Entry_SubscriptionRequiredForEdit"] : Localizer["Entry_Tooltip_SaveEntryNotAllowed"])" disabled>@Localizer["Button_Save"]</button>
                                             }
                                         </div>
                                     </div>
@@ -175,7 +193,7 @@ else
                                                             </div>
 
                                                             <div class="col-4 d-flex-items-vh-center p-0 flex-shrink-0">
-                                                                @if (EnabledForNewEntry())
+                                                                @if (EnabledForNewEntry() && !IsReadOnlyMode())
                                                                 {
                                                                     <button type="button" title="@Localizer["Entry_Tooltip_AddTeam"]" class=@IsTeamSelectedClass(team) @onclick="() => AddRemoveTeam(team)">
                                                                         <i class=@IsTeamSelectedIClass(team) title="@Localizer["Entry_Tooltip_AddTeam"]"></i>
@@ -207,7 +225,7 @@ else
                                                 <h4>$@TotalFantasyValue/ @fantasyTournamentSalaryCap </h4>
                                             </div>
                                             <div class="col-2">
-                                                @if (EnabledForNewEntry())
+                                                @if (EnabledForNewEntry() && !IsReadOnlyMode())
                                                 {
                                                     <button type="button" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveAllTeams()" title="@Localizer["Entry_Tooltip_RemoveAllTeams"]">
                                                         <i class="fa-sharp fa-solid fa-minus fa-xl" title="@Localizer["Entry_Tooltip_RemoveAllTeams"]"></i>
@@ -231,7 +249,7 @@ else
                                                 </div>
                                                 <div class="col-2 px-0">$@team.FantasyValue</div>
                                                 <div class="col-2">
-                                                    @if (EnabledForNewEntry())
+                                                    @if (EnabledForNewEntry() && !IsReadOnlyMode())
                                                     {
                                                         <button type="button" title="@Localizer["Entry_Tooltip_RemoveTeam"]" class="btn btn-outline-secondary btn-circle btn-circle-xs border-2" @onclick="() => RemoveTeam(team)">
                                                             <i class="fa-sharp fa-solid fa-minus fa-xl" title="@Localizer["Entry_Tooltip_RemoveTeam"]"></i>
