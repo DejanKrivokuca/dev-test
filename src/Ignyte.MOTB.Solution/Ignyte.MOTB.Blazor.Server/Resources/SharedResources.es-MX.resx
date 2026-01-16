@@ -1663,4 +1663,160 @@
     <value>Volver al panel</value>
     <comment>Payment_ReturnToDashboard</comment>
   </data>
+  <data name="Page_HowToPlay" xml:space="preserve">
+    <value>Cómo jugar</value>
+  </data>
+  <data name="Customer_PageTitle_HowToPlay" xml:space="preserve">
+    <value>Cómo jugar</value>
+  </data>
+  <data name="HowToPlay_PageTitle" xml:space="preserve">
+    <value>Cómo jugar</value>
+  </data>
+  <data name="HowToPlay_Heading" xml:space="preserve">
+    <value>Cómo jugar MOTB</value>
+  </data>
+  <data name="HowToPlay_Introduction" xml:space="preserve">
+    <value>¡Bienvenido! Esta guía te ayudará a comprender cómo participar en torneos, crear entradas y competir con otros jugadores en MOTB.</value>
+  </data>
+  <data name="HowToPlay_Step1_Title" xml:space="preserve">
+    <value>Paso</value>
+  </data>
+  <data name="HowToPlay_Step1_Content" xml:space="preserve">
+    <value>Regístrese con su dirección de correo electrónico y cree una contraseña segura. Verifica tu correo electrónico para activar tu cuenta y comenzar a jugar.</value>
+  </data>
+  <data name="HowToPlay_Step2_Title" xml:space="preserve">
+    <value>Paso</value>
+  </data>
+  <data name="HowToPlay_Step2_Content" xml:space="preserve">
+    <value>Únase a un grupo público existente o cree su propio grupo privado. Invita a tus amigos por correo electrónico a competir juntos. Los grupos pueden participar en múltiples torneos simultáneamente.</value>
+  </data>
+  <data name="HowToPlay_Step3_Title" xml:space="preserve">
+    <value>Paso</value>
+  </data>
+  <data name="HowToPlay_Step3_Content" xml:space="preserve">
+    <value>Explora torneos en vivo, próximos y pasados. Filtra por deporte, año o tamaño de grupo para encontrar torneos que te interesen.</value>
+  </data>
+  <data name="HowToPlay_Step4_Title" xml:space="preserve">
+    <value>Paso</value>
+  </data>
+  <data name="HowToPlay_Step4_Content" xml:space="preserve">
+    <value>Elija entre tres tipos de entrada: tradicional (elija los ganadores para cada enfrentamiento), fantasía (seleccione el equipo de sus sueños) o selección aleatoria (deje que el sistema elija por usted). Puedes crear varias entradas por torneo si está permitido.</value>
+  </data>
+  <data name="HowToPlay_Step5_Title" xml:space="preserve">
+    <value>Paso</value>
+  </data>
+  <data name="HowToPlay_Step5_Content" xml:space="preserve">
+    <value>Para las entradas tradicionales, seleccione el ganador de cada juego. Para las entradas de Fantasy, elija equipos dentro de sus limitaciones presupuestarias. Envíe su inscripción antes de la fecha límite del torneo.</value>
+  </data>
+  <data name="HowToPlay_Scoring_Title" xml:space="preserve">
+    <value>Comprender la puntuación</value>
+  </data>
+  <data name="HowToPlay_Scoring_Content" xml:space="preserve">
+    <value>Se otorgan puntos por predicciones correctas. Las rondas posteriores suelen otorgar más puntos. Consulta las reglas de puntuación específicas del torneo para obtener detalles sobre cómo se calculan los puntos.</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Title" xml:space="preserve">
+    <value>Seguimiento de su progreso</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Content" xml:space="preserve">
+    <value>Mira tablas de clasificación en tiempo real para ver tu clasificación frente a otros jugadores. Realice un seguimiento de las clasificaciones individuales y grupales. Supervise el rendimiento de sus inscripciones a medida que avanzan los torneos.</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Title" xml:space="preserve">
+    <value>Planes de suscripción</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
+    <value>El nivel gratuito permite un número limitado de miembros del grupo. Actualice a los planes PorTorneo o Ilimitado para obtener miembros adicionales y funciones premium. Los líderes de grupo administran las suscripciones para sus grupos.</value>
+  </data>
+  <data name="HowToPlay_Tips_Title" xml:space="preserve">
+    <value>Consejos para el éxito</value>
+  </data>
+  <data name="HowToPlay_Tips_Content" xml:space="preserve">
+    <value>Equipos de investigación antes de hacer selecciones. Considere la posibilidad de crear varias entradas con diferentes estrategias. Envíe las entradas con antelación para evitar problemas técnicos de último momento. Interactúe con los miembros de su grupo para disfrutar de una experiencia más agradable.</value>
+  </data>
+  <data name="HowToPlay_Support_Title" xml:space="preserve">
+    <value>¿Necesitar ayuda?</value>
+  </data>
+  <data name="HowToPlay_Support_Content" xml:space="preserve">
+    <value>Si tiene preguntas o encuentra problemas, comuníquese con nuestro equipo de soporte al {0}. ¡Estamos aquí para ayudarte a tener la mejor experiencia en grupos de torneos!</value>
+  </data>
+  <data name="HowToPlay_Subscriptions" xml:space="preserve">
+    <value>Suscripciones</value>
+  </data>
+  <data name="HowToPlay_Support" xml:space="preserve">
+    <value>Apoyo</value>
+  </data>
+  <data name="HowToPlay_Tips" xml:space="preserve">
+    <value>Consejos</value>
+  </data>
+  <data name="HowToPlay_TrackingProgress" xml:space="preserve">
+    <value>Seguimiento del progreso</value>
+  </data>
+  <data name="HowToPlay_UnderstandingScoring" xml:space="preserve">
+    <value>Comprender la puntuación</value>
+  </data>
+  <data name="HowToPlay_Video_Traditional_Title" xml:space="preserve">
+    <value>Bracket Tradicional</value>
+  </data>
+  <data name="HowToPlay_Video_Fantasy_Title" xml:space="preserve">
+    <value>Bracket de Fantasía</value>
+  </data>
+  <data name="HowToPlay_Video_RandomPick_Title" xml:space="preserve">
+    <value>Bracket de Selección Aleatoria</value>
+  </data>
+  <data name="HowToPlay_Video_ExplainerVideo" xml:space="preserve">
+    <value>[Video explicativo]</value>
+  </data>
+  <data name="HowToPlay_Step1_Heading" xml:space="preserve">
+    <value>Crea tu cuenta</value>
+  </data>
+  <data name="HowToPlay_Step2_Heading" xml:space="preserve">
+    <value>Únete o crea un grupo</value>
+  </data>
+  <data name="HowToPlay_Step3_Heading" xml:space="preserve">
+    <value>Explora los torneos disponibles</value>
+  </data>
+  <data name="HowToPlay_Step4_Heading" xml:space="preserve">
+    <value>Crea tu entrada</value>
+  </data>
+  <data name="HowToPlay_Step5_Heading" xml:space="preserve">
+    <value>Haz tus selecciones</value>
+  </data>
+  <data name="Common_BrowserNotSupportVideo" xml:space="preserve">
+    <value>Tu navegador no es compatible con video HTML5.</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>Acerca de MOTB</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>Sobre nosotros</value>
+  </data>
+  <data name="About_Introduction" xml:space="preserve">
+    <value>Bienvenido a MOTB (Master of the Bracket), la plataforma definitiva para la gestión competitiva de brackets de torneos y competiciones de deportes de fantasía.</value>
+  </data>
+  <data name="About_MissionTitle" xml:space="preserve">
+    <value>Misión</value>
+  </data>
+  <data name="About_Mission" xml:space="preserve">
+    <value>Nuestra misión es proporcionar a los entusiastas del deporte una plataforma atractiva, justa y rica en funciones para crear, administrar y competir en brackets de torneos con amigos, colegas y fanáticos del deporte de todo el mundo.</value>
+  </data>
+  <data name="About_FeaturesTitle" xml:space="preserve">
+    <value>Características</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>MOTB ofrece múltiples tipos de entradas, incluidos brackets tradicionales, selecciones de fantasía y opciones de selección aleatoria. Nuestra plataforma admite competencias grupales, tablas de clasificación en tiempo real y sistemas de puntuación completos.</value>
+  </data>
+  <data name="About_TechnologyTitle" xml:space="preserve">
+    <value>Tecnología</value>
+  </data>
+  <data name="About_Technology" xml:space="preserve">
+    <value>Creado con tecnología de vanguardia, MOTB ofrece una experiencia perfecta en todos los dispositivos con actualizaciones en tiempo real, procesamiento de pagos seguro y gestión sólida de datos.</value>
+  </data>
+  <data name="About_CommunityTitle" xml:space="preserve">
+    <value>Comunidad</value>
+  </data>
+  <data name="About_Community" xml:space="preserve">
+    <value>Únase a miles de usuarios que hacen de MOTB su plataforma de referencia para competiciones de torneos. ¡Crea grupos privados, invita amigos y compite por la gloria y los premios!</value>
+  </data>
+  <data name="About_ContactUs" xml:space="preserve">
+    <value>Si tiene preguntas, comentarios o asistencia, contáctenos en</value>
+  </data>
 </root>

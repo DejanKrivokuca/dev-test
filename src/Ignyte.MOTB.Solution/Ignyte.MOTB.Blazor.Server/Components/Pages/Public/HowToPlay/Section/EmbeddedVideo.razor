@@ -1,0 +1,20 @@
+@rendermode InteractiveServer
+@using Microsoft.JSInterop
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IJSRuntime JS
+@inject IStringLocalizer<SharedResources> Localizer
+
+<div @key="_key">
+    <video id="@_id" muted controls preload="metadata" poster="@Poster">
+        @if (!string.IsNullOrWhiteSpace(WebmSrc))
+        {
+            <source src="@WebmSrc" type="video/webm" />
+        }
+        @if (!string.IsNullOrWhiteSpace(Src))
+        {
+            <source src="@Src" type="video/mp4" />
+        }
+        @Localizer["Common_BrowserNotSupportVideo"]
+    </video>
+</div>

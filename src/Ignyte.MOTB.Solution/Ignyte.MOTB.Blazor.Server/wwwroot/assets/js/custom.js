@@ -301,4 +301,44 @@ window.openInNewTab = function (url) {
 	window.open(url, '_blank');
 };
 
+window.motbVideoDiagnostics = window.motbVideoDiagnostics || {};
+window.motbVideoDiagnostics.register = function (videoId) {
+	var video = document.getElementById(videoId);
+	if (!video) {
+		console.warn("[Video] Element not found", { id: videoId });
+		return;
+	}
+	if (video.dataset.motbVideoDiagnostics === "1") {
+		return;
+	}
 
+	video.dataset.motbVideoDiagnostics = "1";
+	video.addEventListener("error", function () {
+		var err = video.error;
+		var code = err ? err.code : 0;
+		var message = "";
+		switch (code) {
+			case 1:
+				message = "MEDIA_ERR_ABORTED";
+				break;
+			case 2:
+				message = "MEDIA_ERR_NETWORK";
+				break;
+			case 3:
+				message = "MEDIA_ERR_DECODE";
+				break;
+			case 4:
+				message = "MEDIA_ERR_SRC_NOT_SUPPORTED";
+				break;
+			default:
+				message = "MEDIA_ERR_UNKNOWN";
+				break;
+		}
+		console.error("[Video] Load error", {
+			id: videoId,
+			code: code,
+			message: message,
+			src: video.currentSrc || video.src
+		});
+	});
+};

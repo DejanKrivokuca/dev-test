@@ -49,18 +49,18 @@
                             <div class="header-user-avatar-section">
                                 <div class="dropdown user-avatar">
                                     <button title="@Localizer["Common_Account"]" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        @* <span class="avatar">VS</span> *@
-
+                                        <span class="avatar">@GetInitials()</span>
                                         @* Avatar image version *@
-                                        <span class="avatar">
+                                        @* <span class="avatar">
                                             <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]">
-                                        </span>
+                                        </span> *@
                                     </button>
                                     <div class="dropdown-menu">
 
                                         <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                         <span class="avatar-big">
-                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]">
+                                            @* <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]"> *@
+                                            @GetInitials()
                                         </span>
                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                         <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
@@ -97,14 +97,16 @@
                                                 <div class="dropdown user-avatar">
                                                     <button title="@Localizer["Common_Account"]" class="btn btn-lg dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <span class="avatar">
-                                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]">
+                                                            @* <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]"> *@
+                                                            @GetInitials()
                                                         </span>
                                                     </button>
                                                     <div class="dropdown-menu">
 
                                                         <a class="avatar-email text-break cursor-pointer">@GetClaim(ClaimTypes.Email)</a>
                                                         <span class="avatar-big">
-                                                            <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]">
+                                                            @* <img src="@($"/assets/{EnvironmentPath}images/avatar-image.jpg")" alt="@Localizer["Common_AvatarImage"]"> *@
+                                                            @GetInitials()
                                                         </span>
                                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                                         <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
@@ -167,22 +169,3 @@
         <Header></Header>
     </NotAuthorized>
 </AuthorizeView>
-
-@code {
-    private AuthenticationState authState = null!;
-
-    protected override async Task OnInitializedAsync()
-    {
-        authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-    }
-
-    private string GetClaim(string claimType)
-    {
-        return authState.User.FindFirst(claimType)?.Value ?? "N/A";
-    }
-
-    private IEnumerable<string> GetRoles()
-    {
-        return authState.User.FindAll(ClaimTypes.Role).Select(c => c.Value);
-    }
-}

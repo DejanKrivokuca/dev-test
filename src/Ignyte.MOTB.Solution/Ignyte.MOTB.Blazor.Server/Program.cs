@@ -237,7 +237,7 @@ else
 
 app.UseHttpsRedirection();
 
-//app.UseStaticFiles();
+app.UseStaticFiles();
 app.MapStaticAssets();
 
 // Configure Request Localization

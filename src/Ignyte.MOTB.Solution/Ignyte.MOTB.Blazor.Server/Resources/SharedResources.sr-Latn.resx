@@ -1662,4 +1662,160 @@
   <data name="Payment_BackToDashboard" xml:space="preserve">
     <value>Nazad na kontrolnu tablu</value>
   </data>
+  <data name="Page_HowToPlay" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="Customer_PageTitle_HowToPlay" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="HowToPlay_PageTitle" xml:space="preserve">
+    <value>Kako igrati</value>
+  </data>
+  <data name="HowToPlay_Heading" xml:space="preserve">
+    <value>Kako igrati MOTB</value>
+  </data>
+  <data name="HowToPlay_Introduction" xml:space="preserve">
+    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na MOTB.</value>
+  </data>
+  <data name="HowToPlay_Step1_Title" xml:space="preserve">
+    <value>Korak</value>
+  </data>
+  <data name="HowToPlay_Step1_Content" xml:space="preserve">
+    <value>Registrujte se sa svojom email adresom i kreirajte sigurnu lozinku. Verifikujte svoj email da aktivirate nalog i počnete da igrate.</value>
+  </data>
+  <data name="HowToPlay_Step2_Title" xml:space="preserve">
+    <value>Korak</value>
+  </data>
+  <data name="HowToPlay_Step2_Content" xml:space="preserve">
+    <value>Pridružite se postojećoj javnoj grupi ili kreirajte svoju privatnu grupu. Pozovite prijatelje putem emaila da se takmiče zajedno. Grupe mogu učestvovati u više turnira istovremeno.</value>
+  </data>
+  <data name="HowToPlay_Step3_Title" xml:space="preserve">
+    <value>Korak</value>
+  </data>
+  <data name="HowToPlay_Step3_Content" xml:space="preserve">
+    <value>Istražite aktuelne, nadolazeće i prošle turnire. Filtrirajte po sportu, godini ili veličini žreba da pronađete turnire koji vas zanimaju.</value>
+  </data>
+  <data name="HowToPlay_Step4_Title" xml:space="preserve">
+    <value>Korak</value>
+  </data>
+  <data name="HowToPlay_Step4_Content" xml:space="preserve">
+    <value>Izaberite jedan od tri tipa unosa: Tradicionalni (odaberite pobednike za svako takmičenje), Fantazija (izaberite svoj tim iz snova), ili Nasumični izbor (neka sistem izabere za vas). Možete kreirati više unosa po turniru ako je dozvoljeno.</value>
+  </data>
+  <data name="HowToPlay_Step5_Title" xml:space="preserve">
+    <value>Korak</value>
+  </data>
+  <data name="HowToPlay_Step5_Content" xml:space="preserve">
+    <value>Za tradicionalne unose, izaberite pobednika svake igre. Za fantazijske unose, izaberite timove u okviru vašeg budžeta. Pošaljite svoj unos pre roka turnira.</value>
+  </data>
+  <data name="HowToPlay_Scoring_Title" xml:space="preserve">
+    <value>Razumevanje bodovanja</value>
+  </data>
+  <data name="HowToPlay_Scoring_Content" xml:space="preserve">
+    <value>Poeni se dodeljuju za tačne prognoze. Kasnije runde obično dodeljuju više poena. Proverite specifična pravila bodovanja turnira za detalje o tome kako se poeni izračunavaju.</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Title" xml:space="preserve">
+    <value>Praćenje vašeg napretka</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Content" xml:space="preserve">
+    <value>Pogledajte real‑time Rang liste da vidite kako ste rangirani u odnosu na druge igrače. Pratite i individualne i grupne rezultate. Pratite učinak vaših unosa kako turniri napreduju.</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Title" xml:space="preserve">
+    <value>Planovi pretplate</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
+    <value>Besplatni nivo omogućava ograničen broj članova u grupi. Nadogradite na TournamentPerGameType ili neograničene planove za dodatne članove i premium funkcije. Lideri grupa upravljaju pretplatama za svoje grupe.</value>
+  </data>
+  <data name="HowToPlay_Tips_Title" xml:space="preserve">
+    <value>Saveti za uspeh</value>
+  </data>
+  <data name="HowToPlay_Tips_Content" xml:space="preserve">
+    <value>Istražite timove pre nego što napravite izbore. Razmotrite kreiranje više unosa sa različitim strategijama. Pošaljite unose ranije da izbegnete tehničke probleme u poslednjem trenutku. Uključite se sa članovima vaše grupe za prijatnije iskustvo.</value>
+  </data>
+  <data name="HowToPlay_Support_Title" xml:space="preserve">
+    <value>Treba li vam pomoć?</value>
+  </data>
+  <data name="HowToPlay_Support_Content" xml:space="preserve">
+    <value>Ako imate pitanja ili naiđete na probleme, kontaktirajte naš tim za podršku na {0}. Ovde smo da vam pomognemo da imate najbolje iskustvo sa turnirskim žrebom!</value>
+  </data>
+  <data name="HowToPlay_Subscriptions" xml:space="preserve">
+    <value>Pretplate</value>
+  </data>
+  <data name="HowToPlay_Support" xml:space="preserve">
+    <value>Podrška</value>
+  </data>
+  <data name="HowToPlay_Tips" xml:space="preserve">
+    <value>Saveti</value>
+  </data>
+  <data name="HowToPlay_TrackingProgress" xml:space="preserve">
+    <value>Praćenje napretka</value>
+  </data>
+  <data name="HowToPlay_UnderstandingScoring" xml:space="preserve">
+    <value>Razumevanje bodovanja</value>
+  </data>
+  <data name="HowToPlay_Video_Traditional_Title" xml:space="preserve">
+    <value>Tradicionalni žreb</value>
+  </data>
+  <data name="HowToPlay_Video_Fantasy_Title" xml:space="preserve">
+    <value>Fantazijski žreb</value>
+  </data>
+  <data name="HowToPlay_Video_RandomPick_Title" xml:space="preserve">
+    <value>Nasumični izbor žreba</value>
+  </data>
+  <data name="HowToPlay_Video_ExplainerVideo" xml:space="preserve">
+    <value>[Video objašnjenje]</value>
+  </data>
+  <data name="HowToPlay_Step1_Heading" xml:space="preserve">
+    <value>Kreirajte svoj nalog</value>
+  </data>
+  <data name="HowToPlay_Step2_Heading" xml:space="preserve">
+    <value>Pridružite se ili kreirajte grupu</value>
+  </data>
+  <data name="HowToPlay_Step3_Heading" xml:space="preserve">
+    <value>Pregledajte dostupne turnire</value>
+  </data>
+  <data name="HowToPlay_Step4_Heading" xml:space="preserve">
+    <value>Kreirajte svoj unos</value>
+  </data>
+  <data name="HowToPlay_Step5_Heading" xml:space="preserve">
+    <value>Napravite svoje izbore</value>
+  </data>
+  <data name="Common_BrowserNotSupportVideo" xml:space="preserve">
+    <value>Vaš pretraživač ne podržava HTML5 video.</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>O MOTB</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>O nama</value>
+  </data>
+  <data name="About_Introduction" xml:space="preserve">
+    <value>Dobrodošli u MOTB (Master of the Bracket), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
+  </data>
+  <data name="About_MissionTitle" xml:space="preserve">
+    <value>Misija</value>
+  </data>
+  <data name="About_Mission" xml:space="preserve">
+    <value>Naša misija je da sportskim entuzijastima pružimo zanimljivu, fer i bogatu platformu za kreiranje, upravljanje i takmičenje u turnirskim žrebovima sa prijateljima, kolegama i sportskim fanovima širom sveta.</value>
+  </data>
+  <data name="About_FeaturesTitle" xml:space="preserve">
+    <value>Karakteristike</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>MOTB nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
+  </data>
+  <data name="About_TechnologyTitle" xml:space="preserve">
+    <value>Tehnologija</value>
+  </data>
+  <data name="About_Technology" xml:space="preserve">
+    <value>Izgrađen uz najnoviju tehnologiju, MOTB pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
+  </data>
+  <data name="About_CommunityTitle" xml:space="preserve">
+    <value>Zajednica</value>
+  </data>
+  <data name="About_Community" xml:space="preserve">
+    <value>Pridruži se hiljadama korisnika koji MOTB čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
+  </data>
+  <data name="About_ContactUs" xml:space="preserve">
+    <value>Za pitanja, povratne informacije ili podršku, kontaktirajte nas na</value>
+  </data>
 </root>

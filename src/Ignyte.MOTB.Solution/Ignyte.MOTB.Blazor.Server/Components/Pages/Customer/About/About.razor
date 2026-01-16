@@ -1,8 +1,10 @@
 @page "/customer/about"
 @attribute [Authorize(Roles = "Customer")]
 
+@inherits CustomComponentBase
+
 @using Microsoft.Extensions.Localization
-@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Server.Resources
 @using Ignyte.MOTB.Blazor.Server.Services.ContactUs
 @inject IContactUsService EmailService
 @inject IStringLocalizer<SharedResources> Localizer
@@ -23,19 +25,38 @@
     <div class="container px-3 pb-0">
         <div class="row mt-4">
             <div class="col-md-12">
-                <div class="about-content">
-                    <p class="wow fadeInUp" data-wow-duration="1200ms">@Localizer["About_Introduction"]</p>
 
-                    <p class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["About_Mission"]</p>
+                <p class="wow fadeInUp htp-about-welcome" data-wow-duration="1500ms">@Localizer["About_Introduction"]</p>
 
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["About_Features"]</p>
-
-                    <p class="wow fadeInUp" data-wow-duration="1800ms">@Localizer["About_Technology"]</p>
-
-                    <p class="wow fadeInUp" data-wow-duration="2000ms">@Localizer["About_Community"]</p>
-
-                    <p class="wow fadeInUp mt-4" data-wow-duration="2200ms">@Localizer["About_ContactUs"] @EmailService.GetContactEmail()</p>
+                <div class="row my-4 wow fadeInUp" data-wow-duration="2000ms">
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="htp-about-box">
+                            <h4>@Localizer["About_MissionTitle"]</h4>
+                            <p>@Localizer["About_Mission"]</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="htp-about-box">
+                            <h4>@Localizer["About_FeaturesTitle"]</h4>
+                            <p>@Localizer["About_Features"]</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="htp-about-box">
+                            <h4>@Localizer["About_TechnologyTitle"]</h4>
+                            <p>@Localizer["About_Technology"]</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="htp-about-box">
+                            <h4>@Localizer["About_CommunityTitle"]</h4>
+                            <p>@Localizer["About_Community"]</p>
+                        </div>
+                    </div>
                 </div>
+
+                <p class="wow fadeInUp mt-4" data-wow-duration="3000ms">@Localizer["About_ContactUs"] @EmailService.GetContactEmail()</p>
+
             </div>
         </div>
     </div>

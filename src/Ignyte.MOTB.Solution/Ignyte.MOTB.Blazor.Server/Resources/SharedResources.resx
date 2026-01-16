@@ -1663,4 +1663,160 @@
     <value>Back To Dashboard</value>
     <comment>&#x8;</comment>
   </data>
+  <data name="Page_HowToPlay" xml:space="preserve">
+    <value>How to Play</value>
+  </data>
+  <data name="Customer_PageTitle_HowToPlay" xml:space="preserve">
+    <value>How to Play</value>
+  </data>
+  <data name="HowToPlay_PageTitle" xml:space="preserve">
+    <value>How to Play</value>
+  </data>
+  <data name="HowToPlay_Heading" xml:space="preserve">
+    <value>How to Play MOTB</value>
+  </data>
+  <data name="HowToPlay_Introduction" xml:space="preserve">
+    <value>Welcome! This guide will help you understand how to participate in tournaments, create entries, and compete with other players on MOTB.</value>
+  </data>
+  <data name="HowToPlay_Step1_Title" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="HowToPlay_Step1_Content" xml:space="preserve">
+    <value>Sign up with your email address and create a secure password. Verify your email to activate your account and start playing.</value>
+  </data>
+  <data name="HowToPlay_Step2_Title" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="HowToPlay_Step2_Content" xml:space="preserve">
+    <value>Join an existing public group or create your own private group. Invite friends via email to compete together. Groups can participate in multiple tournaments simultaneously.</value>
+  </data>
+  <data name="HowToPlay_Step3_Title" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="HowToPlay_Step3_Content" xml:space="preserve">
+    <value>Explore live, upcoming, and past tournaments. Filter by sport, year, or bracket size to find tournaments that interest you.</value>
+  </data>
+  <data name="HowToPlay_Step4_Title" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="HowToPlay_Step4_Content" xml:space="preserve">
+    <value>Choose from three entry types: Traditional (pick winners for each matchup), Fantasy (select your dream team), or Random Pick (let the system choose for you). You can create multiple entries per tournament if allowed.</value>
+  </data>
+  <data name="HowToPlay_Step5_Title" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="HowToPlay_Step5_Content" xml:space="preserve">
+    <value>For Traditional entries, select the winner of each game. For Fantasy entries, choose teams within your budget constraints. Submit your entry before the tournament deadline.</value>
+  </data>
+  <data name="HowToPlay_Scoring_Title" xml:space="preserve">
+    <value>Understanding Scoring</value>
+  </data>
+  <data name="HowToPlay_Scoring_Content" xml:space="preserve">
+    <value>Points are awarded for correct predictions. Later rounds typically award more points. Check the specific tournament scoring rules for details on how points are calculated.</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Title" xml:space="preserve">
+    <value>Tracking Your Progress</value>
+  </data>
+  <data name="HowToPlay_Leaderboard_Content" xml:space="preserve">
+    <value>View real-time leaderboards to see how you rank against other players. Track both individual and group standings. Monitor your entries' performance as tournaments progress.</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Title" xml:space="preserve">
+    <value>Subscription Plans</value>
+  </data>
+  <data name="HowToPlay_Subscriptions_Content" xml:space="preserve">
+    <value>Free tier allows limited group members. Upgrade to TournamentPerGameType or Unlimited plans for additional members and premium features. Group leaders manage subscriptions for their groups.</value>
+  </data>
+  <data name="HowToPlay_Tips_Title" xml:space="preserve">
+    <value>Tips for Success</value>
+  </data>
+  <data name="HowToPlay_Tips_Content" xml:space="preserve">
+    <value>Research teams before making picks. Consider creating multiple entries with different strategies. Submit entries early to avoid last-minute technical issues. Engage with your group members for a more enjoyable experience.</value>
+  </data>
+  <data name="HowToPlay_Support_Title" xml:space="preserve">
+    <value>Need Help?</value>
+  </data>
+  <data name="HowToPlay_Support_Content" xml:space="preserve">
+    <value>If you have questions or encounter issues, contact our support team at {0}. We're here to help you have the best tournament bracket experience!</value>
+  </data>
+  <data name="HowToPlay_Subscriptions" xml:space="preserve">
+    <value>Subscriptions</value>
+  </data>
+  <data name="HowToPlay_Support" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="HowToPlay_Tips" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="HowToPlay_TrackingProgress" xml:space="preserve">
+    <value>Tracking Progress</value>
+  </data>
+  <data name="HowToPlay_UnderstandingScoring" xml:space="preserve">
+    <value>Understanding Scoring</value>
+  </data>
+  <data name="HowToPlay_Video_Traditional_Title" xml:space="preserve">
+    <value>Traditional Bracket</value>
+  </data>
+  <data name="HowToPlay_Video_Fantasy_Title" xml:space="preserve">
+    <value>Fantasy Bracket</value>
+  </data>
+  <data name="HowToPlay_Video_RandomPick_Title" xml:space="preserve">
+    <value>Random Pick Bracket</value>
+  </data>
+  <data name="HowToPlay_Video_ExplainerVideo" xml:space="preserve">
+    <value>[Explainer video]</value>
+  </data>
+  <data name="HowToPlay_Step1_Heading" xml:space="preserve">
+    <value>Create Your Account</value>
+  </data>
+  <data name="HowToPlay_Step2_Heading" xml:space="preserve">
+    <value>Join or Create a Group</value>
+  </data>
+  <data name="HowToPlay_Step3_Heading" xml:space="preserve">
+    <value>Browse Available Tournaments</value>
+  </data>
+  <data name="HowToPlay_Step4_Heading" xml:space="preserve">
+    <value>Create Your Entry</value>
+  </data>
+  <data name="HowToPlay_Step5_Heading" xml:space="preserve">
+    <value>Make Your Picks</value>
+  </data>
+  <data name="Common_BrowserNotSupportVideo" xml:space="preserve">
+    <value>Your browser does not support HTML5 video.</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>About MOTB</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>About Us</value>
+  </data>
+  <data name="About_Introduction" xml:space="preserve">
+    <value>Welcome to MOTB (Master of the Bracket), the ultimate platform for competitive tournament bracket management and fantasy sports competitions.</value>
+  </data>
+  <data name="About_MissionTitle" xml:space="preserve">
+    <value>Mission</value>
+  </data>
+  <data name="About_Mission" xml:space="preserve">
+    <value>Our mission is to provide sports enthusiasts with an engaging, fair, and feature-rich platform to create, manage, and compete in tournament brackets with friends, colleagues, and sports fans worldwide.</value>
+  </data>
+  <data name="About_FeaturesTitle" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>MOTB offers multiple entry types including Traditional Brackets, Fantasy Picks, and Random Pick options. Our platform supports group competitions, real-time leaderboards, and comprehensive scoring systems.</value>
+  </data>
+  <data name="About_TechnologyTitle" xml:space="preserve">
+    <value>Technology</value>
+  </data>
+  <data name="About_Technology" xml:space="preserve">
+    <value>Built with cutting-edge technology, MOTB delivers a seamless experience across all devices with real-time updates, secure payment processing, and robust data management.</value>
+  </data>
+  <data name="About_CommunityTitle" xml:space="preserve">
+    <value>Community</value>
+  </data>
+  <data name="About_Community" xml:space="preserve">
+    <value>Join thousands of users who make MOTB their go-to platform for tournament bracket competitions. Create private groups, invite friends, and compete for glory and prizes!</value>
+  </data>
+  <data name="About_ContactUs" xml:space="preserve">
+    <value>For questions, feedback, or support, please contact us at</value>
+  </data>
 </root>

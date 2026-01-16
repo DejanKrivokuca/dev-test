@@ -1,8 +1,11 @@
 @page "/customer/howtoplay"
 @attribute [Authorize(Roles = "Customer")]
 
+@inherits CustomComponentBase
+
+@using Ignyte.MOTB.Blazor.Server.Components.Pages.Customer.HowToPlay.Section
 @using Microsoft.Extensions.Localization
-@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.Blazor.Server.Resources
 @using Ignyte.MOTB.Blazor.Server.Services.ContactUs
 @inject IContactUsService EmailService
 @inject IStringLocalizer<SharedResources> Localizer
@@ -14,111 +17,129 @@
         <div class="col-md-12">
             <div class="individual-group-section-title">
                 <h4 class="wow fadeInUp" data-wow-duration="1000ms">@Localizer["HowToPlay_Heading"]</h4>
-                <p class="wow fadeInUp" data-wow-duration="1200ms">@Localizer["HowToPlay_Introduction"]</p>
+                <p class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["HowToPlay_Introduction"]</p>
             </div>
         </div>
     </div>
 </div>
 
 <section class="how-to-play-section">
-    <div class="container px-3 pb-0">
+    <div class="container px-3 pb-1">
+
+        <div class="row my-4 wow htp-about-video-section fadeInUp" data-wow-duration="2000ms">
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <div class="htp-about-video-box video-container htp-avb-traditional">
+                    <h4>@Localizer["HowToPlay_Video_Traditional_Title"] <span>@Localizer["HowToPlay_Video_ExplainerVideo"]</span></h4>
+                    <EmbeddedVideo Poster="@($"/assets/{EnvironmentPath}images/bracket-image1.jpg")"
+                                   WebmSrc="@($"/assets/{EnvironmentPath}videos/Traditional-Mode.webm")"
+                                   Src="@($"/assets/{EnvironmentPath}videos/Traditional-Mode.web.mp4")" />
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <div class="htp-about-video-box video-container htp-avb-fantasy">
+                    <h4>@Localizer["HowToPlay_Video_Fantasy_Title"] <span>@Localizer["HowToPlay_Video_ExplainerVideo"]</span></h4>
+                    <EmbeddedVideo Poster="@($"/assets/{EnvironmentPath}images/bracket-image2.jpg")"
+                                   WebmSrc="@($"/assets/{EnvironmentPath}videos/Fantasy-Mode.webm")"
+                                   Src="@($"/assets/{EnvironmentPath}videos/Fantasy-Mode.web.mp4")" />
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="htp-about-video-box video-container htp-avb-randompick">
+                    <h4>
+                        @Localizer["HowToPlay_Video_RandomPick_Title"] <span>@Localizer["HowToPlay_Video_ExplainerVideo"]</span>
+                    </h4>
+                    <EmbeddedVideo Poster="@($"/assets/{EnvironmentPath}images/bracket-image3.jpg")"
+                                   WebmSrc="@($"/assets/{EnvironmentPath}videos/Random-Pick-Mode.webm")"
+                                   Src="@($"/assets/{EnvironmentPath}videos/Random-Pick-Mode.web.mp4")" />
+                </div>
+            </div>
+        </div>
 
         <!-- Step 1 -->
-        <div class="row mt-5">
-            <div class="col-md-12">
-                <div class="how-to-play-step">
-                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step1_Title"]</h3>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step1_Content"]</p>
+        <div class="row mt-5 htp-equal-col-lg">
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box steps">
+                    <h4>@Localizer["HowToPlay_Step1_Title"] <span class="step-num">1</span></h4>
+                    <h3>@Localizer["HowToPlay_Step1_Heading"]</h3>
+                    <p>@Localizer["HowToPlay_Step1_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Step 2 -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-step">
-                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step2_Title"]</h3>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step2_Content"]</p>
+            <!-- Step 2 -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box steps">
+                    <h4>@Localizer["HowToPlay_Step2_Title"] <span class="step-num">2</span></h4>
+                    <h3>@Localizer["HowToPlay_Step2_Heading"]</h3>
+                    <p>@Localizer["HowToPlay_Step2_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Step 3 -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-step">
-                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step3_Title"]</h3>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step3_Content"]</p>
+            <!-- Step 3 -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box steps">
+                    <h4>@Localizer["HowToPlay_Step3_Title"] <span class="step-num">3</span></h4>
+                    <h3>@Localizer["HowToPlay_Step3_Heading"]</h3>
+                    <p>@Localizer["HowToPlay_Step3_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Step 4 -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-step">
-                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step4_Title"]</h3>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step4_Content"]</p>
+            <!-- Step 4 -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box steps">
+                    <h4>@Localizer["HowToPlay_Step4_Title"] <span class="step-num">4</span></h4>
+                    <h3>@Localizer["HowToPlay_Step4_Heading"]</h3>
+                    <p>@Localizer["HowToPlay_Step4_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Step 5 -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-step">
-                    <h3 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Step5_Title"]</h3>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Step5_Content"]</p>
+            <!-- Step 5 -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box steps">
+                    <h4>@Localizer["HowToPlay_Step5_Title"] <span class="step-num">5</span></h4>
+                    <h3>@Localizer["HowToPlay_Step5_Heading"]</h3>
+                    <p>@Localizer["HowToPlay_Step5_Content"]</p>
                 </div>
             </div>
         </div>
 
         <!-- Understanding Scoring -->
-        <div class="row mt-5">
-            <div class="col-md-12">
-                <div class="how-to-play-section-content">
-                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Scoring_Title"]</h2>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Scoring_Content"]</p>
+        <div class="row mt-5 mb-4 htp-equal-col-lg">
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box understanding">
+                    <h5>@Localizer["HowToPlay_Scoring_Title"]</h5>
+                    <p>@Localizer["HowToPlay_Scoring_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Tracking Progress -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-section-content">
-                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Leaderboard_Title"]</h2>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Leaderboard_Content"]</p>
+            <!-- Tracking Progress -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box understanding">
+                    <h5>@Localizer["HowToPlay_Leaderboard_Title"]</h5>
+                    <p>@Localizer["HowToPlay_Leaderboard_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Subscriptions -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-section-content">
-                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Subscriptions_Title"]</h2>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Subscriptions_Content"]</p>
+            <!-- Subscriptions -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box understanding">
+                    <h5>@Localizer["HowToPlay_Subscriptions_Title"]</h5>
+                    <p>@Localizer["HowToPlay_Subscriptions_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Tips -->
-        <div class="row mt-4">
-            <div class="col-md-12">
-                <div class="how-to-play-section-content">
-                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Tips_Title"]</h2>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Tips_Content"]</p>
+            <!-- Tips -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box understanding">
+                    <h5>@Localizer["HowToPlay_Tips_Title"]</h5>
+                    <p>@Localizer["HowToPlay_Tips_Content"]</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Support -->
-        <div class="row mt-4 mb-5">
-            <div class="col-md-12">
-                <div class="how-to-play-section-content">
-                    <h2 class="wow fadeInUp" data-wow-duration="1400ms">@Localizer["HowToPlay_Support_Title"]</h2>
-                    <p class="wow fadeInUp" data-wow-duration="1600ms">@Localizer["HowToPlay_Support_Content", EmailService.GetContactEmail()]</p>
+            <!-- Support -->
+            <div class="col-12 col-lg mb-4 mb-lg-0">
+                <div class="htp-about-box understanding">
+                    <h5>@Localizer["HowToPlay_Support_Title"]</h5>
+                    <p>@Localizer["HowToPlay_Support_Content", EmailService.GetContactEmail()]</p>
                 </div>
             </div>
         </div>
