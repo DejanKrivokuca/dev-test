@@ -7855,7 +7855,7 @@ textarea.contact-textarea, .contact-textarea {
         color: #3A4178;
     }
 
-.about-section p {
+.about-section p, .how-to-play-section p {
     color: #5e5e5e;
 }
 
@@ -7952,11 +7952,11 @@ textarea.contact-textarea, .contact-textarea {
 }
 
 .htp-avb-fantasy {
-    background-color: #e77134;
+    background-color: #f67839;
 }
 
 .htp-avb-randompick {
-    background-color: #00407e;
+    background-color: #01407e;
 }
 
 .htp-about-video-box h4 {
@@ -7995,6 +7995,15 @@ textarea.contact-textarea, .contact-textarea {
     /* Bootstrap col fix */
     .htp-equal-col-lg .col-lg {
         flex: 1 0 0%
+    }
+
+    .video-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .video-wrap {
+        margin-top: auto;
     }
 }
 

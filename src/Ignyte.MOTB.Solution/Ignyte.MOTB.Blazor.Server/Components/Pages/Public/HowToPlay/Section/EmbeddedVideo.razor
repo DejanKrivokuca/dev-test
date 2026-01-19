@@ -5,7 +5,7 @@
 @inject IJSRuntime JS
 @inject IStringLocalizer<SharedResources> Localizer
 
-<div @key="_key">
+<div @key="_key" class="video-wrap">
     <video id="@_id" muted controls preload="metadata" poster="@Poster">
         @if (!string.IsNullOrWhiteSpace(WebmSrc))
         {

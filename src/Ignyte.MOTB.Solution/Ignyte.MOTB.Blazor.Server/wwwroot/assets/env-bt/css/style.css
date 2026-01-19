@@ -6631,23 +6631,6 @@ textarea.contact-textarea, .contact-textarea {
 
 /* tournament section css end*/
 
-/* how to play page */
-.bracket-image-text-total-row-section {
-    margin-bottom: 60px;
-}
-
-    .bracket-image-text-total-row-section:last-child {
-        margin-bottom: 0px;
-    }
-
-.how-to-play-section {
-    margin: 60px 0px !important;
-}
-
-    .how-to-play-section .bracket-text p {
-        color: #3A4178;
-    }
-/* how to play page end */
 /* view entries page css start */
 .my-entries-checkbox {
     margin-bottom: 25px;
@@ -7915,6 +7898,181 @@ textarea.contact-textarea, .contact-textarea {
 }
 
 /* Contact Us Map end */
+
+
+/* How to play and About start */
+.bracket-image-text-total-row-section {
+    margin-bottom: 60px;
+}
+
+    .bracket-image-text-total-row-section:last-child {
+        margin-bottom: 0px;
+    }
+
+.how-to-play-section {
+    margin: 35px 0px !important;
+}
+
+    .how-to-play-section .bracket-text p {
+        color: #3A4178;
+    }
+
+.about-section p, .how-to-play-section p {
+    color: var(--col-lighter-gray);
+}
+
+.about-section .htp-about-welcome {
+    color: var(--col-basic-secondary-lighter);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+.htp-about-box {
+    background-color: var(--col-gray-form-control);
+    border-radius: 9px;
+    box-shadow: 1px 2px 10px 0 rgba(0,0,0,0.1);
+    padding: 25px 15px 15px 15px;
+    height: 100%;
+    position: relative;
+}
+
+    .htp-about-box.steps {
+        border: solid 3px var(--col-dark-gray);
+        padding-top: 30px;
+        background-color: var(--col-darker-gray);
+        box-shadow: 1px 2px 10px 0 rgba(0,0,0,1);
+    }
+
+    .htp-about-box.understanding {
+        padding: 15px;
+    }
+
+    .htp-about-box > h4 {
+        position: absolute;
+        top: -10px;
+        font-size: 20px;
+        font-weight: 600;
+        font-family: 'Tw Cen MT', sans-serif;
+        text-transform: uppercase;
+        color: #fff;
+        background-color: var(--col-basic);
+        padding: 5px 10px 4px 10px;
+        border-radius: 4px;
+        line-height: 1;
+    }
+
+    .htp-about-box > h5,
+    .htp-about-box > h3 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--col-basic);
+        margin-bottom: 6px;
+        line-height: 1.1;
+    }
+
+    .htp-about-box > h5 {
+        font-size: 18px;
+        color: var(--col-basic-secondary-lightest);
+    }
+
+    .htp-about-box.steps > h4 {
+        background: #008cd6;
+        background: linear-gradient(to right, #2c5f80 0%,#008cd6 100%);
+        padding-right: 45px;
+    }
+
+        .htp-about-box.steps > h4 .step-num {
+            display: inline-block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 39px;
+            width: 39px;
+            border-radius: 50%;
+            background: #F38A29;
+            border: solid 3px #fff;
+            box-shadow: 1px 2px 10px 0 rgba(0,0,0,0.2);
+            position: absolute;
+            right: -5px;
+            top: -6px;
+        }
+
+    .htp-about-box p:last-child {
+        margin-bottom: 0;
+    }
+
+.htp-about-video-box {
+    background-color: slategray;
+    border-radius: 9px;
+    padding: 15px 15px 15px;
+    height: 100%;
+    position: relative;
+}
+
+.htp-avb-traditional {
+    background-color: #108942;
+}
+
+.htp-avb-fantasy {
+    background-color: #f67839;
+}
+
+.htp-avb-randompick {
+    background-color: #01407e;
+}
+
+.htp-about-video-box h4 {
+    color: var(--col-white);
+    font-weight: 600;
+    font-family: 'Tw Cen MT', sans-serif;
+    margin-bottom: 15px;
+    font-size: 28px;
+    display: block;
+    text-align: left;
+}
+
+    .htp-about-video-box h4 > span {
+        font-weight: 400;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        display: inline-block;
+    }
+
+.video-container {
+    position: relative;
+    line-height: 0;
+    text-align: center;
+}
+
+    .video-container * {
+        line-height: normal;
+    }
+
+    .video-container video {
+        max-width: 100%;
+        height: auto;
+    }
+
+@media (min-width:992px) {
+    /* Bootstrap col fix */
+    .htp-equal-col-lg .col-lg {
+        flex: 1 0 0%
+    }
+
+    .video-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .video-wrap {
+        margin-top: auto;
+    }
+}
+
+/* How to play and About end */
+
 
 /* global and helpers start */
 
