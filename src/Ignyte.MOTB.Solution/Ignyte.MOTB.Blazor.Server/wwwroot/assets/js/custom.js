@@ -222,20 +222,20 @@ new WOW().init();
 
 /****========= Mobile View ======================****/
 
-
 //   nav js
-$('.menu-open-btn').click(function () {
-	$(".dashboard-mobile-version-nav-link-section").addClass('dashboard-mobile-version-nav-link-section-add-class');
-	$(this).hide();
-	$('.menu-close-btn').show();
-	$('.dashboard-mobile-version-section').addClass('dashboard-mobile-version-section-add-class');
+$(document).on('click', '.menu-open-btn', function () {
+	$(".dashboard-mobile-version-nav-link-section").addClass('dashboard-mobile-version-nav-link-section-add-class')
+	$(this).hide()
+	$('.menu-close-btn').show()
+	$('.dashboard-mobile-version-section').addClass('dashboard-mobile-version-section-add-class')
 });
-$('.menu-close-btn').click(function () {
-	$(".dashboard-mobile-version-nav-link-section").removeClass('dashboard-mobile-version-nav-link-section-add-class');
-	$(this).hide();
-	$('.menu-open-btn').show();
-	$('.dashboard-mobile-version-section').removeClass('dashboard-mobile-version-section-add-class');
+$(document).on('click', '.menu-close-btn', function () {
+	$(".dashboard-mobile-version-nav-link-section").removeClass('dashboard-mobile-version-nav-link-section-add-class')
+	$(this).hide()
+	$('.menu-open-btn').show()
+	$('.dashboard-mobile-version-section').removeClass('dashboard-mobile-version-section-add-class')
 });
+
 // sticky header section
 $(window).on('scroll', function () {
 	if ($(window).scrollTop()) {
