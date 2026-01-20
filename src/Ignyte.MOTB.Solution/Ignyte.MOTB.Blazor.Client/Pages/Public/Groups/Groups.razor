@@ -69,6 +69,7 @@ else
                             <QuickGrid ItemsProvider="@_groupViewListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupViewListGrid">
                                 <PropertyColumn Property="@(p => p.GroupName)" Title="@GroupName" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.Players)" Title="@Localizer["Table_Players"]" class="align-middle text-start name-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.TotalEntries)" Title="@Localizer["Table_TotalEntries"]" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.GameTypeName)" Title="@GameTypeName" class="align-middle text-start name-width" Sortable="true" />
                                 <TemplateColumn Title="@Localizer["Table_JoinGroup"]" Align="Align.Center" Context="groupToTournament" class="text-center multi-button-rounded">

@@ -1,7 +1,7 @@
 //
 // Class	:	VGroupToTournamentViews.cs
 // Author	:  	Ignyte Software ©  2011 (DLG 5.0.14.3)
-// Date		:	2025-09-19 21:49:36
+// Date		:	2026-01-19 11:56:03
 //
 
 using System;

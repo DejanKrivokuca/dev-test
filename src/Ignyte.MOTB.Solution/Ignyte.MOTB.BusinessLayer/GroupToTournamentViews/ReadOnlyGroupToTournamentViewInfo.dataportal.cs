@@ -20,6 +20,7 @@ public partial class ReadOnlyGroupToTournamentViewInfo
         GroupName = data.GroupName;
         TournamentName = data.TournamentName;
         Players = data.Players;
+        TotalEntries = data.TotalEntries;
         IsOfficial = data.IsOfficial;
         IsSystem = data.IsSystem;
         IsPublic = data.IsPublic;

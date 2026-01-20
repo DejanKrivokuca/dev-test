@@ -365,6 +365,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 GroupName = r.GroupName,
                 TournamentName = r.TournamentName,
                 Players = r.Players,
+                TotalEntries = r.TotalEntries,
                 IsOfficial = r.IsOfficial,
                 IsPublic = r.IsPublic,
                 IsSystem = r.IsSystem,

@@ -110,6 +110,14 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournamentViews
             set => SetProperty(PlayersProperty, value);
         }
 
+        public static readonly PropertyInfo<int> TotalEntriesProperty = RegisterProperty<int>(nameof(TotalEntries));
+        [Required]
+        public int TotalEntries
+        {
+            get => GetProperty(TotalEntriesProperty);
+            set => SetProperty(TotalEntriesProperty, value);
+        }
+
         public static readonly PropertyInfo<string> GameTypeNameProperty = RegisterProperty<string>(c => c.GameTypeName);
         public string GameTypeName
         {

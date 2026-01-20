@@ -19,6 +19,8 @@ public class GroupToTournamentViewDTO : BaseDTO
 
     [Required] public int MaxEntriesPerPlayer { get; set; }
 
+    [Required] public int TotalEntries { get; set; }
+
     [Required] public bool IncludesPrizePool { get; set; }
 
     [Required] [StringLength(50)] public string EntryPaymentMethod { get; set; } = string.Empty;
