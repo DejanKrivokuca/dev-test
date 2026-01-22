@@ -7352,13 +7352,13 @@ textarea.contact-textarea, .contact-textarea {
 
 @media (min-width: 1400px) {
     .random-pick-spinning-wheel .containerDiv {
-        transform: scale(1.1) !important;
+        transform: scale(1.075) !important;
     }
 }
 
 @media (min-width: 1600px) {
     .random-pick-spinning-wheel .containerDiv {
-        transform: scale(1.2) !important;
+        transform: scale(1.05) !important;
     }
 }
 
