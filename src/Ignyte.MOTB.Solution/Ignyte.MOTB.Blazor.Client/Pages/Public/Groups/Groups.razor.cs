@@ -6,6 +6,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 
 using Newtonsoft.Json;
 
@@ -16,13 +17,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         private const int TimerValue = 300;
         private readonly DebounceFilterString _groupNameDebounceString = new DebounceFilterString();
         private readonly DebounceFilterString _tournamentNameDebounceString = new DebounceFilterString();
-        
+
         private List<GameTypeFilter> _listGameTypes = new List<GameTypeFilter>();
         private int _totalCount;
 
         public Groups()
         {
         }
+
+        // Query parameters for URL-based filtering
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "tournamentId")]
+        public Guid? TournamentId { get; set; }
 
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -32,11 +38,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
 
 
         private Guid _gameTypeIdFilter = Guid.Empty;
+        private Guid? _tournamentIdFilter = Guid.Empty;
+        private string? _initialTournamentName;
 
         private string _renderMode = "unknown";
 
         private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) && (_tournamentIdFilter == null || _tournamentIdFilter == Guid.Empty)
+            ? Localizer["Table_TournamentName"]
+            : $"{Localizer["Table_TournamentName"]} (F)";
         private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
 
         private GridItemsProvider<GroupToTournamentView>? _groupViewListProvider;
@@ -68,7 +78,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
         }
 
         /// <summary>
-        /// 
+        /// Handles tournament name filter changes.
+        /// Also clears the tournament ID filter (from URL) when user manually changes the text,
+        /// allowing users to clear the pre-applied filter and see all groups.
         /// </summary>
         /// <param name="e"></param>
         private void TournamentNameClicked(ChangeEventArgs e)
@@ -81,6 +93,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 await InvokeAsync(async () =>
                 {
                     _tournamentNameDebounceString.Filter = (string)e.Value;
+
+                    // Clear the tournament ID filter when user manually changes the text filter.
+                    // This allows users to remove the URL-based filter by clearing the input field.
+                    // Using Guid.Empty (not null) because DAL checks: if (TournamentKeySearchTerm != Guid.Empty)
+                    _tournamentIdFilter = Guid.Empty;
+
+                    // Clear URL query parameter without page reload (using History API)
+                    // This removes ?tournamentId=xxx from the URL when user modifies the filter
+                    if (NavigationManagerInstance.Uri.Contains('?'))
+                    {
+                        await JSRuntime.InvokeVoidAsync(
+                            "window.history.replaceState", null, "",
+                            NavigationManagerInstance.Uri.Split('?')[0]);
+                    }
+
                     await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -111,6 +138,27 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
+
+                // Initialize tournament filter from URL query parameter
+                // Use Guid.Empty if no parameter provided (DAL checks: if TournamentKeySearchTerm != Guid.Empty)
+                _tournamentIdFilter = TournamentId ?? Guid.Empty;
+
+                // Fetch tournament name if filtering by tournament ID (not Empty)
+                if (_tournamentIdFilter.HasValue && _tournamentIdFilter.Value != Guid.Empty)
+                {
+                    try
+                    {
+                        var tournament = await tournamentPortal.FetchAsync(_tournamentIdFilter);
+                        _initialTournamentName = tournament?.Name;
+                        // Also set the debounce filter so text filtering works
+                        _tournamentNameDebounceString.Filter = _initialTournamentName ?? string.Empty;
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.LogWarning(ex, "Failed to fetch tournament name for ID: {TournamentId}", _tournamentIdFilter);
+                    }
+                }
+
                 var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
                     SortBy = string.Empty,
@@ -144,6 +192,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
                     GroupIsSystemSearchTerm = false,
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
+                    TournamentKeySearchTerm = _tournamentIdFilter,
                 };
 
                 string jsonData = JsonConvert.SerializeObject(groupViewListQueryPageObject);

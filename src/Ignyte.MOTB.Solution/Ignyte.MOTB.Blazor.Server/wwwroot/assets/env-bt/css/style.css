@@ -2983,14 +2983,17 @@ body > .main-wrapper {
 
 .btn-gray-hover-red, .view-bracket-button-section .btn-gray-hover-red {
     background: #444759;
+    color: var(--col-white);
 }
 
     .btn-logout:hover, .btn-gray-hover-red:hover, .view-bracket-button-section .btn-gray-hover-red:hover {
         background: var(--col-basic);
+        color: var(--col-white);
     }
 
 .btn-hover-red:hover, .btn-hover-danger:hover {
     background: var(--col-basic) !important;
+    color: var(--col-white);
 }
 
 .btn-padd-sm, .view-bracket-button-section .btn-padd-sm {
@@ -8488,6 +8491,18 @@ ul.blue-dot {
     border-radius: 1rem !important
 }
 
+.min-w-110 {
+    min-width: 110px !important;
+}
+
+.min-w-120 {
+    min-width: 120px !important;
+}
+
+.min-w-150 {
+    min-width: 150px !important;
+}
+
 .min-w-180 {
     min-width: 180px !important;
 }
@@ -8983,6 +8998,7 @@ ul.blue-dot {
 
 .modal-footer {
     border-top-color: var(--col-darker-gray);
+    border-radius: 0 0 0.65rem 0.65rem;
 }
 
 .modal-create-new-entry .modal-content {
@@ -9017,7 +9033,8 @@ ul.blue-dot {
     color: #fff;
 }
 
-    .modal-header-blue .modal-title h4 {
+    .modal-header-blue .modal-title h4,
+    .modal-header-blue .modal-title h5 {
         color: #fff;
     }
 
@@ -9027,10 +9044,12 @@ ul.blue-dot {
 
     .modal-header-blue .close {
         background-color: transparent;
-        color: #fff;
+        transition: all 0.2s ease-in-out;
+        color: var(--col-white);
     }
 
         .modal-header-blue .close:hover {
+            background-color: transparent;
             color: var(--col-basic-secondary-lightest-almost-white);
         }
 
@@ -9042,6 +9061,47 @@ ul.blue-dot {
         padding: 30px;
         border: 0;
     }
+
+.entry-type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.entry-type-item {
+    padding: 1rem;
+    border: 1px solid var(--col-basic-secondary-dark);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .entry-type-item:hover {
+        border-color: var(--col-basic-secondary-lighter);
+    }
+
+    .entry-type-item.selected {
+        background-color: var(--col-darker-gray);
+        border-color: var(--col-basic-secondary-lighter);
+    }
+
+    .entry-type-item .form-check {
+        margin-bottom: 0;
+    }
+
+    .entry-type-item .form-check-label {
+        cursor: pointer;
+        padding-left: 0.5rem;
+    }
+
+.entry-type-name {
+    font-weight: 500;
+}
+
+.entry-type-prize {
+    color: #27cc7f;
+    font-weight: 600;
+}
 
 .modal-popup-image {
     padding-right: 0 !important;

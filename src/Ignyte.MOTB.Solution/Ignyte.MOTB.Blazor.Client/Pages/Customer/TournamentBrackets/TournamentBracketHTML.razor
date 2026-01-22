@@ -45,7 +45,8 @@ else
                     </div>
                     <div class="col-md-5">
                         <div class="view-bracket-button-section">
-                            <button class="w-auto my-1" title="@Localizer["Bracket_Tooltip_JoinNow"]" @onclick="@(() => NavigationManagerInstance.NavigateTo(string.Format(UrlService.Customer.GroupJoinTemplate, vm.Model.GroupKey)))">@Localizer["Bracket_JoinNow"]</button>
+                            <button class="w-auto my-1" title="@Localizer["Bracket_Tooltip_JoinNow"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/groups?tournamentId={Key}"))">@Localizer["Bracket_JoinNow"]</button>
+                            <button class="w-auto ms-1 my-1" title="@Localizer["Tooltip_PlayNow"]" @onclick="OpenPlayNowModal">@Localizer["Entry_PlayNow"]</button>
                             <button class="w-auto ms-1 my-1" title="@Localizer["Bracket_Tooltip_ViewLeaderboard"]" @onclick="@(() => NavigationManagerInstance.NavigateTo(UrlService.Customer.Leadeboards))">@Localizer["Leaderboard_ViewLeaderboard"]</button>
                         </div>
                     </div>
@@ -60,6 +61,9 @@ else
                     Mode="BracketMode.View">
                 </Bracket>
             </div>
-    </section>
+        </section>
+
+        <PlayNowModal TournamentKey="@(Key ?? Guid.Empty)"
+                      @bind-Visible="_isPlayNowModalVisible" />
     </TelerikRootComponent>
 }

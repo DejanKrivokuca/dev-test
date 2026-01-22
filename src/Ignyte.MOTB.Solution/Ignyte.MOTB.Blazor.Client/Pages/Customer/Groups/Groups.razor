@@ -9,6 +9,7 @@
 @using Ignyte.MOTB.BusinessLayer.GroupToUsers
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupToTournamentViews
+@using Ignyte.MOTB.BusinessLayer.Tournaments
 
 @* @attribute [StreamRendering] *@
 @* @rendermode @(new InteractiveServerRenderMode(prerender: false)) *@
@@ -27,6 +28,8 @@
 @inject IDataPortal<ReadOnlyGroupToTournamentViewListTotalCount> readOnlyGroupToTournamentViewListTotalCountPortal
 
 @inject IDataPortal<GameTypeList> gameTypeListPortal
+@inject IDataPortal<Tournament> tournamentPortal
+@inject IJSRuntime JSRuntime
 @inject ILogger<Groups> Logger
 
 <PageTitle>@Localizer["Customer_Heading_GroupList"]</PageTitle>
@@ -63,7 +66,7 @@ else
 
                 <FilterInput FilterName="GroupName" FilterHeader="@Localizer["Filter_GroupName"]" ComponentId="groupNameFilterInput" OnChanged="GroupNameClicked"></FilterInput>
 
-                <FilterInput FilterName="TournamentName" FilterHeader="@Localizer["Filter_TournamentName"]" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked"></FilterInput>
+                <FilterInput FilterName="TournamentName" FilterHeader="@Localizer["Filter_TournamentName"]" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" UseInitialValue="true" InitialValue="@_initialTournamentName"></FilterInput>
 
                 <div class="col-md">
                     <div class="form-select-compact my-3">

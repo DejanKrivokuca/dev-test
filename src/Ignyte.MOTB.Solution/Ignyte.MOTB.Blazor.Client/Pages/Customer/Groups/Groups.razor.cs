@@ -6,6 +6,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 
 using Newtonsoft.Json;
 
@@ -20,6 +21,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [Parameter]
         [SupplyParameterFromQuery]
         public Guid JoinGroupId { get; set; } = Guid.Empty;
+
+        // Query parameter for URL-based tournament filtering (from "Join Now" button on Tournaments page)
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "tournamentId")]
+        public Guid? TournamentId { get; set; }
 
         private const int TimerValue = 300;
         private readonly DebounceFilterString _groupNameDebounceString = new DebounceFilterString();
@@ -42,11 +48,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public bool IsInteractive { get; set; }
 
         private Guid _gameTypeIdFilter = Guid.Empty;
+        private Guid? _tournamentIdFilter = Guid.Empty;
+        private string? _initialTournamentName;
 
         private string _renderMode = "unknown";
 
         private string GroupName => string.IsNullOrEmpty(_groupNameDebounceString.Filter) ? Localizer["Table_GroupName"] : $"{Localizer["Table_GroupName"]} (F)";
-        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) ? Localizer["Table_TournamentName"] : $"{Localizer["Table_TournamentName"]} (F)";
+        private string TournamentName => string.IsNullOrEmpty(_tournamentNameDebounceString.Filter) && (_tournamentIdFilter == null || _tournamentIdFilter == Guid.Empty)
+            ? Localizer["Table_TournamentName"]
+            : $"{Localizer["Table_TournamentName"]} (F)";
         private string GameTypeName => _gameTypeIdFilter == Guid.Empty ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
 
 
@@ -70,7 +80,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         }
 
         /// <summary>
-        /// 
+        /// Handles tournament name filter changes.
+        /// Also clears the tournament ID filter (from URL) when user manually changes the text,
+        /// allowing users to clear the pre-applied filter and see all groups.
         /// </summary>
         /// <param name="e"></param>
         private void TournamentNameClicked(ChangeEventArgs e)
@@ -83,6 +95,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 await InvokeAsync(async () =>
                 {
                     _tournamentNameDebounceString.Filter = (string)e.Value;
+
+                    // Clear the tournament ID filter when user manually changes the text filter.
+                    // This allows users to remove the URL-based filter by clearing the input field.
+                    _tournamentIdFilter = Guid.Empty;
+
+                    // Clear URL query parameter without page reload (using History API)
+                    if (NavigationManagerInstance.Uri.Contains('?'))
+                    {
+                        await JSRuntime.InvokeVoidAsync(
+                            "window.history.replaceState", null, "",
+                            NavigationManagerInstance.Uri.Split('?')[0]);
+                    }
+
                     await _groupViewListGrid.RefreshDataAsync().ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
@@ -134,14 +159,59 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
 
+                // Process one-time actions from URL
+                var shouldClearActionParams = false;
                 if (SuccessSave)
                 {
                     TNS.ShowSuccess("Successfully saved group");
+                    shouldClearActionParams = true;
                 }
 
                 if (JoinGroupId != Guid.Empty)
                 {
                     await JoinGroup(JoinGroupId);
+                    shouldClearActionParams = true;
+                }
+
+                // Initialize tournament filter from URL query parameter
+                // Use Guid.Empty if no parameter provided
+                _tournamentIdFilter = TournamentId ?? Guid.Empty;
+
+                // Fetch tournament name if filtering by tournament ID
+                if (_tournamentIdFilter.HasValue && _tournamentIdFilter.Value != Guid.Empty)
+                {
+                    try
+                    {
+                        var tournament = await tournamentPortal.FetchAsync(_tournamentIdFilter);
+                        _initialTournamentName = tournament?.Name;
+                        // Also set the debounce filter so text filtering works
+                        _tournamentNameDebounceString.Filter = _initialTournamentName ?? string.Empty;
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.LogWarning(ex, "Failed to fetch tournament name for ID: {TournamentId}", _tournamentIdFilter);
+                    }
+                }
+
+                // Clear URL action parameters (successSave, joinGroupId) but preserve tournamentId filter
+                // Only clear if action params were processed, and rebuild URL with only tournamentId if present
+                if (shouldClearActionParams)
+                {
+                    var baseUrl = NavigationManagerInstance.Uri.Split('?')[0];
+                    if (_tournamentIdFilter.HasValue && _tournamentIdFilter.Value != Guid.Empty)
+                    {
+                        // Keep tournamentId in URL
+                        await JSRuntime.InvokeVoidAsync(
+                            "window.history.replaceState", null, "",
+                            $"{baseUrl}?tournamentId={_tournamentIdFilter.Value}");
+                    }
+                    else
+                    {
+                        // Clear all params
+                        await JSRuntime.InvokeVoidAsync(
+                            "window.history.replaceState", null, "",
+                            baseUrl);
+                    }
                 }
 
                 var currentUserId = await GetUserId();
@@ -230,6 +300,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     GroupNameSearchTerm = _groupNameDebounceString.Filter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
+                    TournamentKeySearchTerm = _tournamentIdFilter,
                     GroupIsSystemSearchTerm = false
                 };
 

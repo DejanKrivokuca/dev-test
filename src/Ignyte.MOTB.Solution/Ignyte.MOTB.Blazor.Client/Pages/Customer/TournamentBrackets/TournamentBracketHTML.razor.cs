@@ -46,6 +46,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
 
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
+        private bool _isPlayNowModalVisible;
 
         private Tournament? _tournament;
 
@@ -126,6 +127,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.TournamentBrackets
         private int GetBracketSize()
         {
             return _tournament?.BracketSize ?? 0;
+        }
+
+        private void OpenPlayNowModal()
+        {
+            _isPlayNowModalVisible = true;
         }
     }
 }

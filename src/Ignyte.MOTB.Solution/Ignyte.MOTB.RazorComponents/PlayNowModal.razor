@@ -1,0 +1,81 @@
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Microsoft.Extensions.Logging
+
+@inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
+@inject ViewModel<GroupToTournamentList> vmView
+
+@inject IStringLocalizer<SharedResources> Localizer
+@inject ILogger<PlayNowModal> Logger
+
+<div class="modal @(_isVisible ? "fadeInAnimation" : "")" tabindex="-1" aria-labelledby="playNowModalLabel" aria-hidden="true" style="display:@(_isVisible ? "block" : "none")">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header modal-header-blue">
+                <div class="modal-title">
+                    <h4 id="playNowModalLabel">@Localizer["Modal_SelectEntryType"]</h4>
+                </div>
+                <button type="button" class="close" aria-label="@Localizer["Button_Close"]" @onclick="CloseModal">
+                    <span aria-hidden="true">
+                        <i class="fa fa-times fa-2x"></i>
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                @if (_isLoading)
+                {
+                    <div class="d-flex justify-content-center py-4">
+                        <TelerikLoader Visible="true" Size="@ThemeConstants.Loader.Size.Large" />
+                    </div>
+                }
+                else if (_entryTypes == null || !_entryTypes.Any())
+                {
+                    <div class="alert alert-info mb-0">
+                        @Localizer["Modal_NoEntryTypesAvailable"]
+                    </div>
+                }
+                else
+                {
+                    <div class="entry-type-list">
+                        @foreach (var entryType in _entryTypes)
+                        {
+                            <div class="entry-type-item @(_selectedEntryType?.Key == entryType.Key ? "selected" : "")"
+                                 @onclick="() => SelectEntryType(entryType)">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio"
+                                           name="entryTypeRadio"
+                                           id="entryType_@entryType.Key"
+                                           checked="@(_selectedEntryType?.Key == entryType.Key)"
+                                           @onchange="() => SelectEntryType(entryType)" />
+                                    <label class="form-check-label d-flex justify-content-between w-100" for="entryType_@entryType.Key">
+                                        <span class="entry-type-name">@Localizer[$"Label_{entryType.GameTypeName.Replace(" ", "")}"]</span>
+                                        @if (entryType.OfficialTournamentPrizePool > 0)
+                                        {
+                                            <span class="entry-type-prize">
+                                                @Localizer["Label_PrizePool"]: @entryType.OfficialTournamentPrizePool.ToString("C0")
+                                            </span>
+                                        }
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-gray-hover-red min-w-110" @onclick="CloseModal">@Localizer["Button_Cancel"]</button>
+                <button type="button" class="btn btn-primary min-w-110"
+                        disabled="@(_selectedEntryType == null || _isLoading)"
+                        @onclick="ContinueToEntry">@Localizer["Button_Continue"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (_isVisible)
+{
+    <div class="modal-backdrop show"></div>
+}
+
+<style>
+   
+</style>

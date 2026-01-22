@@ -973,6 +973,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.GroupIsSystemSearchTerm != null)
+            {
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TGroupKey}] IN (SELECT [{TGroupFields.Key}] FROM {TGroup.TableName} WHERE [{TGroupFields.IsSystem}] = '{queryPageObject.GroupIsSystemSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
 
             if (queryPageObject.TournamentKeySearchTerm != Guid.Empty)
             {

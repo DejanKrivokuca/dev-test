@@ -674,4 +674,34 @@
   <data name="Button_Update" xml:space="preserve">
     <value>Actualizar</value>
   </data>
+  <data name="Modal_SelectEntryType" xml:space="preserve">
+    <value>Seleccionar tipo de entrada</value>
+  </data>
+  <data name="Modal_NoEntryTypesAvailable" xml:space="preserve">
+    <value>No hay tipos de entrada disponibles para este torneo.</value>
+  </data>
+  <data name="Button_Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Tooltip_PlayNow" xml:space="preserve">
+    <value>Comienza a jugar este torneo</value>
+  </data>
+  <data name="Label_PrizePool" xml:space="preserve">
+    <value>Premio acumulado</value>
+  </data>
+  <data name="Entry_PlayNow" xml:space="preserve">
+    <value>Jugar ahora</value>
+  </data>
+  <data name="Label_Traditional" xml:space="preserve">
+    <value>Tradicional</value>
+  </data>
+  <data name="Label_Fantasy" xml:space="preserve">
+    <value>Fantasía</value>
+  </data>
+  <data name="Label_RandomPick" xml:space="preserve">
+    <value>Selección aleatoria</value>
+  </data>
 </root>

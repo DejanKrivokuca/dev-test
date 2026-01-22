@@ -26,7 +26,20 @@
     [Parameter] public string? DataTestId { get; set; }
     [Parameter] public bool IsReadOnly { get; set; } = false;
 
+    /// <summary>
+    /// When true, the InitialValue parameter will be applied to the input field on first render.
+    /// Default is false to preserve backward compatibility.
+    /// </summary>
+    [Parameter] public bool UseInitialValue { get; set; } = false;
+
+    /// <summary>
+    /// The initial value to display in the input field. Only applied when UseInitialValue is true.
+    /// </summary>
+    [Parameter] public string? InitialValue { get; set; }
+
     public string TextValue { get; set; } = string.Empty;
+
+    private bool _initialValueApplied = false;
 
     protected override void OnParametersSet()
     {
@@ -39,6 +52,13 @@
         if (string.IsNullOrEmpty(DataTestId) && !string.IsNullOrEmpty(FilterName))
         {
             DataTestId = $"filter{FilterName}";
+        }
+
+        // Apply initial value only once, and only when explicitly enabled
+        if (UseInitialValue && !_initialValueApplied && !string.IsNullOrEmpty(InitialValue))
+        {
+            TextValue = InitialValue;
+            _initialValueApplied = true;
         }
     }
 }
