@@ -77,6 +77,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
+        /// Checks if the group is a system group.
+        /// </summary>
+        /// <param name="groupKey"></param>
+        /// <returns></returns>
+        private bool IsSystemGroup(Guid groupKey)
+        {
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(groupKey));
+            return dbGroup != null && (dbGroup.IsSystem ?? false);
+        }
+
+        /// <summary>
         ///
         /// </summary>
         /// <param name="groupToUser"></param>
@@ -87,6 +98,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
             if (IsGroupSubscriptionExpired(groupToUser.TGroupKey))
             {
                 throw new InvalidOperationException("Cannot add members: group subscription has expired.");
+            }
+
+            // No members can be added to System group
+            if (IsSystemGroup(groupToUser.TGroupKey))
+            {
+                throw new InvalidOperationException("Cannot add members to System group.");
             }
 
             TransactionHelper.BeginTransaction();

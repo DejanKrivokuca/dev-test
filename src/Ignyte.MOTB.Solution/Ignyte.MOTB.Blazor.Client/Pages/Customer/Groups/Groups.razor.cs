@@ -32,7 +32,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         public Groups()
         {
         }
-        
+
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
 
@@ -131,7 +131,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
                 string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);
                 await vmView.RefreshAsync(() => groupToTournamentViewListPortal.FetchAsync(mainViewJsonData, "groupspublic"));
-                
+
                 await groupToUserViewModel.RefreshAsync(() => groupToUserPortal.CreateAsync());
 
                 if (SuccessSave)
@@ -187,7 +187,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     groupToUserViewModel.Model.CreatedBy = currentUsername;
 
                     await groupToUserViewModel.SaveAsync();
-                    NavigationManagerInstance
+
+                    if (groupToUserViewModel.Exception == null)
+                    {
+                        NavigationManagerInstance
                             .NavigateTo(
                                 NavigationManagerInstance
                                     .GetUriWithQueryParameters($"/customer/editgroup/{groupId}",
@@ -195,6 +198,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                                         {
                                             ["successSave"] = true
                                         }));
+                    }
+                    else
+                    {
+                        throw groupToUserViewModel.Exception ?? new Exception("Group join failed");
+                    }
                 }
                 catch (Exception ex)
                 {
