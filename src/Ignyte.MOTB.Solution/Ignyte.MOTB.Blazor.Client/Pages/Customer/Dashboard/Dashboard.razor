@@ -5,18 +5,16 @@
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
-@inject IStringLocalizer<SharedResources> Localizer
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
-
 @inject IDataPortal<GroupList> groupListPortal
 @inject ViewModel<GroupList> vm
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ILogger<Dashboard> Logger
+@inject IStringLocalizer<SharedResources> Localizer
 
 <PageTitle>@Localizer["Nav_Dashboard"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
-
 
 @if (!IsInteractive)
 {
@@ -135,7 +133,7 @@ else
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            @if (group.NumberOfTournaments > 0)
+                                                            @if (group.NumberOfActiveTournaments > 0)
                                                             {
                                                                 <div class="col-6">
                                                                     <div class="official-tournament-dashboard-icon-number">
@@ -150,7 +148,7 @@ else
                                                             }
                                                             @if (group.IsPublic.HasValue && !group.IsPublic.Value)
                                                             {
-                                                                @if (group.NumberOfTournaments == 1)
+                                                                @if (group.NumberOfActiveTournaments == 1)
                                                                 {
                                                                     <div class="col-6">
                                                                         <div class="official-tournament-dashboard-icon-number">
@@ -179,16 +177,15 @@ else
                                                                 <div class="col-md-12">
                                                                     <div class="official-tournament-card-team-name-icon justify-content-end">
                                                                         <div class="official-tournament-card-team-name-text">
-                                                                            @if (group.NumberOfTournaments == 1)
+                                                                            @if (group.NumberOfActiveTournaments == 1)
                                                                             {
                                                                                 <h5>@group.TournamentName</h5>
                                                                             }
                                                                             else
                                                                             {
-                                                                                <h5>@Localizer["Customer_Heading_ActiveTournaments", group.NumberOfTournaments]</h5>
+                                                                                <h5>@Localizer["Customer_Heading_ActiveTournaments", group.NumberOfActiveTournaments]</h5>
                                                                             }
                                                                         </div>
-
                                                                     </div>
                                                                 </div>
                                                             </div>

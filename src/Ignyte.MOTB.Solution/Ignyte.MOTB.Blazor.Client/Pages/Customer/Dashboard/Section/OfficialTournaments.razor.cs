@@ -83,23 +83,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
                     result.Add(new OfficialTournament()
                     {
                         TournamentKey = groupToTournament.TTournamentKey,
-                        TournamentName = groupToTournament.TournamentName
+                        TournamentName = groupToTournament.TournamentName,
+                        StarDateTime = groupToTournament.TournamentDateTimeStart
+                        
                     });
-
                 }
 
                 result.First(ot => ot.TournamentKey == groupToTournament.TTournamentKey).GroupToTournamentList.Add(groupToTournament);
             }
 
             //order by tournaments
-            result = result.OrderBy(gt => gt.TournamentName).ToList();
+            result = result.OrderBy(gt => gt.StarDateTime).ToList();
 
             //order group to tournaments
             foreach (var officialTournament in result)
             {
                 officialTournament.GroupToTournamentList = officialTournament.GroupToTournamentList.OrderByDescending(gt => gt.GameTypeName).ToList();
             }
-
+           
             return result;
         }
         #endregion
@@ -185,6 +186,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard.Section
     {
         public Guid TournamentKey { get; set; }
         public string TournamentName { get; set; } = String.Empty;
+        public DateTime StarDateTime { get; set; }
         public List<GroupToTournament> GroupToTournamentList = new List<GroupToTournament>();
     }
 }

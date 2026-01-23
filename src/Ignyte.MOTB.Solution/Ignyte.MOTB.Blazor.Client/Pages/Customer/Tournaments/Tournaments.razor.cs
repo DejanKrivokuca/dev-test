@@ -113,9 +113,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
                     _tournaments = (await tournamentListPortal.FetchAsync()).ToList();
 
                     _currentTournaments = _tournaments
-                        .Where(t => t.DateTimeEnd == null || t.DateTimeEnd >= currentDateTime).ToList();
+                        .Where(t => t.DateTimeEnd == null || t.DateTimeEnd >= currentDateTime).OrderBy(t => t.DateTimeStart).ToList();
 
-                    _pastTournaments = _tournaments.Where(t => t.DateTimeEnd < currentDateTime).ToList();
+                    _pastTournaments = _tournaments.Where(t => t.DateTimeEnd < currentDateTime).OrderBy(t => t.DateTimeEnd).ToList();
 
                     _filteredCurrentTournaments = _currentTournaments;
                     _filteredPastTournaments = _pastTournaments;

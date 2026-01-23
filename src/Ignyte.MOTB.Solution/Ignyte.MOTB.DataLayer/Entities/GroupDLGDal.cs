@@ -381,26 +381,56 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return dbGroups.ToList();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
         private int GetNumberOfActiveTournaments(TGroup group)
         {
             var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key));
 
-            TTournaments allActiveTournamentsForGroup = [];
+            var allActiveTournamentsForGroupCount = 0;
 
             foreach (var element in groupToTournaments)
             {
                 var tournament = TTournament.SelectOne(element.TTournamentKey);
-                if (tournament != null &&
-                    tournament.EntryStartDateTime <= DateTime.Now &&
-                    tournament.EntryEndDateTime >= DateTime.Now)
+                if (tournament != null && (
+                        (tournament.EntryStartDateTime <= DateTime.Now &&
+                         tournament.EntryEndDateTime >= DateTime.Now) || !tournament.IsFinished))
                 {
-                    allActiveTournamentsForGroup.Add(tournament);
+                    allActiveTournamentsForGroupCount++;
                 }
             }
 
-            return allActiveTournamentsForGroup.Count;
+            return allActiveTournamentsForGroupCount;
         }
-        
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="group"></param>
+        /// <returns></returns>
+        private TTournaments GetActiveTournamentsPerGroup(TGroup group)
+        {
+            var groupToTournaments = TGroupToTournament.SelectAllByForeignKeyTGroupKey(new TGroupPrimaryKey(group.Key));
+
+            TTournaments activeTournaments = [];
+
+            foreach (var element in groupToTournaments)
+            {
+                var tournament = TTournament.SelectOne(element.TTournamentKey);
+                if (tournament != null && (
+                        (tournament.EntryStartDateTime <= DateTime.Now &&
+                         tournament.EntryEndDateTime >= DateTime.Now) || !tournament.IsFinished))
+                {
+                    activeTournaments.Add(tournament);
+                }
+            }
+
+            return activeTournaments;
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -1104,17 +1134,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var numberOfTournaments =
                 TGroupToTournament.SelectAllCountByField(TGroupToTournamentFields.TGroupKey, element.Key!);
 
+            var activeTournamentsPerGroup = GetActiveTournamentsPerGroup(element);
+
             var tournamentName = string.Empty;
             var tournamentEntryPrice = 0m;
-            if (numberOfTournaments == 1)
+            
+            if (activeTournamentsPerGroup.Count == 1)
             {
-                var dbGroupToTournament = TGroupToTournament.SelectByField(TGroupToTournamentFields.TGroupKey, element.Key!).FirstOrDefault();
-                if(dbGroupToTournament != null)
-                {
-                    tournamentName = TTournament.SelectOne(new TTournamentPrimaryKey(dbGroupToTournament.TTournamentKey)).Name;
-                    tournamentEntryPrice = dbGroupToTournament.EntryPrice;
-                }
+                tournamentName = activeTournamentsPerGroup.FirstOrDefault()?.Name;
             }
+            
             var isSubscriptionActive = IsSubscriptionActiveOnGroup(element.Key);
             return new GroupDTO
             {
@@ -1136,7 +1165,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TournamentEntryPrice = tournamentEntryPrice,
                 AllActiveTournamentsPaid = AllActiveTournamentsPaid(element),
                 AllActiveTournamentsPerGameTypePaid = AllActiveTournamentsPerGameTypePaid(element),
-                NumberOfActiveTournaments = GetNumberOfActiveTournaments(element)
+                NumberOfActiveTournaments = activeTournamentsPerGroup.Count
             };
         }
 

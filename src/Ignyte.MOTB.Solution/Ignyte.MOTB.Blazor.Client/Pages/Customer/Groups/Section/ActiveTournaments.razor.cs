@@ -30,7 +30,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-                    listTournaments = (await tournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
+                    listTournaments = await GetActiveTournamentForGroupList(GroupKey);
                     var currentUserId = await GetUserId();
                 }
             }
@@ -82,8 +82,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
         public async Task RefreshQuickGrid()
         {
-            listTournaments = (await tournamentListForGroupPortal.FetchAsync(GroupKey)).ToList();
+            listTournaments = await GetActiveTournamentForGroupList(GroupKey);
             StateHasChanged();
+        }
+
+        /// <summary>
+        /// Retrieves a list of active tournaments associated with the specified group.
+        /// </summary>
+        /// <param name="groupKey">The unique identifier of the group for which to retrieve active tournaments. If null, retrieves active
+        /// tournaments for all groups.</param>
+        /// <returns>A list of <see cref="TournamentForGroup"/> objects representing tournaments that are not finished for the
+        /// specified group. Returns an empty list if no active tournaments are found.</returns>
+        private async Task<List<TournamentForGroup>> GetActiveTournamentForGroupList(Guid? groupKey)
+        {
+            return (await tournamentListForGroupPortal.FetchAsync(groupKey)).Where(t => !t.IsFinished).ToList();
         }
 
         /// <summary>
