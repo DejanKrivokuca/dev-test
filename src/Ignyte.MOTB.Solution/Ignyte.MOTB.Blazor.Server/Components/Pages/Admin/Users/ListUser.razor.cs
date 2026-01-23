@@ -322,7 +322,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     vmUser.Model.Delete();
                     await vmUser.SaveAsync();
 
-                    if (vmUser.Exception == null && vmUser.Model.BrokenRulesCollection.Count == 0)
+                    if (vmUser.Exception == null)
                     {
                         TNS.ShowSuccess(Localizer["Success_UserDeleted"]);
 
