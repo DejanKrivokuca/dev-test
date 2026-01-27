@@ -708,6 +708,9 @@
   <data name="Tournament_PercentageFinished" xml:space="preserve">
     <value>Procenat završenog turnira</value>
   </data>
+  <data name="Tournament_Finished" xml:space="preserve">
+    <value>Završeno</value>
+  </data>
   <data name="Common_Finished" xml:space="preserve">
     <value>Završeno</value>
   </data>
@@ -1484,6 +1487,9 @@
   </data>
   <data name="Filter_User" xml:space="preserve">
     <value>Korisnik</value>
+  </data>
+  <data name="Filter_Username" xml:space="preserve">
+    <value>Korisničko ime</value>
   </data>
   <data name="Filter_Group" xml:space="preserve">
     <value>Grupa</value>

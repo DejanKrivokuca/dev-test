@@ -708,6 +708,9 @@
   <data name="Tournament_PercentageFinished" xml:space="preserve">
     <value>Pourcentage du tournoi terminé</value>
   </data>
+  <data name="Tournament_Finished" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
   <data name="Common_Finished" xml:space="preserve">
     <value>Terminé</value>
   </data>
@@ -1484,6 +1487,9 @@
   </data>
   <data name="Filter_User" xml:space="preserve">
     <value>Utilisateur</value>
+  </data>
+  <data name="Filter_Username" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
   </data>
   <data name="Filter_Group" xml:space="preserve">
     <value>Groupe</value>
