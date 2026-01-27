@@ -321,6 +321,12 @@
   <data name="Auth_EmailConfirmationError" xml:space="preserve">
     <value>Error in email confirmation.</value>
   </data>
+  <data name="Auth_EmailConfirmationErrorUserNotFound" xml:space="preserve">
+    <value>User does not exist.</value>
+  </data>
+  <data name="Auth_EmailConfirmationErrorInvalidCode" xml:space="preserve">
+    <value>Wrong confirmation code.</value>
+  </data>
   <data name="Auth_ForgotPasswordConfirmationTitle" xml:space="preserve">
     <value>Forgot password confirmation</value>
   </data>
@@ -1344,6 +1350,15 @@
   <data name="Auth_EmailConfirmationRequired" xml:space="preserve">
     <value>This account requires email confirmation</value>
   </data>
+  <data name="Auth_DidNotReceiveEmail" xml:space="preserve">
+    <value>Didn't receive the confirmation email?</value>
+  </data>
+  <data name="Auth_ResendConfirmationEmailSent" xml:space="preserve">
+    <value>If an account exists with this email, a new confirmation link has been sent. Please check your inbox and spam folder.</value>
+  </data>
+  <data name="Auth_ResendEmailCooldown" xml:space="preserve">
+    <value>Please wait {0} seconds before requesting another email.</value>
+  </data>
   <data name="Auth_EnterEmailAndNewPassword" xml:space="preserve">
     <value>Enter your email and your new password</value>
   </data>
@@ -1382,6 +1397,9 @@
   </data>
   <data name="Button_ResetPassword" xml:space="preserve">
     <value>Reset password</value>
+  </data>
+  <data name="Button_ResendConfirmationEmail" xml:space="preserve">
+    <value>Resend Confirmation Email</value>
   </data>
   <data name="Button_Send" xml:space="preserve">
     <value>Send</value>
@@ -1661,7 +1679,6 @@
   </data>
   <data name="Payment_BackToDashboard" xml:space="preserve">
     <value>Back To Dashboard</value>
-    <comment>&#x8;</comment>
   </data>
   <data name="Page_HowToPlay" xml:space="preserve">
     <value>How to Play</value>
@@ -1818,5 +1835,20 @@
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>For questions, feedback, or support, please contact us at</value>
+  </data>
+  <data name="Button_Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Button_ChangeEmail" xml:space="preserve">
+    <value>Change email</value>
+  </data>
+  <data name="Button_SendEmail" xml:space="preserve">
+    <value>Send email</value>
+  </data>
+  <data name="Auth_ConfirmEmailAddress" xml:space="preserve">
+    <value>Send confirmation email to: {0}</value>
+  </data>
+  <data name="Auth_EmailCooldownWarning" xml:space="preserve">
+    <value>Please verify this email address is correct. You will need to wait 30 seconds before you can request another email.</value>
   </data>
 </root>

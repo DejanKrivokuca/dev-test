@@ -1,8 +1,21 @@
 @page "/emailconfirmationneeded"
+@inherits CustomComponentBase
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Server.Resources
+@using Ignyte.MOTB.Blazor.Server.Services
+@using Ignyte.MOTB.DataAccess.Users
+@using Ignyte.MOTB.RazorComponents.SharedClasses
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Caching.Memory
+
 @inject IStringLocalizer<SharedResources> Localizer
+@inject UserManager<ApplicationUser> UserManager
+@inject NavigationManager NavigationManager
+@inject IEmailSender EmailSender
+@inject ILogger<EmailConfirmationNeeded> Logger
+@inject IMemoryCache MemoryCache
+
 <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
     <div class="container">
         <div class="row align-items-center mt-4 mb-5">
@@ -19,6 +32,79 @@
 
             <div class="col-12 mb-4"><h5 class="text-body fw-normal">@Localizer["Auth_CheckEmailInbox"]</h5></div>
 
+        </div>
+
+        <!-- Resend Confirmation Email Section -->
+        <div class="row">
+            <div class="col-12">
+                <hr class="my-4" />
+            </div>
+        </div>
+
+        <div class="row justify-content-lg-center">
+            <div class="col-xl-5 col-lg-8 col-md-9 col-12">
+                <div class="login-card">
+                    <div class="user-form-title">
+                        <h5>@Localizer["Auth_DidNotReceiveEmail"]</h5>
+                    </div>
+
+                    @if (ShowSuccessMessage)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            <i class="fa-solid fa-check-circle me-2"></i>
+                            @Localizer["Auth_ResendConfirmationEmailSent"]
+                        </div>
+                    }
+
+                    @if (IsRateLimited)
+                    {
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fa-solid fa-clock me-2"></i>
+                            @string.Format(Localizer["Auth_ResendEmailCooldown"].Value, RemainingCooldownSeconds)
+                        </div>
+                    }
+
+                    <EditForm Model="Input" FormName="resend-confirmation" OnValidSubmit="OnSubmit" method="post">
+                        @if (!ShowConfirmation)
+                        {
+                            <DataAnnotationsValidator />
+                            <ValidationSummary class="text-danger" role="alert" />
+
+                            <div class="mb-4 login-form-input">
+                                <InputText @bind-Value="Input!.Email" class="form-control" autocomplete="email" aria-required="true" placeholder="@Localizer["Auth_Email"]" />
+                                <ValidationMessage For="() => Input!.Email" class="text-danger" />
+                            </div>
+
+                            <button type="submit" name="Input.Step" value="confirm" title="@Localizer["Button_Continue"]" class="w-100 my-3 btn btn-lg btn-primary btn-user-form" disabled="@IsRateLimited">
+                                @Localizer["Button_Continue"]
+                            </button>
+                        }
+                        else
+                        {
+                            <input type="hidden" name="Input.Email" value="@Input!.Email" />
+
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa-solid fa-envelope me-2"></i>
+                                @string.Format(Localizer["Auth_ConfirmEmailAddress"].Value, Input!.Email)
+                            </div>
+
+                            <p class="text-muted small mb-4">
+                                <i class="fa-solid fa-info-circle me-1"></i>
+                                @Localizer["Auth_EmailCooldownWarning"]
+                            </p>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" name="Input.Step" value="change" class="btn btn-lg btn-outline-secondary flex-fill">
+                                    <i class="fa-solid fa-pen me-2"></i>@Localizer["Button_ChangeEmail"]
+                                </button>
+                                <button type="submit" name="Input.Step" value="send" class="btn btn-lg btn-primary flex-fill" disabled="@IsRateLimited">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>@Localizer["Button_SendEmail"]
+                                </button>
+                            </div>
+                        }
+                    </EditForm>
+                </div>
+            </div>
         </div>
     </div>
 </section>

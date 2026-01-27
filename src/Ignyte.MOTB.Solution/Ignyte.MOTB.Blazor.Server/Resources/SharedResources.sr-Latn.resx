@@ -321,6 +321,12 @@
   <data name="Auth_EmailConfirmationError" xml:space="preserve">
     <value>Greška u potvrdi emaila.</value>
   </data>
+  <data name="Auth_EmailConfirmationErrorUserNotFound" xml:space="preserve">
+    <value>Korisnik ne postoji.</value>
+  </data>
+  <data name="Auth_EmailConfirmationErrorInvalidCode" xml:space="preserve">
+    <value>Pogrešan kod za potvrdu.</value>
+  </data>
   <data name="Auth_ForgotPasswordConfirmationTitle" xml:space="preserve">
     <value>Potvrda zaboravljene lozinke</value>
   </data>
@@ -1344,6 +1350,15 @@
   <data name="Auth_EmailConfirmationRequired" xml:space="preserve">
     <value>Ovaj nalog zahteva potvrdu emaila</value>
   </data>
+  <data name="Auth_DidNotReceiveEmail" xml:space="preserve">
+    <value>Niste primili email za potvrdu?</value>
+  </data>
+  <data name="Auth_ResendConfirmationEmailSent" xml:space="preserve">
+    <value>Ako nalog postoji sa ovom email adresom, novi link za potvrdu je poslat. Molimo proverite prijemno sanduče i spam folder.</value>
+  </data>
+  <data name="Auth_ResendEmailCooldown" xml:space="preserve">
+    <value>Molimo sačekajte {0} sekundi pre nego što zatražite novi email.</value>
+  </data>
   <data name="Auth_EnterEmailAndNewPassword" xml:space="preserve">
     <value>Unesite vaš email i novu lozinku</value>
   </data>
@@ -1382,6 +1397,9 @@
   </data>
   <data name="Button_ResetPassword" xml:space="preserve">
     <value>Resetuj lozinku</value>
+  </data>
+  <data name="Button_ResendConfirmationEmail" xml:space="preserve">
+    <value>Ponovo pošalji email za potvrdu</value>
   </data>
   <data name="Button_Send" xml:space="preserve">
     <value>Pošalji</value>
@@ -1817,5 +1835,20 @@
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Za pitanja, povratne informacije ili podršku, kontaktirajte nas na</value>
+  </data>
+  <data name="Button_Continue" xml:space="preserve">
+    <value>Nastavi</value>
+  </data>
+  <data name="Button_ChangeEmail" xml:space="preserve">
+    <value>Promeni email</value>
+  </data>
+  <data name="Button_SendEmail" xml:space="preserve">
+    <value>Pošalji email</value>
+  </data>
+  <data name="Auth_ConfirmEmailAddress" xml:space="preserve">
+    <value>Pošalji email za potvrdu na: {0}</value>
+  </data>
+  <data name="Auth_EmailCooldownWarning" xml:space="preserve">
+    <value>Molimo proverite da li je ova email adresa ispravna. Moraćete da sačekate 30 sekundi pre nego što zatražite novi email.</value>
   </data>
 </root>

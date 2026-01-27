@@ -321,6 +321,12 @@
   <data name="Auth_EmailConfirmationError" xml:space="preserve">
     <value>Error en la confirmación por correo electrónico.</value>
   </data>
+  <data name="Auth_EmailConfirmationErrorUserNotFound" xml:space="preserve">
+    <value>El usuario no existe.</value>
+  </data>
+  <data name="Auth_EmailConfirmationErrorInvalidCode" xml:space="preserve">
+    <value>Código de confirmación incorrecto.</value>
+  </data>
   <data name="Auth_ForgotPasswordConfirmationTitle" xml:space="preserve">
     <value>Olvidé la confirmación de contraseña</value>
   </data>
@@ -1344,6 +1350,15 @@
   <data name="Auth_EmailConfirmationRequired" xml:space="preserve">
     <value>Esta cuenta requiere confirmación por correo electrónico</value>
   </data>
+  <data name="Auth_DidNotReceiveEmail" xml:space="preserve">
+    <value>¿No recibió el correo de confirmación?</value>
+  </data>
+  <data name="Auth_ResendConfirmationEmailSent" xml:space="preserve">
+    <value>Si existe una cuenta con este correo, se ha enviado un nuevo enlace de confirmación. Por favor revise su bandeja de entrada y carpeta de spam.</value>
+  </data>
+  <data name="Auth_ResendEmailCooldown" xml:space="preserve">
+    <value>Por favor espere {0} segundos antes de solicitar otro correo.</value>
+  </data>
   <data name="Auth_EnterEmailAndNewPassword" xml:space="preserve">
     <value>Introduce tu correo electrónico y tu nueva contraseña</value>
   </data>
@@ -1382,6 +1397,9 @@
   </data>
   <data name="Button_ResetPassword" xml:space="preserve">
     <value>Restablecer contraseña</value>
+  </data>
+  <data name="Button_ResendConfirmationEmail" xml:space="preserve">
+    <value>Reenviar correo de confirmación</value>
   </data>
   <data name="Button_Send" xml:space="preserve">
     <value>Enviar</value>
@@ -1818,5 +1836,20 @@
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Si tiene preguntas, comentarios o asistencia, contáctenos en</value>
+  </data>
+  <data name="Button_Continue" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+  <data name="Button_ChangeEmail" xml:space="preserve">
+    <value>Cambiar correo electrónico</value>
+  </data>
+  <data name="Button_SendEmail" xml:space="preserve">
+    <value>Enviar correo</value>
+  </data>
+  <data name="Auth_ConfirmEmailAddress" xml:space="preserve">
+    <value>Enviar correo de confirmación a: {0}</value>
+  </data>
+  <data name="Auth_EmailCooldownWarning" xml:space="preserve">
+    <value>Por favor verifique que esta dirección de correo electrónico sea correcta. Deberá esperar 30 segundos antes de solicitar otro correo.</value>
   </data>
 </root>

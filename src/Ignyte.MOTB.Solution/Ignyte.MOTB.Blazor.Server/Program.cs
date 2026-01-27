@@ -43,6 +43,7 @@ StripeConfiguration.ApiKey = builder.Configuration["Payment:Stripe:SecretKey"];
 
 // Add services to the container.
 builder.Services.AddControllers();
+builder.Services.AddMemoryCache();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

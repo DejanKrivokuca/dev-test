@@ -1,10 +1,16 @@
 @page "/confirmemail"
+@inherits CustomComponentBase
+
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Server.Resources
-@inject IStringLocalizer<SharedResources> Localizer
-@using Microsoft.IdentityModel.Tokens
+@using Ignyte.MOTB.Blazor.Server.Services
+@using Microsoft.Extensions.Caching.Memory
 
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IEmailSender EmailSender
+@inject IMemoryCache MemoryCache
 @inject ILogger<ConfirmEmail> Logger
+@inject NavigationManager NavigationManager
 
 <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
     <div class="container">
@@ -16,84 +22,117 @@
             </div>
         </div>
 
-@if (_status == ConfirmationStatus.Pending)
-{
-            <div class="row">
-                <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-info text-info mr-2"></i> @Localizer["Auth_EmailConfirmationInProgress"]</h4>
+        @switch (_status)
+        {
+            case ConfirmationStatus.Pending:
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h4><i class="fa-solid fa-circle-info text-info mr-2"></i> @Localizer["Auth_EmailConfirmationInProgress"]</h4>
+                    </div>
                 </div>
-            </div>
-}
-else if (_status == ConfirmationStatus.Success)
-{
-            <div class="row">
-                <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-check text-success mr-2"></i> @Localizer["Auth_EmailConfirmationSuccessful"] <a href="/login" class="btn btn-lg btn-primary px-4 py-1 mx-2 ls-05 align-bottom">@Localizer["Button_LogIn"]</a></h4>
+                break;
+            case ConfirmationStatus.Success:
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h4><i class="fa-solid fa-circle-check text-success mr-2"></i> @Localizer["Auth_EmailConfirmationSuccessful"] <a href="/login" class="btn btn-lg btn-primary px-4 py-1 mx-2 ls-05 align-bottom">@Localizer["Button_LogIn"]</a></h4>
+                    </div>
                 </div>
-            </div>
-}
-else
-{
-            <div class="row">
-                <div class="col-12 mb-5">
-                    <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> @Localizer["Auth_EmailConfirmationError"]</h4>
+                break;
+            case ConfirmationStatus.Error:
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> @Localizer["Auth_EmailConfirmationError"]</h4>
+                    </div>
                 </div>
-            </div>
-}
+                break;
+            case ConfirmationStatus.ErrorNonExistingUser:
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> @Localizer["Auth_EmailConfirmationError"]&nbsp;@Localizer["Auth_EmailConfirmationErrorUserNotFound"]</h4>
+                    </div>
+                </div>
+                break;
+            case ConfirmationStatus.ErrorWrongConfirmationCode:
+                <div class="row">
+                    <div class="col-12 mb-5">
+                        <h4><i class="fa-solid fa-circle-exclamation text-danger mr-2"></i> @Localizer["Auth_EmailConfirmationError"]&nbsp;@Localizer["Auth_EmailConfirmationErrorInvalidCode"]</h4>
+                    </div>
+                </div>
+
+                <!-- Resend Confirmation Email Section -->
+                <div class="row">
+                    <div class="col-12">
+                        <hr class="my-4" />
+                    </div>
+                </div>
+
+                <div class="row justify-content-lg-center">
+                    <div class="col-xl-5 col-lg-8 col-md-9 col-12">
+                        <div class="login-card">
+                            <div class="user-form-title">
+                                <h5>@Localizer["Auth_DidNotReceiveEmail"]</h5>
+                            </div>
+
+                            @if (ShowSuccessMessage)
+                            {
+                                <div class="alert alert-success" role="alert">
+                                    <i class="fa-solid fa-check-circle me-2"></i>
+                                    @Localizer["Auth_ResendConfirmationEmailSent"]
+                                </div>
+                            }
+
+                            @if (IsRateLimited)
+                            {
+                                <div class="alert alert-warning" role="alert">
+                                    <i class="fa-solid fa-clock me-2"></i>
+                                    @string.Format(Localizer["Auth_ResendEmailCooldown"].Value, RemainingCooldownSeconds)
+                                </div>
+                            }
+
+                            <EditForm Model="Input" FormName="resend-confirmation" OnValidSubmit="OnSubmit" method="post">
+                                @if (!ShowConfirmation)
+                                {
+                                    <DataAnnotationsValidator />
+                                    <ValidationSummary class="text-danger" role="alert" />
+
+                                    <div class="mb-4 login-form-input">
+                                        <InputText @bind-Value="Input!.Email" class="form-control" autocomplete="email" aria-required="true" placeholder="@Localizer["Auth_Email"]" />
+                                        <ValidationMessage For="() => Input!.Email" class="text-danger" />
+                                    </div>
+
+                                    <button type="submit" name="Input.Step" value="confirm" title="@Localizer["Button_Continue"]" class="w-100 my-3 btn btn-lg btn-primary btn-user-form" disabled="@IsRateLimited">
+                                        @Localizer["Button_Continue"]
+                                    </button>
+                                }
+                                else
+                                {
+                                    <input type="hidden" name="Input.Email" value="@Input!.Email" />
+
+                                    <div class="alert alert-info" role="alert">
+                                        <i class="fa-solid fa-envelope me-2"></i>
+                                        @string.Format(Localizer["Auth_ConfirmEmailAddress"].Value, Input!.Email)
+                                    </div>
+
+                                    <p class="text-muted small mb-4">
+                                        <i class="fa-solid fa-info-circle me-1"></i>
+                                        @Localizer["Auth_EmailCooldownWarning"]
+                                    </p>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" name="Input.Step" value="change" class="btn btn-lg btn-outline-secondary flex-fill">
+                                            <i class="fa-solid fa-pen me-2"></i>@Localizer["Button_ChangeEmail"]
+                                        </button>
+                                        <button type="submit" name="Input.Step" value="send" class="btn btn-lg btn-primary flex-fill" disabled="@IsRateLimited">
+                                            <i class="fa-solid fa-paper-plane me-2"></i>@Localizer["Button_SendEmail"]
+                                        </button>
+                                    </div>
+                                }
+                            </EditForm>
+                        </div>
+                    </div>
+                </div>
+                break;
+        }
 
     </div>
 </section>
-
-@code {
-    [Parameter]
-    public required string UserId { get; set; }
-
-    [Parameter]
-    public required string Code { get; set; }
-
-    private ConfirmationStatus _status = ConfirmationStatus.Pending;
-
-    protected override async Task OnInitializedAsync()
-    {
-        var uri = NavigationManagerInstance.ToAbsoluteUri(NavigationManagerInstance.Uri);
-        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
-
-        if (query.TryGetValue("userId", out var userId) && query.TryGetValue("code", out var code))
-        {
-            if (userId.IsNullOrEmpty())
-            {
-                _status = ConfirmationStatus.Error;
-            }else
-            {
-                var user = await UserManager.FindByIdAsync(userId!);
-                if (user != null)
-                {
-                    if (code.IsNullOrEmpty())
-                    {
-                        _status = ConfirmationStatus.Error;
-                    }
-                    else
-                    {
-                        var result = await UserManager.ConfirmEmailAsync(user, code!);
-                        _status = result.Succeeded ? ConfirmationStatus.Success : ConfirmationStatus.Error;
-                    }
-                }
-                else
-                {
-                    _status = ConfirmationStatus.Error;
-                }
-            }
-        }
-        else
-        {
-            _status = ConfirmationStatus.Error;
-        }
-    }
-
-    private enum ConfirmationStatus
-    {
-        Pending,
-        Success,
-        Error
-    }
-}
