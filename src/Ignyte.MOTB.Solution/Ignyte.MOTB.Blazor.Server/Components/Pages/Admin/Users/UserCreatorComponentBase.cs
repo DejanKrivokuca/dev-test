@@ -1,5 +1,8 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.Blazor.Server.Resources;
 using Ignyte.MOTB.Blazor.Server.Services;
+using Ignyte.MOTB.BusinessLayer.Groups;
+using Ignyte.MOTB.BusinessLayer.GroupToUsers;
 using Ignyte.MOTB.BusinessLayer.UserRoles;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.Users;
@@ -8,6 +11,7 @@ using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 using Telerik.Blazor.Components;
 using static Ignyte.MOTB.DataAccess.SharedConstants.EntityConstants;
 
@@ -64,10 +68,24 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
         [Inject] private TelerikNotificationService? TNS { get; set; }
 
+        [Inject]
+        private Csla.IDataPortal<GroupToUser> GroupToUserDataPortal { get; set; } = default!;
+
+        [Inject]
+        private Csla.IDataPortal<Group> GroupDataPortal { get; set; } = default!;
+
+        [Inject]
+        protected IStringLocalizer<SharedResources> Localizer { get; set; } = default!;
+
         #endregion
 
         [CascadingParameter]
         protected bool IsPublicEnvironment { get; set; } = false;
+
+        /// <summary>
+        /// Group ID to join immediately after registration (from group invitation flow)
+        /// </summary>
+        protected Guid? PendingJoinGroupId { get; set; }
 
 
         protected override async Task OnInitializedAsync()
@@ -107,19 +125,54 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
 
                     await identityUserRole.SaveAsync();
 
+                    // Add user to group immediately if they were invited
+                    if (PendingJoinGroupId.HasValue)
+                    {
+                        await JoinGroupAsync(user.Id.Value, PendingJoinGroupId.Value, user.Username ?? "System");
+                    }
+
                     // Generate email confirmation token
                     var code = await ApplicationUserManager.GenerateEmailConfirmationTokenAsync(user);
-                    var callbackUrl = $"{NavigationManager.BaseUri}confirmemail?userId={user.Id}&code={Uri.EscapeDataString(code)}";
+                    
+                    // Build callback URL - include joinGroupId if from invitation
+                    var callbackUrl = PendingJoinGroupId.HasValue
+                        ? $"{NavigationManager.BaseUri}confirmemail?userId={user.Id}&code={Uri.EscapeDataString(code)}&joinGroupId={PendingJoinGroupId.Value}"
+                        : $"{NavigationManager.BaseUri}confirmemail?userId={user.Id}&code={Uri.EscapeDataString(code)}";
 
-                    // Send email
-                    await EmailSender.SendEmailWithTemplateAsync(user.Email,
-                        "MOTB - Please confirm your email", new EmailData
+                    // Send email - use different template for invited users
+                    if (PendingJoinGroupId.HasValue)
+                    {
+                        // Get group name for the email
+                        string groupName = "the group";
+                        try
                         {
-                            ReturnURL = callbackUrl,
-                            IconURL = $"{NavigationManager.BaseUri}assets/{EnvironmentPath}images/logo.png",
-                        });
+                            var group = await GroupDataPortal.FetchAsync(PendingJoinGroupId.Value);
+                            groupName = group.Name ?? "the group";
+                        }
+                        catch (Exception ex)
+                        {
+                            Logger?.LogWarning(ex, "Could not fetch group name for group {GroupId}", PendingJoinGroupId.Value);
+                        }
 
-                    TNS?.ShowInfo($"Email sent to {user.Email}", NotificationTarget.Server);
+                        await EmailSender.SendAccountAndGroupJoinEmailAsync(user.Email,
+                            Localizer["Email_Subject_WelcomeGroupJoined"], new EmailData
+                            {
+                                ReturnURL = callbackUrl,
+                                IconURL = $"{NavigationManager.BaseUri}assets/{EnvironmentPath}images/logo.png",
+                                GroupName = groupName,
+                            });
+                    }
+                    else
+                    {
+                        await EmailSender.SendEmailWithTemplateAsync(user.Email,
+                            Localizer["Email_Subject_ConfirmEmail"], new EmailData
+                            {
+                                ReturnURL = callbackUrl,
+                                IconURL = $"{NavigationManager.BaseUri}assets/{EnvironmentPath}images/logo.png",
+                            });
+                    }
+
+                    TNS?.ShowInfo(string.Format(Localizer["Notification_EmailSent"], user.Email), NotificationTarget.Server);
                     Logger?.LogInformation($"Email sent to {user.Email}");
 
                     // Navigate to the specified URL
@@ -136,7 +189,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             }
             catch (Exception ex)
             {
-                TNS?.ShowError($"Email not sent to user {ex.Message}", NotificationTarget.Server);
+                TNS?.ShowError(string.Format(Localizer["Error_EmailNotSent"], ex.Message), NotificationTarget.Server);
                 Logger?.LogError(ex.Message, "Email not sent to user");
                 throw;
             }
@@ -167,6 +220,29 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     });
 
             await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, _ => navigationUrl);
+        }
+
+        /// <summary>
+        /// Adds the user to the specified group (from invitation flow)
+        /// </summary>
+        private async Task JoinGroupAsync(Guid userId, Guid groupId, string createdBy)
+        {
+            try
+            {
+                var groupToUser = await GroupToUserDataPortal.CreateAsync();
+                groupToUser.TGroupKey = groupId;
+                groupToUser.TIdentityUserId = userId;
+                groupToUser.CreatedBy = createdBy;
+                
+                groupToUser = await groupToUser.SaveAsync();
+                
+                Logger?.LogInformation("User {UserId} successfully joined group {GroupId} after registration", userId, groupId);
+            }
+            catch (Exception ex)
+            {
+                // Log the error but don't fail the registration
+                Logger?.LogError(ex, "Failed to add user {UserId} to group {GroupId} after registration", userId, groupId);
+            }
         }
 
         private async Task<string> GetCurrentUser()

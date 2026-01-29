@@ -230,13 +230,28 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                     await InvokeAsync(async () =>
                     {
-                        // Generate email confirmation token
-                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}";
+                        var inviteEmail = vmGroupUserInvite.Model.Email;
                         var groupName = vmGroup.Model != null ? vmGroup.Model.Name : string.Empty;
+
+                        // Check if user exists to determine the callback URL
+                        var userExistsResponse = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/Account/exists?email={Uri.EscapeDataString(inviteEmail)}");
+                        var userExists = false;
+                        if (userExistsResponse.IsSuccessStatusCode)
+                        {
+                            var result = await userExistsResponse.Content.ReadFromJsonAsync<UserExistsResponse>();
+                            userExists = result?.Exists ?? false;
+                        }
+
+                        // Generate invite URL based on whether user exists
+                        // Existing users go to the standard group join flow
+                        // New users go to signup with pre-filled email
+                        var callbackUrl = userExists
+                            ? $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}"
+                            : $"{NavigationManagerInstance.BaseUri}signup?joinGroupId={GroupKey}&email={Uri.EscapeDataString(inviteEmail)}";
 
                         var request = new
                         {
-                            Email = vmGroupUserInvite.Model.Email,
+                            Email = inviteEmail,
                             Subject = Localizer["Email_Subject_JoinGroup"].Value,
                             EmailData = new EmailData()
                             {
@@ -285,6 +300,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             }
         }
 
+        private class UserExistsResponse
+        {
+            public bool Exists { get; set; }
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -316,13 +336,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                     await InvokeAsync(async () =>
                     {
-                        // Generate email confirmation token
-                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}";
+                        var inviteEmail = vmGroupUserInvite.Model.Email;
                         var groupName = vmGroup.Model != null ? vmGroup.Model.Name : string.Empty;
+
+                        // Check if user exists to determine the callback URL
+                        var userExistsResponse = await Http.GetAsync($"{NavigationManagerInstance.BaseUri}api/Account/exists?email={Uri.EscapeDataString(inviteEmail)}");
+                        var userExists = false;
+                        if (userExistsResponse.IsSuccessStatusCode)
+                        {
+                            var result = await userExistsResponse.Content.ReadFromJsonAsync<UserExistsResponse>();
+                            userExists = result?.Exists ?? false;
+                        }
+
+                        // Generate invite URL based on whether user exists
+                        var callbackUrl = userExists
+                            ? $"{NavigationManagerInstance.BaseUri}customer/groups?joinGroupId={GroupKey}"
+                            : $"{NavigationManagerInstance.BaseUri}signup?joinGroupId={GroupKey}&email={Uri.EscapeDataString(inviteEmail)}";
 
                         var request = new
                         {
-                            Email = vmGroupUserInvite.Model.Email,
+                            Email = inviteEmail,
                             Subject = Localizer["Email_Subject_JoinGroup"].Value,
                             EmailData = new EmailData()
                             {

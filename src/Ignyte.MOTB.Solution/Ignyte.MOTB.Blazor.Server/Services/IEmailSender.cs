@@ -8,6 +8,7 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         Task SendEmailWithTemplateAsync(string email, string subject, EmailData emailData);
         Task SendResetEmailWithTemplateAsync(string email, string subject, EmailData emailData);
         Task SendJoinGroupEmailWithTemplateAsync(string email, string subject, EmailData emailData);
+        Task SendAccountAndGroupJoinEmailAsync(string email, string subject, EmailData emailData);
         Task SendEmailAsync(string email, string subject, string htmlMessage);
     }
 }

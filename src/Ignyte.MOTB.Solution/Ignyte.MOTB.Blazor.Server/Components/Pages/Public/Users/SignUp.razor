@@ -1,9 +1,6 @@
 @page "/signup"
 @inherits Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users.UserCreatorComponentBase
 
-@using Microsoft.Extensions.Localization
-@using Ignyte.MOTB.Blazor.Server.Resources
-@inject IStringLocalizer<SharedResources> Localizer
 @rendermode InteractiveServer
 
 <PageTitle>@Localizer["Auth_SignUp"]</PageTitle>
@@ -31,6 +28,14 @@ else
                     <div class="row justify-content-md-center">
                         <div class="col-xl-5 col-lg-8 col-md-9 col-md-9 col-12">
                             <div class="login-card">
+                                @if (JoinGroupId.HasValue)
+                                {
+                                    <div class="alert alert-info mb-3" role="alert">
+                                        <i class="fa fa-info-circle me-2"></i>
+                                        <strong>@Localizer["SignUp_InviteInfo_Title"]</strong>
+                                        <p class="mb-0 mt-1">@Localizer["SignUp_InviteInfo_Message"]</p>
+                                    </div>
+                                }
                                 <div class="login-card-title">
                                     <h5>@Localizer["Auth_FreeSignUp"]</h5>
                                 </div>

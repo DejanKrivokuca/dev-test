@@ -16,6 +16,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         private ConfirmationStatus _status = ConfirmationStatus.Pending;
         private string? _userEmail;
         private string? _currentUserId;
+        private Guid? _joinGroupId;
 
         private bool ShowSuccessMessage { get; set; }
         private bool IsRateLimited { get; set; }
@@ -23,6 +24,19 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
         private const int CooldownSeconds = 30;
         private const string RateLimitCacheKeyPrefix = "ResendConfirmation_";
+
+        /// <summary>
+        /// Gets the redirect URL after successful email confirmation.
+        /// If user was invited to a group, redirects to the group page, otherwise to login.
+        /// </summary>
+        private string GetPostConfirmationUrl()
+        {
+            if (_joinGroupId.HasValue)
+            {
+                return $"/customer/editgroup/{_joinGroupId.Value}";
+            }
+            return "/login";
+        }
 
         protected override async Task OnInitializedAsync()
         {
@@ -32,6 +46,12 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
             var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
             var query = QueryHelpers.ParseQuery(uri.Query);
+
+            // Check for joinGroupId from group invitation flow
+            if (query.TryGetValue("joinGroupId", out var joinGroupIdValue) && Guid.TryParse(joinGroupIdValue, out var joinGroupId))
+            {
+                _joinGroupId = joinGroupId;
+            }
 
             if (query.TryGetValue("userId", out var userId) && query.TryGetValue("code", out var code))
             {

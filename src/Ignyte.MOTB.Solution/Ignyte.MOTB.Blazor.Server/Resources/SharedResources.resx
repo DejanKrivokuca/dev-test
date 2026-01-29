@@ -165,6 +165,18 @@
   <data name="Auth_SignUp" xml:space="preserve">
     <value>Sign up</value>
   </data>
+  <data name="SignUp_InviteInfo_Title" xml:space="preserve">
+    <value>You've been invited to join a group!</value>
+  </data>
+  <data name="SignUp_InviteInfo_Message" xml:space="preserve">
+    <value>Complete your registration to automatically join. The email field has been pre-filled with your invited email address.</value>
+  </data>
+  <data name="Login_InviteInfo_Title" xml:space="preserve">
+    <value>You already have an account!</value>
+  </data>
+  <data name="Login_InviteInfo_Message" xml:space="preserve">
+    <value>Log in to join the group you were invited to.</value>
+  </data>
   <data name="Auth_FreeSignUp" xml:space="preserve">
     <value>Free Sign up</value>
   </data>
@@ -317,6 +329,15 @@
   </data>
   <data name="Auth_EmailConfirmationSuccessful" xml:space="preserve">
     <value>Email confirmation successful. You can</value>
+  </data>
+  <data name="Auth_EmailConfirmationSuccessful_JoinGroup" xml:space="preserve">
+    <value>Email confirmation successful.</value>
+  </data>
+  <data name="Auth_EmailConfirmationGroupJoined" xml:space="preserve">
+    <value>You have successfully joined the group. Please log in to access it.</value>
+  </data>
+  <data name="Button_GoToGroup" xml:space="preserve">
+    <value>Go to Group</value>
   </data>
   <data name="Auth_EmailConfirmationError" xml:space="preserve">
     <value>Error in email confirmation.</value>
@@ -1850,5 +1871,17 @@
   </data>
   <data name="Auth_EmailCooldownWarning" xml:space="preserve">
     <value>Please verify this email address is correct. You will need to wait 30 seconds before you can request another email.</value>
+  </data>
+  <data name="Email_Subject_WelcomeGroupJoined" xml:space="preserve">
+    <value>ENVIRONMENT_TITLE - Welcome! Account Created &amp; Group Joined</value>
+  </data>
+  <data name="Email_Subject_ConfirmEmail" xml:space="preserve">
+    <value>ENVIRONMENT_TITLE - Please confirm your email</value>
+  </data>
+  <data name="Notification_EmailSent" xml:space="preserve">
+    <value>Email sent to {0}</value>
+  </data>
+  <data name="Error_EmailNotSent" xml:space="preserve">
+    <value>Email not sent to user: {0}</value>
   </data>
 </root>

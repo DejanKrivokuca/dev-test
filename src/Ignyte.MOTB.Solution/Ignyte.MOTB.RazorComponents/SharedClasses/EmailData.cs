@@ -9,4 +9,5 @@ public class EmailData
     public string FromName { get; set; } = "";
     public string PoweredByHref { get; set; } = "";
     public string PoweredByName { get; set; } = "";
+    public string EnvironmentTitle { get; set; } = "";
 }
