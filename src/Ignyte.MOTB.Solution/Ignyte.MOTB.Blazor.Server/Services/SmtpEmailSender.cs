@@ -33,10 +33,15 @@ namespace Ignyte.MOTB.Blazor.Server.Services
                 EnableSsl = Convert.ToBoolean(_configuration["Smtp:UseSsl"]),
             };
 
+            emailData.FromName = _configuration["Smtp:FromName"] ?? string.Empty;
+            emailData.PoweredByHref = _configuration["PoweredBy:Href"] ?? string.Empty;
+            emailData.PoweredByName = _configuration["PoweredBy:Name"] ?? string.Empty;
+            var environmentTitle = _configuration["EnvironmentTitle"] ?? string.Empty;
+
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
-                Subject = subject,
+                Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = GetMailBodyFromTemplate(emailData, Properties.Resources.JoinGroupEmail),
                 IsBodyHtml = true,
             };
@@ -90,12 +95,13 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             ResourceManager rm = new ResourceManager("Ignyte.MOTB.Blazor.Server.Properties.Resources", typeof(SmtpEmailSender).Assembly);
             var emailTemplate = rm.GetString("ConfirmationEmail") ?? string.Empty;
+            emailData.PoweredByHref = _configuration["PoweredBy:Href"] ?? string.Empty;
+            emailData.PoweredByName = _configuration["PoweredBy:Name"] ?? string.Empty;
 
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
                 Subject = subject,
-                //Body = await GetMailBodyFromTemplate(emailData, "EmailTemplates/ConfirmationEmail.html"),
                 Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
             };
@@ -122,6 +128,8 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             ResourceManager rm = new ResourceManager("Ignyte.MOTB.Blazor.Server.Properties.Resources", typeof(SmtpEmailSender).Assembly);
             var emailTemplate = rm.GetString("ResetPasswordEmail") ?? string.Empty;
+            emailData.PoweredByHref = _configuration["PoweredBy:Href"] ?? string.Empty;
+            emailData.PoweredByName = _configuration["PoweredBy:Name"] ?? string.Empty;
 
             var mailMessage = new MailMessage
             {
@@ -145,7 +153,12 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         {
             var returnBody = emailTemplate
                 .Replace("%RETURN_URL%", emailData.ReturnURL)
-                .Replace("%ICON_URL%", emailData.IconURL);
+                .Replace("%ICON_URL%", emailData.IconURL)
+                .Replace("%INVITING_EMAIL%", emailData.InvitingEmail)
+                .Replace("%GROUP_NAME_TO_JOIN%", emailData.GroupName)
+                .Replace("%FROM_NAME%", emailData.FromName)
+                .Replace("%POWERED_BY_HREF%", emailData.PoweredByHref)
+                .Replace("%POWERED_BY_NAME%", emailData.PoweredByName);
 
             return returnBody;
         }

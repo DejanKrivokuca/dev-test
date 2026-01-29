@@ -3979,7 +3979,7 @@
     <value>Grupa ne postoji</value>
   </data>
   <data name="Email_Subject_JoinGroup" xml:space="preserve">
-    <value>MOTB - Pridružite se grupi {0}</value>
+    <value>ENVIRONMENT_TITLE - Zahtev za pridruživanje grupi</value>
   </data>
   <data name="Success_InvitationSent" xml:space="preserve">
     <value>Pozivnica je uspešno poslata {0}</value>

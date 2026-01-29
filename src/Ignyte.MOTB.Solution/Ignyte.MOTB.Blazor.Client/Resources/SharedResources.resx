@@ -3979,7 +3979,7 @@
     <value>Group does not exist</value>
   </data>
   <data name="Email_Subject_JoinGroup" xml:space="preserve">
-    <value>MOTB - Join Group {0}</value>
+    <value>ENVIRONMENT_TITLE - Join Our Group Request</value>
   </data>
   <data name="Success_InvitationSent" xml:space="preserve">
     <value>Invitation sent to {0}</value>

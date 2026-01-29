@@ -343,6 +343,17 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             Guid.TryParse(claimValue, out var userid);
             return userid;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        protected async Task<string> GetUserEmail()
+        {
+            var user = (await AuthenticationStateTask!).User;
+            var claimValue = user.FindFirst(u => u.Type.Contains(ClaimTypes.Email))?.Value;
+            return claimValue ?? string.Empty;
+        }
     }
 
 

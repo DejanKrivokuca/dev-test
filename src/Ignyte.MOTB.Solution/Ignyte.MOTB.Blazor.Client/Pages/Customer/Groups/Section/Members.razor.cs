@@ -237,11 +237,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var request = new
                         {
                             Email = vmGroupUserInvite.Model.Email,
-                            Subject = string.Format(Localizer["Email_Subject_JoinGroup"], groupName),
+                            Subject = Localizer["Email_Subject_JoinGroup"].Value,
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
                                 IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
+                                GroupName = groupName,
+                                InvitingEmail = await GetUserEmail()
                             }
                         };
 
@@ -321,11 +323,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         var request = new
                         {
                             Email = vmGroupUserInvite.Model.Email,
-                            Subject = string.Format(Localizer["Email_Subject_JoinGroup"], groupName),
+                            Subject = Localizer["Email_Subject_JoinGroup"].Value,
                             EmailData = new EmailData()
                             {
                                 ReturnURL = callbackUrl,
                                 IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
+                                GroupName = groupName,
+                                InvitingEmail = await GetUserEmail()
                             }
                         };
 
