@@ -3,6 +3,7 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
@@ -73,7 +74,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 {
                     IsInteractive = true;
 
-                    listTournaments = (await tournamentListPortal.FetchAsync()).ToList();
+                    var tournamentListQueryPageObject = new TournamentListQueryPageObject()
+                    {
+                        IsNotStartedSearchTerm = true
+                    };
+                    var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
+                    listTournaments = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
                     listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList();
 
                     await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());

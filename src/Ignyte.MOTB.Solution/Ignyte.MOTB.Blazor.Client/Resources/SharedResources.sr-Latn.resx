@@ -3639,6 +3639,9 @@
   <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
     <value>Uređivanje unosa nije dozvoljeno</value>
   </data>
+  <data name="Tooltip_CreateNewEntryNotAllowed" xml:space="preserve">
+    <value>Kreiranje novog unosa nije dozvoljeno</value>
+  </data>
   <data name="Tooltip_EditEntry" xml:space="preserve">
     <value>Uredi unos</value>
   </data>

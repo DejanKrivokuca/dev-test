@@ -3637,7 +3637,10 @@
     <value>Équipe</value>
   </data>
   <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
-    <value>Modification de l’entrée non autorisée</value>
+    <value>Modification de l'entrée non autorisée</value>
+  </data>
+  <data name="Tooltip_CreateNewEntryNotAllowed" xml:space="preserve">
+    <value>Création d'une nouvelle entrée non autorisée</value>
   </data>
   <data name="Tooltip_EditEntry" xml:space="preserve">
     <value>Modifier l'entrée</value>

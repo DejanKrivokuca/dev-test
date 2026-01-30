@@ -823,6 +823,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.IsNotStartedSearchTerm != null && queryPageObject.IsNotStartedSearchTerm.Value)
+            {
+                var dbWhere = $"'{dateTimeNow}' < [{TTournamentFields.DateTimeStart}]";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             if (queryPageObject.IsOpenForNewEntriesSearchTerm != null && queryPageObject.IsOpenForNewEntriesSearchTerm.Value)
             {
                 var dbWhere =

@@ -3639,6 +3639,9 @@
   <data name="Tooltip_EntryEditNotAllowed" xml:space="preserve">
     <value>No se permite editar la entrada</value>
   </data>
+  <data name="Tooltip_CreateNewEntryNotAllowed" xml:space="preserve">
+    <value>No se permite crear una nueva entrada</value>
+  </data>
   <data name="Tooltip_EditEntry" xml:space="preserve">
     <value>Editar entrada</value>
   </data>
