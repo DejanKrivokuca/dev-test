@@ -167,9 +167,13 @@ else
                                                                     break;
                                                             }
                                                         }
-                                                        else
+                                                        else if (groupToTournament.EntryDateTimeStart > DateTime.Now)
                                                         {
                                                             <a class="view-entries-btn disabled" title="@Localizer["Tooltip_CreateNewEntryNotAllowed"]">@string.Format(Localizer["Entry_PlayOn"], groupToTournament.EntryDateTimeStart.ToString("MMMM d"))</a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a class="view-entries-btn disabled" title="@Localizer["Tooltip_CreateNewEntryNotAllowed"]">@Localizer["Entry_EntryPeriodClosed"]</a>
                                                         }
                                                     }
                                                     else

@@ -783,6 +783,9 @@
   <data name="Entry_PlayOn" xml:space="preserve">
     <value>Play on {0}</value>
   </data>
+  <data name="Entry_EntryPeriodClosed" xml:space="preserve">
+    <value>Entry Period Closed</value>
+  </data>
   <data name="Entry_SEC" xml:space="preserve">
     <value>SEC</value>
   </data>
