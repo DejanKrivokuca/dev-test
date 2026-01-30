@@ -50,5 +50,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments
         public Guid LeaderTIdentityUserId { get; set; }
         public bool IsTournamentStarted { get; set; }
         public bool IsEntryInputActive { get; set; }
+        public DateTime EntryDateTimeStart { get; set; } = DateTime.UtcNow;
+        public DateTime EntryDateTimeEnd { get; set; } = DateTime.UtcNow;
     }
 }

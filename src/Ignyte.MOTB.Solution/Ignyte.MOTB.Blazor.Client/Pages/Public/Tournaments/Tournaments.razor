@@ -104,7 +104,7 @@ else
                 </div>
             }
             <LiveAndUpcomingTournaments TournamentRedirectionRoute="@UrlService.Public.BracketViewTemplate" FilteredTournaments="@vmCurrent.Model.OrderBy(t => t.DateTimeStart).ToList()" />
-            <PastTournaments TournamentRedirectionRoute="@UrlService.Public.BracketViewTemplate" FilteredTournaments="@vmPast.Model.OrderBy(t => t.DateTimeEnd).ToList()" />
+            <PastTournaments TournamentRedirectionRoute="@UrlService.Public.BracketViewTemplate" FilteredTournaments="@vmPast.Model.OrderByDescending(t => t.DateTimeEnd).ToList()" />
         </section>
     </TelerikRootComponent>
 

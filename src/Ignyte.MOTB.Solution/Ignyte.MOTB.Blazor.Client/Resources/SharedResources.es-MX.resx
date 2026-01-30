@@ -780,6 +780,9 @@
   <data name="Entry_PlayNow" xml:space="preserve">
     <value>Jugar ahora</value>
   </data>
+  <data name="Entry_PlayOn" xml:space="preserve">
+    <value>Jugar el {0}</value>
+  </data>
   <data name="Entry_SEC" xml:space="preserve">
     <value>SEGUNDO</value>
   </data>
@@ -2213,6 +2216,9 @@
   </data>
   <data name="Time_Started" xml:space="preserve">
     <value>Comenzó</value>
+  </data>
+  <data name="Time_Ended" xml:space="preserve">
+    <value>Terminado</value>
   </data>
   <data name="Time_EST" xml:space="preserve">
     <value>Hora estándar del Este</value>
@@ -4217,5 +4223,8 @@
   </data>
   <data name="Subscription_Expired_Owner" xml:space="preserve">
     <value>Suscripción expirada.</value>
+  </data>
+  <data name="Warning_DateOverlap" xml:space="preserve">
+    <value>El periodo de inscripcion se superpone con las fechas del torneo. La fecha de fin de inscripcion debe ser anterior a la fecha de inicio del torneo.</value>
   </data>
 </root>

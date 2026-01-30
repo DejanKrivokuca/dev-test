@@ -56,7 +56,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private bool _confirmDelete = false;
 
         /// <summary>
-        /// 
+        /// Checks if entry end date overlaps with tournament start date.
+        /// </summary>
+        private bool HasDateOverlap
+        {
+            get
+            {
+                if (vm.Model == null) return false;
+
+                // Check if entry end date overlaps with tournament start date
+                if (vm.Model.EntryEndDateTime.HasValue && vm.Model.DateTimeStart != default)
+                {
+                    return vm.Model.EntryEndDateTime.Value >= vm.Model.DateTimeStart;
+                }
+                return false;
+            }
+        }
+
+        /// <summary>
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>

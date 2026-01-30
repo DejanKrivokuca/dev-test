@@ -44,11 +44,15 @@ namespace Ignyte.MOTB.DataLayer
         [JsonIgnore]
         public bool IsFinished => DateTimeEnd != null && DateTime.Now > DateTimeEnd;
 
+        /// <summary>
+        /// Gets a value indicating whether entry CRUD operations are currently allowed.
+        /// Returns true when the current time is within the entry window (between EntryStartDateTime
+        /// and EntryEndDateTime).
+        /// </summary>
         [JsonIgnore]
         public bool IsEntryCRUDAllowed =>
                     EntryStartDateTime <= DateTime.Now &&
-                    EntryEndDateTime >= DateTime.Now &&
-                    DateTimeStart > DateTime.Now;
+                    EntryEndDateTime >= DateTime.Now;
 
         #endregion
 

@@ -780,6 +780,9 @@
   <data name="Entry_PlayNow" xml:space="preserve">
     <value>Igraj</value>
   </data>
+  <data name="Entry_PlayOn" xml:space="preserve">
+    <value>Igraj {0}</value>
+  </data>
   <data name="Entry_SEC" xml:space="preserve">
     <value>SEC</value>
   </data>
@@ -2213,6 +2216,9 @@
   </data>
   <data name="Time_Started" xml:space="preserve">
     <value>Započeto</value>
+  </data>
+  <data name="Time_Ended" xml:space="preserve">
+    <value>Završeno</value>
   </data>
   <data name="Time_EST" xml:space="preserve">
     <value>istočno standardno vreme</value>
@@ -4217,5 +4223,8 @@
   </data>
   <data name="Subscription_Expired_Owner" xml:space="preserve">
     <value>Pretplata je istekla.</value>
+  </data>
+  <data name="Warning_DateOverlap" xml:space="preserve">
+    <value>Period unosa se preklapa sa datumima turnira. Krajnji datum unosa treba da bude pre datuma pocetka turnira.</value>
   </data>
 </root>

@@ -51,70 +51,79 @@ else
                                     <div class="tournament-card-team-name">
                                         <h4>@tournament.Name</h4>
                                     </div>
-                                    <div class="tournament-card-timing-date">
+                                    <div class="tournament-card-timing-date d-flex">
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
+                                            {
+                                                <h5>@Localizer["Time_Starts"] @tournament.DateTimeStart.ToString("h:mm tt") @Localizer["Time_EST"]</h5>
+                                            }
+                                            else
+                                            {
+                                                <h5>@Localizer["Time_Started"] @tournament.DateTimeStart.ToString("h:mm tt") @Localizer["Time_EST"]</h5>
+                                            }
+                                            <h5>@tournament.DateTimeStart.ToString("MMMM dd, yyyy")</h5>
+                                        </div>
+                                        @if (tournament.DateTimeEnd.HasValue)
+                                        {
+                                            <div class="ms-4">
+                                                <h5>@Localizer["Time_Ended"] @tournament.DateTimeEnd.Value.ToString("h:mm tt") @Localizer["Time_EST"]</h5>
+                                                <h5>@tournament.DateTimeEnd.Value.ToString("MMMM dd, yyyy")</h5>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div class="tournament-card-timing-section">
+
                                         @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
                                         {
-                                            <h5>@Localizer["Time_Starts"] @tournament.DateTimeStart.ToString("h:mm tt") @Localizer["Time_EST"]</h5>
+                                            <div class="tournament-card-timing-icon-text-section">
+                                                <div class="tournament-card-timing-icon">
+                                                    <i class="fa-regular fa-clock" title="@Localizer["Tooltip_DateTimeUntilTournamentStart"]"></i>
+                                                </div>
+                                                <div class="tournament-card-timing-text">
+                                                    <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
+                                                </div>
+                                            </div>
                                         }
                                         else
                                         {
-                                            <h5>@Localizer["Time_Started"] @tournament.DateTimeStart.ToString("h:mm tt") @Localizer["Time_EST"]</h5>
-                                        }
-                                        <h5>@tournament.DateTimeStart.ToString("MMMM dd, yyyy")</h5>
-                                    </div>
-
-                                <div class="tournament-card-timing-section">
-
-                                    @if (!string.IsNullOrEmpty(TimeRemainingUntilStart(tournament.DateTimeStart)))
-                                    {
-                                        <div class="tournament-card-timing-icon-text-section">
-                                            <div class="tournament-card-timing-icon">
-                                                    <i class="fa-regular fa-clock" title="@Localizer["Tooltip_DateTimeUntilTournamentStart"]"></i>
-                                            </div>
-                                            <div class="tournament-card-timing-text">
-                                                <h5>@TimeRemainingUntilStart(tournament.DateTimeStart)</h5>
-                                            </div>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <div class="tournament-card-timing-icon-text-section">
-                                            <div class="tournament-card-timing-icon">
+                                            <div class="tournament-card-timing-icon-text-section">
+                                                <div class="tournament-card-timing-icon">
                                                     <i class="fa-solid fa-futbol" title="@Localizer["Tooltip_PercentageOfTournamentFinished"]"></i>
-                                            </div>
-                                            <div class="tournament-card-progress-bar">
-                                                <div class="progress">
-                                                    <TelerikProgressBar Max="100" Value="@GetPercenatageFinished(tournament)" Class="tournament-progress-bar">
-                                                        <ProgressBarLabel Visible=true Position=ProgressBarLabelPosition.End>
-                                                            <Template>
-                                                                @if (GetPercenatageFinished(tournament) == 100)
-                                                                {
-                                                                    <span>@Localizer["Tournament_Finished"]</span>
-                                                                }
-                                                                else
-                                                                {
-                                                                    <span>@GetPercenatageFinished(tournament)%</span>
-                                                                }
-                                                            </Template>
-                                                        </ProgressBarLabel>
-                                                    </TelerikProgressBar>
+                                                </div>
+                                                <div class="tournament-card-progress-bar">
+                                                    <div class="progress">
+                                                        <TelerikProgressBar Max="100" Value="@GetPercenatageFinished(tournament)" Class="tournament-progress-bar">
+                                                            <ProgressBarLabel Visible=true Position=ProgressBarLabelPosition.End>
+                                                                <Template>
+                                                                    @if (GetPercenatageFinished(tournament) == 100)
+                                                                    {
+                                                                        <span>@Localizer["Tournament_Finished"]</span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span>@GetPercenatageFinished(tournament)%</span>
+                                                                    }
+                                                                </Template>
+                                                            </ProgressBarLabel>
+                                                        </TelerikProgressBar>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    }
+                                        }
 
-                                    <div class="tournament-card-timing-icon-text-section">
+                                        <div class="tournament-card-timing-icon-text-section">
                                             <div class="tournament-card-timing-icon">
                                                 <i class="fa-solid fa-user-group" title="@Localizer["Tooltip_NumberOfTeams"]"></i>
-                                        </div>
-                                        <div class="tournament-card-timing-text">
-                                            <h5>@tournament.BracketSize @Localizer["Common_Teams"]</h5>
+                                            </div>
+                                            <div class="tournament-card-timing-text">
+                                                <h5>@tournament.BracketSize @Localizer["Common_Teams"]</h5>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    }
+                        }
                     }
                 </div>
             </div>

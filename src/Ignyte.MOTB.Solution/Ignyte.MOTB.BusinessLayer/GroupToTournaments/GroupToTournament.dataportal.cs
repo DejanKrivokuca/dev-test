@@ -57,6 +57,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             IsSystem = data.IsSystem;
             IsTournamentStarted = data.IsTournamentStarted;
             IsEntryInputActive = data.IsEntryInputActive;
+            EntryDateTimeStart = data.EntryDateTimeStart;
+            EntryDateTimeEnd = data.EntryDateTimeEnd;
             IsOfficial = data.IsOfficial;
             LeaderTIdentityUserId = data.LeaderTIdentityUserId;
             ShortName = data.ShortName;

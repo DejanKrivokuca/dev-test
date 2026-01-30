@@ -93,6 +93,20 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             set => SetProperty(IsEntryInputActiveProperty, value);
         }
 
+        public static readonly PropertyInfo<DateTime> EntryDateTimeStartProperty = RegisterProperty<DateTime>(c => c.EntryDateTimeStart);
+        public DateTime EntryDateTimeStart
+        {
+            get => GetProperty(EntryDateTimeStartProperty);
+            set => SetProperty(EntryDateTimeStartProperty, value);
+        }
+
+        public static readonly PropertyInfo<DateTime> EntryDateTimeEndProperty = RegisterProperty<DateTime>(c => c.EntryDateTimeEnd);
+        public DateTime EntryDateTimeEnd
+        {
+            get => GetProperty(EntryDateTimeEndProperty);
+            set => SetProperty(EntryDateTimeEndProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsPublicProperty = RegisterProperty<bool>(c => c.IsPublic);
         public bool? IsPublic
         {

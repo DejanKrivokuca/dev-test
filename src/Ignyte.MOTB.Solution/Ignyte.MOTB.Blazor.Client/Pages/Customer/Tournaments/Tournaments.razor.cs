@@ -70,6 +70,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
                      t.BracketSize == SelectedBracketSize) &&
                     (string.IsNullOrEmpty(SelectedSport) || SelectedSport == "-1" || t.SportName == SelectedSport)
                 )
+                .OrderBy(t => t.DateTimeStart)
                 .ToList();
 
             _filteredPastTournaments = _pastTournaments
@@ -78,6 +79,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
                     (SelectedBracketSize == -1 || t.BracketSize == SelectedBracketSize) &&
                     (string.IsNullOrEmpty(SelectedSport) || SelectedSport == "-1" || t.SportName == SelectedSport)
                 )
+                .OrderByDescending(t => t.DateTimeEnd)
                 .ToList();
         }
 
@@ -117,8 +119,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
 
                     _pastTournaments = _tournaments.Where(t => t.DateTimeEnd < currentDateTime).OrderBy(t => t.DateTimeEnd).ToList();
 
-                    _filteredCurrentTournaments = _currentTournaments;
-                    _filteredPastTournaments = _pastTournaments;
+                    _filteredCurrentTournaments = _currentTournaments.OrderBy(t => t.DateTimeStart).ToList();
+                    _filteredPastTournaments = _pastTournaments.OrderByDescending(t => t.DateTimeEnd).ToList();
                 }
             }
             catch (Exception ex)
@@ -142,7 +144,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
             FilterTournaments();
         }
 
-        private bool ShowFilters() 
+        private bool ShowFilters()
         {
             return _currentTournaments.Any() || _pastTournaments.Any();
         }

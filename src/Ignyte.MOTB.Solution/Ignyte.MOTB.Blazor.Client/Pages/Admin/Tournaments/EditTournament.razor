@@ -44,8 +44,15 @@ else
                 <div class="container">
                     <FadeInUpTitle>@string.Format(Localizer["Admin_Heading_CreateEditTournament"], _currentOperation == PageOperation.Add ? Localizer["Common_Create"] : Localizer["Common_Edit"])</FadeInUpTitle>
 
-                    <div class="row wow fadeInLeft mt-5" data-wow-delay="500ms">
+                    @if (HasDateOverlap)
+                    {
+                        <div class="alert alert-warning mb-3" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                            <strong>@Localizer["Warning_DateOverlap"]</strong>
+                        </div>
+                    }
 
+                    <div class="row wow fadeInLeft mt-5" data-wow-delay="500ms">
                         <TextInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Name))"></TextInputRow>
                         <IntegerInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.Year))"></IntegerInputRow>
                         <DateInputRow Property="@(vm.GetPropertyInfo(() => vm.Model.DateTimeStart))"></DateInputRow>

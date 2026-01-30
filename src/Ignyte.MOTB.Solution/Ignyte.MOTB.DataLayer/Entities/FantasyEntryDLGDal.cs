@@ -311,7 +311,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     throw new Exception("Fantasy entry insert is not allowed");
                 }
 
-                await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryCRUDisAllowed(entry);
                 await CheckIfEntryOwner(entry);
 
                 var dbEntry = new TFantasyEntry()
@@ -376,7 +376,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             TransactionHelper.BeginTransaction();
             try
             {
-                await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryCRUDisAllowed(entry);
                 await CheckIfEntryOwner(entry);
 
                 if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(entry.Key)))
@@ -454,12 +454,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="entry"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        private static async Task CheckIfTournamentStartedOrFinished(FantasyEntryDTO entry)
+        private async Task CheckIfEntryCRUDisAllowed(FantasyEntryDTO entry)
         {
             var dbGroupToTournament = await TGroupToTournament.SelectOneAsync(new TGroupToTournamentPrimaryKey(entry.TGroupToTournamentKey));
             if (dbGroupToTournament != null)
@@ -468,8 +468,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     await TTournament.SelectOneAsync(new TTournamentPrimaryKey(dbGroupToTournament.TTournamentKey));
                 if (dbTournament != null)
                 {
-                    if (dbTournament is { IsStarted: true, IsFinished: false }) throw new Exception("Tournament started!!");
+                    if (dbTournament is { IsStarted: true, IsFinished: false, IsEntryCRUDAllowed: true })
+                    {
+                        _logger.LogWarning($"Tournament is started but CRUD operations are done for entry {entry.Key} {entry.Name} ");
+                    }
+
                     if (dbTournament is { IsStarted: false, IsFinished: true }) throw new Exception("Tournament finished!!");
+                    if (dbTournament is { IsEntryCRUDAllowed: false }) throw new Exception("Tournament entry CRUD is not allowed!!");
                 }
                 else
                 {
@@ -590,7 +595,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             TransactionHelper.BeginTransaction();
             try
             {
-                await CheckIfTournamentStartedOrFinished(entry);
+                await CheckIfEntryCRUDisAllowed(entry);
                 await CheckIfEntryOwnerOrAdmin(entry);
 
                 if (await TFantasyEntry.ExistsAsync(new TFantasyEntryPrimaryKey(entry.Key)))

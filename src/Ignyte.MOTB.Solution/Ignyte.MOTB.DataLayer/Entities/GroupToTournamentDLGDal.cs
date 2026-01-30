@@ -65,16 +65,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
                              IsSystem = g.IsSystem ?? false,
-                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
-                             IsEntryInputActive =
-                                 t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
+                             IsTournamentStarted = t.IsStarted,
+                             IsEntryInputActive = t.IsEntryCRUDAllowed,
+                             EntryDateTimeStart = t.EntryStartDateTime ?? DateTime.MaxValue,
+                             EntryDateTimeEnd = t.EntryEndDateTime ?? DateTime.MaxValue
                          };
 
             return result.ToList();
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="nameFilter"></param>
         /// <returns></returns>
@@ -119,9 +120,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
                              IsSystem = g.IsSystem ?? false,
-                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
-                             IsEntryInputActive =
-                             t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
+                             IsTournamentStarted = t.IsStarted,
+                             IsEntryInputActive = t.IsEntryCRUDAllowed,
+                             EntryDateTimeStart = t.EntryStartDateTime ?? DateTime.MaxValue,
+                             EntryDateTimeEnd = t.EntryEndDateTime ?? DateTime.MaxValue
                          };
 
             return result.ToList();
@@ -366,16 +368,17 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              LeaderTIdentityUserId = g.LeaderTIdentityUserId,
                              IsPublic = g.IsPublic ?? false,
                              IsSystem = g.IsSystem ?? false,
-                             IsTournamentStarted = DateTime.Now > t.DateTimeStart,
-                             IsEntryInputActive =
-                             t.EntryStartDateTime <= DateTime.Now && t.EntryEndDateTime >= DateTime.Now
+                             IsTournamentStarted = t.IsStarted,
+                             IsEntryInputActive = t.IsEntryCRUDAllowed,
+                             EntryDateTimeStart = t.EntryStartDateTime ?? DateTime.MaxValue,
+                             EntryDateTimeEnd = t.EntryEndDateTime ?? DateTime.MaxValue
                          };
 
             return result.ToList();
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="GroupToTournamentListQueryPageObject"></param>
         /// <returns></returns>
@@ -481,7 +484,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             .Distinct()
                             .Count();
 
-                        var officialTournamentPrizePool =  TOfficialTournamentToGameType
+                        var officialTournamentPrizePool = TOfficialTournamentToGameType
                             .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
                                 group.First().GroupToTournament.TGameTypeKey, group.Key.TTournamentKey);
 
@@ -509,9 +512,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             LeaderTIdentityUserId = group.First().Group.LeaderTIdentityUserId,
                             IsPublic = group.First().Group.IsPublic ?? false,
                             IsSystem = group.First().Group.IsSystem ?? false,
-                            IsTournamentStarted = DateTime.Now > group.First().Tournament.DateTimeStart,
-                            IsEntryInputActive =
-                                group.First().Tournament.EntryStartDateTime <= DateTime.Now && group.First().Tournament.EntryEndDateTime >= DateTime.Now,
+                            IsTournamentStarted = group.First().Tournament.IsStarted,
+                            IsEntryInputActive = group.First().Tournament.IsEntryCRUDAllowed,
+                            EntryDateTimeStart = group.First().Tournament.EntryStartDateTime ?? DateTime.MaxValue,
+                            EntryDateTimeEnd = group.First().Tournament.EntryEndDateTime ?? DateTime.MaxValue,
                             OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m
                         };
                     })
@@ -666,11 +670,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
                             item.TGameTypeKey, item.TTournamentKey);
 
-                    item.TournamentName = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).Name;
-                    item.TournamentDateTimeStart = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey).DateTimeStart;
-                    item.IsTournamentStarted = DateTime.Now > item.TournamentDateTimeStart;
-                    item.IsEntryInputActive = item.TournamentDateTimeStart <= DateTime.Now &&
-                                              item.TournamentDateTimeStart >= DateTime.Now;
+                    var tournament = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey);
+                    item.TournamentName = tournament?.Name ?? string.Empty;
+                    item.TournamentDateTimeStart = tournament?.DateTimeStart ?? DateTime.MaxValue;
+                    item.IsTournamentStarted = tournament?.IsStarted ?? false;
+                    item.IsEntryInputActive = tournament?.IsEntryCRUDAllowed ?? false;
+                    item.EntryDateTimeStart = tournament?.EntryStartDateTime ?? DateTime.MaxValue;
+                    item.EntryDateTimeEnd = tournament?.EntryEndDateTime ?? DateTime.MaxValue;
                     item.OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m;
                 }
 
@@ -760,10 +766,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 LeaderTIdentityUserId = dbGroup.LeaderTIdentityUserId,
                 IsPublic = dbGroup.IsPublic ?? false,
                 IsSystem = dbGroup.IsSystem ?? false,
-                IsTournamentStarted = DateTime.Now > dbTournament.DateTimeStart,
-                IsEntryInputActive = dbTournament!.EntryStartDateTime <= DateTime.Now &&
-                                     dbTournament.EntryEndDateTime >= DateTime.Now
-
+                IsTournamentStarted = dbTournament?.IsStarted ?? false,
+                IsEntryInputActive = dbTournament?.IsEntryCRUDAllowed ?? false,
+                EntryDateTimeStart = dbTournament.EntryStartDateTime ?? DateTime.MaxValue,
+                EntryDateTimeEnd = dbTournament.EntryEndDateTime ?? DateTime.MaxValue
             };
 
             return result;
@@ -884,15 +890,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
             var gameTypes = new Dictionary<Guid, TGameType>();
             foreach (var gameTypeKey in gameTypeKeys)
             {
-                    gameTypes[gameTypeKey] = await TGameType.SelectOneAsync(new TGameTypePrimaryKey(gameTypeKey));
+                gameTypes[gameTypeKey] = await TGameType.SelectOneAsync(new TGameTypePrimaryKey(gameTypeKey));
             }
 
             return dbGroupToTournaments.Select(gtt =>
             {
-                if(gtt == null) return null;
+                if (gtt == null) return null;
                 if (tournaments.TryGetValue(gtt.TTournamentKey, out var tournament) is false) return null;
                 if (gameTypes.TryGetValue(gtt.TGameTypeKey, out var gameType) is false) return null;
-                
+
                 return new GroupToTournamentDTO
                 {
                     Key = gtt.Key,
@@ -916,9 +922,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     LeaderTIdentityUserId = group.LeaderTIdentityUserId,
                     IsPublic = group.IsPublic ?? false,
                     IsSystem = group.IsSystem ?? false,
-                    IsTournamentStarted = DateTime.Now > tournament!.DateTimeStart,
-                    IsEntryInputActive = tournament!.EntryStartDateTime <= DateTime.Now &&
-                                         tournament.EntryEndDateTime >= DateTime.Now
+                    IsTournamentStarted = tournament?.IsStarted ?? false,
+                    IsEntryInputActive = tournament?.IsEntryCRUDAllowed ?? false,
+                    EntryDateTimeStart = tournament!.EntryStartDateTime ?? DateTime.MaxValue,
+                    EntryDateTimeEnd = tournament!.EntryEndDateTime ?? DateTime.MaxValue
                 };
             })
             .Where(dto => dto != null)

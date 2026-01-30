@@ -75,9 +75,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         /// <param name="checkedTournament"></param>
         /// <param name="isCreateEntryAllowed"></param>
         /// <returns></returns>
-        private bool EnabledForNewEntry(TournamentForGroup? checkedTournament, bool isCreateEntryAllowed)
+        private bool EnabledForNewEntry(TournamentForGroup? checkedTournament)
         {
-            return checkedTournament is { IsStarted: false, IsFinished: false } && isCreateEntryAllowed;
+            return checkedTournament is { IsCreateEntryActionAllowed: true };
         }
 
         public async Task RefreshQuickGrid()

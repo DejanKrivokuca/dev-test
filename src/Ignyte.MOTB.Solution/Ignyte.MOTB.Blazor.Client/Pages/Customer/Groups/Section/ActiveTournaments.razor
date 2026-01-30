@@ -59,7 +59,7 @@ else
                             <td>@tournament.TotalEntryCount</td>
                             <td>@tournament.DistinctUserCount</td>
                             <td class="text-center">
-                                @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
+                                @if (EnabledForNewEntry(tournament))
                                 {
                                     <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
                                         <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="@Localizer["Tooltip_CreateNewEntry"]" class="btn btn-primary">
@@ -159,7 +159,7 @@ else
                                                     </div>
                                                     <div class="team-details-inner-list-total-section">
                                                         <div class="points-gametype-section justify-content-center">
-                                                            @if (EnabledForNewEntry(tournament, tournament.IsCreateEntryActionAllowed))
+                                                            @if (EnabledForNewEntry(tournament))
                                                             {
                                                                 <div @onclick:stopPropagation="true" @onclick:preventDefault="true">
                                                                     <a onclick="@(() => NewEntryButtonClicked(tournament.Key, tournament.GameType))" title="@Localizer["Tooltip_CreateNewEntry"]" class="btn btn-lg btn-primary px-sm-4 px-md-5">
