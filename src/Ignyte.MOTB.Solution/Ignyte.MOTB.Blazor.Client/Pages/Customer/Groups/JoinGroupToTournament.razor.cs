@@ -179,7 +179,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 
                 var tournamentListQueryPageObject = new TournamentListQueryPageObject()
                 {
-                    IsOpenForNewEntriesSearchTerm = true
+                    IsNotStartedSearchTerm = true
                 };
                 var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
                 _listTournaments = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();

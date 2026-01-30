@@ -540,6 +540,9 @@
   <data name="Group_SelectTournament" xml:space="preserve">
     <value>Seleccionar un torneo</value>
   </data>
+  <data name="Group_SelectATournament" xml:space="preserve">
+    <value>Seleccionar un torneo</value>
+  </data>
   <data name="Group_SelectGameType" xml:space="preserve">
     <value>Seleccionar un modo de juego</value>
   </data>
