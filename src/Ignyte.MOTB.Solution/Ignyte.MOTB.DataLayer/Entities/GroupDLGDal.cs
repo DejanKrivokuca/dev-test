@@ -1235,12 +1235,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             if (groupListQueryPageObject.IsOfficialSearchTerm.IsNullOrEmpty() is false)
             {
-                if (groupListQueryPageObject.IsOfficialSearchTerm == "Official")
+                if (groupListQueryPageObject.IsOfficialSearchTerm == GroupListQueryPageObject.OfficialFilter.Official)
                 {
                     var dbWhere = $"({TGroupFields.IsOfficial} = 1)";
                     predict = AppendCondition(predict, dbWhere);
                 }
-                else if (groupListQueryPageObject.IsOfficialSearchTerm == "NonOfficial")
+                else if (groupListQueryPageObject.IsOfficialSearchTerm == GroupListQueryPageObject.OfficialFilter.NonOfficial)
                 {
                     var dbWhere = $"({TGroupFields.IsOfficial} = 0)";
                     predict = AppendCondition(predict, dbWhere);

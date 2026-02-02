@@ -116,7 +116,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Dashboard
                 Take = Int32.MaxValue,
                 Skip = 0,
                 NameSearchTerm = searchTerm,
-                UserIdSearchTerm = currentUserId
+                UserIdSearchTerm = currentUserId,
+                IsOfficialSearchTerm = GroupListQueryPageObject.OfficialFilter.NonOfficial
             };
 
             string mainJsonData = JsonConvert.SerializeObject(mainCriteria);
