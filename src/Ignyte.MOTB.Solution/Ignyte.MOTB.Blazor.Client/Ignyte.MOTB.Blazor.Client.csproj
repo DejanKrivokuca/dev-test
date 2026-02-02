@@ -6,7 +6,7 @@
     <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
     <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
     <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
-    <AssemblyVersion>0.9.9.7</AssemblyVersion>
+    <AssemblyVersion>0.9.9.8</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <ScopedCssEnabled>true</ScopedCssEnabled>
   </PropertyGroup>
