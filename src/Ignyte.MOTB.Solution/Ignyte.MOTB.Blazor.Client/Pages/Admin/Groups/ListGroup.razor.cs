@@ -20,7 +20,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private int _totalCount;
 
         private string onlyOngoing = "All";
-        private string onlyOfficial = "All";
+        private string onlyOfficial = GroupListQueryPageObject.OfficialFilter.All;
 
         // Paging
         private readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
