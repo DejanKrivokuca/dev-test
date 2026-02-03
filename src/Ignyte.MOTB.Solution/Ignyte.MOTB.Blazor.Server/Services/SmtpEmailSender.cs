@@ -41,7 +41,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                From = new MailAddress(
+                    _configuration["Smtp:FromAddress"] ?? string.Empty,
+                    _configuration["Smtp:FromName"] ?? string.Empty),
                 Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = GetMailBodyFromTemplate(emailData, Properties.Resources.JoinGroupEmail),
                 IsBodyHtml = true,
@@ -70,7 +72,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                From = new MailAddress(
+                    _configuration["Smtp:FromAddress"] ?? string.Empty,
+                    _configuration["Smtp:FromName"] ?? string.Empty),
                 Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = htmlMessage,
                 IsBodyHtml = true,
@@ -107,7 +111,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                From = new MailAddress(
+                    _configuration["Smtp:FromAddress"] ?? string.Empty,
+                    _configuration["Smtp:FromName"] ?? string.Empty),
                 Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
@@ -118,7 +124,7 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="email"></param>
         /// <param name="subject"></param>
@@ -144,7 +150,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                From = new MailAddress(
+                    _configuration["Smtp:FromAddress"] ?? string.Empty,
+                    _configuration["Smtp:FromName"] ?? string.Empty),
                 Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
@@ -181,7 +189,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
             var mailMessage = new MailMessage
             {
-                From = new MailAddress(_configuration["Smtp:FromAddress"] ?? string.Empty),
+                From = new MailAddress(
+                    _configuration["Smtp:FromAddress"] ?? string.Empty,
+                    _configuration["Smtp:FromName"] ?? string.Empty),
                 Subject = subject.Replace("ENVIRONMENT_TITLE", environmentTitle),
                 Body = GetMailBodyFromTemplate(emailData, emailTemplate),
                 IsBodyHtml = true,
@@ -192,7 +202,7 @@ namespace Ignyte.MOTB.Blazor.Server.Services
 
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="emailData"></param>
         /// <param name="emailTemplate"></param>

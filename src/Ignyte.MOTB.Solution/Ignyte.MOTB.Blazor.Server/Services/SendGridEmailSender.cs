@@ -33,7 +33,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services
         {
             var apiKey = _configuration["SendGrid:ApiKey"];
             var client = new SendGridClient(apiKey);
-            var from = new EmailAddress(_configuration["SendGrid:From"], "Your App Name");
+            var from = new EmailAddress(
+                _configuration["SendGrid:From"],
+                _configuration["SendGrid:FromName"] ?? string.Empty);
             var to = new EmailAddress(email);
             var msg = MailHelper.CreateSingleEmail(from, to, subject, "", htmlMessage);
             var response = await client.SendEmailAsync(msg);
