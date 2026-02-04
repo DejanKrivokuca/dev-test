@@ -81,7 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     IsInteractive = true;
 
                     await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(GroupKey));
-                    
+
                     var mainGroupUserInviteListQueryPageObject = new GroupUserInviteListQueryPageObject
                     {
                         SortBy = "InvitationDate",
@@ -91,7 +91,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                     await vmGroupUserInviteList.RefreshAsync(() =>
                         groupUserInviteListPortal.FetchAsync(mainJsonData, ""));
-                    
+
                     await vmPaymentRecordListForGroup.RefreshAsync(() =>
                         paymentRecordListForGroupPortal.FetchAsync(GroupKey));
 
@@ -99,7 +99,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                     await vmGroupPrivate.RefreshAsync(() => groupPrivateEditPortal.CreateAsync());
                     await vmGroupJoinToTournament.RefreshAsync(() => groupJoinToTournamentPortal.CreateAsync());
-                    
+
                     vmGroupPrivate.ModelPropertyChanged += async (s, e) =>
                     {
                         await InvokeAsync(StateHasChanged);
@@ -120,7 +120,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                     _paidTournamentList = vmPaymentRecordListForGroup.Model
                         .Where(pr => pr.TTournamentKey.HasValue && pr.PaymentType == PaymentType.OneTimeFee)
                         .Select(pr => pr.TTournamentKey!.Value).Distinct().ToList();
-                    
+
                     if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()))
                     {
                         _isLeader = true;
@@ -449,7 +449,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 vmGroup.Model!.AllActiveTournamentsPaid
                 )
             {
-                 return true;
+                return true;
             }
 
             // If group did not join any tournaments and did not hit hard limit on member numbers 
@@ -641,15 +641,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// Returns true if the group is a private group with free subscription.
+        /// Returns true when the group qualifies as a free-tier private group.
+        /// Public groups are payment free and are excluded.
+        /// A group is considered free when it is private, has no paid tournaments,
+        /// no active subscription, and the member count is within the free limit.
+        /// Used by <see cref="UpgradeOptions"/> to route to the correct upgrade page.
         /// </summary>
-        /// <returns></returns>
         private bool IsSubscriptionFree()
         {
             var hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
             return hasOneTimeFeeTournaments is false &&
                    vmGroup.Model is
                    {
+                       IsPublic: false,
                        IsSubscriptionActive: false
                    } &&
                    vmGroup.Model.NumberOfMembers <= GroupMaxFreeMembers;
