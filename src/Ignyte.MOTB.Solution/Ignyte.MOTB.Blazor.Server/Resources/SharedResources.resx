@@ -1374,6 +1374,9 @@
   <data name="Auth_DidNotReceiveEmail" xml:space="preserve">
     <value>Didn't receive the confirmation email?</value>
   </data>
+  <data name="Auth_EnterSignupEmail" xml:space="preserve">
+    <value>Enter the email address you used during sign up.</value>
+  </data>
   <data name="Auth_ResendConfirmationEmailSent" xml:space="preserve">
     <value>If an account exists with this email, a new confirmation link has been sent. Please check your inbox and spam folder.</value>
   </data>

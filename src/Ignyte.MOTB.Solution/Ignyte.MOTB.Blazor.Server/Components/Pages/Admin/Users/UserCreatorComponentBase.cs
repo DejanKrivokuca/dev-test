@@ -270,7 +270,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 CreatedBy = await GetCurrentUser()
             };
 
-            await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser => $"/edituserpublic/{createdUser.Id}");
+            await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser => "/login");
         }
     }
 }

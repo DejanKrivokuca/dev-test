@@ -1374,6 +1374,9 @@
   <data name="Auth_DidNotReceiveEmail" xml:space="preserve">
     <value>Niste primili email za potvrdu?</value>
   </data>
+  <data name="Auth_EnterSignupEmail" xml:space="preserve">
+    <value>Unesite email adresu koju ste koristili prilikom registracije.</value>
+  </data>
   <data name="Auth_ResendConfirmationEmailSent" xml:space="preserve">
     <value>Ako nalog postoji sa ovom email adresom, novi link za potvrdu je poslat. Molimo proverite prijemno sanduče i spam folder.</value>
   </data>
