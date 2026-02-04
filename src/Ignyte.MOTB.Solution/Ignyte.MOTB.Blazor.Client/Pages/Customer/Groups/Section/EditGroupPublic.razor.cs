@@ -3,12 +3,14 @@ using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.DataAccess.Groups.Query;
+using Ignyte.MOTB.DataAccess.Settings.Model;
 using Ignyte.MOTB.DataAccess.Tournaments.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 
 using Microsoft.AspNetCore.Components;
 using Newtonsoft.Json;
+using System.Threading.Tasks;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 {
@@ -137,14 +139,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
                 if (vmGroupToTournament.Exception == null)
                 {
-                    NavigationManagerInstance
-                    .NavigateTo(
-                        NavigationManagerInstance
-                            .GetUriWithQueryParameters($"/customer/dashboard",
-                                new Dictionary<string, object?>
-                                {
-                                    ["successSave"] = true
-                                }));
+                    await GroupSaveNavigator(_currentOperation);
                 }
                 else
                 {
@@ -159,6 +154,33 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Logger.LogError(ex, "Error saving Group or GroupToTournament.");
                 WarningMessage = "An error occurred while saving. Please try again.";
                 TNS.ShowError(WarningMessage);
+            }
+        }
+
+        private async Task GroupSaveNavigator(PageOperation currentOperation)
+        {
+            switch (currentOperation)
+            {
+                case PageOperation.Add:
+                    await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.FetchAsync(vmGroupToTournament.Model.Key));
+                    NavigationManagerInstance.NavigateTo(
+                        NavigationManagerInstance.GetUriWithQueryParameters($"/customer/editgroup/{vmGroupToTournament.Model.TGroupKey}",
+                            new Dictionary<string, object?>
+                            {
+                                ["successCreate"] = true
+                            })
+                    );
+                    break;
+                case PageOperation.Edit:
+                default:
+                    NavigationManagerInstance.NavigateTo(
+                        NavigationManagerInstance.GetUriWithQueryParameters($"/customer/dashboard",
+                            new Dictionary<string, object?>
+                            {
+                                ["successSave"] = true
+                            })
+                    );
+                    break;
             }
         }
 

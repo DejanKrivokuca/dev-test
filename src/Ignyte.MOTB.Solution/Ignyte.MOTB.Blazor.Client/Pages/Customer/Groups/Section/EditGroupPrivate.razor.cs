@@ -171,14 +171,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
             switch (SelectedPricing)
             {
                 case Constants.StripeExtensions.Type.Free:
-                    // free → just go to dashboard
+                    // free → go to the created group dashboard
                     NavigationManagerInstance
                         .NavigateTo(
                             NavigationManagerInstance
-                                .GetUriWithQueryParameters($"/customer/dashboard",
+                                .GetUriWithQueryParameters($"/customer/editgroup/{vmGroupPrivate.Model.Key}",
                                     new Dictionary<string, object?>
                                     {
-                                        ["successSave"] = true
+                                        ["successCreate"] = true
                                     }));
                     break;
 

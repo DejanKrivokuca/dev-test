@@ -2334,6 +2334,9 @@
   <data name="Success_EntryCreated" xml:space="preserve">
     <value>Unos je uspešno kreiran</value>
   </data>
+  <data name="Success_CreatedGroup" xml:space="preserve">
+    <value>Grupa je uspešno kreirana</value>
+  </data>
   <data name="Success_JoinedGroup" xml:space="preserve">
     <value>Uspešno ste se pridružili grupi</value>
   </data>

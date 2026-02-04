@@ -9,21 +9,7 @@
 @* @rendermode InteractiveAuto *@
 @rendermode @(new InteractiveAutoRenderMode(prerender: false))
 @* @rendermode InteractiveServer *@
-
-@* @using Ignyte.MOTB.Blazor.Client.Components.CSLA *@
-@using Ignyte.MOTB.BusinessLayer.Groups
-@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
 @using Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
-
-
-@inject IDataPortal<GroupList> groupListPortal
-
-@inject IDataPortal<GroupToTournament> groupToTournamentPortal
-@inject ViewModel<GroupToTournament> vmGroupToTournament
-
-@inject IDataPortal<Group> groupCreatePortal
-@inject ViewModel<Group> vmGroup
-
 @inject ILogger<CreateGroup> Logger
 
 <PageTitle>@Localizer["Group_CreateGroup"]</PageTitle>
@@ -38,14 +24,14 @@
         </h4>
     </StaticText>
 }
-else if (vmGroup.Model == null || vmGroupToTournament.Model == null)
+@* else if (vmGroup.Model == null || vmGroupToTournament.Model == null)
 {
     <StaticText>
         <h4>
             <p>@Localizer["Loading_GroupData"]</p>
         </h4>
     </StaticText>
-}
+} *@
 else
 {
     <TelerikRootComponent>

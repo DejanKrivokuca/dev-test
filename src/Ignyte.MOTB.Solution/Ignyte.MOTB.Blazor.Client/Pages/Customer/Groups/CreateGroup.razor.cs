@@ -10,31 +10,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 {
     public partial class CreateGroup : CustomComponentBase
     {
-        [Parameter]
-        public Guid? Key { get; set; }
-
-        public List<Group> listGroups = new List<Group>();
-        public List<Tournament> listTournaments = new List<Tournament>();
-        public List<GroupToTournament> groupToTournament = new List<GroupToTournament>();
-        
         public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
-        private async Task DeleteGroup(Guid? key)
-        {
-            if (CurrentGroupState == GroupState.Public)
-            {
-                if (key == null) return;
-                vmGroupToTournament.Model.Delete();
-                await vmGroupToTournament.SaveAsync();
-            }
-            else
-            {
-                if (key == null) return;
-                vmGroup.Model.Delete();
-                await vmGroup.SaveAsync();
-            }                
-        }
 
         public enum GroupState { Public, Private }
 
@@ -51,30 +29,18 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
             _renderMode = localRenderMode.ToString();
 
-            vmGroupToTournament.Saved += () => NavigationManagerInstance.NavigateTo("/customer/dashboard");
-            vmGroupToTournament.ModelPropertyChanged += async (s, e) => await InvokeAsync(() => StateHasChanged());
-
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
-
-                listGroups = (await groupListPortal.FetchAsync()).ToList();
-
-                await vmGroup.RefreshAsync(() => groupCreatePortal.CreateAsync());
-                await vmGroupToTournament.RefreshAsync(() => groupToTournamentPortal.CreateAsync());
             }
         }
 
         public void PublicChecked()
         {
-            vmGroupToTournament.Model.IsPublic = true;
-            vmGroup.Model.IsPublic = false;
             CurrentGroupState = GroupState.Public;
         }
         public void PrivateChecked()
         {
-            vmGroupToTournament.Model.IsPublic = false;
-            vmGroup.Model.IsPublic = true;
             CurrentGroupState = GroupState.Private;
         }
 

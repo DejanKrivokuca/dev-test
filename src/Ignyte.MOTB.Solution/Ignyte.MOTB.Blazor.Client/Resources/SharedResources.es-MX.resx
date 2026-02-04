@@ -2334,6 +2334,9 @@
   <data name="Success_EntryCreated" xml:space="preserve">
     <value>Entrada creada exitosamente</value>
   </data>
+  <data name="Success_CreatedGroup" xml:space="preserve">
+    <value>Grupo creado exitosamente</value>
+  </data>
   <data name="Success_JoinedGroup" xml:space="preserve">
     <value>Grupo unido exitosamente</value>
   </data>

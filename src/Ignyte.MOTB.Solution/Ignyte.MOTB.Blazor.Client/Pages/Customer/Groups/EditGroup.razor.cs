@@ -47,6 +47,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         [SupplyParameterFromQuery(Name = "successSave")]
         public bool SuccessSave { get; set; } = false;
 
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "successCreate")]
+        public bool SuccessCreate { get; set; } = false;
+
         // Stripe session ID for post-checkout redirect lookup
         [Parameter]
         [SupplyParameterFromQuery(Name = "session_id")]
@@ -230,7 +234,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         private async Task NotifyWithNavigate()
         {
             // Check all relevant flags at once
-            if (SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success || PaymentCancelled)
+            if (SuccessCreate || SuccessSave || Subscribed || OneTimeFeePaid || AlreadyJoined || Success || PaymentCancelled)
             {
                 ShowNotifications();
 
@@ -313,6 +317,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// </summary>
         private void ShowNotifications()
         {
+            if (SuccessCreate)
+            {
+                TNS.ShowSuccess(Localizer["Success_CreatedGroup"]);
+            }
+
             if (SuccessSave)
             {
                 TNS.ShowSuccess("Successfully joined group");
