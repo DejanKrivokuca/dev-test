@@ -893,14 +893,27 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 await TGroupToUser.DeleteAsync(new TGroupToUserPrimaryKey(g2u.Key!.Value));
             }
 
-            // Delete group invitations
+            // Delete group invitations by TIdentityUserId
             var groupInvites = await TGroupUserInvite.SelectByFieldAsync("TIdentityUserId", userId);
             foreach (var invite in groupInvites)
             {
                 await TGroupUserInvite.DeleteAsync(new TGroupUserInvitePrimaryKey(invite.Key!.Value));
             }
-            _logger.LogDebug("Deleted group relationships (Memberships: {Memberships}, Invites: {Invites}) for user {UserId}",
-                groupToUsers.Count, groupInvites.Count, userId);
+
+            // MOTB-12691: Also delete invites by Email (for invites created before user registered)
+            var emailInvitesDeleted = 0;
+            if (!string.IsNullOrEmpty(user.Email))
+            {
+                var emailInvites = await TGroupUserInvite.SelectByFieldAsync("Email", user.Email);
+                foreach (var invite in emailInvites)
+                {
+                    await TGroupUserInvite.DeleteAsync(new TGroupUserInvitePrimaryKey(invite.Key!.Value));
+                    emailInvitesDeleted++;
+                }
+            }
+
+            _logger.LogDebug("Deleted group relationships (Memberships: {Memberships}, Invites by ID: {InvitesById}, Invites by Email: {InvitesByEmail}) for user {UserId}",
+                groupToUsers.Count, groupInvites.Count, emailInvitesDeleted, userId);
 
             if (!useUserManager)
             {

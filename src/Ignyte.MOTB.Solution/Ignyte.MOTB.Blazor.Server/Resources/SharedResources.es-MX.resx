@@ -210,6 +210,9 @@
   <data name="Auth_LoginNow" xml:space="preserve">
     <value>Inicie sesión ahora</value>
   </data>
+  <data name="Login_InviteRedirect_Message" xml:space="preserve">
+    <value>Su cuenta para {0} ya existe. Inicie sesión para unirse al grupo.</value>
+  </data>
   <data name="Nav_Tournaments" xml:space="preserve">
     <value>Torneos</value>
   </data>

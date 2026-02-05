@@ -90,8 +90,9 @@ BEGIN
 				GUI.CreatedBy,
 				GUI.LastUpdatedBy,
 				GUI.Source,
-				ROW_NUMBER() OVER(PARTITION BY GUI.Email ORDER BY GUI.InvitationDate DESC) AS rn,
-				COUNT(*) OVER(PARTITION BY GUI.Email) AS TotalNumber
+				ROW_NUMBER() OVER(PARTITION BY GUI.Email, GUI.TGroupKey ORDER BY GUI.InvitationDate DESC) AS rn,
+				-- MOTB-12691: Count per Email AND TGroupKey, not just Email
+				COUNT(*) OVER(PARTITION BY GUI.Email, GUI.TGroupKey) AS TotalNumber
 			FROM [TGroupUserInvite] AS GUI
             WHERE GUI.IsAccepted = 0
 		)

@@ -115,9 +115,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 if (dbIdentityUser != null)
                 {
+                    // MOTB-12691: Filter by both Email AND TGroupKey to only mark the specific group's invite as accepted
                     var dbGroupUserInvitations =
-                        await TGroupUserInvite.SelectAllAsync(builder => builder.Where(TGroupUserInviteFields.Email, Operator.Equal,
-                            dbIdentityUser.Email));
+                        await TGroupUserInvite.SelectAllAsync(builder => builder
+                            .Where(TGroupUserInviteFields.Email, Operator.Equal, dbIdentityUser.Email)
+                            .And(TGroupUserInviteFields.TGroupKey, Operator.Equal, groupToUser.TGroupKey));
 
                     if (dbGroupUserInvitations.Any())
                     {

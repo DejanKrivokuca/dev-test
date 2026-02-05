@@ -28,6 +28,13 @@
                                 <h5>@Localizer["Auth_Login"]</h5>
                             </div>
                             <StatusMessage MessageData="@MessageData" />
+                            @if (InviteRedirect)
+                            {
+                                <div class="alert alert-info mb-3" role="alert">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    @(string.Format(Localizer["Login_InviteRedirect_Message"].Value, InviteEmail ?? ""))
+                                </div>
+                            }
                             <EditForm Model="loginModel" OnValidSubmit="LoginUser" FormName="loginform" class="login-form">
                                 <DataAnnotationsValidator />
                                 <ValidationSummary />

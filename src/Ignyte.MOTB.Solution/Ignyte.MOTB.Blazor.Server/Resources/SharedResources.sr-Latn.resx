@@ -210,6 +210,9 @@
   <data name="Auth_LoginNow" xml:space="preserve">
     <value>Prijavite se sada</value>
   </data>
+  <data name="Login_InviteRedirect_Message" xml:space="preserve">
+    <value>Vaš nalog za {0} već postoji. Prijavite se da biste pristupili grupi.</value>
+  </data>
   <data name="Nav_Tournaments" xml:space="preserve">
     <value>Turniri</value>
   </data>

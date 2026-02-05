@@ -19,6 +19,19 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         [SupplyParameterFromQuery(Name = "successSave")]
         public bool SuccessSave { get; set; } = false;
 
+        /// <summary>
+        /// Indicates if user was redirected from signup page because account already exists
+        /// </summary>
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "inviteRedirect")]
+        public bool InviteRedirect { get; set; } = false;
+
+        /// <summary>
+        /// Email address from the invite link (shown in redirect message)
+        /// </summary>
+        [Parameter]
+        [SupplyParameterFromQuery(Name = "inviteEmail")]
+        public string? InviteEmail { get; set; }
 
         private string? returnUrl;
         public bool IsInteractive { get; set; }
