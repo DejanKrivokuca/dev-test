@@ -34,13 +34,20 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         public async Task ClickSave()
         {
+            var nameExist = await CheckIfNameExist(vmGroupToTournament.Model.Name ?? string.Empty);
             var shortNameExist = await CheckIfShortNameExist(vmGroupToTournament.Model.ShortName ?? string.Empty);
 
             vmGroupToTournament.Model.IsPublic = true;
+            if (nameExist)
+            {
+                Logger.LogError("The Group Name '{GroupName}' already exists.", vmGroupToTournament.Model.Name);
+                TNS.ShowError(string.Format(Localizer["Error_GroupNameDuplicate"], vmGroupToTournament.Model.Name));
+                return;
+            }
             if (shortNameExist)
             {
-                Logger.LogError("The ShortName: {ExceptionObject}", vmGroupToTournament.Model.ShortName);
-                TNS.ShowError($"The ShortName '{vmGroupToTournament.Model.ShortName}' already exists.");
+                Logger.LogError("The Group Short Name '{GroupShortName}' already exists.", vmGroupToTournament.Model.ShortName);
+                TNS.ShowError(string.Format(Localizer["Error_GroupShortNameDuplicate"], vmGroupToTournament.Model.ShortName));
                 return;
             }
 
@@ -98,6 +105,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 Skip = 0,
                 Take = int.MaxValue,
                 ShortNameExactSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfNameExist(string name)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                NameExactSearchTerm = name,
             };
 
             string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);

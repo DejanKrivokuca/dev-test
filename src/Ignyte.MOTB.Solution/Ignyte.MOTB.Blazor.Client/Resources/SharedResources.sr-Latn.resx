@@ -3996,6 +3996,12 @@
   <data name="Error_GroupDoesNotExist" xml:space="preserve">
     <value>Grupa ne postoji</value>
   </data>
+  <data name="Error_GroupShortNameDuplicate" xml:space="preserve">
+    <value>Kratki naziv grupe '{0}' već postoji.</value>
+  </data>
+  <data name="Error_GroupNameDuplicate" xml:space="preserve">
+    <value>Naziv grupe '{0}' već postoji.</value>
+  </data>
   <data name="Email_Subject_JoinGroup" xml:space="preserve">
     <value>ENVIRONMENT_TITLE - Zahtev za pridruživanje grupi</value>
   </data>

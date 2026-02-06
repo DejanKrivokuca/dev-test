@@ -1218,6 +1218,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (groupListQueryPageObject.NameExactSearchTerm.IsNullOrEmpty() is false)
+            {
+                var dbWhere = $"({TGroupFields.Name} = '{groupListQueryPageObject.NameExactSearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             if (groupListQueryPageObject.IsPublicSearchTerm.IsNullOrEmpty() is false)
             {
                 if (groupListQueryPageObject.IsPublicSearchTerm == "Public")

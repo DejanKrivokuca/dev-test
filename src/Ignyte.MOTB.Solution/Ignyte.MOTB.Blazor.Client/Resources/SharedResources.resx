@@ -3996,6 +3996,12 @@
   <data name="Error_GroupDoesNotExist" xml:space="preserve">
     <value>Group does not exist</value>
   </data>
+  <data name="Error_GroupShortNameDuplicate" xml:space="preserve">
+    <value>The Group Short Name '{0}' already exists.</value>
+  </data>
+  <data name="Error_GroupNameDuplicate" xml:space="preserve">
+    <value>The Group Name '{0}' already exists.</value>
+  </data>
   <data name="Email_Subject_JoinGroup" xml:space="preserve">
     <value>ENVIRONMENT_TITLE - Join Our Group Request</value>
   </data>

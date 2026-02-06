@@ -57,31 +57,44 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         {
             if (SelectedPricing == Constants.StripeExtensions.Type.PerTournamentPerGameTypeFee)
             {
+                var nameExist = await CheckIfNameExist(vmGroupPrivateJoinToTournament.Model.Name ?? string.Empty);
                 var shortNameExist = await CheckIfShortNameExist(vmGroupPrivateJoinToTournament.Model.ShortName ?? string.Empty);
 
                 vmGroupPrivateJoinToTournament.Model.IsPublic = false;
+                if (nameExist)
+                {
+                    WarningMessage = string.Format(Localizer["Error_GroupNameDuplicate"], vmGroupPrivateJoinToTournament.Model.Name);
+                    TNS.ShowError(WarningMessage);
+                    Logger.LogError("The Group Name '{GroupName}' already exists.", vmGroupPrivateJoinToTournament.Model.Name);
+                    return;
+                }
                 if (shortNameExist)
                 {
-                    WarningMessage =
-                        $"The ShortName '{vmGroupPrivateJoinToTournament.Model.ShortName}' already exists.";
+                    WarningMessage = string.Format(Localizer["Error_GroupShortNameDuplicate"], vmGroupPrivateJoinToTournament.Model.ShortName);
                     TNS.ShowError(WarningMessage);
-                    Logger.LogError("The ShortName '{ExceptionObject}' already exists.",
-                        vmGroupPrivateJoinToTournament.Model.ShortName);
+                    Logger.LogError("The Group Short Name '{GroupShortName}' already exists.", vmGroupPrivateJoinToTournament.Model.ShortName);
                     return;
                 }
             }
             else
             {
+                var nameExist = await CheckIfNameExist(vmGroupPrivate.Model.Name ?? string.Empty);
                 var shortNameExist = await CheckIfShortNameExist(vmGroupPrivate.Model.ShortName ?? string.Empty);
-                
+
                 vmGroupPrivate.Model.IsPublic = false;
 
+                if (nameExist)
+                {
+                    WarningMessage = string.Format(Localizer["Error_GroupNameDuplicate"], vmGroupPrivate.Model.Name);
+                    TNS.ShowError(WarningMessage);
+                    Logger.LogError("The Group Name '{GroupName}' already exists.", vmGroupPrivate.Model.Name);
+                    return;
+                }
                 if (shortNameExist)
                 {
-                    WarningMessage = $"The ShortName '{vmGroupPrivate.Model.ShortName}' already exists.";
+                    WarningMessage = string.Format(Localizer["Error_GroupShortNameDuplicate"], vmGroupPrivate.Model.ShortName);
                     TNS.ShowError(WarningMessage);
-                    Logger.LogError("The ShortName '{ExceptionObject}' already exists.",
-                        vmGroupPrivate.Model.ShortName);
+                    Logger.LogError("The Group Short Name '{GroupShortName}' already exists.", vmGroupPrivate.Model.ShortName);
                     return;
                 }
             }
@@ -156,6 +169,25 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 Skip = 0,
                 Take = int.MaxValue,
                 ShortNameExactSearchTerm = shortName,
+            };
+
+            string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);
+            var totalCount = (await readOnlyGroupListTotalCountPortal.FetchAsync(jsonData)).TotalCount;
+            return totalCount > 0;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private async Task<bool> CheckIfNameExist(string name)
+        {
+            var groupListQueryPageObject = new GroupListQueryPageObject()
+            {
+                Skip = 0,
+                Take = int.MaxValue,
+                NameExactSearchTerm = name,
             };
 
             string jsonData = JsonConvert.SerializeObject(groupListQueryPageObject);

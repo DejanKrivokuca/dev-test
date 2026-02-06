@@ -3994,7 +3994,13 @@
     <value>Courriel du membre</value>
   </data>
   <data name="Error_GroupDoesNotExist" xml:space="preserve">
-    <value>Le groupe n’existe pas</value>
+    <value>Le groupe n'existe pas</value>
+  </data>
+  <data name="Error_GroupShortNameDuplicate" xml:space="preserve">
+    <value>Le nom abrégé du groupe '{0}' existe déjà.</value>
+  </data>
+  <data name="Error_GroupNameDuplicate" xml:space="preserve">
+    <value>Le nom du groupe '{0}' existe déjà.</value>
   </data>
   <data name="Email_Subject_JoinGroup" xml:space="preserve">
     <value>ENVIRONMENT_TITLE  - Demande pour rejoindre le groupe</value>
