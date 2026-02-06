@@ -204,6 +204,7 @@ builder.Services.AddTransient<CookieEvents>();
 builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
 builder.Services.AddScoped<IContactUsService, ContactUsService>();
 builder.Services.AddScoped<IMapService, MapService>();
+builder.Services.AddScoped<IStripeService, StripeService>();
 builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
 
 

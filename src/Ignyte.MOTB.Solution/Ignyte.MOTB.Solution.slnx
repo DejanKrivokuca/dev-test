@@ -16,4 +16,5 @@
   <Project Path="Ignyte.MOTB.DataLayer/Ignyte.MOTB.DataLayer.csproj" />
   <Project Path="Ignyte.MOTB.RazorComponents/Ignyte.MOTB.RazorComponents.csproj" />
   <Project Path="Ignyte.MOTB.UnitTests/Ignyte.MOTB.UnitTests.csproj" />
+  <Project Path="Ignyte.MOTB.Blazor.Server.Tests/Ignyte.MOTB.Blazor.Server.Tests.csproj" />
 </Solution>
