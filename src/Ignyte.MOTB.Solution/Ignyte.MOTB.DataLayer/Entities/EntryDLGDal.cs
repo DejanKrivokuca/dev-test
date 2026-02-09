@@ -487,14 +487,20 @@ namespace Ignyte.MOTB.DataLayer.Entities
             {
                 case EntityConstants.Entry.Type.Fantasy:
                 {
-                    var dbWinners = TFantasyEntry.SelectWinnersForEntry(item.Key);
-                    dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
+                    var dbTeams = TFantasyEntry.SelectDraftedTeamsForEntry(item.Key);
+                    dbPackedWinners = string.Join("|", dbTeams.Select(t => t.TeamName.Trim()));
                     break;
                 }
                 case EntityConstants.Entry.Type.Traditional:
                 {
-                    var dbWinners = TTraditionalEntry.SelectWinnersForEntry(item.Key);
-                    dbPackedWinners = string.Join("|", dbWinners.Select(winner => winner.WinnerTeamName.Trim()));
+                    var dbTeams = TTraditionalEntry.SelectFinalPickForEntry(item.Key);
+                    dbPackedWinners = string.Join("|", dbTeams.Select(t => t.TeamName.Trim()));
+                    break;
+                }
+                case EntityConstants.Entry.Type.RandomPick:
+                {
+                    var dbTeams = TRandomPickEntry.SelectPickedTeamForEntry(item.Key);
+                    dbPackedWinners = string.Join("|", dbTeams.Select(t => t.TeamName.Trim()));
                     break;
                 }
             }

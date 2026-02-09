@@ -511,6 +511,52 @@ namespace Ignyte.MOTB.DataLayer
             dh.Dispose();
             return list;
         }
+
+        /// <summary>
+        /// This method will return the final pick (winner of highest round game) for the selected traditional entry
+        /// </summary>
+        /// <param name="traditionalEntryKey" type="Guid">Traditional entry key</param>
+        /// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+        ///
+        /// <returns>List of team key and name tuples</returns>
+        ///
+        /// <remarks>
+        ///
+        /// <RevisionHistory>
+        /// Author				Date			                    Description
+        /// Claude				02-09-2026 09:00:00 AM				Created function
+        ///
+        /// </RevisionHistory>
+        ///
+        /// </remarks>
+        ///
+        public static List<(Guid TeamKey, string TeamName)> SelectFinalPickForEntry(Guid traditionalEntryKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+
+            dh.AddParameter("@TraditionalEntryKey", traditionalEntryKey);
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var list = new List<(Guid TeamKey, string TeamName)>();
+
+            var executionResult = dh.ExecuteReader("usp_TTraditionalEntry_GetFinalPick", System.Data.CommandType.StoredProcedure);
+            var reader = executionResult.Result!;
+            var ordKey = reader.GetOrdinal("TeamKey");
+            var ordName = reader.GetOrdinal("TeamName");
+
+            while (reader.Read())
+            {
+                var key = reader.GetGuid(ordKey);
+                var name = reader.GetString(ordName);
+                list.Add(new ValueTuple<Guid, string>(key, name));
+            }
+
+            reader.Close();
+            dh.Dispose();
+            return list;
+        }
+
         #endregion
 
         #region Methods (Private)

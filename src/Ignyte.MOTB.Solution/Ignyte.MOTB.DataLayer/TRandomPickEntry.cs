@@ -403,8 +403,160 @@ namespace Ignyte.MOTB.DataLayer
             }
 			
 		}
+
+		/// <summary>
+		/// This method will return winning teams for the selected random pick entry (only if the picked team won in the master bracket)
+		/// </summary>
+		/// <param name="randomPickEntryKey" type="Guid">Random pick entry key</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>List of winner team key and name tuples</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// Claude				02-05-2026 09:00:00 AM				Created function
+		///
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static List<(Guid WinnerTeamKey, string WinnerTeamName)> SelectWinnersForEntry(Guid randomPickEntryKey, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+
+			dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+
+			// Pass the specified field and its value to the stored procedure.
+			dh.AddParameter("@RandomPickEntryKey", randomPickEntryKey);
+
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+			var list = new List<(Guid WinnerTeamKey, string WinnerTeamName)>();
+
+			var executionResult = dh.ExecuteReader("usp_TRandomPickEntry_GetWinnerTeamsUnique", System.Data.CommandType.StoredProcedure);
+			var reader = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			var ordKey = reader.GetOrdinal("WinnerTeamKey");
+			var ordName = reader.GetOrdinal("WinnerTeamName");
+
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+
+			while (reader.Read())
+			{
+				var key = reader.GetGuid(ordKey);
+				var name = reader.GetString(ordName);
+				list.Add(new ValueTuple<Guid, string>(key, name));
+			}
+
+			reader.CloseAsync();
+			dh.Dispose();
+			return list;
+		}
+
+		/// <summary>
+		/// This method will asynchronously return winning teams for the selected random pick entry (only if the picked team won in the master bracket)
+		/// </summary>
+		/// <param name="randomPickEntryKey" type="Guid">Random pick entry key</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>List of winner team key and name tuples</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// Claude				02-05-2026 09:00:00 AM				Created function
+		///
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static async Task<List<(Guid WinnerTeamKey, string WinnerTeamName)>> SelectWinnersForEntryAsync(Guid randomPickEntryKey, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+
+			dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+
+			// Pass the specified field and its value to the stored procedure.
+			dh.AddParameter("@RandomPickEntryKey", randomPickEntryKey);
+
+			// The parameter '@dlgErrorCode' will contain the status after execution of the stored procedure.
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+			var list = new List<(Guid WinnerTeamKey, string WinnerTeamName)>();
+
+			var executionResult = await dh.ExecuteReaderAsync("usp_TRandomPickEntry_GetWinnerTeamsUnique", System.Data.CommandType.StoredProcedure);
+			var reader = executionResult.Result!;
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+			var ordKey = reader.GetOrdinal("WinnerTeamKey");
+			var ordName = reader.GetOrdinal("WinnerTeamName");
+
+			wasExecutionSuccessful = executionResult.WasSuccessful;
+
+			while (await reader.ReadAsync())
+			{
+				var key = reader.GetGuid(ordKey);
+				var name = reader.GetString(ordName);
+				list.Add(new ValueTuple<Guid, string>(key, name));
+			}
+
+			await reader.CloseAsync();
+			dh.Dispose();
+			return list;
+		}
+
+		/// <summary>
+		/// This method will return the picked team for the selected random pick entry (regardless of master bracket results)
+		/// </summary>
+		/// <param name="randomPickEntryKey" type="Guid">Random pick entry key</param>
+		/// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+		///
+		/// <returns>List of team key and name tuples</returns>
+		///
+		/// <remarks>
+		///
+		/// <RevisionHistory>
+		/// Author				Date			                    Description
+		/// Claude				02-09-2026 09:00:00 AM				Created function
+		///
+		/// </RevisionHistory>
+		///
+		/// </remarks>
+		///
+		public static List<(Guid TeamKey, string TeamName)> SelectPickedTeamForEntry(Guid randomPickEntryKey, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+			dh.CommandTimeOut = CommandTimeOut;
+
+			dh.AddParameter("@RandomPickEntryKey", randomPickEntryKey);
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+			var list = new List<(Guid TeamKey, string TeamName)>();
+
+			var executionResult = dh.ExecuteReader("usp_TRandomPickEntry_GetPickedTeam", System.Data.CommandType.StoredProcedure);
+			var reader = executionResult.Result!;
+			var ordKey = reader.GetOrdinal("TeamKey");
+			var ordName = reader.GetOrdinal("TeamName");
+
+			while (reader.Read())
+			{
+				var key = reader.GetGuid(ordKey);
+				var name = reader.GetString(ordName);
+				list.Add(new ValueTuple<Guid, string>(key, name));
+			}
+
+			reader.Close();
+			dh.Dispose();
+			return list;
+		}
+
 		#endregion
-		
+
 		#region Methods (Private)
 
 		#endregion

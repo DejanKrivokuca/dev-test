@@ -108,7 +108,7 @@ else
                                 <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" />
                                 <PropertyColumn Property="@(p => p.Type)" Title="@Type" class="align-middle text-start name-width" Sortable="true"/>
                                 <TemplateColumn Context="entry" class="align-middle text-start name-width" Title="@Localizer["Table_Winners"]">
-                                    @if (entry is { Type: Constants.Entry.Name.Fantasy or Constants.Entry.Name.Traditional })
+                                    @if (entry is { Type: Constants.Entry.Name.Fantasy or Constants.Entry.Name.Traditional or Constants.Entry.Name.RandomPickNoSpace })
                                     {
                                         var winnerList = entry.PackedWinnerList?.Split("|");
                                         @if (winnerList != null)

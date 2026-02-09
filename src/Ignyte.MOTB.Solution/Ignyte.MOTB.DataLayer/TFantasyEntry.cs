@@ -515,6 +515,51 @@ namespace Ignyte.MOTB.DataLayer
             return list;
         }
 
+        /// <summary>
+        /// This method will return all drafted teams for the selected fantasy entry (regardless of master bracket results)
+        /// </summary>
+        /// <param name="fantasyEntryKey" type="Guid">Fantasy entry key</param>
+        /// <param name="databaseHelper" type="DatabaseHelper">if needed DatabaseHelper object to use</param>
+        ///
+        /// <returns>List of team key and name tuples</returns>
+        ///
+        /// <remarks>
+        ///
+        /// <RevisionHistory>
+        /// Author				Date			                    Description
+        /// Claude				02-09-2026 09:00:00 AM				Created function
+        ///
+        /// </RevisionHistory>
+        ///
+        /// </remarks>
+        ///
+        public static List<(Guid TeamKey, string TeamName)> SelectDraftedTeamsForEntry(Guid fantasyEntryKey, DatabaseHelper? databaseHelper = null)
+        {
+            DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+            dh.CommandTimeOut = CommandTimeOut;
+
+            dh.AddParameter("@FantasyEntryKey", fantasyEntryKey);
+            dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+            var list = new List<(Guid TeamKey, string TeamName)>();
+
+            var executionResult = dh.ExecuteReader("usp_TFantasyEntry_GetDraftedTeams", System.Data.CommandType.StoredProcedure);
+            var reader = executionResult.Result!;
+            var ordKey = reader.GetOrdinal("TeamKey");
+            var ordName = reader.GetOrdinal("TeamName");
+
+            while (reader.Read())
+            {
+                var key = reader.GetGuid(ordKey);
+                var name = reader.GetString(ordName);
+                list.Add(new ValueTuple<Guid, string>(key, name));
+            }
+
+            reader.Close();
+            dh.Dispose();
+            return list;
+        }
+
         #endregion
 
         #region Methods (Private)

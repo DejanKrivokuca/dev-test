@@ -37,6 +37,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 public const string Traditional = "Traditional";
                 public const string Fantasy = "Fantasy";
                 public const string RandomPick = "Random Pick";
+                public const string RandomPickNoSpace = "RandomPick";
             }
         }
 
@@ -192,7 +193,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             public const string CookieName = ".MOTB.Culture";
         }
 
-        public struct Banners 
+        public struct Banners
         {
             public static string DefaultBannerImage = "default/Default-Banner.jpg";
             public static string DefaultBannerCSSClass = "default-banner";

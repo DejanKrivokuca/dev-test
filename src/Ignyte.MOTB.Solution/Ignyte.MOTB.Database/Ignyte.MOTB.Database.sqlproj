@@ -1090,6 +1090,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_Name.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_SelectByUQ_TGroup_ShortName.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TGroup_Update.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_GetWinnerTeamsUnique.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_GetFinalPick.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_GetPickedTeam.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_GetDraftedTeams.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />
