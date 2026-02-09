@@ -3,6 +3,7 @@
     [TOfficialTournamentToGameTypeKey] UNIQUEIDENTIFIER NOT NULL,
     [TTraditionalEntryKey]             UNIQUEIDENTIFIER NULL,
     [TFantasyEntryKey]                 UNIQUEIDENTIFIER NULL,
+    [TRandomPickEntryKey]              UNIQUEIDENTIFIER NULL,
     [TIdentityUserId]                  UNIQUEIDENTIFIER NOT NULL,
     [EntryName]                        NVARCHAR (50)    NOT NULL,
     [TournamentName]                   NVARCHAR (125)   NOT NULL,
@@ -20,7 +21,8 @@
     CONSTRAINT [FK_TLeaderboardRecord_TFantasyEntry] FOREIGN KEY ([TFantasyEntryKey]) REFERENCES [dbo].[TFantasyEntry] ([Key]),
     CONSTRAINT [FK_TLeaderboardRecord_TIdentityUser] FOREIGN KEY ([TIdentityUserId]) REFERENCES [dbo].[TIdentityUser] ([Id]),
     CONSTRAINT [FK_TLeaderboardRecord_TOfficialTournamentToGameType] FOREIGN KEY ([TOfficialTournamentToGameTypeKey]) REFERENCES [dbo].[TOfficialTournamentToGameType] ([Key]),
-    CONSTRAINT [FK_TLeaderboardRecord_TTraditionalEntry] FOREIGN KEY ([TTraditionalEntryKey]) REFERENCES [dbo].[TTraditionalEntry] ([Key])
+    CONSTRAINT [FK_TLeaderboardRecord_TTraditionalEntry] FOREIGN KEY ([TTraditionalEntryKey]) REFERENCES [dbo].[TTraditionalEntry] ([Key]),
+    CONSTRAINT [FK_TLeaderboardRecord_TRandomPickEntry] FOREIGN KEY ([TRandomPickEntryKey]) REFERENCES [dbo].[TRandomPickEntry] ([Key])
 );
 
 
@@ -43,3 +45,7 @@ GO
 CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TFantasyEntryKey]
     ON [dbo].[TLeaderboardRecord]([TFantasyEntryKey] ASC);
 
+
+GO
+CREATE NONCLUSTERED INDEX [IDX_TLeaderboardRecord_TRandomPickEntryKey]
+    ON [dbo].[TLeaderboardRecord]([TRandomPickEntryKey] ASC);

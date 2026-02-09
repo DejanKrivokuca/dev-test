@@ -2,14 +2,15 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TLeaderboardRecord_Insert
 						
-AUTHOR	:	Ignyte.Software © 2011 (DLG 5.0.14.3)
-DATE	:	1/13/2025 5:03:49 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/6/2026 12:23:20 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TOfficialTournamentToGameTypeKey uniqueidentifier  
 		@TTraditionalEntryKey uniqueidentifier = null  
 		@TFantasyEntryKey uniqueidentifier = null  
+		@TRandomPickEntryKey uniqueidentifier = null  
 		@TIdentityUserId uniqueidentifier  
 		@EntryName nvarchar(50)  
 		@TournamentName nvarchar(125)  
@@ -36,6 +37,7 @@ CREATE PROCEDURE [dbo].[gsp_TLeaderboardRecord_Insert]
 @TOfficialTournamentToGameTypeKey uniqueidentifier , 
 @TTraditionalEntryKey uniqueidentifier = null , 
 @TFantasyEntryKey uniqueidentifier = null , 
+@TRandomPickEntryKey uniqueidentifier = null , 
 @TIdentityUserId uniqueidentifier , 
 @EntryName nvarchar(50) , 
 @TournamentName nvarchar(125) , 
@@ -79,16 +81,16 @@ SET @PossiblePoints = ISNULL(@PossiblePoints, ((0)));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
+	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TRandomPickEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
+	VALUES ( DEFAULT,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
+	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TRandomPickEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
+	VALUES ( @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
 ELSE
-	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
-	VALUES ( @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
+	INSERT INTO [dbo].[TLeaderboardRecord]( [Key],[TOfficialTournamentToGameTypeKey],[TTraditionalEntryKey],[TFantasyEntryKey],[TRandomPickEntryKey],[TIdentityUserId],[EntryName],[TournamentName],[Username],[Points],[Position],[DateLastUpdated],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[PossiblePoints] )
+	VALUES ( @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints )
 
 
 -- Get the Error Code for the statment just executed

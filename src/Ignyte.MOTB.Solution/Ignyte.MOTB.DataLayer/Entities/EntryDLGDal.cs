@@ -162,6 +162,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                 dbEntryDTO.Rank = leaderboardForFantasyEntry.Position;
                             }
                             break;
+                        case "RandomPick":
+                            var leaderboardForRandomPickEntry = TLeaderboardRecord.SelectAllByForeignKeyTRandomPickEntryKey(new TRandomPickEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
+                            if (leaderboardForRandomPickEntry != null)
+                            {
+                                dbEntryDTO.Points = leaderboardForRandomPickEntry.Points;
+                                dbEntryDTO.PossiblePoints = leaderboardForRandomPickEntry.PossiblePoints ?? 0;
+                                dbEntryDTO.Rank = leaderboardForRandomPickEntry.Position;
+                            }
+                            break;
                         default:
                             break;
                     }

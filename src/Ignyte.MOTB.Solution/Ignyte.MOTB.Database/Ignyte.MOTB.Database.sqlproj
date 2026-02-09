@@ -1094,6 +1094,11 @@
     <Build Include="dbo\Stored Procedures\usp_TTraditionalEntry_GetFinalPick.sql" />
     <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_GetPickedTeam.sql" />
     <Build Include="dbo\Stored Procedures\usp_TFantasyEntry_GetDraftedTeams.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_SelectOneWithTLeaderboardRecordPerRoundsUsingTLeaderboardRecordKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_SelectAllCountByForeignKeyTRandomPickEntryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_SelectAllByForeignKeyTRandomPickEntryKeyPaged.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_SelectAllByForeignKeyTRandomPickEntryKey.sql" />
+    <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_DeleteAllByForeignKeyTRandomPickEntryKey.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

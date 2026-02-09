@@ -264,5 +264,79 @@ declare @FantasyTeam_loopExit  bit
 
 	DEALLOCATE FantasyEntry_Cursor;
 
+declare @RandomPickEntryKey uniqueidentifier
+declare @RandomPickEntryName varchar(100)
+declare @RandomPickTeamKey uniqueidentifier
+declare @RandomPickPossiblePoints integer
+declare @leaderboardKeyRP uniqueidentifier
+
+----- ********** Random Pick entry possible points
+	DECLARE RandomPickEntry_Cursor CURSOR
+	FOR
+	SELECT RPE.[Key], RPE.[Name], RPE.TTeamKey
+	FROM [TRandomPickEntry] as RPE
+	where RPE.TGroupToTournamentKey in (SELECT GT.[Key] FROM [TGroupToTournament] as GT where GT.TTournamentKey = @tournamentKey)
+
+	OPEN RandomPickEntry_Cursor;
+	FETCH NEXT
+	FROM RandomPickEntry_Cursor
+	INTO @RandomPickEntryKey, @RandomPickEntryName, @RandomPickTeamKey
+
+	SET @Outer_loop = @@FETCH_STATUS
+
+	WHILE @Outer_loop = 0
+	BEGIN
+		set @RandomPickPossiblePoints = 0
+
+		DECLARE MasterBracketGames_Cursor CURSOR
+		FOR
+		SELECT MBG.[Key] FROM [TGame] as MBG
+		where MBG.TBracketKey = @masterBracketKey
+		order by MBG.RoundNumber asc, MBG.GameNumber asc
+
+		OPEN MasterBracketGames_Cursor;
+		FETCH NEXT
+		FROM MasterBracketGames_Cursor
+		INTO @gameKey
+
+		SET @Inner_loop = @@FETCH_STATUS
+
+		WHILE @Inner_loop = 0
+		BEGIN
+			set @MasterGameWinnerKey = (SELECT top 1 MG.WinnerTTeamKey FROM [TGame] as MG where MG.[Key] = @gameKey)
+			set @MasterGameRoundNumber = (SELECT top 1 MG.RoundNumber FROM [TGame] as MG where MG.[Key] = @gameKey)
+
+			if( @MasterGameWinnerKey is null )
+			begin
+				exec usp_TBracket_LeaderboardCalculatePotentialGameWinners @gameKey, @RandomPickTeamKey, @isPossibleWinner output
+
+				if( @isPossibleWinner = 1 )
+				begin
+					set @RandomPickPossiblePoints = @RandomPickPossiblePoints + POWER(2, @MasterGameRoundNumber - 1)
+				end
+			end
+
+			FETCH NEXT
+			FROM MasterBracketGames_Cursor
+			INTO @gameKey
+			SET @Inner_loop = @@FETCH_STATUS
+		END;
+
+		CLOSE MasterBracketGames_Cursor;
+		DEALLOCATE MasterBracketGames_Cursor;
+
+		update [TLeaderboardRecord]
+		set [PossiblePoints] = @RandomPickPossiblePoints
+		where [TRandomPickEntryKey] = @RandomPickEntryKey
+
+		FETCH NEXT
+		FROM RandomPickEntry_Cursor
+		INTO @RandomPickEntryKey, @RandomPickEntryName, @RandomPickTeamKey
+		SET @Outer_loop = @@FETCH_STATUS
+	END;
+
+	CLOSE RandomPickEntry_Cursor;
+	DEALLOCATE RandomPickEntry_Cursor;
+
 -- Get the Error Code for the statment just executed
 SET @dlgErrorCode = @@ERROR

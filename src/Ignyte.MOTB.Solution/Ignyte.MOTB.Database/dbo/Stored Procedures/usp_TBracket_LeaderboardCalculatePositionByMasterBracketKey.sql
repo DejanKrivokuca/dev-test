@@ -106,6 +106,42 @@ declare @Position integer
 
 	DEALLOCATE FantasyLeaderboardBrackets_Cursor;
 
+	-- Random Pick
+	declare @RandomPickEntryKey uniqueidentifier
+
+	DECLARE RandomPickLeaderboardBrackets_Cursor CURSOR
+	FOR
+	SELECT LB.[Key], LB.TRandomPickEntryKey, ROW_NUMBER() OVER(ORDER BY (SELECT LB.Points) DESC)
+	FROM [TLeaderboardRecord] as LB
+	where LB.TRandomPickEntryKey in (
+		SELECT RPE.[Key]
+		FROM [TRandomPickEntry] as RPE
+		where RPE.TGroupToTournamentKey in (SELECT GT.[Key] FROM [TGroupToTournament] as GT where GT.TTournamentKey = @tournamentKey)
+	)
+
+	OPEN RandomPickLeaderboardBrackets_Cursor;
+	FETCH NEXT
+	FROM RandomPickLeaderboardBrackets_Cursor
+	INTO @LeaderboardKey, @RandomPickEntryKey, @Position
+
+	SET @Outer_loop = @@FETCH_STATUS
+
+	WHILE @Outer_loop = 0
+	BEGIN
+		update [TLeaderboardRecord]
+		set [Position] = @Position
+		where [Key] = @LeaderboardKey and [TRandomPickEntryKey] = @RandomPickEntryKey
+
+		FETCH NEXT
+		FROM RandomPickLeaderboardBrackets_Cursor
+		INTO @LeaderboardKey, @RandomPickEntryKey, @Position
+		SET @Outer_loop = @@FETCH_STATUS
+	END;
+
+	CLOSE RandomPickLeaderboardBrackets_Cursor;
+
+	DEALLOCATE RandomPickLeaderboardBrackets_Cursor;
+
 -- Get the Error Code for the statment just executed
 SET @dlgErrorCode = @@ERROR
 END

@@ -2,14 +2,15 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TLeaderboardRecord_Upsert
 						
-AUTHOR	:	Ignyte.Software © 2011 (DLG 5.0.14.3)
-DATE	:	1/13/2025 5:03:49 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/6/2026 12:23:20 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TOfficialTournamentToGameTypeKey uniqueidentifier  
 		@TTraditionalEntryKey uniqueidentifier = null  
 		@TFantasyEntryKey uniqueidentifier = null  
+		@TRandomPickEntryKey uniqueidentifier = null  
 		@TIdentityUserId uniqueidentifier  
 		@EntryName nvarchar(50)  
 		@TournamentName nvarchar(125)  
@@ -36,6 +37,7 @@ CREATE PROCEDURE [dbo].[gsp_TLeaderboardRecord_Upsert]
 @TOfficialTournamentToGameTypeKey uniqueidentifier , 
 @TTraditionalEntryKey uniqueidentifier = null , 
 @TFantasyEntryKey uniqueidentifier = null , 
+@TRandomPickEntryKey uniqueidentifier = null , 
 @TIdentityUserId uniqueidentifier , 
 @EntryName nvarchar(50) , 
 @TournamentName nvarchar(125) , 
@@ -66,12 +68,12 @@ SET @PossiblePoints = ISNULL(@PossiblePoints, ((0)));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TLeaderboardRecord_Insert @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
+	EXEC gsp_TLeaderboardRecord_Insert @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TLeaderboardRecord WHERE [Key] = @Key)
-	EXEC gsp_TLeaderboardRecord_Update @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
+	EXEC gsp_TLeaderboardRecord_Update @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
 ELSE
-	EXEC gsp_TLeaderboardRecord_Insert @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
+	EXEC gsp_TLeaderboardRecord_Insert @Key,@TOfficialTournamentToGameTypeKey,@TTraditionalEntryKey,@TFantasyEntryKey,@TRandomPickEntryKey,@TIdentityUserId,@EntryName,@TournamentName,@Username,@Points,@Position,@DateLastUpdated,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@PossiblePoints,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

@@ -2,14 +2,15 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TLeaderboardRecord_Update
 						
-AUTHOR	:	Ignyte.Software © 2011 (DLG 5.0.14.3)
-DATE	:	1/13/2025 5:03:49 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/6/2026 12:23:20 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TOfficialTournamentToGameTypeKey uniqueidentifier  
 		@TTraditionalEntryKey uniqueidentifier = null  
 		@TFantasyEntryKey uniqueidentifier = null  
+		@TRandomPickEntryKey uniqueidentifier = null  
 		@TIdentityUserId uniqueidentifier  
 		@EntryName nvarchar(50)  
 		@TournamentName nvarchar(125)  
@@ -36,6 +37,7 @@ CREATE PROCEDURE [dbo].[gsp_TLeaderboardRecord_Update]
 @TOfficialTournamentToGameTypeKey uniqueidentifier , 
 @TTraditionalEntryKey uniqueidentifier = null , 
 @TFantasyEntryKey uniqueidentifier = null , 
+@TRandomPickEntryKey uniqueidentifier = null , 
 @TIdentityUserId uniqueidentifier , 
 @EntryName nvarchar(50) , 
 @TournamentName nvarchar(125) , 
@@ -70,6 +72,7 @@ SET
 	[TOfficialTournamentToGameTypeKey] = @TOfficialTournamentToGameTypeKey ,
 	[TTraditionalEntryKey] = @TTraditionalEntryKey ,
 	[TFantasyEntryKey] = @TFantasyEntryKey ,
+	[TRandomPickEntryKey] = @TRandomPickEntryKey ,
 	[TIdentityUserId] = @TIdentityUserId ,
 	[EntryName] = @EntryName ,
 	[TournamentName] = @TournamentName ,

@@ -271,6 +271,89 @@ declare @FantasyTeam_loop  integer
 
 	DEALLOCATE FantasyEntry_Cursor;
 
+declare @RandomPickEntryKey uniqueidentifier
+declare @RandomPickEntryName varchar(100)
+declare @RandomPickTeamKey uniqueidentifier
+declare @RandomPickEntryPoints integer
+declare @leaderboardKeyRP uniqueidentifier
+
+----- ********** Random Pick entry points
+	DECLARE RandomPickEntry_Cursor CURSOR
+	FOR
+	SELECT RPE.[Key], RPE.[Name], RPE.TTeamKey
+	FROM [TRandomPickEntry] as RPE
+	where RPE.TGroupToTournamentKey in (SELECT GT.[Key] FROM [TGroupToTournament] as GT where GT.TTournamentKey = @tournamentKey)
+
+	OPEN RandomPickEntry_Cursor;
+	FETCH NEXT
+	FROM RandomPickEntry_Cursor
+	INTO @RandomPickEntryKey, @RandomPickEntryName, @RandomPickTeamKey
+
+	SET @Outer_loop = @@FETCH_STATUS
+
+	WHILE @Outer_loop = 0
+	BEGIN
+		set @RandomPickEntryPoints = 0
+		set @leaderboardKeyRP = (select top 1 [Key] from [TLeaderboardRecord] where [TRandomPickEntryKey] = @RandomPickEntryKey)
+
+		-- Reset per-round points to 0
+		update [TLeaderboardRecordPerRound]
+		set [Points] = 0
+		where [TLeaderboardRecordKey] = @leaderboardKeyRP
+
+		----- ********** Master bracket games cursor
+		DECLARE MasterBracketGames_Cursor CURSOR
+		FOR
+		SELECT MBG.[Key] FROM [TGame] as MBG
+		where MBG.TBracketKey = @masterBracketKey
+		order by MBG.RoundNumber asc, MBG.GameNumber asc
+
+		OPEN MasterBracketGames_Cursor;
+		FETCH NEXT
+		FROM MasterBracketGames_Cursor
+		INTO @gameKey
+
+		SET @Inner_loop = @@FETCH_STATUS
+
+		WHILE @Inner_loop = 0
+		BEGIN
+			set @MasterGameWinnerKey = (SELECT top 1 MG.WinnerTTeamKey FROM [TGame] as MG where MG.[Key] = @gameKey)
+			set @MasterGameRoundNumber = (SELECT top 1 MG.RoundNumber FROM [TGame] as MG where MG.[Key] = @gameKey)
+
+			-- Check if the user's picked team won this game
+			if( @MasterGameWinnerKey = @RandomPickTeamKey )
+			begin
+				set @gamePoints = POWER(2, @MasterGameRoundNumber - 1)
+				set @RandomPickEntryPoints = @RandomPickEntryPoints + @gamePoints
+
+				update [TLeaderboardRecordPerRound]
+				set [Points] = [Points] + @gamePoints
+				where [TLeaderboardRecordKey] = @leaderboardKeyRP and [Round] = @MasterGameRoundNumber
+			end
+
+			FETCH NEXT
+			FROM MasterBracketGames_Cursor
+			INTO @gameKey
+			SET @Inner_loop = @@FETCH_STATUS
+		END;
+
+		CLOSE MasterBracketGames_Cursor;
+		DEALLOCATE MasterBracketGames_Cursor;
+
+		-- Update total points
+		update [TLeaderboardRecord]
+		set [Points] = @RandomPickEntryPoints
+		where [TRandomPickEntryKey] = @RandomPickEntryKey
+
+		FETCH NEXT
+		FROM RandomPickEntry_Cursor
+		INTO @RandomPickEntryKey, @RandomPickEntryName, @RandomPickTeamKey
+		SET @Outer_loop = @@FETCH_STATUS
+	END;
+
+	CLOSE RandomPickEntry_Cursor;
+	DEALLOCATE RandomPickEntry_Cursor;
+
 
 -- Get the Error Code for the statment just executed
 SET @dlgErrorCode = @@ERROR
