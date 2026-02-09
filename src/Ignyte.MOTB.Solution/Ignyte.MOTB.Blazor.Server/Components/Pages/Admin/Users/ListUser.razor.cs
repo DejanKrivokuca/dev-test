@@ -315,32 +315,22 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             {
                 if (userId == null) return;
 
-                await vmUser.RefreshAsync(() => userPortal.FetchAsync(userId));
+                // Use direct DataPortal.DeleteAsync to bypass Fetch+Delete+Save pattern.
+                // This avoids triggering Required validation rules on FirstName/LastName
+                // which block deletion when those fields are empty.
+                await userPortal.DeleteAsync(userId.Value);
 
-                if (vmUser.Model != null)
-                {
-                    vmUser.Model.Delete();
-                    await vmUser.SaveAsync();
+                TNS.ShowSuccess(Localizer["Success_UserDeleted"]);
 
-                    if (vmUser.Exception == null)
-                    {
-                        TNS.ShowSuccess(Localizer["Success_UserDeleted"]);
-
-                        await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
-                        await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, (Guid)userId!);
-                        await _userListGrid.RefreshDataAsync();
-                    }
-                    else
-                    {
-                        Logger.LogError("Delete failed. {ExceptionObject}", vmUser.ViewModelErrorText);
-                        TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithMessage"], vmUser.ViewModelErrorText));
-                    }
-                }
-                else
-                {
-                    Logger.LogError("Delete failed. Element not in list");
-                    TNS.ShowError(Localizer["Error_DeleteFailedNotInList"]);
-                }
+                await userRoleVm.RefreshAsync(() => userRoleDataPortal.FetchAsync(userId));
+                await UserDbHelper.DeleteUserAsync(UserManager, userRoleVm, userId.Value);
+                await _userListGrid.RefreshDataAsync();
+            }
+            catch (Csla.DataPortalException dpEx)
+            {
+                Logger.LogError(dpEx, "Delete user failed via DataPortal.");
+                var message = dpEx.BusinessException?.Message ?? dpEx.Message;
+                TNS.ShowError(string.Format(Localizer["Error_DeleteFailedWithMessage"], message));
             }
             catch (Exception ex)
             {
