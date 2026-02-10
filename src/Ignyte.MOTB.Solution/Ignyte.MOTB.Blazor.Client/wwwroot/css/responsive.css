@@ -1647,10 +1647,10 @@
         background: #A6EAFE;
         color: #0A2B3C;
     }
-    .play-now-btn{
-        background: #008AA8;
-        color: #fff;
-    }
+.play-now-btn{
+    background: #008AA8;
+    color: #fff;
+}
     .official-tournament-dashboard-group-card{
         margin-bottom: 22px;
     }

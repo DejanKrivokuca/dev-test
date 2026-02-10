@@ -4912,8 +4912,8 @@ select option:hover {
     color: #0A2B3C;
 }
 
-.play-now-btn {
-    background: var(--col-basic-secondary-lighter);
+.play-now-btn, .official-tournament-card-bottom-btn .play-now-btn {
+    background: var(--col-orange-washed);
     color: #fff;
 }
 

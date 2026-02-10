@@ -153,20 +153,20 @@ else
                                                         {
                                                             @switch (groupToTournament.GameTypeName)
                                                             {
-                                                                case Constants.Entry.Name.Traditional:
-                                                                    <a class="view-entries-btn" href="/customer/traditionalEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewTraditionalEntry"]">@Localizer["Entry_PlayNow"]</a>
-                                                                    break;
-                                                                case Constants.Entry.Name.Fantasy:
-                                                                    <a class="view-entries-btn" href="/customer/fantasyEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewFantasyEntry"]">@Localizer["Entry_PlayNow"]</a>
-                                                                    break;
-                                                                case Constants.Entry.Name.RandomPick:
-                                                                    <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewRandomPickEntry"]">@Localizer["Entry_PlayNow"]</a>
-                                                                    break;
-                                                                default:
-                                                                    <a class="view-entries-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewEntry"]">@Localizer["Entry_PlayNow"]</a>
-                                                                    break;
-                                                            }
-                                                        }
+																case Constants.Entry.Name.Traditional:
+																	<a class="play-now-btn" href="/customer/traditionalEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewTraditionalEntry"]">@Localizer["Entry_PlayNow"]</a>
+																	break;
+																case Constants.Entry.Name.Fantasy:
+																	<a class="play-now-btn" href="/customer/fantasyEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewFantasyEntry"]">@Localizer["Entry_PlayNow"]</a>
+																	break;
+																case Constants.Entry.Name.RandomPick:
+																	<a class="play-now-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewRandomPickEntry"]">@Localizer["Entry_PlayNow"]</a>
+																	break;
+																default:
+																	<a class="play-now-btn" href="/customer/randomPickEntry?groupToTournamentId=@groupToTournament.Key" title="@Localizer["Tooltip_CreateNewEntry"]">@Localizer["Entry_PlayNow"]</a>
+																	break;
+															}
+														}
                                                         else if (groupToTournament.EntryDateTimeStart > DateTime.Now)
                                                         {
                                                             <a class="view-entries-btn disabled" title="@Localizer["Tooltip_CreateNewEntryNotAllowed"]">@string.Format(Localizer["Entry_PlayOn"], groupToTournament.EntryDateTimeStart.ToString("MMMM d"))</a>
