@@ -2548,10 +2548,22 @@
     <value>Todo el contenido, marcas comerciales, logotipos y propiedad intelectual de MOTB son de nuestra propiedad o tenemos licencia para ello. No puede reproducir, distribuir ni crear trabajos derivados sin nuestro permiso expreso por escrito.</value>
   </data>
   <data name="Terms_Section6_Title" xml:space="preserve">
-    <value>6. Limitación de responsabilidad</value>
+      <value>6. Limitación de responsabilidad</value>
   </data>
   <data name="Terms_Section6_Content" xml:space="preserve">
     <value>MOTB no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo que resulte de su uso o imposibilidad de utilizar el servicio. Nuestra responsabilidad total no excederá el monto que usted nos pagó en los doce meses anteriores al reclamo.</value>
+  </data>
+  <data name="Terms_Section7_Title" xml:space="preserve">
+      <value>7. Plazo de pago</value>
+  </data>
+  <data name="Terms_Section7_Content" xml:space="preserve">
+    <value>El pago se entregará dentro de los 12 meses posteriores a la finalización del torneo.</value>
+  </data>
+  <data name="Terms_Section8_Title" xml:space="preserve">
+      <value>8. Restricciones de entrega del pago</value>
+  </data>
+  <data name="Terms_Section8_Content" xml:space="preserve">
+    <value>Los pagos se entregarán mediante cheque únicamente a direcciones válidas en Estados Unidos.</value>
   </data>
   <data name="Privacy_PageTitle" xml:space="preserve">
     <value>Política de privacidad</value>

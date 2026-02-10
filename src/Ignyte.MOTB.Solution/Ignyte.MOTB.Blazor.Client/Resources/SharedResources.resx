@@ -2553,6 +2553,18 @@
   <data name="Terms_Section6_Content" xml:space="preserve">
     <value>MOTB shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the service. Our total liability shall not exceed the amount you paid to us in the twelve months preceding the claim.</value>
   </data>
+  <data name="Terms_Section7_Title" xml:space="preserve">
+    <value>7. Payout Timeline</value>
+  </data>
+  <data name="Terms_Section7_Content" xml:space="preserve">
+    <value>Payout will be delivered within 12 months after tournament is ended.</value>
+  </data>
+  <data name="Terms_Section8_Title" xml:space="preserve">
+    <value>8. Payout Delivery Restrictions</value>
+  </data>
+  <data name="Terms_Section8_Content" xml:space="preserve">
+    <value>Payouts will be delivered as a check to valid US addresses only.</value>
+  </data>
   <data name="Privacy_PageTitle" xml:space="preserve">
     <value>Privacy Policy</value>
   </data>
