@@ -30,6 +30,7 @@ namespace Ignyte.MOTB.DataAccess.SharedConstants
             public static Guid Soccer = Guid.Parse("B6D8FB3B-0E9D-EF11-8018-A85E4517B8D3");
             public static Guid Tennis = Guid.Parse("1CFED655-FA08-4342-8BE9-D107A8399D27");
             public static Guid Volleyball = Guid.Parse("B7D8FB3B-0E9D-EF11-8018-A85E4517B8D3");
+            public static Guid Other = Guid.Parse("5F5D1E41-59ED-4796-BEBF-8022E62A6B9D");
         }
 
         public struct BracketSizes

@@ -195,7 +195,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 {
                     IsInteractive = true;
 
-                    _sportList = (await sportListPortal.FetchAsync()).ToList();
+                    _sportList = (await sportListPortal.FetchAsync()).OrderBy(s => s.Name).ToList();
                     _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
                     if (Key is null)

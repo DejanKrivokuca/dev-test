@@ -407,3 +407,7 @@ FodyWeavers.xsd
 !src/LocalNuGet/**/*.nupkg
 /src/Ignyte.MOTB.Solution/Ignyte.MOTB.Blazor.Server/Generic DataAccess Error Log File.txt
 /src/Ignyte.MOTB.Solution/AGENTS.md
+/src/Ignyte.MOTB.Solution/CLAUDE.md
+/src/Ignyte.MOTB.Solution/CLAUDE_KNOWLEDGE.md
+/src/Ignyte.MOTB.Solution/REFACTORING_PLAN.md
+/src/Ignyte.MOTB.Solution/.claude

@@ -15,7 +15,8 @@ public class DatabaseTSportsController
         Hockey,
         Soccer,
         Tennis,
-        Volleyball
+        Volleyball,
+        Other
     }
 
     private static readonly Dictionary<TSportKeys, Sport> TSports = new Dictionary<TSportKeys, Sport>
@@ -54,6 +55,11 @@ public class DatabaseTSportsController
             "Volleyball",
             true,
             EntityConstants.Sports.Volleyball
+        )},
+        { TSportKeys.Other, new Sport(
+            "Other",
+            true,
+            EntityConstants.Sports.Other
         )}
     };
 
