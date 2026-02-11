@@ -1092,6 +1092,12 @@
   <data name="Admin_FakeUser_CurrentCount" xml:space="preserve">
     <value>Trenutni broj generisanih lažnih korisnika:</value>
   </data>
+  <data name="Admin_FakeUser_IncludeOfficialGroupEntries" xml:space="preserve">
+    <value>Uključi unose za zvaničnu grupu</value>
+  </data>
+  <data name="Admin_FakeUser_OfficialGroupEntriesToCreate" xml:space="preserve">
+    <value>Unosi za zvaničnu grupu za kreiranje</value>
+  </data>
   <data name="Admin_FakeUsers_PageTitle" xml:space="preserve">
     <value>Lažni korisnici</value>
   </data>

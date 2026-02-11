@@ -1251,7 +1251,7 @@ public sealed class OpenAIFakeDataGeneratorFullService : IOpenAIFakeDataGenerato
                     },
                     messages = new object[]
                     {
-                        new { role = "system", content = systemPrompt },
+                        new { role = "system", content = systemPrompt, cache_control = new { type = "ephemeral" } },
                         new { role = "user", content = userPrompt }
                     }
                 };
@@ -1275,7 +1275,7 @@ public sealed class OpenAIFakeDataGeneratorFullService : IOpenAIFakeDataGenerato
                     },
                     messages = new object[]
                     {
-                        new { role = "system", content = systemPrompt },
+                        new { role = "system", content = systemPrompt, cache_control = new { type = "ephemeral" } },
                         new { role = "user", content = userPrompt }
                     }
                 };

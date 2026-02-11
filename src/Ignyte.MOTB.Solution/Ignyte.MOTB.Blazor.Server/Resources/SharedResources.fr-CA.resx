@@ -1092,6 +1092,12 @@
   <data name="Admin_FakeUser_CurrentCount" xml:space="preserve">
     <value>Nombre actuel de faux utilisateurs générés :</value>
   </data>
+  <data name="Admin_FakeUser_IncludeOfficialGroupEntries" xml:space="preserve">
+    <value>Inclure les entrées du groupe officiel</value>
+  </data>
+  <data name="Admin_FakeUser_OfficialGroupEntriesToCreate" xml:space="preserve">
+    <value>Entrées du groupe officiel à créer</value>
+  </data>
   <data name="Admin_FakeUsers_PageTitle" xml:space="preserve">
     <value>FauxUtilisateurs</value>
   </data>

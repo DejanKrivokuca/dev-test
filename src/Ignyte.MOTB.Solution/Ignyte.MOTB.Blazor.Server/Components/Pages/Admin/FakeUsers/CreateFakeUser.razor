@@ -66,6 +66,10 @@
 
 @inject IDataPortal<GameList> gameListPortal
 
+@using Ignyte.MOTB.BusinessLayer.RandomPickEntries
+@inject IDataPortal<RandomPickEntry> randomPickEntryPortal
+@inject ViewModel<RandomPickEntry> vmRandomPickEntry
+
 @inject IDataPortal<GroupToTournamentList> groupToTournamentListPortal
 @inject IDataPortal<FantasyEntryList> fantasyEntryListPortal
 @inject IDataPortal<TraditionalEntryList> traditionalEntryListPortal
@@ -127,6 +131,14 @@ else
                                             <option value="@tournament.Key">@tournament.Name</option>
                                         }
                                     </select>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-12">
+                                    <label class="d-flex align-items-center">
+                                        <input type="checkbox" disabled="@_createProcessIsActive" @bind="_includeOfficialGroupEntries" class="me-2" />
+                                        @Localizer["Admin_FakeUser_IncludeOfficialGroupEntries"]
+                                    </label>
                                 </div>
                             </div>
                             <div class="row mb-4">
@@ -390,6 +402,44 @@ else
                                                 <td>@_numberOfTraditionalGroupsProcessed</td>
                                                 <td>@_numberOfTraditionalEntriesCreated</td>
                                                 <td>@_numberOfTraditionalEntriesNotCreated</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <strong class="fs-6">
+                                        @{
+                                            var timeSpentOfficialGroupFormated = CreateTimeSpentFormated(TimeSpentToCreateOfficialGroup.TotalMilliseconds);
+                                        }
+                                        @Localizer["Admin_FakeUser_OfficialGroupEntriesToCreate"]: @_totalNumberOfOfficialGroupEntries, @Localizer["Admin_FakeUser_TimeSpent"]: @timeSpentOfficialGroupFormated
+                                    </strong>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-12">
+                                    <TelerikProgressBar Value="@_progressValueOfficialGroup" Max="@MaxValue" AriaLabel="Progress Bar Official Group Entries" Class="mb-2">
+                                        <ProgressBarLabel Visible="true" Position="ProgressBarLabelPosition.Center">
+                                            <Template>
+                                                @{
+                                                    var percentageOfficialGroup = _totalNumberOfOfficialGroupEntries > 0 ? (100 * (_numberOfOfficialGroupEntriesCreated + _numberOfOfficialGroupEntriesNotCreated)) / _totalNumberOfOfficialGroupEntries : 0;
+                                                }
+                                                @percentageOfficialGroup%
+                                            </Template>
+                                        </ProgressBarLabel>
+                                    </TelerikProgressBar>
+
+                                        <table class="table table-sm table-bordered mb-2 table-bg-color td-table-p-1 td-al-c">
+                                        <thead>
+                                            <tr>
+                                                <th>@Localizer["Table_Created"]</th>
+                                                <th>@Localizer["Admin_FakeUser_NotCreated"]</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>@_numberOfOfficialGroupEntriesCreated</td>
+                                                <td>@_numberOfOfficialGroupEntriesNotCreated</td>
                                             </tr>
                                         </tbody>
                                     </table>

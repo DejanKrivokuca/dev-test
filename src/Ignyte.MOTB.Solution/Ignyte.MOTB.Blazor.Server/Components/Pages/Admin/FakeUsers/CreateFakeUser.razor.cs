@@ -58,17 +58,20 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         private Stopwatch? _groupsStopwatch;
         private Stopwatch? _fantasyStopwatch;
         private Stopwatch? _traditionalStopwatch;
+        private Stopwatch? _officialGroupStopwatch;
 
         private TimeSpan TotalTimeSpent => _mainStopwatch?.Elapsed ?? TimeSpan.Zero;
         private TimeSpan TimeSpentToCreateUsers => _usersStopwatch?.Elapsed ?? TimeSpan.Zero;
         private TimeSpan TimeSpentToCreateGroups => _groupsStopwatch?.Elapsed ?? TimeSpan.Zero;
         private TimeSpan TimeSpentToCreateFantasyEntries => _fantasyStopwatch?.Elapsed ?? TimeSpan.Zero;
         private TimeSpan TimeSpentToCreateTraditionalEntries => _traditionalStopwatch?.Elapsed ?? TimeSpan.Zero;
+        private TimeSpan TimeSpentToCreateOfficialGroup => _officialGroupStopwatch?.Elapsed ?? TimeSpan.Zero;
 
         private bool IsInteractive { get; set; }
         private List<TournamentToTeam> TournamentToTeams { get; set; } = new List<TournamentToTeam>();
         private Guid? TournamentToFantasyGameTypeKey { get; set; }
         private Guid? TournamentToTraditionalGameTypeKey { get; set; }
+        private Guid? TournamentToRandomPickGameTypeKey { get; set; }
 
         private bool _createProcessIsActive = false;
         private System.Threading.Timer? _uiUpdateTimer;
@@ -123,6 +126,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         private Guid? _masterBracketKey;
         private Guid _fantasyGameTypeKey;
         private Guid _traditionalGameTypeKey;
+        private Guid _randomPickGameTypeKey;
         private Tournament? _selectedTournament;
         private int _tournamentMaxEntriesPerPlayer = 1;
         private bool _isFantasyEnabledForGroups;
@@ -139,6 +143,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         private readonly Dictionary<Guid, string> _groupNamesByGroupKey = new();
         private readonly HashSet<string> _usedFantasyEntryNames = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _usedTraditionalEntryNames = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _usedRandomPickEntryNames = new(StringComparer.OrdinalIgnoreCase);
+
+        // Official Group state
+        private bool _includeOfficialGroupEntries = true;
+        private double _progressValueOfficialGroup;
+        private double _progressStepOfficialGroup = 1;
+        private int _totalNumberOfOfficialGroupEntries;
+        private int _numberOfOfficialGroupEntriesCreated;
+        private int _numberOfOfficialGroupEntriesNotCreated;
 
         // Database duplicate prevention - populated once at component initialization
         private readonly HashSet<string> _existingUsernames = new(StringComparer.OrdinalIgnoreCase);
@@ -331,6 +344,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                     _traditionalGameTypeKey =
                         _listGameTypes.FirstOrDefault(gameType => gameType.Name.Equals("Traditional"))!.Key!.Value;
 
+                    var randomPickGameType = _listGameTypes.FirstOrDefault(gameType => gameType.Name != null && gameType.Name.Equals(Constants.Entry.Name.RandomPick));
+                    _randomPickGameTypeKey = randomPickGameType?.Key ?? Guid.Empty;
+
                     var userListQueryPageObject = new UserListQueryPageObject()
                     {
                         Skip = 0,
@@ -379,6 +395,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
             _progressValueTraditionalEntry = 0;
             _progressStepTraditionalEntry = 1;
+
+            _progressValueOfficialGroup = 0;
+            _progressStepOfficialGroup = 1;
         }
 
         /// <summary>
@@ -469,6 +488,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
                 TournamentToFantasyGameTypeKey = await ResolveTournamentGameTypeKeyAsync(_fantasyGameTypeKey);
                 TournamentToTraditionalGameTypeKey = await ResolveTournamentGameTypeKeyAsync(_traditionalGameTypeKey);
+                TournamentToRandomPickGameTypeKey = await ResolveTournamentGameTypeKeyAsync(_randomPickGameTypeKey);
 
                 if (TournamentToFantasyGameTypeKey.HasValue)
                 {
@@ -538,6 +558,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 var traditionalTask = CreateTraditionalEntriesAsync(groups);
                 await Task.WhenAll(fantasyTask, traditionalTask);
 
+                // Phase 4: Official Group entries (if enabled)
+                if (_includeOfficialGroupEntries)
+                {
+                    _officialGroupStopwatch = Stopwatch.StartNew();
+                    await CreateOfficialGroupEntriesAsync();
+                    _officialGroupStopwatch.Stop();
+                }
+
                 var userListQueryPageObject = new UserListQueryPageObject()
                 {
                     Skip = 0,
@@ -584,12 +612,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             _groupsStopwatch?.Stop();
             _fantasyStopwatch?.Stop();
             _traditionalStopwatch?.Stop();
+            _officialGroupStopwatch?.Stop();
 
             _mainStopwatch = null;
             _usersStopwatch = null;
             _groupsStopwatch = null;
             _fantasyStopwatch = null;
             _traditionalStopwatch = null;
+            _officialGroupStopwatch = null;
         }
 
         /// <summary>
@@ -827,6 +857,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             _entriesPerUserByGameType.Clear();
             _usedFantasyEntryNames.Clear();
             _usedTraditionalEntryNames.Clear();
+
+            _totalNumberOfOfficialGroupEntries = 0;
+            _numberOfOfficialGroupEntriesCreated = 0;
+            _numberOfOfficialGroupEntriesNotCreated = 0;
+            _usedRandomPickEntryNames.Clear();
         }
     }
 

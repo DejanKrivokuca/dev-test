@@ -306,6 +306,12 @@
   <data name="Admin_FakeUsers" xml:space="preserve">
     <value>Fake users</value>
   </data>
+  <data name="Admin_FakeUser_IncludeOfficialGroupEntries" xml:space="preserve">
+    <value>Include Official Group Entries</value>
+  </data>
+  <data name="Admin_FakeUser_OfficialGroupEntriesToCreate" xml:space="preserve">
+    <value>Official Group entries to create</value>
+  </data>
   <data name="Admin_Banners" xml:space="preserve">
     <value>Banners</value>
   </data>
