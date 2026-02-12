@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TOfficialTournamentToGameType_SelectByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	05/08/2025 17:01:13
+DATE	:	2/10/2026 2:05:27 PM
 
 INPUTS	: 
 		@TGameTypeKey uniqueidentifier 
@@ -24,7 +24,7 @@ AS
 SET NOCOUNT ON
 
 -- SELECT a row from the table
-SELECT	[Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords]
+SELECT	[Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords],[MaxSpinCount]
 FROM	[dbo].[TOfficialTournamentToGameType]
 WHERE
 	[TGameTypeKey] = @TGameTypeKey

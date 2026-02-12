@@ -38,7 +38,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         private PageOperation _currentOperation = PageOperation.Edit;
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
-        
+
         private int _validToDays = -1;
 
         private Guid _userId;
@@ -54,6 +54,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public TournamentToTeam? SelectedTeam { get; set; }
         private bool _isLeader = false;
+        private int _maxSpinCount = 1;
 
         #region Component Events
 
@@ -80,7 +81,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
                 if (Key is null)
                 {
-                    // Create new fantasy entry
+                    // Create new random pick entry
                     await vm.RefreshAsync(() => randomPickEntryPortal.CreateAsync());
                     _currentOperation = PageOperation.Add;
                     if (groupToTournamentId != null)
@@ -94,7 +95,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
                 else
                 {
-                    // Update existing fantasy entry
+                    // Update existing random pick entry
                     await vm.RefreshAsync(() => randomPickEntryPortal.FetchAsync(Key));
                     _currentOperation = PageOperation.Edit;
                     await DataLoadForEditOperation(vm.Model);
@@ -115,6 +116,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 {
                     TNS.ShowSuccess("Successfully saved entry");
                 }
+            }
+
+            if (Key is not null)
+            {
+                randomPickSpinner.SpinNotAllowed();
             }
 
             return Task.CompletedTask;
@@ -169,6 +175,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             await randomPickSpinner.PickForMeAsync();
         }
+        private string GetSpinnerTypeCSS()
+        {
+            return randomPickSpinner.UseWheelSpinner() ? "spinner-wheel-wrap" : "spinner-tape-wrap";
+        }
         /// <summary>
         /// 
         /// </summary>
@@ -218,7 +228,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             TNS.ShowSuccess("Random pick entry is saved.");
             StateHasChanged();
         }
-                
+
 
         /// <summary>
         /// 
@@ -345,6 +355,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
             var officialTournamentToGameType = await officialTournamentToGameTypePortal.FetchAsync(gameTypeKey, tournamentKey);
             officialTournamentToGameTypeKey = officialTournamentToGameType.Key;
+            _maxSpinCount = CurrentTournament.OfficialRandomPickTournamentMaxSpinCount > 0
+                ? CurrentTournament.OfficialRandomPickTournamentMaxSpinCount
+                : 1;
 
             if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
             {
@@ -382,6 +395,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 officialTournamentURL = string.Format(UrlService.Customer.BracketViewTemplate, tournamentKey);
                 await vmGroup.RefreshAsync(() => groupPortal.FetchAsync(groupToTournament.TGroupKey));
                 CurrentTournament = await tournamentPortal.FetchAsync(tournamentKey);
+                _maxSpinCount = CurrentTournament.OfficialRandomPickTournamentMaxSpinCount > 0
+                    ? CurrentTournament.OfficialRandomPickTournamentMaxSpinCount
+                    : 1;
 
                 if (vmGroup.Model.LeaderTIdentityUserId.Equals(await GetUserId()) && vmGroup.Model != null)
                 {

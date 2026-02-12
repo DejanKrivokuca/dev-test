@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TOfficialTournamentToGameType_Insert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	05/08/2025 17:01:13
+DATE	:	2/10/2026 2:05:27 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -20,6 +20,7 @@ INPUTS	:
 		@LastUpdatedBy varchar (50) = null  
 		@Source varchar (50)  
 		@ShowTeamRecords bit  
+		@MaxSpinCount int  
 
 OUTPUTS	: 
 		@Error     - The return code indicating if there was an error
@@ -43,6 +44,7 @@ CREATE PROCEDURE [dbo].[gsp_TOfficialTournamentToGameType_Insert]
 @LastUpdatedBy varchar (50) = null , 
 @Source varchar (50) , 
 @ShowTeamRecords bit , 
+@MaxSpinCount int , 
 @dlgErrorCode int OUTPUT
 
 AS
@@ -60,7 +62,8 @@ IF (@Key IS NULL OR
 @DateCreated IS NULL OR
 @CreatedBy IS NULL OR
 @Source IS NULL OR
-@ShowTeamRecords IS NULL)
+@ShowTeamRecords IS NULL OR
+@MaxSpinCount IS NULL)
 	SET @ShouldReturnValues = 1
 
 
@@ -73,20 +76,21 @@ SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
 SET @Source = ISNULL(@Source, (app_name()));
 SET @ShowTeamRecords = ISNULL(@ShowTeamRecords, ((1)));
+SET @MaxSpinCount = ISNULL(@MaxSpinCount, ((1)));
 
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords] )
+	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords],[MaxSpinCount] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords )
+	VALUES ( DEFAULT,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords,@MaxSpinCount )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords] )
+	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords],[MaxSpinCount] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords )
+	VALUES ( @Key,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords,@MaxSpinCount )
 ELSE
-	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords] )
-	VALUES ( @Key,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords )
+	INSERT INTO [dbo].[TOfficialTournamentToGameType]( [Key],[TTournamentKey],[TGameTypeKey],[TMessageBoard],[Prizepool],[FantasySalaryCup],[IsPlayableOfficially],[IsPlayableByGroup],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source],[ShowTeamRecords],[MaxSpinCount] )
+	VALUES ( @Key,@TTournamentKey,@TGameTypeKey,@TMessageBoard,@Prizepool,@FantasySalaryCup,@IsPlayableOfficially,@IsPlayableByGroup,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@ShowTeamRecords,@MaxSpinCount )
 
 
 -- Get the Error Code for the statment just executed

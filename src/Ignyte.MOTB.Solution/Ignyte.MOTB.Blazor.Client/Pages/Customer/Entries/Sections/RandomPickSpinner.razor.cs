@@ -18,7 +18,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         [Parameter]
         public List<TournamentToTeam> TournamentToTeams { get; set; } = new List<TournamentToTeam>();
 
+        [Parameter]
+        public int MaxSpinCount { get; set; } = 1;
+
         public TournamentToTeam? SelectedTeam { get; set; }
+
+        private int _currentSpinCount = 0;
+        public bool CanSpin => _currentSpinCount < MaxSpinCount;
+        public bool IsSpinInProgress = false;
+        public int RemainingSpins => MaxSpinCount - _currentSpinCount;
 
         private string _renderMode = "unknown";
         public bool IsInteractive { get; set; }
@@ -63,7 +71,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             {
                 Logger.LogError(ex, "Initialization failed.");
                 TNS.ShowError($"Initialization failed: {ex.Message}");
-                // Optionally log the error
             }
         }
 
@@ -91,6 +98,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         [Parameter]
         public EventCallback OnTeamASelected { get; set; }
 
+        #region Wheel
+
         public bool UseWheelSpinner()
         {
             return slots.Count <= 32;
@@ -98,6 +107,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         public async Task PickForMeAsync()
         {
+            if (!CanSpin) return;
+
             if (UseWheelSpinner())
             {
                 wheel.Spin(WHEEL_SPINNG);
@@ -108,11 +119,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
         }
 
+
         void OnSpinCompleted(string val)
         {
             selected = val;
-            SelectedTeam = TournamentToTeams.First(tt => tt.TeamName == val);
-            OnTeamASelected.InvokeAsync();
+            HandleSpinCompleted(val);
         }
 
         void OnSpinStopped()
@@ -128,21 +139,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         void OnSpinStarting()
         {
             selected = "Spin Starting...";
+            if (!CanSpin)
+            {
+                wheel.Cancel();
+                var message = "No spins remaining";
+                ShowInfo(message);
+                return;
+            }
         }
-
-        void Spin()
-        {
-            wheel.Spin(5);
-        }
-        void Cancel()
-        {
-            wheel.Cancel();
-        }
+        #endregion
 
         #region Tape events
 
         async Task TapeSpinAsync()
         {
+            if (!CanSpin) return;
+            IsSpinInProgress = true;
+            StateHasChanged();
+
             Random random = new Random();
             int index = random.Next(slots.Count);
             string randomValue = slots[index].Name ?? string.Empty;
@@ -158,19 +172,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             await tape.Spin(TAPE_SPINNG);
         }
 
-        async Task TapeStopAsync()
-        {
-            await tape.Stop();
-            tapeSelected = tapeRandomSelectedTeam;
-            SelectedTeam = TournamentToTeams.FirstOrDefault(tt => tt.TeamName == tapeSelected);
-            await OnTeamASelected.InvokeAsync();
-        }
+        // Note: The Tape component does not have a Stop method in the provided code, but if it did, you could implement it like this:
+        //async Task TapeStopAsync()
+        //{
+        //    await tape.Stop();
+        //    tapeSelected = tapeRandomSelectedTeam;
+        //    SelectedTeam = TournamentToTeams.FirstOrDefault(tt => tt.TeamName == tapeSelected);
+        //    await OnTeamASelected.InvokeAsync();
+        //}
 
         async Task TapeOnSpinCompleted(string val)
         {
             tapeSelected = val;
-            SelectedTeam = TournamentToTeams.First(tt => tt.TeamName == val);
-            await OnTeamASelected.InvokeAsync();
+            HandleSpinCompleted(val);
+            IsSpinInProgress = false;
+            StateHasChanged();
         }
 
         void TapeOnSpinStopped()
@@ -180,13 +196,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         void TapeOnSpinStarted()
         {
-
             tapeSelected = "Spinning...";
         }
 
-        void TapeOnSpinStarting()
+        async Task TapeOnSpinStarting()
         {
             tapeSelected = "Spin Starting...";
+            if (!CanSpin)
+            {
+                await tape.Stop();
+                var message = "No spins remaining";
+                ShowInfo(message);
+                return;
+            }
         }
 
         public async ValueTask DisposeAsync()
@@ -198,13 +220,39 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
             catch (Exception ex)
             {
-
-                Console.WriteLine(ex.ToString());
+                Logger.LogError(ex, "Error disposing tape component.");
             }
 
         }
 
         #endregion
+
+        private void HandleSpinCompleted(string val)
+        {
+            if (CanSpin)
+            {
+                _currentSpinCount++;
+                ShowInfo($"Congratulations! You picked {val}.");
+                SelectedTeam = TournamentToTeams.FirstOrDefault(tt => tt.TeamName == val);
+                OnTeamASelected.InvokeAsync();
+            }
+            else
+            {
+                TNS.ShowWarning($"You already used all spins. Previous pick is selected {SelectedTeam?.TeamName}.");
+            }
+        }
+
+        private void ShowInfo(string info)
+        {
+            Logger.LogInformation(info);
+            TNS.ShowInfo(info);
+        }
+
+        public void SpinNotAllowed()
+        {
+            _currentSpinCount = MaxSpinCount;
+        }
+
 
     };
 

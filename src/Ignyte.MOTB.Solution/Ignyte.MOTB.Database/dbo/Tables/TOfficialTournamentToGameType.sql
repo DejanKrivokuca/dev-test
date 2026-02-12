@@ -13,6 +13,7 @@
     [LastUpdatedBy]        VARCHAR (50)     NULL,
     [Source]               VARCHAR (50)     CONSTRAINT [DF_TOfficialTournamentToGameType_Source] DEFAULT (app_name()) NOT NULL,
     [ShowTeamRecords]      BIT              DEFAULT ((1)) NOT NULL,
+    [MaxSpinCount]         INT              CONSTRAINT [DF_TOfficialTournamentToGameType_MaxSpinCount] DEFAULT ((1)) NOT NULL,
     CONSTRAINT [PK_TOfficialTournamentToGameType] PRIMARY KEY CLUSTERED ([Key] ASC) WITH (OPTIMIZE_FOR_SEQUENTIAL_KEY = ON),
     CONSTRAINT [FK_TOfficialTournamentToGameType_TGameType] FOREIGN KEY ([TGameTypeKey]) REFERENCES [dbo].[TGameType] ([Key]),
     CONSTRAINT [FK_TOfficialTournamentToGameType_TMessageBoard] FOREIGN KEY ([TMessageBoard]) REFERENCES [dbo].[TMessageBoard] ([Key]),

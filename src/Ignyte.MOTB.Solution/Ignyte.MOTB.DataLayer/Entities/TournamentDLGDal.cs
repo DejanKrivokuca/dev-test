@@ -285,7 +285,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         FantasySalaryCup = item.FantasySalaryCup,
                         Prizepool = item.Prizepool,
                         CreatedBy = tournament.CreatedBy,
-                        ShowTeamRecords = item.ShowTeamRecords
+                        ShowTeamRecords = item.ShowTeamRecords,
+                        MaxSpinCount = item.MaxSpinCount
                     };
 
                     await dbTOfficialTournamentToGameType.InsertAsync(true);
@@ -359,6 +360,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                                     dbOfficialTournamentToGameType.FantasySalaryCup = item.FantasySalaryCup;
                                 }
                                 dbOfficialTournamentToGameType.ShowTeamRecords = item.ShowTeamRecords;
+                                dbOfficialTournamentToGameType.MaxSpinCount = item.MaxSpinCount;
                                 await dbOfficialTournamentToGameType.UpdateAsync();
                             }
                         }
@@ -688,7 +690,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     IsPlayableOfficially = a.IsPlayableOfficially,
                     Prizepool = a.Prizepool,
                     FantasySalaryCup = a.FantasySalaryCup,
-                    ShowTeamRecords = a.ShowTeamRecords ?? true
+                    ShowTeamRecords = a.ShowTeamRecords ?? true,
+                    MaxSpinCount = a.MaxSpinCount ?? 1
 
                 }).ToList()
             };

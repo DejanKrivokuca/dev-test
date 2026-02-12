@@ -4258,4 +4258,10 @@
   <data name="Warning_DateOverlap" xml:space="preserve">
     <value>Entry period overlaps with tournament dates. Entry end date should be before tournament start date.</value>
   </data>
+  <data name="Label_RemainingSpins" xml:space="preserve">
+    <value>Remaining Spins</value>
+  </data>
+  <data name="Label_NoSpinsRemaining" xml:space="preserve">
+    <value>No spins remaining - please save your entry</value>
+  </data>
 </root>

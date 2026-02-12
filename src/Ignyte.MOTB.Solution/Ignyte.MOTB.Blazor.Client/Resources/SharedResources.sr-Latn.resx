@@ -4245,4 +4245,10 @@
   <data name="Warning_DateOverlap" xml:space="preserve">
     <value>Period unosa se preklapa sa datumima turnira. Krajnji datum unosa treba da bude pre datuma pocetka turnira.</value>
   </data>
+  <data name="Label_RemainingSpins" xml:space="preserve">
+    <value>Preostala okretanja</value>
+  </data>
+  <data name="Label_NoSpinsRemaining" xml:space="preserve">
+    <value>Nema preostalih okretanja - molimo sačuvajte svoj unos</value>
+  </data>
 </root>

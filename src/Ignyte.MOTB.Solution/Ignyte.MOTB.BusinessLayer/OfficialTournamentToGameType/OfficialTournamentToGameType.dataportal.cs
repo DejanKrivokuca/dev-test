@@ -29,6 +29,7 @@ namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
             CreatedBy = data.CreatedBy;
             LastUpdatedBy = data.LastUpdatedBy;
             ShowTeamRecords = data.ShowTeamRecords;
+            MaxSpinCount = data.MaxSpinCount;
         }
 
         [Fetch]

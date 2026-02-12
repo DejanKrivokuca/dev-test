@@ -212,6 +212,14 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(OfficialRandomPickTournamentPrizepoolProperty, value);
         }
 
+        public static readonly PropertyInfo<int> OfficialRandomPickTournamentMaxSpinCountProperty = RegisterProperty<int>(c => c.OfficialRandomPickTournamentMaxSpinCount, friendlyName: "Max Spin Count");
+
+        public int OfficialRandomPickTournamentMaxSpinCount
+        {
+            get => GetProperty(OfficialRandomPickTournamentMaxSpinCountProperty);
+            set => SetProperty(OfficialRandomPickTournamentMaxSpinCountProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> GroupTraditionalTournamentProperty = RegisterProperty<bool>(c => c.GroupTraditionalTournament);
 
         public bool GroupTraditionalTournament

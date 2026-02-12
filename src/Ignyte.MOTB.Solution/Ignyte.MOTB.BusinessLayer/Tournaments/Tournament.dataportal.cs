@@ -99,6 +99,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 LoadProperty(GroupRandomPickTournamentProperty, randomPickGameType!.IsPlayableByGroup);
                 LoadProperty(OfficialRandomPickTournamentPrizepoolProperty, randomPickGameType!.Prizepool);
                 LoadProperty(RandomPickGameTypeKeyProperty, randomPickGameType!.Key);
+                LoadProperty(OfficialRandomPickTournamentMaxSpinCountProperty, randomPickGameType!.MaxSpinCount);
             }
         }
 
@@ -159,7 +160,8 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 IsPlayableByGroup = GroupRandomPickTournament,
                 TGameTypeKey = EntityConstants.GameTypes.RandomPick,
                 Key = RandomPickGameTypeKey,
-                ShowTeamRecords = false
+                ShowTeamRecords = false,
+                MaxSpinCount = OfficialRandomPickTournamentMaxSpinCount
             });
             return officialTournamentToGameTypeDTOs;
         }

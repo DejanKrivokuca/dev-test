@@ -91,5 +91,12 @@ namespace Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
             get => GetProperty(ShowTeamRecordsProperty);
             set => SetProperty(ShowTeamRecordsProperty, value);
         }
+
+        public static readonly PropertyInfo<int> MaxSpinCountProperty = RegisterProperty<int>(c => c.MaxSpinCount, friendlyName: "Max Spin Count");
+        public int MaxSpinCount
+        {
+            get => GetProperty(MaxSpinCountProperty);
+            set => SetProperty(MaxSpinCountProperty, value);
+        }
     }
 }

@@ -1,7 +1,7 @@
 //
 // Class	:	TOfficialTournamentToGameTypePrimaryKey.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	05/08/2025 17:21:44
+// Date		:	2/10/2026 2:05:27 PM
 //
 
 using System;
@@ -78,7 +78,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			05/08/2025 17:21:44				Created function
+		/// DLGenerator			2/10/2026 2:05:27 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///

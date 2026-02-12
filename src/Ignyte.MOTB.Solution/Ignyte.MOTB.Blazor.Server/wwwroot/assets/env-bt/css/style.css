@@ -90,6 +90,7 @@
     --col-table-head-gray: #606366;
     --col-table-td: #cfd1e5;
     --col-page-bg: var(--col-body-bg);
+    --col-blue-light: #4bb8ef;
 }
 
 
@@ -7427,6 +7428,10 @@ textarea.contact-textarea, .contact-textarea {
     .random-pick-spinner-container {
         margin: -50px 0;
     }
+
+        .random-pick-spinner-container.spinner-tape-wrap {
+            margin: 0;
+        }
 }
 
 /* Random pick spinning wheel end */
@@ -8726,6 +8731,28 @@ ul.blue-dot {
 
 /* dtf - only dark theme fixes - end */
 
+/* Buttons*/
+.btn-ochre {
+    background-color: #c39b47;
+    border-color: #c39b47;
+    color: #fff;
+}
+
+    .btn-ochre:hover, .btn-ochre:active {
+        background-color: #ac791f;
+        border-color: #ac791f;
+        color: #fff;
+    }
+
+    /* Button disabled for specific buttons*/
+    /* If a button is not well disabled, there are two options, 
+        add the ".btn-class" class of that button here, 
+        or add the "btn-dis" class to the button itself in the code after the class. */
+    .btn-ochre:disabled, .btn-dis:disabled {
+        opacity: 0.3 !important;
+        pointer-events: none !important;
+    }
+
 /* global and helpers end */
 
 /* bracket control start */
@@ -9198,6 +9225,47 @@ ul.blue-dot {
 
 /* telerik notification end */
 
+/* app notification start */
+.notification {
+    display: inline-block;
+    border-radius: 3px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 12px 8px 30px;
+    position: relative;
+    box-shadow: 3px 3px 5px 0 rgba(0,0,0,0.9);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+    line-height: 1;
+}
+
+    .notification > .icon {
+        position: absolute;
+        left: 7px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.1rem;
+    }
+
+
+    .notification.bg-info {
+        background: var(--col-basic-secondary-lighter) !important;
+    }
+
+    .notification.bg-warning {
+        background: var(--col-orange-washed) !important;
+    }
+
+@media (max-width: 480px) {
+    .notification-wrap {
+        transform: translateY(50px);
+    }
+
+    .spinner-tape-wrap .notification-wrap {
+        transform: none;
+    }
+}
+/* app notification end */
 
 /* telerik mod start ------------------------------- */
 .telerik-datepicker-label-fix {

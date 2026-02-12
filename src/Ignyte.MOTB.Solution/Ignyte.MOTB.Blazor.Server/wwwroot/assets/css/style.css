@@ -47,10 +47,6 @@
 /* Twentieth Century font end*/
 
 :root {
-    --col-white: #ffffff;
-    --col-black: #000000;
-    --col-page-bg: #F1F2F9;
-    --col-basic: #008cd6;
     --bs-blue: #0d6efd;
     --bs-indigo: #6610f2;
     --bs-purple: #6f42c1;
@@ -72,6 +68,15 @@
     --bs-danger: #dc3545;
     --bs-light: #f8f9fa;
     --bs-dark: #212529;
+    /* motb */
+    --col-white: #ffffff;
+    --col-black: #000000;
+    --col-page-bg: #F1F2F9;
+    --col-blue: #008cd6;
+    --col-blue-light: #4bb8ef;
+    --col-basic: var(--col-blue);
+    --col-basic-light: var(--col-blue-light);
+    --col-orange: #F38A29;
 }
 
 
@@ -2870,7 +2875,7 @@ body > .main-wrapper {
     border-radius: 5px;
     color: #fff !important;
     padding: 12px 30px;
-    transition: 0.6s ease all;
+    transition: 0.3s ease all;
     font-size: 18px;
     font-weight: 500;
     display: inline-block;
@@ -7366,6 +7371,10 @@ textarea.contact-textarea, .contact-textarea {
     .random-pick-spinner-container {
         margin: -50px 0;
     }
+
+        .random-pick-spinner-container.spinner-tape-wrap {
+            margin: 0;
+        }
 }
 
 
@@ -8682,6 +8691,29 @@ ul.blue-dot {
     }
 }
 
+/* Buttons*/
+.btn-ochre {
+    background-color: #c39b47;
+    border-color: #c39b47;
+    color: #fff;
+}
+
+    .btn-ochre:hover, .btn-ochre:active {
+        background-color: #ac791f;
+        border-color: #ac791f;
+        color: #fff;
+    }
+
+/* Button disabled for specific buttons*/
+    /* If a button is not well disabled, there are two options, 
+        add the ".btn-class" class of that button here, 
+        or add the "btn-dis" class to the button itself in the code after the class. */
+    .btn-ochre:disabled, .btn-dis:disabled {
+        opacity: 0.4 !important;
+        pointer-events: none !important;
+    }
+
+
 /* global and helpers end */
 
 
@@ -9124,6 +9156,46 @@ ul.blue-dot {
 
 /* telerik notification end */
 
+/* app notification start */
+.notification {
+    display: inline-block;
+    border-radius: 3px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 8px 12px 8px 30px;
+    position: relative;
+    box-shadow: 3px 3px 5px 0 rgba(0,0,0,0.1);
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+    line-height: 1;
+}
+.notification > .icon {
+    position: absolute;
+    left:7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+}
+
+
+    .notification.bg-info {
+        background: var(--col-blue-light) !important;
+    }
+
+.notification.bg-warning {
+    background: var(--col-orange) !important;
+}
+
+@media (max-width: 480px) {
+    .notification-wrap {
+        transform: translateY(50px);
+    }
+
+    .spinner-tape-wrap .notification-wrap {
+        transform: none;
+    }
+}
+/* app notification end */
 
 /* telerik mod start ------------------------------- */
 .telerik-datepicker-label-fix {

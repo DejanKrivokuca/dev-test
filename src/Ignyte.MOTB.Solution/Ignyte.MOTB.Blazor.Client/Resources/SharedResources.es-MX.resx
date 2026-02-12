@@ -4257,4 +4257,10 @@
   <data name="Warning_DateOverlap" xml:space="preserve">
     <value>El periodo de inscripcion se superpone con las fechas del torneo. La fecha de fin de inscripcion debe ser anterior a la fecha de inicio del torneo.</value>
   </data>
+  <data name="Label_RemainingSpins" xml:space="preserve">
+    <value>Giros restantes</value>
+  </data>
+  <data name="Label_NoSpinsRemaining" xml:space="preserve">
+    <value>No quedan giros - por favor guarde su entrada</value>
+  </data>
 </root>

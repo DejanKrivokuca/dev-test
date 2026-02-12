@@ -15,6 +15,7 @@ namespace Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes
         [Required] public bool IsPlayableOfficially { get; set; }
         [Required] public bool IsPlayableByGroup { get; set; }
         [Required] public bool ShowTeamRecords { get; set; }
+        public int MaxSpinCount { get; set; } = 1;
     }
 }
 
