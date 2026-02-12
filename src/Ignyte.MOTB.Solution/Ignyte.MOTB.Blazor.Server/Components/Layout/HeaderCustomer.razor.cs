@@ -8,10 +8,21 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Layout
     {
         private AuthenticationState authState = null!;
 
+        private bool _isEmailConfirmed = true;
+        private string _restrictedCss => _isEmailConfirmed ? "" : "text-muted";
+        private string _restrictedActiveClass => _isEmailConfirmed ? "menu-link active-header-link" : "menu-link";
+        private const string ConfirmationPath = "/customer/emailconfirmationneeded";
+
         protected override async Task OnInitializedAsync()
         {
             authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+
+            var emailConfirmedClaim = authState.User.FindFirst("EmailConfirmed");
+            _isEmailConfirmed = emailConfirmedClaim == null || emailConfirmedClaim.Value == bool.TrueString;
         }
+
+        private string RestrictedHref(string originalHref)
+            => _isEmailConfirmed ? originalHref : ConfirmationPath;
 
         private string GetClaim(string claimType)
         {

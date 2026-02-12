@@ -11,7 +11,7 @@
             <header class="header">
                 <div class="container">
                     <nav class="navbar">
-                        <NavLink class="brand" href="/customer" title="@Localizer["Common_Logo"]">
+                        <NavLink class="brand" href="@RestrictedHref("/customer")" title="@Localizer["Common_Logo"]">
                             <img class="img-fluid" src="@($"/assets/{EnvironmentPath}images/logo.png")" alt="">
                         </NavLink>
                         <div class="burger-phone-icon-section">
@@ -25,16 +25,16 @@
                         <div class="menu menu-section has-user-avatar" id="menu">
                             <ul class="menu-block">
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/customer/dashboard">@Localizer["Nav_Dashboard"]</NavLink>
+                                    <NavLink class="@($"menu-link {_restrictedCss}")" ActiveClass="@_restrictedActiveClass" href="@RestrictedHref("/customer/dashboard")">@Localizer["Nav_Dashboard"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/customer/tournaments">@Localizer["Nav_Tournaments"]</NavLink>
+                                    <NavLink class="@($"menu-link {_restrictedCss}")" ActiveClass="@_restrictedActiveClass" href="@RestrictedHref("/customer/tournaments")">@Localizer["Nav_Tournaments"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/customer/leaderboards">@Localizer["Admin_Leaderboards"]</NavLink>
+                                    <NavLink class="@($"menu-link {_restrictedCss}")" ActiveClass="@_restrictedActiveClass" href="@RestrictedHref("/customer/leaderboards")">@Localizer["Admin_Leaderboards"]</NavLink>
                                 </li>
                                 <li class="menu-item">
-                                    <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/customer/groups">@Localizer["Nav_Groups"]</NavLink>
+                                    <NavLink class="@($"menu-link {_restrictedCss}")" ActiveClass="@_restrictedActiveClass" href="@RestrictedHref("/customer/groups")">@Localizer["Nav_Groups"]</NavLink>
                                 </li>
                                 <li class="menu-item">
                                     <NavLink class="menu-link" ActiveClass="menu-link active-header-link" href="/customer/howtoplay">@Localizer["Nav_HowToPlay"]</NavLink>
@@ -137,16 +137,16 @@
                             <div class="dashboard-mobile-version-nav-link">
                                 <ul>
                                     <li>
-                                        <a href="/customer/dashboard">@Localizer["Nav_Dashboard"].Value.ToUpper()</a>
+                                        <a class="@_restrictedCss" href="@RestrictedHref("/customer/dashboard")">@Localizer["Nav_Dashboard"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <a href="/customer/tournaments">@Localizer["Nav_Tournaments"].Value.ToUpper()</a>
+                                        <a class="@_restrictedCss" href="@RestrictedHref("/customer/tournaments")">@Localizer["Nav_Tournaments"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <a href="/customer/leaderboards">@Localizer["Admin_Leaderboards"].Value.ToUpper()</a>
+                                        <a class="@_restrictedCss" href="@RestrictedHref("/customer/leaderboards")">@Localizer["Admin_Leaderboards"].Value.ToUpper()</a>
                                     </li>
                                     <li>
-                                        <NavLink href="/customer/groups">@Localizer["Nav_Groups"].Value.ToUpper()</NavLink>
+                                        <a class="@_restrictedCss" href="@RestrictedHref("/customer/groups")">@Localizer["Nav_Groups"].Value.ToUpper()</a>
                                     </li>
                                     <li>
                                         <a href="/customer/howtoplay">@Localizer["Nav_HowToPlay"].Value.ToUpper()</a>
@@ -169,3 +169,4 @@
         <Header></Header>
     </NotAuthorized>
 </AuthorizeView>
+

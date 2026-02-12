@@ -1707,6 +1707,12 @@
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
     <value>Nije moguće poslati pozivnicu na email </value>
   </data>
+  <data name="Error_UserNotFound" xml:space="preserve">
+    <value>Korisnik nije pronađen.</value>
+  </data>
+  <data name="Error_General" xml:space="preserve">
+    <value>Došlo je do neočekivane greške. Pokušajte ponovo kasnije.</value>
+  </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Hvala što ste posetili naš veb sajt. Rado ćemo odgovoriti na sva pitanja koja imate. Slobodno nas kontaktirajte putem e‑maila koristeći obrazac ispod.</value>
   </data>
@@ -1895,5 +1901,38 @@
   </data>
   <data name="Error_EmailNotSent" xml:space="preserve">
     <value>Email nije poslat korisniku: {0}</value>
+  </data>
+  <data name="EmailConfirmation_WeSentEmail" xml:space="preserve">
+    <value>Poslali smo email za potvrdu na {0}. Molimo proverite prijemno sanduče.</value>
+  </data>
+  <data name="EmailConfirmation_ResendEmail" xml:space="preserve">
+    <value>Ponovo pošalji email</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmail" xml:space="preserve">
+    <value>Promeni email</value>
+  </data>
+  <data name="EmailConfirmation_NewEmailAddress" xml:space="preserve">
+    <value>Nova email adresa</value>
+  </data>
+  <data name="EmailConfirmation_EmailChanged" xml:space="preserve">
+    <value>Email je promenjen na {0}. Potvrdni email je poslat.</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmailHint" xml:space="preserve">
+    <value>Novi email za potvrdu će biti poslat na ažuriranu adresu.</value>
+  </data>
+  <data name="EmailConfirmation_UsernameWillUpdate" xml:space="preserve">
+    <value>Vaše korisničko ime je u formatu emaila. Promenom emaila će se i korisničko ime postaviti na novu email adresu.</value>
+  </data>
+  <data name="EmailConfirmation_CheckSpam" xml:space="preserve">
+    <value>Niste primili? Proverite spam folder ili kliknite Ponovo pošalji.</value>
+  </data>
+  <data name="EmailConfirmation_EmailResent" xml:space="preserve">
+    <value>Email za potvrdu je uspešno ponovo poslat.</value>
+  </data>
+  <data name="Validation_EmailSameAsCurrent" xml:space="preserve">
+    <value>Nova email adresa je ista kao vaša trenutna.</value>
+  </data>
+  <data name="Validation_EmailAlreadyInUse" xml:space="preserve">
+    <value>Ova email adresa je već u upotrebi od strane drugog naloga.</value>
   </data>
 </root>

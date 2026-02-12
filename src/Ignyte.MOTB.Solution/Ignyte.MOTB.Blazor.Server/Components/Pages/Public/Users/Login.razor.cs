@@ -62,6 +62,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                         new Claim(ClaimTypes.Surname, userValidation.LastName, ClaimValueTypes.String),
                         new Claim("ActiveRole", userValidation.ActiveRole, ClaimValueTypes.String),
                         new Claim(ClaimTypes.NameIdentifier, userValidation.Id.ToString(), ClaimValueTypes.String),
+                        new Claim("EmailConfirmed", userValidation.EmailConfirmed.ToString(), ClaimValueTypes.Boolean),
                     };
 
                 foreach (var item in userValidation.Roles)
@@ -78,7 +79,6 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                         IdentityConstants.ApplicationScheme,
                         principal,
                         authProperties);
-
 
                     // If ReturnUrl exists, redirect to it
                     if (!string.IsNullOrEmpty(returnUrl))
@@ -115,7 +115,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             {
                 MessageData.Message = "Confirm email before login.";
                 MessageData.AlertType = StatusMessage.AlertType.Information;
-                NavigateToSafe("/emailconfirmationneeded");
+                NavigateToSafe("/customer/emailconfirmationneeded");
             }
             else
             {

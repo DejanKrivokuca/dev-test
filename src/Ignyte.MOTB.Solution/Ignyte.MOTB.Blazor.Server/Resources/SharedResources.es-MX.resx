@@ -1707,6 +1707,12 @@
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
     <value>No se pudo enviar la invitación al correo</value>
   </data>
+  <data name="Error_UserNotFound" xml:space="preserve">
+    <value>Usuario no encontrado.</value>
+  </data>
+  <data name="Error_General" xml:space="preserve">
+    <value>Ocurrió un error inesperado. Inténtelo de nuevo más tarde.</value>
+  </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Gracias por visitar nuestro sitio web. Nos encantaría responder cualquier pregunta que tenga. No dude en contactarnos por correo electrónico mediante el formulario a continuación.</value>
   </data>
@@ -1896,5 +1902,38 @@
   </data>
   <data name="Error_EmailNotSent" xml:space="preserve">
     <value>Correo no enviado al usuario: {0}</value>
+  </data>
+  <data name="EmailConfirmation_WeSentEmail" xml:space="preserve">
+    <value>Hemos enviado un correo de confirmación a {0}. Por favor revisa tu bandeja de entrada.</value>
+  </data>
+  <data name="EmailConfirmation_ResendEmail" xml:space="preserve">
+    <value>Reenviar correo</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmail" xml:space="preserve">
+    <value>Cambiar correo</value>
+  </data>
+  <data name="EmailConfirmation_NewEmailAddress" xml:space="preserve">
+    <value>Nueva dirección de correo</value>
+  </data>
+  <data name="EmailConfirmation_EmailChanged" xml:space="preserve">
+    <value>Correo actualizado a {0}. Se ha enviado un correo de confirmación.</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmailHint" xml:space="preserve">
+    <value>Se enviará un nuevo correo de confirmación a la dirección actualizada.</value>
+  </data>
+  <data name="EmailConfirmation_UsernameWillUpdate" xml:space="preserve">
+    <value>Su nombre de usuario está en formato de correo electrónico. Al cambiar su correo, también se actualizará su nombre de usuario.</value>
+  </data>
+  <data name="EmailConfirmation_CheckSpam" xml:space="preserve">
+    <value>¿No lo recibiste? Revisa tu carpeta de spam o haz clic en Reenviar.</value>
+  </data>
+  <data name="EmailConfirmation_EmailResent" xml:space="preserve">
+    <value>Correo de confirmación reenviado exitosamente.</value>
+  </data>
+  <data name="Validation_EmailSameAsCurrent" xml:space="preserve">
+    <value>La nueva dirección de correo es la misma que tu correo actual.</value>
+  </data>
+  <data name="Validation_EmailAlreadyInUse" xml:space="preserve">
+    <value>Esta dirección de correo ya está en uso por otra cuenta.</value>
   </data>
 </root>

@@ -1,6 +1,9 @@
+using System.Security.Claims;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
@@ -27,7 +30,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 
         /// <summary>
         /// Gets the redirect URL after successful email confirmation.
-        /// If user was invited to a group, redirects to the group page, otherwise to login.
+        /// If user was invited to a group, redirects to the group page.
+        /// If user is authenticated, redirects to the dashboard.
+        /// Otherwise, redirects to login.
         /// </summary>
         private string GetPostConfirmationUrl()
         {
@@ -35,6 +40,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             {
                 return $"/customer/editgroup/{_joinGroupId.Value}";
             }
+
+            var httpContext = HttpContextAccessor?.HttpContext;
+            if (httpContext?.User.Identity?.IsAuthenticated == true)
+            {
+                return "/customer/dashboard";
+            }
+
             return "/login";
         }
 
@@ -81,6 +93,24 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                             {
                                 _status = ConfirmationStatus.Success;
                                 Logger.LogInformation("Email confirmation succeeded for {UserId}", userId!);
+
+                                // Refresh auth cookie with updated EmailConfirmed claim
+                                var httpContext = HttpContextAccessor?.HttpContext;
+                                if (httpContext?.User.Identity?.IsAuthenticated == true)
+                                {
+                                    var updatedClaims = httpContext.User.Claims
+                                        .Where(c => c.Type != "EmailConfirmed")
+                                        .ToList();
+                                    updatedClaims.Add(new Claim("EmailConfirmed", bool.TrueString, ClaimValueTypes.Boolean));
+
+                                    var newIdentity = new ClaimsIdentity(updatedClaims, httpContext.User.Identity.AuthenticationType);
+                                    var newPrincipal = new ClaimsPrincipal(newIdentity);
+
+                                    await httpContext.SignInAsync(
+                                        IdentityConstants.ApplicationScheme,
+                                        newPrincipal,
+                                        new AuthenticationProperties());
+                                }
                             }
                             else
                             {

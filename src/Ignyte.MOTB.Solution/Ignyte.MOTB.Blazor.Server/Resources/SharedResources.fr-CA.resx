@@ -1705,7 +1705,13 @@
     <value>Impossible d’envoyer le courriel d’invitation</value>
   </data>
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
-    <value>Impossible d’envoyer l’invitation au courriel</value>
+    <value>Impossible d'envoyer l'invitation au courriel</value>
+  </data>
+  <data name="Error_UserNotFound" xml:space="preserve">
+    <value>Utilisateur introuvable.</value>
+  </data>
+  <data name="Error_General" xml:space="preserve">
+    <value>Une erreur inattendue s'est produite. Veuillez réessayer plus tard.</value>
   </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Merci de votre visite sur notre site web. Nous serions ravis de répondre à vos questions. N'hésitez pas à nous contacter par courriel en utilisant le formulaire ci-dessous.</value>
@@ -1896,5 +1902,38 @@
   </data>
   <data name="Error_EmailNotSent" xml:space="preserve">
     <value>Courriel non envoyé à l'utilisateur: {0}</value>
+  </data>
+  <data name="EmailConfirmation_WeSentEmail" xml:space="preserve">
+    <value>Nous avons envoyé un courriel de confirmation à {0}. Veuillez vérifier votre boîte de réception.</value>
+  </data>
+  <data name="EmailConfirmation_ResendEmail" xml:space="preserve">
+    <value>Renvoyer le courriel</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmail" xml:space="preserve">
+    <value>Changer le courriel</value>
+  </data>
+  <data name="EmailConfirmation_NewEmailAddress" xml:space="preserve">
+    <value>Nouvelle adresse courriel</value>
+  </data>
+  <data name="EmailConfirmation_EmailChanged" xml:space="preserve">
+    <value>Courriel mis à jour à {0}. Un courriel de confirmation a été envoyé.</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmailHint" xml:space="preserve">
+    <value>Un nouveau courriel de confirmation sera envoyé à l'adresse mise à jour.</value>
+  </data>
+  <data name="EmailConfirmation_UsernameWillUpdate" xml:space="preserve">
+    <value>Votre nom d'utilisateur est au format courriel. En changeant votre courriel, votre nom d'utilisateur sera aussi mis à jour.</value>
+  </data>
+  <data name="EmailConfirmation_CheckSpam" xml:space="preserve">
+    <value>Vous ne l'avez pas reçu? Vérifiez votre dossier de spam ou cliquez sur Renvoyer.</value>
+  </data>
+  <data name="EmailConfirmation_EmailResent" xml:space="preserve">
+    <value>Courriel de confirmation renvoyé avec succès.</value>
+  </data>
+  <data name="Validation_EmailSameAsCurrent" xml:space="preserve">
+    <value>La nouvelle adresse courriel est la même que votre adresse actuelle.</value>
+  </data>
+  <data name="Validation_EmailAlreadyInUse" xml:space="preserve">
+    <value>Cette adresse courriel est déjà utilisée par un autre compte.</value>
   </data>
 </root>

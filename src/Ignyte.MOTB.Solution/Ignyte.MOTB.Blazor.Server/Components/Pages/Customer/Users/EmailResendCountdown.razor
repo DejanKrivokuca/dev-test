@@ -1,0 +1,30 @@
+@rendermode InteractiveAuto
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+
+@inject IStringLocalizer<SharedResources> Localizer
+@inject NavigationManager NavigationManager
+
+@if (IsRateLimited)
+{
+    <div class="alert alert-warning" role="alert">
+        <i class="fa-solid fa-clock me-2"></i>
+        @string.Format(Localizer["Auth_ResendEmailCooldown"].Value, RemainingCooldownSeconds)
+    </div>
+}
+
+<button type="button" class="w-100 mb-3 btn btn-lg btn-primary btn-user-form" disabled="@IsRateLimited" @onclick="OnResendClicked">
+    <i class="fa-solid fa-paper-plane me-2"></i>@Localizer["EmailConfirmation_ResendEmail"]
+</button>
+
+@* Change Email Section *@
+<hr class="my-3" />
+
+@if (ShowChangeEmailButton)
+{
+    <button type="button" class="w-100 btn btn-lg btn-primary btn-user-form"
+            disabled="@IsRateLimited" @onclick="OnChangeEmailClicked">
+        <i class="fa-solid fa-pen me-2"></i>@Localizer["EmailConfirmation_ChangeEmail"]
+    </button>
+}

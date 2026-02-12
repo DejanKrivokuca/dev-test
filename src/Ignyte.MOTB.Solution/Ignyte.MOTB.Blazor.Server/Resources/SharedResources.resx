@@ -1707,6 +1707,12 @@
   <data name="Error_UnableToSendInvitationToEmail" xml:space="preserve">
     <value>Unable to send invitation to email</value>
   </data>
+  <data name="Error_UserNotFound" xml:space="preserve">
+    <value>User not found.</value>
+  </data>
+  <data name="Error_General" xml:space="preserve">
+    <value>An unexpected error occurred. Please try again later.</value>
+  </data>
   <data name="Contact_IntroTextOnlyEmail" xml:space="preserve">
     <value>Thank you for visiting our website. We would love to answer any questions you may have. Please feel free to contact us by email  using the form below.</value>
   </data>
@@ -1895,5 +1901,38 @@
   </data>
   <data name="Error_EmailNotSent" xml:space="preserve">
     <value>Email not sent to user: {0}</value>
+  </data>
+  <data name="EmailConfirmation_WeSentEmail" xml:space="preserve">
+    <value>We've sent a confirmation email to {0}. Please check your inbox.</value>
+  </data>
+  <data name="EmailConfirmation_ResendEmail" xml:space="preserve">
+    <value>Resend Email</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmail" xml:space="preserve">
+    <value>Change Email</value>
+  </data>
+  <data name="EmailConfirmation_NewEmailAddress" xml:space="preserve">
+    <value>New Email Address</value>
+  </data>
+  <data name="EmailConfirmation_EmailChanged" xml:space="preserve">
+    <value>Email updated to {0}. A confirmation email has been sent.</value>
+  </data>
+  <data name="EmailConfirmation_ChangeEmailHint" xml:space="preserve">
+    <value>A new confirmation email will be sent to the updated address.</value>
+  </data>
+  <data name="EmailConfirmation_UsernameWillUpdate" xml:space="preserve">
+    <value>Your username is in email format. Changing your email will also update your username to the new email address.</value>
+  </data>
+  <data name="EmailConfirmation_CheckSpam" xml:space="preserve">
+    <value>Didn't receive it? Check your spam folder or click Resend.</value>
+  </data>
+  <data name="EmailConfirmation_EmailResent" xml:space="preserve">
+    <value>Confirmation email resent successfully.</value>
+  </data>
+  <data name="Validation_EmailSameAsCurrent" xml:space="preserve">
+    <value>The new email address is the same as your current email.</value>
+  </data>
+  <data name="Validation_EmailAlreadyInUse" xml:space="preserve">
+    <value>This email address is already in use by another account.</value>
   </data>
 </root>

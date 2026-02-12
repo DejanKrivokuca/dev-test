@@ -6,6 +6,7 @@ using Ignyte.MOTB.Blazor.Server.Components;
 using Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users;
 using Ignyte.MOTB.Blazor.Server.Configuration;
 using Ignyte.MOTB.Blazor.Server.Hubs;
+using Ignyte.MOTB.Blazor.Server.Middleware;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
@@ -179,8 +180,8 @@ builder.Services.AddCascadingAuthenticationState();
 
 builder.Services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
 {
-    options.SignIn.RequireConfirmedEmail = true;
-    options.SignIn.RequireConfirmedAccount = true;
+    options.SignIn.RequireConfirmedEmail = false;
+    options.SignIn.RequireConfirmedAccount = false;
     options.User.RequireUniqueEmail = true;
 }).AddDlgIdentityStores()
     .AddSignInManager()
@@ -261,6 +262,8 @@ if (cookieProvider != null)
 app.UseRequestLocalization(localizationOptions);
 
 app.UseAntiforgery();
+
+app.UseEmailConfirmation();
 
 app.UseCsla();
 

@@ -10,6 +10,7 @@ using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Ignyte.MOTB.RazorComponents.SharedServices;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Localization;
 using Telerik.Blazor.Components;
@@ -77,6 +78,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         [Inject]
         protected IStringLocalizer<SharedResources> Localizer { get; set; } = default!;
 
+        [Inject]
+        private IDataProtectionProvider DataProtectionProvider { get; set; } = default!;
+
         #endregion
 
         [CascadingParameter]
@@ -102,7 +106,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             await identityUserRole.RefreshAsync(() => identityUserRoleDataPortal.CreateAsync());
         }
 
-        private async Task CreateUserWithEmailConfirmation(ApplicationUser user, string password, Guid userRoleId, Func<ApplicationUser, string> getRedirectUrl)
+        private async Task CreateUserWithEmailConfirmation(ApplicationUser user, string password, Guid userRoleId, Func<ApplicationUser, string> getRedirectUrl, bool forceLoad = false)
         {
             try
             {
@@ -176,7 +180,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                     Logger?.LogInformation($"Email sent to {user.Email}");
 
                     // Navigate to the specified URL
-                    NavigationManager.NavigateTo(getRedirectUrl(user));
+                    NavigationManager.NavigateTo(getRedirectUrl(user), forceLoad: forceLoad);
                 }
                 else
                 {
@@ -270,7 +274,15 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 CreatedBy = await GetCurrentUser()
             };
 
-            await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser => "/login");
+            await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser =>
+            {
+                // Generate a time-limited encrypted auto-login token containing the userId
+                var protector = DataProtectionProvider
+                    .CreateProtector("AutoSignIn")
+                    .ToTimeLimitedDataProtector();
+                var token = protector.Protect(createdUser.Id!.Value.ToString(), TimeSpan.FromSeconds(120));
+                return $"/auto-signin?token={Uri.EscapeDataString(token)}";
+            }, forceLoad: true);
         }
     }
 }

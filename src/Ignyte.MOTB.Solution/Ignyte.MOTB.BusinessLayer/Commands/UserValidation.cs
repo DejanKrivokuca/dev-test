@@ -92,7 +92,14 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
     {
         get => ReadProperty(LastNameProperty);
         set => LoadProperty(LastNameProperty, value);
-    } 
+    }
+
+    public static readonly PropertyInfo<bool> EmailConfirmedProperty = RegisterProperty<bool>(nameof(EmailConfirmed));
+    public bool EmailConfirmed
+    {
+        get => ReadProperty(EmailConfirmedProperty);
+        private set => LoadProperty(EmailConfirmedProperty, value);
+    }
 
 
 
@@ -109,6 +116,7 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
       IsLockedOut = user.IsLockedOut;
       RequiresTwoFactor = user.RequiresTwoFactor;
       Succeeded = user.Succeeded;
+      EmailConfirmed = user.EmailConfirmed;
 
       RolesNames = [.. user.Roles];
     }
@@ -132,6 +140,7 @@ namespace Ignyte.MOTB.BusinessLayer.Commands
                 IsLockedOut = user.IsLockedOut;
                 RequiresTwoFactor = user.RequiresTwoFactor;
                 Succeeded = user.Succeeded;
+                EmailConfirmed = user.EmailConfirmed;
                 Id = user.Id ?? Guid.Empty;
                 Roles = [.. user.Roles];
             }
