@@ -3,12 +3,12 @@
 OBJECT NAME : gsp_TBanner_Insert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	25/06/2025 16:01:37
+DATE	:	2/25/2026 5:17:41 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@Title nvarchar(100)  
-		@Description nvarchar(200)  
+		@Description nvarchar(500)  
 		@ImageUrl nvarchar(100) = null  
 		@ButtonText nvarchar(100) = null  
 		@ButtonUrl nvarchar(100) = null  
@@ -31,7 +31,7 @@ DESCRIPTION : This stored procedure will insert 1 row in the table 'TBanner'
 CREATE PROCEDURE [dbo].[gsp_TBanner_Insert]
 @Key uniqueidentifier , 
 @Title nvarchar(100) , 
-@Description nvarchar(200) , 
+@Description nvarchar(500) , 
 @ImageUrl nvarchar(100) = null , 
 @ButtonText nvarchar(100) = null , 
 @ButtonUrl nvarchar(100) = null , 

@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TBanner_SelectAllPaged
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	25/06/2025 16:01:37
+DATE	:	2/25/2026 5:17:41 PM
 
 INPUTS	: 
 		@PageSize int

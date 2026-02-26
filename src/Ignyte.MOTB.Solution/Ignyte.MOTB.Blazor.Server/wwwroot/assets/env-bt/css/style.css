@@ -753,6 +753,119 @@ body > .main-wrapper {
 }
 /* banner-wnba-2025 end */
 
+/* banner-basketball-2026 start */
+.banner-basketball-2026 .main-banner-text h1 {
+    color: #fff;
+    margin-bottom: 9px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: none;
+}
+
+.banner-basketball-2026 .banner-basketball-team-list {
+    margin-top: 15px;
+}
+
+    .banner-basketball-2026 .banner-basketball-team-list ul li {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--col-white);
+        font-weight: normal;
+        font-size: 18px;
+    }
+
+        .banner-basketball-2026 .banner-basketball-team-list ul li:first-of-type {
+            font-size: 22px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px rgba(0,0,0,0.3);
+        }
+
+        .banner-basketball-2026 .banner-basketball-team-list ul li:last-of-type {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+.banner-basketball-2026 .solid-btn {
+    background: rgba(0,0,0,0.5);
+}
+
+    .banner-basketball-2026 .solid-btn:hover {
+        background: rgba(0,0,0,0.7);
+    }
+
+.banner-basketball-2026 .banner-text-separator {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+
+    .banner-basketball-team-list {
+        margin: 10px 0px;
+    }
+
+    .banner-basketball-2026 .main-banner-text h1 {
+        font-size: 29px;
+    }
+
+    .banner-basketball-2026 .banner-basketball-team-list {
+        margin-top: 14px;
+    }
+
+        .banner-basketball-2026 .banner-basketball-team-list ul li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+            .banner-basketball-2026 .banner-basketball-team-list ul li:first-of-type {
+                font-size: 19px;
+                margin-bottom: 12px;
+            }
+
+            .banner-basketball-2026 .banner-basketball-team-list ul li:last-of-type {
+                font-size: 16px;
+            }
+
+    .banner-basketball-2026 .solid-btn {
+        padding: 12px 22px;
+    }
+
+    .main-banner-btn {
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .banner-basketball-2026 .main-banner-text h1 {
+        font-size: 22px;
+    }
+
+    .banner-basketball-2026 .banner-basketball-team-list {
+        margin-top: 13px;
+    }
+
+        .banner-basketball-2026 .banner-basketball-team-list ul li {
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+            .banner-basketball-2026 .banner-basketball-team-list ul li:first-of-type {
+                font-size: 15px;
+                margin-bottom: 9px;
+            }
+
+            .banner-basketball-2026 .banner-basketball-team-list ul li:last-of-type {
+                font-size: 13px;
+            }
+
+    .banner-basketball-2026 .solid-btn {
+        padding: 8px 18px;
+    }
+}
+/* banner-basketball-2026 end */
+
 .main-banner-slider-section > .k-scrollview {
     height: 300px !important;
     background: var(--col-page-bg);

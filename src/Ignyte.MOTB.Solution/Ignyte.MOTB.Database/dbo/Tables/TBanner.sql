@@ -1,7 +1,7 @@
 ﻿CREATE TABLE [dbo].[TBanner] (
     [Key]            UNIQUEIDENTIFIER CONSTRAINT [DF_TBanner_Key] DEFAULT (newsequentialid()) NOT NULL,
     [Title]          NVARCHAR (100)   NOT NULL,
-    [Description]    NVARCHAR (200)   NOT NULL,
+    [Description]    NVARCHAR (500)   NOT NULL,
     [ImageUrl]       NVARCHAR (100)   NULL,
     [ButtonText]     NVARCHAR (100)   NULL,
     [ButtonUrl]      NVARCHAR (100)   NULL,
