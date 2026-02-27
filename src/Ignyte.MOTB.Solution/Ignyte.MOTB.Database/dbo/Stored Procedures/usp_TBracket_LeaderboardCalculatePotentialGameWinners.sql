@@ -40,6 +40,13 @@ BEGIN
 	insert into @tablePotentialGameWinners values ( @team1Key, @team1PreviousGameKey)
 	insert into @tablePotentialGameWinners values ( @team2Key, @team2PreviousGameKey)
 
+	-- Early exit: if no teams and no previous games exist, there's nothing to traverse
+	IF NOT EXISTS (SELECT 1 FROM @tablePotentialGameWinners WHERE TeamKey IS NOT NULL OR PreviousGameKey IS NOT NULL)
+	BEGIN
+		SET @isPossibleWinner = 0
+		RETURN
+	END
+
 	while (select count(*) from @tablePotentialGameWinners where TeamKey is null) > 0
 	begin
 		set @previousGameKey =  (select top 1 PreviousGameKey from @tablePotentialGameWinners where TeamKey is null)
@@ -52,7 +59,8 @@ BEGIN
 		insert into @tablePotentialGameWinners values ( @team1Key, @team1PreviousGameKey)
 		insert into @tablePotentialGameWinners values ( @team2Key, @team2PreviousGameKey)
 
-		delete @tablePotentialGameWinners where PreviousGameKey = @previousGameKey 
+		delete @tablePotentialGameWinners where PreviousGameKey = @previousGameKey
+			OR (PreviousGameKey IS NULL AND TeamKey IS NULL)
 	end
 
 	if( (select count(*) from @tablePotentialGameWinners where TeamKey = @customerGameWinnerKey) > 0)
