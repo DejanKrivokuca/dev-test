@@ -106,6 +106,14 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => LoadProperty(IsFinishedProperty, value);
         }
 
+
+        public static readonly PropertyInfo<bool> IsPublishedProperty = RegisterProperty<bool>(c => c.IsPublished);
+        public bool? IsPublished
+        {
+            get => GetProperty(IsPublishedProperty);
+            set => LoadProperty(IsPublishedProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> IsCreateEntryActionAllowedProperty = RegisterProperty<bool>(c => c.IsCreateEntryActionAllowed);
         public bool IsCreateEntryActionAllowed
         {

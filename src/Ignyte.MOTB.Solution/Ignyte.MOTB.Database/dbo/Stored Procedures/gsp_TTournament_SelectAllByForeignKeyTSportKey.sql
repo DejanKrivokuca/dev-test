@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TTournament_SelectAllByForeignKeyTSportKey
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	13/08/2025 14:14:54
+DATE	:	2/26/2026 5:19:40 PM
 
 INPUTS	: 
 		@Key uniqueidentifier 

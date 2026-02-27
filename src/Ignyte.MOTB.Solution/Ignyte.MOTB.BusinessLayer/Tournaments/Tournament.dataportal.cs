@@ -45,6 +45,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             MaxEntriesPerPlayer = data.MaxEntriesPerPlayer;
             EntryStartDateTime = data.EntryStartDateTime;
             EntryEndDateTime = data.EntryEndDateTime;
+            IsPublished = data.IsPublished;
             LoadProperty(TournamentToTeamItemsProperty, childDataPortal.FetchChild(data.Key));
             GameType = data.GameType;
             TotalEntryCount = data.TotalEntryCount;
@@ -120,6 +121,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     TSportKey = TSportKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    IsPublished = IsPublished,
                     OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
                     CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
@@ -186,6 +188,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    IsPublished = IsPublished,
                     OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
                     LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
                 };
@@ -240,6 +243,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     MasterTBracketKey = MasterTBracketKey,
                     TBracketSizeKey = TBracketSizeKey,
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
+                    IsPublished = IsPublished,
                     LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
                     //TournamentToTeamList = TournamentToTeamList
                 };

@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TTeam_Delete
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-05-14 14:40:41
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  

@@ -24,7 +24,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private List<Tournament> _tournamentList = [];
         private List<GameType> _gameTypeList = [];
         private List<GameType> _gameTypeAllList = [];
-        
+
         private string WarningMessage { get; set; } = "";
         private bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
@@ -47,9 +47,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
                 _matchingGroup = await groupEditPortal.FetchAsync(Key);
                 _gameTypeAllList = (await gameTypeListPortal.FetchAsync()).ToList();
 
-                var tournamentListQueryPageObject = new TournamentListQueryPageObject() 
+                var tournamentListQueryPageObject = new TournamentListQueryPageObject()
                 {
-                    IsOpenForNewEntriesSearchTerm = true
+                    IsOpenForNewEntriesSearchTerm = true,
+                    IsPublishedSearchTerm = true
                 };
                 var tournamentListJsonData = JsonConvert.SerializeObject(tournamentListQueryPageObject);
                 _tournamentList = (await tournamentListPortal.FetchAsync(tournamentListJsonData, "")).ToList();
@@ -122,7 +123,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         private List<GameType> OfficialGameTypesForTournament(Tournament tournament, List<GameType> gameTypesAllList)
         {
             var gameTypes = new List<GameType>();
-            if (tournament.OfficialTraditionalTournament) 
+            if (tournament.OfficialTraditionalTournament)
             {
                 gameTypes.Add(gameTypesAllList.First(gt => gt.Key == Constants.GameTypes.Traditional));
             }
@@ -141,6 +142,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
         {
             var groupToTournamentCriteria = new GroupToTournamentListQueryPageObject()
             {
+                TournamentIsPublishedSearchTerm = null,
                 SortBy = String.Empty,
                 Take = Int32.MaxValue,
                 Skip = 0,

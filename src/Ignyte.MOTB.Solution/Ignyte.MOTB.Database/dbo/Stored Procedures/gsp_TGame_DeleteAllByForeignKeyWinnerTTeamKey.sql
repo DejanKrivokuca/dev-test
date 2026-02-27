@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGame_DeleteAllByForeignKeyWinnerTTeamKey
 						
-AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
-DATE	:	30/01/2025 14:57:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier 

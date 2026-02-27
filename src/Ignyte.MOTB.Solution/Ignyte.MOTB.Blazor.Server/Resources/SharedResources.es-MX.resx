@@ -267,6 +267,9 @@
   <data name="Admin_Teams" xml:space="preserve">
     <value>Equipos</value>
   </data>
+  <data name="Admin_Conferences" xml:space="preserve">
+    <value>Conferencias</value>
+  </data>
   <data name="Admin_Other" xml:space="preserve">
     <value>Otro</value>
   </data>

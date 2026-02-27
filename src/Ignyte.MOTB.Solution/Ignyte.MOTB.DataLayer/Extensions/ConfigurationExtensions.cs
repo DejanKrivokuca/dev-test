@@ -2,6 +2,7 @@
 using Ignyte.MOTB.DataAccess.AdministratorDashboards;
 using Ignyte.MOTB.DataAccess.Banners;
 using Ignyte.MOTB.DataAccess.Brackets;
+using Ignyte.MOTB.DataAccess.Conferences;
 using Ignyte.MOTB.DataAccess.BracketSizes;
 using Ignyte.MOTB.DataAccess.Countries;
 using Ignyte.MOTB.DataAccess.Entries;
@@ -90,6 +91,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IRandomPickEntryDal, RandomPickEntryDLGDal>();
             services.AddTransient<IBannerDal, BannerDLGDal>();
             services.AddTransient<IGroupToTournamentViewDal, GroupToTournamentViewDLGDal>();
+            services.AddTransient<IConferenceDal, ConferenceDLGDal>();
         }
     }
 }

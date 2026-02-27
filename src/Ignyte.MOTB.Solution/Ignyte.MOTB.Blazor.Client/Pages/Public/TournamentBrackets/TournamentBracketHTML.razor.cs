@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.Games;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.RazorComponents;
@@ -96,7 +97,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.TournamentBrackets
                         Seed = tt.Seed,
                         OverallRecord = tt.OverallRecord,
                         ConferenceRecord = tt.ConferenceRecord,
-                        Icon = tt.TeamIcon ?? Constants.TeamLogos.Default
+                        Icon = UrlService.GetTeamLogoUrl(tt.TeamIcon)
                     }).ToList()
                 };
             }

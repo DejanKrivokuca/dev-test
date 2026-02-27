@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGame_Update
 						
-AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
-DATE	:	30/01/2025 14:57:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -18,6 +18,7 @@ INPUTS	:
 		@DateTimeStart datetime  
 		@RoundNumber int  
 		@GameNumber int  
+		@DataCollectorId nvarchar(50) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -45,6 +46,7 @@ CREATE PROCEDURE [dbo].[gsp_TGame_Update]
 @DateTimeStart datetime , 
 @RoundNumber int , 
 @GameNumber int , 
+@DataCollectorId nvarchar(50) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -82,6 +84,7 @@ SET
 	[DateTimeStart] = @DateTimeStart ,
 	[RoundNumber] = @RoundNumber ,
 	[GameNumber] = @GameNumber ,
+	[DataCollectorId] = @DataCollectorId ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,

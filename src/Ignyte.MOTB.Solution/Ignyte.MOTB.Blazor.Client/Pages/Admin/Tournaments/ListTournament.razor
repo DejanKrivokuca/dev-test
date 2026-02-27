@@ -67,9 +67,24 @@ else
                                 <PropertyColumn Property="@(p => p.MaxEntriesPerPlayer)" Title="@MaxEntriesPerPlayer" class="align-middle text-start" Sortable="true"/>
                                 <PropertyColumn Property="@(p => p.EntryStartDateTime)" Title="@EntryStartDateTime" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.EntryEndDateTime)" Title="@EntryEndDateTime" class="align-middle text-start fs-09em-up-1600" Sortable="true" />
+                                <TemplateColumn Title="Published" Context="tournamentPub" class="align-middle text-center">
+                                    @if (tournamentPub.IsPublished)
+                                    {
+                                        <span class="badge bg-success">Yes</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">No</span>
+                                    }
+                                </TemplateColumn>
                                 <TemplateColumn Context="tournament" class="text-center multi-button-rounded popup-target">
                                     <div type="button" title="@Localizer["Button_Edit"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edittournament/{tournament.Key}"))">@Localizer["Button_Edit"]</div>
                                     <div type="button" title="@Localizer["Common_Details"]" class="btn btn-outline-secondary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailstournament/{tournament.Key}"))">@Localizer["Common_Details"]</div>
+                                    <div type="button" title="@(tournament.IsPublished ? "Unpublish" : "Publish")"
+                                         class="@($"btn btn-outline-{(tournament.IsPublished ? "warning" : "success")} m-1 rounded-3")"
+                                         @onclick="@(() => TogglePublished(tournament))">
+                                        @(tournament.IsPublished ? "Unpublish" : "Publish")
+                                    </div>
                                     <div type="button" title="@Localizer["Button_Delete"]"
                                          class="btn btn-outline-danger m-1 rounded-3"
                                          data-bs-toggle="modal"

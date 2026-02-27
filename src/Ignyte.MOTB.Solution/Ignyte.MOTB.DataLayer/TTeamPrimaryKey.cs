@@ -1,7 +1,7 @@
 //
 // Class	:	TTeamPrimaryKey.cs
 // Author	:  	Ignyte Software © 2011 (DLG 5.0.14.3)
-// Date		:	2025-05-14 14:40:41
+// Date		:	2/27/2026 4:36:31 PM
 //
 
 using System;
@@ -78,7 +78,7 @@ namespace Ignyte.MOTB.DataLayer
 		///
 		/// <RevisionHistory>
 		/// Author				Date			                    Description
-		/// DLGenerator			2025-05-14 14:40:41				Created function
+		/// DLGenerator			2/27/2026 4:36:31 PM				Created function
 		/// 
 		/// </RevisionHistory>
 		///

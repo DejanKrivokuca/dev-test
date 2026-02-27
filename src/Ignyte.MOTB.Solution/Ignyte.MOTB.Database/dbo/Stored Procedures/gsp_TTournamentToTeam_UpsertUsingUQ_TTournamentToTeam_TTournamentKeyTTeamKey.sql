@@ -2,13 +2,14 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournamentToTeam_UpsertUsingUQ_TTournamentToTeam_TTournamentKeyTTeamKey
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/24/2026 6:49:47 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TTournamentKey uniqueidentifier  
 		@TTeamKey uniqueidentifier  
+		@TConferenceKey uniqueidentifier = null  
 		@Conference nvarchar(50)  
 		@OverallRecord nvarchar(7)  
 		@ConferenceRecord nvarchar(7)  
@@ -31,6 +32,7 @@ CREATE PROCEDURE [dbo].[gsp_TTournamentToTeam_UpsertUsingUQ_TTournamentToTeam_TT
 @Key uniqueidentifier , 
 @TTournamentKey uniqueidentifier , 
 @TTeamKey uniqueidentifier , 
+@TConferenceKey uniqueidentifier = null , 
 @Conference nvarchar(50) , 
 @OverallRecord nvarchar(7) , 
 @ConferenceRecord nvarchar(7) , 
@@ -48,15 +50,22 @@ AS
 SET NOCOUNT ON
 
 
+--Set default values for all defaulted columns in the table except for newsquentialid()
+--since t-sql does not support this in stored procedures
+SET @TStamp = ISNULL(@TStamp, (getdate()));
+SET @DateCreated = ISNULL(@DateCreated, (getdate()));
+SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
+SET @Source = ISNULL(@Source, (app_name()));
+
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TTournamentToTeam_Insert @Key,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournamentToTeam_Insert @Key,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TTournamentToTeam WHERE [TTeamKey] = @TTeamKey
  AND [TTournamentKey] = @TTournamentKey)
-	EXEC gsp_TTournamentToTeam_Update @Key,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournamentToTeam_Update @Key,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TTournamentToTeam_Insert @Key,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTournamentToTeam_Insert @Key,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

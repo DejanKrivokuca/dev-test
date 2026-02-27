@@ -190,7 +190,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         {
             var query = new TournamentListQueryPageObject()
             {
-                IsOpenForNewEntriesSearchTerm = true
+                IsOpenForNewEntriesSearchTerm = true,
+                IsPublishedSearchTerm = null
             };
 
             var jsonData = JsonConvert.SerializeObject(query);
@@ -450,13 +451,13 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 
             try
             {
-                if (_numberOfFakeUsersToAdd <= 0 )
+                if (_numberOfFakeUsersToAdd <= 0)
                 {
                     TNS.ShowError("Please enter a number of fake users to create.", NotificationTarget.Server);
                     return;
                 }
 
-                if ( _masterBracketKey == null || 
+                if (_masterBracketKey == null ||
                      _masterBracketKey.Equals(Guid.Empty) ||
                      _fakeUsersTournamentKey == null ||
                      _fakeUsersTournamentKey.Equals(Guid.Empty))
@@ -669,13 +670,14 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
             {
                 var query = new GroupToTournamentListQueryPageObject()
                 {
+                    TournamentIsPublishedSearchTerm = null,
                     Skip = 0,
                     Take = int.MaxValue,
                     TournamentKeySearchTerm = _fakeUsersTournamentKey
                 };
                 var jsonData = JsonConvert.SerializeObject(query);
                 var groupToTournaments = await groupToTournamentListPortal.FetchAsync(jsonData, string.Empty);
-                
+
                 var groupList = groupToTournaments.ToList();
                 var keySet = new HashSet<Guid>(groupList.Select(g => g.Key ?? Guid.Empty).Where(k => k != Guid.Empty));
 

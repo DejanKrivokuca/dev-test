@@ -1,17 +1,15 @@
-﻿------------------------------------------------------------------------
-
-
-/*
+﻿/*
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournamentToTeam_Insert
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/24/2026 6:49:47 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@TTournamentKey uniqueidentifier  
 		@TTeamKey uniqueidentifier  
+		@TConferenceKey uniqueidentifier = null  
 		@Conference nvarchar(50)  
 		@OverallRecord nvarchar(7)  
 		@ConferenceRecord nvarchar(7)  
@@ -34,6 +32,7 @@ CREATE PROCEDURE [dbo].[gsp_TTournamentToTeam_Insert]
 @Key uniqueidentifier , 
 @TTournamentKey uniqueidentifier , 
 @TTeamKey uniqueidentifier , 
+@TConferenceKey uniqueidentifier = null , 
 @Conference nvarchar(50) , 
 @OverallRecord nvarchar(7) , 
 @ConferenceRecord nvarchar(7) , 
@@ -72,16 +71,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[TConferenceKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[TConferenceKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@TTournamentKey,@TTeamKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TTournamentToTeam]( [Key],[TTournamentKey],[TTeamKey],[TConferenceKey],[Conference],[OverallRecord],[ConferenceRecord],[Seed],[FantasyValue],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@TTournamentKey,@TTeamKey,@TConferenceKey,@Conference,@OverallRecord,@ConferenceRecord,@Seed,@FantasyValue,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

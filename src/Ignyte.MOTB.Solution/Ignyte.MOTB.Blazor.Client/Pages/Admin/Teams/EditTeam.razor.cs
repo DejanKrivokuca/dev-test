@@ -1,3 +1,4 @@
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Teams;
 using Ignyte.MOTB.DataAccess.Teams;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -192,10 +193,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             }
         }
 
-        private string Logo(Team t)
-        {
-            return string.IsNullOrEmpty(t.Icon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.Icon}";
-        }
+        private string Logo(Team t) => UrlService.GetTeamLogoUrl(t.Icon);
     }
 }
 

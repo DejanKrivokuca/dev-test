@@ -1039,6 +1039,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.TournamentIsPublishedSearchTerm != null)
+            {
+                var isPublishedValue = queryPageObject.TournamentIsPublishedSearchTerm.Value ? "1" : "0";
+                var dbWhere =
+                    $"[{TGroupToTournamentFields.TTournamentKey}] IN (SELECT [{TTournamentFields.Key}] FROM {TTournament.TableName} " +
+                    $"WHERE [{TTournamentFields.IsPublished}] = {isPublishedValue})";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             return predict;
         }
     }

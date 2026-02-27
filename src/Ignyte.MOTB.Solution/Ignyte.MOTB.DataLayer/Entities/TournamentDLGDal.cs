@@ -260,6 +260,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         MasterTBracketKey = dbBracket.Key!.Value,
                         TBracketSizeKey = tournament.TBracketSizeKey,
                         MaxEntriesPerPlayer = tournament.MaxEntriesPerPlayer,
+                        IsPublished = tournament.IsPublished,
                         CreatedBy = tournament.CreatedBy,
                     };
 
@@ -335,6 +336,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         dbTournament.LastUpdatedBy = tournament.LastUpdatedBy;
                         dbTournament.EntryStartDateTime = tournament.EntryStartDateTime;
                         dbTournament.EntryEndDateTime = tournament.EntryEndDateTime;
+                        dbTournament.IsPublished = tournament.IsPublished;
 
                         await dbTournament.UpdateAsync();
                     }
@@ -465,7 +467,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 // Traditional entries from group tournaments
                 foreach (var g2t in groupToTournaments)
                 {
-                    var traditionalEntries = await TTraditionalEntry. SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
+                    var traditionalEntries = await TTraditionalEntry.SelectByFieldAsync("TGroupToTournamentKey", g2t.Key);
                     foreach (var entry in traditionalEntries)
                     {
                         allTraditionalEntryKeys.Add(entry.Key!.Value);
@@ -507,7 +509,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 foreach (var leaderboardKey in allLeaderboardRecordKeys)
                 {
                     await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(
-                        new TLeaderboardRecordPrimaryKey(leaderboardKey)); }
+                        new TLeaderboardRecordPrimaryKey(leaderboardKey));
+                }
 
                 // Delete TLeaderboardRecord
                 foreach (var leaderboardKey in allLeaderboardRecordKeys)
@@ -693,7 +696,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     ShowTeamRecords = a.ShowTeamRecords ?? true,
                     MaxSpinCount = a.MaxSpinCount ?? 1
 
-                }).ToList()
+                }).ToList(),
+                IsPublished = tournament.IsPublished ?? false
             };
 
             return retVal;
@@ -839,6 +843,14 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.IsPublishedSearchTerm != null)
+            {
+                var dbWhere = queryPageObject.IsPublishedSearchTerm.Value
+                    ? $"[{TTournamentFields.IsPublished}] = 1"
+                    : $"[{TTournamentFields.IsPublished}] = 0";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             return predict;
         }
 
@@ -896,7 +908,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = currentUser
                 };
                 await fantasyMessageBoard.InsertAsync(true);
-                
+
                 var fantasyEntry = new TGroupToTournament
                 {
                     TGroupKey = systemGroupKey,
@@ -923,7 +935,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     CreatedBy = currentUser
                 };
                 await randomPickMessageBoard.InsertAsync(true);
-                
+
                 var randomPickEntry = new TGroupToTournament
                 {
                     TGroupKey = systemGroupKey,

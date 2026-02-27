@@ -84,8 +84,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
         {
             var listQueryPageObject = new TournamentListQueryPageObject()
             {
-                Take = int.MaxValue,
-                Skip = 0,
                 IsPastSearchTerm = true,
                 YearSearchTerm = SelectedYear,
                 SportSearchTerm = SelectedSport,
@@ -103,8 +101,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
         {
             var listQueryPageObject = new TournamentListQueryPageObject()
             {
-                Take = int.MaxValue,
-                Skip = 0,
                 IsCurrentSearchTerm = true,
                 YearSearchTerm = SelectedYear,
                 SportSearchTerm = SelectedSport,

@@ -11,6 +11,7 @@
     [DateTimeStart]         DATETIME2 (7)    NOT NULL,
     [RoundNumber]           INT              NOT NULL,
     [GameNumber]            INT              NOT NULL,
+    [DataCollectorId]       NVARCHAR (50)    NULL,
     [TStamp]                DATETIME2 (7)    CONSTRAINT [DF_TGame_TStamp] DEFAULT (getdate()) NOT NULL,
     [DateCreated]           DATETIME2 (7)    CONSTRAINT [DF_TGame_DateCreated] DEFAULT (getdate()) NOT NULL,
     [CreatedBy]             VARCHAR (50)     CONSTRAINT [DF_TGame_CreatedBy] DEFAULT (suser_sname()) NOT NULL,

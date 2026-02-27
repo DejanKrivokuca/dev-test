@@ -19,7 +19,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         [Parameter]
         [SupplyParameterFromQuery(Name = "successDelete")]
         public bool SuccessDelete { get; set; } = false;
-        
+
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerSport;
@@ -177,6 +177,32 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             _confirmDelete = false;
         }
 
+        private async Task TogglePublished(Tournament tournament)
+        {
+            try
+            {
+                await vmTournament.RefreshAsync(() => tournamentPortal.FetchAsync(tournament.Key));
+                vmTournament.Model.IsPublished = !vmTournament.Model.IsPublished;
+                await vmTournament.SaveAsync();
+
+                if (vmTournament.Exception == null)
+                {
+                    TNS.ShowSuccess($"Tournament '{tournament.Name}' {(tournament.IsPublished ? "published" : "unpublished")} successfully.");
+                    await _tournamentListGrid.RefreshDataAsync();
+                }
+                else
+                {
+                    Logger.LogError("Tournament publish switch failed. {ExceptionObject}", vmTournament.ViewModelErrorText);
+                    TNS.ShowError($"Tournament publish switch failed. {vmTournament.ViewModelErrorText}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Toggle published failed.");
+                TNS.ShowError("Toggle published failed.");
+            }
+        }
+
         /// <summary>
         /// 
         /// </summary>
@@ -242,7 +268,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 {
                     IsInteractive = true;
 
-                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
+                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = null };
                     string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
                     await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
 
@@ -264,7 +290,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             {
                 try
                 {
-                    var tournamentListQueryPageObject = new TournamentListQueryPageObject();
+                    var tournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = null };
                     tournamentListQueryPageObject.Skip = req.StartIndex;
                     tournamentListQueryPageObject.Take = req.Count;
                     tournamentListQueryPageObject.SortBy =

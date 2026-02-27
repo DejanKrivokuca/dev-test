@@ -7,6 +7,7 @@
     [Year]                INT              NOT NULL,
     [DateTimeStart]       DATETIME2 (7)    NOT NULL,
     [MaxEntriesPerPlayer] INT              CONSTRAINT [DF_TTournament_MaxEntriesPerPlayer] DEFAULT ((1)) NOT NULL,
+    [IsPublished]         BIT              CONSTRAINT [DF_TTournament_IsPublished] DEFAULT ((0)) NOT NULL,
     [TStamp]              DATETIME2 (7)    CONSTRAINT [DF_TTournament_TStamp] DEFAULT (getdate()) NOT NULL,
     [DateCreated]         DATETIME2 (7)    CONSTRAINT [DF_TTournament_DateCreated] DEFAULT (getdate()) NOT NULL,
     [CreatedBy]           VARCHAR (50)     CONSTRAINT [DF_TTournament_CreatedBy] DEFAULT (suser_sname()) NOT NULL,

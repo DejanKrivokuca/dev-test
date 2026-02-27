@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.BusinessLayer.BracketSizes;
+﻿using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.BusinessLayer.BracketSizes;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
@@ -379,10 +380,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             }
         }
 
-        private string Logo(TournamentToTeam t)
-        {
-            return string.IsNullOrEmpty(t.TeamIcon) ? Constants.TeamLogos.Default : $"{Constants.TeamLogos.Path}{t.TeamIcon}";
-        }
+        private string Logo(TournamentToTeam t) => UrlService.GetTeamLogoUrl(t.TeamIcon);
 
         /// <summary>
         /// 

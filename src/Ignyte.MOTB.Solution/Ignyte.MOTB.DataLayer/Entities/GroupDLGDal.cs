@@ -709,6 +709,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     GroupToTournamentKey = gtt.Key ?? Guid.Empty,
                     IsStarted = t.IsStarted,
                     IsFinished = t.IsFinished,
+                    IsPublished = t.IsPublished,
                     TotalEntryCount =
                         // Count the number of entries in both TraditionalEntry and FantasyEntry
                         (traditionalEntries.Count(te => te.TGroupToTournamentKey == gtt.Key) +

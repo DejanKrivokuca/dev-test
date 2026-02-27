@@ -24,5 +24,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToTournaments.Query
         public bool? TournamentIsNotFinishedSearchTerm { get; set; } = null;
         public bool? TournamentIsNotStartedSearchTerm { get; set; } = null;
         public bool? EntryInputActiveSearchTerm { get; set; } = null;
+
+        public bool? TournamentIsPublishedSearchTerm { get; set; } = true;
     }
 }

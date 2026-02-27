@@ -1,4 +1,6 @@
-﻿namespace Ignyte.MOTB.Blazor.Client.Services
+﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+
+namespace Ignyte.MOTB.Blazor.Client.Services
 {
     public class UrlService
     {
@@ -12,6 +14,18 @@
         public struct Public
         {
             public const string BracketViewTemplate = "/tournamentbracket/view/{0}";
+        }
+
+        public static string GetTeamLogoUrl(string? icon)
+        {
+            if (string.IsNullOrEmpty(icon))
+                return Constants.TeamLogos.Default;
+
+            if (icon.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                icon.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+                return icon;
+
+            return $"{Constants.TeamLogos.Path}{icon}";
         }
 
     }

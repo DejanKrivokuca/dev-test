@@ -12,7 +12,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
 {
     public partial class Tournaments : ComponentBase
     {
-        private List<Tournament> _tournaments = [];
         private List<Tournament> _currentTournaments = [];
         private List<Tournament> _pastTournaments = [];
         private List<Tournament> _filteredPastTournaments = [];
@@ -85,7 +84,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
 
         private IEnumerable<int> GetDistinctYears()
         {
-            return _tournaments.Select(t => t.DateTimeStart.Year).Distinct();
+            return tournamentListViewModel.Model.Select(t => t.DateTimeStart.Year).Distinct();
         }
 
 
@@ -105,19 +104,17 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Tournaments
                     IsInteractive = true;
                     var mainTournamentListQueryPageObject = new TournamentListQueryPageObject();
                     var mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
-                    await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
+                    await tournamentListViewModel.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
 
                     _sportList = (await sportListPortal.FetchAsync()).ToList();
                     _bracketSizeList = (await bracketSizeListPortal.FetchAsync()).ToList();
 
                     var currentDateTime = DateTime.UtcNow;
 
-                    _tournaments = (await tournamentListPortal.FetchAsync()).ToList();
-
-                    _currentTournaments = _tournaments
+                    _currentTournaments = tournamentListViewModel.Model
                         .Where(t => t.DateTimeEnd == null || t.DateTimeEnd >= currentDateTime).OrderBy(t => t.DateTimeStart).ToList();
 
-                    _pastTournaments = _tournaments.Where(t => t.DateTimeEnd < currentDateTime).OrderBy(t => t.DateTimeEnd).ToList();
+                    _pastTournaments = tournamentListViewModel.Model.Where(t => t.DateTimeEnd < currentDateTime).OrderBy(t => t.DateTimeEnd).ToList();
 
                     _filteredCurrentTournaments = _currentTournaments.OrderBy(t => t.DateTimeStart).ToList();
                     _filteredPastTournaments = _pastTournaments.OrderByDescending(t => t.DateTimeEnd).ToList();

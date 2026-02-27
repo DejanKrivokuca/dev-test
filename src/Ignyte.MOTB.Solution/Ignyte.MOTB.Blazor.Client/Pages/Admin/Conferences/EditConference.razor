@@ -1,0 +1,56 @@
+@page "/administrator/createconference"
+@page "/administrator/editconference/{Key:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Conference = Ignyte.MOTB.BusinessLayer.Conferences.Conference
+
+@inject IDataPortal<Conference> conferencePortal
+@inject ViewModel<Conference> vmConference
+@inject ILogger<EditConference> Logger
+
+@inherits CustomComponentBase
+
+@if (!AsComponent)
+{
+    @rendermode InteractiveAuto
+    <PageTitle>Edit Conference</PageTitle>
+}
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <p>Loading conference app...</p>
+    </StaticText>
+}
+else if (vmConference.Model == null)
+{
+    <StaticText>
+        <p>Loading conference data...</p>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <FadeInUpTitle>Edit Conference</FadeInUpTitle>
+                <div class="row wow fadeInLeft pt-5 mt-3" data-wow-delay="500ms">
+                    <TextInputRow Property="@(vmConference.GetPropertyInfo(() => vmConference.Model.Name))"></TextInputRow>
+                    <TextInputRow Property="@(vmConference.GetPropertyInfo(() => vmConference.Model.Abbreviation))"></TextInputRow>
+                    <TextInputRow Property="@(vmConference.GetPropertyInfo(() => vmConference.Model.Category))"></TextInputRow>
+
+                    <BackDeleteSaveGroup>
+                        <a class="back-btn mb-2" title="Back to Conferences" href="/administrator/conferences">Back to Conferences</a>
+                        <a class="cancel-btn mb-2" title="Delete" @onclick="@(async () => await DeleteConference())">Delete</a>
+                        <a class="create-btn mb-2" title="Save" href="/administrator/conferences" @onclick="ClickSave" disabled="@(!vmConference.Model.IsSavable)">Save</a>
+                    </BackDeleteSaveGroup>
+                </div>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

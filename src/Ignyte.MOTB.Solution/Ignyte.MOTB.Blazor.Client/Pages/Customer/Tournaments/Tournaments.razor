@@ -13,14 +13,14 @@
 @inject IDataPortal<TournamentList> tournamentListPortal
 @inject IDataPortal<SportList> sportListPortal
 @inject IDataPortal<BracketSizeList> bracketSizeListPortal
-@inject ViewModel<TournamentList> vm
+@inject ViewModel<TournamentList> tournamentListViewModel
 
 @inject ILogger<Tournaments> Logger
 
 <PageTitle>@Localizer["Nav_Tournaments"]</PageTitle>
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
-@if (!IsInteractive || vm.Model == null)
+@if (!IsInteractive || tournamentListViewModel.Model == null)
 {
     <StaticText>
         <p>@Localizer["Customer_Loading_TournamentsApp"]</p>

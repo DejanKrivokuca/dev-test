@@ -63,6 +63,13 @@ else
 
                         <div class="col-md-6 mb-4">
                             <div class="group-name-short-name-field-input-label">
+                                <label for="isPublished-checkbox">Published</label>
+                                <input type="checkbox" title="Toggle tournament published status" class="form-check-input mt-0 ms-2" style="width: 5%" id="isPublished-checkbox" @bind="@vm.Model.IsPublished">
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="group-name-short-name-field-input-label">
                                 <label for="selectedSport">@(vm.GetPropertyInfo(() => vm.Model.SportName).FriendlyName)<span class="red-color">*</span></label>
                                 <select id="selectedSport" @bind="vm.Model.TSportKey" class="form-select">
                                     <option selected value="@(Guid.Empty)">@Localizer["Select_Sport"]</option>

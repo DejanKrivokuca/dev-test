@@ -3,13 +3,14 @@
 OBJECT NAME : gsp_TTeam_Insert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-05-14 14:40:41
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@Name nvarchar(100)  
 		@ShortName nvarchar(25)  
 		@Icon nvarchar(100) = null  
+		@DataCollectorId nvarchar(50) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -28,6 +29,7 @@ CREATE PROCEDURE [dbo].[gsp_TTeam_Insert]
 @Name nvarchar(100) , 
 @ShortName nvarchar(25) , 
 @Icon nvarchar(100) = null , 
+@DataCollectorId nvarchar(50) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -61,16 +63,16 @@ SET @Source = ISNULL(@Source, (app_name()));
 --Insert default value if the primary key column is using a default value of newsequentialid().
 --Otherwise, we should just check @ShouldReturnValues = 1
 IF (@Key IS NULL)
-	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[DataCollectorId],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( DEFAULT,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( DEFAULT,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE IF (@ShouldReturnValues = 1)
-	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[DataCollectorId],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
 	OUTPUT inserted.*
-	VALUES ( @Key,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	VALUES ( @Key,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 ELSE
-	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
-	VALUES ( @Key,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
+	INSERT INTO [dbo].[TTeam]( [Key],[Name],[ShortName],[Icon],[DataCollectorId],[TStamp],[DateCreated],[CreatedBy],[LastUpdatedBy],[Source] )
+	VALUES ( @Key,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source )
 
 
 -- Get the Error Code for the statment just executed

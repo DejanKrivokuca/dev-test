@@ -37,6 +37,7 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
         public int DistinctUserCount { get; set; }
         public bool IsFinished { get; set; } = false;
         public bool IsStarted { get; set; } = false;
+        public bool? IsPublished { get; set; } = false;
         public bool IsCreateEntryActionAllowed { get; set; } = false;
 
         public List<OfficialTournamentToGameTypeDTO> OfficialTournamentToGameTypeDTOList { get; set; }

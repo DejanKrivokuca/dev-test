@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TGame_Upsert
 						
-AUTHOR	:	DLG Software © 2011 (DLG 5.0.14.3)
-DATE	:	30/01/2025 14:57:41
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -18,6 +18,7 @@ INPUTS	:
 		@DateTimeStart datetime  
 		@RoundNumber int  
 		@GameNumber int  
+		@DataCollectorId nvarchar(50) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -45,6 +46,7 @@ CREATE PROCEDURE [dbo].[gsp_TGame_Upsert]
 @DateTimeStart datetime , 
 @RoundNumber int , 
 @GameNumber int , 
+@DataCollectorId nvarchar(50) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -70,12 +72,12 @@ SET @DateLastUpdated = ISNULL(@DateLastUpdated, (getdate()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TGame_Insert @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
+	EXEC gsp_TGame_Insert @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TGame WHERE [Key] = @Key)
-	EXEC gsp_TGame_Update @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
+	EXEC gsp_TGame_Update @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
 ELSE
-	EXEC gsp_TGame_Insert @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
+	EXEC gsp_TGame_Insert @Key,@TBracketKey,@Team1TTeamKey,@Team1PreviousTGameKey,@Team2TTeamKey,@Team2PreviousTGameKey,@WinnerTTeamKey,@Team1Score,@Team2Score,@DateTimeStart,@RoundNumber,@GameNumber,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@DateLastUpdated,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

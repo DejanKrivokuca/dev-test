@@ -2,8 +2,8 @@
 ---------------------------------------------------------------------------------------------------
 OBJECT NAME : gsp_TTournamentToTeam_SelectAll
 						
-AUTHOR	:	Ignyte Software Inc © 2011 (DLG 5.0.0.8)
-DATE	:	8/12/2024 2:32:17 PM
+AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
+DATE	:	2/24/2026 6:49:47 PM
 
 INPUTS	: 
 		
@@ -15,6 +15,8 @@ DESCRIPTION : This stored procedure will select all rows from the table 'TTourna
 ----------------------------------------------------------------------------------------------------
 */
 CREATE PROCEDURE [dbo].[gsp_TTournamentToTeam_SelectAll]
+@whereClause NVARCHAR(MAX) = NULL,
+@numberOfRecordsToReturn int = NULL,
 @dlgErrorCode int OUTPUT
 AS
 
@@ -22,8 +24,26 @@ SET NOCOUNT ON
 
 -- SELECT all row(s) from the table
 
-SELECT *
-FROM [dbo].[TTournamentToTeam]
+DECLARE @sql NVARCHAR(MAX);
+
+IF @numberOfRecordsToReturn IS NOT NULL
+    BEGIN
+        -- Limit the number of rows using TOP if @numberOfRecordsToReturn is provided
+        SET @sql = 'SELECT TOP (' + CAST(@numberOfRecordsToReturn AS NVARCHAR) + ') * FROM [dbo].[TTournamentToTeam]';
+    END
+ELSE
+    BEGIN
+        -- If no limit, select all rows
+        SET @sql = 'SELECT * FROM [dbo].[TTournamentToTeam]';
+    END
+
+IF @whereClause IS NOT NULL AND LTRIM(RTRIM(@whereClause)) <> ''
+    BEGIN
+        SET @sql = @sql  + @whereClause;
+    END
+	
+-- Execute the dynamically built SQL query
+EXEC sp_executesql @sql;
 
 -- Get the Error Code for the statment just executed
 SET @dlgErrorCode = @@ERROR

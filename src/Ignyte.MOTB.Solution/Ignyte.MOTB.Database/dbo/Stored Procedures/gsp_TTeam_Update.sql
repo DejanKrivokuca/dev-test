@@ -3,13 +3,14 @@
 OBJECT NAME : gsp_TTeam_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-05-14 14:40:41
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@Name nvarchar(100)  
 		@ShortName nvarchar(25)  
 		@Icon nvarchar(100) = null  
+		@DataCollectorId nvarchar(50) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -28,6 +29,7 @@ CREATE PROCEDURE [dbo].[gsp_TTeam_Update]
 @Name nvarchar(100) , 
 @ShortName nvarchar(25) , 
 @Icon nvarchar(100) = null , 
+@DataCollectorId nvarchar(50) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -53,6 +55,7 @@ SET
 	[Name] = @Name ,
 	[ShortName] = @ShortName ,
 	[Icon] = @Icon ,
+	[DataCollectorId] = @DataCollectorId ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,

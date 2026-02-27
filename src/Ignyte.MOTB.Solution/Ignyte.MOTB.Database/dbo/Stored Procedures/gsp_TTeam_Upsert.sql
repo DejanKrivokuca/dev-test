@@ -3,13 +3,14 @@
 OBJECT NAME : gsp_TTeam_Upsert
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	2025-05-14 14:40:41
+DATE	:	2/27/2026 4:36:30 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
 		@Name nvarchar(100)  
 		@ShortName nvarchar(25)  
 		@Icon nvarchar(100) = null  
+		@DataCollectorId nvarchar(50) = null  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -28,6 +29,7 @@ CREATE PROCEDURE [dbo].[gsp_TTeam_Upsert]
 @Name nvarchar(100) , 
 @ShortName nvarchar(25) , 
 @Icon nvarchar(100) = null , 
+@DataCollectorId nvarchar(50) = null , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -49,12 +51,12 @@ SET @Source = ISNULL(@Source, (app_name()));
 
 --Check Primary Key First for Speed
 IF (@Key IS NULL)
-	EXEC gsp_TTeam_Insert @Key,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTeam_Insert @Key,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 --Check if record exists for update, if not insert.
 ELSE IF EXISTS(SELECT 1 FROM [dbo].TTeam WHERE [Key] = @Key)
-	EXEC gsp_TTeam_Update @Key,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTeam_Update @Key,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 ELSE
-	EXEC gsp_TTeam_Insert @Key,@Name,@ShortName,@Icon,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
+	EXEC gsp_TTeam_Insert @Key,@Name,@ShortName,@Icon,@DataCollectorId,@TStamp,@DateCreated,@CreatedBy,@LastUpdatedBy,@Source,@dlgErrorCode
 
 
 -- Get the Error Code for the statment just executed

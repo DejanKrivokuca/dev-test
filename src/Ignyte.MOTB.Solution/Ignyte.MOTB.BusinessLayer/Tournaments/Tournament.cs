@@ -310,6 +310,13 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             set => SetProperty(EntryEndDateTimeProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsPublishedProperty = RegisterProperty<bool>(c => c.IsPublished);
+        public bool IsPublished
+        {
+            get => GetProperty(IsPublishedProperty);
+            set => SetProperty(IsPublishedProperty, value);
+        }
+
 
         [Create, RunLocal]
         private void Create()

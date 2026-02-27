@@ -40,6 +40,7 @@ public partial class CreateFakeUser
         {
             var query = new GroupToTournamentListQueryPageObject()
             {
+                TournamentIsPublishedSearchTerm = null,
                 Skip = 0,
                 Take = int.MaxValue,
                 TournamentKeySearchTerm = _fakeUsersTournamentKey

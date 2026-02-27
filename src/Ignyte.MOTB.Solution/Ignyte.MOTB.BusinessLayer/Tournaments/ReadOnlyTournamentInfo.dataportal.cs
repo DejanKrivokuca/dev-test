@@ -25,6 +25,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             GamesTotalCount = data.GamesTotalCount;
             EntryStartDateTime = data.EntryStartDateTime;
             EntryEndDateTime = data.EntryEndDateTime;
+            IsPublished = data.IsPublished;
         }
     }
 }

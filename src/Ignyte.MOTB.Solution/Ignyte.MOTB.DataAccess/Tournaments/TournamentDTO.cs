@@ -43,5 +43,6 @@ namespace Ignyte.MOTB.DataAccess.Tournaments
 
         public DateTime? EntryStartDateTime { get; set; }
         public DateTime? EntryEndDateTime { get; set; }
+        public bool IsPublished { get; set; } = false;
     }
 }

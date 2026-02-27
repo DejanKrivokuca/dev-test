@@ -3,7 +3,7 @@
 OBJECT NAME : gsp_TTournament_Update
 						
 AUTHOR	:	Ignyte Software © 2011 (DLG 5.0.14.3)
-DATE	:	13/08/2025 14:14:54
+DATE	:	2/26/2026 5:19:40 PM
 
 INPUTS	: 
 		@Key uniqueidentifier  
@@ -14,6 +14,7 @@ INPUTS	:
 		@Year int  
 		@DateTimeStart datetime  
 		@MaxEntriesPerPlayer int  
+		@IsPublished bit  
 		@TStamp datetime  
 		@DateCreated datetime  
 		@CreatedBy varchar (50)  
@@ -39,6 +40,7 @@ CREATE PROCEDURE [dbo].[gsp_TTournament_Update]
 @Year int , 
 @DateTimeStart datetime , 
 @MaxEntriesPerPlayer int , 
+@IsPublished bit , 
 @TStamp datetime , 
 @DateCreated datetime , 
 @CreatedBy varchar (50) , 
@@ -57,6 +59,7 @@ SET NOCOUNT ON
 --Set default values for all defaulted columns in the table except for newsquentialid()
 --since t-sql does not support this in stored procedures
 SET @MaxEntriesPerPlayer = ISNULL(@MaxEntriesPerPlayer, ((1)));
+SET @IsPublished = ISNULL(@IsPublished, ((0)));
 SET @TStamp = ISNULL(@TStamp, (getdate()));
 SET @DateCreated = ISNULL(@DateCreated, (getdate()));
 SET @CreatedBy = ISNULL(@CreatedBy, (suser_sname()));
@@ -72,6 +75,7 @@ SET
 	[Year] = @Year ,
 	[DateTimeStart] = @DateTimeStart ,
 	[MaxEntriesPerPlayer] = @MaxEntriesPerPlayer ,
+	[IsPublished] = @IsPublished ,
 	[TStamp] = @TStamp ,
 	[DateCreated] = @DateCreated ,
 	[CreatedBy] = @CreatedBy ,

@@ -40,6 +40,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
             DistinctUserCount = data.DistinctUserCount;
             IsStarted = data.IsStarted;
             IsFinished = data.IsFinished;
+            IsPublished = data.IsPublished;
             IsCreateEntryActionAllowed = data.IsCreateEntryActionAllowed;
         }
     }

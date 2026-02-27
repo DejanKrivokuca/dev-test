@@ -106,7 +106,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentBrackets
                         Seed = tt.Seed,
                         OverallRecord = tt.OverallRecord,
                         ConferenceRecord = tt.ConferenceRecord,
-                        Icon = tt.TeamIcon ?? Constants.TeamLogos.Default
+                        Icon = UrlService.GetTeamLogoUrl(tt.TeamIcon)
                     }).ToList()
                 };
             }

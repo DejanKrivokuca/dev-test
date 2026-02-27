@@ -5,7 +5,7 @@ namespace Ignyte.MOTB.DataAccess.Tournaments.Query
     [Serializable]
     public class TournamentListQueryPageObject
     {
-        public int? Take { get; set; } = 10;
+        public int? Take { get; set; } = int.MaxValue;
         public int Skip { get; set; } = 0;
         public string SortBy { get; set; } = "Name";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
@@ -48,5 +48,10 @@ namespace Ignyte.MOTB.DataAccess.Tournaments.Query
         /// SQL: EntryStartDateTime &lt;= now AND EntryEndDateTime >= now
         /// </summary>
         public bool? IsOpenForNewEntriesSearchTerm { get; set; } = null;
+        /// <summary>
+        /// Filter by published status. Default true = only published tournaments.
+        /// Set to null to show all (admin).
+        /// </summary>
+        public bool? IsPublishedSearchTerm { get; set; } = true;
     }
 }
