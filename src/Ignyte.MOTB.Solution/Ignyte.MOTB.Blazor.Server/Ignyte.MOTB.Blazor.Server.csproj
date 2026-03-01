@@ -64,5 +64,11 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+  <ItemGroup>
+    <!-- Exclude large video files from publish - served via IIS Virtual Directory -->
+    <Content Update="wwwroot\assets\videos\**" CopyToPublishDirectory="Never" />
+    <Content Update="wwwroot\assets\env-bt\videos\**" CopyToPublishDirectory="Never" />
+  </ItemGroup>
 </Project>
+
 
