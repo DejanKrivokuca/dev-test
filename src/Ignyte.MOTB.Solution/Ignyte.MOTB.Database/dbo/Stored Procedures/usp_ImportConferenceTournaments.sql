@@ -123,7 +123,7 @@ BEGIN
         SELECT
             bt.[Id],
             bt.[Name],
-            bt.[BracketSize],
+            POWER(2, bt.[Rounds]),
             DATETIMEFROMPARTS(@Year, 3, dates.StartDay, 0, 0, 0, 0),
             DATETIMEFROMPARTS(@Year, 3, dates.EndDay, 23, 59, 59, 0)
         FROM [TournamentCollector].[dbo].[BracketTournaments] bt
