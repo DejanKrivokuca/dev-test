@@ -136,14 +136,8 @@ public partial class TournamentBracketHTMLCreate : CustomComponentBase
             {
                 dict[(game.RoundNumber, game.GameNumber)] = game.Key;
             }
-            var noGames = gameListVM.Model is { Count: 0 };
-
             await InsertUpdateGamesInDB(dict, CurrentBracketData);
-
-            if (noGames)
-            {
-                await ConnectGamesParentChild(dict, CurrentBracketData);
-            }
+            await ConnectGamesParentChild(dict, CurrentBracketData);
 
             TNS.ShowSuccess($"Bracket is saved.");
         }
@@ -161,28 +155,24 @@ public partial class TournamentBracketHTMLCreate : CustomComponentBase
     /// <returns></returns>
     private async Task ConnectGamesParentChild(Dictionary<(int RoundNumber, int GameNumber), Guid?> dict, iSolutions.TournamentBracket.SharedClasses.BracketData currentBracketData)
     {
-        var sortedCollection = dict.OrderByDescending(x => x.Key.RoundNumber).ThenBy(y => y.Key.GameNumber);
+        var links = BracketGameLinker.ComputeParentChildLinks(dict);
 
-        foreach (var (key, gameKey) in sortedCollection)
+        foreach (var link in links)
         {
-            if (gameKey == null) continue;
-            await gameVM.RefreshAsync(() => gamePortal.FetchAsync(gameKey.Value));
+            await gameVM.RefreshAsync(() => gamePortal.FetchAsync(link.GameKey));
 
             if (gameVM.Model.Team1PreviousTGameKey != null && gameVM.Model.Team2PreviousTGameKey != null) continue;
 
-            var team1PreviousTGameKey = key.RoundNumber > 1 ? dict[(key.RoundNumber - 1, key.GameNumber * 2 - 1)] : null;
-            var team2PreviousTGameKey = key.RoundNumber > 1 ? dict[(key.RoundNumber - 1, key.GameNumber * 2)] : null;
-
-            gameVM.Model.Team1PreviousTGameKey = team1PreviousTGameKey;
-            gameVM.Model.Team2PreviousTGameKey = team2PreviousTGameKey;
+            gameVM.Model.Team1PreviousTGameKey = link.Team1PreviousGameKey;
+            gameVM.Model.Team2PreviousTGameKey = link.Team2PreviousGameKey;
             await gameVM.SaveAsync();
 
-            var game = currentBracketData.Games.FirstOrDefault(g => g.Key == gameKey);
+            var game = currentBracketData.Games.FirstOrDefault(g => g.Key == link.GameKey);
 
             if (game == null) continue;
 
-            game.Team1PreviousTGameKey = team1PreviousTGameKey;
-            game.Team2PreviousTGameKey = team2PreviousTGameKey;
+            game.Team1PreviousTGameKey = link.Team1PreviousGameKey;
+            game.Team2PreviousTGameKey = link.Team2PreviousGameKey;
         }
     }
 
