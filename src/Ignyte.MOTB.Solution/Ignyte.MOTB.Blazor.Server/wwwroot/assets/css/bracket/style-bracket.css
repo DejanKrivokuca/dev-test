@@ -1,5 +1,6 @@
 /* xxxxxxxxxx Bracket Control Basic styles start xxxxxxxxxx */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url("style-bracket-missing-games.css");
 
 :root {
     /* Dimension Variables */
@@ -185,9 +186,9 @@ textarea {
     margin: 0 auto !important;
 }
 
-    .bracket-control .bracket-dd-footer {
-        border-bottom: 0;
-    }
+.bracket-control .bracket-dd-footer {
+    border-bottom: 0;
+}
 
 .bracket-tournament-filter-button .filter-button {
     color: #686c82;

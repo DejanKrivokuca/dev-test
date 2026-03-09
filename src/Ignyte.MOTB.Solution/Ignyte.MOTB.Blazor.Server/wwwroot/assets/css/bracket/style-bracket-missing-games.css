@@ -1,0 +1,100 @@
+/* Shrink the bracket grid spacing - preserves tree positions while compacting layout */
+.bracket-main-wrap-1 {
+    --bracket-game-wrap-height: 70px !important;
+    --bracket-item-margin-bottom: 7px !important;
+}
+
+.bracket-main-wrap-2 {
+    --bracket-game-wrap-height: 60px !important;
+    --bracket-item-margin-bottom: 5px !important;
+}
+
+.bracket-main-wrap-3, .bracket-main-wrap-0 {
+    --bracket-game-wrap-height: 50px !important;
+    --bracket-item-margin-bottom: 2px !important;
+}
+
+.bracket-main-wrap-4 {
+    --bracket-game-wrap-height: 40px !important;
+    --bracket-item-margin-bottom: 6px !important;
+}
+
+.bracket-main-wrap-5 {
+    --bracket-game-wrap-height: 30px !important;
+    --bracket-item-margin-bottom: 3px !important;
+}
+
+.bracket-main-wrap-6 {
+    --bracket-game-wrap-height: 25px !important;
+    --bracket-item-margin-bottom: 2px !important;
+}
+
+.bracket-main-wrap-7 {
+    /*32-12-4-visible*/
+    /*128-32-8-visible*/
+    /*128-32-16-visible*/
+    --bracket-game-wrap-height: 20px !important;
+    --bracket-item-margin-bottom: 2px !important;
+}
+
+.bracket-main-wrap-8 {
+    --bracket-game-wrap-height: 17px !important;
+    --bracket-item-margin-bottom: 2px !important;
+}
+
+.bracket-main-wrap-9 {
+    --bracket-game-wrap-height: 14px !important;
+    --bracket-item-margin-bottom: 2px !important;
+}
+
+.bracket-main-wrap-10 {
+    /*64-12-4-visible*/
+    /*128-16-8-visible*/
+    --bracket-game-wrap-height: 10px !important;
+    --bracket-item-margin-bottom: 1px !important;
+}
+
+.bracket-main-wrap-11 {
+    --bracket-game-wrap-height: 7px !important;
+    --bracket-item-margin-bottom: 1px !important;
+}
+
+.bracket-main-wrap-12 {
+    /*128-12-4-visible*/
+    /*128-8-4-visible*/
+    --bracket-game-wrap-height: 5px !important;
+    --bracket-item-margin-bottom: 1px !important;
+}
+
+/* Keep visible game boxes at readable size (they overflow their small containers) */
+.bracket-item:not([style*="visibility:hidden"]) .bracket-game-wrap {
+    height: 80px !important;
+    position: relative;
+    z-index: 1;
+}
+
+/* Allow game boxes to overflow their shrunken containers */
+.bracket-item,
+.bracket-row,
+.bracket-col {
+    overflow: visible !important;
+}
+
+/* Extra padding so the bottom-most game box (Old Dominion/UL Monroe) isn't clipped */
+.bracket-main-wrap {
+    padding-bottom: 50px !important;
+}
+
+.bracket-main-wrap-13 {
+    --bracket-game-wrap-height: 3px !important;
+    --bracket-item-margin-bottom: 1px !important;
+}
+
+.bracket-main-wrap-14 {
+    --bracket-game-wrap-height: 1px !important;
+    --bracket-item-margin-bottom: 1px !important;
+}
+
+.missing-games .bracket-row.bracket-row-final {
+    height: calc(100% - 30px) !important;
+}

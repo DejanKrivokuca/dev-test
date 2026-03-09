@@ -1,5 +1,6 @@
 /* xxxxxxxxxx Bracket Dark Theme Control Basic styles start xxxxxxxxxx */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url("style-bracket-missing-games.css");
 
 :root {
     /* Dimension Variables */
@@ -175,8 +176,8 @@ input, select, textarea {
 /* xxxxxxx Bracket Control Basic styles end  xxxxxxx */
 /* xxxxxxxxxxxxxxxxxxxxxxxxxxxx Tournament Bracket section css start xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx */
 .bracket-control {
-    background-color: var(--col-bracket-control-bg);
     padding: 10px 0;
+    background-color: var(--col-bracket-control-bg);
     min-height: calc(100vh - 480px);
 }
 
@@ -1319,31 +1320,31 @@ input, select, textarea {
     font-size: 11px;
 }
 
-    .bracket-team.game-loser .bracket-team-rank, .bracket-team.game-loser .bracket-win-loss {
-        color: var(--col-bracket-game-wrap-text);
-    }
+.bracket-team.game-loser .bracket-team-rank, .bracket-team.game-loser .bracket-win-loss {
+    color: var(--col-bracket-game-wrap-text);
+}
 
-    .bracket-team.game-loser .bracket-team-score {
-        color: var(--col-bracket-game-wrap-text);
-    }
+.bracket-team.game-loser .bracket-team-score {
+    color: var(--col-bracket-game-wrap-text);
+}
 
-    .bracket-team.game-winner .bracket-team-name, .bracket-team.game-winner .bracket-team-score {
-        color: var(--col-bracket-game-wrap-text);
-    }
+.bracket-team.game-winner .bracket-team-name, .bracket-team.game-winner .bracket-team-score {
+    color: var(--col-bracket-game-wrap-text);
+}
 
-        .bracket-team.game-winner .bracket-team-score::after {
-            display: block;
-            content: "";
-            position: absolute;
-            right: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 0;
-            border-top: 7px solid transparent;
-            border-bottom: 7px solid transparent;
-            border-right: 7px solid var(--col-basic);
-        }
+    .bracket-team.game-winner .bracket-team-score::after {
+        display: block;
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+        border-right: 7px solid var(--col-basic);
+    }
 
 .bracket-team-score-data {
     width: 45px;
@@ -1394,11 +1395,11 @@ input, select, textarea {
     border-radius: 3px 0 0 3px;
 }
 
-        .bracket-team.final-game-winner .bracket-team-logo img {
-            object-fit: initial;
-            background: var(--col-white);
-            border-radius: 2px;
-        }
+    .bracket-team.final-game-winner .bracket-team-logo img {
+        object-fit: initial;
+        background: var(--col-white);
+        border-radius: 2px;
+    }
 
     .bracket-team.final-game-winner::after {
         content: "";
@@ -1922,11 +1923,11 @@ input, select, textarea {
         box-shadow: none !important;
     }
 
-    .btn-reset-assignment:active, .btn-reset-assignment:focus:active {
-        border-color: var(--col-basic-darker);
-        background-color: var(--col-basic-darker);
-        box-shadow: 0 0 0 3px rgba(var(--col-basic-dec-rgb),0.4) !important;
-    }
+        .btn-reset-assignment:active, .btn-reset-assignment:focus:active {
+            border-color: var(--col-basic-darker);
+            background-color: var(--col-basic-darker);
+            box-shadow: 0 0 0 3px rgba(var(--col-basic-dec-rgb),0.4) !important;
+        }
 
     .btn-reset-assignment:focus-visible {
         border-color: var(--col-basic-darker);
@@ -2265,22 +2266,22 @@ input, select, textarea {
     scrollbar-width: thin;
 }
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
-        margin-bottom: 3px;
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
+    margin-bottom: 3px;
+}
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-        border: solid 1px var(--col-bracket-create-team-border);
-        border-radius: var(--col-bracket-create-team-radius);
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    border: solid 1px var(--col-bracket-create-team-border);
+    border-radius: var(--col-bracket-create-team-radius);
+}
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-        background-color: rgba(0,0,0,0.05);
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    background-color: rgba(0,0,0,0.05);
+}
 
-        .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
-            background: rgba(0,0,0,0.1);
-        }
+    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
+        background: rgba(0,0,0,0.1);
+    }
 
 /* Bracket Create - Team border, Bg, Corner radius - end */
 
@@ -2333,6 +2334,7 @@ input, select, textarea {
 html, body, .tournamentbracket-bracket-scrollable-64 {
     overflow: initial;
 }
+
 html {
     overflow-x: hidden;
     overflow-y: initial;
@@ -2365,9 +2367,9 @@ html {
     scrollbar-color: var(--col-bracket-drag-drop-panel-scroll-button) var(--col-bracket-drag-drop-panel-scroll-track);
 }
 
-.bracket-drag-drop-panel::-webkit-scrollbar {
-    width: 10px;
-}
+    .bracket-drag-drop-panel::-webkit-scrollbar {
+        width: 10px;
+    }
 
     .bracket-drag-drop-panel::-webkit-scrollbar-track {
         background: var(--col-bracket-drag-drop-panel-scroll-track);

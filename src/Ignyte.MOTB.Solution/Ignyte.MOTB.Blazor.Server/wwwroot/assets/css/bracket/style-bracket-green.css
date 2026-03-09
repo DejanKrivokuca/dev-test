@@ -1,5 +1,6 @@
 /* xxxxxxxxxx Bracket Control Basic styles start xxxxxxxxxx */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url("style-bracket-missing-games.css");
 
 :root {
     /* Dimension Variables */
@@ -189,9 +190,9 @@ textarea {
     margin: 0 auto !important;
 }
 
-    .bracket-control .bracket-dd-footer {
-        border-bottom: 0;
-    }
+.bracket-control .bracket-dd-footer {
+    border-bottom: 0;
+}
 
 .bracket-tournament-filter-button .filter-button {
     color: var(--col-filter-btn-text);
@@ -2422,22 +2423,22 @@ textarea {
     scrollbar-width: thin;
 }
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
-        margin-bottom: 3px;
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .listbox-container:first-child {
+    margin-bottom: 3px;
+}
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-        border: solid 1px var(--col-bracket-create-team-border);
-        border-radius: var(--col-bracket-create-team-radius);
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    border: solid 1px var(--col-bracket-create-team-border);
+    border-radius: var(--col-bracket-create-team-radius);
+}
 
-    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
-        background-color: rgba(0,0,0,0.05);
-    }
+.bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller {
+    background-color: rgba(0,0,0,0.05);
+}
 
-        .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
-            background: rgba(0,0,0,0.1);
-        }
+    .bracket-drag-drop-wrap + .bracket-tournament-filter-section .bracket-game-wrap .k-listbox .k-list-scroller:hover {
+        background: rgba(0,0,0,0.1);
+    }
 
 /* Bracket Create - Team border, Bg, Corner radius - end */
 
