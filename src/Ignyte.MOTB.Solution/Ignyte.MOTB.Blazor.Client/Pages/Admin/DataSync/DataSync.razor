@@ -1,0 +1,224 @@
+@page "/administrator/datasync"
+@attribute [Authorize(Roles = "Administrator")]
+@rendermode InteractiveAuto
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.DataSync
+
+@inject IDataPortal<DataSyncConferencePreviewList> conferencePreviewPortal
+@inject IDataPortal<DataSyncTeamPreviewList> teamPreviewPortal
+@inject IDataPortal<DataSyncGamePreviewList> gamePreviewPortal
+@inject IDataPortal<DataSyncStandingPreviewList> standingPreviewPortal
+@inject IDataPortal<SyncConferencesCommand> syncConferencesPortal
+@inject IDataPortal<SyncTeamsCommand> syncTeamsPortal
+@inject IDataPortal<SyncGamesCommand> syncGamesPortal
+@inject IDataPortal<SyncStandingsCommand> syncStandingsPortal
+@inject ILogger<DataSync> Logger
+
+<PageTitle>@Localizer["DataSync_PageTitle"]</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!_isInteractive)
+{
+    <StaticText>
+        <h4><p>@Localizer["DataSync_Loading"]</p></h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["DataSync_PageTitle"]</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-fluid mt-3">
+                    <div class="row align-items-center mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">@Localizer["DataSync_Season"]</label>
+                            <TelerikDropDownList Data="@_seasons"
+                                                 @bind-Value="@_selectedSeason"
+                                                 DefaultText="@Localizer["DataSync_SelectSeason"]"
+                                                 Width="100%">
+                            </TelerikDropDownList>
+                        </div>
+                    </div>
+                </div>
+
+                <TelerikTabStrip @bind-ActiveTabId="@_activeTabId">
+                    @* Conferences Tab *@
+                    <TabStripTab Title="@Localizer["DataSync_Tab_Conferences"]">
+                        <div class="p-3">
+                            @if (_conferencePreview != null)
+                            {
+                                <div class="alert alert-info">
+                                    <strong>@Localizer["DataSync_New"]:</strong> @_conferencePreview.NewCount |
+                                    <strong>@Localizer["DataSync_Updated"]:</strong> @_conferencePreview.UpdatedCount |
+                                    <strong>@Localizer["DataSync_Unchanged"]:</strong> @_conferencePreview.UnchangedCount
+                                </div>
+                            }
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary me-2" @onclick="PreviewConferences" disabled="@(_isLoading || string.IsNullOrEmpty(_selectedSeason))">
+                                    @(_isLoading && _loadingTab == "conferences-preview" ? Localizer["DataSync_Loading_Short"] : Localizer["DataSync_Preview"])
+                                </button>
+                                <button class="btn btn-primary" @onclick="SyncConferences" disabled="@(_isLoading || _conferencePreview == null)">
+                                    @(_isLoading && _loadingTab == "conferences-sync" ? Localizer["DataSync_Syncing"] : Localizer["DataSync_SyncConferences"])
+                                </button>
+                            </div>
+                            @if (!string.IsNullOrEmpty(_conferenceSyncMessage))
+                            {
+                                <div class="alert alert-success">@_conferenceSyncMessage</div>
+                            }
+                            @if (_conferencePreview != null)
+                            {
+                                <TelerikGrid Data="@_conferencePreview.ToList()" Pageable="true" PageSize="20" Sortable="true" FilterMode="GridFilterMode.FilterRow">
+                                    <GridColumns>
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.SyncStatus)" Title="@Localizer["DataSync_Col_Status"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.SourceName)" Title="@Localizer["DataSync_Col_SourceName"]" />
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.SourceAbbreviation)" Title="@Localizer["DataSync_Col_Abbreviation"]" Width="120px" />
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.SourceCategory)" Title="@Localizer["DataSync_Col_Category"]" Width="120px" />
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.SourceEspnId)" Title="@Localizer["DataSync_Col_EspnId"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncConferencePreview.MotbName)" Title="@Localizer["DataSync_Col_MotbName"]" />
+                                    </GridColumns>
+                                </TelerikGrid>
+                            }
+                        </div>
+                    </TabStripTab>
+
+                    @* Teams Tab *@
+                    <TabStripTab Title="@Localizer["DataSync_Tab_Teams"]">
+                        <div class="p-3">
+                            @if (_teamPreview != null)
+                            {
+                                <div class="alert alert-info">
+                                    <strong>@Localizer["DataSync_New"]:</strong> @_teamPreview.NewCount |
+                                    <strong>@Localizer["DataSync_Updated"]:</strong> @_teamPreview.UpdatedCount |
+                                    <strong>@Localizer["DataSync_Unchanged"]:</strong> @_teamPreview.UnchangedCount
+                                </div>
+                            }
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary me-2" @onclick="PreviewTeams" disabled="@(_isLoading || string.IsNullOrEmpty(_selectedSeason))">
+                                    @(_isLoading && _loadingTab == "teams-preview" ? Localizer["DataSync_Loading_Short"] : Localizer["DataSync_Preview"])
+                                </button>
+                                <button class="btn btn-primary" @onclick="SyncTeams" disabled="@(_isLoading || _teamPreview == null)">
+                                    @(_isLoading && _loadingTab == "teams-sync" ? Localizer["DataSync_Syncing"] : Localizer["DataSync_SyncTeams"])
+                                </button>
+                            </div>
+                            @if (!string.IsNullOrEmpty(_teamSyncMessage))
+                            {
+                                <div class="alert alert-success">@_teamSyncMessage</div>
+                            }
+                            @if (_teamPreview != null)
+                            {
+                                <TelerikGrid Data="@_teamPreview.ToList()" Pageable="true" PageSize="20" Sortable="true" FilterMode="GridFilterMode.FilterRow">
+                                    <GridColumns>
+                                        <GridColumn Field="@nameof(DataSyncTeamPreview.SyncStatus)" Title="@Localizer["DataSync_Col_Status"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncTeamPreview.SourceName)" Title="@Localizer["DataSync_Col_SourceName"]" />
+                                        <GridColumn Field="@nameof(DataSyncTeamPreview.SourceConference)" Title="@Localizer["DataSync_Col_Conference"]" Width="150px" />
+                                        <GridColumn Field="@nameof(DataSyncTeamPreview.SourceEspnId)" Title="@Localizer["DataSync_Col_EspnId"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncTeamPreview.MotbName)" Title="@Localizer["DataSync_Col_MotbName"]" />
+                                    </GridColumns>
+                                </TelerikGrid>
+                            }
+                        </div>
+                    </TabStripTab>
+
+                    @* Games Tab *@
+                    <TabStripTab Title="@Localizer["DataSync_Tab_Games"]">
+                        <div class="p-3">
+                            @if (_gamePreview != null)
+                            {
+                                <div class="alert alert-info">
+                                    <strong>@Localizer["DataSync_NotInMotb"]:</strong> @_gamePreview.NewCount |
+                                    <strong>@Localizer["DataSync_Updated"]:</strong> @_gamePreview.UpdatedCount |
+                                    <strong>@Localizer["DataSync_Unchanged"]:</strong> @_gamePreview.UnchangedCount
+                                </div>
+                            }
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary me-2" @onclick="PreviewGames" disabled="@(_isLoading || string.IsNullOrEmpty(_selectedSeason))">
+                                    @(_isLoading && _loadingTab == "games-preview" ? Localizer["DataSync_Loading_Short"] : Localizer["DataSync_Preview"])
+                                </button>
+                                <button class="btn btn-primary" @onclick="SyncGames" disabled="@(_isLoading || _gamePreview == null)">
+                                    @(_isLoading && _loadingTab == "games-sync" ? Localizer["DataSync_Syncing"] : Localizer["DataSync_SyncGames"])
+                                </button>
+                            </div>
+                            @if (!string.IsNullOrEmpty(_gameSyncMessage))
+                            {
+                                <div class="alert alert-success">@_gameSyncMessage</div>
+                            }
+                            @if (_gamePreview != null)
+                            {
+                                <TelerikGrid Data="@_gamePreview.ToList()" Pageable="true" PageSize="20" Sortable="true" FilterMode="GridFilterMode.FilterRow">
+                                    <GridColumns>
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SyncStatus)" Title="@Localizer["DataSync_Col_Status"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SourceHomeTeam)" Title="@Localizer["DataSync_Col_SrcHome"]" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SourceAwayTeam)" Title="@Localizer["DataSync_Col_SrcAway"]" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SourceHomeScore)" Title="@Localizer["DataSync_Col_SrcHomeScore"]" Width="70px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SourceAwayScore)" Title="@Localizer["DataSync_Col_SrcAwayScore"]" Width="70px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.SourceEspnGameId)" Title="@Localizer["DataSync_Col_EspnId"]" Width="110px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.TournamentName)" Title="@Localizer["DataSync_Col_Tournament"]" Width="200px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbRoundNumber)" Title="@Localizer["DataSync_Col_Round"]" Width="60px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbGameNumber)" Title="@Localizer["DataSync_Col_Game"]" Width="60px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbTeam1)" Title="@Localizer["DataSync_Col_MotbTeam1"]" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbTeam2)" Title="@Localizer["DataSync_Col_MotbTeam2"]" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbTeam1Score)" Title="@Localizer["DataSync_Col_MotbTeam1Score"]" Width="70px" />
+                                        <GridColumn Field="@nameof(DataSyncGamePreview.MotbTeam2Score)" Title="@Localizer["DataSync_Col_MotbTeam2Score"]" Width="70px" />
+                                    </GridColumns>
+                                </TelerikGrid>
+                            }
+                        </div>
+                    </TabStripTab>
+
+                    @* Standings Tab *@
+                    <TabStripTab Title="@Localizer["DataSync_Tab_Standings"]">
+                        <div class="p-3">
+                            @if (_standingPreview != null)
+                            {
+                                <div class="alert alert-info">
+                                    <strong>@Localizer["DataSync_NotInMotb"]:</strong> @_standingPreview.NewCount |
+                                    <strong>@Localizer["DataSync_Updated"]:</strong> @_standingPreview.UpdatedCount |
+                                    <strong>@Localizer["DataSync_Unchanged"]:</strong> @_standingPreview.UnchangedCount
+                                </div>
+                            }
+                            <div class="mb-3">
+                                <button class="btn btn-outline-primary me-2" @onclick="PreviewStandings" disabled="@(_isLoading || string.IsNullOrEmpty(_selectedSeason))">
+                                    @(_isLoading && _loadingTab == "standings-preview" ? Localizer["DataSync_Loading_Short"] : Localizer["DataSync_Preview"])
+                                </button>
+                                <button class="btn btn-primary" @onclick="SyncStandings" disabled="@(_isLoading || _standingPreview == null)">
+                                    @(_isLoading && _loadingTab == "standings-sync" ? Localizer["DataSync_Syncing"] : Localizer["DataSync_SyncStandings"])
+                                </button>
+                            </div>
+                            @if (!string.IsNullOrEmpty(_standingSyncMessage))
+                            {
+                                <div class="alert alert-success">@_standingSyncMessage</div>
+                            }
+                            @if (_standingPreview != null)
+                            {
+                                <TelerikGrid Data="@_standingPreview.ToList()" Pageable="true" PageSize="20" Sortable="true" FilterMode="GridFilterMode.FilterRow">
+                                    <GridColumns>
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SyncStatus)" Title="@Localizer["DataSync_Col_Status"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SourceTeamName)" Title="@Localizer["DataSync_Col_Team"]" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SourceConference)" Title="@Localizer["DataSync_Col_Conference"]" Width="150px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SourceOverallRecord)" Title="@Localizer["DataSync_Col_SrcOverall"]" Width="110px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SourceConferenceRecord)" Title="@Localizer["DataSync_Col_SrcConf"]" Width="100px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.SourceConferenceRank)" Title="@Localizer["DataSync_Col_SrcRank"]" Width="90px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.MotbOverallRecord)" Title="@Localizer["DataSync_Col_MotbOverall"]" Width="120px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.MotbConferenceRecord)" Title="@Localizer["DataSync_Col_MotbConf"]" Width="110px" />
+                                        <GridColumn Field="@nameof(DataSyncStandingPreview.MotbSeed)" Title="@Localizer["DataSync_Col_MotbSeed"]" Width="100px" />
+                                    </GridColumns>
+                                </TelerikGrid>
+                            }
+                        </div>
+                    </TabStripTab>
+                </TelerikTabStrip>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

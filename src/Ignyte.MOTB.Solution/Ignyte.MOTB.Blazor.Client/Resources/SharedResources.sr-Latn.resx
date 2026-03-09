@@ -1545,6 +1545,18 @@
   <data name="Filter_BracketSize" xml:space="preserve">
     <value>Veličina žreba</value>
   </data>
+  <data name="Filter_Published" xml:space="preserve">
+    <value>Objavljeno</value>
+  </data>
+  <data name="Filter_Published_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Filter_Published_Yes" xml:space="preserve">
+    <value>Objavljeno</value>
+  </data>
+  <data name="Filter_Published_No" xml:space="preserve">
+    <value>Neobjavljeno</value>
+  </data>
   <data name="Filter_Value" xml:space="preserve">
     <value>Vrednost</value>
   </data>
@@ -4250,5 +4262,137 @@
   </data>
   <data name="Label_NoSpinsRemaining" xml:space="preserve">
     <value>Nema preostalih okretanja - molimo sačuvajte svoj unos</value>
+  </data>
+  <data name="DataSync_PageTitle" xml:space="preserve">
+    <value>Sinhronizacija podataka - TournamentCollector</value>
+  </data>
+  <data name="DataSync_Loading" xml:space="preserve">
+    <value>Učitavanje sinhronizacije podataka...</value>
+  </data>
+  <data name="DataSync_Season" xml:space="preserve">
+    <value>Sezona</value>
+  </data>
+  <data name="DataSync_SelectSeason" xml:space="preserve">
+    <value>Izaberite sezonu</value>
+  </data>
+  <data name="DataSync_Tab_Conferences" xml:space="preserve">
+    <value>Konferencije</value>
+  </data>
+  <data name="DataSync_Tab_Teams" xml:space="preserve">
+    <value>Timovi</value>
+  </data>
+  <data name="DataSync_Tab_Games" xml:space="preserve">
+    <value>Utakmice</value>
+  </data>
+  <data name="DataSync_Tab_Standings" xml:space="preserve">
+    <value>Tabele</value>
+  </data>
+  <data name="DataSync_New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="DataSync_Updated" xml:space="preserve">
+    <value>Ažurirano</value>
+  </data>
+  <data name="DataSync_Unchanged" xml:space="preserve">
+    <value>Nepromenjeno</value>
+  </data>
+  <data name="DataSync_NotInMotb" xml:space="preserve">
+    <value>Nije u MOTB</value>
+  </data>
+  <data name="DataSync_Preview" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="DataSync_Loading_Short" xml:space="preserve">
+    <value>Učitavanje...</value>
+  </data>
+  <data name="DataSync_Syncing" xml:space="preserve">
+    <value>Sinhronizacija...</value>
+  </data>
+  <data name="DataSync_SyncConferences" xml:space="preserve">
+    <value>Sinhronizuj konferencije</value>
+  </data>
+  <data name="DataSync_SyncTeams" xml:space="preserve">
+    <value>Sinhronizuj timove</value>
+  </data>
+  <data name="DataSync_SyncGames" xml:space="preserve">
+    <value>Sinhronizuj utakmice (samo ažuriranje)</value>
+  </data>
+  <data name="DataSync_SyncStandings" xml:space="preserve">
+    <value>Sinhronizuj tabele</value>
+  </data>
+  <data name="DataSync_Col_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="DataSync_Col_SourceName" xml:space="preserve">
+    <value>Naziv izvora</value>
+  </data>
+  <data name="DataSync_Col_Abbreviation" xml:space="preserve">
+    <value>Skraćenica</value>
+  </data>
+  <data name="DataSync_Col_Category" xml:space="preserve">
+    <value>Kategorija</value>
+  </data>
+  <data name="DataSync_Col_EspnId" xml:space="preserve">
+    <value>ESPN ID</value>
+  </data>
+  <data name="DataSync_Col_MotbName" xml:space="preserve">
+    <value>MOTB naziv</value>
+  </data>
+  <data name="DataSync_Col_Conference" xml:space="preserve">
+    <value>Konferencija</value>
+  </data>
+  <data name="DataSync_Col_SrcHome" xml:space="preserve">
+    <value>Izvor domaćin</value>
+  </data>
+  <data name="DataSync_Col_SrcAway" xml:space="preserve">
+    <value>Izvor gost</value>
+  </data>
+  <data name="DataSync_Col_SrcHomeScore" xml:space="preserve">
+    <value>Izv D</value>
+  </data>
+  <data name="DataSync_Col_SrcAwayScore" xml:space="preserve">
+    <value>Izv G</value>
+  </data>
+  <data name="DataSync_Col_Tournament" xml:space="preserve">
+    <value>Turnir</value>
+  </data>
+  <data name="DataSync_Col_Round" xml:space="preserve">
+    <value>Rd</value>
+  </data>
+  <data name="DataSync_Col_Game" xml:space="preserve">
+    <value>Ut</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam1" xml:space="preserve">
+    <value>MOTB Tim 1</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam2" xml:space="preserve">
+    <value>MOTB Tim 2</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam1Score" xml:space="preserve">
+    <value>M T1</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam2Score" xml:space="preserve">
+    <value>M T2</value>
+  </data>
+  <data name="DataSync_Col_Team" xml:space="preserve">
+    <value>Tim</value>
+  </data>
+  <data name="DataSync_Col_SrcOverall" xml:space="preserve">
+    <value>Izvor ukupno</value>
+  </data>
+  <data name="DataSync_Col_SrcConf" xml:space="preserve">
+    <value>Izvor konf</value>
+  </data>
+  <data name="DataSync_Col_SrcRank" xml:space="preserve">
+    <value>Izvor rang</value>
+  </data>
+  <data name="DataSync_Col_MotbOverall" xml:space="preserve">
+    <value>MOTB ukupno</value>
+  </data>
+  <data name="DataSync_Col_MotbConf" xml:space="preserve">
+    <value>MOTB konf</value>
+  </data>
+  <data name="DataSync_Col_MotbSeed" xml:space="preserve">
+    <value>MOTB nositelj</value>
   </data>
 </root>

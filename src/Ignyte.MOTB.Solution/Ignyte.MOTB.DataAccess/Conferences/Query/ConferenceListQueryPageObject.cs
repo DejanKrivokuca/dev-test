@@ -10,5 +10,6 @@ namespace Ignyte.MOTB.DataAccess.Conferences.Query
         public string SortBy { get; set; } = "Name";
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public string NameSearchTerm { get; set; } = "";
+        public string DataCollectorIdSearchTerm { get; set; } = "";
     }
 }

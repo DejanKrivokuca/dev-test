@@ -45,6 +45,13 @@ namespace Ignyte.MOTB.BusinessLayer.Conferences
             set => SetProperty(CategoryProperty, value);
         }
 
+        public static readonly PropertyInfo<string> DataCollectorIdProperty = RegisterProperty<string>(c => c.DataCollectorId);
+        public string DataCollectorId
+        {
+            get => GetProperty(DataCollectorIdProperty);
+            set => SetProperty(DataCollectorIdProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy);
         public string CreatedBy
         {

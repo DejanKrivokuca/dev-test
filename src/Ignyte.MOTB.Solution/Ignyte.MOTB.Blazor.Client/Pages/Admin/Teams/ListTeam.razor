@@ -59,6 +59,7 @@ else
                 <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                     <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.DataCollectorId)" Title="@DataCollectorIdTitle" class="align-middle text-start value-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.Icon)" Title="@Localizer["Table_IconPath"]" class="align-middle text-start value-width"  />
                     <TemplateColumn Context="team" class="text-center multi-button-rounded" Title="@Localizer["Table_Icon"]">
                         <div class="bracket-team">
@@ -98,6 +99,7 @@ else
                             <ItemsPerPageSelect SelectionChanged="@NewPageSize" ></ItemsPerPageSelect>
                             <FilterInput FilterName="Name" FilterHeader="@Localizer["Team_Name"]" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
                             <FilterInput FilterName="ShortName" FilterHeader="@Localizer["Team_ShortName"]" ComponentId="shortNameFilterInput" OnChanged="ShortNameClicked"></FilterInput>
+                            <FilterInput FilterName="DataCollectorId" FilterHeader="DataCollectorId" ComponentId="dataCollectorIdFilterInput" OnChanged="DataCollectorIdClicked"></FilterInput>
 
                             <div class="col-md view-bracket-button-section">
                                 <button title="@Localizer["Tooltip_AddTeam"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createteam"))">@Localizer["Button_AddTeam"]</button>
@@ -110,6 +112,7 @@ else
                             <QuickGrid ItemsProvider="@_teamListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_teamListGrid">
                                 <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.ShortName)" Title="@ShortName" class="align-middle text-start value-width" Sortable="true" />
+                                <PropertyColumn Property="@(p => p.DataCollectorId)" Title="@DataCollectorIdTitle" class="align-middle text-start value-width" Sortable="true" />
                                 <PropertyColumn Property="@(p => p.Icon)" Title="@Localizer["Table_IconPath"]" class="align-middle text-start value-width" />
                                 <TemplateColumn Context="team" class="text-center team-logo-cell" Title="@Localizer["Table_Icon"]">
                                     <img src="@Logo(team)" alt="@team.Name logo" />

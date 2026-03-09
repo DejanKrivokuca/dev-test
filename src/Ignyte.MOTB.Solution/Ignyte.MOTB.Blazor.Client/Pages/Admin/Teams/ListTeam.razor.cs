@@ -24,6 +24,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
         private const int TimerValue = 300;
         private Timer? _timerName;
         private Timer? _timerShortName;
+        private Timer? _timerDataCollectorId;
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -32,11 +33,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
 
         private string _nameFilter = string.Empty;
         private string _shortNameFilter = string.Empty;
+        private string _dataCollectorIdFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? Localizer["Table_Name"] : $"{Localizer["Table_Name"]} (F)";
         private string ShortName => string.IsNullOrEmpty(_shortNameFilter) ? Localizer["Table_ShortName"] : $"{Localizer["Table_ShortName"]} (F)";
+        private string DataCollectorIdTitle => string.IsNullOrEmpty(_dataCollectorIdFilter) ? "DataCollectorId" : "DataCollectorId (F)";
 
         GridItemsProvider<Team>? _teamListProvider;
 
@@ -81,8 +84,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
+        private void DataCollectorIdClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_dataCollectorIdFilter == (string)e.Value) return;
+
+            _timerDataCollectorId?.Dispose();
+            _timerDataCollectorId = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _dataCollectorIdFilter = (string)e.Value;
+                    await (_teamListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite);
+        }
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="team"></param>
         /// <returns></returns>
@@ -187,6 +206,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                         NameSearchTerm = _nameFilter.Trim(),
                         ShortNameSearchTerm = _shortNameFilter.Trim(),
+                        DataCollectorIdSearchTerm = _dataCollectorIdFilter.Trim(),
                     };
 
                     string jsonData = JsonConvert.SerializeObject(teamListQueryPageObject);

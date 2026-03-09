@@ -63,6 +63,7 @@ else
 
                         <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
                         <FilterInput FilterName="Name" FilterHeader="Name" ComponentId="nameFilterInput" OnChanged="NameClicked"></FilterInput>
+                        <FilterInput FilterName="DataCollectorId" FilterHeader="DataCollectorId" ComponentId="dataCollectorIdFilterInput" OnChanged="DataCollectorIdClicked"></FilterInput>
 
                         <div class="col-md view-bracket-button-section">
                             <button title="Add Conference" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createconference"))">Add Conference</button>
@@ -76,6 +77,7 @@ else
                             <PropertyColumn Property="@(p => p.Name)" Title="@Name" class="align-middle text-start name-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Abbreviation)" Title="Abbreviation" class="align-middle text-start value-width" Sortable="true" />
                             <PropertyColumn Property="@(p => p.Category)" Title="Category" class="align-middle text-start value-width" Sortable="true" />
+                            <PropertyColumn Property="@(p => p.DataCollectorId)" Title="@DataCollectorIdTitle" class="align-middle text-start value-width" Sortable="true" />
 
                             <TemplateColumn Context="conference" class="text-center multi-button-rounded">
                                 <div type="button" title="Edit" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/editconference/{conference.Key}"))">Edit</div>

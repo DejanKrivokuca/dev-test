@@ -22,16 +22,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Conferences
 
         private const int TimerValue = 300;
         private Timer? _timerName;
+        private Timer? _timerDataCollectorId;
 
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
         QuickGrid<Conference> _conferenceListGrid = new();
         public bool IsInteractive { get; set; }
 
         private string _nameFilter = string.Empty;
+        private string _dataCollectorIdFilter = string.Empty;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
         private string Name => string.IsNullOrEmpty(_nameFilter) ? "Name" : "Name (F)";
+        private string DataCollectorIdTitle => string.IsNullOrEmpty(_dataCollectorIdFilter) ? "DataCollectorId" : "DataCollectorId (F)";
 
         GridItemsProvider<Conference>? _conferenceListProvider;
 
@@ -46,6 +49,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Conferences
                 await InvokeAsync(async () =>
                 {
                     _nameFilter = (string)e.Value;
+                    await (_conferenceListGrid.RefreshDataAsync()).ConfigureAwait(false);
+                });
+            }, null, TimerValue, Timeout.Infinite);
+        }
+
+        private void DataCollectorIdClicked(ChangeEventArgs e)
+        {
+            if (e.Value == null) return;
+            if (_dataCollectorIdFilter == (string)e.Value) return;
+
+            _timerDataCollectorId?.Dispose();
+            _timerDataCollectorId = new Timer(async _ =>
+            {
+                await InvokeAsync(async () =>
+                {
+                    _dataCollectorIdFilter = (string)e.Value;
                     await (_conferenceListGrid.RefreshDataAsync()).ConfigureAwait(false);
                 });
             }, null, TimerValue, Timeout.Infinite);
@@ -142,6 +161,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Conferences
                         SortBy = req.GetSortByProperties().FirstOrDefault().PropertyName,
                         SortDirection = req.GetSortByProperties().FirstOrDefault().Direction,
                         NameSearchTerm = _nameFilter.Trim(),
+                        DataCollectorIdSearchTerm = _dataCollectorIdFilter.Trim(),
                     };
 
                     string jsonData = JsonConvert.SerializeObject(conferenceListQueryPageObject);

@@ -1545,6 +1545,18 @@
   <data name="Filter_BracketSize" xml:space="preserve">
     <value>Bracket size</value>
   </data>
+  <data name="Filter_Published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Filter_Published_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Filter_Published_Yes" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="Filter_Published_No" xml:space="preserve">
+    <value>Unpublished</value>
+  </data>
   <data name="Filter_Value" xml:space="preserve">
     <value>Value</value>
   </data>
@@ -4263,5 +4275,137 @@
   </data>
   <data name="Label_NoSpinsRemaining" xml:space="preserve">
     <value>No spins remaining - please save your entry</value>
+  </data>
+  <data name="DataSync_PageTitle" xml:space="preserve">
+    <value>Data Sync - TournamentCollector</value>
+  </data>
+  <data name="DataSync_Loading" xml:space="preserve">
+    <value>Loading Data Sync...</value>
+  </data>
+  <data name="DataSync_Season" xml:space="preserve">
+    <value>Season</value>
+  </data>
+  <data name="DataSync_SelectSeason" xml:space="preserve">
+    <value>Select Season</value>
+  </data>
+  <data name="DataSync_Tab_Conferences" xml:space="preserve">
+    <value>Conferences</value>
+  </data>
+  <data name="DataSync_Tab_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="DataSync_Tab_Games" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="DataSync_Tab_Standings" xml:space="preserve">
+    <value>Standings</value>
+  </data>
+  <data name="DataSync_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="DataSync_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="DataSync_Unchanged" xml:space="preserve">
+    <value>Unchanged</value>
+  </data>
+  <data name="DataSync_NotInMotb" xml:space="preserve">
+    <value>Not in MOTB</value>
+  </data>
+  <data name="DataSync_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="DataSync_Loading_Short" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="DataSync_Syncing" xml:space="preserve">
+    <value>Syncing...</value>
+  </data>
+  <data name="DataSync_SyncConferences" xml:space="preserve">
+    <value>Sync Conferences</value>
+  </data>
+  <data name="DataSync_SyncTeams" xml:space="preserve">
+    <value>Sync Teams</value>
+  </data>
+  <data name="DataSync_SyncGames" xml:space="preserve">
+    <value>Sync Games (Update Only)</value>
+  </data>
+  <data name="DataSync_SyncStandings" xml:space="preserve">
+    <value>Sync Standings</value>
+  </data>
+  <data name="DataSync_Col_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="DataSync_Col_SourceName" xml:space="preserve">
+    <value>Source Name</value>
+  </data>
+  <data name="DataSync_Col_Abbreviation" xml:space="preserve">
+    <value>Abbreviation</value>
+  </data>
+  <data name="DataSync_Col_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="DataSync_Col_EspnId" xml:space="preserve">
+    <value>ESPN ID</value>
+  </data>
+  <data name="DataSync_Col_MotbName" xml:space="preserve">
+    <value>MOTB Name</value>
+  </data>
+  <data name="DataSync_Col_Conference" xml:space="preserve">
+    <value>Conference</value>
+  </data>
+  <data name="DataSync_Col_SrcHome" xml:space="preserve">
+    <value>Src Home</value>
+  </data>
+  <data name="DataSync_Col_SrcAway" xml:space="preserve">
+    <value>Src Away</value>
+  </data>
+  <data name="DataSync_Col_SrcHomeScore" xml:space="preserve">
+    <value>Src H</value>
+  </data>
+  <data name="DataSync_Col_SrcAwayScore" xml:space="preserve">
+    <value>Src A</value>
+  </data>
+  <data name="DataSync_Col_Tournament" xml:space="preserve">
+    <value>Tournament</value>
+  </data>
+  <data name="DataSync_Col_Round" xml:space="preserve">
+    <value>Rd</value>
+  </data>
+  <data name="DataSync_Col_Game" xml:space="preserve">
+    <value>Gm</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam1" xml:space="preserve">
+    <value>MOTB Team 1</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam2" xml:space="preserve">
+    <value>MOTB Team 2</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam1Score" xml:space="preserve">
+    <value>M T1</value>
+  </data>
+  <data name="DataSync_Col_MotbTeam2Score" xml:space="preserve">
+    <value>M T2</value>
+  </data>
+  <data name="DataSync_Col_Team" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="DataSync_Col_SrcOverall" xml:space="preserve">
+    <value>Src Overall</value>
+  </data>
+  <data name="DataSync_Col_SrcConf" xml:space="preserve">
+    <value>Src Conf</value>
+  </data>
+  <data name="DataSync_Col_SrcRank" xml:space="preserve">
+    <value>Src Rank</value>
+  </data>
+  <data name="DataSync_Col_MotbOverall" xml:space="preserve">
+    <value>MOTB Overall</value>
+  </data>
+  <data name="DataSync_Col_MotbConf" xml:space="preserve">
+    <value>MOTB Conf</value>
+  </data>
+  <data name="DataSync_Col_MotbSeed" xml:space="preserve">
+    <value>MOTB Seed</value>
   </data>
 </root>

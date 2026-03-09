@@ -46,6 +46,13 @@ namespace Ignyte.MOTB.BusinessLayer.Teams
             set => SetProperty(IconProperty, value);
         }
 
+        public static readonly PropertyInfo<string> DataCollectorIdProperty = RegisterProperty<string>(c => c.DataCollectorId);
+        public string DataCollectorId
+        {
+            get => GetProperty(DataCollectorIdProperty);
+            set => SetProperty(DataCollectorIdProperty, value);
+        }
+
         public static readonly PropertyInfo<string> CreatedByProperty = RegisterProperty<string>(c => c.CreatedBy, friendlyName: "Created by");
         [StringLength(50, ErrorMessage = "CreatedBy must not exceed 50 characters.")]
         public string CreatedBy

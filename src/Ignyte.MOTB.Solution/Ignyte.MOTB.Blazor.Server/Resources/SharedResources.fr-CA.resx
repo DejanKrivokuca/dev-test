@@ -288,6 +288,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Bannières</value>
   </data>
+  <data name="Admin_DataSync" xml:space="preserve">
+    <value>Synchronisation des données</value>
+  </data>
   <data name="Auth_SignOut" xml:space="preserve">
     <value>Déconnexion</value>
   </data>

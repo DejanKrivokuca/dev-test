@@ -18,6 +18,7 @@ public partial class Conference
         Name = data.Name;
         Abbreviation = data.Abbreviation;
         Category = data.Category;
+        DataCollectorId = data.DataCollectorId;
     }
 
     [Fetch]

@@ -11,6 +11,7 @@ namespace Ignyte.MOTB.DataAccess.Teams.Query
         public SortDirection SortDirection { get; set; } = SortDirection.Ascending;
         public string NameSearchTerm { get; set; } = "";
         public string ShortNameSearchTerm { get; set; } = "";
+        public string DataCollectorIdSearchTerm { get; set; } = "";
     }
 }
 

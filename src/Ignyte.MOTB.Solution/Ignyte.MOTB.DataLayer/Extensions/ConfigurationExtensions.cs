@@ -1,6 +1,7 @@
 ﻿using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.AdministratorDashboards;
 using Ignyte.MOTB.DataAccess.Banners;
+using Ignyte.MOTB.DataAccess.DataSync;
 using Ignyte.MOTB.DataAccess.Brackets;
 using Ignyte.MOTB.DataAccess.Conferences;
 using Ignyte.MOTB.DataAccess.BracketSizes;
@@ -34,6 +35,7 @@ using Ignyte.MOTB.DataAccess.Tournaments;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.UserRoles;
 using Ignyte.MOTB.DataAccess.Users;
+using Ignyte.MOTB.DataLayer.DataSync;
 using Ignyte.MOTB.DataLayer.Entities;
 using Ignyte.MOTB.DataLayer.Strategies;
 using Microsoft.Extensions.DependencyInjection;
@@ -92,6 +94,7 @@ namespace Ignyte.MOTB.DataLayer.Extensions
             services.AddTransient<IBannerDal, BannerDLGDal>();
             services.AddTransient<IGroupToTournamentViewDal, GroupToTournamentViewDLGDal>();
             services.AddTransient<IConferenceDal, ConferenceDLGDal>();
+            services.AddTransient<IDataSyncDal, DataSyncDal>();
         }
     }
 }

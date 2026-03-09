@@ -33,6 +33,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
         private string _nameFilter = string.Empty;
         private string _sportFilter = string.Empty;
         private int _bracketSizeFilter = -1;
+        private bool? _publishedFilter = null;
         private string _renderMode = "unknown";
         private int _totalCount = 0;
 
@@ -134,8 +135,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             }, null, TimerValue, Timeout.Infinite); // 300ms delay
         }
 
+        private async Task PublishedChanged(ChangeEventArgs e)
+        {
+            var value = e.Value?.ToString();
+            _publishedFilter = string.IsNullOrEmpty(value) ? null : bool.Parse(value);
+            await _tournamentListGrid.RefreshDataAsync();
+        }
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
@@ -268,7 +276,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 {
                     IsInteractive = true;
 
-                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = null };
+                    var mainTournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = _publishedFilter };
                     string mainJsonData = JsonConvert.SerializeObject(mainTournamentListQueryPageObject);
                     await vm.RefreshAsync(() => tournamentListPortal.FetchAsync(mainJsonData, ""));
 
@@ -290,7 +298,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
             {
                 try
                 {
-                    var tournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = null };
+                    var tournamentListQueryPageObject = new TournamentListQueryPageObject() { IsPublishedSearchTerm = _publishedFilter };
                     tournamentListQueryPageObject.Skip = req.StartIndex;
                     tournamentListQueryPageObject.Take = req.Count;
                     tournamentListQueryPageObject.SortBy =

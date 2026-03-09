@@ -26,7 +26,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbConferences = await TConference.SelectAllAsync();
             var result = from dbConference in dbConferences
-                select CreateDTOForFetch(dbConference);
+                         select CreateDTOForFetch(dbConference);
             return result.ToList();
         }
 
@@ -38,7 +38,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbConferences = TConference.SelectAll();
             var result = from dbConference in dbConferences
-                select CreateDTOForFetch(dbConference);
+                         select CreateDTOForFetch(dbConference);
             return result.ToList();
         }
 
@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbConferences = await TConference.SelectByFieldAsync("Name", nameFilter);
             var result = from dbConference in dbConferences
-                select CreateDTOForFetch(dbConference);
+                         select CreateDTOForFetch(dbConference);
             return result.ToList();
         }
 
@@ -64,7 +64,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbConferences = TConference.SelectByField("Name", nameFilter);
             var result = from dbConference in dbConferences
-                select CreateDTOForFetch(dbConference);
+                         select CreateDTOForFetch(dbConference);
             return result.ToList();
         }
 
@@ -134,7 +134,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbConferenceDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new ConferenceListWithTotalCountModel()
-                    { TotalCount = dbConferenceTotalCount, ConferenceList = dbConferenceDTOList };
+                { TotalCount = dbConferenceTotalCount, ConferenceList = dbConferenceDTOList };
             }
 
             throw new Exception(
@@ -174,7 +174,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbConferenceDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new ConferenceListWithTotalCountModel()
-                    { TotalCount = dbConferenceTotalCount, ConferenceList = dbConferenceDTOList };
+                { TotalCount = dbConferenceTotalCount, ConferenceList = dbConferenceDTOList };
             }
 
             throw new Exception(
@@ -368,6 +368,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Name = conference.Name,
                 Abbreviation = conference.Abbreviation,
                 Category = conference.Category,
+                DataCollectorId = conference.DataCollectorId ?? "",
             };
         }
 
@@ -427,7 +428,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         private static string CreatePredict(ConferenceListQueryPageObject conferenceListQueryPageObject)
         {
-            return $"[Name] LIKE '%{conferenceListQueryPageObject.NameSearchTerm}%'";
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(conferenceListQueryPageObject.NameSearchTerm))
+                parts.Add($"[{TConferenceFields.Name}] LIKE '%{conferenceListQueryPageObject.NameSearchTerm}%'");
+            if (!string.IsNullOrEmpty(conferenceListQueryPageObject.DataCollectorIdSearchTerm))
+                parts.Add($"[{TConferenceFields.DataCollectorId}] LIKE '%{conferenceListQueryPageObject.DataCollectorIdSearchTerm}%'");
+            return parts.Count > 0 ? string.Join(" AND ", parts) : "";
         }
     }
 }

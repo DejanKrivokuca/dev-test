@@ -9,6 +9,7 @@ namespace Ignyte.MOTB.DataAccess.Teams
         [Required] [StringLength(100)] public string Name { get; set; } = "";
         [Required] [StringLength(25)] public string ShortName { get; set; } = "";
         [Required] [StringLength(100)] public string? Icon { get; set; } = "";
+        [StringLength(50)] public string DataCollectorId { get; set; } = "";
     }
 }
 

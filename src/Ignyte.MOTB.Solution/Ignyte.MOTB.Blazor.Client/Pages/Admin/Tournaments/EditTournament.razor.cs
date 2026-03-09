@@ -11,6 +11,7 @@ using iSolutions.TournamentBracket.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.QuickGrid;
+using Microsoft.JSInterop;
 using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
@@ -254,14 +255,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
 
                 if (vm.Exception == null)
                 {
-                    NavigationManagerInstance
-                    .NavigateTo(
-                        NavigationManagerInstance
-                            .GetUriWithQueryParameters($"/administrator/tournaments",
-                                new Dictionary<string, object?>
-                                {
-                                    ["successSave"] = true
-                                }));
+                    if (_currentOperation == PageOperation.Add && vm.Model?.Key != null)
+                    {
+                        _currentOperation = PageOperation.Edit;
+                        Key = vm.Model.Key;
+                        await JSRuntime.InvokeVoidAsync(
+                            "window.history.replaceState", null, "",
+                            $"/administrator/edittournament/{Key}");
+                    }
+                    TNS.ShowSuccess("Tournament saved successfully.");
                 }
                 else
                 {
@@ -274,7 +276,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 Logger.LogError("Tournament save failed {ErrorObject}", ex);
                 TNS.ShowError($"Tournament save failed: {ex.Message}");
             }
-            await vm.SaveAsync();
         }
 
         /// <summary>

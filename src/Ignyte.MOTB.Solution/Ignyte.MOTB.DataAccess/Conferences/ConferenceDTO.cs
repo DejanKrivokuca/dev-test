@@ -10,5 +10,6 @@ namespace Ignyte.MOTB.DataAccess.Conferences
         [Required][StringLength(100)] public string Name { get; set; } = "";
         [Required][StringLength(20)] public string Abbreviation { get; set; } = "";
         [Required][StringLength(20)] public string Category { get; set; } = "";
+        [StringLength(50)] public string DataCollectorId { get; set; } = "";
     }
 }

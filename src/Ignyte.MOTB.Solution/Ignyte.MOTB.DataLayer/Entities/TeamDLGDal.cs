@@ -26,7 +26,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTeams = await TTeam.SelectAllAsync();
             var result = from dbTeam in dbTeams
-                select CreateDTOForFetch(dbTeam);
+                         select CreateDTOForFetch(dbTeam);
             return result.ToList();
         }
 
@@ -38,7 +38,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTeams = TTeam.SelectAll();
             var result = from dbTeam in dbTeams
-                select CreateDTOForFetch(dbTeam);
+                         select CreateDTOForFetch(dbTeam);
             return result.ToList();
         }
 
@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTeams = await TTeam.SelectByFieldAsync("Name", nameFilter);
             var result = from dbTeam in dbTeams
-                select CreateDTOForFetch(dbTeam);
+                         select CreateDTOForFetch(dbTeam);
             return result.ToList();
         }
 
@@ -64,7 +64,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         {
             var dbTeams = TTeam.SelectByField("Name", nameFilter);
             var result = from dbTeam in dbTeams
-                select CreateDTOForFetch(dbTeam);
+                         select CreateDTOForFetch(dbTeam);
             return result.ToList();
         }
 
@@ -113,11 +113,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (teamListQueryPageObject.Take <= 0) return new TeamListWithTotalCountModel();
 
                 var predict = CreatePredict(teamListQueryPageObject);
-                
+
                 var dbTeamTotalCount = await GetCountOverPredictAsync(predict);
 
                 // Assuming SortDirection is an enum with Ascending = 1, Descending = 2, Auto = 3
-                var sortByWithDirection =  GetSortByWithDirection(teamListQueryPageObject);
+                var sortByWithDirection = GetSortByWithDirection(teamListQueryPageObject);
 
                 // Calculate total pages
                 var totalPages =
@@ -135,7 +135,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbTeamDTOList = await CreateListOverPredictAsync(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new TeamListWithTotalCountModel()
-                    { TotalCount = dbTeamTotalCount, TeamList = dbTeamDTOList };
+                { TotalCount = dbTeamTotalCount, TeamList = dbTeamDTOList };
             }
 
             throw new Exception(
@@ -176,7 +176,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 var dbTeamDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
                 return new TeamListWithTotalCountModel()
-                    { TotalCount = dbTeamTotalCount, TeamList = dbTeamDTOList };
+                { TotalCount = dbTeamTotalCount, TeamList = dbTeamDTOList };
             }
 
             throw new Exception(
@@ -197,7 +197,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 if (teamListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(teamListQueryPageObject);
-                
+
                 return await GetCountOverPredictAsync(predict);
 
             }
@@ -215,7 +215,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         public int FetchPagedTotalCount(TeamListQueryPageObject teamListQueryPageObject)
         {
             if (teamListQueryPageObject is { Take: >= 0, Skip: >= 0 })
-            {   
+            {
                 if (teamListQueryPageObject.Take <= 0) return 0;
 
                 var predict = CreatePredict(teamListQueryPageObject);
@@ -236,7 +236,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
             try
             {
-                var dbTeam = 
+                var dbTeam =
                 new TTeam()
                 {
                     Name = team.Name,
@@ -368,7 +368,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <param name="pageSize"></param>
         /// <param name="sortByWithDirection"></param>
         /// <returns></returns>
-        private static List<TeamDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage,int pageSize,
+        private static List<TeamDTO> CreateListOverPredict(string predict, [DisallowNull] int goToPage, int pageSize,
             string sortByWithDirection)
         {
             if (predict.IsNullOrEmpty())
@@ -398,6 +398,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Name = team.Name,
                 ShortName = team.ShortName,
                 Icon = team.Icon,
+                DataCollectorId = team.DataCollectorId ?? "",
             };
         }
 
@@ -468,8 +469,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         private static string CreatePredict(TeamListQueryPageObject teamListQueryPageObject)
         {
-            //return $"[Name] LIKE '%{settingListQueryPageObject.NameSearchTerm}%' AND [Value] LIKE '%{settingListQueryPageObject.ValueSearchTerm}%' AND [Description] LIKE '%{settingListQueryPageObject.DescriptionSearchTerm}%'";
-            return $"[Name] LIKE '%{teamListQueryPageObject.NameSearchTerm}%'";
+            var parts = new List<string>();
+            if (!string.IsNullOrEmpty(teamListQueryPageObject.NameSearchTerm))
+                parts.Add($"[{TTeamFields.Name}] LIKE '%{teamListQueryPageObject.NameSearchTerm}%'");
+            if (!string.IsNullOrEmpty(teamListQueryPageObject.DataCollectorIdSearchTerm))
+                parts.Add($"[{TTeamFields.DataCollectorId}] LIKE '%{teamListQueryPageObject.DataCollectorIdSearchTerm}%'");
+            return parts.Count > 0 ? string.Join(" AND ", parts) : "";
         }
     }
 }

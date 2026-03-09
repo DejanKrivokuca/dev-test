@@ -48,6 +48,16 @@ else
                     <FilterInput FilterName="Name" ComponentId="nameFilterInput" OnChanged="NameClicked" FilterHeader="@Localizer["Filter_Name"]"></FilterInput>
                     <FilterInput FilterName="Sport" ComponentId="sportFilterInput" OnChanged="SportClicked" FilterHeader="@Localizer["Filter_Sport"]"></FilterInput>
                     <FilterInput FilterName="Bracket size" ComponentId="bracketSizeFilterInput" OnChanged="BracketSizeClicked" FilterHeader="@Localizer["Filter_BracketSize"]"></FilterInput>
+                    <div class="col-md">
+                        <div class="form-select-compact my-3">
+                            <label for="publishedFilter" class="form-select-label text-truncate fw-bold">@Localizer["Filter_Published"]</label>
+                            <select @onchange="PublishedChanged" id="publishedFilter" class="form-select" aria-label="@Localizer["Filter_Published"]">
+                                <option value="">@Localizer["Filter_Published_All"]</option>
+                                <option value="true">@Localizer["Filter_Published_Yes"]</option>
+                                <option value="false">@Localizer["Filter_Published_No"]</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="col-md view-bracket-button-section">
                         <button title="@Localizer["Admin_AddTournament"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createtournament"))">@Localizer["Admin_AddTournament"]</button>
                     </div>

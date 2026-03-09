@@ -22,6 +22,7 @@ public partial class Team
         Name = data.Name;
         ShortName = data.ShortName;
         Icon = data.Icon;
+        DataCollectorId = data.DataCollectorId;
     }
 
     [Fetch]

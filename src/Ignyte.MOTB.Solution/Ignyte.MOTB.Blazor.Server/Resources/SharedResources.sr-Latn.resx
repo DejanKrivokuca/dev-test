@@ -288,6 +288,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Baneri</value>
   </data>
+  <data name="Admin_DataSync" xml:space="preserve">
+    <value>Sinhronizacija podataka</value>
+  </data>
   <data name="Auth_SignOut" xml:space="preserve">
     <value>Odjavi se</value>
   </data>
