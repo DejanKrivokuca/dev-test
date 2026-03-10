@@ -75,7 +75,7 @@ else
                 </div>
             </div>
         }
-        @if (IsEntryOwner == true)
+        @if (IsEntryOwner == true || !(isSaveEntryActionAllowed ?? false))
         {
             <TelerikRootComponent>
                 <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">

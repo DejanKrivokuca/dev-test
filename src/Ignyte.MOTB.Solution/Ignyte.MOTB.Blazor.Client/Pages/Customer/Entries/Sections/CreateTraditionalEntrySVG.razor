@@ -77,7 +77,7 @@ else
                 </div>
             </div>
         }
-        @if (IsEntryOwner == true)
+        @if (IsEntryOwner == true || !(isSaveEntryActionAllowed ?? false))
         {
             <TelerikRootComponent>
                 <TelerikTooltip TargetSelector=".tooltip-target">

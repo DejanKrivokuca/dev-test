@@ -192,23 +192,22 @@ else
                                             }
                                         </TemplateColumn>
                                         <TemplateColumn Context="entry" class="text-center multi-button-rounded">
-                                            @if (IsEditDisabled(entry))
-                                            {
-                                                <div class="official-tournament-card-team-icon">
-                                                    <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Tooltip_EntryEditNotAllowed"]"></i>
-                                                </div>
-                                            }
-                                            else
-
-                                            {
                                             @if (EnabledEditForEntry())
+                                            {
+                                                @if (IsEditDisabled(entry))
                                                 {
-                                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_EditEntry"]">@Localizer["Button_Edit"]</button>
+                                                    <div class="official-tournament-card-team-icon">
+                                                        <i class="fa-solid fa-lock-keyhole fa-2x" title="@Localizer["Tooltip_EntryEditNotAllowed"]"></i>
+                                                    </div>
                                                 }
                                                 else
                                                 {
-                                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_ViewEntryDetails"]">@Localizer["Button_Details"]</button>
+                                                    <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_EditEntry"]">@Localizer["Button_Edit"]</button>
                                                 }
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => DetailsEntry(entry.Key, entry.Type))" title="@Localizer["Tooltip_ViewEntryDetails"]">@Localizer["Button_Details"]</button>
                                             }
                                         </TemplateColumn>
                                         </QuickGrid>
