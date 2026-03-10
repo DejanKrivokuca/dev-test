@@ -704,6 +704,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             ea.ActionName = ActionService.Customer.FantasyEntry.CreateAction;
             var fantasyCreateEntryAction = await entryActionPortal.FetchAsync(ea);
             this.isSaveEntryActionAllowed = fantasyCreateEntryAction.IsAllowed;
+
+            // Auto-fill entry name
+            vm.Model.Name = EntryService.GenerateEntryName(await GetUserName(), fantasyCreateEntryAction.CreatedEntriesForUser);
         }
 
         /// <summary>

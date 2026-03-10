@@ -377,6 +377,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             ea.ActionName = ActionService.Customer.RandomPickEntry.CreateAction;
             var randomPickEntryAction = await entryActionPortal.FetchAsync(ea);
             this.isSaveEntryActionAllowed = randomPickEntryAction.IsAllowed;
+
+            // Auto-fill entry name
+            vm.Model.Name = EntryService.GenerateEntryName(await GetUserName(), randomPickEntryAction.CreatedEntriesForUser);
         }
 
         /// <summary>

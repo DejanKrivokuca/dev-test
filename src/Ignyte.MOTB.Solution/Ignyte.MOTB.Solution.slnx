@@ -18,4 +18,5 @@
   <Project Path="Ignyte.MOTB.UnitTests/Ignyte.MOTB.UnitTests.csproj" />
   <Project Path="Ignyte.MOTB.Blazor.Server.Tests/Ignyte.MOTB.Blazor.Server.Tests.csproj" />
   <Project Path="Ignyte.MOTB.BusinessLayer.Tests/Ignyte.MOTB.BusinessLayer.Tests.csproj" />
+  <Project Path="Ignyte.MOTB.Blazor.Client.Tests/Ignyte.MOTB.Blazor.Client.Tests.csproj" />
 </Solution>
