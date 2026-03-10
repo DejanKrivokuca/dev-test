@@ -438,9 +438,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         {
             return teams.OrderBy(t => t.Seed).ThenBy(t => t.TeamName).ToList();
         }
-        private void TeamSelected()
+        private async Task TeamSelected()
         {
             SelectedTeam = randomPickSpinner!.SelectedTeam;
+            await SaveEntry();
         }
 
         private async Task OpenOfficialBracket()

@@ -16,12 +16,6 @@
         </div>
     }
 
-    @if (!CanSpin)
-    {
-        <div class="notification-wrap mb-3 text-end">
-            <span class="notification bg-warning"><i class="fa-regular fa-triangle-exclamation icon"></i> @Localizer["Label_NoSpinsRemaining"]</span>
-        </div>
-    }
 
     @if (UseWheelSpinner())
     {

@@ -120,10 +120,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         }
 
 
-        void OnSpinCompleted(string val)
+        async Task OnSpinCompleted(string val)
         {
             selected = val;
-            HandleSpinCompleted(val);
+            await HandleSpinCompletedAsync(val);
         }
 
         void OnSpinStopped()
@@ -184,7 +184,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         async Task TapeOnSpinCompleted(string val)
         {
             tapeSelected = val;
-            HandleSpinCompleted(val);
+            await HandleSpinCompletedAsync(val);
             IsSpinInProgress = false;
             StateHasChanged();
         }
@@ -227,14 +227,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
 
         #endregion
 
-        private void HandleSpinCompleted(string val)
+        private async Task HandleSpinCompletedAsync(string val)
         {
             if (CanSpin)
             {
                 _currentSpinCount++;
                 ShowInfo($"Congratulations! You picked {val}.");
                 SelectedTeam = TournamentToTeams.FirstOrDefault(tt => tt.TeamName == val);
-                OnTeamASelected.InvokeAsync();
+                await OnTeamASelected.InvokeAsync();
             }
             else
             {
