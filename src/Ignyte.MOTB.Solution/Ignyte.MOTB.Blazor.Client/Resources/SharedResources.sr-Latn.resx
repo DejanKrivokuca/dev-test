@@ -2571,6 +2571,18 @@
   <data name="Terms_Section6_Content" xml:space="preserve">
     <value>MOTB neće biti odgovoran za bilo kakvu indirektnu, slučajnu, posebnu, posledičnu ili kaznenu štetu nastalu usled vašeg korišćenja ili nemogućnosti korišćenja usluge. Naša ukupna odgovornost neće premašiti iznos koji ste nam platili u dvanaest meseci pre podnošenja zahteva.</value>
   </data>
+  <data name="Terms_Section7_Title" xml:space="preserve">
+      <value>7. Rok za isplatu</value>
+  </data>
+  <data name="Terms_Section7_Content" xml:space="preserve">
+    <value>Isplata će biti izvršena u roku od 12 meseci nakon završetka turnira.  Samo turniri sa najmanje 250 prijava kvalifikuju se za nagradni fond.</value>
+  </data>
+  <data name="Terms_Section8_Title" xml:space="preserve">
+      <value>8. Ograničenja isplate</value>
+  </data>
+  <data name="Terms_Section8_Content" xml:space="preserve">
+    <value>Isplate će biti dostavljene putem čeka samo na validne adrese u Sjedinjenim Američkim Državama.</value>
+  </data>
   <data name="Privacy_PageTitle" xml:space="preserve">
     <value>Politika privatnosti</value>
   </data>

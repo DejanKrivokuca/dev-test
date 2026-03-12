@@ -2575,7 +2575,7 @@
     <value>7. Payout Timeline</value>
   </data>
   <data name="Terms_Section7_Content" xml:space="preserve">
-    <value>Payout will be delivered within 12 months after tournament is ended.</value>
+    <value>Payout will be delivered within 12 months after tournament is ended.  Only tournaments with at least 250 entries will qualify for the prize pool.</value>
   </data>
   <data name="Terms_Section8_Title" xml:space="preserve">
     <value>8. Payout Delivery Restrictions</value>

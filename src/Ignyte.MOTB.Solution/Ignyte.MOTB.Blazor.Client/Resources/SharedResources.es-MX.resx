@@ -2575,7 +2575,7 @@
       <value>7. Plazo de pago</value>
   </data>
   <data name="Terms_Section7_Content" xml:space="preserve">
-    <value>El pago se entregará dentro de los 12 meses posteriores a la finalización del torneo.</value>
+    <value>El pago se entregará dentro de los 12 meses posteriores a la finalización del torneo.  Solo los torneos con al menos 250 inscripciones calificarán para el fondo de premios.</value>
   </data>
   <data name="Terms_Section8_Title" xml:space="preserve">
       <value>8. Restricciones de entrega del pago</value>

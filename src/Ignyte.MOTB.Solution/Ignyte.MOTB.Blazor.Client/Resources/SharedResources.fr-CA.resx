@@ -2575,7 +2575,7 @@
       <value>7. Délai de paiement</value>
   </data>
   <data name="Terms_Section7_Content" xml:space="preserve">
-    <value>Le paiement sera livré dans les 12 mois suivant la fin du tournoi.</value>
+    <value>Le paiement sera livré dans les 12 mois suivant la fin du tournoi.  Seuls les tournois comptant au moins 250 inscriptions seront admissibles au fonds de prix.</value>
   </data>
   <data name="Terms_Section8_Title" xml:space="preserve">
       <value>8. Restrictions de livraison du paiement</value>
