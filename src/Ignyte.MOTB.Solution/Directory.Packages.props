@@ -11,7 +11,7 @@
     <PackageVersion Include="Ignyte.TournamentBracket" Version="6.0.7" />
     <PackageVersion Include="Ignyte.TournamentBracket.Blazor" Version="6.0.7" />
     <PackageVersion Include="Ignyte.TournamentBracket.Blazor.View" Version="6.0.7" />
-    <PackageVersion Include="iSolutions.TournamentBracket" Version="1.0.1.21" />
+    <PackageVersion Include="iSolutions.TournamentBracket" Version="1.0.1.23" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.QuickGrid" Version="10.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.1" />
