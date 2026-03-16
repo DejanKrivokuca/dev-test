@@ -117,7 +117,7 @@ public partial class CreateFakeUser
 
                     entryCounter++;
 
-                    var fallbackName = $"TE{Guid.NewGuid():N}".Substring(0, 8);
+                    var fallbackName = GetNextFallbackEntryName(elementUserId);
                     var request = new EntryInfoRequest(
                         EntryType: "Traditional",
                         UserFullName: GetUserDisplayName(elementUserId),

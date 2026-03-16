@@ -60,7 +60,7 @@ public partial class CreateFakeUser
             // Use pre-selected team from batch phase, or randomly select one
             var selectedTeam = preSelectedTeam ?? TournamentToTeams[rnd.Next(TournamentToTeams.Count)];
 
-            var fallbackName = $"RPE{Guid.NewGuid():N}"[..8];
+            var fallbackName = GetNextFallbackEntryName(userId);
             var entryName = await ResolveEntryNameAsync(
                 Constants.Entry.Name.RandomPickNoSpace,
                 userId,

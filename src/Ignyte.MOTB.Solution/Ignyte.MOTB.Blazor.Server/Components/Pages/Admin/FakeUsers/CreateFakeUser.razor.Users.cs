@@ -348,7 +348,7 @@ public partial class CreateFakeUser
         if (user.Id is Guid createdUserId)
         {
             var fullName = $"{firstName} {lastName}".Trim();
-            _userContextByUserId[createdUserId] = new UserPersonaContext(fullName, city, personaSummary, favoriteTeam);
+            _userContextByUserId[createdUserId] = new UserPersonaContext(fullName, username, city, personaSummary, favoriteTeam);
         }
     }
 

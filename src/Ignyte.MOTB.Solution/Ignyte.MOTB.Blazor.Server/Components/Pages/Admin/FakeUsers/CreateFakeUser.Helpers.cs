@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 
@@ -337,10 +338,19 @@ public partial class CreateFakeUser
     /// Cached in _userContextByUserId dictionary after user creation.
     /// </summary>
     /// <param name="FullName">User's full name (first + last).</param>
+    /// <param name="Username">User's login username (used for generating realistic fallback entry names).</param>
     /// <param name="City">User's city (used for regional group names).</param>
     /// <param name="PersonaSummary">AI-generated description of user's fandom style (e.g., "Casual fan who enjoys upsets").</param>
     /// <param name="FavoriteTeam">User's favorite team (influences group themes and team selection).</param>
-    private sealed record UserPersonaContext(string FullName, string City, string? PersonaSummary, string? FavoriteTeam);
+    private sealed record UserPersonaContext(string FullName, string Username, string City, string? PersonaSummary, string? FavoriteTeam);
+
+    private string GetNextFallbackEntryName(Guid userId)
+    {
+        var username = _userContextByUserId.TryGetValue(userId, out var ctx) ? ctx.Username : "fan";
+        _entryCountByUserId.TryGetValue(userId, out var count);
+        _entryCountByUserId[userId] = count + 1;
+        return EntryService.GenerateEntryName(username, count);
+    }
 }
 
 

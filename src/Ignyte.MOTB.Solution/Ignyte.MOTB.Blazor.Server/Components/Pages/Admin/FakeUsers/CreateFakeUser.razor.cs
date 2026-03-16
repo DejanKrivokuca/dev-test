@@ -140,6 +140,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
         // Tracks how many entries we have already generated per fake-user and tournament game type.
         private readonly Dictionary<(Guid UserId, Guid TournamentGameTypeKey), int> _entriesPerUserByGameType = new();
         private readonly Dictionary<Guid, UserPersonaContext> _userContextByUserId = new();
+        private readonly Dictionary<Guid, int> _entryCountByUserId = new();
         private readonly Dictionary<Guid, string> _groupNamesByGroupKey = new();
         private readonly HashSet<string> _usedFantasyEntryNames = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _usedTraditionalEntryNames = new(StringComparer.OrdinalIgnoreCase);
@@ -471,6 +472,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 ResetGroupCounters();
                 ResetEntryCounters();
                 _userContextByUserId.Clear();
+                _entryCountByUserId.Clear();
 
                 // Reset OpenAI token usage counter at the start of fake user generation
                 OpenAiGenerator.ResetTokenUsage();

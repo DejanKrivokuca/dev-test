@@ -123,7 +123,7 @@ public partial class CreateFakeUser
                         var fallbackTeams = AddRandomElementsUpToBudget(TournamentToTeams, _selectedTeams,
                             _fantasyTournamentSalaryCap);
 
-                        var fallbackName = $"FE{Guid.NewGuid():N}".Substring(0, 8);
+                        var fallbackName = GetNextFallbackEntryName(elementUserId);
                         var selectedTeamNames = fallbackTeams
                             .Select(team => team.TeamName)
                             .Where(name => !string.IsNullOrWhiteSpace(name))

@@ -236,7 +236,7 @@ public partial class CreateFakeUser
                 await Task.Delay(50);
             }
 
-            var fallbackName = $"FE{Guid.NewGuid():N}"[..8];
+            var fallbackName = GetNextFallbackEntryName(userId);
             var entryName = await ResolveEntryNameAsync(
                 Constants.Entry.Name.Fantasy,
                 userId,
@@ -322,7 +322,7 @@ public partial class CreateFakeUser
                 _tournamentGames.AddRange(preparedGameList);
             }
 
-            var fallbackName = $"TE{Guid.NewGuid():N}"[..8];
+            var fallbackName = GetNextFallbackEntryName(userId);
             var entryName = await ResolveEntryNameAsync(
                 Constants.Entry.Name.Traditional,
                 userId,
