@@ -143,14 +143,14 @@ public partial class CreateFakeUser
         if (entryPlans.Count > 0)
         {
             var batchSize = Math.Clamp(OpenAiSettingsOptions?.Value.EntryInfoBatchSize ?? 25, 1, 100);
-            Logger.LogInformation("🔷 [Traditional] Total entry plans: {Total}, Batch size: {BatchSize}", entryPlans.Count, batchSize);
+            Logger.LogInformation("[Traditional] Total entry plans: {Total}, Batch size: {BatchSize}", entryPlans.Count, batchSize);
 
             for (var offset = 0; offset < entryPlans.Count; offset += batchSize)
             {
                 var slice = entryPlans.Skip(offset).Take(batchSize).ToList();
                 var batchIndex = (offset / batchSize) + 1;
                 var totalBatches = (int)Math.Ceiling(entryPlans.Count / (double)batchSize);
-                Logger.LogInformation("🚀 [Traditional] Requesting OpenAI entry info for {Count} traditional entries (batch {Batch}/{Total}).", slice.Count, batchIndex, totalBatches);
+                Logger.LogInformation("[Traditional] Requesting OpenAI entry info for {Count} traditional entries (batch {Batch}/{Total}).", slice.Count, batchIndex, totalBatches);
 
                 EntryInfoResult?[] batchResults = [];
 
@@ -164,7 +164,7 @@ public partial class CreateFakeUser
                     // Convert to mutable array so we can update indices during retry
                     batchResults = firstAttempt.ToArray();
 
-                    Logger.LogInformation("📥 [Traditional] Batch {Batch}/{Total} returned {ResultCount} results for {RequestCount} requests.", batchIndex, totalBatches, batchResults.Length, slice.Count);
+                    Logger.LogInformation("[Traditional] Batch {Batch}/{Total} returned {ResultCount} results for {RequestCount} requests.", batchIndex, totalBatches, batchResults.Length, slice.Count);
 
                     // VALIDATION - Check for duplicates against both database and session names
                     var duplicateNames = new List<string>();
@@ -222,11 +222,11 @@ public partial class CreateFakeUser
                     slice[i].Info = batchResults.Length > i ? batchResults[i] : null;
                     if (slice[i].Info != null)
                     {
-                        Logger.LogDebug("✅ [Traditional] Plan index {PlanIndex} received AI name: {Name}", offset + i, slice[i].Info?.Name ?? "NULL");
+                        Logger.LogDebug("[Traditional] Plan index {PlanIndex} received AI name: {Name}", offset + i, slice[i].Info?.Name ?? "NULL");
                     }
                     else
                     {
-                        Logger.LogWarning("🔴 [Traditional] Plan index {PlanIndex} has NULL info - will trigger individual API call!", offset + i);
+                        Logger.LogWarning("[Traditional] Plan index {PlanIndex} has NULL info - will trigger individual API call!", offset + i);
                     }
                 }
             }
@@ -234,11 +234,11 @@ public partial class CreateFakeUser
             var missingEntryInfo = entryPlans.Count(plan => plan.Info is null);
             if (missingEntryInfo > 0)
             {
-                Logger.LogWarning("⚠️ [Traditional] OpenAI entry info batch returned {Missing} NULL entries out of {Total}. These will trigger individual API calls!", missingEntryInfo, entryPlans.Count);
+                Logger.LogWarning("[Traditional] OpenAI entry info batch returned {Missing} NULL entries out of {Total}. These will trigger individual API calls!", missingEntryInfo, entryPlans.Count);
             }
             else
             {
-                Logger.LogInformation("✅ [Traditional] All {Total} entry plans have precomputed AI info. No individual API calls needed!", entryPlans.Count);
+                Logger.LogInformation("[Traditional] All {Total} entry plans have precomputed AI info. No individual API calls needed!", entryPlans.Count);
             }
         }
 
@@ -304,24 +304,30 @@ public partial class CreateFakeUser
                 await vmTraditionalEntry.SaveAsync();
                 if (vmTraditionalEntry.Exception != null)
                 {
+                    var failUserName = GetUserDisplayName(plan.UserId);
+                    var failGrpName = _groupNamesByGroupKey.TryGetValue(plan.Group.GroupKey, out var fgn) ? fgn : "?";
                     Logger.LogError(
-                        "Traditional entry not created for GroupID: {GroupId}, index: {TraditionalGroupCount} with entryCounter: {EntryCounter}. Reason: {ModelError}",
-                        plan.Group.GroupKey,
-                        plan.GroupIndex,
-                        plan.EntryIndex,
-                        vmTraditionalEntry.ViewModelErrorText);
+                        "[Traditional] Entry FAILED. Name: {EntryName}, User: {UserName} ({UserId}), Group: {GroupName} ({GroupId}), GttKey: {GttKey}, Entry {EntryIndex}/{TotalEntries}. Reason: {ModelError}",
+                        entryName, failUserName, plan.UserId, failGrpName, plan.Group.GroupKey, plan.Group.GroupToTournamentKey,
+                        plan.EntryIndex, _totalNumberOfTraditionalEntries, vmTraditionalEntry.ViewModelErrorText);
                     _numberOfTraditionalEntriesNotCreated++;
                     ReleaseEntryReservation(plan.UserId, TournamentToTraditionalGameTypeKey);
                 }
                 else
                 {
                     _numberOfTraditionalEntriesCreated++;
+                    var userName = GetUserDisplayName(plan.UserId);
+                    var grpName = _groupNamesByGroupKey.TryGetValue(plan.Group.GroupKey, out var gn) ? gn : "?";
+                    Logger.LogInformation("[Traditional] Entry created. Name: {EntryName}, User: {UserName} ({UserId}), Group: {GroupName} ({GroupId}), Entry {Created}/{TotalEntries}",
+                        entryName, userName, plan.UserId, grpName, plan.Group.GroupKey,
+                        _numberOfTraditionalEntriesCreated, _totalNumberOfTraditionalEntries);
                 }
             }
             catch (Exception ex)
             {
                 ReleaseEntryReservation(plan.UserId, TournamentToTraditionalGameTypeKey);
-                Logger.LogError(ex, "Error adding TraditionalEntry");
+                Logger.LogError(ex, "[Traditional] Exception adding entry. UserId: {UserId}, GroupId: {GroupId}, FallbackName: {FallbackName}",
+                    plan.UserId, plan.Group.GroupKey, plan.FallbackName);
             }
 
             _progressValueTraditionalEntry += _progressStepTraditionalEntry;
@@ -333,6 +339,10 @@ public partial class CreateFakeUser
                 await InvokeAsync(StateHasChanged);
             }
         }
+
+        Logger.LogInformation("[Traditional] Phase complete. Created: {Created}, Failed: {Failed}, Total: {Total}, Elapsed: {ElapsedMs}ms",
+            _numberOfTraditionalEntriesCreated, _numberOfTraditionalEntriesNotCreated, _totalNumberOfTraditionalEntries,
+            _traditionalStopwatch?.ElapsedMilliseconds ?? 0);
 
         // Stop traditional stopwatch and final UI update
         _traditionalStopwatch?.Stop();

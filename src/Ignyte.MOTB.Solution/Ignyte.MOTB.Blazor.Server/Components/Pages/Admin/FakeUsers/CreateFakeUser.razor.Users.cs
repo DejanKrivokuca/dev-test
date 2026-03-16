@@ -49,6 +49,8 @@ public partial class CreateFakeUser
             Take = pageSize
         };
 
+        var batchStopwatch = Stopwatch.StartNew();
+
         var jsonData = JsonConvert.SerializeObject(fakeUserListQueryPageObject);
         await vmFakeUserList.RefreshAsync(() => fakeUserListPortal.FetchAsync(jsonData, string.Empty));
 
@@ -95,8 +97,14 @@ public partial class CreateFakeUser
                     .Select(t => t.TeamName)
                     .ToList();
 
-                Logger.LogInformation("[CreateFakeUser.Users] Requesting OpenAI generation for {Count} user profiles in current batch. Available teams: {TeamCount}",
-                    currentBatch.Count, availableTeamNames.Count);
+                var aiEnabled = OpenAiSettingsOptions?.Value?.Enabled ?? false;
+                Logger.LogInformation("[CreateFakeUser.Users] Requesting OpenAI generation for {Count} user profiles. AI enabled: {AIEnabled}, Service type: {ServiceType}, Available teams: {TeamCount}",
+                    currentBatch.Count, aiEnabled, OpenAiGenerator.GetType().Name, availableTeamNames.Count);
+
+                if (!aiEnabled)
+                {
+                    Logger.LogWarning("[CreateFakeUser.Users] AI is DISABLED in settings. All {Count} users will use template fallback data.", currentBatch.Count);
+                }
 
                 // FIRST ATTEMPT - Generate without exclusions
                 var firstAttempt = await OpenAiGenerator.TryGenerateUserProfilesAsync(
@@ -109,6 +117,13 @@ public partial class CreateFakeUser
                 generatedProfiles = firstAttempt.ToArray();
 
                 Logger.LogInformation("[CreateFakeUser.Users] Received {ResultCount} user profiles from OpenAI for {RequestCount} requests.", generatedProfiles.Length, currentBatch.Count);
+
+                var nullProfiles = generatedProfiles.Count(p => p == null);
+                if (nullProfiles > 0)
+                {
+                    Logger.LogWarning("[CreateFakeUser.Users] {NullCount}/{TotalCount} profiles returned as NULL from OpenAI - these users will use template fallback data.",
+                        nullProfiles, generatedProfiles.Length);
+                }
 
                 // VALIDATION - Check for duplicates against existing database names
                 var duplicateUsernames = new List<string>();
@@ -218,7 +233,8 @@ public partial class CreateFakeUser
             }
             catch (Exception ex)
             {
-                Logger.LogDebug(ex, "OpenAI persona batch generation failed; using template data for batch.");
+                Logger.LogWarning(ex, "[CreateFakeUser.Users] OpenAI persona batch generation FAILED for {BatchCount} users. All users in this batch will use template fallback data. Error: {ErrorMessage}",
+                    currentBatch.Count, ex.Message);
             }
         }
 
@@ -234,6 +250,11 @@ public partial class CreateFakeUser
         }
 
         await InvokeAsync(StateHasChanged);
+
+        batchStopwatch.Stop();
+        Logger.LogInformation("[CreateFakeUser.Users] Batch complete. Created {Created} users in {ElapsedMs}ms. Total so far: {TotalCreated}/{Target}",
+            currentBatch.Count, batchStopwatch.ElapsedMilliseconds, totalCreated, _numberOfFakeUsersToAdd + _existingFakeUsersCount);
+
         return totalCreated;
     }
 
@@ -305,6 +326,22 @@ public partial class CreateFakeUser
             DateLastAccessed = dateLastAccessed,
             CreatedBy = await GetUserName()
         };
+
+        if (generatedProfile == null)
+        {
+            Logger.LogWarning("[CreateFakeUser.Users] No AI profile for user {Username} - using FULL template fallback. Template: {TemplateFirstName} {TemplateLastName} ({TemplateEmail})",
+                username, fakeUser.FirstName, fakeUser.LastName, fakeUser.Email);
+        }
+        else
+        {
+            var usedAiFirstName = !string.IsNullOrWhiteSpace(generatedProfile.FirstName);
+            var usedAiLastName = !string.IsNullOrWhiteSpace(generatedProfile.LastName);
+            var usedAiUsername = !string.IsNullOrWhiteSpace(generatedProfile.Username);
+            var usedAiEmail = !string.IsNullOrWhiteSpace(generatedProfile.Email);
+            Logger.LogDebug("[CreateFakeUser.Users] Creating user {Username} ({Email}). AI fields used: FirstName={AiFirst}, LastName={AiLast}, Username={AiUser}, Email={AiEmail}, Persona={HasPersona}, FavTeam={FavTeam}",
+                username, email, usedAiFirstName, usedAiLastName, usedAiUsername, usedAiEmail,
+                personaSummary != null, favoriteTeam ?? "none");
+        }
 
         await CreateUser(user, "P@ssw0rd", userRoleId);
 
@@ -378,6 +415,9 @@ public partial class CreateFakeUser
                 await vmUserRole.SaveAsync();
 
                 _fakeUsersAdded++;
+
+                Logger.LogDebug("[CreateFakeUser.Users] User created successfully: {Username} ({Email}), UserId: {UserId}",
+                    user.Username, user.Email, user.Id);
             }
             else
             {
@@ -391,7 +431,8 @@ public partial class CreateFakeUser
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex.Message, "User not created");
+            Logger.LogError(ex, "[CreateFakeUser.Users] User not created. Username: {Username}, Email: {Email}",
+                user.Username, user.Email);
             TNS.ShowError($"Did not create fake user for {ex.Message}");
             throw;
         }

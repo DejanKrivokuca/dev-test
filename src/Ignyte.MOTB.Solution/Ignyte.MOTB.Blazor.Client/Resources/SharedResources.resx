@@ -4408,4 +4408,43 @@
   <data name="DataSync_Col_MotbSeed" xml:space="preserve">
     <value>MOTB Seed</value>
   </data>
+  <data name="Admin_Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Dropdown_LogLevelAll" xml:space="preserve">
+    <value>All levels</value>
+  </data>
+  <data name="Filter_FromLogDate" xml:space="preserve">
+    <value>From date</value>
+  </data>
+  <data name="Filter_LogLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Filter_LogMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Filter_LogUser" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Filter_ToLogDate" xml:space="preserve">
+    <value>To date</value>
+  </data>
+  <data name="Table_LogException" xml:space="preserve">
+    <value>Exception</value>
+  </data>
+  <data name="Table_LogId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Table_LogLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Table_LogMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Table_LogTimeStamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="Table_LogUserId" xml:space="preserve">
+    <value>User ID</value>
+  </data>
 </root>

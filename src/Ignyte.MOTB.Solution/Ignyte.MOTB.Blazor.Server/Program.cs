@@ -12,6 +12,7 @@ using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataLayer.DataSync;
+using Ignyte.MOTB.DataLayer.LogViewer;
 using Ignyte.MOTB.DataLayer.Authentication.Extensions;
 using Ignyte.MOTB.DataLayer.Extensions;
 using Ignyte.MOTB.DataLayer.Scripts;
@@ -175,6 +176,11 @@ builder.Services.AddDLGDal();
 // TournamentCollector EF Core DbContext (read-only, for data sync)
 builder.Services.AddDbContext<TournamentCollectorDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TournamentCollector"))
+           .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
+
+// MOTBLog EF Core DbContext (read-only, for log viewer)
+builder.Services.AddDbContext<MotbLogDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("LogConnection"))
            .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
 builder.Services.AddAuthentication(options =>

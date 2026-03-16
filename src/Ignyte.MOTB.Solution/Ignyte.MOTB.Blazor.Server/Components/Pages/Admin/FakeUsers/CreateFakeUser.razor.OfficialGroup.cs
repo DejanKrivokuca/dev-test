@@ -269,13 +269,17 @@ public partial class CreateFakeUser
             await vmFantasyEntry.SaveAsync();
             if (vmFantasyEntry.Exception != null)
             {
-                Logger.LogError("[OfficialGroup] Fantasy entry not created for user {UserId}. Reason: {Error}",
-                    userId, vmFantasyEntry.ViewModelErrorText);
+                var failName = GetUserDisplayName(userId);
+                Logger.LogError("[OfficialGroup] Fantasy entry FAILED. Name: {EntryName}, User: {UserName} ({UserId}), GttKey: {GttKey}. Reason: {Error}",
+                    entryName, failName, userId, groupToTournamentKey, vmFantasyEntry.ViewModelErrorText);
                 _numberOfOfficialGroupEntriesNotCreated++;
             }
             else
             {
                 _numberOfOfficialGroupEntriesCreated++;
+                var userName = GetUserDisplayName(userId);
+                Logger.LogInformation("[OfficialGroup] Fantasy entry created. Name: {EntryName}, User: {UserName} ({UserId}), Teams: {TeamCount}",
+                    entryName, userName, userId, selectedTeams.Count);
             }
         }
         catch (Exception ex)
@@ -339,13 +343,17 @@ public partial class CreateFakeUser
             await vmTraditionalEntry.SaveAsync();
             if (vmTraditionalEntry.Exception != null)
             {
-                Logger.LogError("[OfficialGroup] Traditional entry not created for user {UserId}. Reason: {Error}",
-                    userId, vmTraditionalEntry.ViewModelErrorText);
+                var failName = GetUserDisplayName(userId);
+                Logger.LogError("[OfficialGroup] Traditional entry FAILED. Name: {EntryName}, User: {UserName} ({UserId}), GttKey: {GttKey}. Reason: {Error}",
+                    entryName, failName, userId, groupToTournamentKey, vmTraditionalEntry.ViewModelErrorText);
                 _numberOfOfficialGroupEntriesNotCreated++;
             }
             else
             {
                 _numberOfOfficialGroupEntriesCreated++;
+                var userName = GetUserDisplayName(userId);
+                Logger.LogInformation("[OfficialGroup] Traditional entry created. Name: {EntryName}, User: {UserName} ({UserId})",
+                    entryName, userName, userId);
             }
         }
         catch (Exception ex)

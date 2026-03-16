@@ -81,13 +81,17 @@ public partial class CreateFakeUser
             await vmRandomPickEntry.SaveAsync();
             if (vmRandomPickEntry.Exception != null)
             {
-                Logger.LogError("[RandomPick] RandomPick entry not created for user {UserId}. Reason: {Error}",
-                    userId, vmRandomPickEntry.ViewModelErrorText);
+                var failName = GetUserDisplayName(userId);
+                Logger.LogError("[RandomPick] Entry FAILED. Name: {EntryName}, User: {UserName} ({UserId}), Team: {TeamName}, GttKey: {GttKey}. Reason: {Error}",
+                    entryName, failName, userId, selectedTeam.TeamName, groupToTournamentKey, vmRandomPickEntry.ViewModelErrorText);
                 _numberOfOfficialGroupEntriesNotCreated++;
             }
             else
             {
                 _numberOfOfficialGroupEntriesCreated++;
+                var userName = GetUserDisplayName(userId);
+                Logger.LogInformation("[RandomPick] Entry created. Name: {EntryName}, User: {UserName} ({UserId}), Team: {TeamName}",
+                    entryName, userName, userId, selectedTeam.TeamName);
             }
         }
         catch (Exception ex)

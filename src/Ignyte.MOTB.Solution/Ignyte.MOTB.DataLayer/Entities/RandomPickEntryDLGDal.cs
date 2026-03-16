@@ -243,7 +243,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<RandomPickEntryDTO> InsertAsync(RandomPickEntryDTO entry)
         {
-            _logger.LogInformation("Insert Random Pick Entry started");
+            _logger.LogInformation("Insert Random Pick Entry started. Name: {EntryName}, UserId: {UserId}, TeamKey: {TeamKey}, GroupToTournamentKey: {GttKey}",
+                entry.Name, entry.TIdentityUserId, entry.TTeamKey, entry.TGroupToTournamentKey);
 
             if (entry.TTeamKey == Guid.Empty || entry.TTeamKey == null)
             {

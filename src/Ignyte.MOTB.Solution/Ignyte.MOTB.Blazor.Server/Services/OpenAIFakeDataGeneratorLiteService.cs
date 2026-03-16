@@ -1188,8 +1188,10 @@ public sealed class OpenAIFakeDataGeneratorLiteService : IOpenAIFakeDataGenerato
                 "application/json");
 
             var tokenParamName = isGpt5Nano ? "max_completion_tokens" : "max_tokens";
-            _logger.LogDebug("[OpenAI API] Sending request. Schema: {SchemaName}, Model: {Model}, Temp: {Temperature}, {TokenParam}: {MaxTokens}",
-                schemaName, _settings.Model, _settings.Temperature, tokenParamName, _settings.MaxOutputTokens);
+            _logger.LogInformation("[OpenAI API] Sending request. Schema: {SchemaName}, Model: {Model}, Temp: {Temperature}, {TokenParam}: {MaxTokens}, BaseAddress: {BaseAddress}",
+                schemaName, _settings.Model, _settings.Temperature, tokenParamName, _settings.MaxOutputTokens, _httpClient.BaseAddress);
+
+            var apiStopwatch = System.Diagnostics.Stopwatch.StartNew();
 
             using var request = new HttpRequestMessage(HttpMethod.Post, "v1/chat/completions")
             {
@@ -1197,18 +1199,23 @@ public sealed class OpenAIFakeDataGeneratorLiteService : IOpenAIFakeDataGenerato
             };
 
             using var response = await _httpClient.SendAsync(request, cancellationToken);
+            apiStopwatch.Stop();
+
             if (!response.IsSuccessStatusCode)
             {
                 var errorBody = await response.Content.ReadAsStringAsync(cancellationToken);
-                _logger.LogWarning(
-                    "[OpenAI API] Request failed. Schema: {SchemaName}, Status: {Status}. Body: {Body}",
+                _logger.LogError(
+                    "[OpenAI API] Request FAILED. Schema: {SchemaName}, Status: {StatusCode} ({StatusInt}), Elapsed: {ElapsedMs}ms, Body: {Body}",
                     schemaName,
                     response.StatusCode,
+                    (int)response.StatusCode,
+                    apiStopwatch.ElapsedMilliseconds,
                     errorBody);
                 return null;
             }
 
-            _logger.LogDebug("[OpenAI API] Received successful response for schema: {SchemaName}", schemaName);
+            _logger.LogInformation("[OpenAI API] Response OK for schema: {SchemaName}, Status: {StatusCode}, Elapsed: {ElapsedMs}ms",
+                schemaName, response.StatusCode, apiStopwatch.ElapsedMilliseconds);
 
             await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);
             using var document = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);

@@ -1,0 +1,156 @@
+@page "/administrator/logs"
+@attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
+
+@rendermode InteractiveAuto
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.LogViewer
+
+@inject IDataPortal<LogList> logListPortal
+@inject IDataPortal<ReadOnlyLogListTotalCount> readOnlyLogListTotalCount
+@inject ViewModel<LogList> vm
+@inject ILogger<ListLog> Logger
+
+<PageTitle>@Localizer["Admin_Logs"]</PageTitle>
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Common_Loading"]</p>
+        </h4>
+    </StaticText>
+}
+else if (vm.Model == null)
+{
+    <StaticText>
+        <p>@Localizer["Common_Loading"]</p>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-create-section">
+            <div class="container">
+
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Admin_Logs"]</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container-fluid mt-3">
+                    <div class="row wow fadeInLeft mt-3 align-items-center" data-wow-delay="500ms">
+                        <div class="row align-items-center">
+                            <ItemsPerPageSelect SelectionChanged="@NewPageSize"></ItemsPerPageSelect>
+
+                            <FilterInput
+                                FilterName="Message"
+                                ComponentId="messageFilterInput"
+                                OnChanged="MessageFilterClicked"
+                                FilterHeader="@Localizer["Filter_LogMessage"]">
+                            </FilterInput>
+
+                            <div class="col-md">
+                                <div class="form-select-compact my-3">
+                                    <label class="form-select-label" for="selectLogLevel">@Localizer["Filter_LogLevel"]</label>
+                                    <select @onchange="LevelFilterChanged" id="selectLogLevel" class="form-select">
+                                        <option selected value="">@Localizer["Dropdown_LogLevelAll"]</option>
+                                        <option value="Verbose">Verbose</option>
+                                        <option value="Debug">Debug</option>
+                                        <option value="Information">Information</option>
+                                        <option value="Warning">Warning</option>
+                                        <option value="Error">Error</option>
+                                        <option value="Fatal">Fatal</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <FilterInput
+                                FilterName="UserId"
+                                ComponentId="userIdFilterInput"
+                                OnChanged="UserIdFilterClicked"
+                                FilterHeader="@Localizer["Filter_LogUser"]">
+                            </FilterInput>
+                        </div>
+                        <div class="row align-items-center">
+                            <FilterInputDateTimeTelerik @bind-Value="FromDate"
+                                                        FilterHeader="@Localizer["Filter_FromLogDate"]"
+                                                        ComponentId="fromLogDate"/>
+
+                            <FilterInputDateTimeTelerik @bind-Value="ToDate"
+                                                        FilterHeader="@Localizer["Filter_ToLogDate"]"
+                                                        ComponentId="toLogDate"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row wow fadeInLeft" data-wow-delay="500ms">
+                    <div class="individual-group-table-total-section">
+                        <QuickGrid ItemsProvider="@_logListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_logListGrid">
+                            <PropertyColumn Property="@(p => p.Id)" Title="Id" class="align-middle text-start" Sortable="true"/>
+                            <PropertyColumn Property="@(p => p.TimeStamp)" Title="@TimeStampTitle" class="align-middle text-start description-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending"/>
+                            <PropertyColumn Property="@(p => p.Level)" Title="@LevelTitle" class="align-middle text-start value-width" Sortable="true"/>
+                            <TemplateColumn Title="@MessageTitle" Class="align-middle text-start name-width">
+                                @(Truncate(context.Message, 100))
+                            </TemplateColumn>
+                            <PropertyColumn Property="@(p => p.UserId)" Title="@UserIdTitle" class="align-middle text-start value-width" Sortable="true"/>
+                            <TemplateColumn Title="@Localizer["Table_LogException"]" Class="align-middle text-start name-width">
+                                @(Truncate(context.Exception, 100))
+                            </TemplateColumn>
+                            <TemplateColumn Context="logItem" Class="text-center multi-button-rounded">
+                                <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => ShowLogDetails(logItem))">Details</div>
+                            </TemplateColumn>
+                        </QuickGrid>
+                        <Paginator State="@_pagination"/>
+
+                        @if (_selectedLogItem != null)
+                        {
+                            <TelerikWindow @bind-Visible="@_showDetailsWindow" Modal="true" Width="800px">
+                                <WindowTitle>
+                                    <strong>Log Details (ID: @_selectedLogItem.Id)</strong>
+                                </WindowTitle>
+                                <WindowActions>
+                                    <WindowAction Name="Close"/>
+                                </WindowActions>
+                                <WindowContent>
+                                    <div class="container-fluid">
+                                        <div class="row mb-2">
+                                            <div class="col-3 fw-bold">@Localizer["Table_LogTimeStamp"]</div>
+                                            <div class="col-9">@_selectedLogItem.TimeStamp</div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-3 fw-bold">@Localizer["Table_LogLevel"]</div>
+                                            <div class="col-9">@_selectedLogItem.Level</div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-3 fw-bold">@Localizer["Table_LogUserId"]</div>
+                                            <div class="col-9">@(string.IsNullOrEmpty(_selectedLogItem.UserId) ? "-" : _selectedLogItem.UserId)</div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-3 fw-bold">@Localizer["Table_LogMessage"]</div>
+                                            <div class="col-9" style="white-space: pre-wrap; word-break: break-word;">@_selectedLogItem.Message</div>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(_selectedLogItem.Exception))
+                                        {
+                                            <div class="row mb-2">
+                                                <div class="col-3 fw-bold">@Localizer["Table_LogException"]</div>
+                                                <div class="col-9" style="white-space: pre-wrap; word-break: break-word; color: red;">@_selectedLogItem.Exception</div>
+                                            </div>
+                                        }
+                                    </div>
+                                </WindowContent>
+                            </TelerikWindow>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+    </TelerikRootComponent>
+}

@@ -297,6 +297,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<TraditionalEntryDTO> InsertAsync(TraditionalEntryDTO entry)
         {
+            _logger.LogInformation("Insert Traditional Entry started. Name: {EntryName}, UserId: {UserId}, GroupToTournamentKey: {GttKey}, Games: {GameCount}",
+                entry.Name, entry.TIdentityUserId, entry.TGroupToTournamentKey, entry.GameList.Count);
+
             TransactionHelper.BeginTransaction();
             try
             {

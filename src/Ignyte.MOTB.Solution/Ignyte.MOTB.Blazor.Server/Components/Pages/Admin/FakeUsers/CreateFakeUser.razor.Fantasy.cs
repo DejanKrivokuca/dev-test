@@ -410,21 +410,30 @@ public partial class CreateFakeUser
                 await vmFantasyEntry.SaveAsync();
                 if (vmFantasyEntry.Exception != null)
                 {
+                    var failUserName = GetUserDisplayName(plan.UserId);
+                    var failGrpName = _groupNamesByGroupKey.TryGetValue(plan.Group.GroupKey, out var fgn) ? fgn : "?";
                     Logger.LogError(
-                        "Fantasy entry not created for GroupID: {GroupId}, index: {FantasyGroupCount} with entryCounter: {EntryCounter}. Reason: {ModelError}",
-                        plan.Group.GroupKey, plan.GroupIndex, plan.EntryIndex, vmFantasyEntry.ViewModelErrorText);
+                        "[Fantasy] Entry FAILED. Name: {EntryName}, User: {UserName} ({UserId}), Group: {GroupName} ({GroupId}), GttKey: {GttKey}, Entry {EntryIndex}/{TotalEntries}. Reason: {ModelError}",
+                        entryName, failUserName, plan.UserId, failGrpName, plan.Group.GroupKey, plan.Group.GroupToTournamentKey,
+                        plan.EntryIndex, _totalNumberOfFantasyEntries, vmFantasyEntry.ViewModelErrorText);
                     _numberOfFantasyEntriesNotCreated++;
                     ReleaseEntryReservation(plan.UserId, TournamentToFantasyGameTypeKey);
                 }
                 else
                 {
                     _numberOfFantasyEntriesCreated++;
+                    var userName = GetUserDisplayName(plan.UserId);
+                    var grpName = _groupNamesByGroupKey.TryGetValue(plan.Group.GroupKey, out var gn) ? gn : "?";
+                    Logger.LogInformation("[Fantasy] Entry created. Name: {EntryName}, User: {UserName} ({UserId}), Group: {GroupName} ({GroupId}), Teams: {TeamCount}, Entry {Created}/{TotalEntries}",
+                        entryName, userName, plan.UserId, grpName, plan.Group.GroupKey, plan.SelectedTeams.Count,
+                        _numberOfFantasyEntriesCreated, _totalNumberOfFantasyEntries);
                 }
             }
             catch (Exception ex)
             {
                 ReleaseEntryReservation(plan.UserId, TournamentToFantasyGameTypeKey);
-                Logger.LogError(ex, "Error adding FantasyEntry");
+                Logger.LogError(ex, "[Fantasy] Exception adding entry. UserId: {UserId}, GroupId: {GroupId}, FallbackName: {FallbackName}",
+                    plan.UserId, plan.Group.GroupKey, plan.FallbackName);
             }
 
             _progressValueFantasyEntry += _progressStepFantasyEntry;
@@ -436,6 +445,10 @@ public partial class CreateFakeUser
                 await InvokeAsync(StateHasChanged);
             }
         }
+
+        Logger.LogInformation("[Fantasy] Phase complete. Created: {Created}, Failed: {Failed}, Total: {Total}, Elapsed: {ElapsedMs}ms",
+            _numberOfFantasyEntriesCreated, _numberOfFantasyEntriesNotCreated, _totalNumberOfFantasyEntries,
+            _fantasyStopwatch?.ElapsedMilliseconds ?? 0);
 
         // Stop fantasy stopwatch and final UI update
         _fantasyStopwatch?.Stop();

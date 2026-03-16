@@ -286,7 +286,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// <returns></returns>
         public async Task<FantasyEntryDTO> InsertAsync(FantasyEntryDTO entry)
         {
-            _logger.LogInformation("Insert Fantasy Entry started");
+            _logger.LogInformation("Insert Fantasy Entry started. Name: {EntryName}, UserId: {UserId}, GroupToTournamentKey: {GttKey}, Teams: {TeamCount}",
+                entry.Name, entry.TIdentityUserId, entry.TGroupToTournamentKey, entry.FantasyDraftedTeamList.Count);
 
             if (entry.FantasyDraftedTeamList.Count < 1)
             {

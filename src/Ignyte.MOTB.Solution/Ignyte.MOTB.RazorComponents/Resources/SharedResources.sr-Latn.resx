@@ -768,4 +768,43 @@
   <data name="Label_RandomPick" xml:space="preserve">
     <value>Nasumični izbor</value>
   </data>
+  <data name="Admin_Logs" xml:space="preserve">
+    <value>Evidencije</value>
+  </data>
+  <data name="Dropdown_LogLevelAll" xml:space="preserve">
+    <value>Svi nivoi</value>
+  </data>
+  <data name="Filter_FromLogDate" xml:space="preserve">
+    <value>Od datuma</value>
+  </data>
+  <data name="Filter_LogLevel" xml:space="preserve">
+    <value>Nivo</value>
+  </data>
+  <data name="Filter_LogMessage" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Filter_LogUser" xml:space="preserve">
+    <value>Korisnik</value>
+  </data>
+  <data name="Filter_ToLogDate" xml:space="preserve">
+    <value>Do datuma</value>
+  </data>
+  <data name="Table_LogException" xml:space="preserve">
+    <value>Izuzetak</value>
+  </data>
+  <data name="Table_LogId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Table_LogLevel" xml:space="preserve">
+    <value>Nivo</value>
+  </data>
+  <data name="Table_LogMessage" xml:space="preserve">
+    <value>Poruka</value>
+  </data>
+  <data name="Table_LogTimeStamp" xml:space="preserve">
+    <value>Vreme</value>
+  </data>
+  <data name="Table_LogUserId" xml:space="preserve">
+    <value>ID korisnika</value>
+  </data>
 </root>

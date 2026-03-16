@@ -579,6 +579,27 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
                 // Stop main stopwatch
                 _mainStopwatch?.Stop();
 
+                // Log comprehensive summary
+                Logger.LogInformation(
+                    "[CreateFakeUser] === GENERATION COMPLETE === " +
+                    "Users: {UsersCreated}/{UsersTotal} (failed: {UsersFailed}), " +
+                    "Groups: {GroupsCreated}, " +
+                    "Fantasy entries: {FantasyCreated}/{FantasyTotal} (failed: {FantasyFailed}), " +
+                    "Traditional entries: {TraditionalCreated}/{TraditionalTotal} (failed: {TraditionalFailed}), " +
+                    "Official group entries: {OfficialCreated}/{OfficialTotal} (failed: {OfficialFailed}). " +
+                    "Time: Users={UsersTime}ms, Groups={GroupsTime}ms, Fantasy={FantasyTime}ms, Traditional={TraditionalTime}ms, OfficialGroup={OfficialTime}ms, Total={TotalTime}ms",
+                    _fakeUsersAdded, _numberOfFakeUsersToAdd, _fakeUsersNotAdded,
+                    _numberOfGroups,
+                    _numberOfFantasyEntriesCreated, _totalNumberOfFantasyEntries, _numberOfFantasyEntriesNotCreated,
+                    _numberOfTraditionalEntriesCreated, _totalNumberOfTraditionalEntries, _numberOfTraditionalEntriesNotCreated,
+                    _numberOfOfficialGroupEntriesCreated, _totalNumberOfOfficialGroupEntries, _numberOfOfficialGroupEntriesNotCreated,
+                    _usersStopwatch?.ElapsedMilliseconds ?? 0,
+                    _groupsStopwatch?.ElapsedMilliseconds ?? 0,
+                    _fantasyStopwatch?.ElapsedMilliseconds ?? 0,
+                    _traditionalStopwatch?.ElapsedMilliseconds ?? 0,
+                    _officialGroupStopwatch?.ElapsedMilliseconds ?? 0,
+                    _mainStopwatch?.ElapsedMilliseconds ?? 0);
+
                 await InvokeAsync(StateHasChanged);
             }
             catch (Exception ex)

@@ -10,10 +10,12 @@ namespace Ignyte.MOTB.Blazor.Server.Services;
 public sealed class FakeDataGeneratorServiceFactory : IFakeDataGeneratorServiceFactory
 {
     private readonly IServiceProvider _serviceProvider;
+    private readonly ILogger<FakeDataGeneratorServiceFactory> _logger;
 
-    public FakeDataGeneratorServiceFactory(IServiceProvider serviceProvider)
+    public FakeDataGeneratorServiceFactory(IServiceProvider serviceProvider, ILogger<FakeDataGeneratorServiceFactory> logger)
     {
         _serviceProvider = serviceProvider;
+        _logger = logger;
     }
 
     /// <summary>
@@ -28,18 +30,33 @@ public sealed class FakeDataGeneratorServiceFactory : IFakeDataGeneratorServiceF
     /// <exception cref="ArgumentOutOfRangeException">Thrown when an unsupported environment value is provided.</exception>
     public IOpenAIFakeDataGeneratorService GetService(CustomComponentBase.MOTBEnvironment environment)
     {
-        return environment switch
+        _logger.LogInformation("[FakeDataGeneratorFactory] Resolving service for environment: {Environment}", environment);
+
+        try
         {
-            CustomComponentBase.MOTBEnvironment.Motb =>
-                _serviceProvider.GetRequiredService<OpenAIFakeDataGeneratorLiteService>(),
+            IOpenAIFakeDataGeneratorService service = environment switch
+            {
+                CustomComponentBase.MOTBEnvironment.Motb =>
+                    _serviceProvider.GetRequiredService<OpenAIFakeDataGeneratorLiteService>(),
 
-            CustomComponentBase.MOTBEnvironment.BracketTeam =>
-                _serviceProvider.GetRequiredService<OpenAISerbianFakeDataGeneratorLiteService>(),
+                CustomComponentBase.MOTBEnvironment.BracketTeam =>
+                    _serviceProvider.GetRequiredService<OpenAISerbianFakeDataGeneratorLiteService>(),
 
-            _ => throw new ArgumentOutOfRangeException(
-                nameof(environment),
-                environment,
-                $"Unsupported environment: {environment}. Supported values are Motb (English/US) and BracketTeam (Serbian latinica).")
-        };
+                _ => throw new ArgumentOutOfRangeException(
+                    nameof(environment),
+                    environment,
+                    $"Unsupported environment: {environment}. Supported values are Motb (English/US) and BracketTeam (Serbian latinica).")
+            };
+
+            _logger.LogInformation("[FakeDataGeneratorFactory] Resolved service: {ServiceType} for environment: {Environment}",
+                service.GetType().Name, environment);
+
+            return service;
+        }
+        catch (Exception ex) when (ex is not ArgumentOutOfRangeException)
+        {
+            _logger.LogError(ex, "[FakeDataGeneratorFactory] Failed to resolve service for environment: {Environment}", environment);
+            throw;
+        }
     }
 }
