@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.Blazor.Server.Services;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 
 

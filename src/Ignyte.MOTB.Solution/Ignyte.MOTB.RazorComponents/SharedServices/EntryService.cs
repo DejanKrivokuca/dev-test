@@ -1,4 +1,4 @@
-namespace Ignyte.MOTB.Blazor.Client.Services
+namespace Ignyte.MOTB.RazorComponents.SharedServices
 {
     public static class EntryService
     {

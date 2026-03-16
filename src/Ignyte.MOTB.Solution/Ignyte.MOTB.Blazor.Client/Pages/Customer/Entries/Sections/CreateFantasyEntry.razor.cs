@@ -1,5 +1,6 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.FantasyEntries;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 using Ignyte.MOTB.BusinessLayer.GroupToTournaments;
 using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType;
 using Ignyte.MOTB.BusinessLayer.Service;

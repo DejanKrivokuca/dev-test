@@ -1,4 +1,4 @@
-using Ignyte.MOTB.Blazor.Client.Services;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 
 namespace Ignyte.MOTB.Blazor.Client.Tests.Services;
 
