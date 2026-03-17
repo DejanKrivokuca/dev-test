@@ -21,6 +21,8 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
             base.AddBusinessRules();
             BusinessRules.AddRule(new ValidObjectKeyRule(TTournamentKeyProperty));
             BusinessRules.AddRule(new ValidObjectKeyRule(TGameTypeKeyProperty));
+            BusinessRules.AddRule(new Csla.Rules.CommonRules.MaxLength(ShortNameProperty, 20));
+            BusinessRules.AddRule(new ReservedShortNameRule(ShortNameProperty));
         }
 
         [Create]

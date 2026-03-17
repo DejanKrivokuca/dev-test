@@ -2394,6 +2394,9 @@
   <data name="Error_GroupNotFound" xml:space="preserve">
     <value>Grupo no encontrado</value>
   </data>
+  <data name="Error_GroupNotFoundMessage" xml:space="preserve">
+    <value>El grupo que busca no existe o el enlace no es válido.</value>
+  </data>
   <data name="Error_TournamentNotFound" xml:space="preserve">
     <value>Torneo no encontrado</value>
   </data>

@@ -807,4 +807,13 @@
   <data name="Table_LogUserId" xml:space="preserve">
     <value>ID d'utilisateur</value>
   </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Error_PageNotFound" xml:space="preserve">
+    <value>Page non trouvée</value>
+  </data>
+  <data name="Error_PageNotFoundMessage" xml:space="preserve">
+    <value>La page que vous recherchez n'existe pas ou a été déplacée.</value>
+  </data>
 </root>

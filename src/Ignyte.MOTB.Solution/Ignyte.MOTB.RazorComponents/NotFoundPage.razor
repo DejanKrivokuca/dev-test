@@ -1,0 +1,31 @@
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@(Title ?? Localizer["Error_PageNotFound"])</PageTitle>
+
+<section class="individual-group-table-section official-tournament-dashboard-desktop-section">
+    <div class="container">
+        <div class="row justify-content-center mt-4 mb-5">
+            <div class="col-12 col-md-8 text-center">
+                <div class="individual-group-section-title">
+                    <h4 class="wow fadeInUp" data-wow-duration="500ms">
+                        @(Title ?? Localizer["Error_PageNotFound"])
+                    </h4>
+                </div>
+                <p class="mt-3 mb-4" style="font-size: 18px; color: #6c757d;">
+                    @(Message ?? Localizer["Error_PageNotFoundMessage"])
+                </p>
+                <div class="group-create-cancel-create-btn" style="text-align: center;">
+                    <a class="back-btn" href="@BackUrl">
+                        <i class="fa-solid fa-arrow-left me-2"></i>@Localizer["Button_Back"]
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Message { get; set; }
+    [Parameter] public string BackUrl { get; set; } = "/";
+}

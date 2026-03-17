@@ -1,0 +1,28 @@
+@page "/{ShortName}"
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.BusinessLayer.Groups
+
+@inherits CustomComponentBase
+@rendermode InteractiveAuto
+
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<GroupList> groupListPortal
+@inject ILogger<JoinByShortName> Logger
+
+@if (_notFound)
+{
+    <NotFoundPage Title="@Localizer["Error_GroupNotFound"].Value"
+                  Message="@Localizer["Error_GroupNotFoundMessage"].Value"
+                  BackUrl="/groups" />
+}
+else
+{
+    <PageTitle>@Localizer["Common_Loading"]</PageTitle>
+    <div class="container text-center mt-5">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">@Localizer["Common_Loading"]</span>
+        </div>
+    </div>
+}

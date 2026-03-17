@@ -12,6 +12,8 @@ namespace Ignyte.MOTB.BusinessLayer.Groups
         {
             base.AddBusinessRules();
             BusinessRules.AddRule(new LetterCountRule(NameProperty, NameLengthProperty));
+            BusinessRules.AddRule(new Csla.Rules.CommonRules.MaxLength(ShortNameProperty, 20));
+            BusinessRules.AddRule(new ReservedShortNameRule(ShortNameProperty));
         }
 
         [Create]
