@@ -12,8 +12,10 @@
 @inject IDataPortal<LeaderboardTournamentYearList> leaderboardTournamentYearListPortal
 @inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
 @inject ViewModel<LeaderboardList> vm
+@using Ignyte.MOTB.BusinessLayer.Tournaments
 @inject ILogger<ListLeaderboards> Logger
 @inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<Tournament> tournamentPortal
 
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -50,10 +52,10 @@ else
                             <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader=@Localizer["Filter_EntryName"]></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader=@Localizer["Filter_TournamentName"]></FilterInput>
+                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader=@Localizer["Filter_TournamentName"] @ref="tournamentNameFilter" InitialValue="@_initialTournamentName" UseInitialValue="true"></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="PlayerClicked" FilterHeader=@Localizer["Filter_Player"]></FilterInput>
+                            <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader=@Localizer["Filter_Player"]></FilterInput>
                         </div>
                     </div>
                     <div class="row">
@@ -105,15 +107,15 @@ else
                 <QuickGrid ItemsProvider="@_leaderboardListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_leaderboardListGrid">
                     <PropertyColumn Property="@(p => p.EntryName)" Title="@EntryName" class="align-middle text-start name-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.TournamentName)" Title="@TournamentName" class="align-middle text-start name-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Year)" Title="@Localizer["Table_Year"]" class="align-middle text-start name-width" />
+                    <PropertyColumn Property="@(p => p.Year)" Title="@Year" class="align-middle text-start name-width" />
                     <PropertyColumn Property="@(p => p.Username)" Title="@Player" class="align-middle text-start code-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.Points)" Title="@Localizer["Table_Points"]" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
-                    <PropertyColumn Property="@(p => p.Position)" Title="@Localizer["Table_Position"]" class="align-middle text-start phonecode-width" Sortable="true" />
-                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@Localizer["Table_PossiblePoints"]" class="align-middle text-start phonecode-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.Points)" Title="@Points" class="align-middle text-start phonecode-width" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending" />
+                    <PropertyColumn Property="@(p => p.Position)" Title="@Position" class="align-middle text-start phonecode-width" Sortable="true" />
+                    <PropertyColumn Property="@(p => p.PossiblePoints)" Title="@PossiblePoints" class="align-middle text-start phonecode-width" Sortable="true" />
                     <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
                     <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
                     <TemplateColumn Context="leaderboard" Title="@Localizer["Table_Action"]" Align="Align.Center">
-                            <button title="@Localizer["Tooltip_ViewBracket"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/tournamentbracket/view/{leaderboard.TournamentKey}"))">@Localizer["Leaderboard_ViewBracket"]</button>
+                            <button title="@Localizer["Tooltip_ViewBracket"]" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => ViewBracket(leaderboard))">@Localizer["Leaderboard_ViewBracket"]</button>
                     </TemplateColumn>
                 </QuickGrid>
                 <Paginator State="@_pagination" />

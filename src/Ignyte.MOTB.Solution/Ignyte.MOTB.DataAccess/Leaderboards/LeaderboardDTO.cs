@@ -13,5 +13,9 @@
         public int PossiblePoints { get; set; }
         public string GameType { get; set; } = "";
         public string Sport { get; set; } = "";
+        public Guid? TraditionalEntryKey { get; set; }
+        public Guid? FantasyEntryKey { get; set; }
+        public Guid? RandomPickEntryKey { get; set; }
+        public DateTime? EntryEndDateTime { get; set; }
     }
 }

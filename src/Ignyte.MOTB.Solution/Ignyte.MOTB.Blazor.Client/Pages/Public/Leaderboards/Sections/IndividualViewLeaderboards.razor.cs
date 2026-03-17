@@ -18,9 +18,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         [SupplyParameterFromQuery]
         public Guid? tournamentId { get; set; }
 
-        [Inject]
-        protected Csla.IDataPortal<BusinessLayer.Tournaments.Tournament> tournamentPortal { get; set; } = default!;
-
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
@@ -52,14 +49,15 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         private string Sport => _sportKey.Equals(Guid.Empty) ? Localizer["Table_Sport"] : $"{Localizer["Table_Sport"]} (F)";
 
 
-        private string Year =>  Localizer["Table_Year"];
-        private string Points =>  Localizer["Table_Points"];
-        private string Position =>  Localizer["Table_Position"];
-        private string PossiblePoints =>  Localizer["Table_PossiblePoints"];
+        private string Year => Localizer["Table_Year"];
+        private string Points => Localizer["Table_Points"];
+        private string Position => Localizer["Table_Position"];
+        private string PossiblePoints => Localizer["Table_PossiblePoints"];
 
         private GridItemsProvider<Leaderboard>? _leaderboardListProvider;
         private bool IsInteractive { get; set; }
         private FilterInput? tournamentNameFilter;
+        private string? _initialTournamentName;
         private LoadStatus _loadStatus = new LoadStatus();
         private class LoadStatus
         {
@@ -216,22 +214,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="firstRender"></param>
-        /// <returns></returns>
-        protected override async Task OnAfterRenderAsync(bool firstRender)
-        {
-            
-            if (tournamentNameFilter != null && _loadStatus.FirstInitIsDone && !_loadStatus.FirstFilterByNameIsApplied)
-            {
-                // Step two - the tournament name filter set text value
-                _loadStatus.FirstFilterByNameIsApplied = true;
-                await FilterTournamentName();
-                StateHasChanged();
-            }
-        }
+
 
         /// <summary>
         /// 
@@ -262,7 +245,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                     _gameTypeList = (await gameTypeListPortal.FetchAsync()).ToList();
                     _sportList = (await sportListPortal.FetchAsync()).ToList();
                     _tournamentYearList = (await leaderboardTournamentYearListPortal.FetchAsync()).ToList();
-                    
+
                     DefineItemsProviderLambda();
                 }
             }
@@ -284,11 +267,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
                 var tournament = await tournamentPortal.FetchAsync(tournamentId);
                 if (tournament != null)
                 {
+                    _initialTournamentName = tournament.Name;
                     _tournamentNameDebounceString.Filter = tournament.Name;
-                    if (tournamentNameFilter != null)
-                    {
-                        tournamentNameFilter!.TextValue = tournament.Name;
-                    }
                 }
             }
         }
@@ -349,7 +329,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="newPageSize"></param>
         /// <returns></returns>
@@ -357,6 +337,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+        private void ViewBracket(Leaderboard leaderboard)
+        {
+            if (leaderboard.EntryEndDateTime.HasValue && leaderboard.EntryEndDateTime.Value < DateTime.Now)
+            {
+                var entryKey = leaderboard.TraditionalEntryKey
+                               ?? leaderboard.FantasyEntryKey
+                               ?? leaderboard.RandomPickEntryKey;
+
+                if (entryKey.HasValue)
+                {
+                    NavigationManagerInstance.NavigateTo($"/entryview/{entryKey.Value}");
+                    return;
+                }
+            }
+
+            NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{leaderboard.TournamentKey}");
         }
     }
 }

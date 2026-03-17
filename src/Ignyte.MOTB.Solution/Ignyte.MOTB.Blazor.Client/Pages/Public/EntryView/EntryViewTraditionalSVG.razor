@@ -1,0 +1,33 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.BusinessLayer.Games
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<GameList> gameListPortal
+@inject ViewModel<GameList> gameListVM
+@inject IDataPortal<Ignyte.MOTB.BusinessLayer.Games.Game> gamePortal
+@inject ViewModel<Ignyte.MOTB.BusinessLayer.Games.Game> gameVM
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+
+@using Ignyte.MOTB.RazorComponents.TournamentBracket
+
+@if (CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+
+        <section class="individual-group-table-section individual-bracket-section">
+            <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
+                <TournamentBracketLeftToRightV2 BracketData="@CurrentBracketData" />
+            </div>
+        </section>
+
+    </TelerikRootComponent>
+}

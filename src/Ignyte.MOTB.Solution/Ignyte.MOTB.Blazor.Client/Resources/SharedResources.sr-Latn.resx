@@ -777,6 +777,18 @@
   <data name="Entry_DraftYourTeams" xml:space="preserve">
     <value>Nacrtaj svoje timove</value>
   </data>
+  <data name="EntryView_Teams" xml:space="preserve">
+    <value>Timovi</value>
+  </data>
+  <data name="EntryView_DraftedTeams" xml:space="preserve">
+    <value>Izabrani timovi</value>
+  </data>
+  <data name="EntryView_FantasyCreatedForBracket" xml:space="preserve">
+    <value>Bracket povezan sa fantazi unosom</value>
+  </data>
+  <data name="EntryView_RandomPickRelatedBracket" xml:space="preserve">
+    <value>Bracket povezan sa nasumičnim izborom</value>
+  </data>
   <data name="Entry_SelectTeamsUpToBudget" xml:space="preserve">
     <value>Izaberi timove do dozvoljenog budžeta</value>
   </data>

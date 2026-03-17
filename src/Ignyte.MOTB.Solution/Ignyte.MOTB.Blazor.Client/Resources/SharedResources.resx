@@ -777,6 +777,18 @@
   <data name="Entry_DraftYourTeams" xml:space="preserve">
     <value>Draft Your Teams</value>
   </data>
+  <data name="EntryView_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="EntryView_DraftedTeams" xml:space="preserve">
+    <value>Drafted Teams</value>
+  </data>
+  <data name="EntryView_FantasyCreatedForBracket" xml:space="preserve">
+    <value>Fantasy entry related bracket</value>
+  </data>
+  <data name="EntryView_RandomPickRelatedBracket" xml:space="preserve">
+    <value>Random pick entry related bracket</value>
+  </data>
   <data name="Entry_SelectTeamsUpToBudget" xml:space="preserve">
     <value>Select Teams Up To Allowed Budget</value>
   </data>

@@ -1,0 +1,52 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+
+@if (_tournament == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4 offset-lg-8">
+                        <div class="group-create-entry-right-section">
+                            <div class="create-entry-title-section">
+                                <div class="entry-total">
+                                    <h4><span>@Localizer["Admin_Heading_TeamSelected"]</span></h4>
+                                </div>
+                            </div>
+                            @if (_selectedTeam != null)
+                            {
+                                <div class="create-entry-selected">
+                                    <div class="row entry-selected-label">
+                                        <div class="col-10 d-flex-items-v-center team-title">
+                                            <h3><span class="seed">@_selectedTeam.Seed</span> @_selectedTeam.TeamName</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="individual-group-table-section">
+            <div class="container">
+                <h4>@Localizer["EntryView_RandomPickRelatedBracket"]</h4>
+            </div>
+        </section>
+
+        <EntryViewTraditional Entry="Entry" Tournament="Tournament" BracketGenerationMode="BracketGenerationMode"></EntryViewTraditional>
+    </TelerikRootComponent>
+}

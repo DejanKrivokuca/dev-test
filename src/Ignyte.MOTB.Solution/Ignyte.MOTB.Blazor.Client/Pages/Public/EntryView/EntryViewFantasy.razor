@@ -1,0 +1,97 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.BusinessLayer.FantasyEntries
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@using Ignyte.MOTB.BusinessLayer.OfficialTournamentToGameType
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<FantasyEntry> fantasyEntryPortal
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+@inject IDataPortal<OfficialTournamentToGameType> officialTournamentToGameTypePortal
+
+@if (_tournament == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section group-dashboard-home-desktop-section group-dashboard-stats-desktop-section group-create-entry">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <div class="group-dashboard-chatbox-left-side-contact group-create-entry-left-side">
+                            <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                <div class="group-create-entry-left-side-title">
+                                    <h4>@Localizer["EntryView_Teams"]</h4>
+                                </div>
+                            </div>
+                            <div class="group-create-entry-list">
+                                <div class="group-dashboard-chatbox-contact-user-btn">
+                                    @foreach (var team in _tournamentToTeams)
+                                    {
+                                        <div class="row group-create-entry-list-row pe-2 pe-md-0">
+                                            <div class="col-8">
+                                                <div class="row">
+                                                    <div class="col-12 col-md-12">
+                                                        <div class="row h-100">
+                                                            <div class="col-md-8 d-flex-items-v-center team-title">
+                                                                <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
+                                                            </div>
+                                                            <div class="col-md-4 d-flex-items-vh-center text-center entry-info">
+                                                                <span class="d-inline-block mx-1">Overall @team.OverallRecord</span>
+                                                                <span class="d-inline-block mx-1">@team.Conference @team.ConferenceRecord</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-4">
+                                                <div class="row h-100">
+                                                    <div class="col-8 d-flex-items-vh-center">
+                                                        <h4>$@team.FantasyValue</h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="group-create-entry-right-section">
+                            <div class="group-dashboard-chatbox-left-side-contact-title-search-btn">
+                                <div class="group-create-entry-left-side-title">
+                                    <h4>@Localizer["EntryView_DraftedTeams"]    $@TotalFantasyValue / @_fantasyTournamentSalaryCap</h4>
+                                </div>
+                            </div>
+                            <div class="create-entry-selected">
+                                @foreach (var team in _selectedTeams)
+                                {
+                                    <div class="row entry-selected-label">
+                                        <div class="col-8 d-flex-items-v-center team-title">
+                                            <h3><span class="seed">@team.Seed</span> @team.TeamName</h3>
+                                        </div>
+                                        <div class="col-2 px-0">$@team.FantasyValue</div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="individual-group-table-section">
+            <div class="container">
+                <h4>@Localizer["EntryView_FantasyCreatedForBracket"]</h4>
+            </div>
+        </section>
+
+        <EntryViewTraditional Entry="Entry" Tournament="Tournament" BracketGenerationMode="BracketGenerationMode"></EntryViewTraditional>
+    </TelerikRootComponent>
+}

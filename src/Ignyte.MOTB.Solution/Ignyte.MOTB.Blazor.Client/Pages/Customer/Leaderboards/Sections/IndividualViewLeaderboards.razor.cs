@@ -3,6 +3,7 @@ using Ignyte.MOTB.BusinessLayer.GameTypes;
 using Ignyte.MOTB.BusinessLayer.Leaderboards;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
+using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
@@ -13,6 +14,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
 {
     public partial class IndividualViewLeaderboards : ComponentBase
     {
+        [Parameter]
+        [SupplyParameterFromQuery]
+        public Guid? tournamentId { get; set; }
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new DebounceFilterString();
@@ -33,7 +38,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         private List<LeaderboardTournamentYear> _tournamentYearList = [];
         private string _renderMode = "unknown";
         private int _totalCount = 0;
-        private bool _areAllTournamentsSame = true;
 
         private string EntryName => string.IsNullOrEmpty(_entryNameDebounceString.Filter) ? Localizer["Table_EntryName"] : $"{Localizer["Table_EntryName"]} (F)";
         private string Player => string.IsNullOrEmpty(_usernameDebounceString.Filter) ? Localizer["Table_Player"] : $"{Localizer["Table_Player"]} (F)";
@@ -41,8 +45,21 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         private string GameType => _gameTypeKey.Equals(Guid.Empty) ? Localizer["Table_GameType"] : $"{Localizer["Table_GameType"]} (F)";
         private string Sport => _sportKey.Equals(Guid.Empty) ? Localizer["Table_Sport"] : $"{Localizer["Table_Sport"]} (F)";
 
+        private string Year => Localizer["Table_Year"];
+        private string Points => Localizer["Table_Points"];
+        private string Position => Localizer["Table_Position"];
+        private string PossiblePoints => Localizer["Table_PossiblePoints"];
+
         private GridItemsProvider<Leaderboard>? _leaderboardListProvider;
         private bool IsInteractive { get; set; }
+        private FilterInput? tournamentNameFilter;
+        private string? _initialTournamentName;
+        private LoadStatus _loadStatus = new LoadStatus();
+        private class LoadStatus
+        {
+            public bool FirstInitIsDone = false;
+            public bool FirstFilterByNameIsApplied = false;
+        }
 
         public IndividualViewLeaderboards()
         {
@@ -95,7 +112,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         /// 
         /// </summary>
         /// <param name="e"></param>
-        private void PlayerClicked(ChangeEventArgs e)
+        private void UsernameClicked(ChangeEventArgs e)
         {
             if (e.Value == null) return;
             if (_usernameDebounceString.Filter == (string)e.Value) return;
@@ -192,27 +209,31 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
             }
         }
 
+
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         protected override async Task OnInitializedAsync()
         {
             try
             {
-                await base.OnInitializedAsync();
                 // Every page _must_ initialize the state manager
                 await StateManagerInstance.InitializeAsync();
+                _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
+
                 var localRenderMode = RenderModeProviderInstance.GetRenderMode(this);
                 _renderMode = localRenderMode.ToString();
-
                 if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
                 {
                     IsInteractive = true;
-
-                    _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
-
-                    var mainPageObject = new LeaderboardListQueryPageObject();
+                    // Step one - filter data by tournament name if provided
+                    await FilterTournamentName();
+                    var mainPageObject = new LeaderboardListQueryPageObject()
+                    {
+                        TournamentNameSearchTerm = _tournamentNameDebounceString.Filter
+                    };
                     string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
                     await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
 
@@ -229,10 +250,26 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                 TNS.ShowError($"{Localizer["Error_InitializationFailed"]}: {ex.Message}");
                 // Optionally log the error
             }
+
+            _loadStatus.FirstInitIsDone = true;
+        }
+
+        private async Task FilterTournamentName()
+        {
+            if (tournamentId != null && tournamentId != Guid.Empty)
+            {
+                // If a specific tournament is provided, filter the leaderboard by that tournament
+                var tournament = await tournamentPortal.FetchAsync(tournamentId);
+                if (tournament != null)
+                {
+                    _initialTournamentName = tournament.Name;
+                    _tournamentNameDebounceString.Filter = tournament.Name;
+                }
+            }
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         private void DefineItemsProviderLambda()
         {
@@ -257,8 +294,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
                     string jsonData = JsonConvert.SerializeObject(leaderboardListQueryPageObject);
                     await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(jsonData, ""));
                     _totalCount = (await readOnlyLeaderboardListTotalCount.FetchAsync(jsonData)).TotalCount;
-
-                    _areAllTournamentsSame = vm.Model.ToList().Select(x => x.TournamentKey).Distinct().Count() == 1;
 
                     StateHasChanged();
 
@@ -298,6 +333,24 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Leaderboards.Sections
         {
             await _pagination.SetCurrentPageIndexAsync(0);
             _pagination.ItemsPerPage = newPageSize;
+        }
+
+        private void ViewBracket(Leaderboard leaderboard)
+        {
+            if (leaderboard.EntryEndDateTime.HasValue && leaderboard.EntryEndDateTime.Value < DateTime.Now)
+            {
+                var entryKey = leaderboard.TraditionalEntryKey
+                               ?? leaderboard.FantasyEntryKey
+                               ?? leaderboard.RandomPickEntryKey;
+
+                if (entryKey.HasValue)
+                {
+                    NavigationManagerInstance.NavigateTo($"/customer/entryview/{entryKey.Value}");
+                    return;
+                }
+            }
+
+            NavigationManagerInstance.NavigateTo($"/customer/tournamentbracket/view/{leaderboard.TournamentKey}");
         }
     }
 }

@@ -140,42 +140,6 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var dbEntryDTOList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
-                foreach (var dbEntryDTO in dbEntryDTOList)
-                {
-                    switch (dbEntryDTO.Type)
-                    {
-                        case "Traditional":
-                            var leaderboardForTraditionalEntry = TLeaderboardRecord.SelectAllByForeignKeyTTraditionalEntryKey(new TTraditionalEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
-                            if (leaderboardForTraditionalEntry != null)
-                            {
-                                dbEntryDTO.Points = leaderboardForTraditionalEntry.Points;
-                                dbEntryDTO.PossiblePoints = leaderboardForTraditionalEntry.PossiblePoints ?? 0;
-                                dbEntryDTO.Rank = leaderboardForTraditionalEntry.Position;
-                            }
-                            break;
-                        case "Fantasy":
-                            var leaderboardForFantasyEntry = TLeaderboardRecord.SelectAllByForeignKeyTFantasyEntryKey(new TFantasyEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
-                            if (leaderboardForFantasyEntry != null)
-                            {
-                                dbEntryDTO.Points = leaderboardForFantasyEntry.Points;
-                                dbEntryDTO.PossiblePoints = leaderboardForFantasyEntry.PossiblePoints ?? 0;
-                                dbEntryDTO.Rank = leaderboardForFantasyEntry.Position;
-                            }
-                            break;
-                        case "RandomPick":
-                            var leaderboardForRandomPickEntry = TLeaderboardRecord.SelectAllByForeignKeyTRandomPickEntryKey(new TRandomPickEntryPrimaryKey(dbEntryDTO.Key)).FirstOrDefault();
-                            if (leaderboardForRandomPickEntry != null)
-                            {
-                                dbEntryDTO.Points = leaderboardForRandomPickEntry.Points;
-                                dbEntryDTO.PossiblePoints = leaderboardForRandomPickEntry.PossiblePoints ?? 0;
-                                dbEntryDTO.Rank = leaderboardForRandomPickEntry.Position;
-                            }
-                            break;
-                        default:
-                            break;
-                    }
-                }
-
                 return new EntryListWithTotalCountModel()
                 { TotalCount = dbEntryTotalCount, EntryList = dbEntryDTOList };
             }
@@ -514,6 +478,47 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 }
             }
 
+            var rank = 0;
+            var points = 0;
+            var possiblePoints = 0;
+
+            switch (item.Type)
+            {
+                case EntityConstants.Entry.Type.Traditional:
+                {
+                    var leaderboard = TLeaderboardRecord.SelectAllByForeignKeyTTraditionalEntryKey(new TTraditionalEntryPrimaryKey(item.Key)).FirstOrDefault();
+                    if (leaderboard != null)
+                    {
+                        points = leaderboard.Points;
+                        possiblePoints = leaderboard.PossiblePoints ?? 0;
+                        rank = leaderboard.Position;
+                    }
+                    break;
+                }
+                case EntityConstants.Entry.Type.Fantasy:
+                {
+                    var leaderboard = TLeaderboardRecord.SelectAllByForeignKeyTFantasyEntryKey(new TFantasyEntryPrimaryKey(item.Key)).FirstOrDefault();
+                    if (leaderboard != null)
+                    {
+                        points = leaderboard.Points;
+                        possiblePoints = leaderboard.PossiblePoints ?? 0;
+                        rank = leaderboard.Position;
+                    }
+                    break;
+                }
+                case EntityConstants.Entry.Type.RandomPick:
+                {
+                    var leaderboard = TLeaderboardRecord.SelectAllByForeignKeyTRandomPickEntryKey(new TRandomPickEntryPrimaryKey(item.Key)).FirstOrDefault();
+                    if (leaderboard != null)
+                    {
+                        points = leaderboard.Points;
+                        possiblePoints = leaderboard.PossiblePoints ?? 0;
+                        rank = leaderboard.Position;
+                    }
+                    break;
+                }
+            }
+
             return new EntryDTO
             {
                 Key = item.Key,
@@ -532,9 +537,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 TeamName = teamName,
                 DateTimeEntered = item.DateTimeEntered,
                 DateTimeUpdated = item.DateTimeUpdated,
-                Rank = 0,
-                Points = 0,
-                PossiblePoints = 0,
+                Rank = rank,
+                Points = points,
+                PossiblePoints = possiblePoints,
                 IsCompleted = isCompleted,
                 IsEntryValidForEdit = isEntryValidForEdit && !isSubscriptionExpired,
                 PackedWinnerList = dbPackedWinners

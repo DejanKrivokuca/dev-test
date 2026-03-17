@@ -1,0 +1,124 @@
+@page "/entryview/{Key:guid}"
+@inherits CustomComponentBase
+
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+@using Ignyte.MOTB.BusinessLayer.Entries
+@using EntryConstants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants.Entry
+
+@rendermode InteractiveAuto
+
+@using Ignyte.MOTB.BusinessLayer.GroupToTournaments
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+
+@inject IDataPortal<Entry> entryPortal
+@inject IDataPortal<GroupToTournament> groupToTournamentPortal
+@inject IDataPortal<Tournament> tournamentPortal
+
+<RenderModeComponent>@_renderMode</RenderModeComponent>
+
+@if (!IsInteractive)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketView"]</p>
+        </h4>
+    </StaticText>
+}
+else if (_entry == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <section class="individual-group-table-section">
+        <div class="container-fluid entry-summary entry-summary-invert">
+            <div class="row row-cols-1 row-cols-sm-2">
+                <div class="col text-end d-flex align-items-center justify-content-end order-sm-2">
+                    <button class="btn btn-sm btn-orange-blue-hover mt-3 mt-sm-0 mb-3n-sm-down" title="@Localizer["Tooltip_ViewLeaderboard"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/leaderboards?tournamentId={_tournament?.Key}"))">@Localizer["Leaderboard_ViewLeaderboard"]</button>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Tournament"]</span>
+                        <span class="entry-summary-value">@_entry.TournamentName</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-2 row-cols-md-8">
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_EntryName"]</span>
+                        <span class="entry-summary-value">@_entry.Name</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Year"]</span>
+                        <span class="entry-summary-value">@_tournament?.Year</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Player"]</span>
+                        <span class="entry-summary-value">@_entry.Username</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_GameType"]</span>
+                        <span class="entry-summary-value">@GetGameMode()</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Sport"]</span>
+                        <span class="entry-summary-value">@_tournament?.SportName</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Position"]</span>
+                        <span class="entry-summary-value">@_entry.Rank</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_Points"]</span>
+                        <span class="entry-summary-value">@_entry.Points</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="entry-summary-item">
+                        <span class="entry-summary-label">@Localizer["Table_PossiblePoints"]</span>
+                        <span class="entry-summary-value">@_entry.PossiblePoints</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @switch (_entry.Type)
+    {
+        case EntryConstants.Name.Traditional:
+            <EntryViewTraditional Entry="_entry" Tournament="_tournament" BracketGenerationMode="BracketGenerationMode"></EntryViewTraditional>
+            break;
+        case EntryConstants.Name.Fantasy:
+            <EntryViewFantasy Entry="_entry" Tournament="_tournament" BracketGenerationMode="BracketGenerationMode"></EntryViewFantasy>
+            break;
+        case EntryConstants.Name.RandomPickNoSpace:
+            <EntryViewRandomPick Entry="_entry" Tournament="_tournament" BracketGenerationMode="BracketGenerationMode"></EntryViewRandomPick>
+            break;
+        default:
+            var unknown = $"Unknown type{_entry.Type}";
+            <h1>
+                @unknown
+            </h1>
+            break;
+    }
+}

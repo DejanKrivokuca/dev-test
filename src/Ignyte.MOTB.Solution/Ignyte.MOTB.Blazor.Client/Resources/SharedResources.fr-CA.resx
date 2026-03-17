@@ -777,6 +777,18 @@
   <data name="Entry_DraftYourTeams" xml:space="preserve">
     <value>Constituez vos équipes</value>
   </data>
+  <data name="EntryView_Teams" xml:space="preserve">
+    <value>Équipes</value>
+  </data>
+  <data name="EntryView_DraftedTeams" xml:space="preserve">
+    <value>Équipes sélectionnées</value>
+  </data>
+  <data name="EntryView_FantasyCreatedForBracket" xml:space="preserve">
+    <value>Bracket lié à l'entrée fantasy</value>
+  </data>
+  <data name="EntryView_RandomPickRelatedBracket" xml:space="preserve">
+    <value>Bracket lié à l'entrée de sélection aléatoire</value>
+  </data>
   <data name="Entry_SelectTeamsUpToBudget" xml:space="preserve">
     <value>Sélectionner des équipes jusqu’au budget autorisé</value>
   </data>

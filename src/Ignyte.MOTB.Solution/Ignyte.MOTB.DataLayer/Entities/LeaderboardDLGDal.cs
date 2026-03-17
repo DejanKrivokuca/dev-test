@@ -46,14 +46,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Position = r.Position,
                              PossiblePoints = r.PossiblePoints ?? 0,
                              GameType = gameType != null ? gameType.Name : string.Empty,
-                             Sport = sport != null ? sport.Name : string.Empty
+                             Sport = sport != null ? sport.Name : string.Empty,
+                             TraditionalEntryKey = r.TTraditionalEntryKey,
+                             FantasyEntryKey = r.TFantasyEntryKey,
+                             RandomPickEntryKey = r.TRandomPickEntryKey,
+                             EntryEndDateTime = tournamentKey?.EntryEndDateTime
                          };
 
             return result.ToList();
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         public List<LeaderboardDTO> Fetch()
@@ -88,7 +92,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                              Position = r.Position,
                              PossiblePoints = r.PossiblePoints ?? 0,
                              GameType = gameType != null ? gameType.Name : string.Empty,
-                             Sport = sport != null ? sport.Name : string.Empty
+                             Sport = sport != null ? sport.Name : string.Empty,
+                             TraditionalEntryKey = r.TTraditionalEntryKey,
+                             FantasyEntryKey = r.TFantasyEntryKey,
+                             RandomPickEntryKey = r.TRandomPickEntryKey,
+                             EntryEndDateTime = tournamentKey?.EntryEndDateTime
                          };
 
             return result.ToList();
@@ -145,7 +153,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 Username = dbLeaderboard.Username,
                 Points = dbLeaderboard.Points,
                 Position = dbLeaderboard.Position,
-                PossiblePoints = 100
+                PossiblePoints = 100,
+                TraditionalEntryKey = dbLeaderboard.TTraditionalEntryKey,
+                FantasyEntryKey = dbLeaderboard.TFantasyEntryKey,
+                RandomPickEntryKey = dbLeaderboard.TRandomPickEntryKey,
+                EntryEndDateTime = dbTournament?.EntryEndDateTime
             };
         }
 
@@ -185,6 +197,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Points = dbLeaderboard.Points,
                     Position = dbLeaderboard.Position,
                     PossiblePoints = dbLeaderboard.PossiblePoints ?? 0,
+                    TraditionalEntryKey = dbLeaderboard.TTraditionalEntryKey,
+                    FantasyEntryKey = dbLeaderboard.TFantasyEntryKey,
+                    RandomPickEntryKey = dbLeaderboard.TRandomPickEntryKey,
+                    EntryEndDateTime = dbTournament?.EntryEndDateTime
                 };
             }).ToList();
 
@@ -355,14 +371,18 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Username = dbLeaderboard.Username,
                     Points = dbLeaderboard.Points,
                     Position = dbLeaderboard.Position,
-                    PossiblePoints = dbLeaderboard.PossiblePoints ?? 0
+                    PossiblePoints = dbLeaderboard.PossiblePoints ?? 0,
+                    TraditionalEntryKey = dbLeaderboard.TTraditionalEntryKey,
+                    FantasyEntryKey = dbLeaderboard.TFantasyEntryKey,
+                    RandomPickEntryKey = dbLeaderboard.TRandomPickEntryKey,
+                    EntryEndDateTime = dbTournament?.EntryEndDateTime
                 };
 
             return result;
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
@@ -396,6 +416,10 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     Points = dbLeaderboard.Points,
                     Position = dbLeaderboard.Position,
                     PossiblePoints = dbLeaderboard.PossiblePoints ?? 0,
+                    TraditionalEntryKey = dbLeaderboard.TTraditionalEntryKey,
+                    FantasyEntryKey = dbLeaderboard.TFantasyEntryKey,
+                    RandomPickEntryKey = dbLeaderboard.TRandomPickEntryKey,
+                    EntryEndDateTime = dbTournament?.EntryEndDateTime
                 };
 
             return result;
@@ -533,7 +557,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             PossiblePoints = element.PossiblePoints ?? 0,
                             GameType = gameType != null ? gameType.Name : string.Empty,
                             Sport = sport != null ? sport.Name : string.Empty,
-                            Key = element.Key
+                            Key = element.Key,
+                            TraditionalEntryKey = element.TTraditionalEntryKey,
+                            FantasyEntryKey = element.TFantasyEntryKey,
+                            RandomPickEntryKey = element.TRandomPickEntryKey,
+                            EntryEndDateTime = tournament?.EntryEndDateTime
                         };
                     }).ToList();
             }
@@ -567,7 +595,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             PossiblePoints = element.PossiblePoints ?? 0,
                             GameType = gameType != null ? gameType.Name : string.Empty,
                             Sport = sport != null ? sport.Name : string.Empty,
-                            Key = element.Key
+                            Key = element.Key,
+                            TraditionalEntryKey = element.TTraditionalEntryKey,
+                            FantasyEntryKey = element.TFantasyEntryKey,
+                            RandomPickEntryKey = element.TRandomPickEntryKey,
+                            EntryEndDateTime = tournament?.EntryEndDateTime
                         };
                     }).ToList();
             }
@@ -625,7 +657,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             PossiblePoints = element.PossiblePoints ?? 0,
                             GameType = gameType != null ? gameType.Name : string.Empty,
                             Sport = sport != null ? sport.Name : string.Empty,
-                            Key = element.Key
+                            Key = element.Key,
+                            TraditionalEntryKey = element.TTraditionalEntryKey,
+                            FantasyEntryKey = element.TFantasyEntryKey,
+                            RandomPickEntryKey = element.TRandomPickEntryKey,
+                            EntryEndDateTime = tournament?.EntryEndDateTime
                         };
                     }).ToList();
             }
@@ -664,7 +700,11 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             PossiblePoints = element.PossiblePoints ?? 0,
                             GameType = gameType != null ? gameType.Name : string.Empty,
                             Sport = sport != null ? sport.Name : string.Empty,
-                            Key = element.Key
+                            Key = element.Key,
+                            TraditionalEntryKey = element.TTraditionalEntryKey,
+                            FantasyEntryKey = element.TFantasyEntryKey,
+                            RandomPickEntryKey = element.TRandomPickEntryKey,
+                            EntryEndDateTime = tournament?.EntryEndDateTime
                         };
                     }).ToList();
             }

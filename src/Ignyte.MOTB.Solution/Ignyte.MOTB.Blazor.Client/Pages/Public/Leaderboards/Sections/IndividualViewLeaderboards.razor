@@ -13,7 +13,9 @@
 @inject IDataPortal<LeaderboardTournamentYearList> leaderboardTournamentYearListPortal
 @inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
 @inject ViewModel<LeaderboardList> vm
+@using Ignyte.MOTB.BusinessLayer.Tournaments
 @inject ILogger<ListLeaderboards> Logger
+@inject IDataPortal<Tournament> tournamentPortal
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 @if (!IsInteractive)
@@ -47,7 +49,7 @@ else
                             <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader="@Localizer["Filter_EntryName"]"></FilterInput>
                         </div>
                         <div class="col-md">
-                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="@Localizer["Filter_TournamentName"]" @ref="tournamentNameFilter"></FilterInput>
+                            <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader="@Localizer["Filter_TournamentName"]" @ref="tournamentNameFilter" InitialValue="@_initialTournamentName" UseInitialValue="true"></FilterInput>
                         </div>
                         <div class="col-md">
                             <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader="@Localizer["Filter_Player"]"></FilterInput>
@@ -110,7 +112,7 @@ else
                         <PropertyColumn Property="@(p => p.GameType)" Title="@GameType" class="align-middle text-start name-width" />
                         <PropertyColumn Property="@(p => p.Sport)" Title="@Sport" class="align-middle text-start name-width" />
                         <TemplateColumn Context="leaderboard" Title="@Localizer["Table_Action"]" Align="Align.Center">
-                            <button title="View Bracket" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/tournamentbracket/view/{leaderboard.TournamentKey}"))">@Localizer["Leaderboard_ViewBracket"]</button>
+                            <button title="View Bracket" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => ViewBracket(leaderboard))">@Localizer["Leaderboard_ViewBracket"]</button>
                         </TemplateColumn>
                     </QuickGrid>
                     <Paginator State="@_pagination" />

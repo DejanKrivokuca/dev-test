@@ -93,6 +93,34 @@ namespace Ignyte.MOTB.BusinessLayer.Leaderboards
             set => SetProperty(SportProperty, value);
         }
 
+        public static readonly PropertyInfo<Guid?> TraditionalEntryKeyProperty = RegisterProperty<Guid?>(c => c.TraditionalEntryKey);
+        public Guid? TraditionalEntryKey
+        {
+            get => GetProperty(TraditionalEntryKeyProperty);
+            set => SetProperty(TraditionalEntryKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid?> FantasyEntryKeyProperty = RegisterProperty<Guid?>(c => c.FantasyEntryKey);
+        public Guid? FantasyEntryKey
+        {
+            get => GetProperty(FantasyEntryKeyProperty);
+            set => SetProperty(FantasyEntryKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<Guid?> RandomPickEntryKeyProperty = RegisterProperty<Guid?>(c => c.RandomPickEntryKey);
+        public Guid? RandomPickEntryKey
+        {
+            get => GetProperty(RandomPickEntryKeyProperty);
+            set => SetProperty(RandomPickEntryKeyProperty, value);
+        }
+
+        public static readonly PropertyInfo<DateTime?> EntryEndDateTimeProperty = RegisterProperty<DateTime?>(c => c.EntryEndDateTime);
+        public DateTime? EntryEndDateTime
+        {
+            get => GetProperty(EntryEndDateTimeProperty);
+            set => SetProperty(EntryEndDateTimeProperty, value);
+        }
+
         [Create, RunLocal]
         private void Create()
         {

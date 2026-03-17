@@ -2276,10 +2276,14 @@ body > .main-wrapper {
 
 .btn-orange-blue-hover {
     background: #F38A29;
+    border-color: #F38A29;
+    color: #fff;
 }
 
     .btn-orange-blue-hover:hover {
         background: #3A4178;
+        border-color: #3A4178;
+        color: #fff;
     }
 
 .select-view-bracket-section {
@@ -4385,6 +4389,81 @@ body > .main-wrapper {
         .table-action-btn button:hover {
             color: #008BD6;
         }
+
+
+.entry-summary {
+    background-color: var(--bs-body-bg, #fff);
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    padding: 0 1rem;
+    margin-bottom: 0.75rem;
+    margin-top: -21px;
+    padding-bottom: 0.35rem;
+}
+
+.entry-summary-invert {
+    background-color: var(--col-basic);
+    color: var(--col-white);
+    background-color: #2c5f80;
+}
+
+.entry-summary-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+}
+
+.entry-summary-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.entry-summary-invert .entry-summary-label {
+    color: rgba(255,255,255,0.65);
+}
+
+.entry-summary-value {
+    font-size: 1rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+@media (min-width:768px) {
+    .row-cols-md-8 > * {
+        flex: 0 0 auto;
+        width: 12.5%
+    }
+
+    .row-cols-md-9 > * {
+        flex: 0 0 auto;
+        width: 11.11111111%
+    }
+}
+
+@media (min-width:992px) {
+    .row-cols-lg-8 > * {
+        flex: 0 0 auto;
+        width: 12.5%
+    }
+
+    .row-cols-lg-9 > * {
+        flex: 0 0 auto;
+        width: 11.11111111%
+    }
+}
+
+@media (min-width:1200px) {
+    .entry-summary {
+        margin-top: -23px;
+    }
+}
+
+@media (min-width:1400px) {
+    .entry-summary {
+        margin-top: -24px;
+    }
+}
 
 /* my-entries-desktop css end*/
 
@@ -8416,6 +8495,15 @@ ul.blue-dot {
 
 .mb-child-remove .mb-4 {
     margin-bottom: 0 !important;
+}
+
+@media (max-width:575.98px) {
+    .mb-3n-sm-down {
+        margin-bottom: -1rem !important
+    }
+    .mb-4n-sm-down {
+        margin-bottom: -1.5rem !important
+    }
 }
 
 .c-red-dark {

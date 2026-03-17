@@ -28,6 +28,10 @@ public partial class Leaderboard
         PossiblePoints = data.PossiblePoints;
         GameType = data.GameType;
         Sport = data.Sport;
+        TraditionalEntryKey = data.TraditionalEntryKey;
+        FantasyEntryKey = data.FantasyEntryKey;
+        RandomPickEntryKey = data.RandomPickEntryKey;
+        EntryEndDateTime = data.EntryEndDateTime;
     }
 
     [Fetch]

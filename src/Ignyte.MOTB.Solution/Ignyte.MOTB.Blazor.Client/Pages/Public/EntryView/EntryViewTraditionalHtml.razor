@@ -1,0 +1,39 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@using Ignyte.MOTB.BusinessLayer.FantasyEntries
+@using Ignyte.MOTB.BusinessLayer.Games
+@using Ignyte.MOTB.BusinessLayer.TournamentToTeams
+@inject IStringLocalizer<SharedResources> Localizer
+@inject IDataPortal<GameList> gameListPortal
+@inject IDataPortal<TournamentToTeamList> tournamentToTeamListPortal
+@inject IDataPortal<FantasyEntry> fantasyEntryPortal
+
+@using iSolutions.TournamentBracket.SharedClasses
+@using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
+
+@if (CurrentBracketData == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Loading_BracketData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+
+        <section class="individual-group-table-section individual-bracket-section">
+            <div class="container-fluid container-lg @GetCssUpdate(CurrentBracketData)">
+                <Bracket
+                    BracketSize="@GetBracketSize()"
+                         Mode="BracketMode.Winners"
+                    TeamsLogoPath=""
+                    TeamsLogoDefault="@Constants.TeamLogos.Default"
+                    CurrentBracketData="@CurrentBracketData">
+                </Bracket>
+            </div>
+        </section>
+
+    </TelerikRootComponent>
+}
