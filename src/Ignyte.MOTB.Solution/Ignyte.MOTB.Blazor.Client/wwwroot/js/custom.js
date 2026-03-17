@@ -197,12 +197,17 @@ $(".clickable-row").click(function() {
 // wheel roted js
 
 function letsSpin() {
-  
+
     var x = 1024; //min value
     var y = 9999; //max value
 
     var deg = Math.floor(Math.random() * (x - y)) + y;
 
     document.getElementById('wheel').style.transform = "rotate("+deg+"deg)";
-  
+
 }
+
+// Hide a Bootstrap modal by its element ID (called from Blazor via JSInterop)
+window.hideBootstrapModal = function(id) {
+    bootstrap.Modal.getInstance(document.getElementById(id))?.hide();
+};

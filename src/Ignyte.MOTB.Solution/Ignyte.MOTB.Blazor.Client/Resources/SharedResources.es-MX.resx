@@ -4449,4 +4449,64 @@
   <data name="Table_LogUserId" xml:space="preserve">
     <value>ID de usuario</value>
   </data>
+  <data name="Members_BulkEmailPlaceholder" xml:space="preserve">
+    <value>Ingrese direcciones de correo separadas por comas, punto y comas o nuevas líneas</value>
+  </data>
+  <data name="Members_InvalidEmails" xml:space="preserve">
+    <value>Direcciones de correo inválidas: {0}</value>
+  </data>
+  <data name="Members_InviteProgress" xml:space="preserve">
+    <value>Enviando invitación {0} de {1}...</value>
+  </data>
+  <data name="Members_InviteResultSuccess" xml:space="preserve">
+    <value>Se enviaron {0} invitación(es) exitosamente</value>
+  </data>
+  <data name="Members_InviteResultAlreadyMember" xml:space="preserve">
+    <value>Ya es(son) miembro(s): {0}</value>
+  </data>
+  <data name="Members_InviteResultFailed" xml:space="preserve">
+    <value>Error al invitar: {0}</value>
+  </data>
+  <data name="Members_InviteResultEmailFailed" xml:space="preserve">
+    <value>Invitación creada pero falló la notificación por correo para: {0}. Use Re-Invitar para reenviar.</value>
+  </data>
+  <data name="Members_MemberLimitExceeded" xml:space="preserve">
+    <value>Puede invitar hasta {0} miembros más</value>
+  </data>
+  <data name="Members_NoValidEmails" xml:space="preserve">
+    <value>No se encontraron direcciones de correo válidas</value>
+  </data>
+  <data name="Members_DuplicateEmailsRemoved" xml:space="preserve">
+    <value>{0} duplicado(s) eliminado(s)</value>
+  </data>
+  <data name="Members_BulkEmailLimitExceeded" xml:space="preserve">
+    <value>Máximo {0} correos por lote. Solo se procesarán los primeros {0}.</value>
+  </data>
+  <data name="Members_SummaryTotal" xml:space="preserve">
+    <value>Total de correos</value>
+  </data>
+  <data name="Members_SummaryDuplicates" xml:space="preserve">
+    <value>{0} duplicado(s)</value>
+  </data>
+  <data name="Members_SummaryAlreadyInGroup" xml:space="preserve">
+    <value>{0} ya en el grupo</value>
+  </data>
+  <data name="Members_SummaryNewInvites" xml:space="preserve">
+    <value>{0} nueva(s) invitación(es)</value>
+  </data>
+  <data name="Members_SummaryNewInvites_Label" xml:space="preserve">
+    <value>Nueva(s) invitación(es)</value>
+  </data>
+  <data name="Members_SummaryAlreadyInGroup_Label" xml:space="preserve">
+    <value>Ya en el grupo</value>
+  </data>
+  <data name="Members_SummaryDuplicates_Label" xml:space="preserve">
+    <value>Duplicado(s)</value>
+  </data>
+  <data name="Members_SummaryWillBeInvited" xml:space="preserve">
+    <value>Se invitarán</value>
+  </data>
+  <data name="Members_NewInvitesPreview" xml:space="preserve">
+    <value>Las nuevas invitaciones aparecerán aquí...</value>
+  </data>
 </root>

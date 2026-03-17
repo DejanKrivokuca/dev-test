@@ -342,3 +342,8 @@ window.motbVideoDiagnostics.register = function (videoId) {
 		});
 	});
 };
+
+// Hide a Bootstrap modal by its element ID (called from Blazor via JSInterop)
+window.hideBootstrapModal = function(id) {
+    bootstrap.Modal.getInstance(document.getElementById(id))?.hide();
+};

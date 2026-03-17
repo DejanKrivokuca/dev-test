@@ -4449,4 +4449,64 @@
   <data name="Table_LogUserId" xml:space="preserve">
     <value>ID korisnika</value>
   </data>
+  <data name="Members_BulkEmailPlaceholder" xml:space="preserve">
+    <value>Unesite email adrese razdvojene zarezima, tačka-zarezima ili novim redovima</value>
+  </data>
+  <data name="Members_InvalidEmails" xml:space="preserve">
+    <value>Nevažeće email adrese: {0}</value>
+  </data>
+  <data name="Members_InviteProgress" xml:space="preserve">
+    <value>Slanje pozivnice {0} od {1}...</value>
+  </data>
+  <data name="Members_InviteResultSuccess" xml:space="preserve">
+    <value>Uspešno poslato {0} pozivnica</value>
+  </data>
+  <data name="Members_InviteResultAlreadyMember" xml:space="preserve">
+    <value>Već član(ovi): {0}</value>
+  </data>
+  <data name="Members_InviteResultFailed" xml:space="preserve">
+    <value>Neuspešno pozivanje: {0}</value>
+  </data>
+  <data name="Members_InviteResultEmailFailed" xml:space="preserve">
+    <value>Poziv kreiran ali slanje email obaveštenja nije uspelo za: {0}. Koristite Ponovo pozovi za ponovno slanje.</value>
+  </data>
+  <data name="Members_MemberLimitExceeded" xml:space="preserve">
+    <value>Možete pozvati još {0} članova</value>
+  </data>
+  <data name="Members_NoValidEmails" xml:space="preserve">
+    <value>Nisu pronađene validne email adrese</value>
+  </data>
+  <data name="Members_DuplicateEmailsRemoved" xml:space="preserve">
+    <value>{0} duplikat(a) uklonjeno</value>
+  </data>
+  <data name="Members_BulkEmailLimitExceeded" xml:space="preserve">
+    <value>Maksimalno {0} email adresa po seriji. Samo prvih {0} će biti obrađeno.</value>
+  </data>
+  <data name="Members_SummaryTotal" xml:space="preserve">
+    <value>Ukupno email adresa</value>
+  </data>
+  <data name="Members_SummaryDuplicates" xml:space="preserve">
+    <value>{0} duplikat(a)</value>
+  </data>
+  <data name="Members_SummaryAlreadyInGroup" xml:space="preserve">
+    <value>{0} već u grupi</value>
+  </data>
+  <data name="Members_SummaryNewInvites" xml:space="preserve">
+    <value>{0} novi(h) poziv(a)</value>
+  </data>
+  <data name="Members_SummaryNewInvites_Label" xml:space="preserve">
+    <value>Novi(h) poziv(a)</value>
+  </data>
+  <data name="Members_SummaryAlreadyInGroup_Label" xml:space="preserve">
+    <value>Već u grupi</value>
+  </data>
+  <data name="Members_SummaryDuplicates_Label" xml:space="preserve">
+    <value>Duplikat(a)</value>
+  </data>
+  <data name="Members_SummaryWillBeInvited" xml:space="preserve">
+    <value>Biće pozvano</value>
+  </data>
+  <data name="Members_NewInvitesPreview" xml:space="preserve">
+    <value>Novi pozivi će se pojaviti ovde...</value>
+  </data>
 </root>

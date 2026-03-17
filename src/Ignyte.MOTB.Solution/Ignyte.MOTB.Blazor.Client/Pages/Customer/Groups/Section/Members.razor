@@ -35,6 +35,7 @@
 
 @inject IDataPortal<ReadOnlyGroupListTotalCount> readOnlyGroupListTotalCountPortal
 
+@inject HttpClient Http
 @inject ILogger<Members> Logger
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
@@ -229,26 +230,52 @@ else
                                     <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
                                         <div class="group-name-short-name-field-input-label">
                                             <label for="">@Localizer["Auth_Email"]<span class="red-color">*</span></label>
-                                            <div class="input-group">
-                                                <input @bind="vmGroupUserInvite.Model.Email"
-                                                       @bind:event="oninput"
-                                                       @bind:after="CheckIfButtonEnabled"
-                                                       disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite || !(GroupMembersCount < GroupMaxFreeMembers))"
-                                                       type="email"
-                                                       class="form-control"
-                                                       label="@Localizer["Members_MemberEmailLabel"]" />
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-primary btn-lg px-3 px-md-4"
-                                                    @onclick="@SendInvite"
-                                                    data-bs-dismiss="modal"
-                                                    title="@Localizer["Button_InviteMember"]"
-                                                    disabled="@(!_isButtonEnabled || !(GroupMembersCount < GroupMaxFreeMembers))">
-                                                    @Localizer["Button_InviteMembers"]
-                                                </button>
-                                            </div>
+                                            <textarea @bind="_bulkEmailInput"
+                                                      @bind:event="oninput"
+                                                      @bind:after="CheckIfButtonEnabled"
+                                                      rows="6"
+                                                      class="form-control"
+                                                      style="resize: vertical; min-height: 120px;"
+                                                      placeholder="@Localizer["Members_BulkEmailPlaceholder"]"
+                                                      disabled="@(!(GroupMembersCount < GroupMaxFreeMembers))">
+                                            </textarea>
+                                            @if (_totalEmailsParsed > 0)
+                                            {
+                                                <div class="mt-2 small d-flex flex-wrap gap-1 align-items-baseline">
+                                                    <span class="text-muted">@Localizer["Members_SummaryTotal"]: @_totalEmailsParsed</span>
+                                                    @if (_duplicatesRemoved > 0)
+                                                    {
+                                                        <span class="text-primary">| @string.Format(Localizer["Members_SummaryDuplicates"], _duplicatesRemoved)</span>
+                                                    }
+                                                    @if (_alreadyInGroupCount > 0)
+                                                    {
+                                                        <span class="text-warning fw-bold">| @string.Format(Localizer["Members_SummaryAlreadyInGroup"], _alreadyInGroupCount)</span>
+                                                    }
+                                                    @if (_newEmailsCount > 0)
+                                                    {
+                                                        <span class="text-success">| @string.Format(Localizer["Members_SummaryNewInvites"], _newEmailsCount)</span>
+                                                    }
+                                                </div>
+                                            }
+                                            @if (_invalidEmails.Count > 0)
+                                            {
+                                                <div class="text-danger mt-1">
+                                                    @string.Format(Localizer["Members_InvalidEmails"], string.Join(", ", _invalidEmails))
+                                                </div>
+                                            }
+                                            @if (_isLoading && !string.IsNullOrEmpty(_inviteProgressText))
+                                            {
+                                                <div class="text-info mt-1">@_inviteProgressText</div>
+                                            }
                                         </div>
-                                        <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
+                                        <button
+                                            type="button"
+                                            class="btn btn-primary btn-lg px-3 px-md-4 mt-2 w-100"
+                                            @onclick="@SendBulkInvite"
+                                            title="@Localizer["Button_InviteMember"]"
+                                            disabled="@(!_isButtonEnabled || !(GroupMembersCount < GroupMaxFreeMembers) || _isLoading)">
+                                            @Localizer["Button_InviteMembers"]
+                                        </button>
                                     </div>
                                 </div>
                             }
@@ -263,26 +290,69 @@ else
                                     <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
                                         <div class="group-name-short-name-field-input-label">
                                             <label for="">@Localizer["Auth_Email"]<span class="red-color">*</span></label>
-                                            <div class="input-group">
-                                                <input @bind="vmGroupUserInvite.Model.Email"
-                                                       @bind:event="oninput"
-                                                       @bind:after="CheckIfButtonEnabled"
-                                                       disabled="@(!vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).CanWrite)"
-                                                       type="email"
-                                                       class="form-control"
-                                                       label="@Localizer["Members_MemberEmailLabel"]" />
-                                                <button
-                                                    type="button"
-                                                    class="btn btn-primary btn-lg px-3 px-md-4"
-                                                    @onclick="@SendInvite"
-                                                    data-bs-dismiss="modal"
-                                                    title="@Localizer["Button_InviteMember"]"
-                                                    disabled="@(!_isButtonEnabled)">
-                                                    @Localizer["Button_InviteMembers"]
-                                                </button>
-                                            </div>
+                                            <textarea @bind="_bulkEmailInput"
+                                                      @bind:event="oninput"
+                                                      @bind:after="CheckIfButtonEnabled"
+                                                      rows="6"
+                                                      class="form-control"
+                                                      style="resize: vertical; min-height: 120px;"
+                                                      placeholder="@Localizer["Members_BulkEmailPlaceholder"]">
+                                            </textarea>
+                                            @if (_totalEmailsParsed > 0)
+                                            {
+                                                <table class="table table-sm table-borderless mt-2 mb-0 small" style="width: auto; white-space: nowrap;">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="text-muted pe-2 py-1">@Localizer["Members_SummaryTotal"]</td>
+                                                            <td class="text-muted py-1">@_totalEmailsParsed</td>
+                                                        </tr>
+                                                        @if (_newEmailsCount > 0)
+                                                        {
+                                                            <tr>
+                                                                <td class="text-success pe-2 py-1">@Localizer["Members_SummaryNewInvites_Label"]</td>
+                                                                <td class="text-success py-1">@_newEmailsCount</td>
+                                                            </tr>
+                                                        }
+                                                        @if (_alreadyInGroupCount > 0)
+                                                        {
+                                                            <tr>
+                                                                <td class="pe-2 py-1" style="color: #d68910;">@Localizer["Members_SummaryAlreadyInGroup_Label"]</td>
+                                                                <td class="py-1" style="color: #d68910;">@_alreadyInGroupCount</td>
+                                                            </tr>
+                                                        }
+                                                        @if (_duplicatesRemoved > 0)
+                                                        {
+                                                            <tr>
+                                                                <td class="text-primary pe-2 py-1">@Localizer["Members_SummaryDuplicates_Label"]</td>
+                                                                <td class="text-primary py-1">@_duplicatesRemoved</td>
+                                                            </tr>
+                                                        }
+                                                        <tr>
+                                                            <td class="fw-bold pe-2 py-1" style="border-top: 1px solid #dee2e6;">@Localizer["Members_SummaryWillBeInvited"]</td>
+                                                            <td class="fw-bold py-1" style="border-top: 1px solid #dee2e6;">@_willBeInvitedCount</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            }
+                                            @if (_invalidEmails.Count > 0)
+                                            {
+                                                <div class="text-danger mt-1">
+                                                    @string.Format(Localizer["Members_InvalidEmails"], string.Join(", ", _invalidEmails))
+                                                </div>
+                                            }
+                                            @if (_isLoading && !string.IsNullOrEmpty(_inviteProgressText))
+                                            {
+                                                <div class="text-info mt-1">@_inviteProgressText</div>
+                                            }
                                         </div>
-                                        <CSLAMessages Property="@(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email))"></CSLAMessages>
+                                        <button
+                                            type="button"
+                                            class="btn btn-primary btn-lg px-3 px-md-4 mt-2 w-100"
+                                            @onclick="@SendBulkInvite"
+                                            title="@Localizer["Button_InviteMember"]"
+                                            disabled="@(!_isButtonEnabled || _isLoading)">
+                                            @Localizer["Button_InviteMembers"]
+                                        </button>
                                     </div>
                                 </div>
                             }

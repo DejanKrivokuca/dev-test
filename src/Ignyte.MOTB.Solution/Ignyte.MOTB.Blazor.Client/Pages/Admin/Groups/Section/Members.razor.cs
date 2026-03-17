@@ -1,5 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Security.Claims;
+using System.Text.RegularExpressions;
+using Microsoft.JSInterop;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupUserInvites;
 using Ignyte.MOTB.BusinessLayer.Users;
@@ -21,11 +23,10 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
         public List<User> listUsersByGroupId = [];
 
-        public Group? currentGroup;
+        public Ignyte.MOTB.BusinessLayer.Groups.Group? currentGroup;
         private AuthenticationState _authState = null!;
 
         private bool IsInteractive { get; set; }
-        public HttpClient Http { get; set; }
 
         // Paging
         readonly PaginationState _pagination = new() { ItemsPerPage = 10 };
@@ -41,10 +42,23 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         private int _totalCount = 0;
         private bool _isLeader = false;
 
-        public Members()
-        {
-            this.Http = new HttpClient();
-        }
+        // Bulk invite fields
+        private string _bulkEmailInput = string.Empty;
+        private string _inviteProgressText = string.Empty;
+        private List<string> _invalidEmails = [];
+        private static readonly Regex EmailRegex = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled);
+        private const int MaxBulkEmails = 50;
+
+        // Bulk invite summary stats (updated on input change)
+        private int _totalEmailsParsed;
+        private int _duplicatesRemoved;
+        private int _alreadyInGroupCount;
+        private int _newEmailsCount;
+        private List<string> _alreadyInGroupEmails = [];
+        private string _newEmailsPreview = string.Empty;
+        private int _willBeInvitedCount;
+        private HashSet<string> _allInviteEmails = new(StringComparer.OrdinalIgnoreCase);
+
 
         private IEnumerable<string> GetRoles()
         {
@@ -80,6 +94,19 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
 
                     listUsersByGroupId = (await userListPortal.FetchAsync(GroupKey)).ToList();
                     currentGroup = await groupPortal.FetchAsync(GroupKey);
+
+                    // Load ALL invite emails for this group (unpaged) for accurate pre-check
+                    var allInvitesQuery = new GroupUserInviteListQueryPageObject
+                    {
+                        Skip = 0,
+                        Take = int.MaxValue,
+                        GroupSearchTerm = GroupKey ?? Guid.Empty
+                    };
+                    var allInvitesJson = JsonConvert.SerializeObject(allInvitesQuery);
+                    var allInvites = await groupUserInviteListPortal.FetchAsync(allInvitesJson, "");
+                    _allInviteEmails = new HashSet<string>(
+                        allInvites.Select(i => i.Email),
+                        StringComparer.OrdinalIgnoreCase);
 
                     if (currentGroup.LeaderTIdentityUserId.Equals(await GetUserId()))
                     {
@@ -172,88 +199,194 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         }
 
         /// <summary>
-        /// 
+        /// Parses a bulk email input string into valid and invalid email lists.
         /// </summary>
-        /// <returns></returns>
-        private async Task SendInvite()
+        private (List<string> valid, List<string> invalid, int duplicatesRemoved) ParseEmails(string input)
         {
+            if (string.IsNullOrWhiteSpace(input))
+                return ([], [], 0);
+
+            var tokens = input.Split([',', ';', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries)
+                .Select(t => t.Trim())
+                .Where(t => !string.IsNullOrEmpty(t))
+                .ToList();
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var valid = new List<string>();
+            var invalid = new List<string>();
+            var duplicatesRemoved = 0;
+
+            foreach (var token in tokens)
+            {
+                if (!seen.Add(token))
+                {
+                    duplicatesRemoved++;
+                    continue;
+                }
+
+                if (EmailRegex.IsMatch(token))
+                    valid.Add(token);
+                else
+                    invalid.Add(token);
+            }
+
+            return (valid, invalid, duplicatesRemoved);
+        }
+
+        /// <summary>
+        /// Sends the invite email for a single email address (admin callback URL).
+        /// </summary>
+        private async Task SendInviteEmailAsync(string email)
+        {
+            var callbackUrl = $"{NavigationManagerInstance.BaseUri}administrator/groups?joinGroupId={GroupKey}";
+            var groupName = currentGroup != null ? currentGroup.Name : string.Empty;
+
+            var request = new
+            {
+                Email = email,
+                Subject = Localizer["Email_Subject_JoinGroup"].Value,
+                EmailData = new EmailData()
+                {
+                    ReturnURL = callbackUrl,
+                    IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
+                    GroupName = groupName,
+                    InvitingEmail = await GetUserEmail()
+                }
+            };
+
+            var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new ApplicationException($"Error sending invite: {error}");
+            }
+        }
+
+        /// <summary>
+        /// Sends bulk invitations to multiple email addresses.
+        /// </summary>
+        private async Task SendBulkInvite()
+        {
+            var (validEmails, invalidEmails, duplicatesRemoved) = ParseEmails(_bulkEmailInput);
+            _invalidEmails = invalidEmails;
+
+            if (validEmails.Count == 0)
+            {
+                TNS.ShowWarning(Localizer["Members_NoValidEmails"]);
+                return;
+            }
+
+            if (validEmails.Count > MaxBulkEmails)
+            {
+                validEmails = validEmails.Take(MaxBulkEmails).ToList();
+                TNS.ShowWarning(string.Format(Localizer["Members_BulkEmailLimitExceeded"], MaxBulkEmails));
+            }
+
+            // Pre-check: filter out emails that are already members or have pending invites.
+            var existingMemberEmails = new HashSet<string>(
+                listUsersByGroupId.Select(u => u.Email),
+                StringComparer.OrdinalIgnoreCase);
+            var existingInviteEmails = _allInviteEmails;
+
+            var alreadyMemberList = validEmails.Where(e => existingMemberEmails.Contains(e) || existingInviteEmails.Contains(e)).ToList();
+            validEmails = validEmails.Where(e => !existingMemberEmails.Contains(e) && !existingInviteEmails.Contains(e)).ToList();
+
+            if (validEmails.Count == 0)
+            {
+                if (alreadyMemberList.Count > 0)
+                    TNS.ShowWarning(string.Format(Localizer["Members_InviteResultAlreadyMember"], string.Join(", ", alreadyMemberList)));
+                else
+                    TNS.ShowWarning(Localizer["Members_NoValidEmails"]);
+                return;
+            }
+
             _isLoading = true;
+            StateHasChanged();
+
+            var successList = new List<string>();
+            var failedList = new List<string>();
+            var emailFailedList = new List<string>();
+
             try
             {
-                await vmGroupUserInvite.SaveAsync();
-
-
-                if (vmGroupUserInvite.Exception == null)
+                for (var i = 0; i < validEmails.Count; i++)
                 {
-                    Logger.LogInformation("GroupToTournament saved successfully.");
+                    var email = validEmails[i];
+                    _inviteProgressText = string.Format(Localizer["Members_InviteProgress"], i + 1, validEmails.Count);
+                    StateHasChanged();
 
-
-                    await InvokeAsync(async () =>
+                    try
                     {
-                        // Generate email confirmation token
-                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}administrator/groups?joinGroupId={GroupKey}";
-                        var groupName = currentGroup != null ? currentGroup.Name : string.Empty;
+                        await vmGroupUserInvite.RefreshAsync(() => groupUserInvitePortal.CreateAsync());
+                        vmGroupUserInvite.Model.TGroupKey = GroupKey ?? Guid.Empty;
+                        vmGroupUserInvite.Model.Email = email;
 
-                        var request = new
+                        await vmGroupUserInvite.SaveAsync();
+
+                        if (vmGroupUserInvite.Exception == null)
                         {
-                            Email = vmGroupUserInvite.Model.Email,
-                            Subject = Localizer["Email_Subject_JoinGroup"].Value,
-                            EmailData = new EmailData()
+                            try
                             {
-                                ReturnURL = callbackUrl,
-                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
-                                GroupName = groupName,
-                                InvitingEmail = await GetUserEmail()
+                                await SendInviteEmailAsync(email);
+                                successList.Add(email);
                             }
-                        };
-
-                        // Send email
-                        var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
-                        if (response.IsSuccessStatusCode)
-                        {
-                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
-                            await _groupUserInviteListGrid.RefreshDataAsync();
-                            StateHasChanged();
+                            catch (Exception emailEx)
+                            {
+                                Logger.LogWarning(emailEx, "Invite created but email send failed for {Email}.", email);
+                                emailFailedList.Add(email);
+                            }
                         }
                         else
                         {
-                            // Handle failure (e.g., show an error message)
-                            var error = await response.Content.ReadAsStringAsync();
-                            throw new ApplicationException($"Error sending invite: {error}");
+                            Logger.LogError("Invite save failed for {Email}: {Error}", email, vmGroupUserInvite.ViewModelErrorText);
+                            failedList.Add(email);
                         }
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.LogError(ex, "Error processing invite for {Email}.", email);
+                        failedList.Add(email);
+                    }
+                }
 
-                    });
-                }
-                else
+                if (successList.Count > 0)
+                    TNS.ShowSuccess(string.Format(Localizer["Members_InviteResultSuccess"], successList.Count));
+                if (emailFailedList.Count > 0)
+                    TNS.ShowWarning(string.Format(Localizer["Members_InviteResultEmailFailed"], string.Join(", ", emailFailedList)));
+                if (alreadyMemberList.Count > 0)
+                    TNS.ShowWarning(string.Format(Localizer["Members_InviteResultAlreadyMember"], string.Join(", ", alreadyMemberList)));
+                if (failedList.Count > 0)
+                    TNS.ShowError(string.Format(Localizer["Members_InviteResultFailed"], string.Join(", ", failedList)));
+                if (duplicatesRemoved > 0)
+                    TNS.ShowInfo(string.Format(Localizer["Members_DuplicateEmailsRemoved"], duplicatesRemoved));
+
+                if (successList.Count > 0 || emailFailedList.Count > 0)
                 {
-                    Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
-                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    // Update the full invite list so next pre-check is accurate
+                    foreach (var email in successList.Concat(emailFailedList))
+                        _allInviteEmails.Add(email);
+
+                    _bulkEmailInput = string.Empty;
+                    _invalidEmails = [];
+                    await _groupUserInviteListGrid.RefreshDataAsync();
+                    await JS.InvokeVoidAsync("hideBootstrapModal", "callMemberWithEmailModal");
                 }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
-                await InvokeAsync(() =>
-                {
-                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
-                });
             }
             finally
             {
                 _isLoading = false;
+                _inviteProgressText = string.Empty;
                 StateHasChanged();
             }
         }
 
         /// <summary>
-        /// 
+        /// Re-sends an invitation to an existing pending invite email.
         /// </summary>
-        /// <param name="entryEmail"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
         private async Task ReSendInvite(string entryEmail)
         {
             _isLoading = true;
+            StateHasChanged();
             try
             {
                 await vmGroupUserInvite.RefreshAsync(() => groupUserInvitePortal.CreateAsync());
@@ -261,67 +394,33 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 if (vmGroupUserInvite.Model.TGroupKey.Equals(Guid.Empty))
                 {
                     Logger.LogError("Group does not exist");
-                    TNS.ShowError("Group does not exist");
+                    TNS.ShowError(Localizer["Error_GroupDoesNotExist"]);
                     return;
                 }
                 vmGroupUserInvite.Model.Email = entryEmail;
 
                 await vmGroupUserInvite.SaveAsync();
 
-
                 if (vmGroupUserInvite.Exception == null)
                 {
                     Logger.LogInformation("GroupUserInvite saved successfully.");
-
-
-                    await InvokeAsync(async () =>
-                    {
-                        // Generate email confirmation token
-                        var callbackUrl = $"{NavigationManagerInstance.BaseUri}administrator/groups?joinGroupId={GroupKey}";
-                        var groupName = currentGroup != null ? currentGroup.Name : string.Empty;
-
-                        var request = new
-                        {
-                            Email = vmGroupUserInvite.Model.Email,
-                            Subject = Localizer["Email_Subject_JoinGroup"].Value,
-                            EmailData = new EmailData()
-                            {
-                                ReturnURL = callbackUrl,
-                                IconURL = $"{NavigationManagerInstance.BaseUri}assets/{EnvironmentPath}images/logo.png",
-                                GroupName = groupName,
-                                InvitingEmail = await GetUserEmail()
-                            }
-                        };
-
-                        // Send email
-                        var response = await Http.PostAsJsonAsync($"{NavigationManagerInstance.BaseUri}api/Account/invite", request);
-                        if (response.IsSuccessStatusCode)
-                        {
-                            TNS.ShowSuccess($"Invitation sent to {vmGroupUserInvite.Model.Email}");
-                            await _groupUserInviteListGrid.RefreshDataAsync();
-                            StateHasChanged();
-                        }
-                        else
-                        {
-                            // Handle failure (e.g., show an error message)
-                            var error = await response.Content.ReadAsStringAsync();
-                            throw new ApplicationException($"Error sending invite: {error}");
-                        }
-
-                    });
+                    await SendInviteEmailAsync(entryEmail);
+                    TNS.ShowSuccess(string.Format(Localizer["Success_InvitationResent"], entryEmail));
+                    await _groupUserInviteListGrid.RefreshDataAsync();
+                    StateHasChanged();
                 }
                 else
                 {
                     Logger.LogError("Unable to send invitation: {ErrorText}", vmGroupUserInvite.ViewModelErrorText);
-                    TNS.ShowError($"Unable to send invitation: {vmGroupUserInvite.ViewModelErrorText}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitation"], vmGroupUserInvite.ViewModelErrorText));
                 }
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "Error sending invite to {TargetEmail} with {ErrorObject}.", vmGroupUserInvite.Model.Email, ex);
+                Logger.LogError(ex, "Error sending invite to {TargetEmail}.", entryEmail);
                 await InvokeAsync(() =>
                 {
-                    TNS.ShowError($"Unable to send invitation to email {vmGroupUserInvite.Model.Email}, {ex.Message}");
+                    TNS.ShowError(string.Format(Localizer["Error_UnableToSendInvitationToEmail"], entryEmail, ex.Message));
                 });
             }
             finally
@@ -332,13 +431,29 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         }
 
         /// <summary>
-        /// 
+        /// Checks if the bulk invite button should be enabled based on parsed email input.
         /// </summary>
         private void CheckIfButtonEnabled()
         {
-            _isButtonEnabled = string.IsNullOrEmpty(vmGroupUserInvite.GetPropertyInfo(() => vmGroupUserInvite.Model.Email).ErrorText);
-        }
+            var (valid, invalid, duplicatesRemoved) = ParseEmails(_bulkEmailInput);
+            _invalidEmails = invalid;
+            _duplicatesRemoved = duplicatesRemoved;
+            _totalEmailsParsed = valid.Count + invalid.Count + duplicatesRemoved;
 
+            // Check which valid emails are already in the group
+            var existingMemberEmails = new HashSet<string>(
+                listUsersByGroupId.Select(u => u.Email),
+                StringComparer.OrdinalIgnoreCase);
+            var existingInviteEmails = _allInviteEmails;
+
+            _alreadyInGroupEmails = valid.Where(e => existingMemberEmails.Contains(e) || existingInviteEmails.Contains(e)).ToList();
+            _alreadyInGroupCount = _alreadyInGroupEmails.Count;
+            var newEmails = valid.Where(e => !existingMemberEmails.Contains(e) && !existingInviteEmails.Contains(e)).ToList();
+            _newEmailsCount = newEmails.Count;
+            _newEmailsPreview = string.Join("\n", newEmails);
+            _willBeInvitedCount = Math.Min(_newEmailsCount, MaxBulkEmails);
+            _isButtonEnabled = _willBeInvitedCount > 0;
+        }
 
     }
 }
