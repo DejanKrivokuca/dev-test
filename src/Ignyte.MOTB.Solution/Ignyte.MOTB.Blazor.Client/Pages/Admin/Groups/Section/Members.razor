@@ -4,6 +4,7 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.BusinessLayer.GroupUserInvites
 @using Ignyte.MOTB.BusinessLayer.Users
+@using Ignyte.MOTB.BusinessLayer.GroupToUsers
 
 @inherits CustomComponentBase
 @inject IJSRuntime JS
@@ -11,6 +12,9 @@
 @inject IDataPortal<UserList> userListPortal
 
 @inject IDataPortal<Group> groupPortal
+
+@inject IDataPortal<GroupMemberRemovalInfo> groupMemberRemovalInfoPortal
+@inject IDataPortal<GroupToUser> groupToUserDeletePortal
 
 @inject IDataPortal<GroupUserInviteList> groupUserInviteListPortal
 @inject IDataPortal<GroupUserInvite> groupUserInvitePortal
@@ -66,6 +70,7 @@ else
                                     <th scope="col">@Localizer["Table_FavoriteTeam"]</th>
                                     <th scope="col">@Localizer["Table_MostPickedTeam"]</th>
                                     <th scope="col">@Localizer["Table_DateJoined"]</th>
+                                    <th scope="col"></th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -78,7 +83,16 @@ else
                                         <td>N/A</td>
                                         <td>N/A</td>
                                         <td>@(user.DateJoined?.ToString("MM/dd/yyyy") ?? "-")</td>
-
+                                        @if (user.Id != currentGroup?.LeaderTIdentityUserId)
+                                        {
+                                            <td class="text-center">
+                                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td></td>
+                                        }
                                     </tr>
                                 }
                                 </tbody>
@@ -304,6 +318,14 @@ else
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    @if (user.Id != currentGroup?.LeaderTIdentityUserId)
+                                                    {
+                                                        <div class="team-details-inner-list-total-section">
+                                                            <div class="join-group-table-btn">
+                                                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
+                                                            </div>
+                                                        </div>
+                                                    }
                                                 </div>
                                             </div>
                                         </div>
@@ -390,4 +412,49 @@ else
             </div>
         </div>
     </div>
+
+    @if (_showRemoveModal && _memberToRemove != null)
+    {
+        <!-- Remove Member Confirmation Modal -->
+        <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header modal-header-blue">
+                        <div class="modal-title">
+                            <h5>@Localizer["Group_ConfirmRemoveMemberTitle"]</h5>
+                        </div>
+                        <button type="button" class="close" @onclick="CancelRemoveMember" aria-label="Close">
+                            <span aria-hidden="true"><i class="fa fa-times fa-2x"></i></span>
+                        </button>
+                    </div>
+                    <div class="modal-body body-page-color">
+                        <p>@string.Format(Localizer["Group_ConfirmRemoveMemberMessage"], _memberToRemove.Username)</p>
+
+                        @if (_removalInfo != null && _removalInfo.HasData)
+                        {
+                            <div class="alert alert-warning">
+                                <p class="fw-bold mb-2">@Localizer["Group_RemovalConsequences"]</p>
+                                <ul class="mb-0">
+                                    <li>@string.Format(Localizer["Group_RemovalEntries"], _removalInfo.TotalEntryCount, _removalInfo.TraditionalEntryCount, _removalInfo.FantasyEntryCount, _removalInfo.RandomPickEntryCount)</li>
+                                    <li>@string.Format(Localizer["Group_RemovalLeaderboardRecords"], _removalInfo.LeaderboardRecordCount)</li>
+                                </ul>
+                            </div>
+                        }
+
+                        <p class="text-danger fw-bold">@Localizer["Group_RemovalIrreversible"]</p>
+                    </div>
+                    <div class="modal-footer body-page-color">
+                        <button type="button" class="btn btn-secondary" @onclick="CancelRemoveMember">@Localizer["Button_Close"]</button>
+                        <button type="button" class="btn btn-danger" @onclick="ConfirmRemoveMemberAsync" disabled="@_isLoading">
+                            @if (_isLoading)
+                            {
+                                <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                            }
+                            @Localizer["Button_RemoveMember"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }

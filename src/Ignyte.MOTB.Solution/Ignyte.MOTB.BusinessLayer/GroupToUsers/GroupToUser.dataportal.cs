@@ -51,5 +51,11 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToUsers
             TGroupKey = data.TGroupKey;
             TIdentityUserId = data.TIdentityUserId;
         }
+
+        [Delete]
+        private async Task DeleteMemberAsync(Guid groupKey, Guid userId, [Inject] IGroupToUserDal dal)
+        {
+            await dal.DeleteMemberFromGroupAsync(groupKey, userId);
+        }
     }
 }

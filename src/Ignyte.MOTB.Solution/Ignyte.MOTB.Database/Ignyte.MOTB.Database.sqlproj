@@ -1132,6 +1132,10 @@
     <Build Include="dbo\Stored Procedures\gsp_TTournamentToTeam_SelectAllByForeignKeyTConferenceKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TTournamentToTeam_DeleteAllByForeignKeyTConferenceKey.sql" />
     <Build Include="dbo\Stored Procedures\gsp_TTournament_SelectOneWithTPaymentRecordsUsingTTournamentKey.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectAllCountByField.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectAllCountByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectByPredict.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectByPredictPaged.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />

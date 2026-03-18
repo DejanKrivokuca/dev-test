@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using Microsoft.JSInterop;
 using Ignyte.MOTB.BusinessLayer.Groups;
 using Ignyte.MOTB.BusinessLayer.GroupUserInvites;
+using Ignyte.MOTB.BusinessLayer.GroupToUsers;
 using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.GroupUserInvites.Query;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -41,6 +42,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
         private bool _isModalLoading = true;
         private int _totalCount = 0;
         private bool _isLeader = false;
+
+        // Remove member fields
+        private User? _memberToRemove;
+        private GroupMemberRemovalInfo? _removalInfo;
+        private bool _showRemoveModal;
 
         // Bulk invite fields
         private string _bulkEmailInput = string.Empty;
@@ -455,5 +461,77 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
             _isButtonEnabled = _willBeInvitedCount > 0;
         }
 
+        /// <summary>
+        /// Initiates the member removal flow by fetching pre-delete info and showing the confirmation modal.
+        /// </summary>
+        private async Task RemoveMemberAsync(User user)
+        {
+            _memberToRemove = user;
+            _isLoading = true;
+            StateHasChanged();
+
+            try
+            {
+                _removalInfo = await groupMemberRemovalInfoPortal.FetchAsync(GroupKey ?? Guid.Empty, user.Id);
+                _showRemoveModal = true;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to fetch removal info for user {UserId}.", user.Id);
+                TNS.ShowError(Localizer["Error_DataFetchFailed"]);
+                _memberToRemove = null;
+            }
+            finally
+            {
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// Executes the member removal after user confirms.
+        /// </summary>
+        private async Task ConfirmRemoveMemberAsync()
+        {
+            if (_memberToRemove == null || GroupKey == null) return;
+
+            _isLoading = true;
+            StateHasChanged();
+
+            try
+            {
+                await groupToUserDeletePortal.DeleteAsync(GroupKey.Value, _memberToRemove.Id);
+                TNS.ShowSuccess(Localizer["Success_MemberRemoved"]);
+
+                // Refresh member list
+                listUsersByGroupId = (await userListPortal.FetchAsync(GroupKey)).ToList();
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to remove member {UserId} from group {GroupKey}.", _memberToRemove.Id, GroupKey);
+                if (ex.Message.Contains("leader", StringComparison.OrdinalIgnoreCase))
+                    TNS.ShowError(Localizer["Error_CannotRemoveLeader"]);
+                else
+                    TNS.ShowError(ex.Message);
+            }
+            finally
+            {
+                _showRemoveModal = false;
+                _memberToRemove = null;
+                _removalInfo = null;
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// Cancels the member removal dialog.
+        /// </summary>
+        private void CancelRemoveMember()
+        {
+            _showRemoveModal = false;
+            _memberToRemove = null;
+            _removalInfo = null;
+        }
     }
 }

@@ -4524,4 +4524,31 @@
   <data name="Members_NewInvitesPreview" xml:space="preserve">
     <value>Novi pozivi će se pojaviti ovde...</value>
   </data>
+  <data name="Button_RemoveMember" xml:space="preserve">
+    <value>Ukloni</value>
+  </data>
+  <data name="Group_ConfirmRemoveMemberTitle" xml:space="preserve">
+    <value>Ukloni člana</value>
+  </data>
+  <data name="Group_ConfirmRemoveMemberMessage" xml:space="preserve">
+    <value>Da li ste sigurni da želite da uklonite {0} iz ove grupe?</value>
+  </data>
+  <data name="Group_RemovalConsequences" xml:space="preserve">
+    <value>Sledeći podaci će biti trajno obrisani:</value>
+  </data>
+  <data name="Group_RemovalEntries" xml:space="preserve">
+    <value>Unosi: {0} (Tradicionalni: {1}, Fantazi: {2}, Nasumični izbor: {3})</value>
+  </data>
+  <data name="Group_RemovalLeaderboardRecords" xml:space="preserve">
+    <value>Zapisi na rang listi: {0}</value>
+  </data>
+  <data name="Group_RemovalIrreversible" xml:space="preserve">
+    <value>Ova radnja se ne može poništiti.</value>
+  </data>
+  <data name="Success_MemberRemoved" xml:space="preserve">
+    <value>Član je uspešno uklonjen iz grupe.</value>
+  </data>
+  <data name="Error_CannotRemoveLeader" xml:space="preserve">
+    <value>Vođa grupe ne može biti uklonjen.</value>
+  </data>
 </root>

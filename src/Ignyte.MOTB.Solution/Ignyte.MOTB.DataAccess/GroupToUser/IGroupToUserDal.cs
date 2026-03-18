@@ -10,5 +10,7 @@ namespace Ignyte.MOTB.DataAccess.GroupToUsers
         Task<GroupToUserDTO> InsertAsync(GroupToUserDTO groupToUser);
         List<GroupToUserDTO> Fetch(string nameFilter);
         List<GroupToUserDTO> FetchByUserId(Guid userId);
+        Task<GroupMemberRemovalInfoDTO> GetMemberRemovalInfoAsync(Guid groupKey, Guid userId);
+        Task<bool> DeleteMemberFromGroupAsync(Guid groupKey, Guid userId);
     }
 }

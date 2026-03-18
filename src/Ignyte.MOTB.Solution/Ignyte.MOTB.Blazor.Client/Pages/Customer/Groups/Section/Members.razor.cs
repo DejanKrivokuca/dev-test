@@ -1,5 +1,7 @@
 ﻿using Ignyte.MOTB.Blazor.Client.Components;
 using Ignyte.MOTB.BusinessLayer.GroupUserInvites;
+using Ignyte.MOTB.BusinessLayer.GroupToUsers;
+using Ignyte.MOTB.BusinessLayer.Users;
 using Ignyte.MOTB.DataAccess.GroupUserInvites.Query;
 using Ignyte.MOTB.DataAccess.PaymentRecords;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
@@ -63,6 +65,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         private string _newEmailsPreview = string.Empty;
         private int _willBeInvitedCount;
         private HashSet<string> _allInviteEmails = new(StringComparer.OrdinalIgnoreCase);
+
+        // Remove member fields
+        private User? _memberToRemove;
+        private GroupMemberRemovalInfo? _removalInfo;
+        private bool _showRemoveModal;
 
         private bool IsInteractive { get; set; }
         private PricingOptionsCreateEditComponent? PricingRef { get; set; }
@@ -815,7 +822,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <returns></returns>
         private bool IsOneTimeFee()
@@ -823,6 +830,81 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
 
             bool hasOneTimeFeeTournaments = _paidTournamentList is { Count: > 0 };
             return hasOneTimeFeeTournaments && vmGroup.Model is { IsSubscriptionActive: false };
+        }
+
+        /// <summary>
+        /// Initiates the member removal flow by fetching pre-delete info and showing the confirmation modal.
+        /// </summary>
+        private async Task RemoveMemberAsync(User user)
+        {
+            _memberToRemove = user;
+            _isLoading = true;
+            StateHasChanged();
+
+            try
+            {
+                _removalInfo = await groupMemberRemovalInfoPortal.FetchAsync(GroupKey ?? Guid.Empty, user.Id);
+                _showRemoveModal = true;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to fetch removal info for user {UserId}.", user.Id);
+                TNS.ShowError(Localizer["Error_DataFetchFailed"]);
+                _memberToRemove = null;
+            }
+            finally
+            {
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// Executes the member removal after user confirms.
+        /// </summary>
+        private async Task ConfirmRemoveMemberAsync()
+        {
+            if (_memberToRemove == null || GroupKey == null) return;
+
+            _isLoading = true;
+            StateHasChanged();
+
+            try
+            {
+                await groupToUserDeletePortal.DeleteAsync(GroupKey.Value, _memberToRemove.Id);
+                TNS.ShowSuccess(Localizer["Success_MemberRemoved"]);
+                Logger.LogInformation( "Member removed {UserId} from group {GroupKey}.", _memberToRemove.Id, GroupKey);
+
+                // Refresh member list
+                await vmUserList.RefreshAsync(() => userListPortal.FetchAsync(GroupKey));
+                GroupMembersCount = vmUserList.Model?.Count ?? 0;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Failed to remove member {UserId} from group {GroupKey}.", _memberToRemove.Id, GroupKey);
+                if (ex.Message.Contains("leader", StringComparison.OrdinalIgnoreCase))
+                    TNS.ShowError(Localizer["Error_CannotRemoveLeader"]);
+                else
+                    TNS.ShowError(ex.Message);
+            }
+            finally
+            {
+                _showRemoveModal = false;
+                _memberToRemove = null;
+                _removalInfo = null;
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+
+        /// <summary>
+        /// Cancels the member removal dialog.
+        /// </summary>
+        private void CancelRemoveMember()
+        {
+            _showRemoveModal = false;
+            _memberToRemove = null;
+            _removalInfo = null;
         }
     }
 }

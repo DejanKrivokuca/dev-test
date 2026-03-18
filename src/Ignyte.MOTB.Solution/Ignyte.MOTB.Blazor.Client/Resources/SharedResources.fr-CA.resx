@@ -4524,4 +4524,31 @@
   <data name="Members_NewInvitesPreview" xml:space="preserve">
     <value>Les nouvelles invitations apparaîtront ici...</value>
   </data>
+  <data name="Button_RemoveMember" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Group_ConfirmRemoveMemberTitle" xml:space="preserve">
+    <value>Retirer le membre</value>
+  </data>
+  <data name="Group_ConfirmRemoveMemberMessage" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir retirer {0} de ce groupe?</value>
+  </data>
+  <data name="Group_RemovalConsequences" xml:space="preserve">
+    <value>Les données suivantes seront définitivement supprimées :</value>
+  </data>
+  <data name="Group_RemovalEntries" xml:space="preserve">
+    <value>Entrées : {0} (Traditionnel : {1}, Fantaisie : {2}, Sélection aléatoire : {3})</value>
+  </data>
+  <data name="Group_RemovalLeaderboardRecords" xml:space="preserve">
+    <value>Enregistrements du classement : {0}</value>
+  </data>
+  <data name="Group_RemovalIrreversible" xml:space="preserve">
+    <value>Cette action ne peut pas être annulée.</value>
+  </data>
+  <data name="Success_MemberRemoved" xml:space="preserve">
+    <value>Le membre a été retiré avec succès du groupe.</value>
+  </data>
+  <data name="Error_CannotRemoveLeader" xml:space="preserve">
+    <value>Le leader du groupe ne peut pas être retiré.</value>
+  </data>
 </root>

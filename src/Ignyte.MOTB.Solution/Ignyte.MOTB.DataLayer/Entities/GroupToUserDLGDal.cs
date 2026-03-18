@@ -92,6 +92,195 @@ namespace Ignyte.MOTB.DataLayer.Entities
         /// </summary>
         /// <param name="groupToUser"></param>
         /// <returns></returns>
+        /// <summary>
+        /// Gets pre-delete information for a member removal confirmation dialog.
+        /// Counts all entries, leaderboard records, and invites that will be deleted.
+        /// </summary>
+        public async Task<GroupMemberRemovalInfoDTO> GetMemberRemovalInfoAsync(Guid groupKey, Guid userId)
+        {
+            var info = new GroupMemberRemovalInfoDTO();
+
+            var groupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupKey));
+
+            foreach (var gtt in groupToTournaments)
+            {
+                var gttKey = gtt.Key ?? Guid.Empty;
+
+                // Count Traditional entries
+                var tradEntries = TTraditionalEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                info.TraditionalEntryCount += tradEntries.Count();
+
+                foreach (var entry in tradEntries)
+                {
+                    var lrs = TLeaderboardRecord.SelectAllByForeignKeyTTraditionalEntryKey(entry.Key);
+                    info.LeaderboardRecordCount += lrs.Count();
+                }
+
+                // Count Fantasy entries
+                var fantasyEntries = TFantasyEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                info.FantasyEntryCount += fantasyEntries.Count();
+
+                foreach (var entry in fantasyEntries)
+                {
+                    var lrs = TLeaderboardRecord.SelectAllByForeignKeyTFantasyEntryKey(entry.Key);
+                    info.LeaderboardRecordCount += lrs.Count();
+                }
+
+                // Count RandomPick entries
+                var rpEntries = TRandomPickEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                info.RandomPickEntryCount += rpEntries.Count();
+
+                foreach (var entry in rpEntries)
+                {
+                    var lrs = TLeaderboardRecord.SelectAllByForeignKeyTRandomPickEntryKey(entry.Key);
+                    info.LeaderboardRecordCount += lrs.Count();
+                }
+            }
+
+            // Count invites for this user in this group
+            var dbUser = await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(userId));
+            if (dbUser != null)
+            {
+                var invites = await TGroupUserInvite.SelectAllAsync(builder => builder
+                    .Where(TGroupUserInviteFields.Email, Operator.Equal, dbUser.Email)
+                    .And(TGroupUserInviteFields.TGroupKey, Operator.Equal, groupKey));
+                info.InviteCount = invites.Count();
+            }
+
+            return info;
+        }
+
+        /// <summary>
+        /// Deletes a member from a group with full cascade delete of all related data.
+        /// FK-safe delete order: LeaderboardRecordPerRound → LeaderboardRecord → FantasyDraftedTeam →
+        /// TGame → Entry → TBracket → GroupUserInvite → GroupToUser.
+        /// After deletion, recalculates leaderboard for affected tournaments.
+        /// </summary>
+        public async Task<bool> DeleteMemberFromGroupAsync(Guid groupKey, Guid userId)
+        {
+            // Validate: cannot remove the group leader
+            var dbGroup = TGroup.SelectOne(new TGroupPrimaryKey(groupKey));
+            if (dbGroup == null)
+                throw new InvalidOperationException("Group not found.");
+            if (dbGroup.LeaderTIdentityUserId == userId)
+                throw new InvalidOperationException("The group leader cannot be removed.");
+
+            TransactionHelper.BeginTransaction();
+            try
+            {
+                var masterBracketKeys = new HashSet<Guid>();
+                var groupToTournaments = await TGroupToTournament.SelectAllByForeignKeyTGroupKeyAsync(new TGroupPrimaryKey(groupKey));
+
+                foreach (var gtt in groupToTournaments)
+                {
+                    var gttKey = gtt.Key ?? Guid.Empty;
+
+                    // Collect master bracket key for leaderboard recalculation
+                    var tournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(gtt.TTournamentKey));
+                    if (tournament != null)
+                        masterBracketKeys.Add(tournament.MasterTBracketKey);
+
+                    // --- Traditional entries ---
+                    // Note: SelectByPredict (sync) disposes its DatabaseHelper after returning.
+                    // Instance DeleteAsync() would fail with NullReferenceException on CurrentConnection.
+                    // Use static delete methods instead — they create a fresh DatabaseHelper that picks up the transaction.
+                    var tradEntries = TTraditionalEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                    foreach (var entry in tradEntries)
+                    {
+                        var entryKey = entry.Key;
+                        var bracketKey = entry.TBracketKey;
+
+                        // Delete leaderboard records (per-round first, then record)
+                        var lrs = TLeaderboardRecord.SelectAllByForeignKeyTTraditionalEntryKey(entryKey);
+                        foreach (var lr in lrs)
+                        {
+                            await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(lr.Key);
+                            await TLeaderboardRecord.DeleteAsync(lr.Key);
+                        }
+
+                        // Delete games under the entry's bracket
+                        await TGame.DeleteAllByForeignKeyTBracketKeyAsync(new TBracketPrimaryKey(bracketKey));
+
+                        // Delete the entry (static method — creates fresh DH with transaction)
+                        await TTraditionalEntry.DeleteAsync(new TTraditionalEntryPrimaryKey(entryKey));
+
+                        // Delete the entry's bracket (now safe after entry + games removed)
+                        await TBracket.DeleteAsync(new TBracketPrimaryKey(bracketKey));
+                    }
+
+                    // --- Fantasy entries ---
+                    var fantasyEntries = TFantasyEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                    foreach (var entry in fantasyEntries)
+                    {
+                        var entryKey = entry.Key;
+
+                        // Delete leaderboard records (per-round first, then record)
+                        var lrs = TLeaderboardRecord.SelectAllByForeignKeyTFantasyEntryKey(entryKey);
+                        foreach (var lr in lrs)
+                        {
+                            await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(lr.Key);
+                            await TLeaderboardRecord.DeleteAsync(lr.Key);
+                        }
+
+                        // Delete drafted teams
+                        await TFantasyDraftedTeam.DeleteAllByForeignKeyTFantasyEntryKeyAsync(new TFantasyEntryPrimaryKey(entryKey));
+
+                        // Delete the entry (static method)
+                        await TFantasyEntry.DeleteAsync(new TFantasyEntryPrimaryKey(entryKey));
+                    }
+
+                    // --- RandomPick entries ---
+                    var rpEntries = TRandomPickEntry.SelectByPredict($"[TIdentityUserId]='{userId}' AND [TGroupToTournamentKey]='{gttKey}'");
+                    foreach (var entry in rpEntries)
+                    {
+                        var entryKey = entry.Key;
+
+                        // Delete leaderboard records (per-round first, then record)
+                        var lrs = TLeaderboardRecord.SelectAllByForeignKeyTRandomPickEntryKey(entryKey);
+                        foreach (var lr in lrs)
+                        {
+                            await TLeaderboardRecordPerRound.DeleteAllByForeignKeyTLeaderboardRecordKeyAsync(lr.Key);
+                            await TLeaderboardRecord.DeleteAsync(lr.Key);
+                        }
+
+                        // Delete the entry (static method)
+                        await TRandomPickEntry.DeleteAsync(new TRandomPickEntryPrimaryKey(entryKey));
+                    }
+                }
+
+                // Delete invites for this user in this group
+                var dbUser = await TIdentityUser.SelectOneAsync(new TIdentityUserPrimaryKey(userId));
+                if (dbUser != null)
+                {
+                    var invites = await TGroupUserInvite.SelectAllAsync(builder => builder
+                        .Where(TGroupUserInviteFields.Email, Operator.Equal, dbUser.Email)
+                        .And(TGroupUserInviteFields.TGroupKey, Operator.Equal, groupKey));
+                    foreach (var invite in invites)
+                    {
+                        await TGroupUserInvite.DeleteAsync(new TGroupUserInvitePrimaryKey(invite.Key));
+                    }
+                }
+
+                // Delete the membership record
+                await TGroupToUser.DeleteOneByUQ_TGroupToUser_TGroupKeyTUserKeyAsync(groupKey, userId);
+
+                // Recalculate leaderboard for all affected tournaments
+                foreach (var masterBracketKey in masterBracketKeys)
+                {
+                    await TBracket.RecalculatePoints(masterBracketKey);
+                }
+
+                TransactionHelper.CommitTransaction();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                TransactionHelper.RollbackTransaction();
+                _logger.LogError("DeleteMemberFromGroupAsync failed for GroupKey={GroupKey}, UserId={UserId}: {Exception}", groupKey, userId, ex);
+                throw;
+            }
+        }
+
         public async Task<GroupToUserDTO> InsertAsync(GroupToUserDTO groupToUser)
         {
             // Check subscription expiration before allowing member add
