@@ -183,6 +183,9 @@
   <data name="Common_Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
   <data name="Common_Details" xml:space="preserve">
     <value>Details</value>
   </data>
@@ -2912,6 +2915,12 @@
   </data>
   <data name="Entry_Tooltip_DeleteEntry" xml:space="preserve">
     <value>Delete Entry</value>
+  </data>
+  <data name="Entry_DeleteConfirmation" xml:space="preserve">
+    <value>Are You Sure?</value>
+  </data>
+  <data name="Entry_ConfirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
   </data>
   <data name="Entry_Tooltip_ViewEntryDetails" xml:space="preserve">
     <value>View Entry Details</value>

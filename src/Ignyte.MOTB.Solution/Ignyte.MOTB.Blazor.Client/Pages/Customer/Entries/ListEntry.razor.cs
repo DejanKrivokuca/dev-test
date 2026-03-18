@@ -52,6 +52,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         private string? _modalEntryName;
         private List<string> _modalExtraWinners = new();
 
+        // For delete confirmation
+        private bool _isDeleteConfirmVisible;
+        private Entry? _entryToDelete;
+        private bool _confirmDelete;
+        private bool _deleteDisabled = true;
+
 
         public ListEntry()
         {
@@ -355,8 +361,36 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
             _pagination.ItemsPerPage = newPageSize;
         }
 
+        private void ConfirmDeleteEntry(Entry? entry)
+        {
+            if (entry == null) return;
+            _entryToDelete = entry;
+            _confirmDelete = false;
+            _deleteDisabled = true;
+            _isDeleteConfirmVisible = true;
+        }
+
+        private void OnDeleteRadioChange(ChangeEventArgs e)
+        {
+            _confirmDelete = e.Value?.ToString() == "true";
+            _deleteDisabled = !_confirmDelete;
+        }
+
+        private void CancelDelete()
+        {
+            _isDeleteConfirmVisible = false;
+            _entryToDelete = null;
+        }
+
+        private async Task ConfirmDelete()
+        {
+            _isDeleteConfirmVisible = false;
+            await DeleteEntry(_entryToDelete);
+            _entryToDelete = null;
+        }
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="entry"></param>
         /// <returns></returns>

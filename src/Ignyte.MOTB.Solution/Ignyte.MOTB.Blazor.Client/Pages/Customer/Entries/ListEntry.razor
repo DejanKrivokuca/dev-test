@@ -146,7 +146,7 @@ else
                                         @if (IsEditAllowed(entry))
                                         {
                                             <button type="button" class="btn btn-outline-primary m-1 rounded-3" @onclick="@(() => EditEntry(entry))" title="@Localizer["Entry_Tooltip_EditEntry"]">@Localizer["Button_Edit"]</button>
-                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => DeleteEntry(entry))" title="@Localizer["Entry_Tooltip_DeleteEntry"]">@Localizer["Button_Delete"]</button>
+                                            <button type="button" class="btn btn-outline-danger m-1 rounded-3" @onclick="@(() => ConfirmDeleteEntry(entry))" title="@Localizer["Entry_Tooltip_DeleteEntry"]">@Localizer["Button_Delete"]</button>
                                         }
                                         else
                                         {
@@ -183,10 +183,61 @@ else
                                     <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@CloseWinnersModal">@Localizer["Button_Close"]</TelerikButton>
                                 </DialogButtons>
                             </TelerikDialog>
+
                         </div>
                     </div>
                 </div>
             </div>
         </section>
     </TelerikRootComponent>
+
+    @* Confirmation modal for entry delete *@
+    <div class="modal confirm-delete-modal fade @(_isDeleteConfirmVisible ? "show d-block" : "")" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteEntryModalLabel" aria-hidden="@(!_isDeleteConfirmVisible)">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-blue">
+                    <div class="modal-title" id="confirmDeleteEntryModalLabel">
+                        <h5><i class="fa-regular fa-triangle-exclamation me-2"></i>@Localizer["Entry_ConfirmDelete"]</h5>
+                    </div>
+                    <button type="button" class="close" @onclick="CancelDelete" aria-label="@Localizer["Button_Close"]">
+                        <span aria-hidden="true">
+                            <i class="fa fa-times fa-2x"></i>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <div class="text-center">
+                        <h4 class="c-dark mb-3">@Localizer["Entry_DeleteConfirmation"]</h4>
+                        <div class="py-3 form-check-group">
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="deleteEntry" name="confirmDeleteEntry" value="true" @onchange="OnDeleteRadioChange" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="deleteEntry">@Localizer["Common_Yes"]</label>
+                            </div>
+                            <div class="form-check d-inline-block px-3">
+                                <input class="form-check-input-lg align-text-top cursor-pointer" type="radio" id="notDeleteEntry" name="confirmDeleteEntry" value="false" @onchange="OnDeleteRadioChange" checked="@(!_confirmDelete)" />
+                                <label class="form-check-label text-uppercase cursor-pointer" for="notDeleteEntry">@Localizer["Common_No"]</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center all-buttons-min-w-120">
+                    <button type="button"
+                            class="btn btn-danger px-4"
+                            disabled="@_deleteDisabled"
+                            @onclick="@ConfirmDelete">
+                        @Localizer["Button_Delete"]
+                    </button>
+                    <button type="button"
+                            class="btn btn-success px-4"
+                            @onclick="@CancelDelete">
+                        @Localizer["Button_Cancel"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (_isDeleteConfirmVisible)
+    {
+        <div class="modal-backdrop fade show"></div>
+    }
 }
