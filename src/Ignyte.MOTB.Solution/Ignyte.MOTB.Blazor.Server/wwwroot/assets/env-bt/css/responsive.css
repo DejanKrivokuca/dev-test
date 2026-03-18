@@ -2061,7 +2061,6 @@
     }
 
     .group-dashboard-chatbox-left-side-contact {
-        background: #fff;
         border-radius: 9px;
         box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
         height: auto;
@@ -2072,7 +2071,6 @@
         align-items: center;
         justify-content: space-between;
         padding: 22px 22px;
-        background: #DFE1ED;
         border-radius: 9px 9px 0px 0px;
     }
 

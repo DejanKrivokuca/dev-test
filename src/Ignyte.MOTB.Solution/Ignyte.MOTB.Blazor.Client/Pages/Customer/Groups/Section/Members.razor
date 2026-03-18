@@ -167,7 +167,7 @@ else
     {
         <!-- Modal -->
         <div class="modal modal-create-new-entry subscription-free-pricing-options-modal fade" id="callMemberWithEmailModal" tabindex="-1" role="dialog" aria-labelledby="callMemberWithEmailModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header modal-header-blue">
                         <div class="modal-title" id="callMemberWithEmailModalLabel">
@@ -227,7 +227,7 @@ else
                             @if (!_isModalLoading)
                             {
                                 <div class="row align-content-center w-100">
-                                    <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
+                                    <div class="col-12 mx-auto mb-3">
                                         <div class="group-name-short-name-field-input-label">
                                             <label for="">@Localizer["Auth_Email"]<span class="red-color">*</span></label>
                                             <textarea @bind="_bulkEmailInput"
@@ -235,25 +235,41 @@ else
                                                       @bind:after="CheckIfButtonEnabled"
                                                       rows="6"
                                                       class="form-control"
-                                                      style="resize: vertical; min-height: 120px;"
+                                                      style="resize: vertical; min-height: 200px;"
                                                       placeholder="@Localizer["Members_BulkEmailPlaceholder"]"
                                                       disabled="@(!(GroupMembersCount < GroupMaxFreeMembers))">
                                             </textarea>
                                             @if (_totalEmailsParsed > 0)
                                             {
-                                                <div class="mt-2 small d-flex flex-wrap gap-1 align-items-baseline">
-                                                    <span class="text-muted">@Localizer["Members_SummaryTotal"]: @_totalEmailsParsed</span>
+                                                <div class="row badges-mw-133 mt-2 mb-0" style="white-space: nowrap;">
+                                                    <div class="col my-1 text-center">
+                                                        <span class="badge text-bg-secondary">
+                                                            <span class="py-1 d-inline-block">@Localizer["Members_SummaryTotal"]: @_totalEmailsParsed</span>
+                                                        </span>
+                                                    </div>
                                                     @if (_duplicatesRemoved > 0)
                                                     {
-                                                        <span class="text-primary">| @string.Format(Localizer["Members_SummaryDuplicates"], _duplicatesRemoved)</span>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-primary">
+                                                                <span class="py-1 d-inline-block">@string.Format(Localizer["Members_SummaryDuplicates"], _duplicatesRemoved)</span>
+                                                            </span>
+                                                        </div>
                                                     }
                                                     @if (_alreadyInGroupCount > 0)
                                                     {
-                                                        <span class="text-warning fw-bold">| @string.Format(Localizer["Members_SummaryAlreadyInGroup"], _alreadyInGroupCount)</span>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-warning">
+                                                                <span class="py-1 d-inline-block">@string.Format(Localizer["Members_SummaryAlreadyInGroup"], _alreadyInGroupCount)</span>
+                                                        </span>
+                                                        </div>
                                                     }
                                                     @if (_newEmailsCount > 0)
                                                     {
-                                                        <span class="text-success">| @string.Format(Localizer["Members_SummaryNewInvites"], _newEmailsCount)</span>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-success">
+                                                                <span class="py-1 d-inline-block">@string.Format(Localizer["Members_SummaryNewInvites"], _newEmailsCount)</span>
+                                                            </span>
+                                                        </div>
                                                     }
                                                 </div>
                                             }
@@ -268,14 +284,15 @@ else
                                                 <div class="text-info mt-1">@_inviteProgressText</div>
                                             }
                                         </div>
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-lg px-3 px-md-4 mt-2 w-100"
-                                            @onclick="@SendBulkInvite"
-                                            title="@Localizer["Button_InviteMember"]"
-                                            disabled="@(!_isButtonEnabled || !(GroupMembersCount < GroupMaxFreeMembers) || _isLoading)">
-                                            @Localizer["Button_InviteMembers"]
-                                        </button>
+                                        <div class="text-center mt-3">
+                                            <button type="button"
+                                                    class="btn btn-primary btn-lg px-3 px-md-4 px-lg-5 w-100-down-sm"
+                                                    @onclick="@SendBulkInvite"
+                                                    title="@Localizer["Button_InviteMember"]"
+                                                    disabled="@(!_isButtonEnabled || !(GroupMembersCount < GroupMaxFreeMembers) || _isLoading)">
+                                                @Localizer["Button_InviteMembers"]
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             }
@@ -287,7 +304,7 @@ else
                             @if (!_isModalLoading)
                             {
                                 <div class="row align-content-center w-100">
-                                    <div class="col-12 col-md-8 col-lg-6 mx-auto mb-3">
+                                    <div class="col-12 mx-auto mb-3">
                                         <div class="group-name-short-name-field-input-label">
                                             <label for="">@Localizer["Auth_Email"]<span class="red-color">*</span></label>
                                             <textarea @bind="_bulkEmailInput"
@@ -295,44 +312,52 @@ else
                                                       @bind:after="CheckIfButtonEnabled"
                                                       rows="6"
                                                       class="form-control"
-                                                      style="resize: vertical; min-height: 120px;"
+                                                      style="resize: vertical; min-height: 200px;"
                                                       placeholder="@Localizer["Members_BulkEmailPlaceholder"]">
                                             </textarea>
                                             @if (_totalEmailsParsed > 0)
                                             {
-                                                <table class="table table-sm table-borderless mt-2 mb-0 small" style="width: auto; white-space: nowrap;">
-                                                    <tbody>
-                                                        <tr>
-                                                            <td class="text-muted pe-2 py-1">@Localizer["Members_SummaryTotal"]</td>
-                                                            <td class="text-muted py-1">@_totalEmailsParsed</td>
-                                                        </tr>
+                                                <div class="row badges-mw-133 mt-2 mb-0" style="white-space: nowrap;">
+                                                    <div class="col my-1 text-center">
+                                                        <span class="badge text-bg-secondary">
+                                                            <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryTotal"]</span>
+                                                            <span class="py-1 d-inline-block">@_totalEmailsParsed</span>
+                                                        </span>
+                                                        </div>
                                                         @if (_newEmailsCount > 0)
                                                         {
-                                                            <tr>
-                                                                <td class="text-success pe-2 py-1">@Localizer["Members_SummaryNewInvites_Label"]</td>
-                                                                <td class="text-success py-1">@_newEmailsCount</td>
-                                                            </tr>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-success">
+                                                                <span class="pe-2 py-1 d-inline-block d-inline-block">@Localizer["Members_SummaryNewInvites_Label"]</span>
+                                                                <span class="py-1 d-inline-block">@_newEmailsCount</span>
+                                                            </span>
+                                                            </div>
                                                         }
                                                         @if (_alreadyInGroupCount > 0)
                                                         {
-                                                            <tr>
-                                                                <td class="pe-2 py-1" style="color: #d68910;">@Localizer["Members_SummaryAlreadyInGroup_Label"]</td>
-                                                                <td class="py-1" style="color: #d68910;">@_alreadyInGroupCount</td>
-                                                            </tr>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-warning">
+                                                                <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryAlreadyInGroup_Label"]</span>
+                                                                <span class="py-1 d-inline-block">@_alreadyInGroupCount</span>
+                                                            </span>
+                                                            </div>
                                                         }
                                                         @if (_duplicatesRemoved > 0)
                                                         {
-                                                            <tr>
-                                                                <td class="text-primary pe-2 py-1">@Localizer["Members_SummaryDuplicates_Label"]</td>
-                                                                <td class="text-primary py-1">@_duplicatesRemoved</td>
-                                                            </tr>
+                                                        <div class="col my-1 text-center">
+                                                            <span class="badge text-bg-primary">
+                                                                <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryDuplicates_Label"]</span>
+                                                                <span class="py-1 d-inline-block">@_duplicatesRemoved</span>
+                                                            </span>
+                                                            </div>
                                                         }
-                                                        <tr>
-                                                            <td class="fw-bold pe-2 py-1" style="border-top: 1px solid #dee2e6;">@Localizer["Members_SummaryWillBeInvited"]</td>
-                                                            <td class="fw-bold py-1" style="border-top: 1px solid #dee2e6;">@_willBeInvitedCount</td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                                    <div class="col my-1 text-center">
+                                                        <span class="badge text-bg-dark">
+                                                            <span class="fw-bold pe-2 py-1 d-inline-block">@Localizer["Members_SummaryWillBeInvited"]</span>
+                                                            <span class="fw-bold py-1 d-inline-block">@_willBeInvitedCount</span>
+                                                        </span>
+                                                        </div>
+                                                </div>
                                             }
                                             @if (_invalidEmails.Count > 0)
                                             {
@@ -345,14 +370,15 @@ else
                                                 <div class="text-info mt-1">@_inviteProgressText</div>
                                             }
                                         </div>
-                                        <button
-                                            type="button"
-                                            class="btn btn-primary btn-lg px-3 px-md-4 mt-2 w-100"
-                                            @onclick="@SendBulkInvite"
-                                            title="@Localizer["Button_InviteMember"]"
-                                            disabled="@(!_isButtonEnabled || _isLoading)">
-                                            @Localizer["Button_InviteMembers"]
-                                        </button>
+                                        <div class="text-center mt-3">
+                                            <button type="button"
+                                                    class="btn btn-primary btn-lg px-3 px-md-4 px-lg-5 w-100-down-sm"
+                                                    @onclick="@SendBulkInvite"
+                                                    title="@Localizer["Button_InviteMember"]"
+                                                    disabled="@(!_isButtonEnabled || _isLoading)">
+                                                @Localizer["Button_InviteMembers"]
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             }
