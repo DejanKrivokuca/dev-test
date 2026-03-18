@@ -448,6 +448,27 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 predict = AppendCondition(predict, dbWhere);
             }
 
+            if (queryPageObject.GroupIsPublicSearchTerm != null)
+            {
+                if (queryPageObject.CurrentUserIdSearchTerm != null && queryPageObject.CurrentUserIdSearchTerm != Guid.Empty)
+                {
+                    // Show public groups OR private groups where the user is a member or the leader
+                    var dbWhere =
+                        $"([{VGroupToTournamentViewFields.IsPublic}] = '{queryPageObject.GroupIsPublicSearchTerm}' OR " +
+                        $"[{VGroupToTournamentViewFields.TGroupKey}] IN " +
+                        $"(SELECT [{TGroupToUserFields.TGroupKey}] FROM {TGroupToUser.TableName} " +
+                        $"WHERE [{TGroupToUserFields.TIdentityUserId}] = '{queryPageObject.CurrentUserIdSearchTerm}') OR " +
+                        $"[{VGroupToTournamentViewFields.LeaderTIdentityUserId}] = '{queryPageObject.CurrentUserIdSearchTerm}')";
+                    predict = AppendCondition(predict, dbWhere);
+                }
+                else
+                {
+                    var dbWhere =
+                        $"[{VGroupToTournamentViewFields.IsPublic}] = '{queryPageObject.GroupIsPublicSearchTerm}'";
+                    predict = AppendCondition(predict, dbWhere);
+                }
+            }
+
             if (queryPageObject.TournamentKeySearchTerm != Guid.Empty)
             {
                 var dbWhere =

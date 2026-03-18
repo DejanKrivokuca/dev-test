@@ -1791,6 +1791,9 @@
   <data name="Customer_Loading_GroupList" xml:space="preserve">
     <value>Loading Group List...</value>
   </data>
+  <data name="Customer_Groups_NoTournamentNote" xml:space="preserve">
+    <value>Groups with no tournament joined are not listed.</value>
+  </data>
   <data name="Customer_Loading_GroupApp" xml:space="preserve">
     <value>Loading Group App...</value>
   </data>

@@ -162,7 +162,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                 var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
                     SortBy = string.Empty,
-                    GroupIsSystemSearchTerm = false
+                    GroupIsSystemSearchTerm = false,
+                    GroupIsPublicSearchTerm = true
                 };
 
                 string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);
@@ -191,6 +192,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
                     GroupNameSearchTerm = _groupNameDebounceString.Filter.Trim(),
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
                     GroupIsSystemSearchTerm = false,
+                    GroupIsPublicSearchTerm = true,
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
                     TournamentKeySearchTerm = _tournamentIdFilter,
                 };

@@ -47,6 +47,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
 
         public bool IsInteractive { get; set; }
 
+        private Guid _currentUserId = Guid.Empty;
         private Guid _gameTypeIdFilter = Guid.Empty;
         private Guid? _tournamentIdFilter = Guid.Empty;
         private string? _initialTournamentName;
@@ -148,10 +149,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
             if (localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive)
             {
                 IsInteractive = true;
+                _currentUserId = await GetUserId();
                 var mainCriteriaView = new GroupToTournamentViewListQueryPageObject()
                 {
                     SortBy = string.Empty,
                     GroupIsSystemSearchTerm = false,
+                    GroupIsPublicSearchTerm = true,
+                    CurrentUserIdSearchTerm = _currentUserId
                 };
 
                 string mainViewJsonData = JsonConvert.SerializeObject(mainCriteriaView);
@@ -214,8 +218,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     }
                 }
 
-                var currentUserId = await GetUserId();
-                _listGroupsForCurrentUser = (await groupListPortal.FetchAsync(currentUserId)).ToList();
+                _listGroupsForCurrentUser = (await groupListPortal.FetchAsync(_currentUserId)).ToList();
                 _listGameTypes = (await gameTypeListPortal.FetchAsync()).ToList().Select(g => new GameTypeFilter() { Key = g.Key, Name = g.Name }).ToList();
                 var gameTypeAll = new GameTypeFilter() { Key = Guid.Empty, Name = "All" };
                 _listGameTypes.Insert(0, gameTypeAll);
@@ -301,7 +304,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     TournamentNameSearchTerm = _tournamentNameDebounceString.Filter.Trim(),
                     GameTypeKeySearchTerm = _gameTypeIdFilter,
                     TournamentKeySearchTerm = _tournamentIdFilter,
-                    GroupIsSystemSearchTerm = false
+                    GroupIsSystemSearchTerm = false,
+                    GroupIsPublicSearchTerm = true,
+                    CurrentUserIdSearchTerm = _currentUserId
                 };
 
                 string jsonData = JsonConvert.SerializeObject(queryPageObject);

@@ -1791,6 +1791,9 @@
   <data name="Customer_Loading_GroupList" xml:space="preserve">
     <value>Chargement de la liste des groupes...</value>
   </data>
+  <data name="Customer_Groups_NoTournamentNote" xml:space="preserve">
+    <value>Les groupes sans tournoi rejoint ne sont pas affichés.</value>
+  </data>
   <data name="Customer_Loading_GroupApp" xml:space="preserve">
     <value>Chargement de l’application du groupe...</value>
   </data>
