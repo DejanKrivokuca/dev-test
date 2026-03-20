@@ -397,7 +397,7 @@ public class DataSyncDal(TournamentCollectorDbContext tcDb) : IDataSyncDal
 
         // Get bracket keys from season tournaments
         var seasonTournaments = motbTournaments.Where(t => t.Year == seasonYear).ToList();
-        var bracketKeys = seasonTournaments.Select(t => t.MasterTBracketKey).Distinct().ToList();
+        var masterBracketKeys = seasonTournaments.Select(t => t.MasterTBracketKey).Distinct().ToList();
 
         // Collect MOTB team keys that appear in TC games
         var relevantTeamKeys = new HashSet<Guid>();
@@ -411,9 +411,9 @@ public class DataSyncDal(TournamentCollectorDbContext tcDb) : IDataSyncDal
 
         // Load MOTB games by bracket keys, then filter in-memory for relevant teams
         var allMotbGames = new List<TGame>();
-        if (relevantTeamKeys.Count > 0 && bracketKeys.Count > 0)
+        if (relevantTeamKeys.Count > 0 && masterBracketKeys.Count > 0)
         {
-            var bracketKeyList = string.Join(",", bracketKeys.Select(k => $"'{k}'"));
+            var bracketKeyList = string.Join(",", masterBracketKeys.Select(k => $"'{k}'"));
             var results = await TGame.SelectByPredictAsync($"TBracketKey IN ({bracketKeyList})");
             allMotbGames.AddRange(results.Where(g =>
                 g.Team1TTeamKey.HasValue && relevantTeamKeys.Contains(g.Team1TTeamKey.Value) &&
@@ -444,6 +444,7 @@ public class DataSyncDal(TournamentCollectorDbContext tcDb) : IDataSyncDal
         }
 
         int updated = 0, skipped = 0;
+        var updatedBracketKeys = new HashSet<Guid>();
 
         foreach (var tcGame in tcGames)
         {
@@ -482,7 +483,7 @@ public class DataSyncDal(TournamentCollectorDbContext tcDb) : IDataSyncDal
                     freshGame.Source = "TournamentCollector";
                     await freshGame.UpdateAsync();
                     updated++;
-
+                    updatedBracketKeys.Add(motbGame.TBracketKey);
                     // Propagate winner to next-round game
                     if (mappedWinnerKey.HasValue)
                     {
@@ -531,12 +532,32 @@ public class DataSyncDal(TournamentCollectorDbContext tcDb) : IDataSyncDal
             }
         }
 
+        // Recalculate leaderboard points only for master brackets that had game updates
+        if (updatedBracketKeys.Count > 0)
+        {
+            await RecalculateLeaderboardsAsync(
+                updatedBracketKeys,
+                key => TBracket.RecalculatePoints(key));
+        }
+
         return new SyncResultDTO
         {
             InsertedCount = 0,
             UpdatedCount = updated,
             Message = $"Games sync complete. Updated: {updated}, Skipped (no MOTB match): {skipped}."
         };
+    }
+
+    internal static async Task RecalculateLeaderboardsAsync(
+        HashSet<Guid> updatedBracketKeys,
+        Func<Guid, Task<int>> recalculateFunc)
+    {
+        foreach (var bracketKey in updatedBracketKeys)
+        {
+            var calcResult = await recalculateFunc(bracketKey);
+            if (calcResult > 0)
+                throw new Exception($"Leaderboard calculation failed for bracket {bracketKey}. Error code {calcResult}");
+        }
     }
 
     #endregion
