@@ -8222,6 +8222,55 @@ html body .check-blue, html body div .check-blue, .check-blue {
     border: solid 3px blue !important;
 }
 
+.info-block {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+    .info-block [class^="text-"], .info-block [class*="text-"] {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .info-block.danger {
+        color: var(--bs-danger);
+    }
+
+.emphasized-text {
+    font-weight: 500;
+    color: var(--bs-dark);
+    font-size:1.15rem;
+}
+
+.modal-alert-block.alert-warning {
+    background-color: #fff9e5;
+    color: #373a3d;
+}
+
+.modal-alert-block .emphasized-text.subtitle {
+    font-size: 1.05rem;
+}
+
+
+.modal-alert-block ul {
+    list-style: disc;
+    padding-left: 15px;
+    margin: 10px 0;
+}
+
+.modal-alert-block ul li {
+    margin-bottom: 8px;
+}
+
+    .modal-alert-block ul li:last-child {
+        margin-bottom: 0;
+    }
+
+    .modal-alert-block ul li::marker {
+        color: var(--bs-danger);
+    }
+
 .custom-dropdown {
     border-color: #dcdde3;
     background-color: #fff;
@@ -8656,7 +8705,7 @@ ul.blue-dot {
 }
 
 .rounded-6 {
-    border-radius: 1rem !important
+    border-radius: 1rem !important;
 }
 
 .min-w-110 {
@@ -9128,30 +9177,39 @@ ul.blue-dot {
     font-size: 1.75rem;
 }
 
-.modal-header-blue {
+.modal-header-blue, .modal-header-default {
     background-color: #008cd6;
     color: #fff;
 }
 
     .modal-header-blue .modal-title h4,
-    .modal-header-blue .modal-title h5 {
+    .modal-header-blue .modal-title h5,
+    .modal-header-default .modal-title h4,
+    .modal-header-default .modal-title h5 {
         color: #fff;
     }
 
-    .modal-header-blue .modal-title h5 {
+    .modal-header-blue .modal-title h5,
+    .modal-header-default .modal-title h5 {
         color: rgba(255,255,255,0.75);
     }
 
-    .modal-header-blue .close {
+    .modal-header-blue .close,
+    .modal-header-default .close {
         background-color: transparent;
         transition: all 0.2s ease-in-out;
         color: rgba(255,255,255,1);
     }
 
-        .modal-header-blue .close:hover {
+        .modal-header-blue .close:hover,
+        .modal-header-default .close:hover {
             background-color: transparent;
             color: rgba(255,255,255,0.5);
         }
+
+    .modal-header-default.modal-header-danger {
+        background-color: var(--bs-danger);
+    }
 
 .modal-create-new-entry .modal-body {
     padding: 0;

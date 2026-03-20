@@ -419,7 +419,7 @@ else
         <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
-                    <div class="modal-header modal-header-blue">
+                    <div class="modal-header modal-header-default modal-header-danger">
                         <div class="modal-title">
                             <h5>@Localizer["Group_ConfirmRemoveMemberTitle"]</h5>
                         </div>
@@ -428,24 +428,29 @@ else
                         </button>
                     </div>
                     <div class="modal-body body-page-color">
-                        <p>@string.Format(Localizer["Group_ConfirmRemoveMemberMessage"], _memberToRemove.Username)</p>
+                        <p class="emphasized-text fw-bold text-center mb-4 mt-2">@string.Format(Localizer["Group_ConfirmRemoveMemberMessage"], _memberToRemove.Username)</p>
 
                         @if (_removalInfo != null && _removalInfo.HasData)
                         {
-                            <div class="alert alert-warning">
-                                <p class="fw-bold mb-2">@Localizer["Group_RemovalConsequences"]</p>
-                                <ul class="mb-0">
+                            <div class="alert alert-warning modal-alert-block">
+                                <p class="emphasized-text subtitle mb-2">@Localizer["Group_RemovalConsequences"]</p>
+                                <ul>
                                     <li>@string.Format(Localizer["Group_RemovalEntries"], _removalInfo.TotalEntryCount, _removalInfo.TraditionalEntryCount, _removalInfo.FantasyEntryCount, _removalInfo.RandomPickEntryCount)</li>
                                     <li>@string.Format(Localizer["Group_RemovalLeaderboardRecords"], _removalInfo.LeaderboardRecordCount)</li>
                                 </ul>
                             </div>
                         }
 
-                        <p class="text-danger fw-bold">@Localizer["Group_RemovalIrreversible"]</p>
+                        @* danger block *@
+                        <div class="info-block danger">
+                            <i class="fa-solid fa-triangle-exclamation fs-2"></i>
+                            <p class="text-danger">@Localizer["Group_RemovalIrreversible"]</p>
+                        </div>
+
                     </div>
-                    <div class="modal-footer body-page-color">
-                        <button type="button" class="btn btn-secondary" @onclick="CancelRemoveMember">@Localizer["Button_Close"]</button>
-                        <button type="button" class="btn btn-danger" @onclick="ConfirmRemoveMemberAsync" disabled="@_isLoading">
+                    <div class="modal-footer body-page-color text-center justify-content-center">
+                        <button type="button" class="btn btn-secondary min-w-120" @onclick="CancelRemoveMember">@Localizer["Button_Close"]</button>
+                        <button type="button" class="btn btn-danger min-w-120" @onclick="ConfirmRemoveMemberAsync" disabled="@_isLoading">
                             @if (_isLoading)
                             {
                                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>

@@ -66,7 +66,7 @@
 else if (vmGroupUserInviteList.Model == null ||
          vmPaymentRecordListForGroup.Model == null ||
          vmGroup.Model == null ||
-         vmUserList.Model == null )
+         vmUserList.Model == null)
 {
     <StaticText>
         <h4>
@@ -85,41 +85,41 @@ else
                         <div class="active-tournaments-table-section">
                             <table class="table table-bordered individual-group-table">
                                 <thead>
-                                <tr>
-                                    <th scope="col">@Localizer["Table_Player"]</th>
-                                    <th scope="col">@Localizer["Table_Name"]</th>
-                                    <th scope="col">@Localizer["Table_BestFinish"]</th>
-                                    <th scope="col">@Localizer["Table_FavoriteTeam"]</th>
-                                    <th scope="col">@Localizer["Table_MostPickedTeam"]</th>
-                                    <th scope="col">@Localizer["Table_DateJoined"]</th>
-                                    @if (_isLeader)
-                                    {
-                                        <th scope="col"></th>
-                                    }
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach (var user in vmUserList.Model)
-                                {
-                                    <tr style="vertical-align: middle;">
-                                        <td>@user.Username</td>
-                                        <td>@user.FirstName @user.LastName</td>
-                                        <td>N/A</td>
-                                        <td>N/A</td>
-                                        <td>N/A</td>
-                                        <td>@(user.DateJoined?.ToString("MM/dd/yyyy") ?? "-")</td>
-                                        @if (_isLeader && user.Id != vmGroup.Model?.LeaderTIdentityUserId)
+                                    <tr>
+                                        <th scope="col">@Localizer["Table_Player"]</th>
+                                        <th scope="col">@Localizer["Table_Name"]</th>
+                                        <th scope="col">@Localizer["Table_BestFinish"]</th>
+                                        <th scope="col">@Localizer["Table_FavoriteTeam"]</th>
+                                        <th scope="col">@Localizer["Table_MostPickedTeam"]</th>
+                                        <th scope="col">@Localizer["Table_DateJoined"]</th>
+                                        @if (_isLeader)
                                         {
-                                            <td class="text-center">
-                                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
-                                            </td>
-                                        }
-                                        else if (_isLeader)
-                                        {
-                                            <td></td>
+                                            <th scope="col"></th>
                                         }
                                     </tr>
-                                }
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in vmUserList.Model)
+                                    {
+                                        <tr style="vertical-align: middle;">
+                                            <td>@user.Username</td>
+                                            <td>@user.FirstName @user.LastName</td>
+                                            <td>N/A</td>
+                                            <td>N/A</td>
+                                            <td>N/A</td>
+                                            <td>@(user.DateJoined?.ToString("MM/dd/yyyy") ?? "-")</td>
+                                            @if (_isLeader && user.Id != vmGroup.Model?.LeaderTIdentityUserId)
+                                            {
+                                                <td class="text-center">
+                                                    <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
+                                                </td>
+                                            }
+                                            else if (_isLeader)
+                                            {
+                                                <td></td>
+                                            }
+                                        </tr>
+                                    }
                                 </tbody>
                             </table>
                         </div>
@@ -142,11 +142,11 @@ else
                                     <h5>@Localizer["Section_Pending"]</h5>
                                 </div>
                                 <QuickGrid ItemsProvider="@_groupUserInviteListProvider" class="table table-bordered individual-group-table" Pagination="@_pagination" @ref="_groupUserInviteListGrid">
-                                    <PropertyColumn Property="@(p => p.Email)" Title="@Localizer["Table_EmailAddress"]" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="@Localizer["Table_LastInvited"]" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="@Localizer["Table_NumberOfInvites"]" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="@Localizer["Table_IsAccepted"]" class="align-middle text-start name-width" Sortable="true"/>
-                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="@Localizer["Table_DateOfAcceptance"]" class="align-middle text-start name-width" Sortable="true"/>
+                                    <PropertyColumn Property="@(p => p.Email)" Title="@Localizer["Table_EmailAddress"]" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.InvitationDate)" Title="@Localizer["Table_LastInvited"]" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.TotalNumber)" Title="@Localizer["Table_NumberOfInvites"]" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.IsAccepted)" Title="@Localizer["Table_IsAccepted"]" class="align-middle text-start name-width" Sortable="true" />
+                                    <PropertyColumn Property="@(p => p.DateAccepted)" Title="@Localizer["Table_DateOfAcceptance"]" class="align-middle text-start name-width" Sortable="true" />
                                     <TemplateColumn Context="entry" class="text-center multi-button-rounded">
                                         @if (CanInviteNewMembers())
                                         {
@@ -171,7 +171,7 @@ else
                                         }
                                     </TemplateColumn>
                                 </QuickGrid>
-                                <Paginator State="@_pagination"/>
+                                <Paginator State="@_pagination" />
                             </div>
                         }
                     </div>
@@ -222,12 +222,11 @@ else
                                                 </div>
                                             }
                                         </div>
-                                        <PricingOptionsCreateEditComponent
-                                            @ref="@PricingRef"
-                                            GroupKey="@GroupKey"
-                                            IsFreeOption="true"
-                                            PricingChanged="OnPricingChanged"
-                                            ValidSelectionChanged="OnValidSelectionChanged">
+                                        <PricingOptionsCreateEditComponent @ref="@PricingRef"
+                                                                           GroupKey="@GroupKey"
+                                                                           IsFreeOption="true"
+                                                                           PricingChanged="OnPricingChanged"
+                                                                           ValidSelectionChanged="OnValidSelectionChanged">
                                         </PricingOptionsCreateEditComponent>
                                         <div>@Localizer["Members_OptionalUntilLimit"]</div>
                                         <div class="col-md-12">
@@ -255,7 +254,7 @@ else
                                                       style="resize: vertical; min-height: 200px;"
                                                       placeholder="@Localizer["Members_BulkEmailPlaceholder"]"
                                                       disabled="@(!(GroupMembersCount < GroupMaxFreeMembers))">
-                                            </textarea>
+                                                            </textarea>
                                             @if (_totalEmailsParsed > 0)
                                             {
                                                 <div class="row badges-mw-133 mt-2 mb-0" style="white-space: nowrap;">
@@ -277,7 +276,7 @@ else
                                                         <div class="col my-1 text-center">
                                                             <span class="badge text-bg-warning">
                                                                 <span class="py-1 d-inline-block">@string.Format(Localizer["Members_SummaryAlreadyInGroup"], _alreadyInGroupCount)</span>
-                                                        </span>
+                                                            </span>
                                                         </div>
                                                     }
                                                     @if (_newEmailsCount > 0)
@@ -331,7 +330,7 @@ else
                                                       class="form-control"
                                                       style="resize: vertical; min-height: 200px;"
                                                       placeholder="@Localizer["Members_BulkEmailPlaceholder"]">
-                                            </textarea>
+                                                            </textarea>
                                             @if (_totalEmailsParsed > 0)
                                             {
                                                 <div class="row badges-mw-133 mt-2 mb-0" style="white-space: nowrap;">
@@ -340,40 +339,40 @@ else
                                                             <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryTotal"]</span>
                                                             <span class="py-1 d-inline-block">@_totalEmailsParsed</span>
                                                         </span>
-                                                        </div>
-                                                        @if (_newEmailsCount > 0)
-                                                        {
+                                                    </div>
+                                                    @if (_newEmailsCount > 0)
+                                                    {
                                                         <div class="col my-1 text-center">
                                                             <span class="badge text-bg-success">
                                                                 <span class="pe-2 py-1 d-inline-block d-inline-block">@Localizer["Members_SummaryNewInvites_Label"]</span>
                                                                 <span class="py-1 d-inline-block">@_newEmailsCount</span>
                                                             </span>
-                                                            </div>
-                                                        }
-                                                        @if (_alreadyInGroupCount > 0)
-                                                        {
+                                                        </div>
+                                                    }
+                                                    @if (_alreadyInGroupCount > 0)
+                                                    {
                                                         <div class="col my-1 text-center">
                                                             <span class="badge text-bg-warning">
                                                                 <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryAlreadyInGroup_Label"]</span>
                                                                 <span class="py-1 d-inline-block">@_alreadyInGroupCount</span>
                                                             </span>
-                                                            </div>
-                                                        }
-                                                        @if (_duplicatesRemoved > 0)
-                                                        {
+                                                        </div>
+                                                    }
+                                                    @if (_duplicatesRemoved > 0)
+                                                    {
                                                         <div class="col my-1 text-center">
                                                             <span class="badge text-bg-primary">
                                                                 <span class="pe-2 py-1 d-inline-block">@Localizer["Members_SummaryDuplicates_Label"]</span>
                                                                 <span class="py-1 d-inline-block">@_duplicatesRemoved</span>
                                                             </span>
-                                                            </div>
-                                                        }
+                                                        </div>
+                                                    }
                                                     <div class="col my-1 text-center">
                                                         <span class="badge text-bg-dark">
                                                             <span class="fw-bold pe-2 py-1 d-inline-block">@Localizer["Members_SummaryWillBeInvited"]</span>
                                                             <span class="fw-bold py-1 d-inline-block">@_willBeInvitedCount</span>
                                                         </span>
-                                                        </div>
+                                                    </div>
                                                 </div>
                                             }
                                             @if (_invalidEmails.Count > 0)
@@ -597,10 +596,10 @@ else
                                         }
                                     }
                                 </ul>
-                                <Paginator State="@_pagination"/>
+                                <Paginator State="@_pagination" />
                             </div>
                         }
-                    </div >
+                    </div>
                 </div>
             </div>
         </div>
@@ -612,7 +611,7 @@ else
         <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
-                    <div class="modal-header modal-header-blue">
+                    <div class="modal-header modal-header-default modal-header-danger">
                         <div class="modal-title">
                             <h5>@Localizer["Group_ConfirmRemoveMemberTitle"]</h5>
                         </div>
@@ -621,24 +620,30 @@ else
                         </button>
                     </div>
                     <div class="modal-body body-page-color">
-                        <p>@string.Format(Localizer["Group_ConfirmRemoveMemberMessage"], _memberToRemove.Username)</p>
+                        <p class="emphasized-text fw-bold text-center mb-4 mt-2">@string.Format(Localizer["Group_ConfirmRemoveMemberMessage"], _memberToRemove.Username)</p>
 
                         @if (_removalInfo != null && _removalInfo.HasData)
                         {
-                            <div class="alert alert-warning">
-                                <p class="fw-bold mb-2">@Localizer["Group_RemovalConsequences"]</p>
-                                <ul class="mb-0">
+                            <div class="alert alert-warning modal-alert-block">
+                                <p class="emphasized-text subtitle mb-2">@Localizer["Group_RemovalConsequences"]</p>
+
+                                <ul>
                                     <li>@string.Format(Localizer["Group_RemovalEntries"], _removalInfo.TotalEntryCount, _removalInfo.TraditionalEntryCount, _removalInfo.FantasyEntryCount, _removalInfo.RandomPickEntryCount)</li>
                                     <li>@string.Format(Localizer["Group_RemovalLeaderboardRecords"], _removalInfo.LeaderboardRecordCount)</li>
                                 </ul>
                             </div>
                         }
 
-                        <p class="text-danger fw-bold">@Localizer["Group_RemovalIrreversible"]</p>
+                        @* danger block *@
+                        <div class="info-block danger">
+                            <i class="fa-solid fa-triangle-exclamation fs-2"></i>
+                            <p class="text-danger">@Localizer["Group_RemovalIrreversible"]</p>
+                        </div>
+
                     </div>
-                    <div class="modal-footer body-page-color">
-                        <button type="button" class="btn btn-secondary" @onclick="CancelRemoveMember">@Localizer["Button_Close"]</button>
-                        <button type="button" class="btn btn-danger" @onclick="ConfirmRemoveMemberAsync" disabled="@_isLoading">
+                    <div class="modal-footer body-page-color text-center justify-content-center">
+                        <button type="button" class="btn btn-secondary min-w-120" @onclick="CancelRemoveMember">@Localizer["Button_Close"]</button>
+                        <button type="button" class="btn btn-danger min-w-120" @onclick="ConfirmRemoveMemberAsync" disabled="@_isLoading">
                             @if (_isLoading)
                             {
                                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>
