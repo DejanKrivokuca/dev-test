@@ -1,0 +1,65 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Client.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@using Ignyte.MOTB.BusinessLayer.Leaderboards
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+
+@inject IDataPortal<LeaderboardList> leaderboardListPortal
+@inject IDataPortal<TournamentList> tournamentListPortal
+@inject ILogger<TopLeaderboard> Logger
+
+@inherits CustomComponentBase
+
+@if (_tournamentLeaderboards.Count > 0)
+{
+    <MainContainer>
+        <section class="player-score-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="section-title-text">
+                            <h4 class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["Public_PlayerScores"]</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="basketball-team-pts-section">
+                    <div class="row justify-content-center">
+                        @foreach (var tournament in _tournamentLeaderboards)
+                        {
+                            <div class="col-lg-4 col-md-6 wow mb-4 fadeInLeft" data-wow-delay="@tournament.Delay">
+                                <div class="basketball-team-pts-card-section">
+                                    <div class="basketball-team-pts-team-name d-flex justify-content-between align-items-start">
+                                        <h5>@tournament.TournamentName</h5>
+                                        <span class="badge rounded-pill border border-primary text-primary">@tournament.GameTypeLabel</span>
+                                    </div>
+                                    <div class="basketball-team-pts-list">
+                                        <ul>
+                                            @foreach (var entry in tournament.Entries)
+                                            {
+                                                <li>
+                                                    <div class="basketball-team-pts-list-name-section">
+                                                        <div class="basketball-team-pts-player-name-first-later" title="@entry.Username">
+                                                            <h5>@entry.Initial</h5>
+                                                        </div>
+                                                        <div class="basketball-team-pts-player-name">
+                                                            <a href="@entry.EntryViewUrl" class="text-decoration-none">
+                                                                <h5>@entry.EntryName</h5>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                    <div class="basketball-team-pts-number">
+                                                        <h5>@entry.Points</h5>
+                                                    </div>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+    </MainContainer>
+}

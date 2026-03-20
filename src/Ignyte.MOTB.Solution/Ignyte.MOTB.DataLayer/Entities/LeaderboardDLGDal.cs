@@ -756,6 +756,13 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
 
+            if (!leaderboardListQueryPageObject.TournamentKeySearchTerm.Equals(Guid.Empty) && leaderboardListQueryPageObject.TournamentKeySearchTerm != null)
+            {
+                var dbWhere =
+                    $"[TOfficialTournamentToGameTypeKey] IN (select ottgt.[Key] from TOfficialTournamentToGameType ottgt where ottgt.TTournamentKey = '{leaderboardListQueryPageObject.TournamentKeySearchTerm}')";
+                predict = AppendCondition(predict, dbWhere);
+            }
+
             if (!leaderboardListQueryPageObject.SportSearchTerm.Equals(Guid.Empty) && leaderboardListQueryPageObject.SportSearchTerm != null)
             {
                 var dbWhere =
