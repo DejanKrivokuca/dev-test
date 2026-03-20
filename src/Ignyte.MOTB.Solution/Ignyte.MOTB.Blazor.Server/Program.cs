@@ -63,6 +63,7 @@ builder.Services.AddTransient<RenderModeProvider>();
 builder.Services.AddScoped<ActiveCircuitState>();
 builder.Services.AddScoped(typeof(CircuitHandler), typeof(ActiveCircuitHandler));
 builder.Services.AddScoped<TelerikNotificationService>();
+builder.Services.AddScoped<SignupUrlService>();
 builder.Services.AddScoped<BracketStateService>();
 builder.Services.AddScoped<ISubscriptionOptionService, SubscriptionOptionService>();
 

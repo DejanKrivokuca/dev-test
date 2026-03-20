@@ -1,16 +1,18 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
+using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.WebUtilities;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
     public partial class Login : ComponentBase
     {
+        [Inject]
+        private SignupUrlService SignupUrlService { get; set; } = default!;
 
         [SupplyParameterFromForm]
         private LoginModel? loginModel { get; set; }
@@ -32,6 +34,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         [Parameter]
         [SupplyParameterFromQuery(Name = "inviteEmail")]
         public string? InviteEmail { get; set; }
+
+        private string _signupUrl = "/signup";
 
         private string? returnUrl;
         public bool IsInteractive { get; set; }
@@ -143,6 +147,8 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 {
                     returnUrl = returnUrlValues.First();
                 }
+
+                _signupUrl = SignupUrlService.GetSignupUrl();
             }
             catch (Exception ex)
             {
