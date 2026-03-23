@@ -460,13 +460,44 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
         public async Task<bool> ExistsAsync(Guid key)
         {
             return await TTournamentToTeam.ExistsAsync(new TTournamentToTeamPrimaryKey(key));
+        }
+
+        /// <summary>
+        /// Fetch tournament teams that are actually used in the master bracket's games.
+        /// Used to filter available teams for Fantasy and RandomPick entry creation.
+        /// </summary>
+        public async Task<List<TournamentToTeamDTO>> FetchByMasterBracketAsync(Guid tournamentKey)
+        {
+            try
+            {
+                var data = await TTournamentToTeam.SelectByMasterBracketAsync(tournamentKey);
+                return data.Select(row => new TournamentToTeamDTO
+                {
+                    Key = row.Key,
+                    TTournamentKey = row.TTournamentKey,
+                    TTeamKey = row.TTeamKey,
+                    TeamName = row.TeamName,
+                    TeamShortName = row.TeamShortName,
+                    TeamIcon = row.TeamIcon,
+                    Seed = row.Seed,
+                    Conference = row.Conference,
+                    OverallRecord = row.OverallRecord,
+                    ConferenceRecord = row.ConferenceRecord,
+                    FantasyValue = row.FantasyValue,
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("FetchByMasterBracketAsync failed with {ExceptionObject}", ex);
+                throw;
+            }
         }
 
         /// <summary>

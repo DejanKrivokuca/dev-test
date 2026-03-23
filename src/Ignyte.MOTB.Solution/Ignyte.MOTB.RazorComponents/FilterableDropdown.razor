@@ -1,0 +1,283 @@
+@typeparam TItem
+
+@typeparam TValue
+
+<div id="@Id"
+     class="filterable-dropdown-container"
+     @onfocusout="HandleFocusOut"
+     @onmouseleave="() => _isInComponent = false"
+     @onmouseover="() => _isInComponent = true"
+     tabindex="0"
+     role="combobox"
+     aria-haspopup="listbox"
+     aria-expanded="@_dropdownVisible">
+
+    <div class="filterable-dropdown-header @(_dropdownVisible ? "filterable-dropdown-header-active" : null) @(Disabled ? "filterable-dropdown-header-disabled" : null)"
+         @onclick="HandleHeaderClick"
+         title="@(IsValueSelected ? SelectedLabel : null)">
+        <span class="filterable-dropdown-header-content">
+            @(IsValueSelected ? SelectedLabel : Placeholder)
+        </span>
+        <div class="filterable-dropdown-actions">
+            @if (IsValueSelected && !Disabled)
+            {
+                <span class="filterable-dropdown-reset" @onclick="ResetSelection" @onclick:stopPropagation="true" aria-label="Reset">
+                    <span class="fa fa-times"></span>
+                </span>
+            }
+            <span class="filterable-dropdown-arrow" aria-hidden="true">
+                <span class="fa @(_dropdownVisible ? "fa-chevron-up" : "fa-chevron-down")"></span>
+            </span>
+        </div>
+    </div>
+
+    @if (_dropdownVisible)
+    {
+        <div class="filterable-dropdown-content @(Inline ? "filterable-dropdown-content-inline" : null)" role="listbox">
+            <div class="filterable-dropdown-search-wrapper">
+                <input class="filterable-dropdown-search-input" @bind="SearchString" @bind:event="oninput" placeholder="Filter..." aria-label="Filter" @onclick:stopPropagation="true" />
+                <button class="filterable-dropdown-clear-btn" @onclick="ClearSearch" @onclick:stopPropagation="true" aria-label="Clear">
+                    <span class="fa fa-times"></span>
+                </button>
+            </div>
+            <ul class="filterable-dropdown-list">
+                @if (FilteredItems.Any())
+                {
+                    @foreach (var item in FilteredItems)
+                    {
+                        <li @onclick="() => SelectItem(ItemKeySelector(item))"
+                            role="option"
+                            aria-selected="@IsSelected(item)">
+                            @ItemLabelSelector(item)
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="filterable-dropdown-no-results">No results found</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public required string Id { get; set; }
+    [Parameter] public ICollection<TItem> Items { get; set; } = new List<TItem>();
+    [Parameter] public Func<TItem, string> ItemKeySelector { get; set; } = default!;
+    [Parameter] public Func<TItem, string> ItemLabelSelector { get; set; } = default!;
+    [Parameter] public Func<TItem, string>? SelectedLabelSelector { get; set; }
+    [Parameter] public string Placeholder { get; set; } = "Select...";
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    [Parameter] public Func<string, TValue> ConvertToValue { get; set; } = default!;
+    [Parameter] public Func<TValue?, string> ConvertFromValue { get; set; } = default!;
+    [Parameter] public bool Disabled { get; set; } = false;
+    [Parameter] public bool Inline { get; set; } = false;
+
+    private string SearchString { get; set; } = string.Empty;
+    private bool _dropdownVisible = false;
+    private bool _isInComponent = false;
+
+    private bool IsValueSelected =>
+        typeof(TValue) == typeof(string)
+            ? !string.IsNullOrEmpty(Value as string)
+            : !EqualityComparer<TValue>.Default.Equals(Value, default);
+
+    private string SelectedLabel
+    {
+        get
+        {
+            if (!IsValueSelected) return string.Empty;
+            var selectedItem = Items.FirstOrDefault(item => ItemKeySelector(item) == ConvertFromValue(Value));
+            if (selectedItem == null) return string.Empty;
+            return SelectedLabelSelector != null ? SelectedLabelSelector(selectedItem) : ItemLabelSelector(selectedItem);
+        }
+    }
+
+    private void ClearSearch() => SearchString = string.Empty;
+
+    private IEnumerable<TItem> FilteredItems =>
+        string.IsNullOrWhiteSpace(SearchString)
+            ? Items
+            : Items.Where(item =>
+                ItemLabelSelector(item).Contains(SearchString, StringComparison.OrdinalIgnoreCase) ||
+                ItemKeySelector(item).Contains(SearchString, StringComparison.OrdinalIgnoreCase));
+
+    private void HandleHeaderClick()
+    {
+        if (!Disabled) ToggleDropdown();
+    }
+
+    private void ToggleDropdown() => _dropdownVisible = !_dropdownVisible;
+
+    private async Task ResetSelection()
+    {
+        await ValueChanged.InvokeAsync(default);
+        _dropdownVisible = false;
+        SearchString = string.Empty;
+    }
+
+    private async Task SelectItem(string selectedValue)
+    {
+        await ValueChanged.InvokeAsync(ConvertToValue(selectedValue));
+        _dropdownVisible = false;
+        SearchString = string.Empty;
+    }
+
+    private void HandleFocusOut(FocusEventArgs e)
+    {
+        if (!_isInComponent)
+            _dropdownVisible = false;
+    }
+
+    private bool IsSelected(TItem item) =>
+        ItemKeySelector(item) == ConvertFromValue(Value);
+}
+
+<style>
+    .filterable-dropdown-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .filterable-dropdown-header {
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 0 0 10px;
+        border: 1px solid #ced4da;
+        border-radius: 0.375rem;
+        background-color: #ffffff;
+        color: black;
+        cursor: pointer;
+    }
+
+    .filterable-dropdown-header-active {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        outline: 0;
+    }
+
+    .filterable-dropdown-header-disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        background-color: #e9ecef;
+        pointer-events: none;
+    }
+
+    .filterable-dropdown-header-content {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .filterable-dropdown-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-right: 10px;
+    }
+
+    .filterable-dropdown-reset {
+        color: #dc3545;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+
+    .filterable-dropdown-arrow {
+        font-size: 0.8rem;
+        color: #6c757d;
+        cursor: pointer;
+    }
+
+    .filterable-dropdown-content {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border: 1px solid #ced4da;
+        background: white;
+        z-index: 1050;
+        border-radius: 0.375rem;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        margin-top: 2px;
+    }
+
+    .filterable-dropdown-content-inline {
+        position: static;
+        box-shadow: none;
+        margin-top: 4px;
+    }
+
+    .filterable-dropdown-search-wrapper {
+        display: flex;
+        align-items: center;
+        margin: 8px;
+        border: 1px solid #ced4da;
+        border-radius: 0.25rem;
+        background: #fff;
+    }
+
+        .filterable-dropdown-search-wrapper:focus-within {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+        }
+
+    .filterable-dropdown-search-input {
+        flex: 1;
+        padding: 5px 8px;
+        font-size: 0.875rem;
+        border: none;
+        outline: none;
+        background: transparent;
+        min-width: 0;
+    }
+
+    .filterable-dropdown-clear-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: #6c757d;
+        padding: 4px 8px;
+        line-height: 1;
+    }
+
+        .filterable-dropdown-clear-btn:hover {
+            color: #dc3545;
+        }
+
+    .filterable-dropdown-list {
+        max-height: 200px;
+        overflow-y: auto;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .filterable-dropdown-list li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+            .filterable-dropdown-list li:hover {
+                background-color: #f8f9fa;
+            }
+
+            .filterable-dropdown-list li[aria-selected="true"] {
+                background-color: #e9ecef;
+                font-weight: 500;
+            }
+
+    .filterable-dropdown-no-results {
+        padding: 10px;
+        color: #6c757d;
+        text-align: center;
+        font-style: italic;
+    }
+</style>

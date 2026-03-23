@@ -1,7 +1,9 @@
+
 @page "/administrator/tournamentbrackethtml/create/{Key:guid}"
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
 @inject IStringLocalizer<SharedResources> Localizer
+@inject ILogger<TournamentBracketHTMLCreate> Logger
 @using iSolutions.TournamentBracket.SharedClasses
 @using Constants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants
 @attribute [Authorize(Roles = "Administrator")]
@@ -48,8 +50,69 @@ else
                 <button class="back-btn my-1" title="@Localizer["Tournament_BackToTournament"]" @onclick=@GoToTournament>@Localizer["Tournament_BackToTournament"]</button>
                 <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="@Localizer["Admin_Tooltip_GoToView"]" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.View))">@Localizer["Button_GoToView"]</button>
                 <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="@Localizer["Admin_Tooltip_GoToScoresWinners"]" @onclick="@(() => GoToTournamentBracketHTML(Key, BracketMode.ScoresWinners))">@Localizer["Button_GoToScoresWinners"]</button>
+                <button disabled="@_bracketSizeNotValid" class="back-btn my-1" title="@Localizer["Admin_ChangeTeam_Title"]" @onclick="@OpenChangeTeamDialog">@Localizer["Admin_ChangeTeam_Title"]</button>
                 <button disabled="@_bracketSizeNotValid" class="create-btn my-1" title="@Localizer["Admin_Tooltip_Save"]" @onclick=@SaveBracket>@Localizer["Button_Save"]</button>
             </div>
         </div>
+
+        <TelerikWindow @bind-Visible="@_isChangeTeamDialogVisible" Modal="true" Width="500px">
+            <WindowTitle>@Localizer["Admin_ChangeTeam_Title"]</WindowTitle>
+            <WindowActions>
+                @if (!_isSwapping)
+                {
+                    <WindowAction Name="Close"/>
+                }
+            </WindowActions>
+            <WindowContent>
+                @if (_isSwapping)
+                {
+                    <div class="d-flex flex-column align-items-center justify-content-center py-4 gap-2">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">@Localizer["Common_Loading"]</span>
+                        </div>
+                        <span class="text-muted">@Localizer["Admin_ChangeTeam_Swapping"]</span>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <label class="fw-bold mb-1">@Localizer["Admin_ChangeTeam_UsedTeamLabel"]</label>
+                        <FilterableDropdown TItem="TeamDropdownItem"
+                                            TValue="Guid"
+                                            Id="usedTeamDropdown"
+                                            Items="@_usedTeams"
+                                            ItemKeySelector="t => t.Key.ToString()"
+                                            ItemLabelSelector="t => t.Name"
+                                            Placeholder="@Localizer["Admin_ChangeTeam_UsedTeamPlaceholder"].Value"
+                                            Value="@(_selectedUsedTeamKey ?? Guid.Empty)"
+                                            ValueChanged="v => _selectedUsedTeamKey = v == Guid.Empty ? (Guid?)null : v"
+                                            ConvertToValue="Guid.Parse"
+                                            ConvertFromValue="v => v == Guid.Empty ? string.Empty : v.ToString()"
+                                            Disabled="@_isSwapping"
+                                            Inline="true" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="fw-bold mb-1">@Localizer["Admin_ChangeTeam_UnusedTeamLabel"]</label>
+                        <FilterableDropdown TItem="TeamDropdownItem"
+                                            TValue="Guid"
+                                            Id="unusedTeamDropdown"
+                                            Items="@_unusedTeams"
+                                            ItemKeySelector="t => t.Key.ToString()"
+                                            ItemLabelSelector="t => t.Name"
+                                            Placeholder="@Localizer["Admin_ChangeTeam_UnusedTeamPlaceholder"].Value"
+                                            Value="@(_selectedUnusedTeamKey ?? Guid.Empty)"
+                                            ValueChanged="v => _selectedUnusedTeamKey = v == Guid.Empty ? (Guid?)null : v"
+                                            ConvertToValue="Guid.Parse"
+                                            ConvertFromValue="v => v == Guid.Empty ? string.Empty : v.ToString()"
+                                            Disabled="@_isSwapping"
+                                            Inline="true" />
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                        <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@ExecuteSwapTeam" Enabled="@CanSwap">@Localizer["Button_Swap"]</TelerikButton>
+                        <TelerikButton ButtonType="ButtonType.Button" OnClick="@CloseChangeTeamDialog">@Localizer["Button_Cancel"]</TelerikButton>
+                    </div>
+                }
+            </WindowContent>
+        </TelerikWindow>
     </TelerikRootComponent>
 }

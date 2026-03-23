@@ -1101,6 +1101,8 @@
     <Build Include="dbo\Stored Procedures\gsp_TLeaderboardRecord_DeleteAllByForeignKeyTRandomPickEntryKey.sql" />
     <Build Include="dbo\Tables\TConference.sql" />
     <Build Include="dbo\Stored Procedures\usp_ImportConferenceTournaments.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTeam_SwapTeamInTournament.sql" />
+    <Build Include="dbo\Stored Procedures\usp_TTournamentToTeam_SelectByMasterBracket.sql" />
     <Build Include="dbo\Stored Procedures\usp_TConference_SelectAllCountByField.sql" />
     <Build Include="dbo\Stored Procedures\usp_TConference_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TConference_SelectByPredict.sql" />

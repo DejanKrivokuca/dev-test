@@ -288,6 +288,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Baneri</value>
   </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>[sr-Latn] Swapping teams, please wait...</value>
+  </data>
   <data name="Admin_DataSync" xml:space="preserve">
     <value>Sinhronizacija podataka</value>
   </data>
@@ -1625,6 +1628,9 @@
   </data>
   <data name="Success_DeletedFakeUsersForTournament" xml:space="preserve">
     <value>Uspešno obrisano {0} lažnih korisnika za turnir {1}</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>[sr-Latn] Team swap completed successfully.</value>
   </data>
   <data name="Error_LoadTournamentsFailed" xml:space="preserve">
     <value>Učitavanje turnira nije uspelo: {0}</value>

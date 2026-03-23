@@ -102,15 +102,12 @@ namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
         }
 
         [Fetch]
-        //private void Fetch(Guid userId, [Inject] IGroupDal dal, [Inject] IChildDataPortal<Group> portal)
-        //{
-        //    using (LoadListMode)
-        //    {
-        //        List<GroupDTO> list = dal.FetchByUserId(userId);
-        //        foreach (var item in list)
-        //            Add(portal.FetchChild(item));
-        //    }
-        //}
+        private async Task Fetch(Guid tournamentKey, string filter, [Inject] ITournamentToTeamDal dal, [Inject] IChildDataPortal<TournamentToTeam> portal)
+        {
+            var data = await dal.FetchByMasterBracketAsync(tournamentKey);
+            foreach (var item in data)
+                Add(portal.FetchChild(item));
+        }
 
         [Update]
         private void Update()

@@ -3438,6 +3438,30 @@
   <data name="Admin_Heading_BracketCreate" xml:space="preserve">
     <value>Kreiranje žreba</value>
   </data>
+  <data name="Admin_ChangeTeam_Title" xml:space="preserve">
+    <value>Promena tima</value>
+  </data>
+  <data name="Admin_ChangeTeam_UsedTeamLabel" xml:space="preserve">
+    <value>Tim u žrebu (za zamenu):</value>
+  </data>
+  <data name="Admin_ChangeTeam_UnusedTeamLabel" xml:space="preserve">
+    <value>Zamena tim (neiskorišćen):</value>
+  </data>
+  <data name="Admin_ChangeTeam_UsedTeamPlaceholder" xml:space="preserve">
+    <value>Izaberi tim za zamenu...</value>
+  </data>
+  <data name="Admin_ChangeTeam_UnusedTeamPlaceholder" xml:space="preserve">
+    <value>Izaberi zamenu...</value>
+  </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>[sr-Latn] Swapping teams, please wait...</value>
+  </data>
+  <data name="Button_Swap" xml:space="preserve">
+    <value>Zameni</value>
+  </data>
+  <data name="Error_TeamSwapFailed" xml:space="preserve">
+    <value>Zamena tima nije uspela</value>
+  </data>
   <data name="Admin_Tooltip_GoToView" xml:space="preserve">
     <value>Idi na pregled</value>
   </data>
@@ -4190,6 +4214,9 @@
   </data>
   <data name="Success_TeamSaved" xml:space="preserve">
     <value>Tim je uspešno sačuvan</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>[sr-Latn] Team swap completed successfully.</value>
   </data>
   <data name="Error_TeamDeleteFailed" xml:space="preserve">
     <value>Brisanje nije uspelo</value>

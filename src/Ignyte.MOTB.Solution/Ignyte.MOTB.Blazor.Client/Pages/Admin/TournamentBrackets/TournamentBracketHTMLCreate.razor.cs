@@ -2,6 +2,7 @@
 
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.BusinessLayer.Brackets;
+using Ignyte.MOTB.BusinessLayer.Commands;
 using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.Tournaments;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
@@ -29,8 +30,12 @@ public partial class TournamentBracketHTMLCreate : CustomComponentBase
     [Inject] protected ViewModel<BusinessLayer.Games.Game> gameVM { get; set; } = default!;
     [Inject] protected Csla.IDataPortal<Bracket> bracketPortal { get; set; } = default!;
     [Inject] protected ViewModel<Bracket> bracketViewModel { get; set; } = default!;
+    [Inject] protected Csla.IDataPortal<SwapTeamCommand> swapTeamCommandPortal { get; set; } = default!;
 
     [Parameter] public Guid? Key { get; set; }
+
+    [SupplyParameterFromQuery(Name = "swapSuccess")]
+    public bool SwapSuccess { get; set; }
 
     private Tournament? _tournament;
 
@@ -91,8 +96,18 @@ public partial class TournamentBracketHTMLCreate : CustomComponentBase
         }
     }
 
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && SwapSuccess)
+        {
+            TNS.ShowSuccess(Localizer["Success_TeamSwap"].Value);
+        }
+
+        return base.OnAfterRenderAsync(firstRender);
+    }
+
     /// <summary>
-    /// 
+    ///
     /// </summary>
     /// <returns></returns>
     private int GetBracketSize()
@@ -268,11 +283,108 @@ public partial class TournamentBracketHTMLCreate : CustomComponentBase
     }
 
     /// <summary>
-    /// 
+    ///
     /// </summary>
     private void GoToPickWinners()
     {
         if (Key == Guid.Empty) return;
         NavigationManagerInstance.NavigateTo($"/administrator/tournamentbracket/winnerselection/{Key}");
     }
+
+    #region Change Team Dialog
+
+    private bool _isChangeTeamDialogVisible;
+    private bool _isSwapping;
+    private Guid? _selectedUsedTeamKey;
+    private Guid? _selectedUnusedTeamKey;
+    private List<TeamDropdownItem> _usedTeams = new();
+    private List<TeamDropdownItem> _unusedTeams = new();
+
+    private bool CanSwap => _selectedUsedTeamKey.HasValue
+                            && _selectedUsedTeamKey != Guid.Empty
+                            && _selectedUnusedTeamKey.HasValue
+                            && _selectedUnusedTeamKey != Guid.Empty;
+
+    private void OpenChangeTeamDialog()
+    {
+        if (CurrentBracketData == null) return;
+
+        var teamsInGames = CurrentBracketData.Games
+            .SelectMany(g => new[] { g.Team1TTeamKey, g.Team2TTeamKey })
+            .Where(k => k.HasValue && k.Value != Guid.Empty)
+            .Select(k => k!.Value)
+            .ToHashSet();
+
+        _usedTeams = CurrentBracketData.Teams
+            .Where(t => teamsInGames.Contains(t.Key))
+            .OrderBy(t => t.Name)
+            .Select(t => new TeamDropdownItem { Key = t.Key, Name = t.Name })
+            .ToList();
+
+        // Unused = all tournament teams not in bracket games
+        // CurrentBracketData.Teams may already have RemoveTeamsInGames applied,
+        // so unused teams are those in the full tournament list but not in games.
+        // We need to rebuild from all tournament teams.
+        var allTeamKeys = CurrentBracketData.Teams.Select(t => t.Key).ToHashSet();
+        // Teams list includes both used and unused in Create mode before RemoveTeamsInGames
+        _unusedTeams = CurrentBracketData.Teams
+            .Where(t => !teamsInGames.Contains(t.Key))
+            .OrderBy(t => t.Name)
+            .Select(t => new TeamDropdownItem { Key = t.Key, Name = t.Name })
+            .ToList();
+
+        _selectedUsedTeamKey = null;
+        _selectedUnusedTeamKey = null;
+        _isChangeTeamDialogVisible = true;
+    }
+
+    private void CloseChangeTeamDialog()
+    {
+        if (_isSwapping) return;
+        _isChangeTeamDialogVisible = false;
+    }
+
+    private async Task ExecuteSwapTeam()
+    {
+        if (!CanSwap || _tournament == null || Key == null) return;
+
+        _isSwapping = true;
+
+        try
+        {
+            var command = await swapTeamCommandPortal.ExecuteAsync(
+                Key.Value, _selectedUsedTeamKey!.Value, _selectedUnusedTeamKey!.Value);
+
+            if (command.Success)
+            {
+                NavigationManagerInstance.NavigateTo(
+                    NavigationManagerInstance.GetUriWithQueryParameters(
+                        $"/administrator/tournamentbrackethtml/create/{Key}",
+                        new Dictionary<string, object?> { ["swapSuccess"] = true }),
+                    forceLoad: true);
+                return;
+            }
+            else
+            {
+                TNS.ShowError(Localizer["Error_TeamSwapFailed"].Value);
+                Logger.LogError("Team swap failed command not successful");
+            }
+        }
+        catch (Exception ex)
+        {
+            TNS.ShowError($"{Localizer["Error_TeamSwapFailed"].Value}: {ex.Message}");
+            Logger.LogError("Team swap failed: {ExceptionObject}", ex);
+        }
+
+        _isSwapping = false;
+        _isChangeTeamDialogVisible = false;
+    }
+
+    public class TeamDropdownItem
+    {
+        public Guid Key { get; set; }
+        public string Name { get; set; } = string.Empty;
+    }
+
+    #endregion
 }

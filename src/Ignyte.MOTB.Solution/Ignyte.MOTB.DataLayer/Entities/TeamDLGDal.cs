@@ -328,13 +328,38 @@ namespace Ignyte.MOTB.DataLayer.Entities
         }
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="key"></param>
         /// <returns></returns>
         public async Task<bool> ExistsAsync(Guid key)
         {
             return await TTeam.ExistsAsync(new TTeamPrimaryKey(key));
+        }
+
+        /// <summary>
+        /// Swap a placeholder team with the actual winner team across all tournament data
+        /// (master bracket, user brackets, fantasy drafts, random picks).
+        /// Recalculates leaderboard after swap.
+        /// </summary>
+        public async Task<bool> SwapTeamInTournamentAsync(Guid tournamentKey, Guid oldTeamKey, Guid newTeamKey)
+        {
+            // SP handles its own transaction — no DAL-level TransactionHelper to avoid
+            // double-nested transaction rollback issues.
+            var result = await TTeam.SwapTeamInTournamentAsync(tournamentKey, oldTeamKey, newTeamKey);
+
+            // Recalculate leaderboard after swap
+            var tournament = await TTournament.SelectOneAsync(new TTournamentPrimaryKey(tournamentKey));
+            if (tournament != null)
+            {
+                var calculationResult = await TBracket.RecalculatePoints(tournament.MasterTBracketKey);
+                if (calculationResult > 0)
+                {
+                    throw new Exception($"Master bracket point calculation failed. Error code {calculationResult}");
+                }
+            }
+
+            return result;
         }
 
         /// <summary>

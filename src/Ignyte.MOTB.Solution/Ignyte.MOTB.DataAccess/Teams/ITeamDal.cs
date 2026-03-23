@@ -25,6 +25,8 @@ namespace Ignyte.MOTB.DataAccess.Teams
         Task<bool> DeleteAsync(Guid key);
 
         Task<bool> ExistsAsync(Guid key);
+
+        Task<bool> SwapTeamInTournamentAsync(Guid tournamentKey, Guid oldTeamKey, Guid newTeamKey);
     }
 }
 

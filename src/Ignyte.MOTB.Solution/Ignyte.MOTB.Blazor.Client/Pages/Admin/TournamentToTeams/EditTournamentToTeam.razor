@@ -70,14 +70,19 @@ else
                     {
                         <div class="col-md-6 mb-4">
                             <div class="group-name-short-name-field-input-label">
-                                <label for="selectedTeam">@(vm.GetPropertyInfo(() => vmTeam.Model.Name).FriendlyName)<span class="red-color">*</span></label>
-                                <select id="selectedTeam" @bind="vmTeam.Model.Key" @bind:after="TeamSelected" class="form-select">
-                                    <option selected value="@(Guid.Empty)">@Localizer["Select_Team"]</option>
-                                    @foreach (var team in vmTeamList.Model.OrderBy( t => t.Name))
-                                    {
-                                        <option value="@team.Key">@team.Name</option>
-                                    }
-                                </select>
+                                <label>@(vm.GetPropertyInfo(() => vmTeam.Model.Name).FriendlyName)<span class="red-color">*</span></label>
+                                <FilterableDropdown TItem="Team"
+                                                    TValue="Guid"
+                                                    Id="selectedTeam"
+                                                    Items="@vmTeamList.Model.OrderBy(t => t.Name).ToList()"
+                                                    ItemKeySelector="t => t.Key!.Value.ToString()"
+                                                    ItemLabelSelector="t => t.Name"
+                                                    Placeholder="@Localizer["Select_Team"]"
+                                                    Value="@(vmTeam.Model.Key ?? Guid.Empty)"
+                                                    ValueChanged="OnTeamKeySelected"
+                                                    ConvertToValue="Guid.Parse"
+                                                    ConvertFromValue="v => v == Guid.Empty ? string.Empty : v.ToString()"
+                                                    Inline="true" />
                                 <CSLAMessages Property="@(vm.GetPropertyInfo(() => vmTeam.Model.Key))"></CSLAMessages>
                             </div>
                         </div>

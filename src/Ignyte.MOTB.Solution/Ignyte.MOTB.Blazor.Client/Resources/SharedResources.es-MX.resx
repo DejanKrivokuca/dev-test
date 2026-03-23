@@ -3438,6 +3438,30 @@
   <data name="Admin_Heading_BracketCreate" xml:space="preserve">
     <value>Crear soporte</value>
   </data>
+  <data name="Admin_ChangeTeam_Title" xml:space="preserve">
+    <value>Cambiar equipo</value>
+  </data>
+  <data name="Admin_ChangeTeam_UsedTeamLabel" xml:space="preserve">
+    <value>Equipo en el bracket (a reemplazar):</value>
+  </data>
+  <data name="Admin_ChangeTeam_UnusedTeamLabel" xml:space="preserve">
+    <value>Equipo de reemplazo (no utilizado):</value>
+  </data>
+  <data name="Admin_ChangeTeam_UsedTeamPlaceholder" xml:space="preserve">
+    <value>Seleccionar equipo a reemplazar...</value>
+  </data>
+  <data name="Admin_ChangeTeam_UnusedTeamPlaceholder" xml:space="preserve">
+    <value>Seleccionar equipo de reemplazo...</value>
+  </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>[es-MX] Swapping teams, please wait...</value>
+  </data>
+  <data name="Button_Swap" xml:space="preserve">
+    <value>Intercambiar</value>
+  </data>
+  <data name="Error_TeamSwapFailed" xml:space="preserve">
+    <value>Error al cambiar el equipo</value>
+  </data>
   <data name="Admin_Tooltip_GoToView" xml:space="preserve">
     <value>Ir a ver</value>
   </data>
@@ -4190,6 +4214,9 @@
   </data>
   <data name="Success_TeamSaved" xml:space="preserve">
     <value>Equipo guardado exitosamente</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>[es-MX] Team swap completed successfully.</value>
   </data>
   <data name="Error_TeamDeleteFailed" xml:space="preserve">
     <value>Error al eliminar</value>

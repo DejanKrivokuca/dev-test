@@ -403,13 +403,70 @@ namespace Ignyte.MOTB.DataLayer
             }
 			
 		}
+
+		/// <summary>
+		/// Fetch tournament teams that are actually used in the master bracket's games.
+		/// </summary>
+		public static async Task<List<(Guid Key, Guid TTournamentKey, Guid TTeamKey, string TeamName, string TeamShortName, string? TeamIcon, int Seed, string Conference, string OverallRecord, string ConferenceRecord, int FantasyValue)>> SelectByMasterBracketAsync(Guid tournamentKey, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+			dh.CommandTimeOut = CommandTimeOut;
+
+			dh.AddParameter("@TournamentKey", tournamentKey);
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+			var resultList = new List<(Guid Key, Guid TTournamentKey, Guid TTeamKey, string TeamName, string TeamShortName, string? TeamIcon, int Seed, string Conference, string OverallRecord, string ConferenceRecord, int FantasyValue)>();
+
+			try
+			{
+				var executionResult = await dh.ExecuteReaderAsync(
+					"usp_TTournamentToTeam_SelectByMasterBracket");
+				var reader = executionResult.Result!;
+
+				var ordKey = reader.GetOrdinal("Key");
+				var ordTournamentKey = reader.GetOrdinal("TTournamentKey");
+				var ordTeamKey = reader.GetOrdinal("TTeamKey");
+				var ordTeamName = reader.GetOrdinal("TeamName");
+				var ordTeamShortName = reader.GetOrdinal("TeamShortName");
+				var ordTeamIcon = reader.GetOrdinal("TeamIcon");
+				var ordSeed = reader.GetOrdinal("Seed");
+				var ordConference = reader.GetOrdinal("Conference");
+				var ordOverallRecord = reader.GetOrdinal("OverallRecord");
+				var ordConferenceRecord = reader.GetOrdinal("ConferenceRecord");
+				var ordFantasyValue = reader.GetOrdinal("FantasyValue");
+
+				while (await reader.ReadAsync())
+				{
+					resultList.Add((
+						reader.GetGuid(ordKey),
+						reader.GetGuid(ordTournamentKey),
+						reader.GetGuid(ordTeamKey),
+						reader.GetString(ordTeamName),
+						reader.GetString(ordTeamShortName),
+						reader.IsDBNull(ordTeamIcon) ? null : reader.GetString(ordTeamIcon),
+						reader.GetInt32(ordSeed),
+						reader.IsDBNull(ordConference) ? "" : reader.GetString(ordConference),
+						reader.IsDBNull(ordOverallRecord) ? "" : reader.GetString(ordOverallRecord),
+						reader.IsDBNull(ordConferenceRecord) ? "" : reader.GetString(ordConferenceRecord),
+						reader.GetInt32(ordFantasyValue)
+					));
+				}
+
+				await reader.CloseAsync();
+			}
+			catch { throw; }
+			finally { dh.Dispose(); }
+
+			return resultList;
+		}
+
 		#endregion
-		
+
 		#region Methods (Private)
 
 		#endregion
 
 	}
-	
+
 }
 

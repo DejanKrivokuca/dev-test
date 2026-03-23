@@ -366,7 +366,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
 
             // Get teams
-            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey, "MasterBracket")).ToList();
             tournamentToTeams = ReorderTeams(tournamentToTeams);
 
 
@@ -409,7 +409,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
 
                 // Get all teams
-                tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+                tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey, "MasterBracket")).ToList();
                 SelectedTeam = tournamentToTeams.FirstOrDefault(t => t.TTeamKey == randomPickEntry.TTeamKey);
 
                 // Validate if update action is allowed            

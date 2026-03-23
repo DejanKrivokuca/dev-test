@@ -231,6 +231,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Banners</value>
   </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>Swapping teams, please wait...</value>
+  </data>
   <data name="Auth_SignOut" xml:space="preserve">
     <value>Sign Out</value>
   </data>
@@ -815,5 +818,8 @@
   </data>
   <data name="Error_PageNotFoundMessage" xml:space="preserve">
     <value>The page you are looking for does not exist or has been moved.</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>Team swap completed successfully.</value>
   </data>
 </root>

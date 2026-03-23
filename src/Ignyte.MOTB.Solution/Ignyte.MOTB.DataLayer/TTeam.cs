@@ -403,13 +403,40 @@ namespace Ignyte.MOTB.DataLayer
             }
 			
 		}
+
+		/// <summary>
+		/// Swap a placeholder team with the actual winner team across all tournament data
+		/// </summary>
+		public static async Task<bool> SwapTeamInTournamentAsync(Guid tournamentKey, Guid oldTeamKey, Guid newTeamKey, DatabaseHelper? databaseHelper = null)
+		{
+			DatabaseHelper dh = new DatabaseHelper(databaseHelper);
+			dh.CommandTimeOut = CommandTimeOut;
+			bool wasExecutionSuccessful = false;
+
+			dh.AddParameter("@TournamentKey", tournamentKey);
+			dh.AddParameter("@OldTTeamKey", oldTeamKey);
+			dh.AddParameter("@NewTTeamKey", newTeamKey);
+			dh.AddParameter("@dlgErrorCode", -1, System.Data.ParameterDirection.Output);
+
+			try
+			{
+				ExecutionResult<int> executionResult =
+					await dh.ExecuteNonQueryAsync("usp_TTeam_SwapTeamInTournament");
+				wasExecutionSuccessful = executionResult.WasSuccessful;
+			}
+			catch { throw; }
+			finally { dh.Dispose(); }
+
+			return wasExecutionSuccessful;
+		}
+
 		#endregion
-		
+
 		#region Methods (Private)
 
 		#endregion
 
 	}
-	
+
 }
 

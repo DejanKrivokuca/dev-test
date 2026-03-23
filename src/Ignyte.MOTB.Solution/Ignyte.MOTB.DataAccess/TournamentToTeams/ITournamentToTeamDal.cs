@@ -30,6 +30,8 @@ namespace Ignyte.MOTB.DataAccess.TournamentToTeams
         Task<bool> DeleteAsync(Guid key);
 
         Task<bool> ExistsAsync(Guid key);
+
+        Task<List<TournamentToTeamDTO>> FetchByMasterBracketAsync(Guid tournamentKey);
     }
 }
 

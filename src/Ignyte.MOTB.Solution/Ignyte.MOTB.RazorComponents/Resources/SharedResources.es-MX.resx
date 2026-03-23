@@ -173,6 +173,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>pancartas</value>
   </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>[es-MX] Swapping teams, please wait...</value>
+  </data>
   <data name="Auth_SignOut" xml:space="preserve">
     <value>Cerrar sesión</value>
   </data>
@@ -757,5 +760,8 @@
   </data>
   <data name="Error_PageNotFoundMessage" xml:space="preserve">
     <value>La página que busca no existe o ha sido movida.</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>[es-MX] Team swap completed successfully.</value>
   </data>
 </root>

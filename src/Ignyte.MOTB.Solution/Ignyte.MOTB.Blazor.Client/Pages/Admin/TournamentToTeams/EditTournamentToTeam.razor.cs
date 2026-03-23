@@ -262,6 +262,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
         /// 
         /// </summary>
         /// <returns></returns>
+        private async Task OnTeamKeySelected(Guid key)
+        {
+            vmTeam.Model.Key = key == Guid.Empty ? (Guid?)null : key;
+            if (key != Guid.Empty)
+                await TeamSelected();
+        }
+
         private Task TeamSelected()
         {
             var selectedTeam = vmTeamList.Model.FirstOrDefault(item => item.Key.Equals(vmTeam.Model.Key));

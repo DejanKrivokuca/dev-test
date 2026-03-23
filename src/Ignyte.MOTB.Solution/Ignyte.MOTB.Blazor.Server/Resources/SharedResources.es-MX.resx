@@ -288,6 +288,9 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>pancartas</value>
   </data>
+  <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
+    <value>[es-MX] Swapping teams, please wait...</value>
+  </data>
   <data name="Admin_DataSync" xml:space="preserve">
     <value>Sincronización de datos</value>
   </data>
@@ -1625,6 +1628,9 @@
   </data>
   <data name="Success_DeletedFakeUsersForTournament" xml:space="preserve">
     <value>Se eliminaron correctamente {0} usuarios falsos para el torneo {1}</value>
+  </data>
+  <data name="Success_TeamSwap" xml:space="preserve">
+    <value>[es-MX] Team swap completed successfully.</value>
   </data>
   <data name="Error_LoadTournamentsFailed" xml:space="preserve">
     <value>Error al cargar los torneos: {0}</value>

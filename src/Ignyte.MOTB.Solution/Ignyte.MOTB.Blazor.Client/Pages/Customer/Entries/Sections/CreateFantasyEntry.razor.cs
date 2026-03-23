@@ -692,7 +692,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             }
 
             // Get teams
-            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+            tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey, "MasterBracket")).ToList();
             tournamentToTeams = ReorderTeams(tournamentToTeams);
 
             fantasyTournamentSalaryCap = (await officialTournamentToGameTypePortal.FetchAsync(officialTournamentToGameTypeKey)).FantasySalaryCup ?? -1;
@@ -733,7 +733,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                 }
 
                 // Get all teams
-                tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey)).ToList();
+                tournamentToTeams = (await tournamentToTeamListPortal.FetchAsync(tournamentKey, "MasterBracket")).ToList();
                 tournamentToTeams = ReorderTeams(tournamentToTeams);
                 var currentlySelectedTeamKeys = fantasyEntry.FantasyDraftedTeamList.Select(x => x.TeamKey).ToList();
 
