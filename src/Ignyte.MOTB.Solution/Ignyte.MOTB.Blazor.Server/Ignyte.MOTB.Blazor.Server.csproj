@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>f7a03ac5-ecf2-4050-9bf9-82d211a9046e</UserSecretsId>
-    <AssemblyVersion>0.9.9.14</AssemblyVersion>
+    <AssemblyVersion>0.9.9.15</AssemblyVersion>
     <FileVersion>$(AssemblyVersion)</FileVersion>
     <ScopedCssEnabled>true</ScopedCssEnabled>
     <NeutralLanguage>af-NA</NeutralLanguage>
