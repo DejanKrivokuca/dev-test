@@ -2560,7 +2560,7 @@ body > .main-wrapper {
 }
 
     .main-wrapper > .container,
-    .main-wrapper > [class*="container"],
+    .main-wrapper > [class*="container"]:not(.k-animation-container),
     .main-wrapper > section > [class*="container"],
     .header > .container,
     .tournament-challenge-destination-section > .container,
@@ -3137,10 +3137,19 @@ body > .main-wrapper {
         margin-right: 0;
     }
 
-.pick-for-me-popup .k-popup {
-    border: 0 !important;
-    border-radius: 9px !important;
+.pick-for-me-popup {
+    width: 100% !important;
+    max-width: 300px !important;
+    height: auto !important;
+    min-height: 200px !important;
 }
+
+    .pick-for-me-popup .k-popup {
+        border: 0 !important;
+        border-radius: 9px !important;
+        height: auto !important;
+        min-height: 200px !important;
+    }
 
     .pick-for-me-popup .k-popup .pick-for-me-dropdown {
         border-radius: 9px;
@@ -3797,7 +3806,7 @@ body > .main-wrapper {
     }
 
 .pick-for-me-dropdown {
-    width: 300px;
+    max-width: 300px;
     height: 100%;
     background-color: #fff;
 }
