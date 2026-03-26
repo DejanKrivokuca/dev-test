@@ -11,6 +11,11 @@ namespace Ignyte.MOTB.Blazor.Client.Services
             public const string Leadeboards = "/customer/leaderboards";
         }
 
+        public struct QueryStrings
+        {
+            public const string TournamentId = "tournamentId";
+        }
+
         public struct Public
         {
             public const string BracketViewTemplate = "/tournamentbracket/view/{0}";
