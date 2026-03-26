@@ -47,14 +47,14 @@ else
     {
         @if (_currentOperation.Equals(PageOperation.Add))
         {
-            <div class="group-dashboard-chatbox-contact-user-btn">
+            <div class="col-12 group-dashboard-chatbox-contact-user-btn">
                 @if (vmTeamList.Model == null || vmTeam.Model == null)
                 {
                     <p>@Localizer["Common_Loading"]</p>
                 }
                 else if (vmTeamList.Model != null && vmTeamList.Model.Any())
                 {
-
+                    <div class="row">
                     <div class="col-md-12 mb-4">
                         <div class="individual-group-select-section">
                             <div class="individual-group-radio-input-section">
@@ -64,12 +64,13 @@ else
                                 <label for="selectTeam" title="@Localizer["Tooltip_SelectTeam"]" class="select-group-label">@Localizer["Label_SelectTeam"]</label>
                             </div>
                         </div>
-
+                    </div>
                     </div>
                     @if (_showSelectTeam)
                     {
+                        <div class="row">
                         <div class="col-md-6 mb-4">
-                            <div class="group-name-short-name-field-input-label">
+                            <div class="group-name-short-name-field-input-label dropdown dropdown-p-abs dropdown-lg">
                                 <label>@(vm.GetPropertyInfo(() => vmTeam.Model.Name).FriendlyName)<span class="red-color">*</span></label>
                                 <FilterableDropdown TItem="Team"
                                                     TValue="Guid"
@@ -85,6 +86,7 @@ else
                                                     Inline="true" />
                                 <CSLAMessages Property="@(vm.GetPropertyInfo(() => vmTeam.Model.Key))"></CSLAMessages>
                             </div>
+                        </div>
                         </div>
                     }
                 }

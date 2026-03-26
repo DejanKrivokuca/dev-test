@@ -55,7 +55,7 @@ else
             </div>
         </div>
 
-        <TelerikWindow @bind-Visible="@_isChangeTeamDialogVisible" Modal="true" Width="500px">
+        <TelerikWindow @bind-Visible="@_isChangeTeamDialogVisible" Modal="true" Class="telerik-default-modal">
             <WindowTitle>@Localizer["Admin_ChangeTeam_Title"]</WindowTitle>
             <WindowActions>
                 @if (!_isSwapping)
@@ -75,7 +75,7 @@ else
                 }
                 else
                 {
-                    <div class="mb-3">
+                    <div class="mb-4 dropdown">
                         <label class="fw-bold mb-1">@Localizer["Admin_ChangeTeam_UsedTeamLabel"]</label>
                         <FilterableDropdown TItem="TeamDropdownItem"
                                             TValue="Guid"
@@ -91,7 +91,7 @@ else
                                             Disabled="@_isSwapping"
                                             Inline="true" />
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-3 dropdown">
                         <label class="fw-bold mb-1">@Localizer["Admin_ChangeTeam_UnusedTeamLabel"]</label>
                         <FilterableDropdown TItem="TeamDropdownItem"
                                             TValue="Guid"
@@ -107,9 +107,9 @@ else
                                             Disabled="@_isSwapping"
                                             Inline="true" />
                     </div>
-                    <div class="d-flex justify-content-end gap-2">
-                        <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" OnClick="@ExecuteSwapTeam" Enabled="@CanSwap">@Localizer["Button_Swap"]</TelerikButton>
-                        <TelerikButton ButtonType="ButtonType.Button" OnClick="@CloseChangeTeamDialog">@Localizer["Button_Cancel"]</TelerikButton>
+                    <div class="d-flex justify-content-center gap-2 modal-footer">
+                        <TelerikButton ThemeColor="primary" ButtonType="ButtonType.Button" Class="btn-base back-btn" OnClick="@ExecuteSwapTeam" Enabled="@CanSwap">@Localizer["Button_Swap"]</TelerikButton>
+                        <TelerikButton ButtonType="ButtonType.Button" Class="btn-base cancel-btn" OnClick="@CloseChangeTeamDialog">@Localizer["Button_Cancel"]</TelerikButton>
                     </div>
                 }
             </WindowContent>

@@ -8457,6 +8457,88 @@ html body .check-blue, html body div .check-blue, .check-blue {
                 }
 
 
+/* Form Dropdown Telerik start */
+.dropdown .filterable-dropdown-header {
+    background: var(--col-gray-form-control);
+    border-color: transparent;
+    color: var(--col-white);
+}
+
+.dropdown .filterable-dropdown-header-active {
+    border-color: var(--col-basic-secondary-light);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.dropdown .filterable-dropdown-content {
+    border-color: var(--col-gray-form-control-lighter-5);
+    background: var(--col-darker-gray);
+}
+
+.dropdown .filterable-dropdown-search-wrapper {
+    border-color: var(--col-dark-gray);
+    border-radius: 9px;
+    background: var(--col-gray-form-control);
+}
+.dropdown .filterable-dropdown-search-wrapper:focus-within {
+    border-color: var(--col-basic);
+}
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input {
+        height: 38px;
+        padding-left: 10px;
+        color: var(--col-white);
+    }
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input::-webkit-input-placeholder {
+        color: var(--col-light-gray);
+    }
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input::-moz-placeholder {
+        color: var(--col-light-gray);
+    }
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input:-ms-input-placeholder {
+        color: var(--col-light-gray);
+    }
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input::-ms-input-placeholder {
+        color: var(--col-light-gray);
+    }
+
+    .dropdown .filterable-dropdown-search-wrapper .filterable-dropdown-search-input::placeholder {
+        color: var(--col-light-gray);
+    }
+
+.dropdown .filterable-dropdown-list li:hover {
+    background-color: var(--col-basic-secondary);
+    color: var(--col-white);
+}
+
+.dropdown-p-abs .filterable-dropdown-content {
+    position: absolute;
+    width: 100%;
+}
+
+.dropdown .filterable-dropdown-search-wrapper:focus-within {
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.dropdown .filterable-dropdown-search-input {
+    box-shadow: none !important;
+}
+
+.dropdown-lg .filterable-dropdown-header {
+    border-radius: 9px;
+    padding-left: 20px;
+}
+
+.dropdown-lg .filterable-dropdown-header {
+    min-height: 57px;
+}
+/* Form Dropdown Telerik  end */
+
+
+
 .icon-child-reset [class^="fa"] {
     position: initial;
     top: initial;
@@ -9366,6 +9448,52 @@ ul.blue-dot {
     .modal-header-default.modal-header-danger {
         background-color: var(--bs-danger);
     }
+
+
+/* Telerik default modal start */
+.telerik-default-modal.k-window {
+    border-radius: 9px;
+    width: 95% !important;
+    max-width: 500px !important;
+    min-height: 300px !important;
+    background: var(--col-body-bg);
+}
+
+.telerik-default-modal .k-window-titlebar {
+    background-color: #008cd6;
+    color: #fff;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-radius: 9px 9px 0 0;
+}
+
+.telerik-default-modal .k-window-title {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+
+.telerik-default-modal .filterable-dropdown-search-input {
+    box-shadow: none !important;
+}
+
+.telerik-default-modal .k-window-content {
+    padding-bottom: 90px;
+    background: var(--col-body-bg);
+    border-radius: 0 0 9px 9px;
+    color: var(--col-lighter-gray);
+}
+
+.telerik-default-modal .modal-footer {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* Telerik default modal end */
+
 
 .modal-create-new-entry .modal-body {
     padding: 0;
