@@ -208,20 +208,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private Task DetailsEntry(Guid entryKey, string entryType)
         {
-            switch (entryType)
-            {
-                case "Traditional":
-                    NavigationManagerInstance.NavigateTo($"/customer/traditionalEntry/{entryKey}");
-                    break;
-                case "Fantasy":
-                    NavigationManagerInstance.NavigateTo($"/customer/fantasyEntry/{entryKey}");
-                    break;
-                case "RandomPick":
-                    NavigationManagerInstance.NavigateTo($"/customer/randomPickEntry/{entryKey}");
-                    break;
-
-            }
-
+            NavigationManagerInstance.NavigateTo($"/customer/entryview/{entryKey}");
             return Task.CompletedTask;
         }
     }

@@ -2,6 +2,7 @@
 using Ignyte.MOTB.BusinessLayer.Leaderboards;
 using Ignyte.MOTB.BusinessLayer.Sports;
 using Ignyte.MOTB.DataAccess.Leaderboards.Query;
+using Ignyte.MOTB.RazorComponents;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
@@ -12,6 +13,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
 {
     public partial class IndividualViewLeaderboards : ComponentBase
     {
+        [Parameter]
+        public Guid? tournamentId { get; set; }
+
         private const int TimerValue = 300;
 
         private readonly DebounceFilterString _entryNameDebounceString = new();
@@ -40,6 +44,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
 
         GridItemsProvider<Leaderboard>? _leaderboardListProvider;
         private bool IsInteractive { get; set; }
+        private FilterInput? tournamentNameFilter;
+        private string? _initialTournamentName;
 
         public IndividualViewLeaderboards()
         {
@@ -206,7 +212,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
                     IsInteractive = true;
                     _pagination.TotalItemCountChanged += (sender, eventArgs) => StateHasChanged();
 
-                    var mainPageObject = new LeaderboardListQueryPageObject();
+                    // Step one - filter data by tournament name if provided
+                    await FilterTournamentName();
+                    var mainPageObject = new LeaderboardListQueryPageObject()
+                    {
+                        TournamentNameSearchTerm = _tournamentNameDebounceString.Filter
+                    };
                     string mainJsonData = JsonConvert.SerializeObject(mainPageObject);
                     await vm.RefreshAsync(() => leaderboardListPortal.FetchAsync(mainJsonData, ""));
 
@@ -225,8 +236,22 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Leaderboards.Sections
             }
         }
 
+        private async Task FilterTournamentName()
+        {
+            if (tournamentId != null && tournamentId != Guid.Empty)
+            {
+                // If a specific tournament is provided, filter the leaderboard by that tournament
+                var tournament = await tournamentPortal.FetchAsync(tournamentId);
+                if (tournament != null)
+                {
+                    _initialTournamentName = tournament.Name;
+                    _tournamentNameDebounceString.Filter = tournament.Name;
+                }
+            }
+        }
+
         /// <summary>
-        /// 
+        ///
         /// </summary>
         private void DefineItemsProviderLambda()
         {

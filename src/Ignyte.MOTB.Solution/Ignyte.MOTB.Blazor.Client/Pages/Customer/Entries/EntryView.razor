@@ -17,6 +17,7 @@
 @inject IDataPortal<Entry> entryPortal
 @inject IDataPortal<GroupToTournament> groupToTournamentPortal
 @inject IDataPortal<Tournament> tournamentPortal
+@inject IJSRuntime jsRuntime
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 
@@ -43,6 +44,7 @@ else
             <div class="row row-cols-1 row-cols-sm-2">
                 <div class="col text-end d-flex align-items-center justify-content-end order-sm-2">
                     <button class="btn btn-sm btn-orange-blue-hover mt-3 mt-sm-0 mb-3n-sm-down" title="@Localizer["Tooltip_ViewLeaderboard"]" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/customer/leaderboards?tournamentId={_tournament?.Key}"))">@Localizer["Leaderboard_ViewLeaderboard"]</button>
+                    <button class="btn btn-sm btn-orange-blue-hover mt-3 mt-sm-0 mb-3n-sm-down ms-2" @onclick="GoBack">@Localizer["Button_GoBack"]</button>
                 </div>
                 <div class="col">
                     <div class="entry-summary-item">

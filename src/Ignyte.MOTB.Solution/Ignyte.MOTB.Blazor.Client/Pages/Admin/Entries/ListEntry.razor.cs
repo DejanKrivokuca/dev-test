@@ -450,8 +450,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Entries
         /// <returns></returns>
         private Task DetailsEntry(Entry entry)
         {
-
-            return CommonEntry(entry);
+            NavigationManagerInstance.NavigateTo($"/administrator/entryview/{entry.Key}");
+            return Task.CompletedTask;
         }
 
         /// <summary>

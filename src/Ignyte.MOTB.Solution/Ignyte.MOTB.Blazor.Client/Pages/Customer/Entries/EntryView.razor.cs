@@ -5,6 +5,7 @@ using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using EntryConstants = Ignyte.MOTB.RazorComponents.SharedClasses.Constants.Entry;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
 {
@@ -40,6 +41,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
                     }
                 }
             }
+        }
+
+        private async Task GoBack()
+        {
+            await jsRuntime.InvokeVoidAsync("history.back");
         }
 
         private string GetGameMode()

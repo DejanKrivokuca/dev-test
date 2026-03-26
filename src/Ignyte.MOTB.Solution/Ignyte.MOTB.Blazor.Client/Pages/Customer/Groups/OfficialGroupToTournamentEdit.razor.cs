@@ -347,8 +347,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
         /// <returns></returns>
         private Task DetailsEntry(Guid entryKey, string entryType)
         {
-
-            return CommonEntry(entryKey, entryType);
+            NavigationManagerInstance.NavigateTo($"/customer/entryview/{entryKey}");
+            return Task.CompletedTask;
         }
 
         /// <summary>

@@ -14,6 +14,8 @@
 @inject IDataPortal<ReadOnlyLeaderboardListTotalCount> readOnlyLeaderboardListTotalCount
 @inject ViewModel<LeaderboardList> vm
 
+@using Ignyte.MOTB.BusinessLayer.Tournaments
+@inject IDataPortal<Tournament> tournamentPortal
 @inject ILogger<IndividualViewLeaderboards> Logger
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
@@ -47,7 +49,7 @@ else
                         <FilterInput FilterName="EntryName" ComponentId="entryNameFilterInput" OnChanged="EntryNameClicked" FilterHeader=@Localizer["Filter_EntryName"]></FilterInput>
                         </div>
                         <div class="col-md">
-                        <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader=@Localizer["Filter_TournamentName"]></FilterInput>
+                        <FilterInput FilterName="TournamentName" ComponentId="tournamentNameFilterInput" OnChanged="TournamentNameClicked" FilterHeader=@Localizer["Filter_TournamentName"] @ref="tournamentNameFilter" InitialValue="@_initialTournamentName" UseInitialValue="true"></FilterInput>
                         </div>
                         <div class="col-md">
                         <FilterInput FilterName="Username" ComponentId="usernameFilterInput" OnChanged="UsernameClicked" FilterHeader=@Localizer["Filter_Player"]></FilterInput>

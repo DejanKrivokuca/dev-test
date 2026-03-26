@@ -500,8 +500,8 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries
         /// <returns></returns>
         private Task DetailsEntry(Entry entry)
         {
-
-            return CommonEntry(entry);
+            NavigationManagerInstance.NavigateTo($"/customer/entryview/{entry.Key}");
+            return Task.CompletedTask;
         }
 
         /// <summary>

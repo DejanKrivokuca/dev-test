@@ -276,6 +276,9 @@
   <data name="Button_Submit" xml:space="preserve">
     <value>Enviar</value>
   </data>
+  <data name="Button_GoBack" xml:space="preserve">
+    <value>Regresar</value>
+  </data>
   <data name="PageTitle_Login" xml:space="preserve">
     <value>Registrarse</value>
   </data>
