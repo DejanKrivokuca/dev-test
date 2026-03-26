@@ -111,7 +111,7 @@ else
                                             @if (_isLeader && user.Id != vmGroup.Model?.LeaderTIdentityUserId)
                                             {
                                                 <td class="text-center">
-                                                    <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
+                                                    <div type="button" title="@Localizer["Button_RemoveMember"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_RemoveMember"]</div>
                                                 </td>
                                             }
                                             else if (_isLeader)
@@ -491,7 +491,7 @@ else
                                                     {
                                                         <div class="team-details-inner-list-total-section">
                                                             <div class="join-group-table-btn">
-                                                                <div type="button" title="@Localizer["Button_Delete"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_Delete"]</div>
+                                                                <div type="button" title="@Localizer["Button_RemoveMember"]" class="btn btn-outline-danger m-1 rounded-3" @onclick="() => RemoveMemberAsync(user)">@Localizer["Button_RemoveMember"]</div>
                                                             </div>
                                                         </div>
                                                     }
