@@ -146,13 +146,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         traditionalEntryViewModel.Model.TGroupToTournamentKey = groupToTournamentId;
                         Guid userId = await GetUserId();
                         traditionalEntryViewModel.Model.TIdentityUserId = userId;
-                        traditionalEntryViewModel.Model.CreatedBy = await GetUserName();
+                        traditionalEntryViewModel.Model.CreatedBy = (await GetUserId()).ToString();
                         var newGames = GetGamesFromBracket(traditionalEntryViewModel.Model);
                         traditionalEntryViewModel.Model.GameList.AddRange(newGames);
                         await traditionalEntryViewModel.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        traditionalEntryViewModel.Model.LastUpdatedBy = await GetUserName();
+                        traditionalEntryViewModel.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         var oldGames = GetGamesFromBracket(traditionalEntryViewModel.Model);
                         traditionalEntryViewModel.Model.GameList.Clear();
                         traditionalEntryViewModel.Model.GameList.AddRange(oldGames);

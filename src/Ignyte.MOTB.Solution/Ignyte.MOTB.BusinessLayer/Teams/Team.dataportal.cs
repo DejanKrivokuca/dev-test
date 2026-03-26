@@ -44,7 +44,7 @@ public partial class Team
                 Name = Name,
                 ShortName = ShortName,
                 Icon = Icon,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -62,7 +62,7 @@ public partial class Team
                 Name = Name,
                 ShortName = ShortName,
                 Icon = Icon,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             dal.UpdateAsync(data);
         }
@@ -100,7 +100,7 @@ public partial class Team
                 Name = Name,
                 ShortName = ShortName,
                 Icon = Icon,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

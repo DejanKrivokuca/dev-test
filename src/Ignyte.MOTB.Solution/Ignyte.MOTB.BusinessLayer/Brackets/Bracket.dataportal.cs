@@ -64,7 +64,7 @@ namespace Ignyte.MOTB.BusinessLayer.Brackets
                     DateTimeUpdated = DateTime.Now,
                     IsCompleted = IsCompleted,
                     CreatedBy = CreatedBy,
-                    LastUpdatedBy = UserService.CurrentUserName(ApplicationContext)
+                    LastUpdatedBy = UserService.CurrentUserId(ApplicationContext).ToString()
                 };
                 dal.UpdateAsync(data);
             }

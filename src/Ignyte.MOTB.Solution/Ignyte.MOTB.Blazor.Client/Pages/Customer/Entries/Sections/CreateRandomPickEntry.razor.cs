@@ -146,12 +146,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         vm.Model.TGroupToTournamentKey = groupToTournamentId;
                         Guid userId = await GetUserId();
                         vm.Model.TIdentityUserId = userId;
-                        vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.CreatedBy = (await GetUserId()).ToString();
                         vm.Model.TTeamKey = SelectedTeam!.TTeamKey;
                         await vm.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
+                        vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         vm.Model.TTeamKey = SelectedTeam!.TTeamKey;
                         await vm.SaveAsync();
                         break;

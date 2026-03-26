@@ -186,12 +186,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.CreatedBy = (await GetUserId()).ToString();
                         result.CreatedBy = vm.Model.CreatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
+                        vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         result.LastUpdatedBy = vm.Model.LastUpdatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
@@ -223,11 +223,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.TournamentToTeams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.CreatedBy = (await GetUserId()).ToString();
                         await vm.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
+                        vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vm.SaveAsync();
                         break;
                     default:

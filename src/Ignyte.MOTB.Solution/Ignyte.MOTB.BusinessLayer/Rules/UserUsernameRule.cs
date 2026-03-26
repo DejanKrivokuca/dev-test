@@ -13,11 +13,11 @@ public class UserUsernameRule : BusinessRule
     protected override void Execute(IRuleContext context)
     {
         var value = (string)context.InputPropertyValues[PrimaryProperty];
-        string pattern = @"^(?:[A-Za-z](?:[A-Za-z0-9.]*[A-Za-z0-9])?|[A-Za-z](?:[A-Za-z0-9._%+-]*[A-Za-z0-9])?@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})$";
+        string pattern = @"^[a-zA-Z0-9]+$";
 
         if (!Regex.IsMatch(value, pattern))
         {
-            context.AddErrorResult($"{PrimaryProperty.FriendlyName} does not correspond to the standard form (only letters and numbers starting with letters or email)");
+            context.AddErrorResult($"{PrimaryProperty.FriendlyName} must contain only letters and numbers");
         }
     }
 }

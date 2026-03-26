@@ -80,6 +80,7 @@
                                         <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
                                         <LanguageSwitcher />
                                         <div class="user-avatar-dropdown-links btn-block-vertical">
+                                            <a class="btn-base btn-logout" title="@Localizer["Auth_Account"]" href="/administrator/account">@Localizer["Auth_Account"]</a>
                                             <a class="btn-base btn-logout" title="@Localizer["Auth_SignOut"]" href="/logout">@Localizer["Auth_SignOut"]</a>
                                         </div>
                                     </div>
@@ -118,6 +119,7 @@
                                                         <h5 class="avatar-name">@GetClaim(ClaimTypes.GivenName) @GetClaim(ClaimTypes.Surname)</h5>
                                                         <h5 class="avatar-name">@Localizer["Auth_Role"]: @GetClaim("ActiveRole")</h5>
                                                         <div class="user-avatar-dropdown-links btn-block-vertical">
+                                                            <a class="btn-base btn-logout" title="@Localizer["Auth_Account"]" href="/administrator/account">@Localizer["Auth_Account"]</a>
                                                             <a class="btn-base btn-logout" title="@Localizer["Auth_SignOut"]" href="/logout">@Localizer["Auth_SignOut"]</a>
                                                         </div>
                                                     </div>

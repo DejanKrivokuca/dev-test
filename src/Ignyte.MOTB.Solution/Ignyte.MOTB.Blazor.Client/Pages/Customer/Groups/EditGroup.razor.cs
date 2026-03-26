@@ -627,11 +627,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                         switch (_currentOperation)
                         {
                             case PageOperation.Add:
-                                vmGroup.Model.CreatedBy = await GetUserName();
+                                vmGroup.Model.CreatedBy = (await GetUserId()).ToString();
                                 await vmGroup.SaveAsync();
                                 break;
                             case PageOperation.Edit:
-                                vmGroup.Model.LastUpdatedBy = await GetUserName();
+                                vmGroup.Model.LastUpdatedBy = (await GetUserId()).ToString();
                                 await vmGroup.SaveAsync();
                                 break;
                             default:
@@ -669,11 +669,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                     switch (_currentOperation)
                     {
                         case PageOperation.Add:
-                            vmGroup.Model.CreatedBy = await GetUserName();
+                            vmGroup.Model.CreatedBy = (await GetUserId()).ToString();
                             await vmGroup.SaveAsync();
                             break;
                         case PageOperation.Edit:
-                            vmGroup.Model.LastUpdatedBy = await GetUserName();
+                            vmGroup.Model.LastUpdatedBy = (await GetUserId()).ToString();
                             await vmGroup.SaveAsync();
                             break;
                         default:

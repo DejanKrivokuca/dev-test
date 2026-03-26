@@ -384,6 +384,15 @@
   <data name="Auth_ChangePassword" xml:space="preserve">
     <value>Change password</value>
   </data>
+  <data name="Auth_ChangeUsername" xml:space="preserve">
+    <value>Change Username</value>
+  </data>
+  <data name="Auth_ChangeUsernameConfirmation" xml:space="preserve">
+    <value>Changing your username will log you out. You will need to log in again with your new username. Do you want to continue?</value>
+  </data>
+  <data name="Auth_PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Password changed successfully</value>
+  </data>
   <data name="Auth_CurrentRole" xml:space="preserve">
     <value>Current role</value>
   </data>

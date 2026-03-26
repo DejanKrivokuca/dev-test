@@ -3,7 +3,7 @@
 @inject IStringLocalizer<SharedResources> Localizer
 ﻿<div>
     <input @bind-value="TextValue" @bind-value:event="oninput"
-           disabled="@(!Property.CanWrite)" readonly="@IsReadonly" data-testid="@DataTestId" />
+           type="@InputType" disabled="@(!Property.CanWrite)" readonly="@IsReadonly" data-testid="@DataTestId" />
 </div>
 <CSLAMessages Property="@Property"></CSLAMessages>
 
@@ -14,6 +14,8 @@
     public Csla.Blazor.IPropertyInfo Property { get; set; }
 
     [Parameter] public bool IsReadonly { get; set; } = false;
+
+    [Parameter] public string InputType { get; set; } = "text";
 
     private string TextValue
     {

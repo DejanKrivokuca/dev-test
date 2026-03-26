@@ -116,7 +116,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     MaxEntriesPerPlayer = MaxEntriesPerPlayer,
                     IncludesPrizePool = IncludesPrizePool,
                     ShortName = ShortName ?? string.Empty,
-                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                     GroupLeaderId = GroupLeaderId.Equals(Guid.Empty) ? UserService.CurrentUserId(this.ApplicationContext) : GroupLeaderId,
                     IsOfficial = IsOfficial ?? false,
                     IsSystem = IsSystem ?? false,
@@ -140,7 +140,7 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                     IncludesPrizePool = IncludesPrizePool,
                     EntryPrice = EntryPrice,
                     EntryPaymentMethod = EntryPaymentMethod,
-                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                 };
                 dal.UpdateAsync(data);
             }

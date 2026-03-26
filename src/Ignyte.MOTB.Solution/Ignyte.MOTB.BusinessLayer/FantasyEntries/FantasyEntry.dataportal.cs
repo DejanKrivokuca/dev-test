@@ -69,7 +69,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                         new DataAccess.FantasyDraftedTeams.FantasyDraftedTeamDTO()
                         {
                             TeamKey = fdt.TeamKey,
-                            CreatedBy = UserService.CurrentUserName(ApplicationContext),
+                            CreatedBy = UserService.CurrentUserId(ApplicationContext).ToString(),
                         }).ToList()
                 };
 
@@ -155,7 +155,7 @@ namespace Ignyte.MOTB.BusinessLayer.FantasyEntries
                 Key = fdt.Key,
                 FantasyEntryKey = fdt.FantasyEntryKey,
                 TeamKey = fdt.TeamKey,
-                LastUpdatedBy = UserService.CurrentUserName(ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(ApplicationContext).ToString()
             }).ToList();
         }
 

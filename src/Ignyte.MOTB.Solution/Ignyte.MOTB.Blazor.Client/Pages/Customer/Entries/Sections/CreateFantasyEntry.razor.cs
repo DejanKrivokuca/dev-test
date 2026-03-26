@@ -149,7 +149,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                         vm.Model.TGroupToTournamentKey = groupToTournamentId;
                         Guid userId = await GetUserId();
                         vm.Model.TIdentityUserId = userId;
-                        vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.CreatedBy = (await GetUserId()).ToString();
                         vm.Model.FantasyDraftedTeamList.Clear();
                         Logger.LogInformation($"Selected teams count before distinct: {selectedTeams.Count}");
                         selectedTeams = selectedTeams.DistinctBy(t => t.TTeamKey).ToList();
@@ -159,14 +159,14 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                             var dtoElement = new FantasyDraftedTeamDTO()
                             {
                                 TeamKey = team.TTeamKey,
-                                CreatedBy = await GetUserName()
+                                CreatedBy = (await GetUserId()).ToString()
                             };
                             vm.Model.FantasyDraftedTeamList.Add(fantasyDraftedTeamChildPortal.CreateChild(dtoElement));
                         }
                         await vm.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
+                        vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         var selectedTeamKeys = selectedTeams.Select(x => x.TTeamKey).ToList();
                         var removedTeamKeys = vm.Model.FantasyDraftedTeamList.Where(t => !selectedTeamKeys.Contains(t.TeamKey)).Select(x => x.TeamKey).ToList();
                         var addedTeamKeys = selectedTeamKeys.Where(key => !vm.Model.FantasyDraftedTeamList.Any(t => t.TeamKey == key)).ToList();
@@ -181,7 +181,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
                             {
                                 TeamKey = teamKey,
                                 FantasyEntryKey = vm.Model.Key ?? Guid.Empty,
-                                CreatedBy = await GetUserName()
+                                CreatedBy = (await GetUserId()).ToString()
                             };
                             vm.Model.FantasyDraftedTeamList.Add(fantasyDraftedTeamChildPortal.CreateChild(dtoElement));
                         }

@@ -99,7 +99,7 @@ public partial class Entry
                     Name = Name ?? string.Empty,
                     DateTimeEntered = DateTimeEntered,
                     DateTimeUpdated = DateTimeUpdated,
-                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                     AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                 };
                 await dalTraditional.DeleteAsync(itemTraditional);
@@ -115,7 +115,7 @@ public partial class Entry
                     Name = Name ?? string.Empty,
                     DateTimeEntered = DateTimeEntered,
                     DateTimeUpdated = DateTimeUpdated,
-                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                     AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                 };
                 await dalFantasy.DeleteAsync(itemFantasy);
@@ -132,7 +132,7 @@ public partial class Entry
                     TTeamKey = TTeamKey ?? Guid.Empty,
                     DateTimeEntered = DateTimeEntered,
                     DateTimeUpdated = DateTimeUpdated,
-                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                    LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                     AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                 };
                 await dalRandomPick.DeleteAsync(itemRandomPick);
@@ -172,7 +172,7 @@ public partial class Entry
                         Name = Name ?? string.Empty,
                         DateTimeEntered = DateTimeEntered,
                         DateTimeUpdated = DateTimeUpdated,
-                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                        LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                         AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
                     };
                     await dalTraditional.UpdateAsync(itemTraditional);
@@ -188,7 +188,7 @@ public partial class Entry
                         Name = Name ?? string.Empty,
                         DateTimeEntered = DateTimeEntered,
                         DateTimeUpdated = DateTimeUpdated,
-                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                        LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                         AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                     };
                     await dalFantasy.UpdateAsync(itemFantasy);
@@ -205,7 +205,7 @@ public partial class Entry
                         Name = Name ?? string.Empty,
                         DateTimeEntered = DateTimeEntered,
                         DateTimeUpdated = DateTimeUpdated,
-                        LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                        LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                         AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext)
                     };
                     await dalRandomPick.UpdateAsync(itemRandomPick);

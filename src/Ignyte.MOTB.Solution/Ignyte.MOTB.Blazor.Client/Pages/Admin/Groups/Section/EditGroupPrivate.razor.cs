@@ -44,11 +44,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups.Section
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmGroupPrivate.Model.CreatedBy = await GetUserName();
+                        vmGroupPrivate.Model.CreatedBy = (await GetUserId()).ToString();
                         await vmGroupPrivate.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vmGroupPrivate.Model.LastUpdatedBy = await GetUserName();
+                        vmGroupPrivate.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vmGroupPrivate.SaveAsync();
                         break;
                     default:

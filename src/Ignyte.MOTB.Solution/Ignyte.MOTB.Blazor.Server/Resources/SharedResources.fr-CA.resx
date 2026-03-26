@@ -384,6 +384,15 @@
   <data name="Auth_ChangePassword" xml:space="preserve">
     <value>Modifier le mot de passe</value>
   </data>
+  <data name="Auth_ChangeUsername" xml:space="preserve">
+    <value>Changer le nom d'utilisateur</value>
+  </data>
+  <data name="Auth_ChangeUsernameConfirmation" xml:space="preserve">
+    <value>La modification de votre nom d'utilisateur vous déconnectera. Vous devrez vous reconnecter avec votre nouveau nom d'utilisateur. Voulez-vous continuer?</value>
+  </data>
+  <data name="Auth_PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Mot de passe modifié avec succès</value>
+  </data>
   <data name="Auth_CurrentRole" xml:space="preserve">
     <value>Rôle actuel</value>
   </data>

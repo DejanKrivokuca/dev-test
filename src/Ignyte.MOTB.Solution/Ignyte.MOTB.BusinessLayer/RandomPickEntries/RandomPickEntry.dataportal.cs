@@ -48,7 +48,7 @@ public partial class RandomPickEntry
                 TTeamKey = TTeamKey,
                 DateTimeEntered = DateTime.Now,
                 DateTimeUpdated = DateTime.Now,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                 Name = Name,
                 TGroupToTournamentKey = TGroupToTournamentKey,
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
@@ -75,7 +75,7 @@ public partial class RandomPickEntry
                 DateTimeUpdated = DateTimeUpdated,
                 Name = Name,
                 TGroupToTournamentKey = TGroupToTournamentKey,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                 AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
                 AllowAdminOverride = AllowAdminOverride
@@ -120,7 +120,7 @@ public partial class RandomPickEntry
                 DateTimeUpdated = DateTimeUpdated,
                 TGroupToTournamentKey = TGroupToTournamentKey,
                 Name = Name,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext),
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString(),
                 AccessUserId = UserService.CurrentUserId(this.ApplicationContext),
                 AccessUserRole = UserService.CurrentUserRole(this.ApplicationContext),
                 AllowAdminOverride = AllowAdminOverride

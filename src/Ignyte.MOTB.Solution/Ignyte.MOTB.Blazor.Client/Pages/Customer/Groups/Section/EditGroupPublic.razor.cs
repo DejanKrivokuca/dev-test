@@ -132,13 +132,13 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmGroupToTournament.Model.CreatedBy = await GetUserName();
+                        vmGroupToTournament.Model.CreatedBy = (await GetUserId()).ToString();
                         vmGroupToTournament.Model.EntryPaymentMethod = string.Empty;
                         vmGroupToTournament.Model.EntryPrice = 0.00m;
                         await vmGroupToTournament.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vmGroupToTournament.Model.LastUpdatedBy = await GetUserName();
+                        vmGroupToTournament.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vmGroupToTournament.SaveAsync();
                         break;
                     default:

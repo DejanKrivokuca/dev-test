@@ -52,7 +52,7 @@ public partial class FakeUser
                 StreetAddress2 = StreetAddress2,
                 City = City,
                 ZipPostalCode = ZipPostalCode,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -75,7 +75,7 @@ public partial class FakeUser
                 StreetAddress2 = StreetAddress2,
                 City = City,
                 ZipPostalCode = ZipPostalCode,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             dal.UpdateAsync(data);
         }
@@ -118,7 +118,7 @@ public partial class FakeUser
                 StreetAddress2 = StreetAddress2,
                 City = City,
                 ZipPostalCode = ZipPostalCode,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             await dal.UpdateAsync(item);
             Key = item.Key;

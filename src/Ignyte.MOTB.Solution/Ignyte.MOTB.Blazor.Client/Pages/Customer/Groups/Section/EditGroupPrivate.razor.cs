@@ -111,12 +111,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups.Section
                         // For FREE pricing, we must save now since there's no payment/webhook.
                         if (SelectedPricing == Constants.StripeExtensions.Type.Free)
                         {
-                            vmGroupPrivate.Model.CreatedBy = await GetUserName();
+                            vmGroupPrivate.Model.CreatedBy = (await GetUserId()).ToString();
                             await vmGroupPrivate.SaveAsync();
                         }
                         break;
                     case PageOperation.Edit:
-                        vmGroupPrivate.Model.LastUpdatedBy = await GetUserName();
+                        vmGroupPrivate.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vmGroupPrivate.SaveAsync();
                         break;
                     default:

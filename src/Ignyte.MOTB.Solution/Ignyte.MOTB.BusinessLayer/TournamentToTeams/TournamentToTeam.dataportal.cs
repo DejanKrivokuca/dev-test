@@ -71,7 +71,7 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;
@@ -103,7 +103,7 @@ public partial class TournamentToTeam
                 ConferenceRecord = ConferenceRecord,
                 Seed = Seed,
                 FantasyValue = FantasyValue,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             dal.UpdateAsync(data);
         }
@@ -166,7 +166,7 @@ public partial class TournamentToTeam
                     ConferenceRecord = this.ConferenceRecord,
                     Seed = this.Seed,
                     FantasyValue = this.FantasyValue,
-                    CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                    CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
                 };
 
                 if (this.IsSavable)
@@ -215,7 +215,7 @@ public partial class TournamentToTeam
                 TeamName = TeamName,
                 TeamShortName = TeamShortName,
                 TeamIcon = TeamIcon,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             await dal.UpdateWithTeamAsync(item);
             Key = item.Key;

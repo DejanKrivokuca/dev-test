@@ -117,12 +117,12 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmTeam.Model.CreatedBy = await GetUserName();
+                        vmTeam.Model.CreatedBy = (await GetUserId()).ToString();
                         result.CreatedBy = vmTeam.Model.CreatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
                     case PageOperation.Edit:
-                        vmTeam.Model.LastUpdatedBy = await GetUserName();
+                        vmTeam.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         result.LastUpdatedBy = vmTeam.Model.LastUpdatedBy;
                         await OnSaveClick.InvokeAsync(result);
                         break;
@@ -158,11 +158,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Teams
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmTeam.Model.CreatedBy = await GetUserName();
+                        vmTeam.Model.CreatedBy = (await GetUserId()).ToString();
                         await vmTeam.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vmTeam.Model.LastUpdatedBy = await GetUserName();
+                        vmTeam.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vmTeam.SaveAsync();
                         break;
                     default:

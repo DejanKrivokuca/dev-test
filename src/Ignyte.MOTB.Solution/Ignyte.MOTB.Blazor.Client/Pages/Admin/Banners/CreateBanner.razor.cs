@@ -30,7 +30,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
         {
             try
             {
-                vm.Model.CreatedBy = await GetUserName();
+                vm.Model.CreatedBy = (await GetUserId()).ToString();
                 await vm.SaveAsync();
 
                 if (vm.Exception == null)

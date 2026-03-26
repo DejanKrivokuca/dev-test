@@ -384,6 +384,15 @@
   <data name="Auth_ChangePassword" xml:space="preserve">
     <value>Cambiar la contraseña</value>
   </data>
+  <data name="Auth_ChangeUsername" xml:space="preserve">
+    <value>Cambiar nombre de usuario</value>
+  </data>
+  <data name="Auth_ChangeUsernameConfirmation" xml:space="preserve">
+    <value>Cambiar su nombre de usuario cerrará su sesión. Deberá iniciar sesión nuevamente con su nuevo nombre de usuario. ¿Desea continuar?</value>
+  </data>
+  <data name="Auth_PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Contraseña cambiada exitosamente</value>
+  </data>
   <data name="Auth_CurrentRole" xml:space="preserve">
     <value>Rol actual</value>
   </data>

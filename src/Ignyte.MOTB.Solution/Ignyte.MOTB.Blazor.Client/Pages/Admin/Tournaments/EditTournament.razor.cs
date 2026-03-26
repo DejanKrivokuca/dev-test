@@ -242,11 +242,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Tournaments
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vm.Model.CreatedBy = await GetUserName();
+                        vm.Model.CreatedBy = (await GetUserId()).ToString();
                         await vm.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vm.Model.LastUpdatedBy = await GetUserName();
+                        vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vm.SaveAsync();
                         break;
                     default:

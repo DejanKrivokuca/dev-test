@@ -1,0 +1,15 @@
+@page "/administrator/account"
+
+@using Ignyte.MOTB.Blazor.Server.Components.Pages.Shared.Account
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+@rendermode InteractiveServer
+
+<PageTitle>@Localizer["Auth_Account"]</PageTitle>
+
+<AuthorizeView Roles="Administrator">
+    <Authorized>
+        <AccountForm CancelUrl="/administrator/dashboard" />
+    </Authorized>
+</AuthorizeView>

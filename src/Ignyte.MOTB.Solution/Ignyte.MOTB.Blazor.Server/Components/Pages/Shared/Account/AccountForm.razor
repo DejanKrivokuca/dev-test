@@ -1,0 +1,151 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+@inject IDataPortal<Ignyte.MOTB.BusinessLayer.Users.User> userPortal
+@inject ViewModel<Ignyte.MOTB.BusinessLayer.Users.User> vm
+
+@using Ignyte.MOTB.BusinessLayer.Users
+@inject ViewModel<UserPasswordValidator> passwordVm
+@inject IDataPortal<UserPasswordValidator> passwordDataPortal
+
+@inject ILogger<AccountForm> Logger
+
+@if (vm.Model == null)
+{
+    <StaticText>
+        <h4>
+            <p>@Localizer["Common_LoadingData"]</p>
+        </h4>
+    </StaticText>
+}
+else
+{
+    <TelerikRootComponent>
+        <section class="individual-group-table-section official-tournament-dashboard-desktop-section">
+            <div class="container">
+                <div class="row align-items-center mt-4">
+                    <div class="col-12">
+                        <div class="individual-group-section-title">
+                            <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Auth_Account"]</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row wow fadeInLeft mt-5 mb-4 group-user-profile-form" data-wow-delay="500ms">
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="group-name-short-name-field-input-label">
+                            <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.Username))" />
+                        </div>
+                        <div class="group-name-short-name-field-input-label">
+                            <label>@Localizer["Auth_Email"]</label>
+                            <div class="input-mask-read-only">@vm.Model.Email</div>
+                            <div class="csla-messages mask"><em></em></div>
+                        </div>
+                        <div class="group-name-short-name-field-input-label">
+                            <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.PhoneNumber))" />
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 col-md-6">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-12">
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.FirstName))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" Property="@(vm.GetPropertyInfo(() => vm.Model.LastName))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.City))" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-12">
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress1))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.StreetAddress2))" />
+                                </div>
+                                <div class="group-name-short-name-field-input-label">
+                                    <TextInputRow UseInternalCss="false" IsRequired="false" Property="@(vm.GetPropertyInfo(() => vm.Model.ZipPostalCode))" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="group-create-cancel-create-btn">
+                        <button class="create-btn" title="@Localizer["Button_Save"]" @onclick=SaveAsync disabled="@(!vm.Model.IsSavable)">@Localizer["Button_Save"]</button>
+                        <button class="cancel-btn" title="@Localizer["Button_Cancel"]" @onclick=CancelAsync>@Localizer["Button_Cancel"]</button>
+                    </div>
+                </div>
+
+                @* Change Password Section *@
+                <div class="row align-items-center mt-5">
+                    <div class="col-12">
+                        <div class="individual-group-section-title">
+                            <h4>@Localizer["Auth_ChangePassword"]</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="row wow fadeInLeft mt-4 mb-4 group-user-profile-form" data-wow-delay="500ms">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="group-name-short-name-field-input-label">
+                            <label>@Localizer["Auth_CurrentPassword"]</label>
+                            <div style="position: relative;">
+                                <div class="password-show-hide-eye-icon">
+                                    <span class="fa-regular @(_showCurrentPassword ? "fa-eye" : "fa-eye-slash")" @onclick="() => _showCurrentPassword = !_showCurrentPassword"></span>
+                                </div>
+                                <input type="@(_showCurrentPassword ? "text" : "password")" class="pe-4" @bind-value="_currentPassword" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="group-name-short-name-field-input-label">
+                            <label>@(passwordVm.GetPropertyInfo(() => passwordVm.Model.Password).FriendlyName)<span class="red-color">*</span></label>
+                            <div style="position: relative;">
+                                <div class="password-show-hide-eye-icon">
+                                    <span class="fa-regular @(_showNewPassword ? "fa-eye" : "fa-eye-slash")" @onclick="() => _showNewPassword = !_showNewPassword"></span>
+                                </div>
+                                <input value="@((string)passwordVm.GetPropertyInfo(() => passwordVm.Model.Password).Value)"
+                                       @oninput="e => passwordVm.GetPropertyInfo(() => passwordVm.Model.Password).Value = e.Value"
+                                       type="@(_showNewPassword ? "text" : "password")" class="pe-4" />
+                            </div>
+                            <CSLAMessages Property="@(passwordVm.GetPropertyInfo(() => passwordVm.Model.Password))" />
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="group-name-short-name-field-input-label">
+                            <label>@(passwordVm.GetPropertyInfo(() => passwordVm.Model.ConfirmPassword).FriendlyName)<span class="red-color">*</span></label>
+                            <div style="position: relative;">
+                                <div class="password-show-hide-eye-icon">
+                                    <span class="fa-regular @(_showConfirmPassword ? "fa-eye" : "fa-eye-slash")" @onclick="() => _showConfirmPassword = !_showConfirmPassword"></span>
+                                </div>
+                                <input value="@((string)passwordVm.GetPropertyInfo(() => passwordVm.Model.ConfirmPassword).Value)"
+                                       @oninput="e => passwordVm.GetPropertyInfo(() => passwordVm.Model.ConfirmPassword).Value = e.Value"
+                                       type="@(_showConfirmPassword ? "text" : "password")" class="pe-4" />
+                            </div>
+                            <CSLAMessages Property="@(passwordVm.GetPropertyInfo(() => passwordVm.Model.ConfirmPassword))" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="group-create-cancel-create-btn">
+                        <button class="edit-btn" title="@Localizer["Button_ChangePassword"]" @onclick=SavePasswordAsync disabled="@(!(passwordVm.Model != null && passwordVm.Model.IsSavable && !string.IsNullOrEmpty(_currentPassword)))">@Localizer["Button_ChangePassword"]</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* Username change confirmation modal *@
+        <ConfirmationModal @ref="_usernameChangeModal"
+            Title="@Localizer["Auth_ChangeUsername"]"
+            Content="@Localizer["Auth_ChangeUsernameConfirmation"]"
+            ConfirmButtonLabel="OK"
+            CancelButtonLabel="@Localizer["Button_Cancel"]"
+            ConfirmedCallback="ConfirmUsernameChangeSaveAsync" />
+
+    </TelerikRootComponent>
+}

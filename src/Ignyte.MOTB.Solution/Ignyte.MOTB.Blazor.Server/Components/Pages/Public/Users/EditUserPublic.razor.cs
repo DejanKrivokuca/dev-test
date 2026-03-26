@@ -1,11 +1,11 @@
 ﻿
+using System.Security.Claims;
 using Ignyte.MOTB.Blazor.Client.Services;
 using Ignyte.MOTB.RazorComponents.RenderModeElements;
 using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Telerik.Blazor.Components;
-using static Ignyte.MOTB.DataAccess.SharedConstants.EntityConstants;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
 {
@@ -18,6 +18,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         public Guid? Key { get; set; } public bool IsInteractive { get; set; }
         private string _renderMode = "unknown";
 
+        [Inject]
+        private AuthenticationStateProvider AuthenticationStateProvider { get; set; } = default!;
+
         private void GoToSecureEdit()
         {
             NavigationManagerInstance.NavigateTo($"/editusersecure/{vm.Model.Username}");
@@ -27,7 +30,9 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
         {
             try
             {
-                vm.Model.LastUpdatedBy = SuperAdminUser.Username;
+                var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+                var currentUserGuid = authState.User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
+                vm.Model.LastUpdatedBy = currentUserGuid;
                 await vm.SaveAsync();
 
                 if (vm.Exception == null)

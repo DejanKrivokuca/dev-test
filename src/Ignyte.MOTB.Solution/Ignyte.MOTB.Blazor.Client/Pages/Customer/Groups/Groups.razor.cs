@@ -254,10 +254,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Groups
                 try
                 {
 
-                    var currentUsername = await GetUserName();
                     groupToUserViewModel.Model.TGroupKey = groupId;
                     groupToUserViewModel.Model.TIdentityUserId = currentUserId;
-                    groupToUserViewModel.Model.CreatedBy = currentUsername;
+                    groupToUserViewModel.Model.CreatedBy = (await GetUserId()).ToString();
 
                     await groupToUserViewModel.SaveAsync();
 

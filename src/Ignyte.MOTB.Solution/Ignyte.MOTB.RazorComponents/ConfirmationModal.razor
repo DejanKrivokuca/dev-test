@@ -1,27 +1,29 @@
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.RazorComponents.Resources
 @inject IStringLocalizer<SharedResources> Localizer
-<div class="modal @(_modalOpen ? "fadeInAnimation" : "")" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true" style="display:@(_modalOpen ? " block" : "none")">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="confirmationModalLabel">@Title</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Localizer["Button_Close"]" @onclick="CloseModal"></button>
-            </div>
-            <div class="modal-body">
-                <p>@Content</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" @onclick="CloseModal">@CancelButtonLabel</button>
-                <button type="button" class="btn btn-danger" @onclick="ConfirmDeleteAsync">@ConfirmButtonLabel</button>
+@if (_modalOpen)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-default">
+                    <div class="modal-title">
+                        <h5>@Title</h5>
+                    </div>
+                    <button type="button" class="close" @onclick="CloseModal" aria-label="@Localizer["Button_Close"]">
+                        <span aria-hidden="true"><i class="fa fa-times fa-2x"></i></span>
+                    </button>
+                </div>
+                <div class="modal-body body-page-color">
+                    <p class="emphasized-text fw-bold text-center mb-4 mt-2">@Content</p>
+                </div>
+                <div class="modal-footer body-page-color text-center justify-content-center">
+                    <button type="button" class="btn btn-secondary min-w-120" @onclick="CloseModal">@CancelButtonLabel</button>
+                    <button type="button" class="btn btn-danger min-w-120" @onclick="ConfirmDeleteAsync">@ConfirmButtonLabel</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-@if (_modalOpen)
-{
-    <div class="modal-backdrop show"></div>
 }
 
 @code 

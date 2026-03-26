@@ -48,7 +48,7 @@ public partial class GroupUserInvite
             {
                 Email = Email,
                 TGroupKey = TGroupKey,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
             var result = await dal.InsertAsync(data);
             Key = result.Key;

@@ -23,7 +23,9 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             BusinessRules.AddRule(new UserUsernameRule(UsernameProperty) { Priority = 1 });
 
             BusinessRules.AddRule(new Required(FirstNameProperty) { MessageText = $"{FirstNameProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserNameFormatRule(FirstNameProperty) { Priority = 1 });
             BusinessRules.AddRule(new Required(LastNameProperty) { MessageText = $"{LastNameProperty.FriendlyName} is required" });
+            BusinessRules.AddRule(new UserNameFormatRule(LastNameProperty) { Priority = 1 });
         }
 
         [Fetch]

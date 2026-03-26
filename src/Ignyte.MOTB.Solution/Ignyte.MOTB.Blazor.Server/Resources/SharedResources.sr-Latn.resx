@@ -384,6 +384,15 @@
   <data name="Auth_ChangePassword" xml:space="preserve">
     <value>Promeni lozinku</value>
   </data>
+  <data name="Auth_ChangeUsername" xml:space="preserve">
+    <value>Promena korisničkog imena</value>
+  </data>
+  <data name="Auth_ChangeUsernameConfirmation" xml:space="preserve">
+    <value>Promena korisničkog imena će vas odjaviti. Moraćete ponovo da se prijavite sa novim korisničkim imenom. Da li želite da nastavite?</value>
+  </data>
+  <data name="Auth_PasswordChangedSuccessfully" xml:space="preserve">
+    <value>Lozinka je uspešno promenjena</value>
+  </data>
   <data name="Auth_CurrentRole" xml:space="preserve">
     <value>Trenutna uloga</value>
   </data>

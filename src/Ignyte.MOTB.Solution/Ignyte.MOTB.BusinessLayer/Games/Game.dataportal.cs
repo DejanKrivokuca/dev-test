@@ -48,7 +48,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                 RoundNumber = this.RoundNumber,
                 GameNumber = this.GameNumber,
                 DateLastUpdated = DateTime.Now,
-                LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
 
             await gameDal.UpdateAsync(gameDTO);
@@ -71,7 +71,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                 DateTimeStart = this.DateTimeStart,
                 RoundNumber = this.RoundNumber,
                 GameNumber = this.GameNumber,
-                CreatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                CreatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
             };
 
             await gameDal.InsertAsync(gameDTO);
@@ -130,7 +130,7 @@ namespace Ignyte.MOTB.BusinessLayer.Games
                     RoundNumber = this.RoundNumber,
                     GameNumber = this.GameNumber,
                     DateLastUpdated = DateTime.Now,
-                    LastUpdatedBy = UserService.CurrentUserName(this.ApplicationContext)
+                    LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
                 };
                 await gameDal.UpdateAsync(item);
                 Key = item.Key;

@@ -25,7 +25,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
         {
             try
             {
-                vm.Model.LastUpdatedBy = await GetUserName();
+                vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                 await vm.SaveAsync();
                 //NavigationManagerInstance.NavigateTo($"/administrator/users?successSave=true");
                 NavigationManagerInstance

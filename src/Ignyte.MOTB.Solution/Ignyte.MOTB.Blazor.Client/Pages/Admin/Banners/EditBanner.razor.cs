@@ -51,7 +51,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Banners
         {
             try
             {
-                vm.Model.LastUpdatedBy = await GetUserName();
+                vm.Model.LastUpdatedBy = (await GetUserId()).ToString();
                 await vm.SaveAsync();
 
                 if (vm.Exception == null)

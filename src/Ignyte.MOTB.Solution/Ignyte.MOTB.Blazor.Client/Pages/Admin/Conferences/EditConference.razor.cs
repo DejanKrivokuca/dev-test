@@ -90,11 +90,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Conferences
                 switch (_currentOperation)
                 {
                     case PageOperation.Add:
-                        vmConference.Model.CreatedBy = await GetUserName();
+                        vmConference.Model.CreatedBy = (await GetUserId()).ToString();
                         await vmConference.SaveAsync();
                         break;
                     case PageOperation.Edit:
-                        vmConference.Model.LastUpdatedBy = await GetUserName();
+                        vmConference.Model.LastUpdatedBy = (await GetUserId()).ToString();
                         await vmConference.SaveAsync();
                         break;
                     default:

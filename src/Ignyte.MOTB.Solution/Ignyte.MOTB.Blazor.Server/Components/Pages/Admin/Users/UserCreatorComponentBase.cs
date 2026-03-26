@@ -213,7 +213,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 City = userCreateIdentityValidator.Model.City,
                 ZipPostalCode = userCreateIdentityValidator.Model.ZipPostalCode,
                 TermsAccepted = true,
-                CreatedBy = await GetCurrentUser()
+                CreatedBy = (await GetCurrentUser()).ToString()
             };
 
             var navigationUrl = NavigationManager
@@ -249,16 +249,16 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             }
         }
 
-        private async Task<string> GetCurrentUser()
+        private async Task<Guid> GetCurrentUser()
         {
-            var result = string.Empty;
+            var result = Guid.Empty;
             if (!IsPublicEnvironment)
             {
-                result = await GetUserName();
+                result = await GetUserId();
             }
             else
             {
-                result = SuperAdminUser.Username;
+                result = SuperAdminUser.Id;
             }
             return result;
         }
@@ -271,7 +271,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
                 Email = userSignUpIdentityValidator.Model.Email,
                 PhoneNumber = userSignUpIdentityValidator.Model.PhoneNumber,
                 TermsAccepted = userSignUpIdentityValidator.Model.TermsAccepted,
-                CreatedBy = await GetCurrentUser()
+                CreatedBy = (await GetCurrentUser()).ToString()
             };
 
             await CreateUserWithEmailConfirmation(user, userPasswordValidator.Model.Password, userRoleId, createdUser =>
