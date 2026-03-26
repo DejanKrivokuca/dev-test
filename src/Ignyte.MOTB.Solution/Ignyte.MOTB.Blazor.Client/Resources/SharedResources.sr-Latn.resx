@@ -4587,4 +4587,7 @@
   <data name="Error_CannotRemoveLeader" xml:space="preserve">
     <value>Vođa grupe ne može biti uklonjen.</value>
   </data>
+  <data name="Common_Entry" xml:space="preserve">
+    <value>unos</value>
+  </data>
 </root>

@@ -813,7 +813,9 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
 
 
-            return new EntryActionModel() { IsAllowed = isAllowed, CreatedEntries = totalEntries, MaxEntries = dbGroupToTournament?.MaxEntriesPerPlayer ?? 0 };
+            var totalUserEntries = VEntry.SelectAllCountByField("TIdentityUserId", entryActionCheck.UserId);
+
+            return new EntryActionModel() { IsAllowed = isAllowed, CreatedEntries = totalEntries, MaxEntries = dbGroupToTournament?.MaxEntriesPerPlayer ?? 0, TotalCreatedEntries = totalUserEntries };
         }
     }
 }

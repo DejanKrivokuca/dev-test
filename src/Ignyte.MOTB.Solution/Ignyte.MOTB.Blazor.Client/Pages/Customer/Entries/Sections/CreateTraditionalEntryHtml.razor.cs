@@ -617,7 +617,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
             this.isSaveEntryActionAllowed = traditionalEntryAction.IsAllowed;
 
             // Auto-fill entry name
-            traditionalEntryViewModel.Model.Name = EntryService.GenerateEntryName(await GetUserName(), traditionalEntryAction.CreatedEntriesForUser);
+            traditionalEntryViewModel.Model.Name = EntryService.GenerateEntryName(await GetUserName(), traditionalEntryAction.TotalCreatedEntriesForUser, Localizer["Common_Entry"]);
         }
 
         /// <summary>

@@ -4587,4 +4587,7 @@
   <data name="Error_CannotRemoveLeader" xml:space="preserve">
     <value>El líder del grupo no puede ser eliminado.</value>
   </data>
+  <data name="Common_Entry" xml:space="preserve">
+    <value>entrada</value>
+  </data>
 </root>

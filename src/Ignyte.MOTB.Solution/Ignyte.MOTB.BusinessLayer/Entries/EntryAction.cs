@@ -63,5 +63,12 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
             get => GetProperty(CreatedEntriesForUserProperty);
             set => SetProperty(CreatedEntriesForUserProperty, value);
         }
+
+        public static readonly PropertyInfo<int> TotalCreatedEntriesForUserProperty = RegisterProperty<int>(c => c.TotalCreatedEntriesForUser);
+        public int TotalCreatedEntriesForUser
+        {
+            get => GetProperty(TotalCreatedEntriesForUserProperty);
+            set => SetProperty(TotalCreatedEntriesForUserProperty, value);
+        }
     }
 }

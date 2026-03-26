@@ -11,6 +11,7 @@ namespace Ignyte.MOTB.DataAccess.Entries.Model
         public bool IsAllowed { get; set; }
         public int MaxEntries { get; set; }
         public int CreatedEntries { get; set; }
+        public int TotalCreatedEntries { get; set; }
 
     }
 }

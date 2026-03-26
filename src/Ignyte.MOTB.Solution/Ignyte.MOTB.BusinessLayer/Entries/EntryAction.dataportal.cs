@@ -39,6 +39,7 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                         var fantasyEntryCreate = fantasyEntryDal.InsertIsAllowed(entryActionCheck);
                         this.IsAllowed = fantasyEntryCreate.IsAllowed;
                         this.CreatedEntriesForUser = fantasyEntryCreate.CreatedEntries;
+                        this.TotalCreatedEntriesForUser = fantasyEntryCreate.TotalCreatedEntries;
                         break;
                     case ActionService.Customer.FantasyEntry.UpdateAction:
                         entryActionCheck.ActionType = EntryActionType.Update;
@@ -50,6 +51,7 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                         var traditionalEntryCreate = traditionalEntryDal.InsertIsAllowed(entryActionCheck);
                         this.IsAllowed = traditionalEntryCreate.IsAllowed;
                         this.CreatedEntriesForUser = traditionalEntryCreate.CreatedEntries;
+                        this.TotalCreatedEntriesForUser = traditionalEntryCreate.TotalCreatedEntries;
                         break;
                     case ActionService.Customer.TraditionalEntry.UpdateAction:
                         entryActionCheck.ActionType = EntryActionType.Update;
@@ -61,6 +63,7 @@ namespace Ignyte.MOTB.BusinessLayer.Entries
                         var randomPickEntryCreate = randomPickEntryDal.InsertIsAllowed(entryActionCheck);
                         this.IsAllowed = randomPickEntryCreate.IsAllowed;
                         this.CreatedEntriesForUser = randomPickEntryCreate.CreatedEntries;
+                        this.TotalCreatedEntriesForUser = randomPickEntryCreate.TotalCreatedEntries;
                         break;
                     case ActionService.Customer.RandomPickEntry.UpdateAction:
                         entryActionCheck.ActionType = EntryActionType.Update;
