@@ -5,6 +5,7 @@ using System.Diagnostics;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers;
 
@@ -120,7 +121,7 @@ public partial class CreateFakeUser
 
                     try
                     {
-                        var fallbackTeams = AddRandomElementsUpToBudget(TournamentToTeams, _selectedTeams,
+                        var fallbackTeams = FantasyPickForMeService.AddRandomElementsUpToBudget(TournamentToTeams, _selectedTeams,
                             _fantasyTournamentSalaryCap);
 
                         var fallbackName = GetNextFallbackEntryName(elementUserId);
@@ -635,87 +636,6 @@ public partial class CreateFakeUser
         }
 
         return fallbackTeams;
-    }
-
-    /// <summary>
-    /// Selects random teams up to the salary cap budget using greedy random selection.
-    /// Used as fallback when AI selection is disabled or fails.
-    /// </summary>
-    /// <param name="allElements">All available teams in the tournament.</param>
-    /// <param name="existingSelected">Already selected teams to build upon (usually empty for Fantasy).</param>
-    /// <param name="fantasySalaryCup">Maximum total salary cap for the selection.</param>
-    /// <returns>List of randomly selected teams that fit within the salary cap.</returns>
-    /// <remarks>
-    /// Selection algorithm:
-    /// 1. Copies existing selected teams (if any)
-    /// 2. Calculates remaining budget
-    /// 3. Filters teams that fit in budget and aren't already selected
-    /// 4. Randomly selects from available teams
-    /// 5. Repeats until no more teams fit or no teams available
-    ///
-    /// Used by both Fantasy and Traditional entry creation as fallback selection method.
-    /// </remarks>
-    private static List<TournamentToTeam> AddRandomElementsUpToBudget(
-        List<TournamentToTeam> allElements,
-        List<TournamentToTeam> existingSelected,
-        decimal fantasySalaryCup)
-    {
-        // Create a copy of the existing selected list to avoid modifying the original
-        var selected = new List<TournamentToTeam>(existingSelected);
-        var initialSelectedCount = selected.Count;
-        decimal total = selected.Sum(e => e.FantasyValue);
-
-        // Create a list of remaining elements (those not already selected)
-        var remaining = allElements.Except(selected).ToList();
-
-        var rand = new Random();
-        var canAddMore = true;
-
-        CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
-
-        if (initialSelectedCount == selected.Count)
-        {
-            selected.Clear();
-            total = 0;
-            remaining = allElements.ToList();
-            rand = new Random();
-            canAddMore = true;
-            CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
-        }
-
-        return selected;
-    }
-
-    /// <summary>
-    /// Populates the selected list with random elements from the remaining list while adhering to the specified fantasy salary cap.
-    /// </summary>
-    /// <param name="fantasySalaryCup">The maximum allowable total fantasy value for the selected elements.</param>
-    /// <param name="canAddMore">A flag indicating whether more elements can be added to the selected list.</param>
-    /// <param name="remaining">The list of elements available for selection.</param>
-    /// <param name="rand">An instance of <see cref="Random"/> used for shuffling and random selection.</param>
-    /// <param name="total">The current total fantasy value of the selected elements.</param>
-    /// <param name="selected">The list to which elements are added based on the selection criteria.</param>
-    private static void CreateListPickForMe(decimal fantasySalaryCup, bool canAddMore, List<TournamentToTeam> remaining,
-        Random rand,
-        decimal total, List<TournamentToTeam> selected)
-    {
-        while (canAddMore && remaining.Count > 0)
-        {
-            // Shuffle the remaining elements
-            var shuffled = remaining.OrderBy(e => rand.Next()).ToList();
-            canAddMore = false;
-
-            foreach (var elem in shuffled)
-            {
-                if (total + elem.FantasyValue <= fantasySalaryCup)
-                {
-                    selected.Add(elem);
-                    total += elem.FantasyValue;
-                    remaining.Remove(elem);
-                    canAddMore = true; // We can try again
-                }
-            }
-        }
     }
 
     #endregion

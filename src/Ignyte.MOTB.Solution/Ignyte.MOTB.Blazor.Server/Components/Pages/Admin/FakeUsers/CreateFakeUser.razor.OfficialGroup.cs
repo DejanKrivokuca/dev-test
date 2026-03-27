@@ -8,6 +8,7 @@ using Ignyte.MOTB.BusinessLayer.Games;
 using Ignyte.MOTB.BusinessLayer.FantasyDraftedTeams;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.FantasyDraftedTeams;
+using Ignyte.MOTB.RazorComponents.SharedServices;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Query;
 using Ignyte.MOTB.Blazor.Server.Services;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
@@ -254,7 +255,7 @@ public partial class CreateFakeUser
             vmFantasyEntry.Model.AllowAdminOverride = true;
 
             // Select random teams within salary cap
-            var selectedTeams = AddRandomElementsUpToBudget(TournamentToTeams, [], _fantasyTournamentSalaryCap);
+            var selectedTeams = FantasyPickForMeService.AddRandomElementsUpToBudget(TournamentToTeams, [], _fantasyTournamentSalaryCap);
             foreach (var team in selectedTeams)
             {
                 var dtoElement = new FantasyDraftedTeamDTO

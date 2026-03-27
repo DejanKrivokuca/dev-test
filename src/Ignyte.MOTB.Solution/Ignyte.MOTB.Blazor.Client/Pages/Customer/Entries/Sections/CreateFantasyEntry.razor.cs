@@ -367,230 +367,35 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Customer.Entries.Sections
         #region PickForMe
 
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="arg"></param>
         /// <returns></returns>
         private Task PickForMe(MouseEventArgs arg)
         {
-            //List<TournamentToTeam> selectedElements = SelectRandomElementsOptimized(tournamentToTeams, fantasyTournamentSalaryCap);
-            //selectedTeams.AddRange(selectedElements);
-
-            selectedTeams = AddRandomElementsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap);
+            selectedTeams = FantasyPickForMeService.AddRandomElementsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap);
             selectedTeams = ReorderTeams(selectedTeams);
 
             TNS.ShowInfo("Pick For Me selected");
             return Task.CompletedTask;
         }
 
-        /// <summary>
-        /// Adds random elements to an existing list as long as the sum of their FantasyValue does not exceed FantasySalaryCup.
-        /// </summary>
-        /// <param name="allElements">The original list of all elements.</param>
-        /// <param name="existingSelected">The existing list of selected elements.</param>
-        /// <param name="fantasySalaryCup">The maximum allowed sum of FantasyValue.</param>
-        /// <returns>The updated list of selected elements.</returns>
-        public static List<TournamentToTeam> AddRandomElementsUpToBudget(
-            List<TournamentToTeam> allElements,
-            List<TournamentToTeam> existingSelected,
-            decimal fantasySalaryCup)
-        {
-            // Create a copy of the existing selected list to avoid modifying the original
-            var selected = new List<TournamentToTeam>(existingSelected);
-            var initialSelectedCount = selected.Count;
-            decimal total = selected.Sum(e => e.FantasyValue);
-
-            // Create a list of remaining elements (those not already selected)
-            var remaining = allElements.Except(selected).ToList();
-
-            Random rand = new Random();
-            bool canAddMore = true;
-
-            CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
-
-            if (initialSelectedCount == selected.Count)
-            {
-                selected.Clear();
-                total = 0;
-                remaining = allElements.ToList();
-                rand = new Random();
-                canAddMore = true;
-                CreateListPickForMe(fantasySalaryCup, canAddMore, remaining, rand, total, selected);
-            }
-
-            return selected;
-        }
-
-        /// <summary>
-        ///
-        /// </summary>
-        /// <param name="fantasySalaryCup"></param>
-        /// <param name="canAddMore"></param>
-        /// <param name="remaining"></param>
-        /// <param name="rand"></param>
-        /// <param name="total"></param>
-        /// <param name="selected"></param>
-        private static void CreateListPickForMe(decimal fantasySalaryCup, bool canAddMore, List<TournamentToTeam> remaining, Random rand,
-            decimal total, List<TournamentToTeam> selected)
-        {
-            while (canAddMore && remaining.Count > 0)
-            {
-                // Shuffle the remaining elements
-                var shuffled = remaining.OrderBy(e => rand.Next()).ToList();
-                canAddMore = false;
-
-                foreach (var elem in shuffled)
-                {
-                    if (total + elem.FantasyValue <= fantasySalaryCup)
-                    {
-                        selected.Add(elem);
-                        total += elem.FantasyValue;
-                        remaining.Remove(elem);
-                        canAddMore = true; // We can try again
-                    }
-                }
-            }
-        }
-
         private void PickForMe(int percentageOfFavoritesToBeSelected)
         {
-            if (percentageOfFavoritesToBeSelected is < 0 or > 100)
-            {
-                PopupRef?.Hide();
-                throw new ArgumentOutOfRangeException(nameof(percentageOfFavoritesToBeSelected), "Percetage of favorites must be between 0 and 100.");
-            }
-
-            selectedTeams = AddUnderdogVsFavoritesTeamsUpToBudget(tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap, percentageOfFavoritesToBeSelected);
-            selectedTeams = ReorderTeams(selectedTeams);
-            PopupRef?.Hide();
-
-            TNS.ShowInfo("Pick For Me selected");
-        }
-
-        /// <summary>
-        /// Adds random elements to an existing list as long as the sum of their FantasyValue does not exceed FantasySalaryCup.
-        /// </summary>
-        /// <param name="teamsAll">The original list of all elements.</param>
-        /// <param name="teamsExistingSelected">The existing list of selected elements.</param>
-        /// <param name="fantasySalaryCup">The maximum allowed sum of FantasyValue.</param>
-        /// <param name="percentageOfFavoritesToBeSelected">percentage of teams that will be favorites</param>
-        /// <returns>The updated list of selected elements.</returns>
-        public List<TournamentToTeam> AddUnderdogVsFavoritesTeamsUpToBudget(
-            List<TournamentToTeam> teamsAll,
-            List<TournamentToTeam> teamsExistingSelected,
-            decimal fantasySalaryCup,
-            int percentageOfFavoritesToBeSelected)
-        {
-            // Create a copy of the existing selected list to avoid modifying the original
-            var teamsSelected = new List<TournamentToTeam>(teamsExistingSelected);
-            var initialSelectedCount = teamsSelected.Count;
-            decimal total = teamsSelected.Sum(e => e.FantasyValue);
-
-            // Create a list of remaining elements (those not already selected)
-            var teamsRemaining = teamsAll.Except(teamsSelected).ToList();
-
-            Random rand = new Random();
-            bool canAddMore = true;
-
-            CreateListPickForMeUnderdogsVsFavorites(teamsAll, teamsSelected, teamsRemaining, fantasySalaryCup, canAddMore, rand, total, percentageOfFavoritesToBeSelected);
-
-            // Reset and pick new list of teams
-            if (initialSelectedCount == teamsSelected.Count)
-            {
-                teamsSelected.Clear();
-                total = 0;
-                teamsRemaining = teamsAll.ToList();
-                rand = new Random();
-                canAddMore = true;
-                CreateListPickForMeUnderdogsVsFavorites(teamsAll, teamsSelected, teamsRemaining, fantasySalaryCup, canAddMore, rand, total, percentageOfFavoritesToBeSelected);
-            }
-
-            return teamsSelected;
-        }
-
-        private void CreateListPickForMeUnderdogsVsFavorites(List<TournamentToTeam> teamsAll,
-            List<TournamentToTeam> teamSelected, List<TournamentToTeam> teamsRemaining,
-            decimal fantasySalaryCup, bool canAddMore, Random rand,
-            decimal total, int favoritesPercentageSelected)
-        {
-            // Q1: Is selected team underdog or favorite?
-            // Selected team is favorite if its seed is bigger than average seed
-            // Selected team is favorite if its seed is bigger than seed of half teams in the list
-            var averageSeed = (decimal)teamsAll.Sum(t => t.Seed) / teamsAll.Count();
-
             try
             {
-                while (canAddMore && teamsRemaining.Count > 0)
-                {
-                    decimal favoritesPercentage = FavoritesPercentageCalculate(teamSelected, averageSeed);
-
-                    // Select underdog or favorite teams
-                    var selectTeamFromFavorites = ShouldTeamBeSelectedFromFavorites(favoritesPercentage, favoritesPercentageSelected);
-
-                    var teamsAvailable = selectTeamFromFavorites ? teamsRemaining.Where(t => t.Seed < averageSeed) : teamsRemaining.Where(t => t.Seed > averageSeed);
-                    // Remove teams that are over budget
-                    teamsAvailable = teamsAvailable.Where(t => total + t.FantasyValue <= fantasySalaryCup);
-                    // Shuffle the remaining elements
-                    teamsAvailable = teamsAvailable.OrderBy(e => rand.Next()).ToList();
-                    var elem = teamsAvailable.FirstOrDefault();
-                    canAddMore = false;
-                    if (elem != null)
-                    {
-                        // Add new team to the list
-                        if (total + elem.FantasyValue <= fantasySalaryCup)
-                        {
-                            teamSelected.Add(elem);
-                            total += elem.FantasyValue;
-                            teamsRemaining.Remove(elem);
-                            canAddMore = true; // We can try again
-                        }
-                    }
-                }
+                selectedTeams = FantasyPickForMeService.AddUnderdogVsFavoritesTeamsUpToBudget(
+                    tournamentToTeams, selectedTeams, fantasyTournamentSalaryCap, percentageOfFavoritesToBeSelected);
+                selectedTeams = ReorderTeams(selectedTeams);
             }
             catch (Exception ex)
             {
                 Logger.LogError("Pick for me failed {ErrorObject}", ex);
                 TNS.ShowError($"Pick for me failed: {ex.Message}");
             }
-        }
 
-        /// <summary>
-        /// This method is neede to cover corner cases, none or all favorites
-        /// </summary>
-        /// <param name="favoritesPercentage"></param>
-        /// <param name="favoritesPercentageSelected"></param>
-        /// <returns></returns>
-        private bool ShouldTeamBeSelectedFromFavorites(decimal favoritesPercentage, int favoritesPercentageSelected)
-        {
-            var result = false;
-            if (favoritesPercentageSelected == 0)
-            {
-                result = false;
-            }
-            else if (favoritesPercentageSelected == 100)
-            {
-                result = true;
-            }
-            else
-            {
-                result = favoritesPercentage < favoritesPercentageSelected;
-            }
-            return result;
-        }
-
-        private decimal FavoritesPercentageCalculate(List<TournamentToTeam> teamSelected, decimal averageSeed)
-        {
-            var favoritesCount = 0;
-            foreach (var team in teamSelected)
-            {
-                var isFavorite = team.Seed < averageSeed;
-                if (isFavorite)
-                {
-                    favoritesCount++;
-                }
-            }
-            decimal favoritesPercentage = teamSelected.Count() > 0 ? (decimal)favoritesCount / teamSelected.Count() * 100 : 0;
-            return favoritesPercentage;
+            PopupRef?.Hide();
+            TNS.ShowInfo("Pick For Me selected");
         }
 
         #endregion

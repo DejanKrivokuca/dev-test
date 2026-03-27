@@ -1,12 +1,13 @@
 using System.ComponentModel.DataAnnotations;
 using Csla;
+using Ignyte.MOTB.DataAccess;
 using Ignyte.MOTB.DataAccess.TournamentToTeams;
 using Microsoft.Extensions.Logging;
 
 namespace Ignyte.MOTB.BusinessLayer.TournamentToTeams
 {
     [Serializable]
-    public partial class TournamentToTeam() : BusinessBase<TournamentToTeam>
+    public partial class TournamentToTeam() : BusinessBase<TournamentToTeam>, IPickableTeam
     {
         public static readonly PropertyInfo<Guid> KeyProperty = RegisterProperty<Guid>(c => c.Key);
 
