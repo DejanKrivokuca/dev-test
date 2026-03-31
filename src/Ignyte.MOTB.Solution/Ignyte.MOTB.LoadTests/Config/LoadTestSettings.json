@@ -1,0 +1,13 @@
+{
+  "LoadTest": {
+    "BaseUrl": "https://localhost:7040",
+    "UserCount": 250,
+    "DurationSeconds": 1800,
+    "WarmUpSeconds": 20,
+    "UserPrefix": "loadtest_user_",
+    "ConnectionString": "Server=.;Database=MOTB;Integrated Security=True;Trust Server Certificate=True",
+	  "TournamentKey": "00000000-0000-0000-0000-000000000000",
+    "GroupKey": "00000000-0000-0000-0000-000000000000",
+    "GroupToTournamentKey": "00000000-0000-0000-0000-000000000000"
+  }
+}

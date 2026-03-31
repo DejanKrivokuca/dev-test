@@ -20,4 +20,5 @@
   <Project Path="Ignyte.MOTB.BusinessLayer.Tests/Ignyte.MOTB.BusinessLayer.Tests.csproj" />
   <Project Path="Ignyte.MOTB.Blazor.Client.Tests/Ignyte.MOTB.Blazor.Client.Tests.csproj" />
   <Project Path="Ignyte.MOTB.DataLayer.Tests/Ignyte.MOTB.DataLayer.Tests.csproj" />
+  <Project Path="Ignyte.MOTB.LoadTests/Ignyte.MOTB.LoadTests.csproj" />
 </Solution>
