@@ -882,6 +882,15 @@ public class DlgUserStore<TUser, TRoleClaim, TUserClaim, TUserLogin, TRole>(ILog
     {
         TUser user = Activator.CreateInstance<TUser>();
         DatabaseHelper.CopyProperties(dbUser, user);
+
+        // CopyProperties silently fails on type mismatches (int?→int, DateTime?→DateTimeOffset?)
+        // Explicit mapping for lockout fields
+        user.AccessFailedCount = dbUser.AccessFailedCount ?? 0;
+        user.LockoutEnabled = dbUser.LockoutEnabled;
+        user.LockoutEnd = dbUser.LockoutEnd.HasValue
+            ? new DateTimeOffset(dbUser.LockoutEnd.Value, TimeSpan.Zero)
+            : null;
+
         return user;
     }
 
@@ -889,6 +898,13 @@ public class DlgUserStore<TUser, TRoleClaim, TUserClaim, TUserLogin, TRole>(ILog
     {
         TIdentityUser dbUser = new();
         DatabaseHelper.CopyProperties(user, dbUser);
+
+        // CopyProperties silently fails on type mismatches (int→int?, DateTimeOffset?→DateTime?)
+        // Explicit mapping for lockout fields that have incompatible types between DlgIdentityUser and TIdentityUserBase
+        dbUser.AccessFailedCount = user.AccessFailedCount;
+        dbUser.LockoutEnabled = user.LockoutEnabled;
+        dbUser.LockoutEnd = user.LockoutEnd?.DateTime;
+
         return dbUser;
     }
 

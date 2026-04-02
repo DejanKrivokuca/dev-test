@@ -66,5 +66,10 @@ namespace Ignyte.MOTB.DataAccess.Users
         /// </summary>
         /// <returns>List of tournament keys with fake users</returns>
         Task<List<Guid>> GetTournamentsWithFakeUsersAsync();
+
+        /// <summary>
+        /// Unlocks a locked-out user by clearing LockoutEnd and resetting AccessFailedCount
+        /// </summary>
+        Task<bool> UnlockUserAsync(Guid userId);
     }
 }

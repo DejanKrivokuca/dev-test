@@ -47,6 +47,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     TwoFactorEnabled = user.TwoFactorEnabled;
                     ActiveRole = user.ActiveRole;
                     FakeUser = user.FakeUser;
+                    IsLockedOut = user.IsLockedOut;
                     TermsAccepted = user.TermsAccepted;
 
                     // General data
@@ -89,6 +90,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
                     TwoFactorEnabled = user.TwoFactorEnabled;
                     ActiveRole = user.ActiveRole;
                     FakeUser = user.FakeUser;
+                    IsLockedOut = user.IsLockedOut;
                     TermsAccepted = user.TermsAccepted;
 
                     // General data
@@ -127,6 +129,7 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             PhoneNumberConfirmed = data.PhoneNumberConfirmed;
             TwoFactorEnabled = data.TwoFactorEnabled;
             FakeUser = data.FakeUser;
+            IsLockedOut = data.IsLockedOut;
             TermsAccepted = data.TermsAccepted;
             TStateProvinceKey = data.TStateProvinceKey;
             TCountryKey = data.TCountryKey;

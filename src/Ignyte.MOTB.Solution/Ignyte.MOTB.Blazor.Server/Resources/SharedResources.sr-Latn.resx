@@ -159,6 +159,9 @@
   <data name="Common_AvatarImage" xml:space="preserve">
     <value>Slika avatara</value>
   </data>
+  <data name="Auth_AccountLocked" xml:space="preserve">
+    <value>Nalog je privremeno zaključan zbog previše neuspešnih pokušaja. Pokušajte ponovo kasnije.</value>
+  </data>
   <data name="Auth_Login" xml:space="preserve">
     <value>Prijava</value>
   </data>
@@ -1199,6 +1202,15 @@
   </data>
   <data name="Admin_User_IsFakeUser" xml:space="preserve">
     <value>Je lažni korisnik</value>
+  </data>
+  <data name="Admin_User_Unlock" xml:space="preserve">
+    <value>Otključaj</value>
+  </data>
+  <data name="Admin_User_UnlockSuccess" xml:space="preserve">
+    <value>Korisnik je uspešno otključan.</value>
+  </data>
+  <data name="Admin_User_UnlockFailed" xml:space="preserve">
+    <value>Otključavanje korisnika nije uspelo.</value>
   </data>
   <data name="GameType_Fantasy" xml:space="preserve">
     <value>Fantazija</value>

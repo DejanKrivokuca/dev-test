@@ -73,6 +73,13 @@ namespace Ignyte.MOTB.BusinessLayer.Users
             set => SetProperty(FakeUserProperty, value);
         }
 
+        public static readonly PropertyInfo<bool> IsLockedOutProperty = RegisterProperty<bool>(c => c.IsLockedOut, friendlyName: "Is locked out");
+        public bool IsLockedOut
+        {
+            get => GetProperty(IsLockedOutProperty);
+            set => SetProperty(IsLockedOutProperty, value);
+        }
+
         public static readonly PropertyInfo<bool> TermsAcceptedProperty = RegisterProperty<bool>(c => c.TermsAccepted, friendlyName: "Terms accepted");
         public bool TermsAccepted
         {

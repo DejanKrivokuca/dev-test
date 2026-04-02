@@ -1,5 +1,4 @@
-﻿using Ignyte.MOTB.DataAccess.Users;
-using Microsoft.AspNetCore.Authentication;
+﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 
@@ -7,11 +6,11 @@ namespace Ignyte.MOTB.Blazor.Server;
 
 public class CookieEvents : CookieAuthenticationEvents
 {
-    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly ISecurityStampValidator _stampValidator;
 
-    public CookieEvents(UserManager<ApplicationUser> userManager)
+    public CookieEvents(ISecurityStampValidator stampValidator)
     {
-        _userManager = userManager;   
+        _stampValidator = stampValidator;
     }
 
     private const string TicketIssuedTicks = nameof(TicketIssuedTicks);
@@ -19,7 +18,7 @@ public class CookieEvents : CookieAuthenticationEvents
     public override async Task SigningIn(CookieSigningInContext context)
     {
         context.Properties.SetString(TicketIssuedTicks, DateTimeOffset.UtcNow.Ticks.ToString());
-            
+
         await base.SigningIn(context);
     }
 
@@ -41,7 +40,8 @@ public class CookieEvents : CookieAuthenticationEvents
             return;
         }
 
-        await base.ValidatePrincipal(context);
+        // Validate security stamp (uses interval-based caching — hits DB only once per ValidationInterval)
+        await _stampValidator.ValidateAsync(context);
     }
 
 

@@ -159,6 +159,9 @@
   <data name="Common_AvatarImage" xml:space="preserve">
     <value>Image d’avatar</value>
   </data>
+  <data name="Auth_AccountLocked" xml:space="preserve">
+    <value>Le compte est temporairement verrouillé en raison d'un trop grand nombre de tentatives échouées. Veuillez réessayer plus tard.</value>
+  </data>
   <data name="Auth_Login" xml:space="preserve">
     <value>Connexion</value>
   </data>
@@ -1199,6 +1202,15 @@
   </data>
   <data name="Admin_User_IsFakeUser" xml:space="preserve">
     <value>Est un faux utilisateur</value>
+  </data>
+  <data name="Admin_User_Unlock" xml:space="preserve">
+    <value>Déverrouiller</value>
+  </data>
+  <data name="Admin_User_UnlockSuccess" xml:space="preserve">
+    <value>L'utilisateur a été déverrouillé avec succès.</value>
+  </data>
+  <data name="Admin_User_UnlockFailed" xml:space="preserve">
+    <value>Échec du déverrouillage de l'utilisateur.</value>
   </data>
   <data name="GameType_Fantasy" xml:space="preserve">
     <value>Fantasy</value>

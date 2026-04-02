@@ -15,18 +15,15 @@ namespace Ignyte.MOTB.DataLayer.Entities
     public class UserDLGDal : IUserDal
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ITournamentLoadingStrategy _tournamentLoadingStrategy;
         private ILogger<UserDLGDal> _logger;
 
         public UserDLGDal(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager,
             ITournamentLoadingStrategy tournamentLoadingStrategy,
             ILogger<UserDLGDal> logger)
         {
             _userManager = userManager;
-            _signInManager = signInManager;
             _tournamentLoadingStrategy = tournamentLoadingStrategy;
             _logger = logger;
         }
@@ -90,36 +87,43 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 
                     if (user == null)
                     {
-                        _logger.LogError("User for {Identifier} doe not exist", identifier);
-                        return await Task.FromResult(new ApplicationUser());
+                        // Perform dummy hash to normalize response timing (prevent user enumeration)
+                        if (password != null)
+                        {
+                            _userManager.PasswordHasher.VerifyHashedPassword(
+                                new ApplicationUser(), string.Empty, password);
+                        }
+                        _logger.LogWarning("Login attempt for non-existent identifier {Identifier}", identifier);
+                        return new ApplicationUser();
                     }
 
                     if (password != null)
                     {
-                        var result = await _signInManager.PasswordSignInAsync(user.Username, password, isPersistent: false,
-                            lockoutOnFailure: false);
-                        
-                        if (result.Succeeded)
+                        var passwordValid = await _userManager.CheckPasswordAsync(user, password);
+
+                        if (passwordValid)
                         {
+                            await _userManager.ResetAccessFailedCountAsync(user);
+
+                            if (!user.EmailConfirmed)
                             {
-                                var activeRole = (await _userManager.GetRolesAsync(user)).FirstOrDefault();
-                                user.ActiveRole = activeRole ?? string.Empty;
-                                user.IsNotAllowed = result.IsNotAllowed;
-                                user.IsLockedOut = result.IsLockedOut;
-                                user.RequiresTwoFactor = result.RequiresTwoFactor;
-                                user.Succeeded = result.Succeeded;
+                                return new ApplicationUser { IsNotAllowed = true, Succeeded = false };
                             }
 
-                            return await Task.FromResult(user);
+                            if (await _userManager.IsLockedOutAsync(user))
+                            {
+                                return new ApplicationUser { IsLockedOut = true, Succeeded = false };
+                            }
+
+                            var activeRole = user.Roles.FirstOrDefault()?.Name ?? string.Empty;
+                            user.ActiveRole = activeRole;
+                            user.Succeeded = true;
+                            return user;
                         }
 
-                        return await Task.FromResult(new ApplicationUser()
-                        {
-                            IsNotAllowed = result.IsNotAllowed,
-                            IsLockedOut = result.IsLockedOut,
-                            RequiresTwoFactor = result.RequiresTwoFactor,
-                            Succeeded = result.Succeeded
-                        });
+                        // Wrong password — increment lockout counter, do not leak account state
+                        await _userManager.AccessFailedAsync(user);
+                        return new ApplicationUser { Succeeded = false };
                     }
 
                     _logger.LogError("Value for password is null");
@@ -131,7 +135,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
             }
             catch (Exception ex)
             { 
-                _logger.LogError("Error on Fetch Async for {Identifier} and {Password}, with {ExceptionObject}", identifier, password, ex);
+                _logger.LogError("Error on Fetch Async for {Identifier}, with {ExceptionObject}", identifier, ex);
                 return await Task.FromResult(new ApplicationUser());
             }
 
@@ -1367,6 +1371,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
                 _logger.LogError(ex, "Failed to get tournaments with fake users");
                 throw;
             }
+        }
+
+        public async Task<bool> UnlockUserAsync(Guid userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId.ToString());
+            if (user == null) return false;
+
+            await _userManager.SetLockoutEndDateAsync(user, null);
+            await _userManager.ResetAccessFailedCountAsync(user);
+            return true;
         }
 
         /// <summary>

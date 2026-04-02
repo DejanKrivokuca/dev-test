@@ -25,6 +25,7 @@
 @inject IDataPortal<DeleteFakeUsersForTournament> deleteFakeUsersForTournamentPortal
 @inject IDataPortal<GetTournamentsWithFakeUsers> getTournamentsWithFakeUsersPortal
 @inject IDataPortal<DeleteSingleUser> deleteSingleUserPortal
+@inject IDataPortal<UnlockUser> unlockUserPortal
 
 @inject IDataPortal<User> userPortal
 @inject ViewModel<User> vmUser
@@ -199,6 +200,14 @@ else
                             <TemplateColumn Context="user" class="text-center multi-button-rounded">
                                 <div type="button" class="btn btn-outline-primary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/edituser/{user.Id}"))">@Localizer["Button_Edit"]</div>
                                 <div type="button" class="btn btn-outline-secondary m-1" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/detailsuser/{user.Id}"))">@Localizer["Common_Details"]</div>
+                                @if (user.IsLockedOut)
+                                {
+                                    <div type="button"
+                                         class="btn btn-outline-warning m-1"
+                                         @onclick="@(async () => await UnlockUserAsync(user.Id))">
+                                        @Localizer["Admin_User_Unlock"]
+                                    </div>
+                                }
                                 <div type="button"
                                      class="btn btn-outline-danger m-1"
                                      data-bs-toggle="modal"

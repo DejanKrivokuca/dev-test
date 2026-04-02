@@ -342,6 +342,29 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.Users
             _confirmDelete = false;
         }
 
+        private async Task UnlockUserAsync(Guid? userId)
+        {
+            try
+            {
+                if (userId == null) return;
+                var cmd = await unlockUserPortal.ExecuteAsync(userId.Value);
+                if (cmd.Success)
+                {
+                    TNS.ShowSuccess(Localizer["Admin_User_UnlockSuccess"]);
+                    await _userListGrid.RefreshDataAsync();
+                }
+                else
+                {
+                    TNS.ShowError(Localizer["Admin_User_UnlockFailed"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Unlock user failed.");
+                TNS.ShowError(Localizer["Admin_User_UnlockFailed"]);
+            }
+        }
+
         /// <summary>
         /// Delete all fake users (FakeUser=1) using CSLA Command
         /// </summary>

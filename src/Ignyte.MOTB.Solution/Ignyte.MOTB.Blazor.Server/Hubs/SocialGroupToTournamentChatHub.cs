@@ -1,4 +1,5 @@
-﻿using Ignyte.MOTB.RazorComponents.SharedClasses;
+﻿using System.Collections.Concurrent;
+using Ignyte.MOTB.RazorComponents.SharedClasses;
 using Microsoft.AspNetCore.SignalR;
 using Telerik.Blazor.Resources;
 
@@ -26,7 +27,7 @@ namespace Ignyte.MOTB.Blazor.Server.Hubs
         /// <remarks>
         /// Needs to be static as the chat is created dynamically a lot
         /// </remarks>
-        private static readonly Dictionary<string, string> userLookup = new Dictionary<string, string>();
+        private static readonly ConcurrentDictionary<string, string> userLookup = new ConcurrentDictionary<string, string>();
 
         /// <summary>
         /// Send a message to all clients
@@ -79,7 +80,7 @@ namespace Ignyte.MOTB.Blazor.Server.Hubs
             if (!userLookup.TryGetValue(id, out string? username))
                 username = "[unknown]";
 
-            userLookup.Remove(id);
+            userLookup.TryRemove(id, out _);
             await Clients.AllExcept(Context.ConnectionId).SendAsync(
                 ChatMessages.RECEIVE,
                 username, $"{username} has left the chat");

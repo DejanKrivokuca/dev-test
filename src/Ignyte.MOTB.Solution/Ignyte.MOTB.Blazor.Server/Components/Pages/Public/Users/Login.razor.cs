@@ -57,7 +57,7 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
             if (userValidation.IsValid)
             {
                 // Create authenticated principal
-                var identity = new ClaimsIdentity("custom");
+                var identity = new ClaimsIdentity(IdentityConstants.ApplicationScheme);
                 var claims = new List<Claim>
                     {
                         new Claim(ClaimTypes.Name, loginModel.Identifier, ClaimValueTypes.String),
@@ -96,12 +96,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                         {
                             if (principal.IsInRole("Customer"))
                             {
-                                NavigateToSafe("/customer/dashboard");
-
+                                NavigateToSafe("/customer/dashboard", forceLoad: true);
                             }
                             else if (principal.IsInRole("Administrator"))
                             {
-                                NavigateToSafe("/administrator/dashboard");
+                                NavigateToSafe("/administrator/dashboard", forceLoad: true);
                             }
                             else
                             {
@@ -120,6 +119,11 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 MessageData.Message = "Confirm email before login.";
                 MessageData.AlertType = StatusMessage.AlertType.Information;
                 NavigateToSafe("/customer/emailconfirmationneeded");
+            }
+            else if (userValidation.IsLockedOut)
+            {
+                MessageData.Message = Localizer["Auth_AccountLocked"];
+                MessageData.AlertType = StatusMessage.AlertType.Warning;
             }
             else
             {
@@ -141,11 +145,18 @@ namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Public.Users
                 _renderMode = localRenderMode.ToString();
                 IsInteractive = localRenderMode is RenderModes.WasmInteractive or RenderModes.ServerInteractive;
 
-                // Parse ReturnUrl from query parameters if present
+                // Parse ReturnUrl from query parameters if present (reject external URLs to prevent open redirect)
                 var httpContext = httpContextAccessor.HttpContext;
                 if (httpContext != null && httpContext.Request.Query.TryGetValue("ReturnUrl", out var returnUrlValues))
                 {
-                    returnUrl = returnUrlValues.First();
+                    var candidate = returnUrlValues.First();
+                    if (!string.IsNullOrEmpty(candidate)
+                        && candidate.StartsWith('/')
+                        && !candidate.StartsWith("//", StringComparison.Ordinal)
+                        && !candidate.Contains("://", StringComparison.Ordinal))
+                    {
+                        returnUrl = candidate;
+                    }
                 }
 
                 _signupUrl = SignupUrlService.GetSignupUrl();

@@ -7,56 +7,74 @@ public static partial class AuthHelper
 {
     /// <summary>
     /// Performs login and returns an HttpClient with the auth cookie set.
-    /// Handles anti-forgery token extraction from the login page.
+    /// Uses HttpClientHandler for reliable cookie handling.
+    /// Retries on 429 (rate limited) with exponential backoff.
     /// </summary>
-    public static async Task<HttpClient> LoginAsync(string baseUrl, string identifier, string password)
+    public static async Task<HttpClient> LoginAsync(string baseUrl, string identifier, string password, int maxRetries = 10)
     {
-        var cookieContainer = new CookieContainer();
-        var handler = new HttpClientHandler
+        for (var attempt = 0; attempt <= maxRetries; attempt++)
         {
-            CookieContainer = cookieContainer,
-            AllowAutoRedirect = false, // We handle redirects manually to capture cookies
-            ServerCertificateCustomValidationCallback = (_, _, _, _) => true // Dev cert
-        };
+            var cookieContainer = new CookieContainer();
+            var handler = new HttpClientHandler
+            {
+                CookieContainer = cookieContainer,
+                AllowAutoRedirect = false,
+                ServerCertificateCustomValidationCallback = (_, _, _, _) => true
+            };
 
-        var client = new HttpClient(handler) { BaseAddress = new Uri(baseUrl) };
+            var client = new HttpClient(handler) { BaseAddress = new Uri(baseUrl) };
 
-        // Step 1: GET /login to extract anti-forgery token
-        var loginPage = await client.GetAsync("/login");
-        var html = await loginPage.Content.ReadAsStringAsync();
+            try
+            {
+                // Step 1: GET /login to extract anti-forgery token
+                var loginPage = await client.GetAsync("/login");
+                var html = await loginPage.Content.ReadAsStringAsync();
+                var token = ExtractAntiForgeryToken(html);
 
-        var token = ExtractAntiForgeryToken(html);
+                // Step 2: POST /login with form data
+                var formData = new Dictionary<string, string>
+                {
+                    ["loginModel.Identifier"] = identifier,
+                    ["loginModel.Password"] = password,
+                    ["_handler"] = "loginform"
+                };
 
-        // Step 2: POST /login with form data
-        var formData = new Dictionary<string, string>
-        {
-            ["loginModel.Identifier"] = identifier,
-            ["loginModel.Password"] = password,
-            ["_handler"] = "loginform"
-        };
+                if (token != null)
+                    formData["__RequestVerificationToken"] = token;
 
-        if (token != null)
-            formData["__RequestVerificationToken"] = token;
+                var content = new FormUrlEncodedContent(formData);
+                var response = await client.PostAsync("/login", content);
 
-        var content = new FormUrlEncodedContent(formData);
-        var response = await client.PostAsync("/login", content);
+                if (response.StatusCode is HttpStatusCode.Redirect or HttpStatusCode.MovedPermanently)
+                {
+                    // Follow redirect to set all cookies
+                    var redirectUrl = response.Headers.Location?.ToString();
+                    if (redirectUrl != null)
+                        await client.GetAsync(redirectUrl);
 
-        // Expect 302 redirect on successful login
-        if (response.StatusCode != HttpStatusCode.Redirect &&
-            response.StatusCode != HttpStatusCode.MovedPermanently)
-        {
-            throw new InvalidOperationException(
-                $"Login failed for {identifier}. Status: {response.StatusCode}");
+                    return client; // caller owns this client
+                }
+
+                if (response.StatusCode == HttpStatusCode.TooManyRequests)
+                {
+                    client.Dispose();
+                    await Task.Delay(500 * (attempt + 1)); // backoff: 500ms, 1s, 1.5s, ...
+                    continue;
+                }
+
+                throw new InvalidOperationException(
+                    $"Login failed for {identifier}. Status: {response.StatusCode}");
+            }
+            catch (HttpRequestException) when (attempt < maxRetries)
+            {
+                // Socket error — retry
+                client.Dispose();
+                await Task.Delay(500 * (attempt + 1));
+            }
         }
 
-        // Follow redirect to set all cookies
-        var redirectUrl = response.Headers.Location?.ToString();
-        if (redirectUrl != null)
-        {
-            await client.GetAsync(redirectUrl);
-        }
-
-        return client;
+        throw new InvalidOperationException(
+            $"Login failed for {identifier} after {maxRetries} retries.");
     }
 
     /// <summary>

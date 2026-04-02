@@ -159,6 +159,9 @@
   <data name="Common_AvatarImage" xml:space="preserve">
     <value>imagen de avatar</value>
   </data>
+  <data name="Auth_AccountLocked" xml:space="preserve">
+    <value>La cuenta está temporalmente bloqueada debido a demasiados intentos fallidos. Inténtelo de nuevo más tarde.</value>
+  </data>
   <data name="Auth_Login" xml:space="preserve">
     <value>Iniciar sesión</value>
   </data>
@@ -1199,6 +1202,15 @@
   </data>
   <data name="Admin_User_IsFakeUser" xml:space="preserve">
     <value>es usuario falso</value>
+  </data>
+  <data name="Admin_User_Unlock" xml:space="preserve">
+    <value>Desbloquear</value>
+  </data>
+  <data name="Admin_User_UnlockSuccess" xml:space="preserve">
+    <value>El usuario ha sido desbloqueado exitosamente.</value>
+  </data>
+  <data name="Admin_User_UnlockFailed" xml:space="preserve">
+    <value>No se pudo desbloquear al usuario.</value>
   </data>
   <data name="GameType_Fantasy" xml:space="preserve">
     <value>Fantasía</value>

@@ -159,6 +159,9 @@
   <data name="Common_AvatarImage" xml:space="preserve">
     <value>Avatar image</value>
   </data>
+  <data name="Auth_AccountLocked" xml:space="preserve">
+    <value>Account is temporarily locked due to too many failed attempts. Please try again later.</value>
+  </data>
   <data name="Auth_Login" xml:space="preserve">
     <value>Login</value>
   </data>
@@ -1199,6 +1202,15 @@
   </data>
   <data name="Admin_User_IsFakeUser" xml:space="preserve">
     <value>Is fake user</value>
+  </data>
+  <data name="Admin_User_Unlock" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="Admin_User_UnlockSuccess" xml:space="preserve">
+    <value>User has been unlocked successfully.</value>
+  </data>
+  <data name="Admin_User_UnlockFailed" xml:space="preserve">
+    <value>Failed to unlock user.</value>
   </data>
   <data name="GameType_Fantasy" xml:space="preserve">
     <value>Fantasy</value>

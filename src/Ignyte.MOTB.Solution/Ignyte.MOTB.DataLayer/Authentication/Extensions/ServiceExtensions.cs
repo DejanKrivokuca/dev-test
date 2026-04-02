@@ -50,7 +50,7 @@ public static class ServiceExtensions
         Type userStoreType = typeof(DlgUserStore<,,,,>).MakeGenericType(userType, roleClaimType, userClaimType, userLoginType, roleType);
         Type roleStoreType = typeof(DlgRoleStore<,,>).MakeGenericType(roleType, userType, roleClaimType);
 
-        services.AddTransient(typeof(IUserStore<>).MakeGenericType(userType), userStoreType); //Create the DLG User Store ex. DlgUserStore<CustomUser>
-        services.AddTransient(typeof(IRoleStore<>).MakeGenericType(roleType), roleStoreType); //Create the DLG Role Store ex. DlgRoleStore<CustomRole>
+        services.AddScoped(typeof(IUserStore<>).MakeGenericType(userType), userStoreType); //Create the DLG User Store ex. DlgUserStore<CustomUser>
+        services.AddScoped(typeof(IRoleStore<>).MakeGenericType(roleType), roleStoreType); //Create the DLG Role Store ex. DlgRoleStore<CustomRole>
     }
 }
