@@ -19,7 +19,16 @@ BEGIN
 	and G.Team2TTeamKey is not null
 	and (G.Team1Score > 0 or G.Team2Score > 0)
 	and T.[Key] = @tournamentKey
-	order by G.DateLastUpdated desc
+	and G.RoundNumber = (
+		SELECT MAX(G2.RoundNumber)
+		FROM [TGame] G2
+		INNER JOIN [TTournament] T2x ON G2.[TBracketKey] = T2x.[MasterTBracketKey]
+		WHERE T2x.[Key] = @tournamentKey
+		AND G2.Team1TTeamKey IS NOT NULL
+		AND G2.Team2TTeamKey IS NOT NULL
+		AND (G2.Team1Score > 0 OR G2.Team2Score > 0)
+	)
+	order by G.DateLastUpdated DESC
 
 	-- Get the Error Code for the statment just executed
 	SET @dlgErrorCode = @@ERROR

@@ -10,8 +10,6 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 {
     public partial class LatestScores
     {
-        readonly int tournamentGameScoreHistoryDays = 7;
-
         private string _renderMode = "unknown";
 
         public List<TournamentGameScore> listTournamentGameScore = new List<TournamentGameScore>();
@@ -34,8 +32,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
 
                 foreach (var tournament in tournamentList)
                 {
-                    var tournamentGameScoreAll = (await tournamentGameScoreListPortal.FetchAsync(tournament.Key)).ToList();
-                    listTournamentGameScore = tournamentGameScoreAll.Where(t => t.DateLastUpdated >= DateTime.Now.AddDays(-tournamentGameScoreHistoryDays)).ToList();
+                    listTournamentGameScore = (await tournamentGameScoreListPortal.FetchAsync(tournament.Key)).ToList();
+                    if (listTournamentGameScore.Count == 0)
+                        continue;
 
                     SportScores teamScores = new SportScores()
                     {
