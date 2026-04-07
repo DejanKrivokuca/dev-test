@@ -9,7 +9,9 @@ using Ignyte.MOTB.Blazor.Server.Hubs;
 using Ignyte.MOTB.Blazor.Server.Middleware;
 using Ignyte.MOTB.Blazor.Server.RenderModeElements;
 using Ignyte.MOTB.Blazor.Server.Services;
+using Ignyte.MOTB.Blazor.Server.Services.Caching;
 using Ignyte.MOTB.Blazor.Server.Services.ContactUs;
+using Ignyte.MOTB.DataAccess.Caching;
 using Ignyte.MOTB.DataAccess.Users;
 using Ignyte.MOTB.DataLayer.DataSync;
 using Ignyte.MOTB.DataLayer.LogViewer;
@@ -48,6 +50,16 @@ StripeConfiguration.ApiKey = builder.Configuration["Payment:Stripe:SecretKey"];
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddMemoryCache();
+
+// HybridCache: L1 in-memory with future L2 Redis support, stampede protection built-in
+builder.Services.AddHybridCache(options =>
+{
+    options.DefaultEntryOptions = new Microsoft.Extensions.Caching.Hybrid.HybridCacheEntryOptions
+    {
+        Expiration = TimeSpan.FromMinutes(5),
+        LocalCacheExpiration = TimeSpan.FromMinutes(2)
+    };
+});
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
@@ -241,6 +253,12 @@ builder.Services.AddScoped<IMapService, MapService>();
 builder.Services.AddScoped<IStripeService, StripeService>();
 builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
 
+// Cache services — backed by HybridCache for stampede protection
+builder.Services.AddSingleton<ISettingsCacheService, SettingsCacheService>();
+builder.Services.AddSingleton<ReferenceDataCacheService>();
+builder.Services.AddSingleton<ICacheInvalidator, CacheInvalidator>();
+builder.Services.AddSingleton<IReferenceDataCache, ReferenceDataCache>();
+
 
 builder.Services.Configure<PasswordHasherOptions>(options =>
 {
@@ -386,5 +404,8 @@ if (enableDatabaseSeeding)
 
 app.MapHub<SocialGroupChatHub>(SocialGroupChatClient.HubURL);
 app.MapHub<SocialGroupToTournamentChatHub>(SocialGroupToTournamentChatClient.HubURL);
+
+// Warm up caches on startup — eliminates cold-start latency for first requests
+await CacheWarmup.RunAsync(app.Services, app.Logger);
 
 app.Run();

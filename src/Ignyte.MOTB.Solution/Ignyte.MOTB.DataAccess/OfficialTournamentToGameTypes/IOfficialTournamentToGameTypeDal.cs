@@ -25,6 +25,7 @@ namespace Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes
         Task<bool> DeleteAsync(Guid key);
 
         OfficialTournamentToGameTypeDTO Fetch(Guid gameTypeKey, Guid tournamentKey);
+        Task<Func<Guid, Guid, OfficialTournamentToGameTypeLookupEntry?>> FetchAllAsLookupAsync();
     }
 }
 

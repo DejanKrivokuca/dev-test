@@ -1,5 +1,6 @@
 ﻿using Csla;
 using Ignyte.MOTB.BusinessLayer.Rules;
+using Ignyte.MOTB.DataAccess.Caching;
 using Ignyte.MOTB.DataAccess.Settings;
 
 namespace Ignyte.MOTB.BusinessLayer.Settings;
@@ -36,7 +37,7 @@ public partial class Setting
     }
 
     [Insert]
-    private async Task Insert([Inject] ISettingDal dal)
+    private async Task Insert([Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
         using (BypassPropertyChecks)
         {
@@ -51,10 +52,11 @@ public partial class Setting
             var result = await dal.InsertAsync(data);
             Key = result.Key;
         }
+        await cacheInvalidator.InvalidateSettingsAsync();
     }
 
     [Update]
-    private void Update([Inject] ISettingDal dal)
+    private async Task Update([Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
         using (BypassPropertyChecks)
         {
@@ -67,33 +69,36 @@ public partial class Setting
                 CreatedBy = CreatedBy,
                 LastUpdatedBy = LastUpdatedBy
             };
-            dal.UpdateAsync(data);
+            await dal.UpdateAsync(data);
         }
+        await cacheInvalidator.InvalidateSettingsAsync();
     }
 
     [DeleteSelf]
-    private void DeleteSelf([Inject] ISettingDal dal)
+    private async Task DeleteSelf([Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
-        Delete(ReadProperty(KeyProperty), dal);
+        await Delete(ReadProperty(KeyProperty), dal, cacheInvalidator);
     }
 
     [Delete]
-    private void Delete(Guid key, [Inject] ISettingDal dal)
+    private async Task Delete(Guid key, [Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
-        dal.DeleteAsync(key);
+        await dal.DeleteAsync(key);
+        await cacheInvalidator.InvalidateSettingsAsync();
     }
 
     [DeleteSelfChild]
-    private async Task DeleteSelfChild([Inject] ISettingDal dal)
+    private async Task DeleteSelfChild([Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
         using (BypassPropertyChecks)
         {
             if (Key is not null) await dal.DeleteAsync(Key.Value);
         }
+        await cacheInvalidator.InvalidateSettingsAsync();
     }
 
     [UpdateChild]
-    private async Task UpdateChild([Inject] ISettingDal dal)
+    private async Task UpdateChild([Inject] ISettingDal dal, [Inject] ICacheInvalidator cacheInvalidator)
     {
         using (BypassPropertyChecks)
         {
@@ -109,5 +114,6 @@ public partial class Setting
             await dal.UpdateAsync(item);
             Key = item.Key;
         }
+        await cacheInvalidator.InvalidateSettingsAsync();
     }
 }

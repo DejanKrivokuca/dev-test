@@ -1,4 +1,5 @@
 using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Caching;
 using System.Data.Odbc;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -17,9 +18,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
     public class OfficialTournamentToGameTypeDLGDal : IOfficialTournamentToGameTypeDal
     {
         private ILogger<OfficialTournamentToGameTypeDLGDal> _logger;
-        public OfficialTournamentToGameTypeDLGDal(ILogger<OfficialTournamentToGameTypeDLGDal> logger)
+        private readonly IReferenceDataCache _referenceDataCache;
+
+        public OfficialTournamentToGameTypeDLGDal(ILogger<OfficialTournamentToGameTypeDLGDal> logger, IReferenceDataCache referenceDataCache)
         {
             _logger = logger;
+            _referenceDataCache = referenceDataCache;
         }
         /// <summary>
         /// 
@@ -525,6 +529,16 @@ namespace Ignyte.MOTB.DataLayer.Entities
             return result;
         }
 
+        /// <summary>
+        /// Returns a lookup function that finds a record by (gameTypeKey, tournamentKey).
+        /// Backed by the cached dictionary — no per-request dictionary rebuilding.
+        /// </summary>
+        public async Task<Func<Guid, Guid, OfficialTournamentToGameTypeLookupEntry?>> FetchAllAsLookupAsync()
+        {
+            var lookup = await _referenceDataCache.GetOfficialTournamentToGameTypeLookupAsync();
+            return (gameTypeKey, tournamentKey) =>
+                lookup.TryGetValue($"{gameTypeKey}|{tournamentKey}", out var entry) ? entry : null;
+        }
 
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Ignyte.MOTB.DataAccess;
+using Ignyte.MOTB.DataAccess.Caching;
 using Ignyte.MOTB.DataAccess.Entries.Query;
 using Ignyte.MOTB.DataAccess.GroupToTournaments;
 using Ignyte.MOTB.DataAccess.GroupToTournaments.Models;
@@ -19,10 +20,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
     public class GroupToTournamentDLGDal : IGroupToTournamentDal
     {
         private ILogger<GroupToTournamentDLGDal> _logger;
+        private readonly IReferenceDataCache _referenceDataCache;
 
-        public GroupToTournamentDLGDal(ILogger<GroupToTournamentDLGDal> logger)
+        public GroupToTournamentDLGDal(ILogger<GroupToTournamentDLGDal> logger, IReferenceDataCache referenceDataCache)
         {
             _logger = logger;
+            _referenceDataCache = referenceDataCache;
         }
 
         /// <summary>
@@ -442,7 +445,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
 
                 var allTournaments = TTournament.SelectAll();
 
-                var allGameTypes = TGameType.SelectAll();
+                var gameTypeNames = await _referenceDataCache.GetGameTypeNameLookupAsync();
+                var ottgtLookup = await _referenceDataCache.GetOfficialTournamentToGameTypeLookupAsync();
 
                 var dbGroupToTournamentList = CreateListOverPredict(predict, (int)goToPage, (int)pageSize, sortByWithDirection);
 
@@ -459,16 +463,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                         temp => temp.groupToTournament.TTournamentKey,
                         tournament => tournament.Key,
                         (temp, tournament) => new { temp.groupToTournament, temp.group, tournament })
-                    .Join(allGameTypes,
-                        temp => temp.groupToTournament.TGameTypeKey,
-                        gameType => gameType.Key,
-                        (temp, gameType) => new { temp.groupToTournament, temp.group, temp.tournament, gameType })
                     .Select(temp => new
                     {
                         GroupToTournament = temp.groupToTournament,
                         Group = temp.group,
                         Tournament = temp.tournament,
-                        GameTypeName = temp.gameType.Name,
+                        GameTypeName = gameTypeNames.GetValueOrDefault(temp.groupToTournament.TGameTypeKey, string.Empty),
                         LeaderTIdentityUserId = temp.group.LeaderTIdentityUserId,
                         IsPublic = temp.group.IsPublic,
                         IsSystem = temp.group.IsPublic,
@@ -484,9 +484,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             .Distinct()
                             .Count();
 
-                        var officialTournamentPrizePool = TOfficialTournamentToGameType
-                            .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
-                                group.First().GroupToTournament.TGameTypeKey, group.Key.TTournamentKey);
+                        var ottgtKey = $"{group.First().GroupToTournament.TGameTypeKey}|{group.Key.TTournamentKey}";
+                        ottgtLookup.TryGetValue(ottgtKey, out var officialTournamentPrizePool);
 
                         return new GroupToTournamentDTO
                         {
@@ -516,7 +515,7 @@ namespace Ignyte.MOTB.DataLayer.Entities
                             IsEntryInputActive = group.First().Tournament.IsEntryCRUDAllowed,
                             EntryDateTimeStart = group.First().Tournament.EntryStartDateTime ?? DateTime.MaxValue,
                             EntryDateTimeEnd = group.First().Tournament.EntryEndDateTime ?? DateTime.MaxValue,
-                            OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m
+                            OfficialTournamentPrizePool = officialTournamentPrizePool.Prizepool
                         };
                     })
                     .ToList();
@@ -662,13 +661,12 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     builder.OrderBy(TTournamentFields.DateCreated, Direction.Asc);
                     return builder;
                 });
+                var ottgtLookup = await _referenceDataCache.GetOfficialTournamentToGameTypeLookupAsync();
+                var gameTypeNames = await _referenceDataCache.GetGameTypeNameLookupAsync();
+
                 foreach (var item in dbGroupToTournamentDTOList)
                 {
-                    var dbOfficialTournamentToGameTypes = TOfficialTournamentToGameType.SelectByField("TTournamentKey", item.TTournamentKey);
-
-                    var officialTournamentPrizePool = TOfficialTournamentToGameType
-                        .SelectOneByUQ_TOfficialTournamentToGameType_TTournamentKeyTGameTypeKey(
-                            item.TGameTypeKey, item.TTournamentKey);
+                    ottgtLookup.TryGetValue($"{item.TGameTypeKey}|{item.TTournamentKey}", out var ottgtEntry);
 
                     var tournament = allTournamentsFromPage.FirstOrDefault(t => t.Key == item.TTournamentKey);
                     item.TournamentName = tournament?.Name ?? string.Empty;
@@ -677,14 +675,8 @@ namespace Ignyte.MOTB.DataLayer.Entities
                     item.IsEntryInputActive = tournament?.IsEntryCRUDAllowed ?? false;
                     item.EntryDateTimeStart = tournament?.EntryStartDateTime ?? DateTime.MaxValue;
                     item.EntryDateTimeEnd = tournament?.EntryEndDateTime ?? DateTime.MaxValue;
-                    item.OfficialTournamentPrizePool = officialTournamentPrizePool?.Prizepool ?? 0.00m;
-                }
-
-                // Game type name
-                var allGameTypes = TGameType.SelectAll();
-                foreach (var item in dbGroupToTournamentDTOList)
-                {
-                    item.GameTypeName = allGameTypes.FirstOrDefault(gt => gt.Key == item.TGameTypeKey).Name;
+                    item.OfficialTournamentPrizePool = ottgtEntry.Prizepool;
+                    item.GameTypeName = gameTypeNames.GetValueOrDefault(item.TGameTypeKey, string.Empty);
                 }
 
                 // Playes count

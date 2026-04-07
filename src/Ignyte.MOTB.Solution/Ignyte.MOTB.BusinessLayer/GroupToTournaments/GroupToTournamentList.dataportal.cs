@@ -92,9 +92,12 @@ namespace Ignyte.MOTB.BusinessLayer.GroupToTournaments
                         break;
                     default:
                         groupToTournamentListWithTotalCountModel = await dal.FetchPaged(myData);
+                        // Pre-load all OfficialTournamentToGameType records once instead of per-item SelectAll()
+                        var ottgtLookup = await officialTournamentToGameTypeDal.FetchAllAsLookupAsync();
                         foreach (var item in groupToTournamentListWithTotalCountModel.GroupToTournamentList)
                         {
-                            var officialTournamentToGameTypeKey = officialTournamentToGameTypeDal.Fetch(item.TGameTypeKey, item.TTournamentKey).Key ?? Guid.Empty;
+                            var ottgt = ottgtLookup(item.TGameTypeKey, item.TTournamentKey);
+                            var officialTournamentToGameTypeKey = ottgt?.Key ?? Guid.Empty;
                             var tournamentForGroup = new TournamentForGroupDTO()
                             {
                                 UserKey = myData.CurrentUserIdSearchTerm ?? Guid.Empty,

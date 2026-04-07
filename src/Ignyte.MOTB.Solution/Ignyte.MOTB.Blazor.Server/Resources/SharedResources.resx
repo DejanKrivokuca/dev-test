@@ -291,6 +291,102 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Banners</value>
   </data>
+  <data name="Admin_Cache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="Admin_CacheAction" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Admin_CacheAutoInvalidation" xml:space="preserve">
+    <value>Auto-Invalidation</value>
+  </data>
+  <data name="Admin_CacheAutoOnCRUD" xml:space="preserve">
+    <value>Auto (on CRUD)</value>
+  </data>
+  <data name="Admin_CacheDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Admin_CacheGameTypes" xml:space="preserve">
+    <value>Game Types</value>
+  </data>
+  <data name="Admin_CacheGameTypesDesc" xml:space="preserve">
+    <value>Sport/game type reference data used across dashboard, groups, and tournaments</value>
+  </data>
+  <data name="Admin_CacheLastRefreshed" xml:space="preserve">
+    <value>Last Refreshed</value>
+  </data>
+  <data name="Admin_CacheManagement" xml:space="preserve">
+    <value>Cache Management</value>
+  </data>
+  <data name="Admin_CacheManualOnly" xml:space="preserve">
+    <value>Manual only</value>
+  </data>
+  <data name="Admin_CacheOfficialTournament" xml:space="preserve">
+    <value>Official Tournament Game Types</value>
+  </data>
+  <data name="Admin_CacheOfficialTournamentDesc" xml:space="preserve">
+    <value>Tournament-to-game-type mappings with prize pools and playability flags</value>
+  </data>
+  <data name="Admin_CacheRefreshInfo" xml:space="preserve">
+    <value>Cache Refresh Info</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoGameTypes" xml:space="preserve">
+    <value>no automatic invalidation. Must be reset manually after changes. Expires every {0} minutes.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoOfficialTournament" xml:space="preserve">
+    <value>no automatic invalidation. Must be reset manually after changes. Expires every {0} minutes. Business logic for auto-invalidation can be added in a future version.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoSettings" xml:space="preserve">
+    <value>automatically refreshed when admin creates, updates, or deletes a setting. Also expires every {0} minutes.</value>
+  </data>
+  <data name="Admin_CacheReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Admin_CacheResetAll" xml:space="preserve">
+    <value>Reset All Caches</value>
+  </data>
+  <data name="Admin_CacheResetAllSuccess" xml:space="preserve">
+    <value>All caches have been reset successfully.</value>
+  </data>
+  <data name="Admin_CacheResetFailed" xml:space="preserve">
+    <value>Failed to reset cache '{0}': {1}</value>
+  </data>
+  <data name="Admin_CacheResetSuccess" xml:space="preserve">
+    <value>Cache '{0}' has been reset successfully.</value>
+  </data>
+  <data name="Admin_CacheSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Admin_CacheSettingsDesc" xml:space="preserve">
+    <value>Application settings (ShowRenderMode, StripePlans, GroupMaxMembers, etc.)</value>
+  </data>
+  <data name="Admin_CacheTTL" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Admin_CacheEntries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Admin_CacheSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Admin_CacheTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Admin_CacheL1Capacity" xml:space="preserve">
+    <value>HybridCache L1 Capacity</value>
+  </data>
+  <data name="Admin_CacheMaxPayloadPerEntry" xml:space="preserve">
+    <value>Max payload per entry</value>
+  </data>
+  <data name="Admin_CacheMaxKeys" xml:space="preserve">
+    <value>Max keys (L1)</value>
+  </data>
+  <data name="Admin_CacheCurrentKeys" xml:space="preserve">
+    <value>Current keys</value>
+  </data>
+  <data name="Admin_CacheCurrentSize" xml:space="preserve">
+    <value>Current total size</value>
+  </data>
   <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
     <value>Swapping teams, please wait...</value>
   </data>

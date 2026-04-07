@@ -5,6 +5,7 @@ using Ignyte.MOTB.BusinessLayer.Rules;
 using Ignyte.MOTB.BusinessLayer.Service;
 using Ignyte.MOTB.BusinessLayer.TournamentToTeams;
 using Ignyte.MOTB.DataAccess.Entries;
+using Ignyte.MOTB.DataAccess.Caching;
 using Ignyte.MOTB.DataAccess.OfficialTournamentToGameTypes;
 using Ignyte.MOTB.DataAccess.SharedConstants;
 using Ignyte.MOTB.DataAccess.Tournaments;
@@ -105,7 +106,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         }
 
         [Insert]
-        private async Task Insert([Inject] ITournamentDal dal)
+        private async Task Insert([Inject] ITournamentDal dal, [Inject] ICacheInvalidator cacheInvalidator)
         {
             using (BypassPropertyChecks)
             {
@@ -131,6 +132,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                 Key = result.Key;
                 await FieldManager.UpdateChildrenAsync(this);
             }
+            await cacheInvalidator.InvalidateReferenceDataAsync();
         }
 
         private List<OfficialTournamentToGameTypeDTO> CreateGameTypeDTOs()
@@ -169,7 +171,7 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
         }
 
         [Update]
-        private void Update([Inject] ITournamentDal dal)
+        private async Task Update([Inject] ITournamentDal dal, [Inject] ICacheInvalidator cacheInvalidator)
         {
             using (BypassPropertyChecks)
             {
@@ -192,23 +194,25 @@ namespace Ignyte.MOTB.BusinessLayer.Tournaments
                     OfficialTournamentToGameTypeDTOList = officialTournamentToGameTypeDTOs,
                     LastUpdatedBy = UserService.CurrentUserId(this.ApplicationContext).ToString()
                 };
-                dal.UpdateAsync(data);
+                await dal.UpdateAsync(data);
 
-                FieldManager.UpdateChildren(this);
+                await FieldManager.UpdateChildrenAsync(this);
             }
+            await cacheInvalidator.InvalidateReferenceDataAsync();
         }
 
         [DeleteSelf]
-        private async Task DeleteSelf([Inject] ITournamentDal dal)
+        private async Task DeleteSelf([Inject] ITournamentDal dal, [Inject] ICacheInvalidator cacheInvalidator)
         {
-            await Delete(ReadProperty(KeyProperty), dal);
+            await Delete(ReadProperty(KeyProperty), dal, cacheInvalidator);
         }
 
         [Delete]
-        private async Task Delete(Guid key, [Inject] ITournamentDal dal)
+        private async Task Delete(Guid key, [Inject] ITournamentDal dal, [Inject] ICacheInvalidator cacheInvalidator)
         {
             await FieldManager.UpdateChildrenAsync(this);
             await dal.DeleteAsync(key);
+            await cacheInvalidator.InvalidateReferenceDataAsync();
         }
 
         [DeleteSelfChild]

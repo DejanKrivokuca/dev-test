@@ -291,6 +291,102 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>Baneri</value>
   </data>
+  <data name="Admin_Cache" xml:space="preserve">
+    <value>Keš</value>
+  </data>
+  <data name="Admin_CacheAction" xml:space="preserve">
+    <value>Akcija</value>
+  </data>
+  <data name="Admin_CacheAutoInvalidation" xml:space="preserve">
+    <value>Automatska invalidacija</value>
+  </data>
+  <data name="Admin_CacheAutoOnCRUD" xml:space="preserve">
+    <value>Auto (na CRUD)</value>
+  </data>
+  <data name="Admin_CacheDescription" xml:space="preserve">
+    <value>Opis</value>
+  </data>
+  <data name="Admin_CacheGameTypes" xml:space="preserve">
+    <value>Tipovi igara</value>
+  </data>
+  <data name="Admin_CacheGameTypesDesc" xml:space="preserve">
+    <value>Referentni podaci o tipovima sportova/igara koji se koriste na kontrolnoj tabli, grupama i turnirima</value>
+  </data>
+  <data name="Admin_CacheLastRefreshed" xml:space="preserve">
+    <value>Poslednje osvežavanje</value>
+  </data>
+  <data name="Admin_CacheManagement" xml:space="preserve">
+    <value>Upravljanje kešom</value>
+  </data>
+  <data name="Admin_CacheManualOnly" xml:space="preserve">
+    <value>Samo ručno</value>
+  </data>
+  <data name="Admin_CacheOfficialTournament" xml:space="preserve">
+    <value>Tipovi igara zvaničnog turnira</value>
+  </data>
+  <data name="Admin_CacheOfficialTournamentDesc" xml:space="preserve">
+    <value>Mapiranja turnira na tipove igara sa nagradnim fondom i oznakama za igranje</value>
+  </data>
+  <data name="Admin_CacheRefreshInfo" xml:space="preserve">
+    <value>Informacije o osvežavanju keša</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoGameTypes" xml:space="preserve">
+    <value>nema automatske invalidacije. Mora se ručno resetovati nakon promena. Ističe svakih {0} minuta.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoOfficialTournament" xml:space="preserve">
+    <value>nema automatske invalidacije. Mora se ručno resetovati nakon promena. Ističe svakih {0} minuta. Poslovna logika za automatsku invalidaciju može biti dodata u budućoj verziji.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoSettings" xml:space="preserve">
+    <value>automatski se osvežava kada administrator kreira, ažurira ili obriše podešavanje. Takođe ističe svakih {0} minuta.</value>
+  </data>
+  <data name="Admin_CacheReset" xml:space="preserve">
+    <value>Resetuj</value>
+  </data>
+  <data name="Admin_CacheResetAll" xml:space="preserve">
+    <value>Resetuj sve keševe</value>
+  </data>
+  <data name="Admin_CacheResetAllSuccess" xml:space="preserve">
+    <value>Svi keševi su uspešno resetovani.</value>
+  </data>
+  <data name="Admin_CacheResetFailed" xml:space="preserve">
+    <value>Neuspešno resetovanje keša '{0}': {1}</value>
+  </data>
+  <data name="Admin_CacheResetSuccess" xml:space="preserve">
+    <value>Keš '{0}' je uspešno resetovan.</value>
+  </data>
+  <data name="Admin_CacheSettings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Admin_CacheSettingsDesc" xml:space="preserve">
+    <value>Podešavanja aplikacije (ShowRenderMode, StripePlans, GroupMaxMembers, itd.)</value>
+  </data>
+  <data name="Admin_CacheTTL" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Admin_CacheEntries" xml:space="preserve">
+    <value>Stavke</value>
+  </data>
+  <data name="Admin_CacheSize" xml:space="preserve">
+    <value>Veličina</value>
+  </data>
+  <data name="Admin_CacheTotal" xml:space="preserve">
+    <value>Ukupno</value>
+  </data>
+  <data name="Admin_CacheL1Capacity" xml:space="preserve">
+    <value>HybridCache L1 kapacitet</value>
+  </data>
+  <data name="Admin_CacheMaxPayloadPerEntry" xml:space="preserve">
+    <value>Maks. veličina po stavci</value>
+  </data>
+  <data name="Admin_CacheMaxKeys" xml:space="preserve">
+    <value>Maks. ključeva (L1)</value>
+  </data>
+  <data name="Admin_CacheCurrentKeys" xml:space="preserve">
+    <value>Trenutno ključeva</value>
+  </data>
+  <data name="Admin_CacheCurrentSize" xml:space="preserve">
+    <value>Trenutna ukupna veličina</value>
+  </data>
   <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
     <value>[sr-Latn] Swapping teams, please wait...</value>
   </data>

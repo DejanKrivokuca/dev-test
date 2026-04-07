@@ -1,7 +1,6 @@
 ﻿using Csla.Blazor.State;
 
 using Ignyte.MOTB.BusinessLayer.Settings;
-using Ignyte.MOTB.DataAccess.Settings.Query;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.Extensions.Logging;
@@ -18,10 +17,10 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         private Task<AuthenticationState>? AuthenticationStateTask { get; set; }
 
         [Inject]
-        protected Csla.Blazor.ViewModel<SettingList> settingListViewModel { get; set; } = default!;
+        protected Csla.IDataPortal<SettingList> settingListPortal { get; set; } = default!;
 
         [Inject]
-        protected Csla.IDataPortal<SettingList> settingListPortal { get; set; } = default!;
+        private ISettingsCacheService SettingsCacheService { get; set; } = default!;
 
         [Inject]
         protected ILogger<CustomComponentBase> CustomComponentBaseLogger { get; set; } = default!;
@@ -94,48 +93,28 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             CSSVersion = (versionAttribute?.Version ?? "Unknown").Replace(".",string.Empty);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
         private async Task LoadDataSettingsAsync()
         {
-            var settingListQueryPageObject = new SettingListQueryPageObject();
-            settingListQueryPageObject.Take = Int32.MaxValue;
-
-            string jsonData = JsonConvert.SerializeObject(settingListQueryPageObject);
-            await settingListViewModel.RefreshAsync(() => settingListPortal.FetchAsync(jsonData, ""));
-
-            if (settingListViewModel.Exception != null)
-                CustomComponentBaseLogger.LogError(settingListViewModel.Exception, "Settings load failed (client)");
-
-            if (settingListViewModel.Exception == null)
+            try
             {
-                var settings = settingListViewModel.Model.ToList();
+                var settings = await SettingsCacheService.GetSettingsAsync();
 
                 SetShowRenderMode(settings);
-
                 SetShowStatsTab(settings);
-
                 SetGroupMaxFreeMembers(settings);
-
                 SetGroupMaxStandardSubscriptionMembers(settings);
-
                 SetStripePlanUnlimitedSubscription(settings);
-
                 SetStripePlanTournamentPerGameType(settings);
-
                 SetStripePlanCurrentCurrency(settings);
-
                 SetBracketComponentMode(settings);
             }
-            else
+            catch (Exception ex)
             {
-                CustomComponentBaseLogger.LogError($"Settings load error: {settingListViewModel.Exception.Message}");
+                CustomComponentBaseLogger.LogError(ex, "Settings load failed");
             }
         }
 
-        private void SetBracketComponentMode(List<Setting> settings)
+        private void SetBracketComponentMode(IReadOnlyList<CachedSetting> settings)
         {
             var bracketMode = settings.FirstOrDefault(s => s.Key == Constants.Settings.BracketModeKey);
             if (bracketMode != null)
@@ -160,7 +139,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetStripePlanCurrentCurrency(List<Setting> settings)
+        private void SetStripePlanCurrentCurrency(IReadOnlyList<CachedSetting> settings)
         {
             var currentCurrency = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanCurrentCurrencyKey);
             if (currentCurrency != null)
@@ -189,7 +168,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetStripePlanUnlimitedSubscription(List<Setting> settings)
+        private void SetStripePlanUnlimitedSubscription(IReadOnlyList<CachedSetting> settings)
         {
             var stripePlanUnlimitedSubscription = settings.FirstOrDefault(s => s.Key == Constants.Settings.StripePlanUnlimitedSubscriptionKey);
             if (stripePlanUnlimitedSubscription != null)
@@ -211,7 +190,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
             }
         }
 
-        private void SetStripePlanTournamentPerGameType(List<Setting> settings)
+        private void SetStripePlanTournamentPerGameType(IReadOnlyList<CachedSetting> settings)
         {
             var stripePlanTournamentPerGameType = settings.FirstOrDefault(s =>
                 s.Key == Constants.Settings.StripePlanTournamentPerGameTypeFeeKey);
@@ -242,7 +221,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetGroupMaxStandardSubscriptionMembers(List<Setting> settings)
+        private void SetGroupMaxStandardSubscriptionMembers(IReadOnlyList<CachedSetting> settings)
         {
             var playersOnGroupCreateSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxUnlimitedSubscriptionMembersKey);
             if (playersOnGroupCreateSetting != null && int.TryParse(playersOnGroupCreateSetting.Value, out int playersOnGroupCreate))
@@ -260,7 +239,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetGroupMaxFreeMembers(List<Setting> settings)
+        private void SetGroupMaxFreeMembers(IReadOnlyList<CachedSetting> settings)
         {
             var maxFreePlayersSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.GroupMaxFreeMembersKey);
             if (maxFreePlayersSetting != null && int.TryParse(maxFreePlayersSetting.Value, out int maxFreePlayers))
@@ -278,7 +257,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetShowStatsTab(List<Setting> settings)
+        private void SetShowStatsTab(IReadOnlyList<CachedSetting> settings)
         {
             var showStatsTabSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowStatisticTabsKey);
             if (showStatsTabSetting != null)
@@ -302,7 +281,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         /// 
         /// </summary>
         /// <param name="settings"></param>
-        private void SetShowRenderMode(List<Setting> settings)
+        private void SetShowRenderMode(IReadOnlyList<CachedSetting> settings)
         {
             var showRenderModeSetting = settings.FirstOrDefault(s => s.Key == Constants.Settings.ShowRenderModeKey);
             if (showRenderModeSetting is not null)

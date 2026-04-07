@@ -291,6 +291,102 @@
   <data name="Admin_Banners" xml:space="preserve">
     <value>pancartas</value>
   </data>
+  <data name="Admin_Cache" xml:space="preserve">
+    <value>Caché</value>
+  </data>
+  <data name="Admin_CacheAction" xml:space="preserve">
+    <value>Acción</value>
+  </data>
+  <data name="Admin_CacheAutoInvalidation" xml:space="preserve">
+    <value>Invalidación automática</value>
+  </data>
+  <data name="Admin_CacheAutoOnCRUD" xml:space="preserve">
+    <value>Auto (en CRUD)</value>
+  </data>
+  <data name="Admin_CacheDescription" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Admin_CacheGameTypes" xml:space="preserve">
+    <value>Tipos de juego</value>
+  </data>
+  <data name="Admin_CacheGameTypesDesc" xml:space="preserve">
+    <value>Datos de referencia de tipos de deporte/juego utilizados en el tablero, grupos y torneos</value>
+  </data>
+  <data name="Admin_CacheLastRefreshed" xml:space="preserve">
+    <value>Última actualización</value>
+  </data>
+  <data name="Admin_CacheManagement" xml:space="preserve">
+    <value>Gestión de caché</value>
+  </data>
+  <data name="Admin_CacheManualOnly" xml:space="preserve">
+    <value>Solo manual</value>
+  </data>
+  <data name="Admin_CacheOfficialTournament" xml:space="preserve">
+    <value>Tipos de juego del torneo oficial</value>
+  </data>
+  <data name="Admin_CacheOfficialTournamentDesc" xml:space="preserve">
+    <value>Mapeos de torneo a tipo de juego con pozos de premios e indicadores de jugabilidad</value>
+  </data>
+  <data name="Admin_CacheRefreshInfo" xml:space="preserve">
+    <value>Información de actualización de caché</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoGameTypes" xml:space="preserve">
+    <value>sin invalidación automática. Debe restablecerse manualmente después de los cambios. Expira cada {0} minutos.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoOfficialTournament" xml:space="preserve">
+    <value>sin invalidación automática. Debe restablecerse manualmente después de los cambios. Expira cada {0} minutos. La lógica de negocio para invalidación automática se puede agregar en una versión futura.</value>
+  </data>
+  <data name="Admin_CacheRefreshInfoSettings" xml:space="preserve">
+    <value>se actualiza automáticamente cuando el administrador crea, actualiza o elimina una configuración. También expira cada {0} minutos.</value>
+  </data>
+  <data name="Admin_CacheReset" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="Admin_CacheResetAll" xml:space="preserve">
+    <value>Restablecer todos los cachés</value>
+  </data>
+  <data name="Admin_CacheResetAllSuccess" xml:space="preserve">
+    <value>Todos los cachés se han restablecido exitosamente.</value>
+  </data>
+  <data name="Admin_CacheResetFailed" xml:space="preserve">
+    <value>Error al restablecer el caché '{0}': {1}</value>
+  </data>
+  <data name="Admin_CacheResetSuccess" xml:space="preserve">
+    <value>El caché '{0}' se ha restablecido exitosamente.</value>
+  </data>
+  <data name="Admin_CacheSettings" xml:space="preserve">
+    <value>Configuraciones</value>
+  </data>
+  <data name="Admin_CacheSettingsDesc" xml:space="preserve">
+    <value>Configuraciones de la aplicación (ShowRenderMode, StripePlans, GroupMaxMembers, etc.)</value>
+  </data>
+  <data name="Admin_CacheTTL" xml:space="preserve">
+    <value>TTL</value>
+  </data>
+  <data name="Admin_CacheEntries" xml:space="preserve">
+    <value>Entradas</value>
+  </data>
+  <data name="Admin_CacheSize" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="Admin_CacheTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Admin_CacheL1Capacity" xml:space="preserve">
+    <value>Capacidad HybridCache L1</value>
+  </data>
+  <data name="Admin_CacheMaxPayloadPerEntry" xml:space="preserve">
+    <value>Tamaño máx. por entrada</value>
+  </data>
+  <data name="Admin_CacheMaxKeys" xml:space="preserve">
+    <value>Claves máx. (L1)</value>
+  </data>
+  <data name="Admin_CacheCurrentKeys" xml:space="preserve">
+    <value>Claves actuales</value>
+  </data>
+  <data name="Admin_CacheCurrentSize" xml:space="preserve">
+    <value>Tamaño total actual</value>
+  </data>
   <data name="Admin_ChangeTeam_Swapping" xml:space="preserve">
     <value>[es-MX] Swapping teams, please wait...</value>
   </data>
