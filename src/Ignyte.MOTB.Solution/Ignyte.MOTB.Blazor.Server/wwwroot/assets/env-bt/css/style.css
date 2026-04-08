@@ -1596,7 +1596,7 @@ body > .main-wrapper {
     .bracket-left-image-text-card-section .bracket-image > img,
     .bracket-right-image-text-card-section .bracket-image > img {
         box-shadow: 2px 2px 0 7px rgba(0,0,0,0.2);
-        background-color: #eff1f7;
+        background-color: var(--col-darkest-gray);
     }
 
 .bracket-right-image-text-card-section .bracket-image {

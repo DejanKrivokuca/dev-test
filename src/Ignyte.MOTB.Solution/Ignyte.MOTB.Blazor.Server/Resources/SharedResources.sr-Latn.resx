@@ -1596,6 +1596,9 @@
   <data name="Contact_Form_Email" xml:space="preserve">
     <value>E‑mail *</value>
   </data>
+  <data name="Common_UnknownEnvironment" xml:space="preserve">
+    <value>Nepoznato okruženje</value>
+  </data>
   <data name="Contact_Form_Message" xml:space="preserve">
     <value>Poruka *</value>
   </data>

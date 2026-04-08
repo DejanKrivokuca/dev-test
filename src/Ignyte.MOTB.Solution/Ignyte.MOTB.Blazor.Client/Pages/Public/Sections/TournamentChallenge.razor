@@ -22,39 +22,39 @@
                             <div class="bracket-home-paragraph-with-image">
                                 @if (bracket.Alignment == "left")
                                 {
-                              
-                                        <div class="bracket-image">
-                                            <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
-                                                 data-bs-toggle="modal"
-                                                 data-bs-id="@bracket.Id"
-                                                 data-bs-target="#tournamentChallengeModal" />
-                                            <i class="icon-hover fa-regular fa-magnifying-glass"></i>
-                                        </div>
-                                
-                                 
-                                        <div class="bracket-text">
-                                            <h5>@bracket.Title</h5>
-                                            <h6>@bracket.SubTitle</h6>
-                                            <p>@bracket.Description</p>
-                                        </div>
-                               
+
+                                    <div class="bracket-image">
+                                        <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
+                                             data-bs-toggle="modal"
+                                             data-bs-id="@bracket.Id"
+                                             data-bs-target="#tournamentChallengeModal" />
+                                        <i class="icon-hover fa-regular fa-magnifying-glass"></i>
+                                    </div>
+
+
+                                    <div class="bracket-text">
+                                        <h5>@bracket.Title</h5>
+                                        <h6>@bracket.SubTitle</h6>
+                                        <p>@bracket.Description</p>
+                                    </div>
+
                                 }
                                 else
                                 {
-                                
-                                        <div class="bracket-text">
-                                            <h5>@bracket.Title</h5>
-                                            <h6>@bracket.SubTitle</h6>
-                                            <p>@bracket.Description</p>
-                                        </div>
-                   
-                                        <div class="bracket-image">
-                                            <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
-                                                 data-bs-toggle="modal"
-                                                 data-bs-id="@bracket.Id"
-                                                 data-bs-target="#tournamentChallengeModal" />
-                                            <i class="icon-hover fa-regular fa-magnifying-glass"></i>
-                                        </div>
+
+                                    <div class="bracket-text">
+                                        <h5>@bracket.Title</h5>
+                                        <h6>@bracket.SubTitle</h6>
+                                        <p>@bracket.Description</p>
+                                    </div>
+
+                                    <div class="bracket-image">
+                                        <img src="@bracket.ImageUrl" alt="@Localizer["Placeholder_BracketImage"]" type="button"
+                                             data-bs-toggle="modal"
+                                             data-bs-id="@bracket.Id"
+                                             data-bs-target="#tournamentChallengeModal" />
+                                        <i class="icon-hover fa-regular fa-magnifying-glass"></i>
+                                    </div>
                                 }
                             </div>
                         </div>
@@ -80,12 +80,32 @@
                     <button type="button" class="btn-close fade-in-05" data-bs-dismiss="modal" aria-label="@Localizer["Tooltip_CloseModal"]"></button>
                 </div>
                 <div class="modal-body text-center">
-                    <div class="container-fluid">
-                        @foreach (var bracket in Brackets)
-                        {
-                            <img loading="lazy" id="@GetImageId(bracket)" src="@bracket.ImageBigUrl" class="img-fluid mx-auto" alt="" style="display:none;" />
-                        }
-                    </div>
+                    @if (Environment == MOTBEnvironment.Motb)
+                    {
+                        <div class="container-fluid">
+                            @foreach (var bracket in Brackets)
+                            {
+                                <img loading="lazy" id="@GetImageId(bracket)" src="@bracket.ImageBigUrl" class="img-fluid mx-auto" alt="" style="display:none;" />
+                            }
+                        </div>
+
+                    }
+                    else if (Environment == MOTBEnvironment.BracketTeam)
+                    {
+                        <div class="container-fluid">
+                            @foreach (var bracket in Brackets)
+                            {
+                                <video id="@GetVideoId(bracket)" controls autoplay muted loop playsinline style="width:100%; display:none;">
+                                    <source src="@bracket.VideoOneUrl" type="@bracket.VideoOneType">
+                                    <source src="@bracket.VideoTwoUrl" type="@bracket.VideoTwoType">
+                                </video>
+                            }
+                        </div>                        
+                    }
+                    else
+                    {
+                        <h1>@Localizer["Common_UnknownEnvironment"]</h1>
+                    }
                 </div>
             </div>
         </div>

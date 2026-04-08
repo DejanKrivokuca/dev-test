@@ -90,7 +90,7 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
         {
             var assembly = Assembly.GetEntryAssembly();
             var versionAttribute = assembly?.GetCustomAttribute<AssemblyFileVersionAttribute>();
-            CSSVersion = (versionAttribute?.Version ?? "Unknown").Replace(".",string.Empty);
+            CSSVersion = (versionAttribute?.Version ?? "Unknown").Replace(".", string.Empty);
         }
 
         private async Task LoadDataSettingsAsync()

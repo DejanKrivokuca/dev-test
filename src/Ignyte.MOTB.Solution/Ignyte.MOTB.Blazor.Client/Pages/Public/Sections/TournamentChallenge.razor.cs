@@ -26,7 +26,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     Title = Localizer["Public_TraditionalBracket_Title"],
                     SubTitle = Localizer["Public_TraditionalBracket_Subtitle"],
                     Description = Localizer["Public_TraditionalBracket_Description"],
-                    Delay = ".4s"
+                    Delay = ".4s",
+                    VideoOneUrl = $"/assets/{EnvironmentPath}/videos/BT-Traditional.webm",
+                    VideoOneType = "video/webm",
+                    VideoTwoUrl = $"/assets/{EnvironmentPath}/videos/BT-Traditional.mp4",
+                    VideoTwoType = "video/mp4"
                 },
                 new BracketModel
                 {
@@ -39,7 +43,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     Title = Localizer["Public_FantasyBracket_Title"],
                     SubTitle = Localizer["Public_FantasyBracket_Subtitle"],
                     Description = Localizer["Public_FantasyBracket_Description"],
-                    Delay = ".6s"
+                    Delay = ".6s",
+                    VideoOneUrl = $"/assets/{EnvironmentPath}/videos/BT-Fantasy.webm",
+                    VideoOneType = "video/webm",
+                    VideoTwoUrl = $"/assets/{EnvironmentPath}/videos/BT-Fantasy.mp4",
+                    VideoTwoType = "video/mp4"
                 },
                 new BracketModel
                 {
@@ -52,7 +60,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     Title = Localizer["Public_RandomPickBracket_Title"],
                     SubTitle = Localizer["Public_RandomPickBracket_Subtitle"],
                     Description = Localizer["Public_RandomPickBracket_Description"],
-                    Delay = ".8s"
+                    Delay = ".8s",
+                    VideoOneUrl = $"/assets/{EnvironmentPath}/videos/BT-Random-Pick.webm",
+                    VideoOneType = "video/webm",
+                    VideoTwoUrl = $"/assets/{EnvironmentPath}/videos/BT-Random-Pick.mp4",
+                    VideoTwoType = "video/mp4"
                 }
             });
         }
@@ -60,6 +72,11 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
         private string GetImageId(BracketModel model)
         {
             return $"tournamentChallengeImage{model.Id}";
+        }
+
+        private string GetVideoId(BracketModel model)
+        {
+            return $"tournamentChallengeVideo{model.Id}";
         }
     };
 
@@ -73,5 +90,9 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
         public required string SubTitle { get; set; }
         public required string Description { get; set; }
         public required string Delay { get; set; }
+        public required string VideoOneUrl { get; set; }
+        public required string VideoOneType { get; set; }
+        public required string VideoTwoUrl { get; set; }
+        public required string VideoTwoType { get; set; }
     }
 }

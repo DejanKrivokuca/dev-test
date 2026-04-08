@@ -1575,6 +1575,9 @@
   <data name="Common_Sending" xml:space="preserve">
     <value>SENDING...</value>
   </data>
+  <data name="Common_UnknownEnvironment" xml:space="preserve">
+    <value>Unknown environment</value>
+  </data>
   <data name="Contact_Fax" xml:space="preserve">
     <value>Fax</value>
   </data>
