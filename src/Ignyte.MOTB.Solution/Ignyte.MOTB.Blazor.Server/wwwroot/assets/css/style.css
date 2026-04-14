@@ -9478,9 +9478,18 @@ ul.blue-dot {
     opacity: 0.5;
     opacity: 1;
 }
+
+@media (max-width: 575.98px) {
+    .bracket-home-paragraph-with-image .bracket-image {
+        pointer-events: none;
+    }
+
+        .bracket-home-paragraph-with-image .bracket-image .icon-hover {
+            display: none;
+        }
+}
+
 /* bootstrap mod end */
-
-
 /* telerik notification start */
 .custom-notification-parent {
     /*  position: absolute;
