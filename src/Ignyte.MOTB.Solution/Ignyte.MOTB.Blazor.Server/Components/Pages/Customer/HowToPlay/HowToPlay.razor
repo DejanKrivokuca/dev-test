@@ -16,8 +16,8 @@
     <div class="row mt-4">
         <div class="col-md-12">
             <div class="individual-group-section-title">
-                <h4 class="wow fadeInUp" data-wow-duration="1000ms">@Localizer["HowToPlay_Heading"]</h4>
-                <p class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["HowToPlay_Introduction"]</p>
+                                <h4 class="wow fadeInUp" data-wow-duration="1000ms">@(string.Format(Localizer["HowToPlay_Heading"], EnvironmentShortName))</h4>
+                <p class="wow fadeInUp" data-wow-duration="1500ms">@(string.Format(@Localizer["HowToPlay_Introduction"], EnvironmentShortName))</p>
             </div>
         </div>
     </div>

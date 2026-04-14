@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Admin.Groups
 {
-    public partial class JoinGroupToTournament : ComponentBase
+    public partial class JoinGroupToTournament
     {
         [Parameter]
         public Guid? Key { get; set; }

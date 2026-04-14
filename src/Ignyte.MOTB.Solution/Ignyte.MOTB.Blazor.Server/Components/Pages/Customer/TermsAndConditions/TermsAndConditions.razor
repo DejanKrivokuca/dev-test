@@ -1,9 +1,11 @@
 @page "/customer/termsandconditions"
 @attribute [Authorize(Roles = "Customer")]
+@inherits CustomComponentBase
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
 @inject IStringLocalizer<SharedResources> Localizer
+
 
 <PageTitle>@Localizer["Terms_PageTitle"]</PageTitle>
 
@@ -24,7 +26,7 @@
             <div class="col-md-12">
                 <div class="terms-content">
                     <h3 class="mt-4">@Localizer["Terms_Section1_Title"]</h3>
-                    <p>@Localizer["Terms_Section1_Content"]</p>
+                    <p>@(string.Format(Localizer["Terms_Section1_Content"], EnvironmentShortName, EnvironmentFullName))</p>
 
                     <h3 class="mt-4">@Localizer["Terms_Section2_Title"]</h3>
                     <p>@Localizer["Terms_Section2_Content"]</p>
@@ -36,10 +38,10 @@
                     <p>@Localizer["Terms_Section4_Content"]</p>
 
                     <h3 class="mt-4">@Localizer["Terms_Section5_Title"]</h3>
-                    <p>@Localizer["Terms_Section5_Content"]</p>
+                    <p>@(string.Format(Localizer["Terms_Section5_Content"], EnvironmentShortName))</p>
 
                     <h3 class="mt-4">@Localizer["Terms_Section6_Title"]</h3>
-                    <p>@Localizer["Terms_Section6_Content"]</p>
+                    <p>@(string.Format(Localizer["Terms_Section6_Content"], EnvironmentShortName))</p>
 
                     <h3 class="mt-4">@Localizer["Terms_Section7_Title"]</h3>
                     <p>@Localizer["Terms_Section7_Content"]</p>

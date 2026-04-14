@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Tournaments
 {
-    public partial class Tournaments : ComponentBase
+    public partial class Tournaments
     {
         private sealed record DropDownOption<T>(T Value, string Text);
 

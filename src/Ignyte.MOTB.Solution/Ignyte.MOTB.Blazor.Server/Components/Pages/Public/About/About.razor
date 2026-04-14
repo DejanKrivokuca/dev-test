@@ -9,7 +9,8 @@
 @inject IStringLocalizer<SharedResources> Localizer
 
 
-<PageTitle>@Localizer["About_PageTitle"]</PageTitle>
+
+<PageTitle>@(string.Format(Localizer["About_PageTitle"], EnvironmentShortName))</PageTitle>
 
 <div class="container px-3 pb-0">
     <div class="row mt-4">
@@ -26,7 +27,7 @@
         <div class="row mt-4">
             <div class="col-md-12">
 
-                <p class="wow fadeInUp htp-about-welcome" data-wow-duration="1500ms">@Localizer["About_Introduction"]</p>
+                <p class="wow fadeInUp htp-about-welcome" data-wow-duration="1500ms">@(string.Format(Localizer["About_Introduction"], EnvironmentShortName, EnvironmentFullName))</p>
 
                 <div class="row my-4 wow fadeInUp" data-wow-duration="2000ms">
                     <div class="col-md-3 mb-4 mb-md-0">
@@ -38,19 +39,19 @@
                     <div class="col-md-3 mb-4 mb-md-0">
                         <div class="htp-about-box">
                             <h4>@Localizer["About_FeaturesTitle"]</h4>
-                            <p>@Localizer["About_Features"]</p>
+                            <p>@(string.Format(Localizer["About_Features"], EnvironmentShortName))</p>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4 mb-md-0">
                         <div class="htp-about-box">
                             <h4>@Localizer["About_TechnologyTitle"]</h4>
-                            <p>@Localizer["About_Technology"]</p>
+                            <p>@(string.Format(Localizer["About_Technology"], EnvironmentShortName))</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="htp-about-box">
                             <h4>@Localizer["About_CommunityTitle"]</h4>
-                            <p>@Localizer["About_Community"]</p>
+                            <p>@(string.Format(Localizer["About_Community"], EnvironmentShortName))</p>
                         </div>
                     </div>
                 </div>

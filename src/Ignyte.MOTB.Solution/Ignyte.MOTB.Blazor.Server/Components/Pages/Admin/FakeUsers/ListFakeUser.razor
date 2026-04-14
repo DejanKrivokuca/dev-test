@@ -1,5 +1,6 @@
 @page "/administrator/fakeUsers"
 @attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Server.Resources
@@ -58,7 +59,7 @@ else
                         <FilterInput FilterName="Email" ComponentId="valueFilterInput" OnChanged="EmailClicked"></FilterInput>
                         </div>
                         <div class="col-md-3">
-                            <button type="button" title="Create MOTB Users From Fake Users" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">@Localizer["Admin_FakeUsers_Create"]</button>
+                            <button type="button" title="Create MOTB Users From Fake Users" class="btn btn-primary shadow p-3 w-100 bg-body-tertiary rounded motb-rounded-btn" @onclick="@(() => NavigationManagerInstance.NavigateTo($"/administrator/createFakeUser"))">@(string.Format(Localizer["Admin_FakeUsers_Create"], EnvironmentShortName))</button>
                         </div>
                     </div>
                 </div>

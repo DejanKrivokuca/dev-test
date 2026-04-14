@@ -7,9 +7,9 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text">
-                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">@Localizer["Marketing_TournamentChallenge_MainHeading"]</h4>
+                    <h4 class="wow fadeInUp" data-wow-duration="1500ms">@(string.Format(Localizer["Marketing_TournamentChallenge_MainHeading"], EnvironmentFullName))</h4>
                     <h5 class="wow fadeInUp" data-wow-duration="1700ms">@Localizer["Marketing_TournamentChallenge_SubHeading"]</h5>
-                    <p class="wow fadeInUp" data-wow-duration="1900ms">@Localizer["Marketing_TournamentChallenge_Intro"]</p>
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">@(string.Format(Localizer["Marketing_TournamentChallenge_Intro"], EnvironmentFullName))</p>
                 </div>
             </div>
         </div>
@@ -65,7 +65,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="section-title-text bottom-section-text">
-                    <p class="wow fadeInUp" data-wow-duration="1900ms">@Localizer["Marketing_TournamentChallenge_Conclusion"]</p>
+                    <p class="wow fadeInUp" data-wow-duration="1900ms">@(string.Format(Localizer["Marketing_TournamentChallenge_Conclusion"], EnvironmentFullName))</p>
                 </div>
             </div>
         </div>

@@ -793,7 +793,7 @@
     <value>Puntuaciones de jugadores</value>
   </data>
   <data name="Admin_FakeUsers_Create" xml:space="preserve">
-    <value>Crear usuarios MOTB a partir de usuarios falsos</value>
+    <value>Crear usuarios {0} a partir de usuarios falsos</value>
   </data>
   <data name="Loading_GroupApp" xml:space="preserve">
     <value>Cargando aplicación de grupo...</value>
@@ -1096,10 +1096,10 @@
     <value>Suscripción no activa</value>
   </data>
   <data name="Group_PrizPoolNote" xml:space="preserve">
-    <value>Nota: Master of the Bracket no cobrará dinero para los grupos privados. Price Pool Management te ayudará a gestionar las entradas para tu torneo.</value>
+    <value>Nota: {0} no cobrará dinero para los grupos privados. Price Pool Management te ayudará a gestionar las entradas para tu torneo.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Nota: Puede comprar torneos adicionales uniéndose a ellos a través del botón 'Unirse al torneo' del panel del grupo o pagar por el plan Ilimitado para acceso ilimitado a todos los torneos de MOTB.</value>
+    <value>Nota: Puede comprar torneos adicionales uniéndose a ellos a través del botón 'Unirse al torneo' del panel del grupo o pagar por el plan Ilimitado para acceso ilimitado a todos los torneos de {0}.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
     <value>Nota: Este grupo está en el nivel gratuito con un límite de {0} miembros. Actualmente tiene {1}. Opcionalmente actualice a PerTorneo o plan Ilimitado para miembros ilimitados.</value>
@@ -1874,10 +1874,10 @@
     <value>Cómo jugar</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>Cómo jugar MOTB</value>
+    <value>Cómo jugar {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>¡Bienvenido! Esta guía te ayudará a comprender cómo participar en torneos, crear entradas y competir con otros jugadores en MOTB.</value>
+    <value>¡Bienvenido! Esta guía te ayudará a comprender cómo participar en torneos, crear entradas y competir con otros jugadores en {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Paso</value>
@@ -1985,13 +1985,13 @@
     <value>Tu navegador no es compatible con video HTML5.</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>Acerca de MOTB</value>
+    <value>Acerca de {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>Sobre nosotros</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Bienvenido a MOTB (Master of the Bracket), la plataforma definitiva para la gestión competitiva de brackets de torneos y competiciones de deportes de fantasía.</value>
+    <value>Bienvenido a {0} ({1}), la plataforma definitiva para la gestión competitiva de brackets de torneos y competiciones de deportes de fantasía.</value>
   </data>
   <data name="About_MissionTitle" xml:space="preserve">
     <value>Misión</value>
@@ -2003,19 +2003,19 @@
     <value>Características</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB ofrece múltiples tipos de entradas, incluidos brackets tradicionales, selecciones de fantasía y opciones de selección aleatoria. Nuestra plataforma admite competencias grupales, tablas de clasificación en tiempo real y sistemas de puntuación completos.</value>
+    <value>{0} ofrece múltiples tipos de entradas, incluidos brackets tradicionales, selecciones de fantasía y opciones de selección aleatoria. Nuestra plataforma admite competencias grupales, tablas de clasificación en tiempo real y sistemas de puntuación completos.</value>
   </data>
   <data name="About_TechnologyTitle" xml:space="preserve">
     <value>Tecnología</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Creado con tecnología de vanguardia, MOTB ofrece una experiencia perfecta en todos los dispositivos con actualizaciones en tiempo real, procesamiento de pagos seguro y gestión sólida de datos.</value>
+    <value>Creado con tecnología de vanguardia, {0} ofrece una experiencia perfecta en todos los dispositivos con actualizaciones en tiempo real, procesamiento de pagos seguro y gestión sólida de datos.</value>
   </data>
   <data name="About_CommunityTitle" xml:space="preserve">
     <value>Comunidad</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Únase a miles de usuarios que hacen de MOTB su plataforma de referencia para competiciones de torneos. ¡Crea grupos privados, invita amigos y compite por la gloria y los premios!</value>
+    <value>Únase a miles de usuarios que hacen de {0} su plataforma de referencia para competiciones de torneos. ¡Crea grupos privados, invita amigos y compite por la gloria y los premios!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Si tiene preguntas, comentarios o asistencia, contáctenos en</value>

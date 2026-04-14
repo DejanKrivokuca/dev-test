@@ -1,4 +1,5 @@
 @page "/leaderboards"
+@inherits CustomComponentBase
 @rendermode InteractiveAuto
 
 @using Microsoft.Extensions.Localization
@@ -9,7 +10,7 @@
 
 @using Ignyte.MOTB.Blazor.Client.Pages.Public.Leaderboards.Sections
 
-<PageTitle>@Localizer["Public_Leaderboards_PageTitle"]</PageTitle>
+<PageTitle>@(string.Format(Localizer["Public_Leaderboards_PageTitle"], EnvironmentShortName))</PageTitle>
 
 <section class="individual-group-table-section group-create-section">
             <div class="container">

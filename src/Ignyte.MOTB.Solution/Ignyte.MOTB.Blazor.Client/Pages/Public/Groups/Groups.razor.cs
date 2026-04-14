@@ -12,7 +12,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Groups
 {
-    public partial class Groups : ComponentBase
+    public partial class Groups
     {
         private const int TimerValue = 300;
         private readonly DebounceFilterString _groupNameDebounceString = new DebounceFilterString();

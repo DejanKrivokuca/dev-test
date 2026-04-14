@@ -25,7 +25,7 @@ namespace Ignyte.MOTB.Blazor.Client.Pages.Public.Sections
                     ImageBigUrl = $"/assets/{EnvironmentPath}images/bracket-image-1-traditional-anim.gif",
                     Title = Localizer["Public_TraditionalBracket_Title"],
                     SubTitle = Localizer["Public_TraditionalBracket_Subtitle"],
-                    Description = Localizer["Public_TraditionalBracket_Description"],
+                    Description = string.Format(Localizer["Public_TraditionalBracket_Description"], EnvironmentFullName),
                     Delay = ".4s",
                     VideoOneUrl = $"/assets/{EnvironmentPath}videos/BT-Traditional.webm",
                     VideoOneType = "video/webm",

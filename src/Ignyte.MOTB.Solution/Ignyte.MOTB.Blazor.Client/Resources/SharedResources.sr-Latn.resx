@@ -508,10 +508,10 @@
     <value>Privatno</value>
   </data>
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
-    <value>Možete kupiti dodatne turnire tako što ćete im se pridružiti putem dugmeta „Pridruži se turniru" na kontrolnoj tabli grupe ili platiti Unlimited paket za neograničen pristup svim MOTB turnirima.</value>
+    <value>Možete kupiti dodatne turnire tako što ćete im se pridružiti putem dugmeta „Pridruži se turniru" na kontrolnoj tabli grupe ili platiti Unlimited paket za neograničen pristup svim {0} turnirima.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Pridruži se turniru' na kontrolnoj tabli grupe ili platiti neograničenu verziju za neograničen pristup svim MOTB turnirima.</value>
+    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Pridruži se turniru' na kontrolnoj tabli grupe ili platiti neograničenu verziju za neograničen pristup svim {0} turnirima.</value>
   </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Pridruži se turniru</value>
@@ -2527,25 +2527,25 @@
     <value>Ne</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>O MOTB</value>
+    <value>O {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>O nama</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Dobrodošli u MOTB (MOTB), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
+    <value>Dobrodošli u {0} ({1}), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
   </data>
   <data name="About_Mission" xml:space="preserve">
     <value>Naša misija je da sportskim entuzijastima pružimo zanimljivu, fer i bogatu platformu za kreiranje, upravljanje i takmičenje u turnirskim žrebovima sa prijateljima, kolegama i sportskim fanovima širom sveta.</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
+    <value>{0} nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Izgrađen uz najnoviju tehnologiju, MOTB pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
+    <value>Izgrađen uz najnoviju tehnologiju, {0} pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Pridruži se hiljadama korisnika koji MOTB čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
+    <value>Pridruži se hiljadama korisnika koji {0} čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Za pitanja, povratne informacije ili podršku, kontaktirajte nas na</value>
@@ -2563,7 +2563,7 @@
     <value>1. Prihvatanje uslova</value>
   </data>
   <data name="Terms_Section1_Content" xml:space="preserve">
-    <value>Pristupanjem i korišćenjem MOTB (MOTB), prihvatate i slažete se da budete vezani uslovima i odredbama ovog ugovora. Ako se ne slažete sa ovim uslovima, molimo vas da ne koristite našu uslugu.</value>
+    <value>Pristupanjem i korišćenjem {0} ({1}), prihvatate i slažete se da budete vezani uslovima i odredbama ovog ugovora. Ako se ne slažete sa ovim uslovima, molimo vas da ne koristite našu uslugu.</value>
   </data>
   <data name="Terms_Section2_Title" xml:space="preserve">
     <value>2. Korisnički nalozi</value>
@@ -2587,13 +2587,13 @@
     <value>5. Intelektualna svojina</value>
   </data>
   <data name="Terms_Section5_Content" xml:space="preserve">
-    <value>Sav sadržaj, zaštitni znakovi, logotipi i intelektualna svojina na MOTB su u našem vlasništvu ili su licencirani nama. Ne smete reprodukovati, distribuirati ili stvarati izvedena dela bez naše izričite pisane dozvole.</value>
+    <value>Sav sadržaj, zaštitni znakovi, logotipi i intelektualna svojina na {0} su u našem vlasništvu ili su licencirani nama. Ne smete reprodukovati, distribuirati ili stvarati izvedena dela bez naše izričite pisane dozvole.</value>
   </data>
   <data name="Terms_Section6_Title" xml:space="preserve">
     <value>6. Ograničenje odgovornosti</value>
   </data>
   <data name="Terms_Section6_Content" xml:space="preserve">
-    <value>MOTB neće biti odgovoran za bilo kakvu indirektnu, slučajnu, posebnu, posledičnu ili kaznenu štetu nastalu usled vašeg korišćenja ili nemogućnosti korišćenja usluge. Naša ukupna odgovornost neće premašiti iznos koji ste nam platili u dvanaest meseci pre podnošenja zahteva.</value>
+    <value>{0} neće biti odgovoran za bilo kakvu indirektnu, slučajnu, posebnu, posledičnu ili kaznenu štetu nastalu usled vašeg korišćenja ili nemogućnosti korišćenja usluge. Naša ukupna odgovornost neće premašiti iznos koji ste nam platili u dvanaest meseci pre podnošenja zahteva.</value>
   </data>
   <data name="Terms_Section7_Title" xml:space="preserve">
       <value>7. Rok za isplatu</value>
@@ -2617,7 +2617,7 @@
     <value>Poslednje ažuriranje: januar 2025</value>
   </data>
   <data name="Privacy_Introduction" xml:space="preserve">
-    <value>U MOTB-u ozbiljno shvatamo vašu privatnost. Ova Politika privatnosti objašnjava kako prikupljamo, koristimo, otkrivamo i štitimo vaše informacije kada koristite našu uslugu.</value>
+    <value>U {0}-u ozbiljno shvatamo vašu privatnost. Ova Politika privatnosti objašnjava kako prikupljamo, koristimo, otkrivamo i štitimo vaše informacije kada koristite našu uslugu.</value>
   </data>
   <data name="Privacy_Section1_Title" xml:space="preserve">
     <value>1. Informacije koje prikupljamo</value>
@@ -2662,10 +2662,10 @@
     <value>Kako igrati</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>Kako igrati MOTM</value>
+    <value>Kako igrati {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na MOTB.</value>
+    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Korak 1: Kreirajte svoj nalog</value>
@@ -2740,19 +2740,19 @@
     <value>Resetuj filtere</value>
   </data>
   <data name="Public_Groups_PageTitle" xml:space="preserve">
-    <value>Grupe - MOTB</value>
+    <value>Grupe - {0}</value>
   </data>
   <data name="Public_Groups_Heading" xml:space="preserve">
     <value>Grupe</value>
   </data>
   <data name="Public_Tournaments_PageTitle" xml:space="preserve">
-    <value>Turniri - MOTB</value>
+    <value>Turniri - {0}</value>
   </data>
   <data name="Public_Leaderboards_PageTitle" xml:space="preserve">
-    <value>Rang liste - MOTB</value>
+    <value>Rang liste - {0}</value>
   </data>
   <data name="Public_Bracket_PageTitle" xml:space="preserve">
-    <value>Turnirski žreb - MOTB</value>
+    <value>Turnirski žreb - {0}</value>
   </data>
   <data name="Public_Bracket_Heading" xml:space="preserve">
     <value>Turnirski žreb</value>
@@ -2998,16 +2998,16 @@
     <value>Prikaži rang listu</value>
   </data>
   <data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
-    <value>Majstor zagrade</value>
+    <value>{0}</value>
   </data>
   <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
     <value>Vaša krajnja destinacija za turnirski izazov!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>Dobrodošli u uzbudljiv svet Master of the Bracket, gde uzbuđenje sezone turnira susreće strategiju predviđanja žrebova! Naša platforma nudi tri uzbudljiva moda igre, svaki osmišljen da zadovolji različite preference i nivoe veština.</value>
+    <value>Dobrodošli u uzbudljiv svet {0}, gde uzbuđenje sezone turnira susreće strategiju predviđanja žrebova! Naša platforma nudi tri uzbudljiva moda igre, svaki osmišljen da zadovolji različite preference i nivoe veština.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Pridružite se Master of the Bracket za neuporedivo iskustvo turnira, gde se strategija, intuicija i sreća sudaraju i stvaraju ultimativnu gaming avanturu. Bilo da ste iskusni veteran žrebova ili povremeni fan, postoji mod igre za svakoga. Ne propustite šansu da osvojite veliko i dokažete svoj status pravog Master of the Bracket i neka igre počnu!</value>
+    <value>Pridružite se {0} za neuporedivo iskustvo turnira, gde se strategija, intuicija i sreća sudaraju i stvaraju ultimativnu gaming avanturu. Bilo da ste iskusni veteran žrebova ili povremeni fan, postoji mod igre za svakoga. Ne propustite šansu da osvojite veliko i dokažete svoj status pravog Žreb Majstora i neka igre počnu!</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Slika žreb</value>
@@ -3853,7 +3853,7 @@
     <value>Uključiti upravljanje nagradnim fondom?</value>
   </data>
   <data name="Label_PrizePoolNote" xml:space="preserve">
-    <value>Napomena: Master of the Bracket neće prikupljati novac za privatne grupe. Upravljanje nagradnim fondom pomoći će vam da upravljate unosima za vaš turnir.</value>
+    <value>Napomena: {0} neće prikupljati novac za privatne grupe. Upravljanje nagradnim fondom pomoći će vam da upravljate unosima za vaš turnir.</value>
   </data>
   <data name="Tooltip_Join" xml:space="preserve">
     <value>Pridruži se</value>
@@ -3997,7 +3997,7 @@
     <value>Predvidite slavu, osvojite nagradu!</value>
   </data>
   <data name="Public_TraditionalBracket_Description" xml:space="preserve">
-    <value>Zaronite u srce akcije turnira učestvujući u našoj Tradicionalnoj žreb igri. Izaberite svoje izbore za svaku utakmicu, predvidite konačni rezultat i takmičite se za šansu da osvojite impresivan nagradni fond od 1000 $ koji pruža Master of the Bracket. Vreme je da pokažete sportsku intuiciju i osvojite titulu Žreb Majstora!</value>
+    <value>Zaronite u srce akcije turnira učestvujući u našoj Tradicionalnoj žreb igri. Izaberite svoje izbore za svaku utakmicu, predvidite konačni rezultat i takmičite se za šansu da osvojite impresivan nagradni fond od 1000 $ koji pruža {0}. Vreme je da pokažete sportsku intuiciju i osvojite titulu Žreb Majstora!</value>
   </data>
   <data name="Public_FantasyBracket_Title" xml:space="preserve">
     <value>Fantazijski žreb</value>
@@ -4015,7 +4015,7 @@
     <value>Prepustite sudbini, uživajte u nagradama!</value>
   </data>
   <data name="Public_RandomPickBracket_Description" xml:space="preserve">
-    <value>Prihvatite nepredvidivost sporta uz naš Žreb nasumičnog izbora. Možete završiti sa tamnom konjem ili omiljenim timom turnira! Takmičite se protiv drugih koji veruju u sreću žreba, i ako vaš nasumično dodeljeni tim pobedi, podelićete nagradni fond sa drugim rizikantima. To je uzbudljiva opklada gde svako može postati Master of the Bracket!</value>
+    <value>Prihvatite nepredvidivost sporta uz naš Žreb nasumičnog izbora. Možete završiti sa tamnom konjem ili omiljenim timom turnira! Takmičite se protiv drugih koji veruju u sreću žreba, i ako vaš nasumično dodeljeni tim pobedi, podelićete nagradni fond sa drugim rizikantima. To je uzbudljiva opklada gde svako može postati Žreb Majstor!</value>
   </data>
   <data name="Public_BiggestSportsTournaments" xml:space="preserve">
     <value>Najveći sportski turniri</value>

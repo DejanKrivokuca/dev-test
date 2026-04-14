@@ -793,7 +793,7 @@
     <value>Rezultati igrača</value>
   </data>
   <data name="Admin_FakeUsers_Create" xml:space="preserve">
-    <value>Kreiraj MOTB korisnike iz lažnih korisnika</value>
+    <value>Kreiraj {0} korisnike iz lažnih korisnika</value>
   </data>
   <data name="Loading_GroupApp" xml:space="preserve">
     <value>Učitavanje aplikacije grupe ...</value>
@@ -1096,10 +1096,10 @@
     <value>Pretplata nije aktivna</value>
   </data>
   <data name="Group_PrizPoolNote" xml:space="preserve">
-    <value>Napomena: Master of the Bracket neće prikupljati novac za privatne grupe. Price Pool Management će vam pomoći da upravljate unosima za vaš turnir.</value>
+    <value>Napomena: {0} neće prikupljati novac za privatne grupe. Price Pool Management će vam pomoći da upravljate unosima za vaš turnir.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Join Tournament' na kontrolnoj tabli grupe ili platiti Unlimited plan za neograničen pristup svim MOTB turnirima.</value>
+    <value>Napomena: Dodatne turnire možete kupiti pridruživanjem putem dugmeta 'Join Tournament' na kontrolnoj tabli grupe ili platiti Unlimited plan za neograničen pristup svim {0} turnirima.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
     <value>Napomena: Ova grupa je u besplatnoj verziji sa ograničenjem od {0} članova. Trenutno imate {1}. Opcionalno nadogradite na TournamentPerGameType ili Unlimited plan za neograničen broj članova.</value>
@@ -1873,10 +1873,10 @@
     <value>Kako igrati</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>Kako igrati MOTB</value>
+    <value>Kako igrati {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na MOTB.</value>
+    <value>Dobrodošli! Ovaj vodič će vam pomoći da razumete kako učestvovati u turnirima, kreirati unose i takmičiti se sa drugim igračima na {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Korak</value>
@@ -1984,13 +1984,13 @@
     <value>Vaš pretraživač ne podržava HTML5 video.</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>O MOTB</value>
+    <value>O {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>O nama</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Dobrodošli u MOTB (Master of the Bracket), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
+    <value>Dobrodošli u {0} ({1}), ultimativnu platformu za upravljanje takmičarskim turnirskim žrebovima i fantazijska sportska takmičenja.</value>
   </data>
   <data name="About_MissionTitle" xml:space="preserve">
     <value>Misija</value>
@@ -2002,19 +2002,19 @@
     <value>Karakteristike</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
+    <value>{0} nudi više tipova unosa, uključujući tradicionalne žrebove, fantazijske izbore i opcije nasumičnog izbira. Naša platforma podržava grupna takmičenja, real‑time Rang liste i sveobuhvatne sisteme bodovanja.</value>
   </data>
   <data name="About_TechnologyTitle" xml:space="preserve">
     <value>Tehnologija</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Izgrađen uz najnoviju tehnologiju, MOTB pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
+    <value>Izgrađen uz najnoviju tehnologiju, {0} pruža besprekorno iskustvo na svim uređajima uz ažuriranja u realnom vremenu, sigurnu obradu plaćanja i pouzdano upravljanje podacima.</value>
   </data>
   <data name="About_CommunityTitle" xml:space="preserve">
     <value>Zajednica</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Pridruži se hiljadama korisnika koji MOTB čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
+    <value>Pridruži se hiljadama korisnika koji {0} čine svojom omiljenom platformom za takmičenja u turnirskim žrebovima. Kreiraj privatne grupe, pozovi prijatelje i takmiči se za slavu i nagrade!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Za pitanja, povratne informacije ili podršku, kontaktirajte nas na</value>

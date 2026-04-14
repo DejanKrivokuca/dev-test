@@ -1,4 +1,5 @@
 @page "/groups"
+@inherits CustomComponentBase
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
@@ -18,7 +19,7 @@
 
 @inject ILogger<Groups> Logger
 
-<PageTitle>@Localizer["Public_Groups_PageTitle"]</PageTitle>
+<PageTitle>@(string.Format(Localizer["Public_Groups_PageTitle"], EnvironmentShortName))</PageTitle>
 
 <StaticText>
     <h4 class="wow fadeInUp" data-wow-duration="500ms">@Localizer["Public_Groups_Heading"]</h4>

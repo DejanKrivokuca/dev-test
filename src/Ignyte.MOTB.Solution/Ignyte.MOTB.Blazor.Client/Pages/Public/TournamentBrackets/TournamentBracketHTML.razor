@@ -13,7 +13,7 @@
 @inject IDataPortal<GroupJoinOfficial> groupJoinOfficialPortal
 @inject ViewModel<GroupJoinOfficial> vm
 
-<PageTitle>@Localizer["Public_Bracket_PageTitle"]</PageTitle>
+<PageTitle>@(string.Format(Localizer["Public_Bracket_PageTitle"], EnvironmentShortName))</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 

@@ -793,7 +793,7 @@
     <value>Player Scores</value>
   </data>
   <data name="Admin_FakeUsers_Create" xml:space="preserve">
-    <value>Create MOTB Users From Fake Users</value>
+    <value>Create {0} Users From Fake Users</value>
   </data>
   <data name="Loading_GroupApp" xml:space="preserve">
     <value>Loading Group App ...</value>
@@ -1096,10 +1096,10 @@
     <value>Subscription not active</value>
   </data>
   <data name="Group_PrizPoolNote" xml:space="preserve">
-    <value>Note: Master of the Bracket will not collect any money for the private groups. Price Pool Management will help you manage entries for your tournament.</value>
+    <value>Note: {0} will not collect any money for the private groups. Price Pool Management will help you manage entries for your tournament.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all {0} tournaments.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
     <value>Note: This group is in the free tier with a limit of {0} members. You currently have {1}. Optionally upgrade to TournamentPerGameType on Unlimited plan for unlimited members.</value>
@@ -1873,10 +1873,10 @@
     <value>How to Play</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>How to Play MOTB</value>
+    <value>How to Play {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Welcome! This guide will help you understand how to participate in tournaments, create entries, and compete with other players on MOTB.</value>
+    <value>Welcome! This guide will help you understand how to participate in tournaments, create entries, and compete with other players on {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Step</value>
@@ -1984,13 +1984,13 @@
     <value>Your browser does not support HTML5 video.</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>About MOTB</value>
+    <value>About {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>About Us</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Welcome to MOTB (Master of the Bracket), the ultimate platform for competitive tournament bracket management and fantasy sports competitions.</value>
+    <value>Welcome to {0} ({1}), the ultimate platform for competitive tournament bracket management and fantasy sports competitions.</value>
   </data>
   <data name="About_MissionTitle" xml:space="preserve">
     <value>Mission</value>
@@ -2002,19 +2002,19 @@
     <value>Features</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB offers multiple entry types including Traditional Brackets, Fantasy Picks, and Random Pick options. Our platform supports group competitions, real-time leaderboards, and comprehensive scoring systems.</value>
+    <value>{0} offers multiple entry types including Traditional Brackets, Fantasy Picks, and Random Pick options. Our platform supports group competitions, real-time leaderboards, and comprehensive scoring systems.</value>
   </data>
   <data name="About_TechnologyTitle" xml:space="preserve">
     <value>Technology</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Built with cutting-edge technology, MOTB delivers a seamless experience across all devices with real-time updates, secure payment processing, and robust data management.</value>
+    <value>Built with cutting-edge technology, {0} delivers a seamless experience across all devices with real-time updates, secure payment processing, and robust data management.</value>
   </data>
   <data name="About_CommunityTitle" xml:space="preserve">
     <value>Community</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Join thousands of users who make MOTB their go-to platform for tournament bracket competitions. Create private groups, invite friends, and compete for glory and prizes!</value>
+    <value>Join thousands of users who make {0} their go-to platform for tournament bracket competitions. Create private groups, invite friends, and compete for glory and prizes!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>For questions, feedback, or support, please contact us at</value>

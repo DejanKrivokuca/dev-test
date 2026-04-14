@@ -11,7 +11,7 @@
 @using Ignyte.MOTB.BusinessLayer.Groups
 @using Ignyte.MOTB.RazorComponents.TournamentBracket
 
-<PageTitle>@Localizer["Public_Bracket_PageTitle"]</PageTitle>
+<PageTitle>@(string.Format(Localizer["Public_Bracket_PageTitle"], EnvironmentShortName))</PageTitle>
 
 <RenderModeComponent>@_renderMode</RenderModeComponent>
 

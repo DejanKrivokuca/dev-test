@@ -52,6 +52,8 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
 
         public string EnvironmentPath { get; private set; }
         public string EnvironmentTitle { get; private set; } = string.Empty;
+        public string EnvironmentFullName { get; private set; } = string.Empty;
+        public string EnvironmentShortName { get; private set; } = string.Empty;
 
         public string CSSVersion = string.Empty;
 
@@ -63,10 +65,14 @@ namespace Ignyte.MOTB.RazorComponents.SharedClasses
                 case MOTBEnvironment.Motb:
                     EnvironmentPath = string.Empty;
                     EnvironmentTitle = "Master of the Bracket";
+                    EnvironmentFullName = "Master of the Bracket";
+                    EnvironmentShortName = "MOTB";
                     break;
                 case MOTBEnvironment.BracketTeam:
                     EnvironmentPath = "env-bt/";
                     EnvironmentTitle = "Bracket Team";
+                    EnvironmentFullName = "Bracket Team";
+                    EnvironmentShortName = "BT";
                     break;
                 default:
                     EnvironmentPath = string.Empty;

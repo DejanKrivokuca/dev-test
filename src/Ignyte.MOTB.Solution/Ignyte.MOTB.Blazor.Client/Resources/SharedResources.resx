@@ -508,10 +508,10 @@
     <value>Private</value>
   </data>
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
-    <value>You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+    <value>You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all {0} tournaments.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all MOTB tournaments.</value>
+    <value>Note: You can purchase additional tournaments by joining them via the group dashboard 'Join Tournament' button or pay for the Unlimited tier for unlimited access to all {0} tournaments.</value>
   </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Join A Tournament</value>
@@ -2527,25 +2527,25 @@
     <value>No</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>About MOTB</value>
+    <value>About {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>About Us</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Welcome to MOTB (MOTB), the ultimate platform for competitive tournament bracket management and fantasy sports competitions.</value>
+    <value>Welcome to {0} ({1}), the ultimate platform for competitive tournament bracket management and fantasy sports competitions.</value>
   </data>
   <data name="About_Mission" xml:space="preserve">
     <value>Our mission is to provide sports enthusiasts with an engaging, fair, and feature-rich platform to create, manage, and compete in tournament brackets with friends, colleagues, and sports fans worldwide.</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB offers multiple entry types including Traditional Brackets, Fantasy Picks, and Random Pick options. Our platform supports group competitions, real-time leaderboards, and comprehensive scoring systems.</value>
+    <value>{0} offers multiple entry types including Traditional Brackets, Fantasy Picks, and Random Pick options. Our platform supports group competitions, real-time leaderboards, and comprehensive scoring systems.</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Built with cutting-edge technology, MOTB delivers a seamless experience across all devices with real-time updates, secure payment processing, and robust data management.</value>
+    <value>Built with cutting-edge technology, {0} delivers a seamless experience across all devices with real-time updates, secure payment processing, and robust data management.</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Join thousands of users who make MOTB their go-to platform for tournament bracket competitions. Create private groups, invite friends, and compete for glory and prizes!</value>
+    <value>Join thousands of users who make {0} their go-to platform for tournament bracket competitions. Create private groups, invite friends, and compete for glory and prizes!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>For questions, feedback, or support, please contact us at</value>
@@ -2563,7 +2563,7 @@
     <value>1. Acceptance of Terms</value>
   </data>
   <data name="Terms_Section1_Content" xml:space="preserve">
-    <value>By accessing and using MOTB (MOTB), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our service.</value>
+    <value>By accessing and using {0} ({1}), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our service.</value>
   </data>
   <data name="Terms_Section2_Title" xml:space="preserve">
     <value>2. User Accounts</value>
@@ -2587,13 +2587,13 @@
     <value>5. Intellectual Property</value>
   </data>
   <data name="Terms_Section5_Content" xml:space="preserve">
-    <value>All content, trademarks, logos, and intellectual property on MOTB are owned by or licensed to us. You may not reproduce, distribute, or create derivative works without our express written permission.</value>
+    <value>All content, trademarks, logos, and intellectual property on {0} are owned by or licensed to us. You may not reproduce, distribute, or create derivative works without our express written permission.</value>
   </data>
   <data name="Terms_Section6_Title" xml:space="preserve">
     <value>6. Limitation of Liability</value>
   </data>
   <data name="Terms_Section6_Content" xml:space="preserve">
-    <value>MOTB shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the service. Our total liability shall not exceed the amount you paid to us in the twelve months preceding the claim.</value>
+    <value>{0} shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the service. Our total liability shall not exceed the amount you paid to us in the twelve months preceding the claim.</value>
   </data>
   <data name="Terms_Section7_Title" xml:space="preserve">
     <value>7. Payout Timeline</value>
@@ -2617,7 +2617,7 @@
     <value>Last Updated: January 2025</value>
   </data>
   <data name="Privacy_Introduction" xml:space="preserve">
-    <value>At MOTB, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our service.</value>
+    <value>At {0}, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our service.</value>
   </data>
   <data name="Privacy_Section1_Title" xml:space="preserve">
     <value>1. Information We Collect</value>
@@ -2662,10 +2662,10 @@
     <value>How to Play</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>How to Play MOTB</value>
+    <value>How to Play {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Welcome! This guide will help you understand how to participate in tournaments, create entries, and compete with other players on MOTB.</value>
+    <value>Welcome! This guide will help you understand how to participate in tournaments, create entries, and compete with other players on {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Step 1: Create Your Account</value>
@@ -2740,19 +2740,19 @@
     <value>Reset Filters</value>
   </data>
   <data name="Public_Groups_PageTitle" xml:space="preserve">
-    <value>Groups - MOTB</value>
+    <value>Groups - {0}</value>
   </data>
   <data name="Public_Groups_Heading" xml:space="preserve">
     <value>Groups</value>
   </data>
   <data name="Public_Tournaments_PageTitle" xml:space="preserve">
-    <value>Tournaments - MOTB</value>
+    <value>Tournaments - {0}</value>
   </data>
   <data name="Public_Leaderboards_PageTitle" xml:space="preserve">
-    <value>Leaderboards - MOTB</value>
+    <value>Leaderboards - {0}</value>
   </data>
   <data name="Public_Bracket_PageTitle" xml:space="preserve">
-    <value>Tournament Bracket - MOTB</value>
+    <value>Tournament Bracket - {0}</value>
   </data>
   <data name="Public_Bracket_Heading" xml:space="preserve">
     <value>Tournament Bracket</value>
@@ -2998,16 +2998,16 @@
     <value>View Leaderboard</value>
   </data>
   <data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
-    <value>Master of the Bracket</value>
+    <value>{0}</value>
   </data>
   <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
     <value>Your Ultimate Tournament Challenge Destination!</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>Welcome to the thrilling world of Master of the Bracket, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game modes, each designed to cater to diverse preferences and skill levels.</value>
+    <value>Welcome to the thrilling world of {0}, where the excitement of tournament season meets the strategy of bracket predictions! Our platform offers three exhilarating game modes, each designed to cater to diverse preferences and skill levels.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Join Master of the Bracket for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game mode for everyone. Don't miss the chance to win big and claim your status as the true Master of the Bracket and let the games begin!</value>
+    <value>Join {0} for an unparalleled tournament experience, where strategy, intuition, and chance collide to create the ultimate gaming adventure. Whether you're a seasoned bracket veteran or a casual fan, there's a game mode for everyone. Don't miss the chance to win big and claim your status as the true Bracket Master and let the games begin!</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Bracket Image</value>
@@ -3853,7 +3853,7 @@
     <value>Include Prize Pool Management?:</value>
   </data>
   <data name="Label_PrizePoolNote" xml:space="preserve">
-    <value>Note: Master of the Bracket will not collect any money for the private groups. Price Pool Management will help you manage entries for your tournament.</value>
+    <value>Note: {0} will not collect any money for the private groups. Price Pool Management will help you manage entries for your tournament.</value>
   </data>
   <data name="Tooltip_Join" xml:space="preserve">
     <value>Join</value>
@@ -3997,7 +3997,7 @@
     <value>Predict the Glory, Claim the Prize!</value>
   </data>
   <data name="Public_TraditionalBracket_Description" xml:space="preserve">
-    <value>Dive into the heart of the tournament action by entering our Traditional Bracket game. Select your picks for every game, predict the final outcome, and compete for a chance to win the impressive $1000 prize pool provided by Master of the Bracket. It's time to showcase your sports intuition and claim the title of Bracket Master!</value>
+    <value>Dive into the heart of the tournament action by entering our Traditional Bracket game. Select your picks for every game, predict the final outcome, and compete for a chance to win the impressive $1000 prize pool provided by {0}. It's time to showcase your sports intuition and claim the title of Bracket Master!</value>
   </data>
   <data name="Public_FantasyBracket_Title" xml:space="preserve">
     <value>Fantasy Bracket</value>
@@ -4015,7 +4015,7 @@
     <value>Leave it to Fate, Reap the Rewards!</value>
   </data>
   <data name="Public_RandomPickBracket_Description" xml:space="preserve">
-    <value>Embrace the unpredictability of sports with our Random Pick Bracket. You could end up with a dark horse or a tournament favorite! Compete against others who trust the luck of the draw, and if your randomly assigned team emerges victorious, you'll share the prize pool with fellow risk-takers. It's a thrilling gamble where anyone can become the Master of the Bracket!</value>
+    <value>Embrace the unpredictability of sports with our Random Pick Bracket. You could end up with a dark horse or a tournament favorite! Compete against others who trust the luck of the draw, and if your randomly assigned team emerges victorious, you'll share the prize pool with fellow risk-takers. It's a thrilling gamble where anyone can become the Bracket Master!</value>
   </data>
   <data name="Public_BiggestSportsTournaments" xml:space="preserve">
     <value>Biggest Sports Tournaments</value>

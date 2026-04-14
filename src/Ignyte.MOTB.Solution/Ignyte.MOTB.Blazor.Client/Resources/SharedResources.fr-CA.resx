@@ -508,10 +508,10 @@
     <value>Privé</value>
   </data>
   <data name="Group_PerTournamentPricingNote" xml:space="preserve">
-    <value>Vous pouvez acheter des tournois supplémentaires en les rejoignant via le tableau de bord du groupe « Rejoindre le tournoi » ou payer le niveau Illimité pour un accès sans restriction à tous les tournois MOTB.</value>
+    <value>Vous pouvez acheter des tournois supplémentaires en les rejoignant via le tableau de bord du groupe « Rejoindre le tournoi » ou payer le niveau Illimité pour un accès sans restriction à tous les tournois {0}.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Remarque: Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton 'Rejoindre le tournoi' du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois MOTB.</value>
+    <value>Remarque: Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton 'Rejoindre le tournoi' du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois {0}.</value>
   </data>
   <data name="Group_JoinTournament" xml:space="preserve">
     <value>Rejoindre un tournoi</value>
@@ -2527,25 +2527,25 @@
     <value>Non</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>À propos de MOTB</value>
+    <value>À propos de {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>À propos de nous</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Bienvenue sur MOTB (MOTB), la plateforme ultime pour la gestion de brackets de tournois compétitifs et les compétitions de sports fantasy.</value>
+    <value>Bienvenue sur {0} ({1}), la plateforme ultime pour la gestion de brackets de tournois compétitifs et les compétitions de sports fantasy.</value>
   </data>
   <data name="About_Mission" xml:space="preserve">
     <value>Notre mission est d’offrir aux passionnés de sport une plateforme engageante, équitable et riche en fonctionnalités pour créer, gérer et concourir dans des brackets de tournois avec des amis, collègues et fans du monde entier.</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB propose plusieurs types d’inscriptions, dont les brackets traditionnels, les sélections fantasy et les options de tirage aléatoire. Notre plateforme prend en charge les compétitions de groupe, les classements en temps réel et les systèmes de points complets.</value>
+    <value>{0} propose plusieurs types d’inscriptions, dont les brackets traditionnels, les sélections fantasy et les options de tirage aléatoire. Notre plateforme prend en charge les compétitions de groupe, les classements en temps réel et les systèmes de points complets.</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Construit avec une technologie de pointe, MOTB offre une expérience fluide sur tous les appareils avec des mises à jour en temps réel, un traitement sécurisé des paiements et une gestion robuste des données.</value>
+    <value>Construit avec une technologie de pointe, {0} offre une expérience fluide sur tous les appareils avec des mises à jour en temps réel, un traitement sécurisé des paiements et une gestion robuste des données.</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Rejoignez des milliers d’utilisateurs qui font de MOTB leur plateforme de prédilection pour les compétitions de brackets de tournois. Créez des groupes privés, invitez des amis et concourez pour la gloire et les prix!</value>
+    <value>Rejoignez des milliers d’utilisateurs qui font de {0} leur plateforme de prédilection pour les compétitions de brackets de tournois. Créez des groupes privés, invitez des amis et concourez pour la gloire et les prix!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Pour des questions, des commentaires ou de l’assistance, veuillez nous contacter à</value>
@@ -2563,7 +2563,7 @@
     <value>1. Acceptation des termes</value>
   </data>
   <data name="Terms_Section1_Content" xml:space="preserve">
-    <value>En accédant et en utilisant MOTB (MOTB), vous acceptez d’être lié par les termes et les dispositions de cet accord. Si vous n’acceptez pas ces termes, veuillez ne pas utiliser notre service.</value>
+    <value>En accédant et en utilisant {0} ({1}), vous acceptez d’être lié par les termes et les dispositions de cet accord. Si vous n’acceptez pas ces termes, veuillez ne pas utiliser notre service.</value>
   </data>
   <data name="Terms_Section2_Title" xml:space="preserve">
     <value>2. Comptes d’utilisateurs</value>
@@ -2587,13 +2587,13 @@
     <value>5. Propriété intellectuelle</value>
   </data>
   <data name="Terms_Section5_Content" xml:space="preserve">
-    <value>Tout le contenu, les marques de commerce, les logos et la propriété intellectuelle sur MOTB sont la propriété de ou sous licence pour nous. Vous ne pouvez pas reproduire, distribuer ou créer des œuvres dérivées sans notre permission écrite expresse.</value>
+    <value>Tout le contenu, les marques de commerce, les logos et la propriété intellectuelle sur {0} sont la propriété de ou sous licence pour nous. Vous ne pouvez pas reproduire, distribuer ou créer des œuvres dérivées sans notre permission écrite expresse.</value>
   </data>
   <data name="Terms_Section6_Title" xml:space="preserve">
       <value>6. Limitation de responsabilité</value>
   </data>
   <data name="Terms_Section6_Content" xml:space="preserve">
-    <value>MOTB ne pourra être tenu responsable des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs résultant de votre utilisation ou de votre incapacité à utiliser le service. Notre responsabilité totale ne dépassera pas le montant que vous nous avez payé au cours des douze mois précédant la réclamation.</value>
+    <value>{0} ne pourra être tenu responsable des dommages indirects, accessoires, spéciaux, consécutifs ou punitifs résultant de votre utilisation ou de votre incapacité à utiliser le service. Notre responsabilité totale ne dépassera pas le montant que vous nous avez payé au cours des douze mois précédant la réclamation.</value>
   </data>
   <data name="Terms_Section7_Title" xml:space="preserve">
       <value>7. Délai de paiement</value>
@@ -2617,7 +2617,7 @@
     <value>Dernière mise à jour : janvier 2025</value>
   </data>
   <data name="Privacy_Introduction" xml:space="preserve">
-    <value>Chez MOTB, nous prenons votre vie privée au sérieux. Cette politique de confidentialité explique comment nous recueillons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre service.</value>
+    <value>Chez {0}, nous prenons votre vie privée au sérieux. Cette politique de confidentialité explique comment nous recueillons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre service.</value>
   </data>
   <data name="Privacy_Section1_Title" xml:space="preserve">
     <value>1. Informations que nous recueillons</value>
@@ -2662,10 +2662,10 @@
     <value>Comment jouer</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>Comment jouer à MOTB</value>
+    <value>Comment jouer à {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Bienvenue ! Ce guide vous aidera à comprendre comment participer aux tournois, créer des entrées et rivaliser avec d’autres joueurs sur MOTB.</value>
+    <value>Bienvenue ! Ce guide vous aidera à comprendre comment participer aux tournois, créer des entrées et rivaliser avec d’autres joueurs sur {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Étape 1 : Créez votre compte</value>
@@ -2740,19 +2740,19 @@
     <value>Réinitialiser les filtres</value>
   </data>
   <data name="Public_Groups_PageTitle" xml:space="preserve">
-    <value>Groupes – MOTB</value>
+    <value>Groupes – {0}</value>
   </data>
   <data name="Public_Groups_Heading" xml:space="preserve">
     <value>Groupes</value>
   </data>
   <data name="Public_Tournaments_PageTitle" xml:space="preserve">
-    <value>Tournois – MOTB</value>
+    <value>Tournois – {0}</value>
   </data>
   <data name="Public_Leaderboards_PageTitle" xml:space="preserve">
-    <value>Classements – MOTB</value>
+    <value>Classements – {0}</value>
   </data>
   <data name="Public_Bracket_PageTitle" xml:space="preserve">
-    <value>Tableau du tournoi – MOTB</value>
+    <value>Tableau du tournoi – {0}</value>
   </data>
   <data name="Public_Bracket_Heading" xml:space="preserve">
     <value>Tableau du tournoi</value>
@@ -2998,16 +2998,16 @@
     <value>Voir le classement</value>
   </data>
   <data name="Marketing_TournamentChallenge_MainHeading" xml:space="preserve">
-    <value>Maître du Bracket</value>
+    <value>{0}</value>
   </data>
   <data name="Marketing_TournamentChallenge_SubHeading" xml:space="preserve">
     <value>Votre destination ultime de défi de tournoi !</value>
   </data>
   <data name="Marketing_TournamentChallenge_Intro" xml:space="preserve">
-    <value>Bienvenue dans le monde passionnant de Master of the Bracket, où l’excitation de la saison des tournois rencontre la stratégie des prédictions ! Notre plateforme offre trois modes de jeu exaltants, chacun conçu pour répondre à des préférences et niveaux de compétence variés.</value>
+    <value>Bienvenue dans le monde passionnant de {0}, où l’excitation de la saison des tournois rencontre la stratégie des prédictions ! Notre plateforme offre trois modes de jeu exaltants, chacun conçu pour répondre à des préférences et niveaux de compétence variés.</value>
   </data>
   <data name="Marketing_TournamentChallenge_Conclusion" xml:space="preserve">
-    <value>Rejoignez Master of the Bracket pour une expérience de tournoi inégalée, où stratégie, intuition et hasard se rencontrent pour créer l’aventure de jeu ultime. Que vous soyez un vétéran du tableau ou un fan occasionnel, il y a un mode de jeu pour chacun. Ne manquez pas l’occasion de gagner gros et de revendiquer votre statut de vrai Maître du Tableau ! Que les jeux commencent !</value>
+    <value>Rejoignez {0} pour une expérience de tournoi inégalée, où stratégie, intuition et hasard se rencontrent pour créer l’aventure de jeu ultime. Que vous soyez un vétéran du tableau ou un fan occasionnel, il y a un mode de jeu pour chacun. Ne manquez pas l’occasion de gagner gros et de revendiquer votre statut de vrai Maître du Tableau ! Que les jeux commencent !</value>
   </data>
   <data name="Placeholder_BracketImage" xml:space="preserve">
     <value>Image du tableau</value>
@@ -3853,7 +3853,7 @@
     <value>Inclure la gestion du pool de prix ? :</value>
   </data>
   <data name="Label_PrizePoolNote" xml:space="preserve">
-    <value>Remarque : Master of the Bracket ne percevra aucun argent pour les groupes privés. La gestion du pool de prix vous aidera à gérer les entrées de votre tournoi.</value>
+    <value>Remarque : {0} ne percevra aucun argent pour les groupes privés. La gestion du pool de prix vous aidera à gérer les entrées de votre tournoi.</value>
   </data>
   <data name="Tooltip_Join" xml:space="preserve">
     <value>Rejoindre</value>
@@ -3997,7 +3997,7 @@
     <value>Prédisez la gloire, réclamez le prix !</value>
   </data>
   <data name="Public_TraditionalBracket_Description" xml:space="preserve">
-    <value>Plongez au cœur de l’action du tournoi en participant à notre jeu Bracket Traditionnel. Sélectionnez vos choix pour chaque match, prévoyez le résultat final et concourez pour gagner le généreux pool de prix de 1 000 $ offert par Master of the Bracket. Il est temps de montrer votre intuition sportive et de revendiquer le titre de Maître du Bracket !</value>
+    <value>Plongez au cœur de l’action du tournoi en participant à notre jeu Bracket Traditionnel. Sélectionnez vos choix pour chaque match, prévoyez le résultat final et concourez pour gagner le généreux pool de prix de 1 000 $ offert par {0}. Il est temps de montrer votre intuition sportive et de revendiquer le titre de Maître du Bracket !</value>
   </data>
   <data name="Public_FantasyBracket_Title" xml:space="preserve">
     <value>Fantasy Bracket</value>

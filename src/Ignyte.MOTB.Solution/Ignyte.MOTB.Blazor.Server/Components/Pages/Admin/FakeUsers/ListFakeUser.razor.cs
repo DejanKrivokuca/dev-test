@@ -8,7 +8,7 @@ using Newtonsoft.Json;
 
 namespace Ignyte.MOTB.Blazor.Server.Components.Pages.Admin.FakeUsers
 {
-    public partial class ListFakeUser : ComponentBase
+    public partial class ListFakeUser
     {
         private const int TimerValue = 300;
         private Timer? _timerUsername;

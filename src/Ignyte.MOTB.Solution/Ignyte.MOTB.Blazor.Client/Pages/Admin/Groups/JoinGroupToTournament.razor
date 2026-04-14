@@ -1,5 +1,6 @@
 @page "/administrator/jointournament/{Key:guid}"
 @attribute [Authorize(Roles = "Administrator")]
+@inherits CustomComponentBase
 
 @using Microsoft.Extensions.Localization
 @using Ignyte.MOTB.Blazor.Client.Resources
@@ -137,7 +138,7 @@ else
                                     </label>
                                 </div>
                                 <label>
-                                    @Localizer["Label_PrizePoolNote"]
+                                    @(string.Format(Localizer["Label_PrizePoolNote"], EnvironmentFullName))
                                 </label>
                             </div>
                         }

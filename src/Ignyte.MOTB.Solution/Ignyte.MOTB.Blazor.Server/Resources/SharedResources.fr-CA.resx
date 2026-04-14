@@ -793,7 +793,7 @@
     <value>Scores des joueurs</value>
   </data>
   <data name="Admin_FakeUsers_Create" xml:space="preserve">
-    <value>Créer des utilisateurs MOTB à partir de faux utilisateurs</value>
+    <value>Créer des utilisateurs {0} à partir de faux utilisateurs</value>
   </data>
   <data name="Loading_GroupApp" xml:space="preserve">
     <value>Chargement de l’application du groupe…</value>
@@ -1096,10 +1096,10 @@
     <value>Abonnement non actif</value>
   </data>
   <data name="Group_PrizPoolNote" xml:space="preserve">
-    <value>Remarque : Master of the Bracket ne percevra aucun argent pour les groupes privés. La gestion du pool de prix vous aidera à gérer les entrées de votre tournoi.</value>
+    <value>Remarque : {0} ne percevra aucun argent pour les groupes privés. La gestion du pool de prix vous aidera à gérer les entrées de votre tournoi.</value>
   </data>
   <data name="Group_PerTournamentNote" xml:space="preserve">
-    <value>Remarque : Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton « Rejoindre le tournoi » du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois MOTB.</value>
+    <value>Remarque : Vous pouvez acheter des tournois supplémentaires en les rejoignant via le bouton « Rejoindre le tournoi » du tableau de bord du groupe ou payer le niveau Illimité pour un accès illimité à tous les tournois {0}.</value>
   </data>
   <data name="Group_FreeTierNote" xml:space="preserve">
     <value>Remarque : Ce groupe est dans le niveau gratuit avec une limite de {0} membres. Vous avez actuellement {1}. Vous pouvez éventuellement passer au forfait ParTournoi ou Illimité pour un nombre illimité de membres.</value>
@@ -1874,10 +1874,10 @@
     <value>Comment jouer</value>
   </data>
   <data name="HowToPlay_Heading" xml:space="preserve">
-    <value>Comment jouer à MOTB</value>
+    <value>Comment jouer à {0}</value>
   </data>
   <data name="HowToPlay_Introduction" xml:space="preserve">
-    <value>Bienvenue ! Ce guide vous aidera à comprendre comment participer aux tournois, créer des entrées et rivaliser avec d'autres joueurs sur MOTB.</value>
+    <value>Bienvenue ! Ce guide vous aidera à comprendre comment participer aux tournois, créer des entrées et rivaliser avec d'autres joueurs sur {0}.</value>
   </data>
   <data name="HowToPlay_Step1_Title" xml:space="preserve">
     <value>Étape</value>
@@ -1985,13 +1985,13 @@
     <value>Votre navigateur ne prend pas en charge la vidéo HTML5.</value>
   </data>
   <data name="About_PageTitle" xml:space="preserve">
-    <value>À propos de MOTB</value>
+    <value>À propos de {0}</value>
   </data>
   <data name="About_Heading" xml:space="preserve">
     <value>À propos de nous</value>
   </data>
   <data name="About_Introduction" xml:space="preserve">
-    <value>Bienvenue sur MOTB (Master of the Bracket), la plateforme ultime pour la gestion de brackets de tournois compétitifs et les compétitions de sports fantasy.</value>
+    <value>Bienvenue sur {0} ({1}), la plateforme ultime pour la gestion de brackets de tournois compétitifs et les compétitions de sports fantasy.</value>
   </data>
   <data name="About_MissionTitle" xml:space="preserve">
     <value>Mission</value>
@@ -2003,19 +2003,19 @@
     <value>Fonctionnalités</value>
   </data>
   <data name="About_Features" xml:space="preserve">
-    <value>MOTB propose plusieurs types d'inscriptions, dont les brackets traditionnels, les sélections fantasy et les options de tirage aléatoire. Notre plateforme prend en charge les compétitions de groupe, les classements en temps réel et les systèmes de points complets.</value>
+    <value>{0} propose plusieurs types d'inscriptions, dont les brackets traditionnels, les sélections fantasy et les options de tirage aléatoire. Notre plateforme prend en charge les compétitions de groupe, les classements en temps réel et les systèmes de points complets.</value>
   </data>
   <data name="About_TechnologyTitle" xml:space="preserve">
     <value>Technologie</value>
   </data>
   <data name="About_Technology" xml:space="preserve">
-    <value>Construit avec une technologie de pointe, MOTB offre une expérience fluide sur tous les appareils avec des mises à jour en temps réel, un traitement sécurisé des paiements et une gestion robuste des données.</value>
+    <value>Construit avec une technologie de pointe, {0} offre une expérience fluide sur tous les appareils avec des mises à jour en temps réel, un traitement sécurisé des paiements et une gestion robuste des données.</value>
   </data>
   <data name="About_CommunityTitle" xml:space="preserve">
     <value>Communauté</value>
   </data>
   <data name="About_Community" xml:space="preserve">
-    <value>Rejoignez des milliers d'utilisateurs qui font de MOTB leur plateforme de prédilection pour les compétitions de brackets de tournois. Créez des groupes privés, invitez des amis et concourez pour la gloire et les prix!</value>
+    <value>Rejoignez des milliers d'utilisateurs qui font de {0} leur plateforme de prédilection pour les compétitions de brackets de tournois. Créez des groupes privés, invitez des amis et concourez pour la gloire et les prix!</value>
   </data>
   <data name="About_ContactUs" xml:space="preserve">
     <value>Pour des questions, des commentaires ou de l'assistance, veuillez nous contacter à</value>
