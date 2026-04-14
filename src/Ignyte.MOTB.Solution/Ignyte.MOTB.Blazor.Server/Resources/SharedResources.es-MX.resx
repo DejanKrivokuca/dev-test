@@ -1605,6 +1605,18 @@
   <data name="Contact_Form_Name" xml:space="preserve">
     <value>Nombre *</value>
   </data>
+  <data name="Contact_Form_CaptchaHint" xml:space="preserve">
+    <value>Arrastra la pieza al hueco</value>
+  </data>
+  <data name="Contact_Form_CaptchaVerified" xml:space="preserve">
+    <value>Verificado</value>
+  </data>
+  <data name="Contact_Form_CaptchaRequired" xml:space="preserve">
+    <value>Por favor completa la verificación antes de enviar.</value>
+  </data>
+  <data name="Contact_Form_SuccessMessage" xml:space="preserve">
+    <value>¡Tu mensaje fue enviado con éxito! Te responderemos pronto.</value>
+  </data>
   <data name="Contact_Form_Organization" xml:space="preserve">
     <value>Organización</value>
   </data>

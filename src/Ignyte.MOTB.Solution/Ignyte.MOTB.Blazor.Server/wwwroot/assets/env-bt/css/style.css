@@ -8548,6 +8548,137 @@ html body .check-blue, html body div .check-blue, .check-blue {
 }
 /* Form Dropdown Telerik  end */
 
+/* Slide Puzzle Captcha Start */
+.puzzle-captcha {
+    margin: 10px 0;
+    user-select: none;
+}
+
+.puzzle-track {
+    position: relative;
+    width: 320px;
+    height: 49px;
+    background: var(--col-darkest-gray);
+    border: 1px solid var(--col-dark-gray);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.puzzle-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: rgba(79, 196, 255, 0.4);
+    transition: width 0.15s ease;
+    pointer-events: none;
+}
+
+.puzzle-slot {
+    position: absolute;
+    top: 7px;
+    width: 34px;
+    height: 34px;
+    border: 2px dashed #888;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    margin: 0 6px;
+}
+
+.puzzle-range {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    margin: 0 4px;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: grab;
+}
+
+    .puzzle-range:active {
+        cursor: grabbing;
+    }
+
+    .puzzle-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background: #398bd3;
+        border: 1px solid #3480c2;
+        cursor: grab;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        margin-top: 0;
+    }
+
+    .puzzle-range::-moz-range-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background: #398bd3;
+        border: 1px solid #3480c2;
+        cursor: grab;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .puzzle-range::-webkit-slider-runnable-track {
+        background: transparent;
+        height: 100%;
+    }
+
+    .puzzle-range::-moz-range-track {
+        background: transparent;
+        height: 100%;
+    }
+
+.puzzle-hint {
+    font-size: 14px;
+    color: #666;
+    pointer-events: none;
+    white-space: nowrap;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.puzzle-captcha.verified .puzzle-track {
+    background: #0e1e12;
+    border-color: #4caf50;
+}
+
+.puzzle-captcha.verified .puzzle-fill {
+    background: rgba(76, 175, 80, 0.3);
+}
+
+.puzzle-captcha.verified .puzzle-range::-webkit-slider-thumb {
+    background: #4caf50;
+    border-color: #2e7d32;
+    cursor: default;
+}
+
+.puzzle-captcha.verified .puzzle-range::-moz-range-thumb {
+    background: #4caf50;
+    border-color: #2e7d32;
+    cursor: default;
+}
+
+.puzzle-captcha.verified .puzzle-hint {
+    color: #2e7d32;
+    font-weight: 600;
+    letter-spacing:0.1em;
+}
+
+    .puzzle-captcha.verified .puzzle-hint i {
+        margin-right: 4px;
+    }
+/* Slide Puzzle Captcha End */
+
 
 
 .icon-child-reset [class^="fa"] {

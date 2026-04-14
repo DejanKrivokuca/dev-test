@@ -1584,6 +1584,18 @@
   <data name="Contact_Form_Address" xml:space="preserve">
     <value>Address</value>
   </data>
+  <data name="Contact_Form_CaptchaHint" xml:space="preserve">
+    <value>Drag the piece into the slot</value>
+  </data>
+  <data name="Contact_Form_CaptchaVerified" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="Contact_Form_CaptchaRequired" xml:space="preserve">
+    <value>Please complete the verification before sending.</value>
+  </data>
+  <data name="Contact_Form_SuccessMessage" xml:space="preserve">
+    <value>Your message has been sent successfully! We'll get back to you soon.</value>
+  </data>
   <data name="Table_StreetAddress1" xml:space="preserve">
     <value>Street Address 1</value>
   </data>

@@ -1605,6 +1605,18 @@
   <data name="Contact_Form_Name" xml:space="preserve">
     <value>Ime *</value>
   </data>
+  <data name="Contact_Form_CaptchaHint" xml:space="preserve">
+    <value>Prevuci deo na pravo mesto</value>
+  </data>
+  <data name="Contact_Form_CaptchaVerified" xml:space="preserve">
+    <value>Potvrđeno</value>
+  </data>
+  <data name="Contact_Form_CaptchaRequired" xml:space="preserve">
+    <value>Molimo završi verifikaciju pre slanja.</value>
+  </data>
+  <data name="Contact_Form_SuccessMessage" xml:space="preserve">
+    <value>Tvoja poruka je uspešno poslata! Javićemo se uskoro.</value>
+  </data>
   <data name="Contact_Form_Organization" xml:space="preserve">
     <value>Organizacija</value>
   </data>

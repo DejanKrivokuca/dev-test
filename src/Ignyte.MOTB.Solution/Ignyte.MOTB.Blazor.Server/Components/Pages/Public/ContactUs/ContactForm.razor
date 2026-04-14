@@ -21,6 +21,10 @@
 
     <EditForm Model="@ContactModelData" OnValidSubmit="@HandleSubmit">
         <DataAnnotationsValidator/>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" tabindex="-1">
+            <label for="website">Website</label>
+            <input @bind="ContactModelData.Website" @bind:event="oninput" id="website" autocomplete="off" tabindex="-1" />
+        </div>
         <div class="form-row">
             <div class="form-group">
                 <label for="name">@Localizer["Contact_Form_Name"]</label>
@@ -41,8 +45,11 @@
             </div>
         </div>
 
+        <div class="form-row justify-content-center">
+            <SlidePuzzleCaptcha @ref="_captcha" OnVerifiedChanged="@(v => { _captchaVerified = v; StateHasChanged(); })" />
+        </div>
         <div class="form-row text-center justify-content-center">
-            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@_isSubmitting">
+            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@(_isSubmitting || !_captchaVerified)">
                 <i class="fa-solid fa-paper-plane-top fa-sm"></i>
                 @if (_isSubmitting)
                 {
@@ -61,6 +68,10 @@ else
 {
     <EditForm Model="@ContactModelData" OnValidSubmit="@HandleSubmit">
         <DataAnnotationsValidator />
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" tabindex="-1">
+            <label for="website">Website</label>
+            <input @bind="ContactModelData.Website" @bind:event="oninput" id="website" autocomplete="off" tabindex="-1" />
+        </div>
         <div class="form-row">
             <div class="form-group">
                 <label for="name">@Localizer["Contact_Form_Name"]</label>
@@ -121,8 +132,11 @@ else
             </div>
         </div>
 
+        <div class="form-row justify-content-center">
+            <SlidePuzzleCaptcha @ref="_captcha" OnVerifiedChanged="@(v => { _captchaVerified = v; StateHasChanged(); })" />
+        </div>
         <div class="form-row text-center justify-content-center">
-            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@_isSubmitting">
+            <button type="submit" title="@Localizer["Button_Send"]" class="btn btn-primary btn-lg px-4 ico-l min-w-180" disabled="@(_isSubmitting || !_captchaVerified)">
                 <i class="fa-solid fa-paper-plane-top fa-sm"></i>
                 @if (_isSubmitting)
                 {

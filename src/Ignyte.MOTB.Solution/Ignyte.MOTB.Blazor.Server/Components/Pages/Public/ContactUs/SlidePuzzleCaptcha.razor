@@ -1,0 +1,31 @@
+@using Microsoft.Extensions.Localization
+@using Ignyte.MOTB.Blazor.Server.Resources
+@inject IStringLocalizer<SharedResources> Localizer
+
+@rendermode InteractiveServer
+
+<div class="puzzle-captcha @(_isVerified ? "verified" : "")">
+    <div class="puzzle-track">
+        <div class="puzzle-slot" style="left:@(_targetX)px"></div>
+        <div class="puzzle-fill" style="width:@(_pieceX + 20)px"></div>
+        <input type="range"
+               class="puzzle-range"
+               min="0"
+               max="@_maxX"
+               step="1"
+               value="@_pieceX"
+               disabled="@_isVerified"
+               @onchange="OnRangeChanged" />
+    </div>
+    <span class="puzzle-hint">
+        @if (_isVerified)
+        {
+            <i class="fa-solid fa-check"></i>
+            @Localizer["Contact_Form_CaptchaVerified"]
+        }
+        else
+        {
+            @Localizer["Contact_Form_CaptchaHint"]
+        }
+    </span>
+</div>

@@ -56,6 +56,9 @@ namespace Ignyte.MOTB.Blazor.Server.Services.ContactUs
 
         [Required(ErrorMessage = "Message is required")]
         public string Message { get; set; } = string.Empty;
+
+        // Honeypot — must remain empty. Bots auto-fill any input named "website".
+        public string Website { get; set; } = string.Empty;
     }
 
     public class StateOption
