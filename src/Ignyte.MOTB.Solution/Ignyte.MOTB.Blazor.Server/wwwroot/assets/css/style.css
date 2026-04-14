@@ -7154,11 +7154,57 @@ textarea.contact-textarea, .contact-textarea {
         background: #DFE1ED !important;
     }
 
-        .individual-group-table-sm thead tr th {
-            font-size: 14px;
-            color: #181E47;
-            font-weight: 500;
+.individual-group-table-sm thead tr th {
+    font-size: 14px;
+    color: #181E47;
+    font-weight: 500;
+}
+
+.table-cache-management {
+    border: solid 1px #838694;
+}
+
+    .table-cache-management .individual-group-table-sm {
+        border-color: #c7c9d1;
+        background-color: var(--col-white);
+    }
+
+        .table-cache-management .individual-group-table-sm thead {
+            background: #838694 !important;
         }
+
+        .table-cache-management .individual-group-table-sm thead tr th:first-child,
+        .table-cache-management .individual-group-table-sm tbody tr td:first-child,
+        .table-cache-management .individual-group-table-sm tfoot tr td:first-child,
+        .table-cache-management .individual-group-table-sm.table-bordered > :not(caption) > * > td:first-child {
+            border-left: 0 !important;
+        }
+
+        .table-cache-management .individual-group-table-sm thead tr th:last-child,
+        .table-cache-management .individual-group-table-sm tbody tr td:last-child,
+        .table-cache-management .individual-group-table-sm tfoot tr td:last-child {
+            border-right: 0 !important;
+        }
+
+            .table-cache-management .individual-group-table-sm thead tr:first-child th,
+            .table-cache-management .individual-group-table-sm thead tr,
+            .table-cache-management .individual-group-table-sm thead,
+            .table-cache-management .individual-group-table-sm {
+                border-top: 0 !important;
+            }
+
+        .table-cache-management .individual-group-table-sm thead tr th {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 500;
+            vertical-align: middle;
+            height: 60px;
+            border-color: #9d9fa6;
+        }
+
+    .table-cache-management .individual-group-table-sm td .badge {
+        min-width: 98px;
+    }
 
     .individual-group-table-sm .col-title {
         padding: 18px 9px;
@@ -7177,6 +7223,10 @@ textarea.contact-textarea, .contact-textarea {
         font-weight: 500;
     }
 /* smaller table end */
+
+.cashe-management .card {
+    border-color: #c2c4cc;
+}
 
 /* forms start */
 .form-select-compact {

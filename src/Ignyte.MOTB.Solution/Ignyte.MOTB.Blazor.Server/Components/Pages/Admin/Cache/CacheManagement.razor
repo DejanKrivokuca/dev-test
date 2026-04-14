@@ -10,27 +10,27 @@
 
 <PageTitle>@Localizer["Admin_CacheManagement"]</PageTitle>
 
-<div class="container mt-4">
+<div class="container mt-4 cashe-management">
     <div class="row">
         <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h3>@Localizer["Admin_CacheManagement"]</h3>
-                <button class="btn btn-danger" @onclick="ResetAllAsync" disabled="@_isLoading">
-                    <i class="fa-solid fa-trash-can"></i> @Localizer["Admin_CacheResetAll"]
+                <button class="btn btn-danger px-4" @onclick="ResetAllAsync" disabled="@_isLoading">
+                    <i class="fa-solid fa-trash-can me-2"></i> @Localizer["Admin_CacheResetAll"]
                 </button>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
+            <div class="table-responsive table-cache-management mb-4">
+                <table class="quickgrid table table-bordered individual-group-table-sm">
+                    <thead>
                         <tr>
                             <th>@Localizer["Admin_Cache"]</th>
                             <th>@Localizer["Admin_CacheDescription"]</th>
                             <th>@Localizer["Admin_CacheTTL"]</th>
-                            <th>@Localizer["Admin_CacheAutoInvalidation"]</th>
+                            <th class="text-nowrap">@Localizer["Admin_CacheAutoInvalidation"]</th>
                             <th>@Localizer["Admin_CacheEntries"]</th>
                             <th>@Localizer["Admin_CacheSize"]</th>
-                            <th>@Localizer["Admin_CacheLastRefreshed"]</th>
+                            <th class="text-nowrap">@Localizer["Admin_CacheLastRefreshed"]</th>
                             <th style="width: 120px;">@Localizer["Admin_CacheAction"]</th>
                         </tr>
                     </thead>
@@ -42,7 +42,7 @@
                                 <td><strong>@Localizer[entry.NameKey]</strong></td>
                                 <td>@Localizer[entry.DescriptionKey]</td>
                                 <td>@entry.TtlDisplay</td>
-                                <td>
+                                <td class="align-middle text-center">
                                     @if (entry.IsAutoInvalidated)
                                     {
                                         <span class="badge bg-success">@Localizer["Admin_CacheAutoOnCRUD"]</span>
@@ -84,7 +84,7 @@
                                         <span class="text-muted">&mdash;</span>
                                     }
                                 </td>
-                                <td>
+                                <td class="align-middle text-center">
                                     <button class="btn btn-sm btn-outline-danger"
                                             @onclick="() => ResetCacheAsync(entry)"
                                             disabled="@_isLoading">
@@ -98,7 +98,7 @@
                         <tr class="table-secondary fw-bold">
                             <td colspan="4">@Localizer["Admin_CacheTotal"]</td>
                             <td>@CacheMetrics.TotalEntries</td>
-                            <td>@(new CacheOccupancy(0, CacheMetrics.TotalBytes, default).FormattedSize)</td>
+                            <td class="text-nowrap">@(new CacheOccupancy(0, CacheMetrics.TotalBytes, default).FormattedSize)</td>
                             <td colspan="2"></td>
                         </tr>
                     </tfoot>
@@ -106,10 +106,10 @@
             </div>
 
             <div class="row mt-3">
-                <div class="col-md-6">
-                    <div class="card">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title">@Localizer["Admin_CacheL1Capacity"]</h5>
+                            <h5 class="card-title mb-3">@Localizer["Admin_CacheL1Capacity"]</h5>
                             <table class="table table-sm mb-0">
                                 <tbody>
                                     <tr>
@@ -133,14 +133,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="card">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title">@Localizer["Admin_CacheRefreshInfo"]</h5>
+                            <h5 class="card-title mb-3">@Localizer["Admin_CacheRefreshInfo"]</h5>
                             <ul class="mb-0">
-                                <li><strong>@Localizer["Admin_CacheSettings"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoSettings"].Value, (int)CacheTTL.SettingsExpiration.TotalMinutes)</li>
-                                <li><strong>@Localizer["Admin_CacheGameTypes"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoGameTypes"].Value, (int)CacheTTL.GameTypesExpiration.TotalMinutes)</li>
-                                <li><strong>@Localizer["Admin_CacheOfficialTournament"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoOfficialTournament"].Value, (int)CacheTTL.OfficialTournamentExpiration.TotalMinutes)</li>
+                                <li class="mb-2"><strong>@Localizer["Admin_CacheSettings"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoSettings"].Value, (int)CacheTTL.SettingsExpiration.TotalMinutes)</li>
+                                <li class="mb-2"><strong>@Localizer["Admin_CacheGameTypes"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoGameTypes"].Value, (int)CacheTTL.GameTypesExpiration.TotalMinutes)</li>
+                                <li class="mb-2"><strong>@Localizer["Admin_CacheOfficialTournament"]</strong> — @string.Format(Localizer["Admin_CacheRefreshInfoOfficialTournament"].Value, (int)CacheTTL.OfficialTournamentExpiration.TotalMinutes)</li>
                             </ul>
                         </div>
                     </div>

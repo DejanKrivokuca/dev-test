@@ -7224,21 +7224,67 @@ textarea.contact-textarea, .contact-textarea {
     box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2);
 }
 
-    .individual-group-table-sm thead {
-        /*background: #DFE1ED !important;*/
-    }
-
         .individual-group-table-sm thead tr th {
             font-size: 14px;
             color: #181E47;
             font-weight: 500;
         }
 
-    .individual-group-table-sm .col-title {
-        padding: 18px 9px;
-        min-height: initial;
-        font-size: 15px;
+.table-cache-management {
+    border: solid 1px #666873;
+}
+
+    .table-cache-management .individual-group-table-sm {
+        background-color: var(--col-darker-gray);
     }
+
+.table-cache-management .individual-group-table-sm thead {
+    background: #666873 !important;
+}
+
+            .table-cache-management .individual-group-table-sm thead tr th:first-child,
+            .table-cache-management .individual-group-table-sm tbody tr td:first-child,
+            .table-cache-management .individual-group-table-sm tfoot tr td:first-child,
+            .table-cache-management .individual-group-table-sm.table-bordered > :not(caption) > * > td:first-child {
+                border-left: 0 !important;
+            }
+
+            .table-cache-management .individual-group-table-sm thead tr th:last-child,
+            .table-cache-management .individual-group-table-sm tbody tr td:last-child,
+            .table-cache-management .individual-group-table-sm tfoot tr td:last-child {
+                border-right: 0 !important;
+            }
+
+            .table-cache-management .individual-group-table-sm thead tr:first-child th,
+            .table-cache-management .individual-group-table-sm thead tr,
+            .table-cache-management .individual-group-table-sm thead,
+            .table-cache-management .individual-group-table-sm {
+                border-top: 0 !important;
+            }
+
+            .table-cache-management .individual-group-table-sm thead tr th {
+                font-size: 14px;
+                color: #fff;
+                font-weight: 500;
+                vertical-align: middle;
+                height: 60px;
+                border-color: #9d9fa6;
+            }
+
+            .table-cache-management .individual-group-table-sm td .badge {
+                min-width: 86px;
+            }
+
+    .table-cache-management .table-secondary, .table-cache-management .table-secondary > * {
+        background-color: var(--col-dark-gray);
+        color: var(--col-white);
+    }
+
+.individual-group-table-sm .col-title {
+    padding: 18px 9px;
+    min-height: initial;
+    font-size: 15px;
+}
 
     .individual-group-table-sm th.col-title {
         background: none;
@@ -7251,6 +7297,16 @@ textarea.contact-textarea, .contact-textarea {
         font-weight: 500;
     }
 /* smaller table end */
+
+.cashe-management .card {
+    border-color: #484a4d;
+    background-color: var(--col-darker-gray);
+}
+
+    .cashe-management .card .card-title {
+        color: #9fa2b3;
+    }
+
 
 /* forms start */
 .form-select-compact {
