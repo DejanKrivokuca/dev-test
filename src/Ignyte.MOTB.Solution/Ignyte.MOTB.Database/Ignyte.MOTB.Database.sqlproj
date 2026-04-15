@@ -60,7 +60,6 @@
     <Folder Include="dbo\Tables\" />
     <Folder Include="dbo\Stored Procedures\" />
     <Folder Include="dbo\Views\" />
-    <Folder Include="Scripts" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\TTraditionalEntry.sql" />
@@ -1139,9 +1138,6 @@
     <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectAllCountByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectByPredict.sql" />
     <Build Include="dbo\Stored Procedures\usp_TRandomPickEntry_SelectByPredictPaged.sql" />
-    <Build Include="Scripts\insert-euroleague-teams.sql" />
-    <Build Include="Scripts\insert-nba-teams.sql" />
-    <Build Include="Scripts\insert-nhl-teams.sql" />
   </ItemGroup>
   <ItemGroup>
     <RefactorLog Include="Ignyte.MOTB.Database.refactorlog" />
