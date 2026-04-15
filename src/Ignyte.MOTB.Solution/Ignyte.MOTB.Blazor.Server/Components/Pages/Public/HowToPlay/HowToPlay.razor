@@ -25,6 +25,8 @@
 <section class="how-to-play-section">
     <div class="container px-3 pb-1">
 
+        @if (Environment == MOTBEnvironment.Motb)
+        {
         <div class="row my-4 wow htp-about-video-section fadeInUp" data-wow-duration="2000ms">
             <div class="col-lg-4 mb-4 mb-lg-0">
                 <div class="htp-about-video-box video-container htp-avb-traditional">
@@ -53,6 +55,7 @@
                 </div>
             </div>
         </div>
+        }
 
         <!-- Step 1 -->
         <div class="row mt-5 htp-equal-col-lg">
